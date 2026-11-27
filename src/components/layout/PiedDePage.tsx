@@ -1,7 +1,13 @@
 export const MENTION_NEUTRALITE =
   'Comparateur indépendant et neutre, sans affiliation partisane. Outil d’information et de simulation pédagogique, pas une prévision officielle.'
 
-export function PiedDePage({ onOuvrirMethode }: { onOuvrirMethode: () => void }) {
+export function PiedDePage({
+  onOuvrirMethode,
+  onOuvrirMentionsLegales,
+}: {
+  onOuvrirMethode: () => void
+  onOuvrirMentionsLegales: () => void
+}) {
   return (
     <footer className="mt-10 border-t border-line bg-surface">
       <div className="mx-auto max-w-[1920px] space-y-2 px-4 py-6 text-sm text-ink-soft sm:px-6">
@@ -14,6 +20,14 @@ export function PiedDePage({ onOuvrirMethode }: { onOuvrirMethode: () => void })
             className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
           >
             Consulter la méthode et les sources complètes
+          </button>
+          {' · '}
+          <button
+            type="button"
+            onClick={onOuvrirMentionsLegales}
+            className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+          >
+            Mentions légales
           </button>
           .
         </p>

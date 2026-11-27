@@ -137,4 +137,10 @@ describe('Synchronisation URL du comparateur', () => {
       'lepen',
     ])
   })
+
+  it('lit et sérialise proprement la vue Mentions légales', () => {
+    const etat = lireUrlComparateur('?vue=mentions-legales')
+    expect(etat.vue).toBe('mentions-legales')
+    expect(ecrireUrlComparateur(etat)).toBe('vue=mentions-legales')
+  })
 })

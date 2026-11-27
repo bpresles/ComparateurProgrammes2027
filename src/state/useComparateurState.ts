@@ -21,7 +21,7 @@ import type { CategorieProgrammeId } from '../model/programmesTypes'
 import type { CandidatId, ScenarioExecution, SerieId } from '../model/types'
 
 export type AnneeSynthese = (typeof ANNEES_SYNTHESE)[number]
-export type VueApplication = 'comparateur' | 'classement' | 'programmes'
+export type VueApplication = 'comparateur' | 'classement' | 'programmes' | 'mentions-legales'
 
 const IDS_CANDIDATS = new Set<CandidatId>(CANDIDATS.map((c) => c.id))
 const ANNEES_VALIDES = new Set<number>(ANNEES_SYNTHESE)
@@ -54,11 +54,13 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
       ? 'comparateur'
       : vueParam === 'classement'
         ? 'classement'
-        : vueParam === 'programmes'
-          ? 'programmes'
-          : q.has('candidats') || q.has('annee') || q.has('reference')
-            ? 'comparateur'
-            : 'programmes'
+        : vueParam === 'mentions-legales'
+          ? 'mentions-legales'
+          : vueParam === 'programmes'
+            ? 'programmes'
+            : q.has('candidats') || q.has('annee') || q.has('reference')
+              ? 'comparateur'
+              : 'programmes'
   const sc = q.get('scenario')
   const scenario: ScenarioExecution = sc === '100' ? '100' : 'median'
 
@@ -151,6 +153,10 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
 
 export function ecrireUrlComparateur(etat: EtatComparateurUrl): string {
   const q = new URLSearchParams()
+  if (etat.vue === 'mentions-legales') {
+    q.set('vue', 'mentions-legales')
+    return q.toString()
+  }
   if (etat.vue === 'comparateur') {
     q.set('vue', 'comparateur')
   } else if (etat.vue === 'classement') {

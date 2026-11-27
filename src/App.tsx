@@ -5,6 +5,7 @@ import { SelecteurCandidats } from './components/comparateur/SelecteurCandidats'
 import { TableauSynthese } from './components/comparateur/TableauSynthese'
 import { EnTete } from './components/layout/EnTete'
 import { PiedDePage } from './components/layout/PiedDePage'
+import { PageMentionsLegales } from './components/legal/PageMentionsLegales'
 import { PanneauMethode } from './components/methodologie/PanneauMethode'
 import { PageComparatifProgrammes } from './components/programmes/PageComparatifProgrammes'
 import { useComparateurState } from './state/useComparateurState'
@@ -54,6 +55,8 @@ export default function App() {
             }}
             onOuvrirMethode={() => etat.setMethodeOuverte(true)}
           />
+        ) : etat.vue === 'mentions-legales' ? (
+          <PageMentionsLegales onRetour={() => etat.setVue('programmes')} />
         ) : etat.vue === 'programmes' ? (
           <PageComparatifProgrammes
             comparaison={etat.comparaison}
@@ -99,7 +102,13 @@ export default function App() {
         )}
       </main>
 
-      <PiedDePage onOuvrirMethode={() => etat.setMethodeOuverte(true)} />
+      <PiedDePage
+        onOuvrirMethode={() => etat.setMethodeOuverte(true)}
+        onOuvrirMentionsLegales={() => {
+          etat.setVue('mentions-legales')
+          window.scrollTo({ top: 0, behavior: 'smooth' })
+        }}
+      />
 
       <FicheCandidat
         candidatId={etat.candidatFicheId}
