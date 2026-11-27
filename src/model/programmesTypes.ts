@@ -53,6 +53,62 @@ export type CapaciteExecution =
 
 export type NiveauAlignementReferentiel = 0 | 0.25 | 0.5 | 0.75 | 1
 
+export type ModeEvaluation = 'fond' | 'forme'
+
+export type HorizonImpactFond = 'court-terme' | 'moyen-terme' | 'long-terme'
+
+export type NiveauPreuveFond =
+  | 'consensus-empirique'
+  | 'evaluation-institutionnelle'
+  | 'debat-academique'
+
+export type AmplitudeImpactFond = -2 | -1 | -0.5 | 0 | 0.5 | 1 | 2
+
+export interface ThesesControverse {
+  theseFavorable: string
+  risqueOuCritique: string
+}
+
+export interface ImpactMesureFond {
+  dimensionId: string
+  /** De -2 (dégradation forte documentée) à +2 (amélioration forte documentée), 0 = neutre/statu quo. */
+  amplitude: AmplitudeImpactFond
+  horizon: HorizonImpactFond
+  niveauPreuve: NiveauPreuveFond
+  precedentIds?: readonly string[]
+  justification: string
+  /** Requis lorsque niveauPreuve === 'debat-academique' : expose les deux thèses sourcées. */
+  theses?: ThesesControverse
+  refs: readonly SourceId[]
+}
+
+export interface DimensionFond {
+  id: string
+  code: 'D1' | 'D2' | 'D3' | 'D4'
+  libelle: string
+  description: string
+  /** Pondération sur 100 (la somme des 4 dimensions d'un secteur vaut exactement 100). */
+  poids: number
+  /** Axes de la catégorie rattachés à cette dimension (utilisé pour la pénalité d'inaction). */
+  axeIds: readonly string[]
+  /** Si true, l'absence de toute mesure documentée sur ces axes applique la légère pénalité d'inaction (−10 % de la dimension). */
+  critiqueSiInaction: boolean
+  /** Indique si cette dimension s'appuie directement sur les trajectoires du moteur macroéconomique. */
+  estDimensionMacro?: boolean
+  ancrageEmpirique: string
+}
+
+export interface PrecedentSectoriel {
+  id: string
+  categorieId: CategorieProgrammeId
+  titre: string
+  periode: string
+  choc: string
+  mecanisme: string
+  enseignement: string
+  refs: readonly SourceId[]
+}
+
 export interface AxeComparatif {
   id: string
   libelle: string
@@ -73,6 +129,8 @@ export interface MesureThematique {
   vecteurJuridique: VecteurJuridique
   capaciteExecution: CapaciteExecution
   refs: readonly SourceId[]
+  /** Impacts documentés sur les dimensions de fond du secteur. */
+  impactsFond?: readonly ImpactMesureFond[]
 }
 
 export interface CritereReferentiel {
@@ -103,6 +161,8 @@ export interface RubriqueCategorie {
   axes: readonly AxeComparatif[]
   /** 6 sous-critères pour les 6 catégories sectorielles, ou 4 sous-critères COR pour Retraite. */
   criteresReferentiel: readonly CritereReferentiel[]
+  /** 4 dimensions objectives d'impact sur le fond (total = 100 pts). */
+  dimensionsFond: readonly DimensionFond[]
 }
 
 export interface DonneesCategorieProgramme {
@@ -121,25 +181,60 @@ export interface SousNoteCritere {
   refs?: readonly SourceId[]
 }
 
-export interface SousNotePilier {
-  id: 'A' | 'B' | 'C' | 'D'
+export interface SousNotePilierFormel {
+  id: 'F1' | 'F2' | 'F3'
   titre: string
   description: string
   score: number
   max: number
-  /** Sous-critères détaillés (ex. indicateurs macro ou critères institutionnels). */
-  criteres?: readonly SousNoteCritere[]
+}
+
+export interface EvaluationFormelle {
+  sommeExacte: number
+  noteFinale: number
+  piliers: readonly SousNotePilierFormel[]
+}
+
+export interface ImpactAppliqueFond extends ImpactMesureFond {
+  axeId: string
+  mesureTitre: string
+  coeffRealisation: number
+  contributionPonderee: number
+}
+
+export interface SousNoteDimensionFond {
+  dimensionId: string
+  code: 'D1' | 'D2' | 'D3' | 'D4'
+  libelle: string
+  description: string
+  score: number
+  max: number
+  estMacro: boolean
+  /** Indique si la légère pénalité d'inaction (−10 % de la dimension) s'est appliquée faute d'axe documenté. */
+  penaliteInactionAppliquee: boolean
+  detailMacro?: readonly SousNoteCritere[]
+  impactsAppliques: readonly ImpactAppliqueFond[]
+  precedentsIds: readonly string[]
+  ancrageEmpirique: string
+}
+
+export interface EvaluationFond {
+  sommeExacte: number
+  noteFinale: number
+  dimensions: readonly SousNoteDimensionFond[]
+  precedentsMobilises: readonly string[]
 }
 
 export interface EvaluationCategorie {
   candidatId: CandidatId
   categorieId: CategorieProgrammeId
   scenario: ScenarioExecution
-  /** Somme arithmétique exacte (non arrondie) des 4 piliers (sur 100). */
+  /** Score principal par défaut : sommeExacte de evaluationFond (/100). */
   sommeExacte: number
-  /** Arrondi à l'entier le plus proche de sommeExacte, sans aucun plafonnement artificiel. */
+  /** Score principal par défaut : noteFinale de evaluationFond (/100). */
   noteFinale: number
-  piliers: readonly SousNotePilier[]
+  evaluationFond: EvaluationFond
+  evaluationFormelle: EvaluationFormelle
   ratios: {
     precision: number
     chiffrage: number

@@ -28,6 +28,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG', 'GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Une taxation minimale coordonnée réduit l’érosion fiscale internationale, mais son rendement effectif dépend des réponses stratégiques des groupes.',
+            theses: {
+              theseFavorable: 'Corrige les distorsions fiscales entre multinationales et PME locales et sécurise des recettes sur les rentes énergétiques.',
+              risqueOuCritique: 'Risque de répercussion partielle sur les prix ou d’arbitrages de localisation si la mesure dépasse le consensus européen.',
+            },
+            refs: ['GLUCK_PROG', 'IPP_FISCALITE'],
+          },
+        ],
       },
       {
         axeId: 'eco-3',
@@ -40,6 +54,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG', 'OFCE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Répond au déficit d’évaluation et de contreparties des 211 Md€ d’aides publiques documenté par le Sénat (2025) et Juhász, Lane & Rodrik (2024).',
+            refs: ['SENAT_AIDES_2025', 'JUHASZ_LANE_RODRIK_2024'],
+          },
+        ],
       },
       {
         axeId: 'eco-4',
@@ -52,6 +77,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-2'],
+            justification: 'Le cofinancement européen BEI/NGEU soutient l’investissement productif bas-carbone sans alourdir la dette nationale, sous réserve d’un accord européen.',
+            refs: ['BOM_LIGTHART_2014', 'GECHERT_2015', 'CE_AUTOMNE_2026'],
+          },
+        ],
       },
       {
         axeId: 'eco-5',
@@ -64,6 +100,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Un allègement ciblé sur les bas et moyens salaires soutient directement le pouvoir d’achat et la consommation des ménages à forte propension à consommer.',
+            refs: ['DABLA_NORRIS_2015', 'GLUCK_PROG'],
+          },
+        ],
       },
       {
         axeId: 'eco-6',
@@ -76,6 +122,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_CEPIC', 'GLUCK_PROG', 'IPP_FISCALITE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-FIN-3'],
+            justification: 'Réduit la régressivité au sommet mais expose le rendement et l’attractivité à la mobilité fiscale et au risque constitutionnel sur un taux de 5 %.',
+            theses: {
+              theseFavorable: 'Corrige la régressivité documentée au sommet (IPP/CPO 2026) et mobilise une épargne très concentrée peu consommée.',
+              risqueOuCritique: 'Exposition à une érosion comportementale de 20–30 % (Kleven et al., Norvège) et risque de censure pour caractère confiscatoire.',
+            },
+            refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'CPO_2026'],
+          },
+        ],
       },
       {
         axeId: 'eco-7',
@@ -87,6 +148,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PROG', 'GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-4'],
+            justification: 'Une régulation ciblée inspirée du mécanisme ibérique contient l’inflation énergétique sans pénurie sous réserve de coordination européenne.',
+            refs: ['CE_MECANISME_IBERIQUE', 'GLUCK_PROG'],
+          },
+        ],
       },
       {
         axeId: 'eco-8',
@@ -120,6 +192,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-2'],
+            justification: 'Soutient simultanément l’offre de logements abordables et la baisse durable des factures énergétiques des ménages.',
+            refs: ['BOM_LIGTHART_2014', 'CAE_I4CE_RENOVATION'],
+          },
+        ],
       },
       {
         axeId: 'eco-11',
@@ -201,6 +284,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_CONTRE_BUDGET', 'REXECODE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Réduit les taxes en cascade sur l’industrie française conformément au diagnostic de Martin & Trannoy (2019), avec un coût budgétaire immédiat.',
+            refs: ['MARTIN_TRANNOY_2019', 'REXECODE'],
+          },
+        ],
       },
       {
         axeId: 'eco-3',
@@ -213,6 +307,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_PROG', 'RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Réduit les dépenses publiques sectorielles mais freine les investissements électriques décarbonés disponibles avant 2038.',
+            theses: {
+              theseFavorable: 'Allège les charges publiques de soutien aux EnR intermittentes au profit de la filière nucléaire.',
+              risqueOuCritique: 'Crée un déficit d’investissement capacitaire électrique intermédiaire avant la mise en service des nouveaux EPR2 (RTE 2050).',
+            },
+            refs: ['RN_CONTRE_BUDGET', 'RTE_2050'],
+          },
+        ],
       },
       {
         axeId: 'eco-4',
@@ -236,6 +344,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'OFCE', 'MONTAIGNE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Allège la facture immédiate des ménages automobilistes et ruraux mais subventionne les énergies fossiles avec captation partielle par les marges.',
+            theses: {
+              theseFavorable: 'Gain de pouvoir d’achat rapide pour les ménages contraints à la voiture et au chauffage fossile.',
+              risqueOuCritique: 'Profite en valeur absolue davantage aux plus gros consommateurs et nécessite une dérogation à la directive TVA UE (OFCE/Montaigne).',
+            },
+            refs: ['OFCE', 'MONTAIGNE'],
+          },
+        ],
       },
       {
         axeId: 'eco-6',
@@ -259,6 +381,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_PROG', 'RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-4'],
+            justification: 'Une sortie unilatérale du marché intérieur électrique expose à des contentieux européens et à une perte de sécurité sur les interconnexions.',
+            refs: ['CE_MECANISME_IBERIQUE', 'RTE_2050'],
+          },
+        ],
       },
       {
         axeId: 'eco-8',
@@ -270,6 +403,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Protège certains secteurs agricoles/industriels exposés mais expose à des rétorsions commerciales et au renchérissement des intrants importés.',
+            theses: {
+              theseFavorable: 'Réduit la concurrence asymétrique subie par l’agriculture et les filières industrielles nationales.',
+              risqueOuCritique: 'Risque de mesures de rétorsion sur les exportations françaises et de hausse des prix à la consommation.',
+            },
+            refs: ['RN_PROG', 'OFCE'],
+          },
+        ],
       },
       {
         axeId: 'eco-9',
@@ -292,6 +439,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_PROG', 'RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-3'],
+            justification: 'Évite le retrait immédiat de logements F/G du marché locatif mais ralentit la rénovation et expose les ménages modestes aux passoires thermiques.',
+            theses: {
+              theseFavorable: 'Maintient à court terme des biens classés F/G sur le marché locatif privé tendu.',
+              risqueOuCritique: 'Retarde la baisse des factures énergétiques des locataires et accroît la vulnérabilité aux prix de l’énergie (CAE/I4CE).',
+            },
+            refs: ['CAE_I4CE_RENOVATION', 'KHOLODILIN_2024'],
+          },
+        ],
       },
       {
         axeId: 'eco-11',
@@ -375,6 +537,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL', 'REXECODE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Supprime les impôts de production en cascade pénalisant l’industrie (Martin & Trannoy, 2019), à effet progressif sur l’investissement.',
+            refs: ['MARTIN_TRANNOY_2019', 'CARBONNIER_2022'],
+          },
+        ],
       },
       {
         axeId: 'eco-3',
@@ -387,6 +560,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_SIMUL', 'FIPECO'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Réduit le saupoudrage d’aides peu évaluées mais exerce une contraction brutale en bas de cycle sur les filières industrielles aidées.',
+            theses: {
+              theseFavorable: 'Remplace des subventions sectorielles inefficaces (Sénat 2025) par des baisses générales de fiscalité et charges.',
+              risqueOuCritique: 'En récession technique, couper −40 Md€ d’aides et −15 Md€ d’investissement public freine fortement la demande et la R&D (Blanchard & Leigh).',
+            },
+            refs: ['SENAT_AIDES_2025', 'BLANCHARD_LEIGH_2013'],
+          },
+        ],
       },
       {
         axeId: 'eco-4',
@@ -410,6 +597,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Soutient le revenu disponible des ménages imposables mais est partiellement contrebalancé à court terme par la baisse des transferts sociaux (−24 Md€).',
+            refs: ['LISN_SIMUL', 'OFCE'],
+          },
+        ],
       },
       {
         axeId: 'eco-6',
@@ -422,6 +619,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'INSEE_SUCCESSIONS'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Les évaluations de France Stratégie (2023) montrent un faible multiplicateur sur l’investissement productif à 5 ans pour un coût budgétaire élevé (−18 Md€/an).',
+            refs: ['FRANCE_STRATEGIE_2023', 'INSEE_SUCCESSIONS'],
+          },
+        ],
       },
       {
         axeId: 'eco-7',
@@ -466,6 +674,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-3'],
+            justification: 'Relâche les contraintes sur les propriétaires bailleurs mais maintient des logements énergivores pénalisant le pouvoir d’achat chauffage des locataires.',
+            theses: {
+              theseFavorable: 'Libère du foncier et évite la sortie immédiate des logements F/G du marché locatif privé.',
+              risqueOuCritique: 'Ralentit la rénovation thermique et maintient des factures d’énergie élevées pour les ménages locataires (CAE/I4CE).',
+            },
+            refs: ['CAE_I4CE_RENOVATION', 'KHOLODILIN_2024'],
+          },
+        ],
       },
       {
         axeId: 'eco-11',
@@ -489,6 +712,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Les études d’impact préalables et la maîtrise du stock normatif réduisent les coûts de conformité administrative des PME.',
+            refs: ['LISN_ECOLE_BUREAUCRATIE', 'REXECODE'],
+          },
+        ],
       },
       {
         axeId: 'eco-13',
@@ -548,6 +781,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Le rétablissement de la CVAE (+3 Md€) alourdit un impôt de production reconnu par le CAE comme pénalisant pour les chaînes industrielles.',
+            refs: ['MARTIN_TRANNOY_2019', 'LFI_S1'],
+          },
+        ],
       },
       {
         axeId: 'eco-3',
@@ -560,6 +804,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1', 'LFI_S6', 'BOZIO_WASMER_2024'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            refs: ['BOZIO_WASMER_2024', 'SENAT_AIDES_2025'],
+            justification: 'Cible les niches peu évaluées et les allègements > 1,6 SMIC dont Bozio & Wasmer (2024) montrent la moindre efficience emploi par euro dépensé.',
+          },
+        ],
       },
       {
         axeId: 'eco-4',
@@ -572,6 +826,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S4', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Oriente massivement le crédit vers les filières productives (Juhász, Lane & Rodrik, 2024), mais expose à un risque d’éviction et d’allocation politique.',
+            theses: {
+              theseFavorable: 'Fournit un financement patient de long terme à 10 filières industrielles à fort multiplicateur.',
+              risqueOuCritique: 'Risque de capture rentière ou de fragilisation bilantielle si les critères de rentabilité et de discipline publique font défaut.',
+            },
+            refs: ['JUHASZ_LANE_RODRIK_2024', 'LFI_S4'],
+          },
+        ],
       },
       {
         axeId: 'eco-5',
@@ -584,6 +852,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Soutient fortement le pouvoir d’achat des ménages modestes à forte propension à consommer (Dabla-Norris et al., 2015 ; Haavelmo, 1945).',
+            refs: ['DABLA_NORRIS_2015', 'HAAVELMO_1945'],
+          },
+        ],
       },
       {
         axeId: 'eco-6',
@@ -596,6 +874,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'LFI_S6', 'IPP_FISCALITE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-3'],
+            justification: 'L’empilement de prélèvements sur le capital et les successions (+73 Md€/an bruts) expose à une forte érosion d’assiette et mobilité fiscale (Kleven, Norvège).',
+            refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'IPP_FISCALITE'],
+          },
+        ],
       },
       {
         axeId: 'eco-7',
@@ -608,6 +897,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S6', 'CODE_COMMERCE_L410_2', 'CE_MECANISME_IBERIQUE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-4'],
+            justification: 'Efficace sur l’énergie régulée (mécanisme ibérique), mais un blocage élargi des prix alimentaires comporte des risques de distorsions d’offre.',
+            theses: {
+              theseFavorable: 'Protège rapidement les ménages modestes contre les chocs de prix énergétiques et les hausses de marges concentrées.',
+              risqueOuCritique: 'Les précédents de blocage administratif large sur des marchés concurrentiels provoquent ruptures d’approvisionnement et rattrapages ultérieurs (DGCCRF).',
+            },
+            refs: ['CE_MECANISME_IBERIQUE', 'DGCCRF', 'INSEE_MARGES'],
+          },
+        ],
       },
       {
         axeId: 'eco-8',
@@ -642,6 +946,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S2', 'LFI_S1'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-3', 'P-ECO-2'],
+            justification: 'Le choc d’offre de 200 000 logements publics atténue les tensions locatives, tandis que l’encadrement généralisé risque de contracter l’offre privée.',
+            theses: {
+              theseFavorable: 'Construit massivement du logement abordable et protège immédiatement le reste à vivre des locataires.',
+              risqueOuCritique: 'Kholodilin (2024) montre que l’encadrement strict contracte l’offre locative privée si les chantiers publics tardent à compenser.',
+            },
+            refs: ['KHOLODILIN_2024', 'LFI_S2'],
+          },
+        ],
       },
       {
         axeId: 'eco-11',
@@ -700,6 +1019,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S6', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-5'],
+            justification: 'Sécurise le pilotage stratégique de l’énergie mais ajoute 47,9 Md€ de dette brute dès 2028 et transfère les besoins de capex à l’État.',
+            theses: {
+              theseFavorable: 'Permet une planification tarifaire et énergétique directe hors dividendes privés.',
+              risqueOuCritique: 'Alourdit le bilan et le stock de dette publique (47,9 Md€ SEC 2010) en période de spreads tendus.',
+            },
+            refs: ['COUR_COMPTES', 'INSEE_COMPTES'],
+          },
+        ],
       },
     ],
     philippe: [
@@ -726,6 +1060,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'PHIL_LCP_SENAT', 'CAE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 2,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Réponse directe et budgétairement neutre au handicap français d’impôts de production documenté par Martin & Trannoy (2019).',
+            refs: ['MARTIN_TRANNOY_2019', 'CAE'],
+          },
+        ],
       },
       {
         axeId: 'eco-3',
@@ -738,6 +1083,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_PROG', 'PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Remplace des aides sectorielles peu évaluées (Sénat 2025) par une baisse fiscale générale, au prix de forts effets redistributifs entre secteurs.',
+            theses: {
+              theseFavorable: 'Rationalise 50 Md€ d’aides hétérogènes sur les 211 Md€ recensés par le Sénat tout en préservant l’équilibre budgétaire.',
+              risqueOuCritique: 'Sans toucher aux allègements bas salaires ni au CIR, couper 50 Md€ crée des perdants nets dans l’agriculture, la R&D ou la transition (Fipeco/CAE).',
+            },
+            refs: ['SENAT_AIDES_2025', 'FIPECO', 'CAE'],
+          },
+        ],
       },
       {
         axeId: 'eco-4',
@@ -762,6 +1121,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-1'],
+            justification: 'L’allocation familiale dès le 1er enfant soutient le niveau de vie des familles, mais la défiscalisation d’heures sup. reproduit l’effet d’aubaine TEPA.',
+            theses: {
+              theseFavorable: 'Améliore le revenu disponible des ménages actifs avec enfant (+6 Md€) et des travailleurs effectuant des heures supplémentaires.',
+              risqueOuCritique: 'Cahuc & Carcillo (2014) montrent un fort effet d’aubaine fiscal sur les heures supplémentaires défiscalisées.',
+            },
+            refs: ['CAHUC_CARCILLO_2014', 'PHIL_THEME_2026'],
+          },
+        ],
       },
       {
         axeId: 'eco-6',
@@ -862,6 +1236,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['PHIL_LCP_SENAT', 'PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'L’ancrage européen crédible (< 2,5 % en 2032) comprime les primes de risque souverain (Laubach, 2009 ; Borgy et al., 2011) et favorise les financements privés.',
+            refs: ['LAUBACH_2009', 'BORGY_SPREADS'],
+          },
+        ],
       },
       {
         axeId: 'eco-15',
@@ -899,6 +1283,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'MONTAIGNE'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Améliore la compétitivité-coût industrielle à moyen terme (Martin & Trannoy, 2019), mais exerce un coût budgétaire immédiat en bas de cycle.',
+            refs: ['MARTIN_TRANNOY_2019', 'REXECODE'],
+          },
+        ],
       },
       {
         axeId: 'eco-3',
@@ -933,6 +1328,16 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Soutient le pouvoir d’achat net des ménages actifs imposables, bien qu’en partie compensé pour les ménages modestes par les coupes sociales (−34 Md€).',
+            refs: ['RET_PROG', 'RET_LCP_SENAT'],
+          },
+        ],
       },
       {
         axeId: 'eco-6',
@@ -999,6 +1404,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Les gains attendus de l’IA administrative pour compenser 400 000 postes publics en 5 ans ne disposent pas à ce jour de précédent empirique national.',
+            theses: {
+              theseFavorable: 'L’automatisation des tâches administratives répétitives peut accroître la productivité et réduire les coûts de structure.',
+              risqueOuCritique: 'Aucun précédent empirique ne valide une substitution aussi rapide de 400 000 emplois publics sans dégradation des services et du capital public.',
+            },
+            refs: ['RET_THEME_2026', 'FIPECO'],
+          },
+        ],
       },
       {
         axeId: 'eco-12',

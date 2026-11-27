@@ -1,0 +1,300 @@
+import { describe, expect, it } from 'bun:test'
+import { CANDIDATS } from '../data/candidats'
+import { PRECEDENTS_SECTORIELS, PRECEDENTS_SECTORIELS_PAR_ID } from '../data/precedentsSectoriels'
+import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from '../data/programmesThematiques'
+import { SOURCES } from '../data/sources'
+import { calculerClassement } from './classement'
+import { calculerClassementDomaine } from './classementDomaines'
+import { calculerComparaison } from './comparateur'
+import { evaluerFondSurMesures } from './evaluationFond'
+import { calculerEvaluationFormelleMesures } from './evaluationProgrammes'
+import type { MesureThematique } from './programmesTypes'
+
+function correlationSpearman(rangsA: readonly number[], rangsB: readonly number[]): number {
+  const n = rangsA.length
+  const sommeD2 = rangsA.reduce((s, r, i) => s + (r - rangsB[i]) ** 2, 0)
+  return 1 - (6 * sommeD2) / (n * (n * n - 1))
+}
+
+describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () => {
+  it('1. Neutralité du socle (40/100 fond vs < 35 négatif et > 55 positif) et levée de pénalité d’inaction', () => {
+    const categoriesNonMacro = CATEGORIES_PROGRAMMES.filter((c) => !c.estMacro)
+    expect(categoriesNonMacro).toHaveLength(6)
+
+    for (const cat of categoriesNonMacro) {
+      const mesuresVides: MesureThematique[] = cat.axes.map((axe) => ({
+        axeId: axe.id,
+        titre: 'Non précisé à ce stade',
+        resume: 'Aucune mesure documentée.',
+        niveauPrecision: 'non-precise',
+        niveauChiffrage: 'non-chiffre',
+        vecteurJuridique: 'non-applicable',
+        capaciteExecution: 'non-applicable',
+        refs: ['GLUCK_PROG'],
+      }))
+
+      for (const sc of ['median', '100'] as const) {
+        const fondVide = evaluerFondSurMesures(cat.id, mesuresVides, sc)
+        const { evaluationFormelle: formeVide } = calculerEvaluationFormelleMesures(mesuresVides, sc)
+
+        expect(formeVide.sommeExacte).toBe(0)
+        expect(formeVide.noteFinale).toBe(0)
+        expect(fondVide.sommeExacte).toBeCloseTo(40, 8)
+        expect(fondVide.noteFinale).toBe(40)
+        for (const dim of fondVide.dimensions) {
+          expect(dim.penaliteInactionAppliquee).toBe(true)
+          expect(dim.score).toBeCloseTo(dim.max * 0.4, 8)
+        }
+      }
+
+      // L'ajout d'une mesure neutre (amplitude 0) sur D1 lève la pénalité d'inaction sur D1 -> 50 %
+      const dim1 = cat.dimensionsFond[0]
+      const mesuresAvecD1: MesureThematique[] = mesuresVides.map((m) =>
+        m.axeId === dim1.axeIds[0]
+          ? {
+              ...m,
+              titre: 'Orientation neutre documentée',
+              niveauPrecision: 'orientation',
+              vecteurJuridique: 'loi-ordinaire-decret',
+              capaciteExecution: 'directe',
+              impactsFond: [
+                {
+                  dimensionId: dim1.id,
+                  amplitude: 0,
+                  horizon: 'moyen-terme',
+                  niveauPreuve: 'evaluation-institutionnelle',
+                  justification: 'Mesure sans effet net avéré sur la dimension.',
+                  refs: ['COUR_COMPTES'],
+                },
+              ],
+            }
+          : m,
+      )
+      const fondD1 = evaluerFondSurMesures(cat.id, mesuresAvecD1, 'median')
+      expect(fondD1.dimensions[0].penaliteInactionAppliquee).toBe(false)
+      expect(fondD1.dimensions[0].score).toBeCloseTo(dim1.poids * 0.5, 8)
+      expect(fondD1.sommeExacte).toBeCloseTo(40 + dim1.poids * 0.1, 8)
+
+      // Programme synthétique entièrement négatif (< 35) vs entièrement positif (> 55)
+      const mesuresNegatives: MesureThematique[] = cat.axes.map((axe) => {
+        const dim = cat.dimensionsFond.find((d) => d.axeIds.includes(axe.id))!
+        return {
+          axeId: axe.id,
+          titre: 'Mesure synthétique documentée négative',
+          resume: 'Mesure précise et chiffrée mais à effets pervers documentés.',
+          niveauPrecision: 'chiffre-calendrier',
+          niveauChiffrage: 'chiffre-finance',
+          vecteurJuridique: 'loi-ordinaire-decret',
+          capaciteExecution: 'directe',
+          refs: ['COUR_COMPTES'],
+          impactsFond: [
+            {
+              dimensionId: dim.id,
+              amplitude: -1,
+              horizon: 'moyen-terme',
+              niveauPreuve: 'consensus-empirique',
+              justification: 'Effet négatif documenté sur la dimension sectorielle.',
+              refs: ['COUR_COMPTES'],
+            },
+          ],
+        }
+      })
+      const mesuresPositives: MesureThematique[] = mesuresNegatives.map((m) => ({
+        ...m,
+        titre: 'Mesure synthétique documentée positive',
+        impactsFond: m.impactsFond!.map((imp) => ({ ...imp, amplitude: 1 as const })),
+      }))
+
+      const fondNeg = evaluerFondSurMesures(cat.id, mesuresNegatives, 'median')
+      const fondPos = evaluerFondSurMesures(cat.id, mesuresPositives, 'median')
+      expect(fondNeg.noteFinale).toBeLessThan(35)
+      expect(fondPos.noteFinale).toBeGreaterThan(55)
+      expect(fondNeg.noteFinale).toBeLessThan(40)
+      expect(fondPos.noteFinale).toBeGreaterThan(40)
+    }
+  })
+
+  it('2. Dissociation effective entre Qualité formelle (> 80 possible) et Impact sur le fond (< 35 si contre-productif)', () => {
+    const cat = CATEGORIES_PROGRAMMES.find((c) => !c.estMacro)!
+    const mesuresFormeParfaiteFondNegatif: MesureThematique[] = cat.axes.map((axe) => {
+      const dim = cat.dimensionsFond.find((d) => d.axeIds.includes(axe.id))!
+      return {
+        axeId: axe.id,
+        titre: 'Mesure très chiffrée mais empiriquement contre-productive',
+        resume: 'Calendrier exact, financement identifié et vecteur ordinaire mais effet net négatif.',
+        niveauPrecision: 'chiffre-calendrier',
+        niveauChiffrage: 'chiffre-finance',
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['COUR_COMPTES'],
+        impactsFond: [
+          {
+            dimensionId: dim.id,
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Effet empirique négatif documenté malgré la précision formelle.',
+            refs: ['COUR_COMPTES'],
+          },
+        ],
+      }
+    })
+    const fond = evaluerFondSurMesures(cat.id, mesuresFormeParfaiteFondNegatif, 'median')
+    const { evaluationFormelle: forme } = calculerEvaluationFormelleMesures(
+      mesuresFormeParfaiteFondNegatif,
+      'median',
+    )
+    expect(forme.noteFinale).toBeGreaterThan(80)
+    expect(fond.noteFinale).toBeLessThan(35)
+
+    // Et sur les 6 candidats réels, aucun secteur ne confond Fond et Forme
+    const cmp = calculerComparaison('median')
+    for (const c of CATEGORIES_PROGRAMMES) {
+      const classeFond = calculerClassementDomaine(cmp, c.id, 'fond')
+      const classeForme = calculerClassementDomaine(cmp, c.id, 'forme')
+      let ecartMax = 0
+      for (const lFond of classeFond.lignes) {
+        const lForme = classeForme.lignes.find((x) => x.id === lFond.id)!
+        ecartMax = Math.max(ecartMax, Math.abs(lFond.noteFond - lForme.noteForme))
+      }
+      expect(ecartMax).toBeGreaterThanOrEqual(4)
+    }
+  })
+
+  it('3. Monotonie de faisabilité médian vs 100 % sur le fond et la forme', () => {
+    const cat = CATEGORIES_PROGRAMMES.find((c) => !c.estMacro)!
+    const dim1 = cat.dimensionsFond[0]
+    const mesuresContraintes: MesureThematique[] = cat.axes.map((axe, i) => ({
+      axeId: axe.id,
+      titre: i === 0 ? 'Mesure positive à contrainte UE et capacitaire' : 'Non précisé à ce stade',
+      resume: i === 0 ? 'Nécessite un accord européen et des capacités industrielles.' : 'Non précisé.',
+      niveauPrecision: i === 0 ? 'mesure-concrete' : 'non-precise',
+      niveauChiffrage: i === 0 ? 'chiffre-partiel' : 'non-chiffre',
+      vecteurJuridique: i === 0 ? 'accord-ue-ou-traite' : 'non-applicable',
+      capaciteExecution: i === 0 ? 'contrainte-majeure' : 'non-applicable',
+      refs: ['COUR_COMPTES'],
+      impactsFond:
+        i === 0
+          ? [
+              {
+                dimensionId: dim1.id,
+                amplitude: 2,
+                horizon: 'moyen-terme',
+                niveauPreuve: 'evaluation-institutionnelle',
+                justification: 'Réforme structurelle positive conditionnée à un accord UE.',
+                refs: ['COUR_COMPTES'],
+              },
+            ]
+          : undefined,
+    }))
+
+    const fMedSynth = evaluerFondSurMesures(cat.id, mesuresContraintes, 'median')
+    const f100Synth = evaluerFondSurMesures(cat.id, mesuresContraintes, '100')
+    expect(f100Synth.dimensions[0].score).toBeGreaterThan(fMedSynth.dimensions[0].score)
+
+    for (const c of CATEGORIES_PROGRAMMES) {
+      if (c.estMacro) continue
+      for (const cand of CANDIDATS) {
+        const mesures = PROGRAMMES_THEMATIQUES[c.id].mesuresParCandidat[cand.id]
+        const fondMed = evaluerFondSurMesures(c.id, mesures, 'median')
+        const fond100 = evaluerFondSurMesures(c.id, mesures, '100')
+        const formMed = calculerEvaluationFormelleMesures(mesures, 'median').evaluationFormelle
+        const form100 = calculerEvaluationFormelleMesures(mesures, '100').evaluationFormelle
+
+        expect(form100.piliers[2].score).toBeGreaterThanOrEqual(formMed.piliers[2].score - 1e-9)
+
+        for (let i = 0; i < fondMed.dimensions.length; i++) {
+          const dMed = fondMed.dimensions[i]
+          const d100 = fond100.dimensions[i]
+          expect(d100.impactsAppliques).toHaveLength(dMed.impactsAppliques.length)
+          for (let j = 0; j < dMed.impactsAppliques.length; j++) {
+            const impMed = dMed.impactsAppliques[j]
+            const imp100 = d100.impactsAppliques[j]
+            if (impMed.amplitude > 0) {
+              expect(imp100.coeffRealisation).toBeGreaterThanOrEqual(impMed.coeffRealisation - 1e-9)
+            } else {
+              expect(imp100.coeffRealisation).toBe(1)
+              expect(impMed.coeffRealisation).toBe(1)
+            }
+          }
+        }
+      }
+    }
+  })
+
+  it('4. Intégrité complète des sources, précédents sectoriels, partition d’axes et débats académiques', () => {
+    const categoriesIds = new Set(CATEGORIES_PROGRAMMES.map((c) => c.id))
+    expect(PRECEDENTS_SECTORIELS.length).toBeGreaterThanOrEqual(35)
+
+    for (const p of PRECEDENTS_SECTORIELS) {
+      expect(categoriesIds.has(p.categorieId)).toBe(true)
+      expect(p.refs.length).toBeGreaterThanOrEqual(1)
+      for (const r of p.refs) {
+        expect(SOURCES[r]).toBeDefined()
+      }
+    }
+
+    for (const cat of CATEGORIES_PROGRAMMES) {
+      expect(cat.dimensionsFond).toHaveLength(4)
+      const sommePoids = cat.dimensionsFond.reduce((s, d) => s + d.poids, 0)
+      expect(sommePoids).toBe(100)
+
+      const axesCouverts = cat.dimensionsFond.flatMap((d) => d.axeIds)
+      expect(axesCouverts).toHaveLength(15)
+      expect(new Set(axesCouverts)).toEqual(new Set(cat.axes.map((a) => a.id)))
+
+      const dimsValides = new Set(cat.dimensionsFond.map((d) => d.id))
+      const donnees = PROGRAMMES_THEMATIQUES[cat.id]
+
+      for (const cand of CANDIDATS) {
+        for (const m of donnees.mesuresParCandidat[cand.id]) {
+          for (const imp of m.impactsFond ?? []) {
+            expect(dimsValides.has(imp.dimensionId)).toBe(true)
+            expect([-2, -1, -0.5, 0, 0.5, 1, 2]).toContain(imp.amplitude)
+            expect(imp.justification.trim().length).toBeGreaterThan(15)
+            expect(imp.refs.length).toBeGreaterThanOrEqual(1)
+            for (const r of imp.refs) {
+              expect(SOURCES[r]).toBeDefined()
+            }
+            for (const pId of imp.precedentIds ?? []) {
+              expect(PRECEDENTS_SECTORIELS_PAR_ID[pId]).toBeDefined()
+            }
+            if (imp.niveauPreuve === 'debat-academique') {
+              expect(Math.abs(imp.amplitude)).toBeLessThanOrEqual(0.5)
+              expect(imp.theses).toBeDefined()
+              expect(imp.theses!.theseFavorable.trim().length).toBeGreaterThan(10)
+              expect(imp.theses!.risqueOuCritique.trim().length).toBeGreaterThan(10)
+            }
+          }
+        }
+      }
+    }
+  })
+
+  it('5. Cohérence forte entre classement macroéconomique 2027-2035 et Impact sur le fond des 4 secteurs macro', () => {
+    const cmp = calculerComparaison('median')
+    const macroGlobal = calculerClassement(cmp, 'global', '2027-2035')
+
+    const rangMacroParId = new Map<string, number>()
+    for (const l of macroGlobal.lignes) {
+      if (!l.estReference && l.rang !== null) rangMacroParId.set(l.id, l.rang)
+    }
+    const ordreIds = CANDIDATS.map((c) => c.id)
+    const rangsMacro = ordreIds.map((id) => rangMacroParId.get(id)!)
+
+    // Dans chacun des 4 secteurs macro, corrélation de rang positive avec le classement macroéconomique
+    for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
+      const domFond = calculerClassementDomaine(cmp, catId, 'fond')
+      const rangDomParId = new Map(domFond.lignes.map((l) => [l.id, l.rang]))
+      const rangsDom = ordreIds.map((id) => rangDomParId.get(id)!)
+      const rho = correlationSpearman(rangsMacro, rangsDom)
+      expect(rho).toBeGreaterThan(0.4)
+    }
+
+    // Fin du paradoxe antérieur : 6e en macro (Lisnard) ne figure plus dans le top 2 en Économie (fond)
+    const ecoFond = calculerClassementDomaine(cmp, 'economie', 'fond')
+    const rangLisnardEco = ecoFond.lignes.find((l) => l.id === 'lisnard')!.rang
+    expect(rangMacroParId.get('lisnard')).toBe(6)
+    expect(rangLisnardEco).toBeGreaterThanOrEqual(5)
+  })
+})

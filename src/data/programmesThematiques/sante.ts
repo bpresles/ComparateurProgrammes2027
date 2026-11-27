@@ -48,6 +48,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PROG', 'GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Le réinvestissement humain répond aux fermetures de lits par manque de soignants documentées par la DREES et la HAS.',
+            refs: ['HCAAM_DREES', 'HAS_SANTE'],
+          },
+        ],
       },
       {
         axeId: 'san-5',
@@ -60,6 +70,21 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-SAN-4'],
+            justification: 'Met fin à la course au volume d’actes techniques, mais l’abrogation totale sans part qualité/activité expose aux rigidités pré-2004 (Or, 2014).',
+            theses: {
+              theseFavorable: 'Supprime les distorsions inflationnistes de la T2A qui sous-valorisent les maladies chroniques et la psychiatrie.',
+              risqueOuCritique: 'Une dotation globale pure fige les rentes historiques et réduit les incitations à l’efficience hospitalière (Or, 2014).',
+            },
+            refs: ['OR_2014_T2A', 'HAS_SANTE'],
+          },
+        ],
       },
       {
         axeId: 'san-6',
@@ -71,6 +96,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-1'],
+            justification: 'Soutient les structures pluridisciplinaires et petites urgences, sans objectif quantifié de partage des tâches (IPA/assistants).',
+            refs: ['GLUCK_WIKI', 'LAURANT_COCHRANE_2018'],
+          },
+        ],
       },
       {
         axeId: 'san-7',
@@ -93,6 +129,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond au sous-financement chronique de la psychiatrie et de la santé mentale des jeunes, bien que non chiffré.',
+            refs: ['HAS_SANTE', 'GLUCK_WIKI'],
+          },
+        ],
       },
       {
         axeId: 'san-9',
@@ -170,6 +216,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-SAN-2'],
+            justification: 'Conforme au rapport Evin-Stefanini (2023) et à l’IRDES : évite les retards de prise en charge, risques épidémiologiques et coûts hospitaliers d’urgence.',
+            refs: ['EVIN_STEFANINI_2023', 'IRDES_AME'],
+          },
+        ],
       },
     ],
     lepen: [
@@ -183,6 +240,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-1'],
+            justification: 'La Cour des comptes et l’IRDES montrent que les incitations financières seules (2005–2025) sans régulation ni transfert massif vers les IPA ne résorbent pas les déserts.',
+            refs: ['BEDARFSPLANUNG_DE', 'HCAAM_DREES'],
+          },
+        ],
       },
       {
         axeId: 'san-2',
@@ -227,6 +295,20 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Vise à réduire la bureaucratie sanitaire mais crée un risque de fragmentation territoriale et de perte de coordination épidémique.',
+            theses: {
+              theseFavorable: 'Rapproche les décisions hospitalières des élus locaux et des soignants de terrain.',
+              risqueOuCritique: 'Supprimer la planification régionale sans autorité de substitution claire fragilise l’allocation des lits et la gestion des crises.',
+            },
+            refs: ['RN_THEME_2026', 'HAS_SANTE'],
+          },
+        ],
       },
       {
         axeId: 'san-6',
@@ -316,6 +398,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_CONTRE_BUDGET', 'COUR_COMPTES'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'La cible de −12 Md€ via la fraude sociale et la carte biométrique dépasse très largement les recouvrements estimés par la Cour des comptes.',
+            refs: ['COUR_COMPTES_FRAUDE_2025', 'HCAAM_DREES'],
+          },
+        ],
       },
       {
         axeId: 'san-14',
@@ -339,6 +431,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_CONTRE_BUDGET', 'HCAAM_DREES'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-SAN-2'],
+            justification: 'Le rapport Evin-Stefanini (2023) et le précédent espagnol (2012–2018) établissent que restreindre l’AME accroît les passages coûteux aux urgences et les risques épidémiques.',
+            refs: ['EVIN_STEFANINI_2023', 'IRDES_AME'],
+          },
+        ],
       },
     ],
     lisnard: [
@@ -352,6 +455,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-1'],
+            justification: 'L’exercice en 5e année apporte un léger renfort, mais le refus de toute régulation laisse entière la crise des déserts médicaux à court/moyen terme.',
+            refs: ['BEDARFSPLANUNG_DE', 'HCAAM_DREES'],
+          },
+        ],
       },
       {
         axeId: 'san-2',
@@ -364,6 +478,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond à la démographie médicale à horizon > 2036 (9–11 ans de formation), mais se heurte aux capacités d’encadrement des CHU (Cour des comptes).',
+            refs: ['HCAAM_DREES', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'san-3',
@@ -398,6 +522,20 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE', 'LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'La convergence tarifaire et la baisse bureaucratique ciblent des inefficiences, mais la suppression des ARS expose la planification sanitaire territoriale.',
+            theses: {
+              theseFavorable: 'Simplifie la gouvernance hospitalière et rétablit l’équité tarifaire entre établissements publics et privés.',
+              risqueOuCritique: 'La suppression des ARS sans schéma clair de coordination régionale risque de fragmenter la réponse aux urgences et crises sanitaires.',
+            },
+            refs: ['LISN_ECOLE_BUREAUCRATIE', 'HAS_SANTE'],
+          },
+        ],
       },
       {
         axeId: 'san-6',
@@ -476,6 +614,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond à l’échelle européenne adaptée aux vulnérabilités d’approvisionnement en principes actifs critiques.',
+            refs: ['HAS_SANTE', 'LISN_ECOLE_BUREAUCRATIE'],
+          },
+        ],
       },
       {
         axeId: 'san-13',
@@ -509,6 +657,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-SAN-2'],
+            justification: 'La restriction de l’AME aux urgences contredit les recommandations du rapport Evin-Stefanini (2023) et le précédent espagnol.',
+            refs: ['EVIN_STEFANINI_2023', 'IRDES_AME'],
+          },
+        ],
       },
     ],
     melenchon: [
@@ -522,6 +681,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S5', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-1'],
+            justification: 'Le conventionnement sélectif en zones sur-dotées couplé aux centres de santé s’aligne sur les expériences allemandes (Bedarfsplanung) et la Cour des comptes.',
+            refs: ['BEDARFSPLANUNG_DE', 'HCAAM_DREES'],
+          },
+        ],
       },
       {
         axeId: 'san-2',
@@ -556,6 +726,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S5', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond directement aux capacités hospitalières et urgences, bien que recruter 100 000 soignants bute à court terme sur les capacités des IFSI.',
+            refs: ['HCAAM_DREES', 'LFI_S5'],
+          },
+        ],
       },
       {
         axeId: 'san-5',
@@ -568,6 +748,21 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S5'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-SAN-4'],
+            justification: 'Supprime la course aux actes de la T2A, mais une dotation pure sans indicateurs qualité/activité expose aux rigidités pré-2004 (Or, 2014).',
+            theses: {
+              theseFavorable: 'Revalorise les soins chroniques, la psychiatrie et la prévention hospitalière.',
+              risqueOuCritique: 'L’abrogation intégrale sans part activité risque de réintroduire les rentes de dotation historique (Or, 2014).',
+            },
+            refs: ['OR_2014_T2A', 'HAS_SANTE'],
+          },
+        ],
       },
       {
         axeId: 'san-6',
@@ -591,6 +786,20 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S5', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Selon le HCAAM (2022), le 100 % Sécu réduit fortement les inégalités d’accès et les frais de gestion assurantiels mais exige un transfert fiscal majeur et une régulation des prescriptions.',
+            theses: {
+              theseFavorable: 'Supprime le renoncement aux soins des ménages modestes et économise plusieurs milliards de frais de gestion (HCAAM, 2022).',
+              risqueOuCritique: 'Défi de reclassement des emplois mutualistes et risque de dérive des volumes de soins sans mécanisme de régulation (aléa moral).',
+            },
+            refs: ['HCAAM_2022_GRANDE_SECU', 'LFI_S5'],
+          },
+        ],
       },
       {
         axeId: 'san-8',
@@ -602,6 +811,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S5'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond directement au sous-investissement documenté en psychiatrie publique et santé mentale, ainsi qu’en médecine scolaire/PMI et EHPAD.',
+            refs: ['HAS_SANTE', 'HCAAM_DREES'],
+          },
+        ],
       },
       {
         axeId: 'san-9',
@@ -647,6 +866,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S5', 'LFI_PLANS'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond aux pénuries de molécules critiques et renforce la souveraineté d’hébergement des données de santé.',
+            refs: ['HAS_SANTE', 'LFI_S5'],
+          },
+        ],
       },
       {
         axeId: 'san-13',
@@ -658,6 +887,21 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S5', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d4',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-SAN-3'],
+            justification: 'Supprimer tout jour de carence protège les bas salaires et limite le présentéisme contagieux mais accroît l’absentéisme de courte durée (Pollak, 2017).',
+            theses: {
+              theseFavorable: 'Évite les pertes de salaire régressives et le présentéisme contagieux documentés par la DREES.',
+              risqueOuCritique: 'L’absence de tout délai de carence augmente de 20–25 % la fréquence des arrêts très courts (Pollak, 2017).',
+            },
+            refs: ['POLLAK_2017_CARENCE'],
+          },
+        ],
       },
       {
         axeId: 'san-14',
@@ -680,6 +924,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S5'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-SAN-2'],
+            justification: 'Conforme au consensus sanitaire (rapport Evin-Stefanini, 2023) prévenant les retards de soins et passages évitables aux urgences.',
+            refs: ['EVIN_STEFANINI_2023', 'IRDES_AME'],
+          },
+        ],
       },
     ],
     philippe: [
@@ -694,6 +949,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-1'],
+            justification: 'Levier opérationnel mobilisant rapidement du temps médical en zones sous-dotées, sous réserve d’organisation conventionnelle avec la profession.',
+            refs: ['PHIL_THEME_2026', 'BEDARFSPLANUNG_DE'],
+          },
+        ],
       },
       {
         axeId: 'san-2',
@@ -706,6 +972,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Cible graduée compatible avec les capacités des facultés, mais dont l’effet sur la densité médicale ne jouera qu’après 2033–2035 (DREES).',
+            refs: ['HCAAM_DREES', 'PHIL_THEME_2026'],
+          },
+        ],
       },
       {
         axeId: 'san-3',
@@ -718,6 +994,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 2,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-SAN-1'],
+            justification: 'La méta-analyse Cochrane (Laurant et al., 2018) établit l’efficacité clinique et la satisfaction patient du partage des tâches vers les IPA dès le court/moyen terme.',
+            refs: ['LAURANT_COCHRANE_2018', 'HCAAM_DREES'],
+          },
+        ],
       },
       {
         axeId: 'san-4',
@@ -807,6 +1094,16 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond concrètement à l’exposition des EHPAD aux canicules, sans volet chiffré sur les effectifs ou la psychiatrie.',
+            refs: ['PHIL_THEME_2026'],
+          },
+        ],
       },
       {
         axeId: 'san-12',
@@ -830,6 +1127,21 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026', 'PHIL_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d4',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-SAN-3'],
+            justification: 'Réduit les arrêts très courts (−20 à −25 %), mais pénalise les bas salaires, favorise le présentéisme contagieux et rapporte nettement moins que plusieurs Md€ (Pollak, 2017).',
+            theses: {
+              theseFavorable: 'Freine l’absentéisme de très courte durée et harmonise le régime public/privé.',
+              risqueOuCritique: 'Pollak (2017) montre un gain budgétaire plafonné à quelques centaines de millions d’euros et un effet sanitaire régressif.',
+            },
+            refs: ['POLLAK_2017_CARENCE', 'PHIL_THEME_2026'],
+          },
+        ],
       },
       {
         axeId: 'san-14',
@@ -865,6 +1177,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-1'],
+            justification: 'S’aligne sur les recommandations de la Cour des comptes et la Bedarfsplanung allemande, bien qu’absence d’objectif de formation ou d’IPA.',
+            refs: ['BEDARFSPLANUNG_DE', 'RET_THEME_2026'],
+          },
+        ],
       },
       {
         axeId: 'san-2',
@@ -998,6 +1321,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-SAN-3'],
+            justification: 'Les cibles combinées de −4 Md€ sur les arrêts maladie et −4 Md€ sur la fraude sociale dépassent les gains empiriques observés (DREES, Cour des comptes).',
+            refs: ['POLLAK_2017_CARENCE', 'COUR_COMPTES_FRAUDE_2025'],
+          },
+        ],
       },
       {
         axeId: 'san-14',
@@ -1021,6 +1355,17 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-SAN-2'],
+            justification: 'Contredit le consensus sanitaire du rapport Evin-Stefanini (2023) et le précédent espagnol (P-SAN-2) sur le report vers les urgences hospitalières.',
+            refs: ['EVIN_STEFANINI_2023', 'IRDES_AME'],
+          },
+        ],
       },
     ],
   },

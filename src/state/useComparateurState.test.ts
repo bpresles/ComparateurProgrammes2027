@@ -6,6 +6,7 @@ describe('Synchronisation URL du comparateur', () => {
     const etat = lireUrlComparateur('')
     expect(etat.vue).toBe('programmes')
     expect(etat.scenario).toBe('median')
+    expect(etat.modeEvaluation).toBe('fond')
     expect(etat.anneeTableau).toBe(2032)
     expect(etat.critereClassement).toBe('programme')
     expect(etat.horizonClassement).toBe('2027-2035')
@@ -142,5 +143,21 @@ describe('Synchronisation URL du comparateur', () => {
     const etat = lireUrlComparateur('?vue=mentions-legales')
     expect(etat.vue).toBe('mentions-legales')
     expect(ecrireUrlComparateur(etat)).toBe('vue=mentions-legales')
+  })
+
+  it('lit et sérialise modeEval=forme sans altérer les URLs par défaut en mode fond', () => {
+    const defautProg = lireUrlComparateur('?vue=programmes')
+    expect(defautProg.modeEvaluation).toBe('fond')
+    expect(ecrireUrlComparateur(defautProg)).not.toContain('modeEval')
+
+    const formeProg = lireUrlComparateur('?vue=programmes&categorie=ecologie&modeEval=forme')
+    expect(formeProg.modeEvaluation).toBe('forme')
+    expect(ecrireUrlComparateur(formeProg)).toContain('modeEval=forme')
+
+    const formeClass = lireUrlComparateur('?vue=classement&domaine=sante&modeEval=forme')
+    expect(formeClass.modeEvaluation).toBe('forme')
+    expect(ecrireUrlComparateur(formeClass)).toBe(
+      'vue=classement&scenario=median&domaine=sante&modeEval=forme',
+    )
   })
 })

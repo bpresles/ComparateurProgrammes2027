@@ -15,6 +15,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La loi de programmation pluriannuelle sécurise la visibilité des opérateurs, bien que l’absence d’enveloppe patrimoniale laisse ouvert le mur d’investissement (Cour des comptes, 2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026', 'DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-2',
@@ -37,6 +48,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Maintien du soutien public à la création indépendante, sans mesure chiffrée sur les annexes 8/10.',
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-4',
@@ -70,6 +92,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'Sécurise le premier financeur de la création audiovisuelle indépendante et garantit le pluralisme face à la concentration des médias privés (ARCOM ; Cour des comptes, 2025).',
+            refs: ['COUR_COMPTES_AUDIOVISUEL_2025', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-7',
@@ -81,6 +115,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Protège l’indépendance éditoriale des rédactions et prévient la concentration capitalistique documentée par Julia Cagé.',
+            refs: ['CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-8',
@@ -92,6 +137,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-3'],
+            justification:
+              'Préserve le modèle sectoriel autofinancé du CNC (Benhamou ; ARCOM).',
+            refs: ['LOI_LANG_EVAL', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-9',
@@ -103,6 +160,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-2'],
+            justification:
+              'Privilégie la part collective scolaire (EAC), identifiée par la Cour des comptes (déc. 2024) comme le levier le plus efficace de démocratisation sociale.',
+            refs: ['COUR_COMPTES_PASS_CULTURE_2024'],
+          },
+        ],
       },
       {
         axeId: 'cul-10',
@@ -114,6 +183,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Vise la réduction des inégalités territoriales d’accès culturel documentées par le DEPS.',
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-11',
@@ -125,6 +205,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Application européenne des obligations de transparence et de respect du droit d’auteur sur les données d’entraînement des IA génératives (AI Act / Sénat 2026).',
+            refs: ['IA_DROITS_AUTEUR_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-12',
@@ -136,6 +227,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-3'],
+            justification:
+              'Consolidation des obligations d’investissement SVOD (20 % du CA) contrôlées par l’ARCOM et le CNC (directive SMA).',
+            refs: ['ARCOM_CULTURE', 'LOI_LANG_EVAL'],
+          },
+        ],
       },
       {
         axeId: 'cul-13',
@@ -182,6 +285,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La contraction globale des subventions hors patrimoine accentue l’effet de ciseaux budgétaire signalé par la Cour des comptes (2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-2',
@@ -204,6 +318,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La baisse des subventions locales et centrales fragilise l’économie de projets du spectacle vivant et des festivals (DEPS ; Menger).',
+            refs: ['DEPS_CULTURE', 'MENGER_2005_INTERMITTENTS'],
+          },
+        ],
       },
       {
         axeId: 'cul-4',
@@ -226,6 +351,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'DEPS_CULTURE'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse directe au mur d’investissement patrimonial rural et monumental identifié par la Cour des comptes (juin 2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026', 'DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-6',
@@ -238,6 +374,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'ARCOM_CULTURE'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: -2,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'La privatisation de l’audiovisuel public (~3,8 Md€) supprime le premier financeur de la création documentaire/fiction indépendante et accroît la concentration oligopolistique (Cagé, ARCOM, Cour des comptes 2025).',
+            refs: ['COUR_COMPTES_AUDIOVISUEL_2025', 'CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-7',
@@ -249,6 +397,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Fragilise la diversité des titres de presse d’information générale et politique (Cagé, 2020).',
+            refs: ['CAGE_MEDIAS_2020'],
+          },
+        ],
       },
       {
         axeId: 'cul-8',
@@ -260,6 +419,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-3'],
+            justification:
+              'Préserve le modèle sectoriel autofinancé du CNC, bien que l’absence de service public audiovisuel réduirait le cofinancement des œuvres.',
+            refs: ['LOI_LANG_EVAL', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-9',
@@ -271,6 +442,24 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-CUL-2'],
+            justification:
+              'La remise en cause de la part individuelle du Pass Culture rejoint le diagnostic de la Cour des comptes (2024), sans plan EAC chiffré de remplacement.',
+            theses: {
+              theseFavorable:
+                'Met fin aux effets d’aubaine documentés du crédit individuel pour recentrer la transmission sur le temps scolaire (Cour des comptes, déc. 2024).',
+              risqueOuCritique:
+                'Sans réaffectation budgétaire garantie vers la part collective (EAC), la coupe du Pass Culture risque de réduire les sorties culturelles des élèves défavorisés.',
+            },
+            refs: ['COUR_COMPTES_PASS_CULTURE_2024', 'DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-10',
@@ -350,6 +539,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La contraction des crédits centraux sans plan patrimonial dédié laisse ouvert le financement des grands chantiers nationaux (Cour des comptes, 2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-2',
@@ -372,6 +572,23 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Privilégie le mécénat privé et la liberté artistique, mais n’apporte pas de réponse aux fragilités structurelles du travail intermittent ou de l’IA.',
+            theses: {
+              theseFavorable:
+                'Diversifie les sources de financement culturel via le mécénat d’entreprise et libère la programmation de critères administratifs.',
+              risqueOuCritique:
+                'Le mécénat se concentre sur les grandes institutions et le patrimoine prestigieux, laissant la création expérimentale et les arts vivants vulnérables (DEPS ; Menger).',
+            },
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-4',
@@ -394,6 +611,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Mobilisation locale et mécénat en faveur de l’entretien patrimonial, sans enveloppe nationale chiffrée face au mur de la Cour des comptes (2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-6',
@@ -406,6 +634,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'La cession de France 2 fragilise le pluralisme médiatique face aux groupes privés et réduit l’obligation de financement de la création audiovisuelle française (Cagé ; ARCOM ; Cour des comptes 2025).',
+            refs: ['COUR_COMPTES_AUDIOVISUEL_2025', 'CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-7',
@@ -450,6 +690,23 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'La décentralisation culturelle sans péréquation nationale ni réforme EAC risque d’accroître les écarts entre communes fiscalement aisées et communes rurales pauvres (DEPS).',
+            theses: {
+              theseFavorable:
+                'Adapte l’offre culturelle aux réalités locales grâce à la liberté d’action des maires.',
+              risqueOuCritique:
+                'Sans péréquation ni action scolaire nationale (P-CUL-2), les communes disposant de moindres ressources fiscales risquent un retrait de l’offre culturelle (DEPS).',
+            },
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-11',
@@ -519,6 +776,23 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Répond à l’érosion des crédits culturels et au mur d’investissement (Cour des comptes, 2026), mais l’objectif de 1 % du PIB (~30 Md€) manque d’un calendrier de montée en charge.',
+            theses: {
+              theseFavorable:
+                'Lève durablement l’effet de ciseaux budgétaire entre entretien patrimonial et soutien à la création vivante (Cour des comptes, 2026).',
+              risqueOuCritique:
+                'Tripler le budget ministériel vers 1 % du PIB représente un saut budgétaire très élevé dont le calendrier d’exécution reste peu détaillé.',
+            },
+            refs: ['COUR_COMPTES_PATRIMOINE_2026', 'DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-2',
@@ -541,6 +815,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Conventions pluriannuelles stabilisant les marges des compagnies, festivals et lieux indépendants (DEPS).',
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-4',
@@ -552,6 +837,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification:
+              'Préserve les annexes 8 et 10, mécanisme indispensable de mutualisation d’une économie de projets intermittents (Menger, 2005–2011).',
+            refs: ['MENGER_2005_INTERMITTENTS'],
+          },
+        ],
       },
       {
         axeId: 'cul-5',
@@ -563,6 +859,23 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Plan public d’entretien patrimonial face au mur de la Cour des comptes, mais l’abrogation du mécénat fiscal d’entreprise prive les grands monuments d’un cofinancement privé.',
+            theses: {
+              theseFavorable:
+                'Oriente directement la dépense vers le patrimoine rural et les urgences de restauration plutôt que vers les niches fiscales peu pilotées.',
+              risqueOuCritique:
+                'Supprimer les incitations au mécénat exige de compenser intégralement sur le budget de l’État les apports privés aux musées et monuments.',
+            },
+            refs: ['COUR_COMPTES_PATRIMOINE_2026', 'DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-6',
@@ -575,6 +888,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'Rétablit une ressource affectée et pluriannuelle pour sortir de l’impasse financière post-2022 et renforcer l’indépendance éditoriale (Cour des comptes, 2025 ; ARCOM).',
+            refs: ['COUR_COMPTES_AUDIOVISUEL_2025', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-7',
@@ -586,6 +911,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-3'],
+            justification:
+              'Défense explicite de la loi Lang (prix unique du livre) préservant le maillage des librairies indépendantes et conditionnement des aides presse au pluralisme (Cagé, Benhamou).',
+            refs: ['LOI_LANG_EVAL', 'CAGE_MEDIAS_2020'],
+          },
+        ],
       },
       {
         axeId: 'cul-8',
@@ -597,6 +934,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-3'],
+            justification:
+              'Sécurise les taxes affectées du CNC finançant la diversité cinématographique sans peser sur le budget général (Benhamou ; ARCOM).',
+            refs: ['LOI_LANG_EVAL', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-9',
@@ -609,6 +958,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 2,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-2'],
+            justification:
+              'Directement aligné sur la recommandation centrale de la Cour des comptes (déc. 2024) : supprimer les effets d’aubaine du crédit individuel au profit de l’EAC collective à l’école.',
+            refs: ['COUR_COMPTES_PASS_CULTURE_2024', 'DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-10',
@@ -620,6 +981,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Soutien aux acteurs d’éducation populaire et équipements ruraux réduisant les écarts territoriaux d’accès (DEPS).',
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-11',
@@ -631,6 +1003,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Converge avec la proposition de loi sénatoriale d’avril 2026 instaurant transparence et rémunération des créateurs face à l’entraînement des IA.',
+            refs: ['IA_DROITS_AUTEUR_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-12',
@@ -642,6 +1025,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-CUL-3'],
+            justification:
+              'Consolidation des obligations d’investissement et quotas de diffusion des plateformes SVOD (directive SMA / ARCOM).',
+            refs: ['ARCOM_CULTURE', 'LOI_LANG_EVAL'],
+          },
+        ],
       },
       {
         axeId: 'cul-13',
@@ -664,6 +1059,23 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'L’élargissement des horaires de bibliothèques démocratise l’accès, mais la gratuité totale des musées nationaux supprime des recettes touristiques internationales.',
+            theses: {
+              theseFavorable:
+                'Supprime la barrière financière d’entrée et élargit les horaires d’ouverture des bibliothèques de proximité (DEPS).',
+              risqueOuCritique:
+                'Une majorité des visiteurs payants des grands musées nationaux étant des touristes étrangers, la gratuité universelle réduit des recettes propres sans ciblage social.',
+            },
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-15',
@@ -688,6 +1100,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026', 'PHIL_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La participation à la maîtrise budgétaire sans programmation pluriannuelle d’investissement patrimonial laisse s’accumuler le mur d’entretien documenté par la Cour des comptes (2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-2',
@@ -787,6 +1210,23 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Renvoi territorial sans réforme du Pass Culture ni dotation de péréquation pour corriger les inégalités sociales et géographiques d’accès (DEPS).',
+            theses: {
+              theseFavorable:
+                'Clarifie le pilotage de proximité entre communes et intercommunalités pour les équipements culturels.',
+              risqueOuCritique:
+                'En l’absence de stratégie nationale sur l’EAC et la péréquation territoriale, la décentralisation peut creuser les disparités entre territoires (DEPS).',
+            },
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-11',
@@ -855,6 +1295,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Les économies budgétaires sur les opérateurs culturels sans programmation dédiée au patrimoine aggravent l’effet de ciseaux entre chantiers immobiliers et création (Cour des comptes, 2026).',
+            refs: ['COUR_COMPTES_PATRIMOINE_2026'],
+          },
+        ],
       },
       {
         axeId: 'cul-2',
@@ -910,6 +1361,18 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'Préserve l’existence d’un secteur public en holding mais la baisse de ses moyens accentue les contraintes financières post-suppression de la redevance (Cour des comptes, 2025 ; ARCOM).',
+            refs: ['COUR_COMPTES_AUDIOVISUEL_2025', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-7',
@@ -943,6 +1406,17 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'cul-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Renforce la transmission culturelle universelle dans le temps scolaire, sans réforme chiffrée du Pass Culture.',
+            refs: ['DEPS_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'cul-10',

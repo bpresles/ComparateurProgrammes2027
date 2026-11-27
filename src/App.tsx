@@ -47,6 +47,8 @@ export default function App() {
             onChangerCritere={etat.setCritereClassement}
             horizon={etat.horizonClassement}
             onChangerHorizon={etat.setHorizonClassement}
+            modeEvaluation={etat.modeEvaluation}
+            onChangerModeEvaluation={etat.setModeEvaluation}
             onOuvrirFiche={etat.setCandidatFicheId}
             onVoirComparateur={() => etat.setVue('comparateur')}
             onVoirDomaineProgrammes={(catId) => {
@@ -62,6 +64,8 @@ export default function App() {
             comparaison={etat.comparaison}
             categorie={etat.categorieProgramme}
             onChangerCategorie={etat.setCategorieProgramme}
+            modeEvaluation={etat.modeEvaluation}
+            onChangerModeEvaluation={etat.setModeEvaluation}
             candidatsCompares={etat.candidatsCompares}
             onBasculerCandidat={etat.basculerCandidatCompare}
             onRemplacerCandidat={etat.remplacerCandidatCompare}

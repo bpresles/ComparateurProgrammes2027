@@ -26,6 +26,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-1'],
+            justification:
+              'Améliore la représentativité et la culture de coalition selon Lijphart (2012), bien que l’absence de mécanisme stabilisateur type motion de censure constructive soit à combler.',
+            refs: ['LIJPHART_2012', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-3',
@@ -37,6 +49,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Encadrement direct du 49.3 et restauration des prérogatives législatives en cohérence avec les critères de la Commission de Venise.',
+            refs: ['VENISE_CC', 'LIJPHART_2012'],
+          },
+        ],
       },
       {
         axeId: 'dem-4',
@@ -59,6 +82,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Va dans le sens d’un rééquilibrage État-collectivités recommandé par le rapport Woerth (2024), sans réforme fiscale locale chiffrée.',
+            refs: ['RAPPORT_WOERTH_2024'],
+          },
+        ],
       },
       {
         axeId: 'dem-6',
@@ -115,6 +149,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification:
+              'Alignement plein sur la liste des critères de l’État de droit de la Commission de Venise (indépendance judiciaire et cours constitutionnelles) et réponse au déficit CEPEJ.',
+            refs: ['VENISE_CC', 'CEPEJ_JUSTICE_2024'],
+          },
+        ],
       },
       {
         axeId: 'dem-11',
@@ -137,6 +182,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse directe aux risques liés à la concentration capitalistique des médias documentés par Julia Cagé (2020) et l’ARCOM.',
+            refs: ['CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'dem-13',
@@ -149,6 +205,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Mobilisation structurée du DSA et de la régulation algorithmique contre les ingérences informationnelles étrangères.',
+            refs: ['CAGE_MEDIAS_2020', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-14',
@@ -171,6 +238,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Respect plein des traités européens et de la sécurité juridique UE, malgré la contrainte d’unanimité pour modifier les règles de vote.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
     ],
     lepen: [
@@ -196,6 +274,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-1'],
+            justification:
+              'Corrige la distorsion majoritaire (Lijphart, 2012), avec une prime majoritaire éventuelle modérant la proportionnalité pure et sans suppression du 49.3.',
+            theses: {
+              theseFavorable:
+                'Améliore la représentativité parlementaire des courants politiques et le sentiment de prise en compte des électeurs.',
+              risqueOuCritique:
+                'Sans culture de coalition ni réforme du 49.3, l’équilibre entre représentativité et gouvernabilité dépend du seuil de la prime majoritaire (P-DEM-1).',
+            },
+            refs: ['LIJPHART_2012'],
+          },
+        ],
       },
       {
         axeId: 'dem-3',
@@ -218,6 +314,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_THEME_2026', 'RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-2'],
+            justification:
+              'L’usage de l’article 11 pour réviser la Constitution contourne la procédure de l’article 89, fragilisant les garanties de contrôle constitutionnel.',
+            theses: {
+              theseFavorable:
+                'La démocratie semi-directe rapproche les choix institutionnels et budgétaires des préférences de l’électeur médian (Feld & Matsusaka, 2003).',
+              risqueOuCritique:
+                'Selon la Commission de Venise (P-DEM-2), le référendum plébiscitaire exécutif contournant l’art. 89 et sans délibération pluraliste longue affaiblit les garde-fous de l’État de droit.',
+            },
+            refs: ['FELD_MATSUSAKA_2003', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-5',
@@ -230,6 +344,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-4'],
+            justification:
+              'Les −18,4 Md€ demandés aux collectivités sans restitution d’autonomie fiscale compriment directement l’investissement public local (~70 % de l’investissement civil) selon le rapport Woerth et la Cour des comptes.',
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-6',
@@ -253,6 +379,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_CONTRE_BUDGET', 'RN_THEME_2026', 'VENISE_CC'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEM-3'],
+            justification:
+              'Entre en contradiction directe avec les engagements constitutionnels d’égalité et le droit européen/CEDH relevés par la Commission de Venise.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-8',
@@ -275,6 +413,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Répond aux critiques de la Cour des comptes et du Sénat sur l’externalisation coûteuse des missions publiques de conseil.',
+            refs: ['COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-10',
@@ -286,6 +435,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_PROG', 'VENISE_CC'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La hausse des moyens judiciaires répond au sous-dimensionnement mesuré par la CEPEJ (juges et délais), mais reste liée au conflit de normes avec l’UE.',
+            refs: ['CEPEJ_JUSTICE_2024', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-11',
@@ -308,6 +468,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'ARCOM_CULTURE'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'La privatisation de l’audiovisuel public affaiblit les garanties de pluralisme face à la concentration des groupes privés et accentue la polarisation (Cagé, 2020 ; ARCOM).',
+            refs: ['CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'dem-13',
@@ -341,6 +513,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_CONTRE_BUDGET', 'RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEM-3'],
+            justification:
+              'La remise en cause unilatérale de la primauté du droit de l’UE expose à des procédures d’infraction et gels de fonds européens selon la Commission de Venise.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
     ],
     lisnard: [
@@ -377,6 +561,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Études d’impact contraignantes améliorant la qualité législative et la prévisibilité du droit (critères de la Commission de Venise).',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-4',
@@ -400,6 +595,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: 2,
+            horizon: 'long-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification:
+              'Répond directement au diagnostic d’hyper-centralisation fiscale du rapport Woerth (2024) et de la Cour des comptes via autonomie fiscale et clarification des compétences.',
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-6',
@@ -412,6 +618,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'La rationalisation des doublons administratifs rejoint le rapport Woerth, mais −300 000 postes et la suppression des agences de contrôle (ARS) comportent un risque de perte d’expertise technique.',
+            theses: {
+              theseFavorable:
+                'Supprime les doublons État-collectivités et libère des ressources tout en clarifiant les responsabilités d’élus (rapport Woerth, 2024).',
+              risqueOuCritique:
+                'Des suppressions massives et rapides d’agences indépendantes (dont sanitaires) peuvent dégrader les capacités d’expertise, de contrôle et de veille (Cour des comptes).',
+            },
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-7',
@@ -424,6 +647,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG', 'LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-4'],
+            justification:
+              'Constitutionnaliser l’interdiction stricte du déficit réduit les marges démocratiques face aux chocs, à l’instar du frein à la dette allemand révisé en 2025.',
+            theses: {
+              theseFavorable:
+                'Ancre la soutenabilité intergénérationnelle des finances publiques et la responsabilité devant le Parlement.',
+              risqueOuCritique:
+                'L’expérience allemande (P-DEM-4) montre qu’une règle constitutionnelle rigide bride l’investissement public face aux crises et conduit à des contournements ou révisions d’urgence.',
+            },
+            refs: ['VENISE_CC', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-8',
@@ -446,6 +687,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Améliore la transparence budgétaire et limite le recours aux prestataires privés de conseil (Cour des comptes).',
+            refs: ['COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-10',
@@ -458,6 +710,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Moyens budgétaires conséquents ciblant le déficit de magistrats et les délais de jugement pointés par la CEPEJ.',
+            refs: ['CEPEJ_JUSTICE_2024', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-11',
@@ -480,6 +743,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'La cession de chaînes publiques accentue le poids de groupes privés concentrés et fragilise le pluralisme informationnel (Cagé, 2020 ; ARCOM).',
+            refs: ['CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'dem-13',
@@ -513,6 +788,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEM-3'],
+            justification:
+              'La primauté unilatérale sur le droit de l’Union européenne expose à des contentieux juridictionnels et des sanctions financières UE (Commission de Venise).',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
     ],
     melenchon: [
@@ -527,6 +814,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-1'],
+            justification:
+              'Basculer vers un régime parlementaire corrigerait la verticalité présidentielle (Lijphart, 2012), au prix d’une période constituante politiquement incertaine.',
+            theses: {
+              theseFavorable:
+                'Les démocraties parlementaires consensuelles produisent une meilleure représentation et davantage de satisfaction démocratique (Lijphart, 2012).',
+              risqueOuCritique:
+                'Une Assemblée constituante suivie d’une proportionnelle intégrale sans mécanisme de censure constructive peut générer une instabilité gouvernementale prolongée (P-DEM-1).',
+            },
+            refs: ['LIJPHART_2012', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-2',
@@ -539,6 +844,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-1'],
+            justification:
+              'Maximise la représentativité parlementaire (Lijphart, 2012), bien que l’absence de seuil explicite ou de motion constructive expose au morcellement.',
+            refs: ['LIJPHART_2012'],
+          },
+        ],
       },
       {
         axeId: 'dem-3',
@@ -551,6 +868,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Répond directement aux réserves formulées par la Commission de Venise sur le contournement du Parlement par l’article 49.3 et les ordonnances.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-4',
@@ -563,6 +891,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-2'],
+            justification:
+              'Élargit la participation citoyenne directe (Feld & Matsusaka, 2003), mais le volet révocatoire/constituant sans cadre fédéral ni garde-fous lents expose à la polarisation.',
+            theses: {
+              theseFavorable:
+                'La démocratie semi-directe rapproche les décisions des préférences citoyennes et renforce la redevabilité entre deux élections (Feld & Matsusaka, 2003).',
+              risqueOuCritique:
+                'L’extension au RIC révocatoire et constituant sans les délais de délibération et contre-pouvoirs suisses (P-DEM-2) peut fragiliser les droits des minorités et la stabilité (Commission de Venise).',
+            },
+            refs: ['FELD_MATSUSAKA_2003', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-5',
@@ -574,6 +920,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'L’indexation des dotations et la péréquation territoriale sécurisent la capacité d’investissement local face à l’érosion réelle des ressources (Woerth, 2024 ; Cour des comptes).',
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-6',
@@ -586,6 +943,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse chiffrée au sentiment d’éloignement des services publics en zones rurales et périurbaines (Cour des comptes).',
+            refs: ['COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-7',
@@ -619,6 +987,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Renforcement combiné du contrôle HATVP, des moyens anticorruption et arrêt de l’externalisation aux cabinets de conseil (Cour des comptes).',
+            refs: ['COUR_COMPTES', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-10',
@@ -630,6 +1009,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification:
+              'Répond directement aux recommandations constantes de la Commission de Venise sur le détachement du parquet vis-à-vis de l’exécutif et la composition du Conseil constitutionnel.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-11',
@@ -653,6 +1043,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Loi structurelle contre les conflits d’intérêts entre commande publique et propriété médiatique, cohérente avec Julia Cagé (2020).',
+            refs: ['CAGE_MEDIAS_2020'],
+          },
+        ],
       },
       {
         axeId: 'dem-13',
@@ -664,6 +1065,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Renforce la transparence algorithmique et le contrôle des financements étrangers, sans instrument chiffré dédié.',
+            refs: ['CAGE_MEDIAS_2020'],
+          },
+        ],
       },
       {
         axeId: 'dem-14',
@@ -686,6 +1098,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEM-3'],
+            justification:
+              'La désobéissance unilatérale aux traités et directives UE expose à des procédures d’infraction CJUE et au gel potentiel de fonds européens (Commission de Venise).',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
     ],
     philippe: [
@@ -710,6 +1134,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-1'],
+            justification:
+              'Privilégie la clarté majoritaire mais ne répond pas à la sous-représentation ni au blocage tripartite documenté depuis 2022.',
+            theses: {
+              theseFavorable:
+                'Le scrutin majoritaire limite la fragmentation partisane et facilite l’identification d’une responsabilité gouvernementale.',
+              risqueOuCritique:
+                'Selon Lijphart (2012), le scrutin majoritaire face à une société pluraliste amplifie les distorsions de sièges et la défiance démocratique.',
+            },
+            refs: ['LIJPHART_2012'],
+          },
+        ],
       },
       {
         axeId: 'dem-3',
@@ -721,6 +1163,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Maintient le 49.3 pour assurer l’adoption budgétaire en cas de blocage, sans lever les critiques de la Commission de Venise sur le contournement parlementaire.',
+            theses: {
+              theseFavorable:
+                'Garantit la continuité de l’État et le vote des budgets dans un Parlement sans majorité absolue.',
+              risqueOuCritique:
+                'La Commission de Venise relève que l’usage répété du 49.3 affaiblit le contrôle parlementaire et la légitimité de la loi.',
+            },
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-4',
@@ -745,6 +1204,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Clarification des compétences (chef de file unique) et autonomie financière locale directement alignées sur le rapport Woerth (2024).',
+            refs: ['RAPPORT_WOERTH_2024'],
+          },
+        ],
       },
       {
         axeId: 'dem-6',
@@ -757,6 +1227,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_PROG', 'PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Vise la maîtrise budgétaire et la baisse des doublons administratifs, mais expose les services territoriaux d’État à des tensions d’exécution sans numérisation complète préalable.',
+            theses: {
+              theseFavorable:
+                'Dégage des marges budgétaires durables (15 Md€/an) en s’appuyant sur la réorganisation et les départs naturels à la retraite (Woerth, 2024).',
+              risqueOuCritique:
+                'Selon la Cour des comptes, les non-remplacements uniformes risquent d’accentuer les tensions d’accessibilité dans les services publics territoriaux.',
+            },
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-7',
@@ -769,6 +1256,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-4'],
+            justification:
+              'La constitutionnalisation d’une règle budgétaire rigide présente un risque pro-cyclique sur l’investissement public documenté en Allemagne (2009–2025).',
+            theses: {
+              theseFavorable:
+                'Protège l’équilibre intergénérationnel des comptes en plaçant la trajectoire budgétaire au-dessus des cycles électoraux.',
+              risqueOuCritique:
+                'Le frein à l’endettement allemand (P-DEM-4) a comprimé les investissements d’infrastructure et contraint à une révision constitutionnelle d’urgence en 2025.',
+            },
+            refs: ['COUR_COMPTES', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-8',
@@ -803,6 +1308,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Moyens budgétaires dédiés répondant au déficit de magistrats (CEPEJ) dans le plein respect de l’État de droit (Commission de Venise).',
+            refs: ['CEPEJ_JUSTICE_2024', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-11',
@@ -858,6 +1374,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-3'],
+            justification:
+              'Respect plein de la primauté du droit de l’Union européenne et des engagements CEDH préservant la sécurité juridique (Commission de Venise).',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
     ],
     retailleau: [
@@ -882,6 +1410,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-1'],
+            justification:
+              'Privilégie la stabilité majoritaire sans corriger les biais de représentativité ni la polarisation parlementaire.',
+            theses: {
+              theseFavorable:
+                'Le scrutin majoritaire favorise l’émergence de majorités gouvernementales cohérentes et responsables devant l’électeur.',
+              risqueOuCritique:
+                'Dans un paysage fragmenté, le scrutin majoritaire accentue les disproportions en sièges et le déficit de représentation (Lijphart, 2012).',
+            },
+            refs: ['LIJPHART_2012'],
+          },
+        ],
       },
       {
         axeId: 'dem-3',
@@ -905,6 +1451,24 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEM-2'],
+            justification:
+              'L’extension référendaire sur les questions migratoires/sociétales accroît la démocratie directe mais expose au risque de contournement des garanties de droits fondamentaux.',
+            theses: {
+              theseFavorable:
+                'Permet de débloquer par le vote populaire les sujets sociétaux ou régaliens bloqués au Parlement (Feld & Matsusaka, 2003).',
+              risqueOuCritique:
+                'La Commission de Venise (P-DEM-2) souligne que des référendums majoritaires touchant aux libertés fondamentales sans contrôle juridictionnel préalable fragilisent l’État de droit.',
+            },
+            refs: ['FELD_MATSUSAKA_2003', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-5',
@@ -916,6 +1480,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-4'],
+            justification:
+              'Tension directe entre le soutien affiché aux maires et la ponction de 10 Md€/an sur les collectivités, qui pèse sur l’investissement public local (Woerth, 2024 ; Cour des comptes).',
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'dem-6',
@@ -928,6 +1504,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_PROG', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Une réduction de 400 000 postes et −96 Md€ en un quinquennat dépasse largement les gains d’efficience documentés par la Cour des comptes et fragilise les services territoriaux.',
+            refs: ['COUR_COMPTES', 'RAPPORT_WOERTH_2024'],
+          },
+        ],
       },
       {
         axeId: 'dem-7',
@@ -974,6 +1561,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_PROG', 'RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Hausse budgétaire pour la justice répondant au manque de moyens CEPEJ, partiellement contrebalancée par la mise en cause du contrôle juridictionnel.',
+            refs: ['CEPEJ_JUSTICE_2024', 'VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-11',
@@ -996,6 +1594,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-CUL-1'],
+            justification:
+              'La contraction budgétaire de l’audiovisuel public sans dispositif contre la concentration des médias privés fragilise le pluralisme éditorial (Cagé, 2020 ; ARCOM).',
+            refs: ['CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+          },
+        ],
       },
       {
         axeId: 'dem-13',
@@ -1007,6 +1617,17 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d4',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Renforce la protection opérationnelle contre les menaces hybrides et ingérences étrangères numériques.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
       {
         axeId: 'dem-14',
@@ -1029,6 +1650,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEM-3'],
+            justification:
+              'La clause de sauvegarde nationale face aux arrêts européens/CEDH et la reprise en main des autorités indépendantes créent un risque de contentieux UE/CEDH selon la Commission de Venise.',
+            refs: ['VENISE_CC'],
+          },
+        ],
       },
     ],
   },

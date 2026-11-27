@@ -48,6 +48,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-2'],
+            justification:
+              'Maintien de l’ancrage et de l’interopérabilité OTAN tout en développant les capacités autonomes européennes (IRSEM ; SIPRI).',
+            refs: ['OTAN_1966_2009_IRSEM', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-5',
@@ -60,6 +72,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['GLUCK_LIVRETS', 'GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-3'],
+            justification:
+              'Réponse directe à la fragmentation des achats européens (~170 systèmes d’armes vs ~30 aux États-Unis selon SIPRI), sous contrainte d’unanimité au Conseil européen.',
+            refs: ['SIPRI_IISS_2025', 'LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-6',
@@ -72,6 +96,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS', 'GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Alignement avec la dissuasion conventionnelle européenne face à la guerre de haute intensité en Europe (LPM 2024–2030 ; IISS).',
+            refs: ['LPM_2030', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-7',
@@ -83,6 +118,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-3'],
+            justification:
+              'Commandes groupées pluriannuelles levant le manque de visibilité industrielle sur les cadences de munitions pointé par le Sénat et la Cour des comptes.',
+            refs: ['SENAT_DEFENSE_2026', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-8',
@@ -127,6 +174,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Cible les manques capacitaires critiques en défense sol-air et drones tactiques identifiés dans l’actualisation LPM 2026.',
+            refs: ['LPM_2030', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-12',
@@ -138,6 +196,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse aux menaces hybrides sur les infrastructures critiques et systèmes d’information.',
+            refs: ['SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-13',
@@ -149,6 +218,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Consolidation des constellations de connectivité et d’observation européennes réduisant la vulnérabilité stratégique.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-14',
@@ -185,6 +265,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'RN_THEME_2026', 'LPM_2030'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Sanctuarisation budgétaire inscrite dans l’enveloppe régalienne de +11 Md€/an préservant la trajectoire LPM face à l’inflation des armements.',
+            refs: ['LPM_2030', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-2',
@@ -218,6 +309,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEF-2'],
+            justification:
+              'Le retrait du commandement intégré réduit l’influence française sur les normes d’interopérabilité et la planification alliée sans générer d’économies budgétaires (IRSEM).',
+            refs: ['OTAN_1966_2009_IRSEM', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-5',
@@ -240,6 +343,23 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Position plus restrictive sur les armements de longue portée pouvant créer une divergence stratégique avec les alliés d’Europe du Nord et de l’Est.',
+            theses: {
+              theseFavorable:
+                'Maîtrise le risque d’escalade militaire directe tout en maintenant un soutien défensif et humanitaire.',
+              risqueOuCritique:
+                'Des restrictions d’usage asymétriques réduisent l’efficacité dissuasive de l’aide militaire et isolent la France vis-à-vis de ses partenaires européens (IRSEM ; IISS).',
+            },
+            refs: ['SIPRI_IISS_2025', 'OTAN_1966_2009_IRSEM'],
+          },
+        ],
       },
       {
         axeId: 'def-7',
@@ -251,6 +371,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'LPM_2030'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La mobilisation de l’épargne vers la BITD répond aux difficultés de financement des PME de défense (Sénat, 2026).',
+            refs: ['SENAT_DEFENSE_2026', 'LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-8',
@@ -262,6 +393,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Traite l’enjeu de fidélisation des militaires d’active identifié dans le suivi de la LPM, sans cible chiffrée de réserve au-delà de l’existant.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-9',
@@ -284,6 +426,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'LPM_2030'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Priorité explicite à la Marine nationale, à la ZEE ultramarine et au théâtre Indopacifique cohérente avec les besoins capacitaires LPM.',
+            refs: ['LPM_2030', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-11',
@@ -295,6 +448,24 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEF-3'],
+            justification:
+              'La sortie des coopérations structurantes (SCAF/MGCS) évite les frictions de partage industriel mais expose à un mur budgétaire en développement 100 % national.',
+            theses: {
+              theseFavorable:
+                'Met fin aux retards et conflits de maîtrise d’œuvre (juste retour) des programmes binationaux complexes (P-DEF-3).',
+              risqueOuCritique:
+                'Développer seul un avion de 6e génération et un char lourd exige un effort de R&D très supérieur au budget national LPM (SIPRI ; Sénat).',
+            },
+            refs: ['SIPRI_IISS_2025', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-12',
@@ -306,6 +477,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Soutien au renseignement et à la cyberprotection des infrastructures critiques, sans cible d’effectifs ou budgétaire isolée.',
+            refs: ['SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-13',
@@ -353,6 +535,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Enveloppe régalienne financée de +12 Md€/an soutenant l’effort d’équipement et la souveraineté budgétaire des armées.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-2',
@@ -375,6 +568,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Confirmation de la modernisation autonome des composantes de dissuasion (SNLE 3G / ASN4G).',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-4',
@@ -386,6 +590,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-2'],
+            justification:
+              'Préserve l’interopérabilité et l’influence au sein du commandement de l’OTAN (IRSEM).',
+            refs: ['OTAN_1966_2009_IRSEM'],
+          },
+        ],
       },
       {
         axeId: 'def-5',
@@ -397,6 +613,24 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEF-3'],
+            justification:
+              'Privilégie la souveraineté décisionnelle et le bilatéral mais renonce aux effets d’échelle des achats groupés européens.',
+            theses: {
+              theseFavorable:
+                'Évite les blocages politiques et pertes de compétences industrielles des structures supranationales lourdes.',
+              risqueOuCritique:
+                'Sans financement ni commandes groupées européennes, la fragmentation des séries (~170 systèmes d’armes en Europe) renchérit le coût unitaire de la BITD (SIPRI).',
+            },
+            refs: ['SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-6',
@@ -520,6 +754,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Le refus d’aligner la trajectoire budgétaire face à l’inflation des coûts d’armement et aux tensions sur les stocks de munitions fragilise la LPM (Cour des comptes ; SIPRI).',
+            refs: ['LPM_2030', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-2',
@@ -554,6 +799,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: -2,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEF-2'],
+            justification:
+              'Dans une Europe élargie (Suède, Finlande) en contexte post-2022, le retrait complet de l’OTAN entraîne une perte d’interopérabilité, d’accès au renseignement et un isolement diplomatique majeur (IRSEM).',
+            refs: ['OTAN_1966_2009_IRSEM', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-5',
@@ -565,6 +822,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-3'],
+            justification:
+              'L’opposition simultanée au réarmement européen et à l’OTAN prive la BITD et la sécurité territoriale des mutualisations européennes face aux menaces de haute intensité (SIPRI).',
+            refs: ['SIPRI_IISS_2025', 'OTAN_1966_2009_IRSEM'],
+          },
+        ],
       },
       {
         axeId: 'def-6',
@@ -588,6 +857,23 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027', 'LFI_PLANS'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'La sortie des composants ITAR renforce l’indépendance technologique à long terme, mais une nationalisation unilatérale comporte des tensions juridiques et industrielles.',
+            theses: {
+              theseFavorable:
+                'L’émancipation des règles ITAR protège l’autonomie d’exportation et d’emploi des vecteurs stratégiques et lanceurs européens (Sénat).',
+              risqueOuCritique:
+                'La nationalisation unilatérale d’une coentreprise franco-allemande (ArianeGroup) créerait un risque de rupture industrielle et de surcoût budgétaire.',
+            },
+            refs: ['SENAT_DEFENSE_2026', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-8',
@@ -611,6 +897,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d3',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEF-1'],
+            justification:
+              'Selon la Cour des comptes (2024) et Keller et al. (2009), un service universel obligatoire (~800 000 jeunes/an) engendre un coût budgétaire et macroéconomique massif pour des capacités militaires non renforcées.',
+            refs: ['COUR_COMPTES_SNU_2024', 'KELLER_2009_DRAFT'],
+          },
+        ],
       },
       {
         axeId: 'def-10',
@@ -622,6 +920,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_PLANS', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Renforcement ciblé de la protection des câbles sous-marins et des ZEE ultramarines (LPM 2024–2030).',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-11',
@@ -644,6 +953,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réduit les dépendances logicielles extra-européennes sur les systèmes critiques de défense et d’État.',
+            refs: ['SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-13',
@@ -655,6 +975,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_PLANS', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Investissements dans le maintien d’une capacité souveraine de lancement spatial (Sénat ; LPM).',
+            refs: ['SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-14',
@@ -691,6 +1022,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'LPM_2030'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Apport régalien financé (+3 Md€/an) consolidant la LPM malgré le redressement global des comptes.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-2',
@@ -703,6 +1045,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Traite directement la vulnérabilité sur la profondeur des stocks et l’épaisseur des forces de haute intensité relevée par le Sénat et la LPM.',
+            refs: ['LPM_2030', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-3',
@@ -725,6 +1078,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-2'],
+            justification:
+              'Combine interopérabilité atlantique et montée en puissance du pilier conventionnel européen (IRSEM ; SIPRI).',
+            refs: ['OTAN_1966_2009_IRSEM', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-5',
@@ -736,6 +1101,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-3'],
+            justification:
+              'Appuie la consolidation industrielle et les commandes coordonnées européennes pour réduire la fragmentation des matériels (SIPRI).',
+            refs: ['SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-6',
@@ -747,6 +1124,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Continuité stratégique avec la coalition européenne de soutien à l’Ukraine (IISS ; LPM).',
+            refs: ['SIPRI_IISS_2025', 'LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-7',
@@ -758,6 +1146,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse directe à l’un des principaux points noirs capacitaires identifiés par la Cour des comptes et le Sénat sur les munitions.',
+            refs: ['SENAT_DEFENSE_2026', 'LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-8',
@@ -770,6 +1169,24 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d3',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEF-1'],
+            justification:
+              'Cible ambitieuse répondant au déficit de masse humaine, mais exposée à de fortes contraintes d’encadrement et d’équipement (45 000 → 250 000 en 5 ans).',
+            theses: {
+              theseFavorable:
+                'Accroît fortement la résilience territoriale et la capacité de renforcement des armées sans alourdir la masse salariale permanente.',
+              risqueOuCritique:
+                'La LPM peine déjà à atteindre 80 000 réservistes ; quintupler les effectifs en 5 ans crée un goulot logistique, d’encadrement et de disponibilité employeurs (Cour des comptes ; Sénat).',
+            },
+            refs: ['LPM_2030', 'SUEDE_CONSCRIPTION_2017'],
+          },
+        ],
       },
       {
         axeId: 'def-9',
@@ -782,6 +1199,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d3',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-DEF-1'],
+            justification:
+              'Selon la Cour des comptes (2024) et Keller et al. (2009), une obligation universelle crée un coût budgétaire (3–5+ Md€/an), logistique (cadres prélevés sur les forces) et macroéconomique très supérieur au modèle sélectif nordique.',
+            refs: ['COUR_COMPTES_SNU_2024', 'KELLER_2009_DRAFT'],
+          },
+        ],
       },
       {
         axeId: 'def-10',
@@ -793,6 +1222,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Consolidation des moyens navals et de souveraineté dans les ZEE ultramarines et l’Indopacifique (LPM).',
+            refs: ['LPM_2030', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-11',
@@ -862,6 +1302,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'LPM_2030'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Enveloppe régalienne financée de +8 Md€/an protégeant le budget des armées au sein d’un plan de rigueur de −197 Md€ sur la sphère non régalienne.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-2',
@@ -873,6 +1324,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026', 'LPM_2030'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Sécurise la trajectoire pluriannuelle de commandes industrielles indispensable à la BITD (Sénat ; LPM).',
+            refs: ['LPM_2030', 'SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-3',
@@ -885,6 +1347,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Priorité explicite au renouvellement des SNLE 3G et de la composante aéroportée (ASN4G), cœur de la LPM.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-4',
@@ -896,6 +1369,18 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEF-2'],
+            justification:
+              'Préserve l’interopérabilité et l’influence au sein du commandement de l’OTAN (IRSEM).',
+            refs: ['OTAN_1966_2009_IRSEM'],
+          },
+        ],
       },
       {
         axeId: 'def-5',
@@ -918,6 +1403,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Continuité de la posture de dissuasion européenne face aux menaces stratégiques à l’Est (SIPRI / IISS).',
+            refs: ['SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-7',
@@ -940,6 +1436,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Sanctuarise explicitement les effectifs militaires d’active face à la cible de non-remplacement civil.',
+            refs: ['LPM_2030'],
+          },
+        ],
       },
       {
         axeId: 'def-9',
@@ -951,6 +1458,24 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d3',
+            amplitude: 0,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-DEF-1'],
+            justification:
+              'Orientation ouverte dont l’impact dépend de l’arbitrage entre modèle sélectif nordique (efficace) et service universel obligatoire (coûteux et inopérant selon la Cour des comptes).',
+            theses: {
+              theseFavorable:
+                'Une conscription sélective sur le modèle suédois (5–10 % d’une classe d’âge) comble efficacement les déficits de réserve et de spécialistes.',
+              risqueOuCritique:
+                'Une généralisation obligatoire universelle reproduirait le mur financier (3–5 Md€/an) et logistique critiqué par la Cour des comptes (2024) et Keller et al. (2009).',
+            },
+            refs: ['SUEDE_CONSCRIPTION_2017', 'COUR_COMPTES_SNU_2024'],
+          },
+        ],
       },
       {
         axeId: 'def-10',
@@ -1006,6 +1531,17 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Priorité explicite à l’IA souveraine appliquée à la défense et au renseignement (Sénat, 2026).',
+            refs: ['SENAT_DEFENSE_2026'],
+          },
+        ],
       },
       {
         axeId: 'def-15',

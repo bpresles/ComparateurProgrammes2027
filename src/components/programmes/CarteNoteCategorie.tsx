@@ -1,13 +1,19 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, ExternalLink, FileText, X } from 'lucide-react'
+import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Scale, X } from 'lucide-react'
 import { CANDIDATS_ECHIQUIER } from '../../data/candidats'
+import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre } from '../../lib/format'
-import type { EvaluationCategorie } from '../../model/programmesTypes'
+import { fmtNombre, ramenerSur20 } from '../../lib/format'
+import type {
+  EvaluationCategorie,
+  ModeEvaluation,
+  NiveauPreuveFond,
+} from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
 
 interface Props {
   evaluation: EvaluationCategorie
+  modeEvaluation: ModeEvaluation
   indexColonne: number
   nbColonnes: number
   onRemplacerCandidat: (index: number, nouveauId: CandidatId) => void
@@ -15,8 +21,29 @@ interface Props {
   onOuvrirFiche: (id: CandidatId) => void
 }
 
+const BADGE_PREUVE: Record<NiveauPreuveFond, { label: string; classe: string }> = {
+  'consensus-empirique': {
+    label: 'Consensus empirique',
+    classe: 'bg-info-soft text-info',
+  },
+  'evaluation-institutionnelle': {
+    label: 'Éval. institutionnelle',
+    classe: 'bg-brand-soft text-brand',
+  },
+  'debat-academique': {
+    label: 'Débat académique',
+    classe: 'bg-attention-soft text-attention',
+  },
+}
+
+function formaterAmplitude(amplitude: number): string {
+  if (amplitude === 0) return '0'
+  return `${amplitude > 0 ? '+' : '−'}${Math.abs(amplitude)}`
+}
+
 export function CarteNoteCategorie({
   evaluation,
+  modeEvaluation,
   indexColonne,
   nbColonnes,
   onRemplacerCandidat,
@@ -25,7 +52,16 @@ export function CarteNoteCategorie({
 }: Props) {
   const [detailOuvert, setDetailOuvert] = useState(false)
   const candidat = CANDIDATS_ECHIQUIER.find((c) => c.id === evaluation.candidatId)!
-  const largeurBarre = Math.max(4, Math.min(100, evaluation.sommeExacte))
+  const noteFond = evaluation.evaluationFond.noteFinale
+  const noteFormelle = evaluation.evaluationFormelle.noteFinale
+  const estModeFond = modeEvaluation === 'fond'
+  const scoreActifExact = estModeFond
+    ? evaluation.evaluationFond.sommeExacte
+    : evaluation.evaluationFormelle.sommeExacte
+  const largeurBarre = Math.max(4, Math.min(100, scoreActifExact))
+  const nbInactions = evaluation.evaluationFond.dimensions.filter(
+    (d) => d.penaliteInactionAppliquee,
+  ).length
 
   return (
     <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-3.5 shadow-xs">
@@ -79,17 +115,66 @@ export function CarteNoteCategorie({
           </button>
         </div>
 
-        {/* Score objectif sur 100 */}
-        <div className="mt-3 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-1">
-            <span className="nombre text-2xl font-extrabold text-ink">
-              {evaluation.noteFinale}
-            </span>
-            <span className="nombre text-xs font-semibold text-ink-soft">/ 100</span>
+        {/* Deux notes côte à côte : Impact sur le fond (primaire par défaut) + Qualité formelle (secondaire) */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <div
+            className={`rounded-lg border px-2 py-1.5 ${
+              estModeFond
+                ? 'border-brand/60 bg-brand-soft/45'
+                : 'border-line/70 bg-surface-alt/60'
+            }`}
+          >
+            <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
+              Impact fond
+            </div>
+            <div className="mt-0.5 flex items-baseline gap-1">
+              <span
+                className={`nombre font-extrabold ${
+                  estModeFond ? 'text-xl text-ink' : 'text-base text-ink-soft'
+                }`}
+              >
+                {noteFond}
+              </span>
+              <span className="nombre text-[11px] font-semibold text-ink-soft">/100</span>
+            </div>
           </div>
-          <span className="text-[11px] font-medium text-ink-soft">
+
+          <div
+            className={`rounded-lg border px-2 py-1.5 ${
+              !estModeFond
+                ? 'border-brand/60 bg-brand-soft/45'
+                : 'border-line/70 bg-surface-alt/60'
+            }`}
+          >
+            <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
+              Qualité formelle
+            </div>
+            <div className="mt-0.5 flex items-baseline gap-1">
+              <span
+                className={`nombre font-extrabold ${
+                  !estModeFond ? 'text-xl text-ink' : 'text-base text-ink-soft'
+                }`}
+              >
+                {noteFormelle}
+              </span>
+              <span className="nombre text-[11px] font-semibold text-ink-soft">/100</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] font-medium text-ink-soft">
+          <span>
             {evaluation.ratios.axesDocumentes}/15 axes · {evaluation.ratios.axesChiffres} chiffrés
           </span>
+          {nbInactions > 0 && (
+            <span
+              className="inline-flex items-center gap-0.5 rounded-full bg-attention-soft px-1.5 py-0.5 text-[10px] font-semibold text-attention"
+              title="Pénalité légère d’inaction appliquée aux dimensions critiques sans aucun axe documenté"
+            >
+              <AlertTriangle aria-hidden="true" className="h-2.5 w-2.5" />
+              <span>{nbInactions} inaction</span>
+            </span>
+          )}
         </div>
 
         <div className="mt-1.5" aria-hidden="true">
@@ -112,7 +197,7 @@ export function CarteNoteCategorie({
           onClick={() => setDetailOuvert((prev) => !prev)}
           className="flex w-full items-center justify-between text-xs font-semibold text-brand hover:underline"
         >
-          <span>Détail de la note (4 piliers)</span>
+          <span>Détail fond (4 dim.) &amp; forme (3 piliers)</span>
           {detailOuvert ? (
             <ChevronUp aria-hidden="true" className="h-4 w-4" />
           ) : (
@@ -121,67 +206,172 @@ export function CarteNoteCategorie({
         </button>
 
         {detailOuvert && (
-          <div className="mt-2.5 space-y-2 text-xs">
-            {evaluation.piliers.map((pilier) => (
-              <div
-                key={pilier.id}
-                className="rounded-lg border border-line/80 bg-surface-alt/70 p-2"
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-bold text-ink">
-                    Pilier {pilier.id} — {pilier.titre}
-                  </span>
-                  <span className="nombre shrink-0 font-bold text-brand">
-                    {fmtNombre(pilier.score, 1)} / {pilier.max}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
-                  {pilier.description}
-                </p>
-
-                {pilier.criteres && pilier.criteres.length > 0 && (
-                  <ul className="mt-2 space-y-1.5 border-t border-line/60 pt-1.5">
-                    {pilier.criteres.map((crit) => (
-                      <li key={crit.id} className="text-[11px] leading-snug">
-                        <div className="flex items-baseline justify-between gap-1.5">
-                          <span className="font-semibold text-ink">{crit.libelle}</span>
-                          <span className="nombre shrink-0 font-semibold text-ink">
-                            {fmtNombre(crit.score, 2)}/{crit.max}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-ink-soft">{crit.detail}</p>
-                        {crit.refs && crit.refs.length > 0 && (
-                          <div className="mt-0.5 flex flex-wrap gap-1.5">
-                            {crit.refs.map((refId) => {
-                              const s = SOURCES[refId]
-                              return (
-                                <a
-                                  key={refId}
-                                  href={s.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  title={`${s.auteur} — ${s.titre}`}
-                                  className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
-                                >
-                                  <span>{s.auteur.split('/')[0].trim()}</span>
-                                  <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
-                                </a>
-                              )
-                            })}
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+          <div className="mt-2.5 space-y-3 text-xs">
+            {/* Dimensions d'impact sur le fond */}
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between text-[11px] font-bold uppercase tracking-wide text-brand">
+                <span>Impact sur le fond (4 dimensions)</span>
+                <span className="nombre">
+                  {fmtNombre(evaluation.evaluationFond.sommeExacte, 1)} / 100
+                </span>
               </div>
-            ))}
 
-            <div className="flex items-baseline justify-between rounded-md bg-brand-soft/60 px-2.5 py-1.5 font-bold text-ink">
-              <span>Somme exacte</span>
-              <span className="nombre">
-                {fmtNombre(evaluation.sommeExacte, 1)} / 100 → {evaluation.noteFinale}
-              </span>
+              {evaluation.evaluationFond.dimensions.map((dim) => (
+                <div
+                  key={dim.dimensionId}
+                  className="rounded-lg border border-line/80 bg-surface-alt/70 p-2"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-bold text-ink">
+                      {dim.code} — {dim.libelle}
+                    </span>
+                    <span
+                      title={`${fmtNombre(dim.score, 1)} / ${dim.max} (poids ${dim.max} %)`}
+                      className="nombre shrink-0 font-bold text-brand"
+                    >
+                      {fmtNombre(ramenerSur20(dim.score, dim.max), 1)} / 20
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
+                    {dim.ancrageEmpirique}
+                  </p>
+
+                  {dim.penaliteInactionAppliquee && (
+                    <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-attention-soft px-2 py-0.5 text-[10px] font-semibold text-attention">
+                      <AlertTriangle aria-hidden="true" className="h-3 w-3 shrink-0" />
+                      <span>Légère pénalité d’inaction (−10 %) : aucun axe documenté</span>
+                    </div>
+                  )}
+
+                  {dim.detailMacro && dim.detailMacro.length > 0 && (
+                    <ul className="mt-2 space-y-1 border-t border-line/60 pt-1.5">
+                      {dim.detailMacro.map((crit) => (
+                        <li key={crit.id} className="text-[11px] leading-snug">
+                          <div className="flex items-baseline justify-between gap-1.5">
+                            <span className="font-semibold text-ink">{crit.libelle}</span>
+                            <span className="nombre shrink-0 font-semibold text-ink">
+                              {fmtNombre(crit.score, 2)}/{crit.max}
+                            </span>
+                          </div>
+                          <p className="text-ink-soft">{crit.detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {dim.impactsAppliques.length > 0 && (
+                    <ul className="mt-2 space-y-1.5 border-t border-line/60 pt-1.5">
+                      {dim.impactsAppliques.map((imp, idx) => {
+                        const badge = BADGE_PREUVE[imp.niveauPreuve]
+                        return (
+                          <li
+                            key={`${dim.dimensionId}-${imp.axeId}-${idx}`}
+                            className="rounded border border-line/50 bg-surface p-1.5 text-[11px] leading-snug"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-1">
+                              <span className="font-semibold text-ink">{imp.mesureTitre}</span>
+                              <span className="nombre rounded bg-surface-alt px-1.5 py-0.5 text-[10px] font-bold text-ink">
+                                {formaterAmplitude(imp.amplitude)} (eff.{' '}
+                                {fmtNombre(imp.contributionPonderee, 2)})
+                              </span>
+                            </div>
+                            <div className="mt-1 flex flex-wrap items-center gap-1">
+                              <span
+                                className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${badge.classe}`}
+                              >
+                                {badge.label}
+                              </span>
+                              {imp.precedentIds?.map((pId) => {
+                                const p = PRECEDENTS_SECTORIELS_PAR_ID[pId]
+                                return (
+                                  <span
+                                    key={pId}
+                                    title={p ? `${p.titre} (${p.periode}) — ${p.enseignement}` : pId}
+                                    className="nombre inline-flex items-center rounded border border-line bg-surface-alt px-1.5 py-0.5 text-[10px] font-bold text-ink-soft"
+                                  >
+                                    {pId}
+                                  </span>
+                                )
+                              })}
+                            </div>
+                            <p className="mt-1 text-ink-soft">{imp.justification}</p>
+                            {imp.theses && (
+                              <div className="mt-1 space-y-0.5 rounded bg-surface-alt/80 p-1.5 text-[10px]">
+                                <div className="flex items-start gap-1">
+                                  <Scale
+                                    aria-hidden="true"
+                                    className="mt-0.5 h-3 w-3 shrink-0 text-brand"
+                                  />
+                                  <span>
+                                    <strong className="text-ink">Thèse favorable :</strong>{' '}
+                                    {imp.theses.theseFavorable}
+                                  </span>
+                                </div>
+                                <div className="pl-4 text-ink-soft">
+                                  <strong className="text-ink">Risque / critique :</strong>{' '}
+                                  {imp.theses.risqueOuCritique}
+                                </div>
+                              </div>
+                            )}
+                            {imp.refs.length > 0 && (
+                              <div className="mt-1 flex flex-wrap gap-1.5">
+                                {imp.refs.map((refId) => {
+                                  const s = SOURCES[refId]
+                                  return (
+                                    <a
+                                      key={refId}
+                                      href={s.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      title={`${s.auteur} — ${s.titre}`}
+                                      className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+                                    >
+                                      <span>{s.auteur.split('/')[0].trim()}</span>
+                                      <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
+                                    </a>
+                                  )
+                                })}
+                              </div>
+                            )}
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Piliers de qualité formelle */}
+            <div className="space-y-1.5 border-t border-line pt-2">
+              <div className="flex items-baseline justify-between text-[11px] font-bold uppercase tracking-wide text-ink-soft">
+                <span>Qualité formelle (3 piliers)</span>
+                <span className="nombre">
+                  {fmtNombre(evaluation.evaluationFormelle.sommeExacte, 1)} / 100
+                </span>
+              </div>
+
+              {evaluation.evaluationFormelle.piliers.map((pilier) => (
+                <div
+                  key={pilier.id}
+                  className="rounded-lg border border-line/70 bg-surface-alt/50 p-2"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-semibold text-ink">
+                      {pilier.id} — {pilier.titre}
+                    </span>
+                    <span
+                      title={`${fmtNombre(pilier.score, 1)} / ${pilier.max} (poids ${pilier.max} %)`}
+                      className="nombre shrink-0 font-bold text-ink"
+                    >
+                      {fmtNombre(ramenerSur20(pilier.score, pilier.max), 1)} / 20
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
+                    {pilier.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         )}

@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { CANDIDATS, CANDIDATS_ECHIQUIER } from '../../data/candidats'
+import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
 import {
   CATEGORIES_PROGRAMMES,
   CATEGORIES_PROGRAMMES_PAR_ID,
@@ -32,6 +33,8 @@ import type {
   CategorieProgrammeId,
   IconeCategorieProgramme,
   MesureThematique,
+  ModeEvaluation,
+  NiveauPreuveFond,
   NiveauPrecision,
 } from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
@@ -42,6 +45,8 @@ interface Props {
   comparaison: ComparaisonComplete
   categorie: CategorieProgrammeId
   onChangerCategorie: (c: CategorieProgrammeId) => void
+  modeEvaluation: ModeEvaluation
+  onChangerModeEvaluation: (m: ModeEvaluation) => void
   candidatsCompares: readonly CandidatId[]
   onBasculerCandidat: (id: CandidatId, maxColonnes?: number) => void
   onRemplacerCandidat: (index: number, nouveauId: CandidatId) => void
@@ -100,6 +105,26 @@ const STATUT_BADGES: Record<
   },
 }
 
+const BADGE_PREUVE_COURT: Record<NiveauPreuveFond, { label: string; classe: string }> = {
+  'consensus-empirique': {
+    label: 'Consensus empirique',
+    classe: 'bg-info-soft text-info',
+  },
+  'evaluation-institutionnelle': {
+    label: 'Éval. institutionnelle',
+    classe: 'bg-brand-soft text-brand',
+  },
+  'debat-academique': {
+    label: 'Débat académique',
+    classe: 'bg-attention-soft text-attention',
+  },
+}
+
+function formaterAmplitudePill(amplitude: number): string {
+  if (amplitude === 0) return 'Neutre (0)'
+  return `Fond ${amplitude > 0 ? '+' : '−'}${Math.abs(amplitude)}`
+}
+
 const CANDIDATS_PAR_ID = Object.fromEntries(CANDIDATS.map((c) => [c.id, c])) as Record<
   CandidatId,
   (typeof CANDIDATS)[number]
@@ -139,6 +164,56 @@ function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
           {mesure.titre}
         </h4>
         <p className="mt-1 text-xs leading-relaxed text-ink-soft">{mesure.resume}</p>
+
+        {mesure.impactsFond && mesure.impactsFond.length > 0 && (
+          <div className="mt-2 space-y-1.5 border-t border-line/60 pt-2">
+            {mesure.impactsFond.map((imp, idx) => {
+              const badge = BADGE_PREUVE_COURT[imp.niveauPreuve]
+              return (
+                <div
+                  key={`${mesure.axeId}-imp-${idx}`}
+                  className="rounded-lg border border-line/70 bg-surface-alt/70 p-2 text-[11px] leading-snug"
+                >
+                  <div className="flex flex-wrap items-center gap-1">
+                    <span className="nombre rounded bg-surface px-1.5 py-0.5 text-[10px] font-bold text-ink">
+                      {formaterAmplitudePill(imp.amplitude)}
+                    </span>
+                    <span
+                      className={`inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${badge.classe}`}
+                    >
+                      {badge.label}
+                    </span>
+                    {imp.precedentIds?.map((pId) => {
+                      const p = PRECEDENTS_SECTORIELS_PAR_ID[pId]
+                      return (
+                        <span
+                          key={pId}
+                          title={p ? `${p.titre} (${p.periode}) — ${p.enseignement}` : pId}
+                          className="nombre rounded border border-line bg-surface px-1 py-0.5 text-[10px] font-bold text-ink-soft"
+                        >
+                          {pId}
+                        </span>
+                      )
+                    })}
+                  </div>
+                  <p className="mt-1 text-ink-soft">{imp.justification}</p>
+                  {imp.theses && (
+                    <div className="mt-1 space-y-0.5 rounded bg-surface p-1.5 text-[10px] text-ink-soft">
+                      <div>
+                        <strong className="text-ink">Thèse favorable :</strong>{' '}
+                        {imp.theses.theseFavorable}
+                      </div>
+                      <div>
+                        <strong className="text-ink">Risque / critique :</strong>{' '}
+                        {imp.theses.risqueOuCritique}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-line/60 pt-2">
@@ -167,6 +242,8 @@ export function PageComparatifProgrammes({
   comparaison,
   categorie,
   onChangerCategorie,
+  modeEvaluation,
+  onChangerModeEvaluation,
   candidatsCompares,
   onBasculerCandidat,
   onRemplacerCandidat,
@@ -283,10 +360,41 @@ export function PageComparatifProgrammes({
               Comparez jusqu’à {MAX_CANDIDATS_COMPARES} candidats côte à côte sur 10 rubriques et 15 axes concrets chacun, avec sources vérifiées et notation objective sur 100.
             </p>
           </div>
-          <span className="nombre inline-flex shrink-0 items-center rounded-full border border-line bg-surface-alt px-3 py-1 text-xs font-bold text-ink">
-            {nbColonnes} / {maxColonnesEcran} colonne{maxColonnesEcran > 1 ? 's' : ''}
-            {maxColonnesEcran < MAX_CANDIDATS_COMPARES ? ' (largeur écran)' : ' affichées'}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label="Indicateur mis en avant"
+              className="inline-flex rounded-lg border border-line bg-surface-alt p-0.5"
+            >
+              {(
+                [
+                  { id: 'fond', label: 'Impact sur le fond' },
+                  { id: 'forme', label: 'Qualité formelle' },
+                ] as const
+              ).map((opt) => {
+                const actif = modeEvaluation === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={actif}
+                    onClick={() => onChangerModeEvaluation(opt.id)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      actif
+                        ? 'bg-brand text-on-brand'
+                        : 'text-ink-soft hover:bg-brand-soft hover:text-brand'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+            <span className="nombre inline-flex shrink-0 items-center rounded-full border border-line bg-surface-alt px-3 py-1 text-xs font-bold text-ink">
+              {nbColonnes} / {maxColonnesEcran} colonne{maxColonnesEcran > 1 ? 's' : ''}
+              {maxColonnesEcran < MAX_CANDIDATS_COMPARES ? ' (largeur écran)' : ' affichées'}
+            </span>
+          </div>
         </div>
 
         {/* Barre des 10 catégories */}
@@ -517,6 +625,7 @@ export function PageComparatifProgrammes({
             <CarteNoteCategorie
               key={`${evalCat.candidatId}-${idx}`}
               evaluation={evalCat}
+              modeEvaluation={modeEvaluation}
               indexColonne={idx}
               nbColonnes={nbColonnes}
               onRemplacerCandidat={onRemplacerCandidat}
@@ -597,13 +706,13 @@ export function PageComparatifProgrammes({
           <div className="space-y-2">
             <p>
               <strong className="text-ink">
-                Une notation objective sur 100 sans parti pris idéologique ni plafond artificiel :
+                Dissociation entre Impact sur le fond (/100) et Qualité formelle (/100) :
               </strong>{' '}
-              dans chaque catégorie, la note affichée correspond à la somme exacte de 4 piliers symétriques. Pour les 4 catégories liées au simulateur (<strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>), le Pilier A (35 pts) est calculé en direct à partir des trajectoires 2026–2035 (et des 4 paramètres du COR pour la retraite), complété par la précision sur 15 axes (25 pts), le chiffrage (20 pts) et la faisabilité juridique/matérielle (20 pts). Pour les 6 catégories sectorielles, les 4 piliers mesurent la précision (25 pts), le chiffrage (25 pts), l’adéquation à 6 critères vérifiables issus des organismes publics indépendants — HCC/SNBC 3, RTE, OCDE PISA, DREES/HCAAM, Commission de Venise, Cour des comptes/DEPS, LPM — (30 pts) et la faisabilité (20 pts).
+              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % (ramené à 40 % par une légère pénalité d’inaction de −10 % si aucun axe critique n’est documenté) ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. L’indicateur secondaire (<strong className="text-ink">Qualité formelle</strong>) mesure séparément la précision des 15 axes (40 pts), le chiffrage (30 pts) et la faisabilité juridique et matérielle (30 pts).
             </p>
             <p>
-              <strong className="text-ink">Pourquoi aucun candidat n’atteint 100/100 :</strong>{' '}
-              la note maximale supposerait simultanément d’atteindre les cibles macroéconomiques idéales, de couvrir les 15 axes avec des mesures chiffrées et financées, d’obtenir 5/5 sur les 6 critères institutionnels et de ne rencontrer aucune contrainte constitutionnelle, européenne, de recrutement ou de délai industriel. Les cases marquées <strong className="text-ink">« Non précisé à ce stade »</strong> signalent les points sur lesquels le programme public publié à fin novembre 2026 ne comporte pas de proposition documentée.
+              <strong className="text-ink">Neutralité, précédents et controverses :</strong>{' '}
+              les impacts positifs ou négatifs sont calibrés sur des études empiriques et ~39 précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement « Non précisé à ce stade » obtient 40/100 sur le fond (tendance + inaction) et 0/100 sur la qualité formelle.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button

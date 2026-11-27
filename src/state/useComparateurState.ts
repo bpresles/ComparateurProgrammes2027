@@ -17,7 +17,7 @@ import type {
   SousVueEconomieClassement,
 } from '../model/classementDomaines'
 import { calculerComparaison } from '../model/comparateur'
-import type { CategorieProgrammeId } from '../model/programmesTypes'
+import type { CategorieProgrammeId, ModeEvaluation } from '../model/programmesTypes'
 import type { CandidatId, ScenarioExecution, SerieId } from '../model/types'
 
 export type AnneeSynthese = (typeof ANNEES_SYNTHESE)[number]
@@ -37,6 +37,7 @@ export const CANDIDATS_COMPARES_DEFAUT: readonly CandidatId[] = [...ORDRE_ECHIQU
 export interface EtatComparateurUrl {
   vue: VueApplication
   scenario: ScenarioExecution
+  modeEvaluation: ModeEvaluation
   seriesActives: SerieId[]
   anneeTableau: AnneeSynthese
   domaineClassement: DomaineClassement
@@ -63,6 +64,8 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
               : 'programmes'
   const sc = q.get('scenario')
   const scenario: ScenarioExecution = sc === '100' ? '100' : 'median'
+  const me = q.get('modeEval')
+  const modeEvaluation: ModeEvaluation = me === 'forme' ? 'forme' : 'fond'
 
   const an = Number(q.get('annee'))
   const anneeTableau: AnneeSynthese = ANNEES_VALIDES.has(an) ? (an as AnneeSynthese) : 2032
@@ -141,6 +144,7 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
   return {
     vue,
     scenario,
+    modeEvaluation,
     seriesActives,
     anneeTableau,
     domaineClassement,
@@ -167,6 +171,9 @@ export function ecrireUrlComparateur(etat: EtatComparateurUrl): string {
   if (etat.vue === 'programmes') {
     q.set('categorie', etat.categorieProgramme)
     q.set('compare', etat.candidatsCompares.slice(0, MAX_CANDIDATS_COMPARES).join(','))
+    if (etat.modeEvaluation === 'forme') {
+      q.set('modeEval', 'forme')
+    }
     return q.toString()
   }
 
@@ -175,6 +182,9 @@ export function ecrireUrlComparateur(etat: EtatComparateurUrl): string {
     if (etat.domaineClassement === 'economie' && etat.critereClassement !== 'programme') {
       q.set('critere', etat.critereClassement)
       q.set('horizon', String(etat.horizonClassement))
+    }
+    if (etat.modeEvaluation === 'forme') {
+      q.set('modeEval', 'forme')
     }
     return q.toString()
   }
@@ -212,6 +222,7 @@ export function useComparateurState() {
   const [categorieProgramme, setCategorieProgramme] = useState<CategorieProgrammeId>(
     initial.categorieProgramme,
   )
+  const [modeEvaluation, setModeEvaluation] = useState<ModeEvaluation>(initial.modeEvaluation)
   const [candidatsCompares, setCandidatsCompares] = useState<CandidatId[]>(
     initial.candidatsCompares,
   )
@@ -294,6 +305,7 @@ export function useComparateurState() {
       const qs = ecrireUrlComparateur({
         vue,
         scenario,
+        modeEvaluation,
         seriesActives,
         anneeTableau,
         domaineClassement,
@@ -312,6 +324,7 @@ export function useComparateurState() {
   }, [
     vue,
     scenario,
+    modeEvaluation,
     seriesActives,
     anneeTableau,
     domaineClassement,
@@ -326,6 +339,8 @@ export function useComparateurState() {
     setVue,
     scenario,
     setScenario,
+    modeEvaluation,
+    setModeEvaluation,
     seriesActives,
     basculerSerie,
     toutAfficher,

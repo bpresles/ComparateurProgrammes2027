@@ -1,0 +1,120 @@
+import type {
+  CapaciteExecution,
+  MesureThematique,
+  NiveauChiffrage,
+  NiveauPrecision,
+  VecteurJuridique,
+} from './programmesTypes'
+import type { ScenarioExecution } from './types'
+
+export const SCORE_PRECISION: Record<NiveauPrecision, number> = {
+  'chiffre-calendrier': 1.0,
+  'mesure-concrete': 0.7,
+  orientation: 0.3,
+  'non-precise': 0.0,
+}
+
+export const SCORE_CHIFFRAGE: Record<Exclude<NiveauChiffrage, 'sans-objet'>, number> = {
+  'chiffre-finance': 1.0,
+  'chiffre-partiel': 0.5,
+  'non-chiffre': 0.0,
+}
+
+export const SCORE_JURIDIQUE: Record<ScenarioExecution, Record<VecteurJuridique, number>> = {
+  median: {
+    'loi-ordinaire-decret': 1.0,
+    'accord-social-ou-lo': 0.7,
+    'revision-constitution': 0.4,
+    'accord-ue-ou-traite': 0.3,
+    'non-applicable': 0.0,
+  },
+  '100': {
+    'loi-ordinaire-decret': 1.0,
+    'accord-social-ou-lo': 0.85,
+    'revision-constitution': 0.6,
+    'accord-ue-ou-traite': 0.55,
+    'non-applicable': 0.0,
+  },
+}
+
+export const SCORE_CAPACITE: Record<ScenarioExecution, Record<CapaciteExecution, number>> = {
+  median: {
+    directe: 1.0,
+    'tensions-capacite': 0.65,
+    'contrainte-majeure': 0.35,
+    'non-applicable': 0.0,
+  },
+  '100': {
+    directe: 1.0,
+    'tensions-capacite': 0.8,
+    'contrainte-majeure': 0.55,
+    'non-applicable': 0.0,
+  },
+}
+
+export function clamp01(valeur: number): number {
+  return Math.max(0, Math.min(1, valeur))
+}
+
+export function calculerRatiosMesures(
+  mesures: readonly MesureThematique[],
+  scenario: ScenarioExecution,
+) {
+  const nbAxes = mesures.length
+  let sommePrecision = 0
+  let sommeChiffrage = 0
+  let nbBudgetaires = 0
+  let sommeFaisabilite = 0
+  let axesDocumentes = 0
+  let axesChiffres = 0
+
+  for (const m of mesures) {
+    sommePrecision += SCORE_PRECISION[m.niveauPrecision]
+    if (m.niveauPrecision !== 'non-precise') {
+      axesDocumentes += 1
+    }
+    if (m.niveauChiffrage !== 'sans-objet') {
+      nbBudgetaires += 1
+      sommeChiffrage += SCORE_CHIFFRAGE[m.niveauChiffrage]
+      if (m.niveauChiffrage !== 'non-chiffre') {
+        axesChiffres += 1
+      }
+    }
+    if (m.niveauPrecision !== 'non-precise') {
+      const j = SCORE_JURIDIQUE[scenario][m.vecteurJuridique]
+      const k = SCORE_CAPACITE[scenario][m.capaciteExecution]
+      sommeFaisabilite += 0.6 * j + 0.4 * k
+    }
+  }
+
+  const precision = nbAxes > 0 ? sommePrecision / nbAxes : 0
+  const chiffrage = nbBudgetaires > 0 ? sommeChiffrage / nbBudgetaires : 0
+  const faisabilite = nbAxes > 0 ? sommeFaisabilite / nbAxes : 0
+
+  return {
+    precision,
+    chiffrage,
+    faisabilite,
+    axesDocumentes,
+    axesChiffres,
+  }
+}
+
+/**
+ * Pondération de réalisation sur le fond selon le scénario :
+ * - En scénario « 100 % », les effets positifs sont évalués à plein régime (1,0).
+ * - En scénario « médian », un effet positif dépendant d'un accord UE/traité ou d'une
+ *   contrainte majeure (ex. emprunt commun 15 Md€, fonds 500 Md€, doublement médecins) est
+ *   pondéré à la baisse (facteur ∈ [0,56 ; 1,0]).
+ * - Les amplitudes négatives (effets pervers documentés) restent à 1,0 dans les deux scénarios.
+ */
+export function coefficientRealisationFond(
+  mesure: MesureThematique,
+  amplitude: number,
+  scenario: ScenarioExecution,
+): number {
+  if (amplitude <= 0 || scenario === '100') return 1.0
+  const j = SCORE_JURIDIQUE.median[mesure.vecteurJuridique]
+  const k = SCORE_CAPACITE.median[mesure.capaciteExecution]
+  return 0.35 + 0.65 * (0.6 * j + 0.4 * k)
+}

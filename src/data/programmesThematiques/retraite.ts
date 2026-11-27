@@ -39,6 +39,21 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-RET-1', 'P-RET-2'],
+            justification: 'Évite le coût de transition budgétaire d’une bascule vers la capitalisation, tout en maintenant la dépendance au ratio cotisants/retraités.',
+            theses: {
+              theseFavorable: 'Préserve le financement immédiat des pensions en cours sans double cotisation (Barr & Diamond, 2009).',
+              risqueOuCritique: 'N’apporte pas de diversification face à la baisse démographique projetée par le COR (OCDE, 2025).',
+            },
+            refs: ['BARR_DIAMOND_2009', 'OCDE_PENSIONS_2025'],
+          },
+        ],
       },
       {
         axeId: 'ret-4',
@@ -50,6 +65,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Soutient les petites pensions, bien que le barème exact de revalorisation reste à chiffrer.',
+            refs: ['GLUCK_PROG', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-5',
@@ -61,6 +86,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Protège le pouvoir d’achat réel des pensions modestes et intermédiaires face aux chocs d’inflation.',
+            refs: ['GLUCK_PROG', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-6',
@@ -72,6 +107,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PROG', 'GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-3'],
+            justification: 'Adosse les départs anticipés à l’espérance de vie sans incapacité (DREES EVSI), limitant le déversement vers l’invalidité et le chômage.',
+            refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-7',
@@ -83,6 +129,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-RET-3'],
+            justification: 'Corrige l’asymétrie de durée cotisée subie par les actifs entrés tôt dans la vie active (IPP).',
+            refs: ['IPP_RETRAITES_2023', 'GLUCK_PROG'],
+          },
+        ],
       },
       {
         axeId: 'ret-8',
@@ -129,6 +186,20 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG', 'COR_RAPPORT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Coût modéré (+14 Md€) par rapport à un retour à 60 ans, mais financé par des recettes patrimoniales volatiles plutôt que la masse salariale.',
+            theses: {
+              theseFavorable: 'Préserve 43 annuités et finance le retour à 62 ans sans alourdir le coût du travail.',
+              risqueOuCritique: 'L’adossement d’une dépense permanente à l’ISF climatique et aux méga-héritages expose à un risque d’érosion fiscale (COR, Kleven).',
+            },
+            refs: ['COR_RAPPORT', 'KLEVEN_2020'],
+          },
+        ],
       },
       {
         axeId: 'ret-12',
@@ -221,6 +292,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Cible les petites retraites agricoles et modestes, sans seuil chiffré garanti.',
+            refs: ['RN_PROG'],
+          },
+        ],
       },
       {
         axeId: 'ret-5',
@@ -232,6 +313,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Garantit le pouvoir d’achat réel des retraités modestes et moyens face à l’inflation.',
+            refs: ['RN_PROG', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-6',
@@ -255,6 +346,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'COR_RAPPORT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-3'],
+            justification: 'Cible directement les travailleurs manuels entrés tôt, cohérent avec les écarts d’EVSI documentés par la DREES.',
+            refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-8',
@@ -300,6 +402,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_PROG', 'COR_RAPPORT', 'MONTAIGNE'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Coût net élevé (~18 Md€/an) sans recette dédiée pérenne ; le renvoi aux économies globales contestées et à la natalité (+25 ans) creuse le déséquilibre COR.',
+            refs: ['COR_RAPPORT', 'MONTAIGNE'],
+          },
+        ],
       },
       {
         axeId: 'ret-12',
@@ -358,6 +470,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_SIMUL', 'COR_RAPPORT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-3'],
+            justification: 'Le passage à 65 ans sans dispositif dédié pénibilité/carrières longues expose les travailleurs manuels à un fort déversement vers l’invalidité et le chômage (DREES).',
+            refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-2',
@@ -382,6 +505,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG', 'LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-2'],
+            justification: 'Barr & Diamond (2009) montrent qu’une redirection obligatoire de cotisations (ici −25 Md€/an) crée un coût de transition massif annulant les économies à court/moyen terme.',
+            refs: ['BARR_DIAMOND_2009', 'OCDE_PENSIONS_2025'],
+          },
+        ],
       },
       {
         axeId: 'ret-4',
@@ -394,6 +528,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Garantit un plancher minimal de 1 000 €/mois à 65 ans, bien qu’inférieur au seuil de pauvreté monétaire.',
+            refs: ['LISN_ECOLE_BUREAUCRATIE', 'LISN_SIMUL'],
+          },
+        ],
       },
       {
         axeId: 'ret-5',
@@ -406,6 +550,20 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL', 'LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Préserve les pensions < 2 200 € tout en réduisant le pouvoir d’achat des retraites moyennes-hautes pour financer la transition.',
+            theses: {
+              theseFavorable: 'Fait contribuer les retraités aisés plutôt que les actifs pour absorber le coût de transition.',
+              risqueOuCritique: 'Érode le taux de remplacement réel des classes moyennes retraitées en cas d’inflation persistante.',
+            },
+            refs: ['LISN_SIMUL', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-6',
@@ -486,6 +644,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Facilite l’accession immobilière mais réduit d’autant la rente viagère disponible au moment de la retraite.',
+            refs: ['OCDE_PENSIONS_2025', 'LISN_SIMUL'],
+          },
+        ],
       },
       {
         axeId: 'ret-13',
@@ -556,6 +724,21 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S6', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-RET-1', 'P-RET-2'],
+            justification: 'Écarte tout choc de double cotisation, mais supprime les incitations à l’épargne retraite complémentaire face au vieillissement démographique.',
+            theses: {
+              theseFavorable: 'Garantit la solidarité intergénérationnelle sans risque financier ni coût de transition (Barr & Diamond, 2009).',
+              risqueOuCritique: 'Laisse reposer 100 % des pensions sur un ratio actifs/retraités en baisse selon le COR (2026).',
+            },
+            refs: ['BARR_DIAMOND_2009', 'COR_RAPPORT'],
+          },
+        ],
       },
       {
         axeId: 'ret-4',
@@ -568,6 +751,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 2,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Éradique la pauvreté monétaire des retraités à carrière complète et relève l’ASPA au seuil de pauvreté.',
+            refs: ['LFI_S6', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-5',
@@ -579,6 +772,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Maintient le niveau de vie relatif des retraités par rapport aux actifs.',
+            refs: ['LFI_AEC_2027', 'COR_RAPPORT'],
+          },
+        ],
       },
       {
         axeId: 'ret-6',
@@ -591,6 +794,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-3'],
+            justification: 'Corrige les inégalités d’espérance de vie en bonne santé (DREES EVSI) et évite le passage par l’invalidité/chômage des travailleurs exposés.',
+            refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-7',
@@ -602,6 +816,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-RET-3'],
+            justification: 'Renforce l’équité contributive pour les débuts d’activité précoces.',
+            refs: ['IPP_RETRAITES_2023', 'LFI_AEC_2027'],
+          },
+        ],
       },
       {
         axeId: 'ret-8',
@@ -648,6 +873,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'LFI_S6', 'COR_RAPPORT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Choc financier de +51 Md€/an en 2030 face au vieillissement COR, reposant sur l’hypothèse d’un rendement intégral des cotisations sur dividendes et de la CADES.',
+            refs: ['COR_RAPPORT', 'LFI_S6'],
+          },
+        ],
       },
       {
         axeId: 'ret-12',
@@ -706,6 +941,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_PROG', 'PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-3'],
+            justification: 'Le passage à 65 ans et 45 annuités avec des mesures pénibilité encore générales expose à un report de 20–30 % des seniors usés vers l’invalidité et le chômage (DREES).',
+            refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-2',
@@ -730,6 +976,21 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-RET-1', 'P-RET-2'],
+            justification: 'Amorce prudemment une capitalisation complémentaire (500 € au 1er emploi) sans provoquer le choc de double cotisation décrit par Barr & Diamond (2009).',
+            theses: {
+              theseFavorable: 'Préserve les cotisations actuelles de la répartition tout en amorçant une épargne longue dès l’entrée en vie active.',
+              risqueOuCritique: 'Une prime de 500 € produit un impact symbolique à court terme sur le taux de remplacement des générations intermédiaires.',
+            },
+            refs: ['BARR_DIAMOND_2009', 'PHIL_PROG'],
+          },
+        ],
       },
       {
         axeId: 'ret-4',
@@ -752,6 +1013,20 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Cible l’effort sur les pensions les plus élevées tout en préservant les petites retraites, sans revalorisation chiffrée de ces dernières.',
+            theses: {
+              theseFavorable: 'Sollicite les retraités les plus aisés, dont le niveau de vie médian dépasse celui des actifs, sans peser sur le coût du travail.',
+              risqueOuCritique: 'Réduit l’indexation des pensions intermédiaires/aisées sans hausse chiffrée du minimum contributif.',
+            },
+            refs: ['PHIL_LCP_SENAT', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-6',
@@ -819,6 +1094,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_LCP_SENAT', 'COR_RAPPORT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Dégage une économie nette crédible (~20 Md€/an) sans choc de double cotisation sur la répartition.',
+            refs: ['PHIL_LCP_SENAT', 'COR_RAPPORT'],
+          },
+        ],
       },
       {
         axeId: 'ret-12',
@@ -877,6 +1162,17 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_PROG', 'COR_RAPPORT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-RET-3'],
+            justification: 'Absence de dispositifs précis sur la pénibilité et les carrières longues dans le report à 63–65 ans, exposant au report vers l’invalidité/chômage (DREES).',
+            refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
+          },
+        ],
       },
       {
         axeId: 'ret-2',
@@ -899,6 +1195,21 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-RET-2'],
+            justification: 'La mobilisation ponctuelle des réserves ne finance pas une dépense permanente et le coût de transition de la capitalisation n’est pas chiffré.',
+            theses: {
+              theseFavorable: 'Diversifie progressivement les sources de revenus futurs des retraités sans hausse de cotisations.',
+              risqueOuCritique: 'L’absence de chiffrage du coût de transition et le recours ponctuel aux réserves fragilisent la soutenabilité de moyen terme (Barr & Diamond, 2009).',
+            },
+            refs: ['BARR_DIAMOND_2009', 'COR_RAPPORT'],
+          },
+        ],
       },
       {
         axeId: 'ret-4',
@@ -922,6 +1233,16 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Atteindre 42 Md€/an d’économies en 5 ans implique une désindexation substantielle pesant sur le pouvoir d’achat des pensions sans minimum garanti chiffré.',
+            refs: ['RET_PROG', 'RET_LCP_SENAT'],
+          },
+        ],
       },
       {
         axeId: 'ret-6',

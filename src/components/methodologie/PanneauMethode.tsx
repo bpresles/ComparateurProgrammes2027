@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { ExternalLink, X } from 'lucide-react'
 import { PRECEDENTS_HISTORIQUES } from '../../data/precedentsHistoriques'
+import { PRECEDENTS_SECTORIELS } from '../../data/precedentsSectoriels'
+import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { CATEGORIES_SOURCES_LABELS, DATE_VERIFICATION, SOURCES } from '../../data/sources'
 import type { CategorieSource, SourceReference } from '../../model/types'
 
@@ -8,6 +10,7 @@ const ORDRE_CATEGORIES: readonly CategorieSource[] = [
   'programme',
   'institution',
   'institution-sectorielle',
+  'academique-sectoriel',
   'academique-macro-dette',
   'academique-salaire-emploi',
   'academique-fiscalite-patrimoine',
@@ -83,6 +86,58 @@ export function PanneauMethode({
           <p>
             <strong>4. Limites d’une simulation sur 10 ans :</strong> cet outil ne prédit pas les chocs internationaux imprévus (crises énergétiques, géopolitiques ou décisions monétaires mondiales). Il compare les ordres de grandeur dans un même cadre comptable exact : chaque année, le déficit affiché correspond strictement à l’écart entre dépenses totales et recettes publiques, qui s’ajoute (avec les éventuels rachats d’actions publiques hors déficit, comme Engie en 2028) au stock de dette.
           </p>
+        </section>
+
+        <section className="mt-7 border-t border-line pt-5">
+          <h3 className="text-base font-bold text-ink">
+            Évaluation des 10 secteurs : Impact sur le fond vs Qualité formelle
+          </h3>
+          <div className="mt-2 space-y-2 text-xs leading-relaxed text-ink-soft sm:text-sm">
+            <p>
+              <strong>1. Deux indicateurs dissociés sur 100 :</strong> chaque programme est noté sur{' '}
+              <strong>l’Impact sur le fond (/100)</strong> (indicateur principal par défaut) et sur la{' '}
+              <strong>Qualité formelle (/100)</strong> (indicateur secondaire toujours visible : précision F1 sur 40 pts, chiffrage F2 sur 30 pts et faisabilité F3 sur 30 pts).
+            </p>
+            <p>
+              <strong>2. Cohérence macroéconomique et socle tendanciel :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035. Pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>, ramené à <strong>40 %</strong> par une légère pénalité d’inaction (−10 %) lorsqu’aucun axe rattaché n’est documenté, puis ajusté via une saturation douce bornée strictement dans (0, max).
+            </p>
+            <p>
+              <strong>3. Réalisation et controverses académiques :</strong> en scénario médian, les effets positifs sont pondérés par la faisabilité juridique et capacitaire tandis que les effets négatifs ou d’inertie conservent leur plein poids. Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-7 border-t border-line pt-5">
+          <h3 className="text-base font-bold text-ink">
+            Calibration sur {PRECEDENTS_SECTORIELS.length} précédents historiques sectoriels
+          </h3>
+          <p className="mt-1 text-xs text-ink-soft">
+            Les annotations d’impact sur le fond dans les 10 domaines s’appuient sur {PRECEDENTS_SECTORIELS.length} précédents historiques et études causales documentés.
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {PRECEDENTS_SECTORIELS.map((p) => (
+              <article
+                key={p.id}
+                className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <h4 className="font-bold text-ink">
+                    {p.id} — {p.titre}
+                  </h4>
+                  <span className="shrink-0 text-[10px] font-semibold text-brand">
+                    {CATEGORIES_PROGRAMMES_PAR_ID[p.categorieId].labelCourt} · {p.periode}
+                  </span>
+                </div>
+                <p className="mt-1 text-ink-soft">
+                  <strong className="text-ink">Choc :</strong> {p.choc}
+                </p>
+                <p className="mt-1 text-ink-soft">
+                  <strong className="text-ink">Effet observé :</strong> {p.mecanisme}
+                </p>
+                <p className="mt-1 font-medium text-brand">{p.enseignement}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="mt-7 border-t border-line pt-5">

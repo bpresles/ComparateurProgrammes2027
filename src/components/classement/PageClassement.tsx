@@ -23,7 +23,7 @@ import {
 } from 'lucide-react'
 import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre, fmtPts } from '../../lib/format'
+import { fmtNombre, fmtPts, ramenerSur20 } from '../../lib/format'
 import {
   calculerClassement,
   CRITERES_CLASSEMENT,
@@ -40,7 +40,7 @@ import {
   type SousVueEconomieClassement,
 } from '../../model/classementDomaines'
 import type { ComparaisonComplete } from '../../model/comparateur'
-import type { CategorieProgrammeId, IconeCategorieProgramme } from '../../model/programmesTypes'
+import type { CategorieProgrammeId, IconeCategorieProgramme, ModeEvaluation } from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
 
 interface Props {
@@ -51,6 +51,8 @@ interface Props {
   onChangerCritere: (c: SousVueEconomieClassement) => void
   horizon: HorizonClassement
   onChangerHorizon: (h: HorizonClassement) => void
+  modeEvaluation: ModeEvaluation
+  onChangerModeEvaluation: (m: ModeEvaluation) => void
   onOuvrirFiche: (id: CandidatId) => void
   onVoirComparateur: () => void
   onVoirDomaineProgrammes: (categorieId: CategorieProgrammeId) => void
@@ -260,6 +262,8 @@ export function PageClassement({
   onChangerCritere,
   horizon,
   onChangerHorizon,
+  modeEvaluation,
+  onChangerModeEvaluation,
   onOuvrirFiche,
   onVoirComparateur,
   onVoirDomaineProgrammes,
@@ -270,16 +274,19 @@ export function PageClassement({
     domaine === 'economie' && critere !== 'programme' ? critere : null
 
   const classementGlobal = useMemo(
-    () => (domaine === 'global-domaines' ? calculerClassementGlobalDomaines(comparaison) : null),
-    [comparaison, domaine],
+    () =>
+      domaine === 'global-domaines'
+        ? calculerClassementGlobalDomaines(comparaison, modeEvaluation)
+        : null,
+    [comparaison, domaine, modeEvaluation],
   )
 
   const classementDomaine = useMemo(
     () =>
       domaine !== 'global-domaines' && !estVueMacro
-        ? calculerClassementDomaine(comparaison, domaine)
+        ? calculerClassementDomaine(comparaison, domaine, modeEvaluation)
         : null,
-    [comparaison, domaine, estVueMacro],
+    [comparaison, domaine, estVueMacro, modeEvaluation],
   )
 
   const classementMacro = useMemo(
@@ -300,11 +307,41 @@ export function PageClassement({
               Classement des programmes
             </h2>
             <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
-              Choisissez un domaine pour classer les 6 programmes ou sélectionnez « Global » pour la moyenne des 10 domaines. L’onglet « Économie » inclut les indicateurs macro-économiques 2026–2035.
+              Classement par défaut selon l’<strong className="text-ink">impact sur le fond (/100)</strong>, avec la <strong className="text-ink">qualité formelle (/100)</strong> affichée en parallèle et bascule dédiée. L’onglet « Économie » intègre les indicateurs macro-économiques 2026–2035.
             </p>
           </div>
 
-          {estVueMacro && (
+          {!estVueMacro ? (
+            <div
+              role="group"
+              aria-label="Mode de classement : Impact sur le fond ou Qualité formelle"
+              className="inline-flex flex-wrap rounded-lg border border-line bg-surface-alt p-0.5"
+            >
+              {(
+                [
+                  { id: 'fond', label: 'Impact sur le fond' },
+                  { id: 'forme', label: 'Qualité formelle' },
+                ] as const
+              ).map((opt) => {
+                const actif = modeEvaluation === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={actif}
+                    onClick={() => onChangerModeEvaluation(opt.id)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
+                      actif
+                        ? 'bg-brand text-on-brand'
+                        : 'text-ink-soft hover:bg-brand-soft hover:text-brand'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
             <div
               role="group"
               aria-label="Choisir la période de classement macro-économique"
@@ -520,11 +557,27 @@ export function PageClassement({
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
-                      {fmtNombre(ligne.scoreExact, 1)}&nbsp;/&nbsp;100
+                  <div className="flex flex-wrap items-center justify-end gap-3 text-right">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
+                        {modeEvaluation === 'fond' ? 'Impact fond (principal)' : 'Qualité formelle (principal)'}
+                      </div>
+                      <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
+                        {fmtNombre(ligne.scoreExact, 1)}&nbsp;/&nbsp;100
+                      </div>
                     </div>
-                    <div className="mt-0.5 text-xs text-ink-soft">Moyenne des 10 domaines</div>
+                    <div className="rounded-lg border border-line bg-surface-alt px-2.5 py-1">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
+                        {modeEvaluation === 'fond' ? 'Qualité formelle' : 'Impact fond'}
+                      </div>
+                      <div className="nombre text-sm font-bold text-ink-soft">
+                        {fmtNombre(
+                          modeEvaluation === 'fond' ? ligne.scoreFormeExact : ligne.scoreFondExact,
+                          1,
+                        )}
+                        &nbsp;/&nbsp;100
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -544,6 +597,14 @@ export function PageClassement({
                 <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
                   {CATEGORIES_PROGRAMMES.map((cat) => {
                     const ev = ligne.parCategorie[cat.id]
+                    const notePrimaire =
+                      modeEvaluation === 'fond'
+                        ? ev.evaluationFond.noteFinale
+                        : ev.evaluationFormelle.noteFinale
+                    const noteSecondaire =
+                      modeEvaluation === 'fond'
+                        ? ev.evaluationFormelle.noteFinale
+                        : ev.evaluationFond.noteFinale
                     return (
                       <button
                         key={cat.id}
@@ -560,7 +621,10 @@ export function PageClassement({
                           {cat.labelCourt}
                         </span>
                         <span className="nombre shrink-0 text-xs font-bold text-ink">
-                          {ev.noteFinale}/100
+                          {notePrimaire}
+                          <span className="ml-1 text-[10px] font-normal text-ink-soft">
+                            ({noteSecondaire})
+                          </span>
                         </span>
                       </button>
                     )
@@ -617,12 +681,25 @@ export function PageClassement({
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
-                      {ligne.noteFinale}&nbsp;/&nbsp;100
+                  <div className="flex flex-wrap items-center justify-end gap-3 text-right">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
+                        {modeEvaluation === 'fond' ? 'Impact fond' : 'Qualité formelle'}
+                      </div>
+                      <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
+                        {ligne.noteFinale}&nbsp;/&nbsp;100
+                      </div>
+                      <div className="nombre mt-0.5 text-[11px] text-ink-soft">
+                        Exact : {fmtNombre(ligne.scoreExact, 1)}
+                      </div>
                     </div>
-                    <div className="nombre mt-0.5 text-xs text-ink-soft">
-                      Score exact : {fmtNombre(ligne.scoreExact, 1)}
+                    <div className="rounded-lg border border-line bg-surface-alt px-2.5 py-1">
+                      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
+                        {modeEvaluation === 'fond' ? 'Qualité formelle' : 'Impact fond'}
+                      </div>
+                      <div className="nombre text-sm font-bold text-ink-soft">
+                        {modeEvaluation === 'fond' ? ligne.noteForme : ligne.noteFond}&nbsp;/&nbsp;100
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -639,27 +716,58 @@ export function PageClassement({
                   </div>
                 </div>
 
-                {/* Détail des 4 piliers constitutifs */}
-                <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                  {ligne.evaluation.piliers.map((pilier) => (
-                    <div
-                      key={pilier.id}
-                      className="rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-2"
-                    >
-                      <div className="flex items-baseline justify-between gap-1.5">
-                        <span className="text-[11px] font-semibold text-ink-soft">
-                          Pilier {pilier.id} — {pilier.titre}
-                        </span>
-                        <span className="nombre shrink-0 text-xs font-bold text-ink">
-                          {fmtNombre(pilier.score, 1)}/{pilier.max}
-                        </span>
+                {/* Détail des 4 dimensions de fond ou des 3 piliers formels */}
+                {modeEvaluation === 'fond' ? (
+                  <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                    {ligne.evaluation.evaluationFond.dimensions.map((dim) => (
+                      <div
+                        key={dim.dimensionId}
+                        className="rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-2"
+                      >
+                        <div className="flex items-baseline justify-between gap-1.5">
+                          <span className="text-[11px] font-semibold text-ink-soft">
+                            {dim.code} — {dim.libelle}
+                          </span>
+                          <span
+                            title={`${fmtNombre(dim.score, 1)}/${dim.max} (poids ${dim.max} %)`}
+                            className="nombre shrink-0 text-xs font-bold text-ink"
+                          >
+                            {fmtNombre(ramenerSur20(dim.score, dim.max), 1)}/20
+                          </span>
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">
+                          {dim.penaliteInactionAppliquee
+                            ? 'Légère pénalité d’inaction (−10 %) : aucun axe documenté.'
+                            : dim.ancrageEmpirique}
+                        </p>
                       </div>
-                      <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">
-                        {pilier.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {ligne.evaluation.evaluationFormelle.piliers.map((pilier) => (
+                      <div
+                        key={pilier.id}
+                        className="rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-2"
+                      >
+                        <div className="flex items-baseline justify-between gap-1.5">
+                          <span className="text-[11px] font-semibold text-ink-soft">
+                            {pilier.id} — {pilier.titre}
+                          </span>
+                          <span
+                            title={`${fmtNombre(pilier.score, 1)}/${pilier.max} (poids ${pilier.max} %)`}
+                            className="nombre shrink-0 text-xs font-bold text-ink"
+                          >
+                            {fmtNombre(ramenerSur20(pilier.score, pilier.max), 1)}/20
+                          </span>
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">
+                          {pilier.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ol>
@@ -693,16 +801,9 @@ export function PageClassement({
           <div className="space-y-2">
             <p>
               <strong className="text-ink">
-                Un classement objectif sans pondération partisane ni plafond artificiel :
+                Un classement dissociant Impact sur le fond (/100) et Qualité formelle (/100) :
               </strong>{' '}
-              l’onglet « Global » calcule la moyenne exacte à parts égales (10&nbsp;% chacun) des
-              notes sur 100 obtenues dans les 10 domaines du comparateur de programmes. Chaque note
-              thématique additionne 4 piliers vérifiables (impact macroéconomique ou référentiels
-              institutionnels indépendants, précision sur 15 axes, rigueur du chiffrage et
-              faisabilité juridique et matérielle). Sous le domaine « Économie », les sous-onglets
-              macro-économiques permettent également de comparer les trajectoires simulées 2026–2035
-              (Global, Croissance, Chômage, Déficit public et Dette publique) face à la trajectoire
-              « Sans réforme ».
+              l’onglet « Global » calcule la moyenne exacte à parts égales (10&nbsp;% chacun) des notes obtenues dans les 10 domaines. Par défaut, le classement reflète l’<strong className="text-ink">Impact sur le fond</strong> (cohérence macroéconomique simulée 2026–2035 pour Économie, Emploi, Retraite et Finances publiques, et bilan empirique pondéré des mesures et de l’inaction sur les 4 dimensions de chaque secteur). La bascule <strong className="text-ink">Qualité formelle</strong> permet à tout moment de reclasser les programmes selon leur degré de précision, chiffrage et faisabilité (F1/F2/F3), tout en conservant les deux notes visibles côte à côte.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button

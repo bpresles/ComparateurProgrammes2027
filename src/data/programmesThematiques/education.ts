@@ -15,6 +15,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG', 'GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Revalorisation salariale intégrée à l’enveloppe globale des services publics (11 Md€/an), améliorant l’attractivité enseignante sans barème dédié précisé (Dolton & Marcenaro-Gutierrez, 2011).',
+            refs: ['DOLTON_MARCENARO_2011', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-2',
@@ -26,6 +37,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PROG', 'GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Création nette de postes devant élèves pour réduire les postes vacants, sous contrainte du vivier de recrutement aux concours (DEPP, OCDE).',
+            refs: ['DEPP_RERS', 'OCDE_PISA_2025'],
+          },
+        ],
       },
       {
         axeId: 'edu-3',
@@ -71,6 +93,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d3',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse directe au fort déterminisme socio-économique mesuré en France par l’OCDE (PISA 2025), bien que dépourvue de mécanisme d’affectation chiffré.',
+            refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-7',
@@ -105,6 +138,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS', 'GLUCK_PLAN_ECO'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Investissement structurant sur la rénovation thermique et la résilience canicule du bâti scolaire, identifié comme un retard majeur par la Cour des comptes.',
+            refs: ['COUR_COMPTES', 'GLUCK_PLAN_ECO'],
+          },
+        ],
       },
       {
         axeId: 'edu-10',
@@ -184,6 +228,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'L’objectif de revalorisation est cohérent avec la crise d’attractivité (Dolton & Marcenaro-Gutierrez), mais l’adossement exclusif aux coupes rectorales est jugé insuffisant par la Cour des comptes.',
+            refs: ['COUR_COMPTES', 'DOLTON_MARCENARO_2011'],
+          },
+        ],
       },
       {
         axeId: 'edu-2',
@@ -206,6 +261,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Priorité aux savoirs fondamentaux cohérente avec le recul observé en mathématiques et en lecture dans PISA 2025.',
+            refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-4',
@@ -251,6 +317,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-4'],
+            justification:
+              'Coût budgétaire et logistique certain pour un effet pédagogique ou disciplinaire non démontré dans les données longitudinales.',
+            theses: {
+              theseFavorable:
+                'Vise à renforcer la discipline et atténuer les marqueurs socio-économiques visibles entre élèves.',
+              risqueOuCritique:
+                'Ansari et al. (2022) n’observent aucun gain probant de l’uniforme sur les résultats scolaires, l’assiduité ou le comportement, et relèvent un léger recul du sentiment d’appartenance.',
+            },
+            refs: ['ANSARI_UNIFORM_2022'],
+          },
+        ],
       },
       {
         axeId: 'edu-8',
@@ -306,6 +390,18 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-EDU-3'],
+            justification:
+              'Risque d’érosion de l’attractivité universitaire et du vivier doctoral en l’absence de mécanisme compensatoire de bourses ou de prêts contingents.',
+            refs: ['MURPHY_TUITION_2019', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-13',
@@ -318,6 +414,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse directe en volume à la tension sur le logement étudiant, premier poste de précarité dans l’enseignement supérieur.',
+            refs: ['DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-14',
@@ -340,6 +447,18 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EDU-4'],
+            justification:
+              'L’interdiction effective des téléphones portables améliore mesurablement les résultats aux examens, notamment pour les élèves les plus fragiles (Beland & Murphy, 2016).',
+            refs: ['BELAND_MURPHY_2016'],
+          },
+        ],
       },
     ],
     lisnard: [
@@ -353,6 +472,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Vise à stimuler l’attractivité et l’incitation professionnelle (Dolton & Marcenaro-Gutierrez, 2011), mais sans enveloppe chiffrée et avec un financement incertain sur les seules coupes rectorales.',
+            theses: {
+              theseFavorable:
+                'Lier une hausse salariale à des missions et à l’évaluation permet de cibler les besoins des établissements sans gonfler uniformément la masse salariale.',
+              risqueOuCritique:
+                'Selon la Cour des comptes, les économies sur l’administration centrale/rectorale ne suffisent pas à financer une revalorisation massive du corps enseignant.',
+            },
+            refs: ['DOLTON_MARCENARO_2011', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'edu-2',
@@ -364,6 +500,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-2'],
+            justification:
+              'Risque d’accentuation des pénuries d’enseignants expérimentés dans les établissements les moins attractifs faute de mécanisme de péréquation.',
+            theses: {
+              theseFavorable:
+                'Assure une meilleure adéquation entre projets d’équipe et profils enseignants tout en responsabilisant la direction.',
+              risqueOuCritique:
+                'L’expérience des quasi-marchés dérégulés (Suède 1992–2015, OCDE) montre une polarisation rapide entre établissements favorisés et quartiers populaires.',
+            },
+            refs: ['WOESSMANN_OCDE_AUTONOMIE', 'OCDE_PISA_2025'],
+          },
+        ],
       },
       {
         axeId: 'edu-3',
@@ -375,6 +529,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Orientation ciblant le recul des compétences de base documenté en France par PISA 2025.',
+            refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-4',
@@ -398,6 +563,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-2'],
+            justification:
+              'L’autonomie complète n’améliore les résultats qu’associée à des évaluations standardisées et à une péréquation sociale forte, absente à ce stade.',
+            theses: {
+              theseFavorable:
+                'Woessmann (2016) montre que l’autonomie de gestion et pédagogique accroît la performance lorsqu’elle s’accompagne d’examens nationaux externes.',
+              risqueOuCritique:
+                'Le précédent suédois des friskolor (P-EDU-2, OCDE) démontre qu’une autonomie dérégulée sans contrôle de mixité dégrade l’équité et la moyenne PISA.',
+            },
+            refs: ['WOESSMANN_OCDE_AUTONOMIE', 'OCDE_PISA_2025'],
+          },
+        ],
       },
       {
         axeId: 'edu-6',
@@ -409,6 +592,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG', 'LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-2'],
+            justification:
+              'L’assouplissement de la carte scolaire sans péréquation sociale tend à renforcer la ségrégation entre établissements.',
+            theses: {
+              theseFavorable:
+                'Les internats d’excellence offrent une voie d’ascension ciblée pour des élèves volontaires de milieux défavorisés.',
+              risqueOuCritique:
+                'L’OCDE relève que le relâchement de la sectorisation accentue l’évitement scolaire des classes favorisées et le déterminisme social.',
+            },
+            refs: ['OCDE_PISA_2025', 'WOESSMANN_OCDE_AUTONOMIE'],
+          },
+        ],
       },
       {
         axeId: 'edu-7',
@@ -475,6 +676,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Supprimer l’algorithme national d’affectation en santé sans mécanisme alternatif transparent crée un risque d’engorgement et d’opacité des admissions.',
+            refs: ['DEPP_RERS', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'edu-13',
@@ -522,6 +734,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification:
+              'Revalorisation générale chiffrée améliorant directement la position salariale relative des enseignants, facteur clé de recrutement et de qualité scolaire (Dolton & Marcenaro-Gutierrez, 2011).',
+            refs: ['DOLTON_MARCENARO_2011', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-2',
@@ -533,6 +756,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027', 'LFI_S1'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Les pré-recrutements rémunérés combinés aux créations de postes élargissent directement le vivier de candidats aux concours.',
+            refs: ['DEPP_RERS', 'OCDE_PISA_2025'],
+          },
+        ],
       },
       {
         axeId: 'edu-3',
@@ -556,6 +790,18 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EDU-1'],
+            justification:
+              'La réduction de la taille des classes au primaire améliore durablement les acquis et réduit les inégalités sociales (Piketty & Valdenaire, 2006 ; Project STAR).',
+            refs: ['PIKETTY_VALDENAIRE_2006', 'PROJECT_STAR'],
+          },
+        ],
       },
       {
         axeId: 'edu-5',
@@ -600,6 +846,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Comble un angle mort majeur de l’école inclusive en mettant fin au temps partiel subi et à la rotation élevée des accompagnants (DEPP, Cour des comptes).',
+            refs: ['DEPP_RERS', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'edu-9',
@@ -611,6 +868,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S2', 'LFI_S1'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse financée au vieillissement et à la vulnérabilité thermique du bâti scolaire, intégrée au fonds général d’adaptation.',
+            refs: ['COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'edu-10',
@@ -622,6 +890,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Les méta-analyses montrent l’inefficacité moyenne du regroupement rigide par niveau entre classes et l’intérêt de l’hétérogénéité encadrée.',
+            theses: {
+              theseFavorable:
+                'Steenbergen-Hu et al. (2016) et Hattie (2009) établissent que les groupes de niveau rigides entre classes n’améliorent pas la moyenne et pénalisent les élèves fragiles.',
+              risqueOuCritique:
+                'La suppression des groupes de niveau suppose des effectifs réduits ou du co-enseignement intra-classe pour gérer l’hétérogénéité pédagogique.',
+            },
+            refs: ['STEENBERGEN_HU_2016', 'HATTIE_2009'],
+          },
+        ],
       },
       {
         axeId: 'edu-11',
@@ -645,6 +930,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'L’accès garanti sans régulation expose les filières en tension (STAPS, droit, psychologie, santé) à une saturation et à un échec élevé en L1 tant que les créations de places suivent avec retard.',
+            theses: {
+              theseFavorable:
+                'Lève les biais socio-territoriaux d’orientation et élargit l’accès démocratique à l’enseignement supérieur.',
+              risqueOuCritique:
+                'Sans calibrage rapide des capacités d’accueil et d’encadrement, la fin des critères de régulation risque d’accroître les taux d’abandon en première année.',
+            },
+            refs: ['DEPP_RERS', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'edu-13',
@@ -657,6 +959,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Transfert social chiffré ciblant directement la précarité alimentaire et matérielle des étudiants, réduisant la nécessité du travail salarié concurrent des études.',
+            refs: ['DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-14',
@@ -693,6 +1006,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026', 'PHIL_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: 2,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification:
+              'Revalorisation salariale chiffrée de grande ampleur (+20 % sur 5 ans) appuyée sur le dividende démographique, répondant frontalement au décrochage salarial OCDE (Dolton & Marcenaro-Gutierrez, 2011).',
+            refs: ['DOLTON_MARCENARO_2011', 'OCDE_PISA_2025'],
+          },
+        ],
       },
       {
         axeId: 'edu-2',
@@ -704,6 +1028,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-1'],
+            justification:
+              'Réduire les postes au prorata de la baisse démographique finance la hausse salariale mais renonce à une baisse plus large de la taille des classes au primaire.',
+            theses: {
+              theseFavorable:
+                'Permet de financer durablement la revalorisation enseignante (+20 %) sans creuser le déficit structurel.',
+              risqueOuCritique:
+                'Selon Piketty & Valdenaire (2006), la baisse démographique offre une occasion rare de réduire les effectifs par classe au primaire, levier avéré de réduction des inégalités.',
+            },
+            refs: ['PIKETTY_VALDENAIRE_2006', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-3',
@@ -715,6 +1057,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Priorité explicite au français, aux mathématiques et à l’évaluation des acquis, cohérente avec le diagnostic PISA 2025.',
+            refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-4',
@@ -737,6 +1090,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-2'],
+            justification:
+              'Articulation de l’autonomie pédagogique avec les évaluations nationales de fondamentaux, conforme au schéma de redevabilité de Woessmann (2016).',
+            theses: {
+              theseFavorable:
+                'L’autonomie combinée au maintien de la sectorisation et aux évaluations nationales améliore l’efficacité locale sans dérégulation marchande (Woessmann, 2016).',
+              risqueOuCritique:
+                'Exige une formation managériale et un accompagnement des équipes de direction pour éviter des écarts de qualité entre établissements.',
+            },
+            refs: ['WOESSMANN_OCDE_AUTONOMIE', 'OCDE_PISA_2025'],
+          },
+        ],
       },
       {
         axeId: 'edu-6',
@@ -782,6 +1153,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Mécanisme budgétaire concret (part du fonds d’adaptation de 2 Md€/an) ciblant l’adaptation thermique et canicule des écoles.',
+            refs: ['COUR_COMPTES', 'HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'edu-10',
@@ -815,6 +1197,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse aux besoins en compétences scientifiques et industrielles, bien que sans chiffrage détaillé du coût par place.',
+            refs: ['DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-13',
@@ -861,6 +1254,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Revalorisation non chiffrée et dépendante des coupes administratives, peu à même d’inverser le déficit d’attractivité salariale (Cour des comptes ; Dolton & Marcenaro-Gutierrez, 2011).',
+            refs: ['COUR_COMPTES', 'DOLTON_MARCENARO_2011'],
+          },
+        ],
       },
       {
         axeId: 'edu-2',
@@ -883,6 +1287,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Recentrage disciplinaire répondant à la baisse des performances en mathématiques et lecture mesurée par PISA 2025.',
+            refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-4',
@@ -983,6 +1398,18 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EDU-3'],
+            justification:
+              'Hausse directe des frais sans prêts contingents au revenu (frein à l’accès selon Murphy et al., 2019) combinée à une division par 2,5 des étudiants étrangers affaiblissant le vivier doctoral et la recherche.',
+            refs: ['MURPHY_TUITION_2019', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-13',
@@ -994,6 +1421,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EDU-3'],
+            justification:
+              'La compensation par bourses reste non chiffrée face au renchérissement immédiat du coût des études.',
+            theses: {
+              theseFavorable:
+                'Élève le soutien aux étudiants des classes moyennes aujourd’hui exclus des échelons de bourses sur critères sociaux.',
+              risqueOuCritique:
+                'Sans barème détaillé ni prêts remboursables sous condition de revenus futurs (Murphy et al., 2019), la hausse des droits d’inscription pèse sur l’accès des ménages modestes et intermédiaires.',
+            },
+            refs: ['MURPHY_TUITION_2019', 'DEPP_RERS'],
+          },
+        ],
       },
       {
         axeId: 'edu-14',
@@ -1016,6 +1461,18 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d1',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EDU-4'],
+            justification:
+              'L’interdiction effective des téléphones portables améliore les résultats aux examens, avec des gains concentrés sur les élèves fragiles (Beland & Murphy, 2016).',
+            refs: ['BELAND_MURPHY_2016'],
+          },
+        ],
       },
     ],
   },

@@ -88,37 +88,49 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('classe les 6 candidats par domaine thématique et sur la moyenne globale des 10 domaines', () => {
+  it('classe les 6 candidats par domaine thématique et sur la moyenne globale des 10 domaines (modes fond et forme)', () => {
     for (const sc of ['median', '100'] as const) {
       const cmp = calculerComparaison(sc)
 
-      for (const cat of CATEGORIES_PROGRAMMES) {
-        const resDom = calculerClassementDomaine(cmp, cat.id)
-        expect(resDom.lignes).toHaveLength(6)
-        for (let i = 0; i < resDom.lignes.length; i++) {
-          const l = resDom.lignes[i]
-          expect(l.scoreExact).toBeGreaterThan(0)
-          expect(l.scoreExact).toBeLessThan(100)
-          expect(l.rang).toBeGreaterThanOrEqual(1)
-          expect(l.rang).toBeLessThanOrEqual(6)
-          if (i > 0) {
-            expect(resDom.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
+      for (const mode of ['fond', 'forme'] as const) {
+        for (const cat of CATEGORIES_PROGRAMMES) {
+          const resDom = calculerClassementDomaine(cmp, cat.id, mode)
+          expect(resDom.mode).toBe(mode)
+          expect(resDom.lignes).toHaveLength(6)
+          for (let i = 0; i < resDom.lignes.length; i++) {
+            const l = resDom.lignes[i]
+            expect(l.scoreExact).toBeGreaterThan(0)
+            expect(l.scoreExact).toBeLessThan(100)
+            expect(l.scoreFondExact).toBeGreaterThan(0)
+            expect(l.scoreFormeExact).toBeGreaterThan(0)
+            expect(l.rang).toBeGreaterThanOrEqual(1)
+            expect(l.rang).toBeLessThanOrEqual(6)
+            if (i > 0) {
+              expect(resDom.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
+            }
           }
         }
-      }
 
-      const resGlob = calculerClassementGlobalDomaines(cmp)
-      expect(resGlob.lignes).toHaveLength(6)
-      for (let i = 0; i < resGlob.lignes.length; i++) {
-        const l = resGlob.lignes[i]
-        const moyenneAttendue =
-          CATEGORIES_PROGRAMMES.reduce((s, c) => s + l.parCategorie[c.id].sommeExacte, 0) /
-          CATEGORIES_PROGRAMMES.length
-        expect(l.scoreExact).toBeCloseTo(moyenneAttendue, 8)
-        expect(l.scoreExact).toBeGreaterThan(0)
-        expect(l.scoreExact).toBeLessThan(100)
-        if (i > 0) {
-          expect(resGlob.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
+        const resGlob = calculerClassementGlobalDomaines(cmp, mode)
+        expect(resGlob.mode).toBe(mode)
+        expect(resGlob.lignes).toHaveLength(6)
+        for (let i = 0; i < resGlob.lignes.length; i++) {
+          const l = resGlob.lignes[i]
+          const moyenneAttendue =
+            CATEGORIES_PROGRAMMES.reduce(
+              (s, c) =>
+                s +
+                (mode === 'fond'
+                  ? l.parCategorie[c.id].evaluationFond.sommeExacte
+                  : l.parCategorie[c.id].evaluationFormelle.sommeExacte),
+              0,
+            ) / CATEGORIES_PROGRAMMES.length
+          expect(l.scoreExact).toBeCloseTo(moyenneAttendue, 8)
+          expect(l.scoreExact).toBeGreaterThan(0)
+          expect(l.scoreExact).toBeLessThan(100)
+          if (i > 0) {
+            expect(resGlob.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
+          }
         }
       }
     }

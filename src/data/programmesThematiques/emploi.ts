@@ -16,6 +16,17 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EMP-2'],
+            justification: 'Une hausse modérée du SMIC (+4 %) combinée à une baisse de CSG accroît le revenu net du travail dans la zone où Dube (2019) mesure un effet emploi quasi nul.',
+            refs: ['DUBE_2019', 'GLUCK_PROG'],
+          },
+        ],
       },
       {
         axeId: 'emp-2',
@@ -28,6 +39,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG', 'OFCE'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Préserve les allègements ciblés ≤ 1,6 SMIC les plus protecteurs de l’emploi peu qualifié selon Bozio & Wasmer (2024).',
+            refs: ['BOZIO_WASMER_2024', 'SENAT_AIDES_2025'],
+          },
+        ],
       },
       {
         axeId: 'emp-3',
@@ -50,6 +71,21 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PROG', 'GLUCK_WIKI'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-3'],
+            justification: 'Protège la qualité de l’appariement salarial et évite la bascule vers le RSA, mais accroît le coût Unédic et peut ralentir certaines reprises en phase haute.',
+            theses: {
+              theseFavorable: 'Évite les reclassements précaires et les radiations en période de chômage > 8 % (Schmieder et al., 2016).',
+              risqueOuCritique: 'Allonger l’indemnisation réduit l’incitation financière à la reprise rapide lorsque l’activité repart.',
+            },
+            refs: ['SCHMIEDER_2016', 'UNEDIC'],
+          },
+        ],
       },
       {
         axeId: 'emp-5',
@@ -119,6 +155,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond aux goulots de recrutement immédiats dans le BTP, la transition et la santé sans peser sur les délais de formation.',
+            refs: ['INSEE_EMPLOI', 'GLUCK_PLAN_ECO'],
+          },
+        ],
       },
       {
         axeId: 'emp-11',
@@ -188,6 +234,20 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'OFCE'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Vise à débloquer les salaires au-dessus du SMIC sans alourdir le coût du travail, mais comporte un fort effet d’aubaine jusqu’à 3 SMIC (OFCE/IPP).',
+            theses: {
+              theseFavorable: 'Incite à sortir de la compression salariale (« smicardisation ») autour de 1 à 1,6 SMIC.',
+              risqueOuCritique: 'Subventionne des hausses salariales qui auraient eu lieu spontanément jusqu’à 3 SMIC pour un coût budgétaire élevé (Bozio & Wasmer, 2024).',
+            },
+            refs: ['BOZIO_WASMER_2024', 'OFCE'],
+          },
+        ],
       },
       {
         axeId: 'emp-2',
@@ -200,6 +260,17 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EMP-1'],
+            justification: 'Cahuc & Carcillo (2014) démontrent sur la loi TEPA que la défiscalisation des heures sup. génère de l’optimisation sans créer d’heures ni d’emplois nets.',
+            refs: ['CAHUC_CARCILLO_2014'],
+          },
+        ],
       },
       {
         axeId: 'emp-3',
@@ -290,6 +361,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_PROG', 'RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Le refus de main-d’œuvre étrangère dans les métiers en tension, couplé à −80 000 postes, risque d’aggraver les goulots d’étranglement (BTP, santé, hôtellerie).',
+            refs: ['INSEE_EMPLOI', 'DARES_RSA_2025'],
+          },
+        ],
       },
       {
         axeId: 'emp-11',
@@ -359,6 +440,21 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL', 'LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-3'],
+            justification: 'La désindexation du SMIC et le plafonnement des aides sociales accroissent le risque de travailleurs pauvres observé avec les minijobs allemands.',
+            theses: {
+              theseFavorable: 'Augmente le salaire net par baisse de cotisations sans renchérir le coût du travail brut.',
+              risqueOuCritique: 'Dustmann et al. (2014) montrent que la modération du bas de l’échelle salariale sans plancher fort accroît les inégalités et la pauvreté laborieuse.',
+            },
+            refs: ['DUSTMANN_2014', 'LISN_SIMUL'],
+          },
+        ],
       },
       {
         axeId: 'emp-2',
@@ -371,6 +467,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL', 'CARBONNIER_2022'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            refs: ['BOZIO_WASMER_2024', 'LISN_SIMUL'],
+            justification: 'La baisse de 35 Md€ de cotisations et les charges négatives ciblées sur le RSA longue durée réduisent le coût d’embauche des moins qualifiés.',
+          },
+        ],
       },
       {
         axeId: 'emp-3',
@@ -394,6 +500,21 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-3'],
+            justification: 'Vise une activation à la Hartz à moyen terme, mais Schmieder et al. (2016) montrent un effet très faible en récession et un report vers l’assistance.',
+            theses: {
+              theseFavorable: 'Accélère la reprise d’emploi à moyen terme (lois Hartz, Dustmann et al., 2014).',
+              risqueOuCritique: 'En phase de récession technique (> 8,2 % chômage), le durcissement déprime la demande et dégrade l’appariement salarial (Schmieder et al., 2016).',
+            },
+            refs: ['SCHMIEDER_2016', 'DUSTMANN_2014'],
+          },
+        ],
       },
       {
         axeId: 'emp-5',
@@ -531,6 +652,21 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-2'],
+            justification: 'Réduit fortement la pauvreté laborieuse et soutient la consommation, mais l’ampleur (+12 % immédiat) expose les TPE exposées à des pertes d’emploi modérées.',
+            theses: {
+              theseFavorable: 'Effet net positif sur le pouvoir d’achat des bas salaires et la consommation intérieure (AIReF 2020 ; Dube 2019).',
+              risqueOuCritique: 'Au-delà de +10–15 %, les études espagnoles (BdE 2021) mesurent des destructions d’emplois sur les jeunes et peu qualifiés.',
+            },
+            refs: ['DUBE_2019', 'AIREF_2020', 'BDE_2021'],
+          },
+        ],
       },
       {
         axeId: 'emp-2',
@@ -543,6 +679,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S6', 'BOZIO_WASMER_2024'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Directement conforme à Bozio & Wasmer (2024) : recentre les exonérations sous 1,6 SMIC et réduit les trappes à bas salaires.',
+            refs: ['BOZIO_WASMER_2024', 'LFI_S6'],
+          },
+        ],
       },
       {
         axeId: 'emp-3',
@@ -555,6 +701,17 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EMP-4'],
+            justification: 'Crépon et al. (2005) et Askenazy (2013) montrent qu’une RTT vers 32 h sans modération salariale ni allègements dédiés alourdit fortement le coût horaire.',
+            refs: ['CREPON_2005_35H', 'ASKENAZY_2013'],
+          },
+        ],
       },
       {
         axeId: 'emp-4',
@@ -625,6 +782,20 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S6'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Réduit fortement la pauvreté monétaire et le non-recours, mais la suppression de contrepartie au niveau du seuil de pauvreté pose la question des incitations.',
+            theses: {
+              theseFavorable: 'Supprime les radiations punitives et réduit la grande pauvreté chez les jeunes et isolés (Dares 2025).',
+              risqueOuCritique: 'Réduit l’écart financier entre minima sociaux et emplois à temps partiel rémunérés au SMIC.',
+            },
+            refs: ['DARES_RSA_2025', 'LFI_S6'],
+          },
+        ],
       },
       {
         axeId: 'emp-10',
@@ -637,6 +808,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027', 'INSEE_EMPLOI'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d4',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Répond directement aux tensions de main-d’œuvre déclarées dans le bâtiment, l’hôtellerie et les services à la personne tout en élargissant l’assiette cotisante.',
+            refs: ['INSEE_EMPLOI', 'LFI_AEC_2027'],
+          },
+        ],
       },
       {
         axeId: 'emp-11',
@@ -706,6 +887,25 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-EMP-1'],
+            justification: 'Cahuc & Carcillo (2014) montrent que l’exonération des heures supplémentaires (loi TEPA) subventionne des heures existantes sans créer d’emplois nets.',
+            refs: ['CAHUC_CARCILLO_2014'],
+          },
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Procure un gain de revenu net d’environ 1 000 €/an aux salariés effectuant des heures supplémentaires.',
+            refs: ['PHIL_THEME_2026'],
+          },
+        ],
       },
       {
         axeId: 'emp-2',
@@ -718,6 +918,17 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Soutient la demande de travail industrielle à moyen terme en réduisant la fiscalité sur la production (Martin & Trannoy, 2019).',
+            refs: ['MARTIN_TRANNOY_2019', 'PHIL_PROG'],
+          },
+        ],
       },
       {
         axeId: 'emp-3',
@@ -742,6 +953,21 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'UNEDIC'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d4',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-3'],
+            justification: 'Active le retour à l’emploi à long terme (Hartz) mais en phase de récession risque un fort déversement vers le RSA et des emplois déclassés.',
+            theses: {
+              theseFavorable: 'Favorise la sortie du chômage de longue durée à moyen terme (Dustmann et al., 2014) tout en protégeant les > 50 ans.',
+              risqueOuCritique: 'Schmieder et al. (2016) montrent un effet très réduit en récession et un basculement coûteux vers le RSA (Unédic).',
+            },
+            refs: ['SCHMIEDER_2016', 'DUSTMANN_2014', 'UNEDIC'],
+          },
+        ],
       },
       {
         axeId: 'emp-5',
@@ -881,6 +1107,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Augmente le revenu net des salariés actifs, mais les baisses d’allocations (−34 Md€) réduisent le filet de sécurité des ménages précaires.',
+            refs: ['RET_PROG', 'RET_LCP_SENAT'],
+          },
+        ],
       },
       {
         axeId: 'emp-2',
@@ -893,6 +1129,17 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-1'],
+            justification: 'Réduit durablement le coût du travail et les impôts de production (Martin & Trannoy, 2019 ; Bozio & Wasmer, 2024).',
+            refs: ['MARTIN_TRANNOY_2019', 'BOZIO_WASMER_2024'],
+          },
+        ],
       },
       {
         axeId: 'emp-3',
@@ -916,6 +1163,21 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['RET_PROG', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d2',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-EMP-3'],
+            justification: 'Logique d’activation inspirée de Hartz, mais une coupe de −30 Md€ en récession technique entraîne un choc de demande et un report vers l’assistance.',
+            theses: {
+              theseFavorable: 'Incite financièrement à la reprise rapide d’emploi sur le modèle des réformes allemandes (Dustmann et al., 2014).',
+              risqueOuCritique: 'Schmieder et al. (2016) et Blanchard & Leigh (2013) documentent un faible effet retour à l’emploi en bas de cycle et une hausse de la pauvreté.',
+            },
+            refs: ['SCHMIEDER_2016', 'DUSTMANN_2014', 'BLANCHARD_LEIGH_2013'],
+          },
+        ],
       },
       {
         axeId: 'emp-5',
@@ -985,6 +1247,16 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Combinée à −400 000 postes publics, la restriction drastique de l’immigration de travail aggrave les goulots d’étranglement dans le soin, le BTP et l’aide à la personne.',
+            refs: ['INSEE_EMPLOI', 'DARES_RSA_2025'],
+          },
+        ],
       },
       {
         axeId: 'emp-11',

@@ -27,6 +27,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_WIKI', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'Maintien du socle nucléaire existant combiné aux nouveaux EPR, conformément à tous les scénarios de sécurité d’approvisionnement RTE 2050.',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-3',
@@ -38,6 +50,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'Le déploiement rapide des EnR et réseaux électriques comble le besoin de capacités décarbonées avant la mise en service des EPR2 post-2038 (RTE 2050).',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-4',
@@ -61,6 +85,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-CLIM-4'],
+            justification:
+              'Financement public prioritaire sur l’isolation des logements et bâtiments publics répondant au retard du secteur bâtiment dans la SNBC 3 (CAE / I4CE).',
+            refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-6',
@@ -83,6 +119,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO', 'GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Report modal ciblé sur le premier poste émetteur (transports, ~32 % des émissions françaises selon le HCC / SNBC 3).',
+            refs: ['HCC_SNBC3', 'PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-8',
@@ -95,6 +142,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO', 'GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-3'],
+            justification:
+              'La suppression de niches brunes et le MACF alignent les incitations-prix sans taxe carburant régressive sur les ménages ruraux (Douenne & Fabre, 2022 ; Pisani-Ferry & Mahfouz, 2023).',
+            refs: ['PISANI_FERRY_MAHFOUZ_2023', 'TAXE_CARBONE_SUEDE_GJ'],
+          },
+        ],
       },
       {
         axeId: 'ecol-9',
@@ -107,6 +166,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO', 'GLUCK_CEPIC'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Effort d’investissement public (40 Md€/an) au niveau des besoins identifiés par Pisani-Ferry & Mahfouz (2023), sous contrainte d’accord européen sur les 15 Md€/an communs.',
+            refs: ['PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-10',
@@ -163,6 +233,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Réponse directe à la vulnérabilité thermique des bâtiments scolaires face aux vagues de chaleur soulignée par le HCC.',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-15',
@@ -199,6 +280,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_THEME_2026', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Prolongation du parc nucléaire existant et EPR2 préservant le socle électrique pilotable décarboné, avec contraintes calendaires et industrielles après 2038 (Cour des comptes, 2025).',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-3',
@@ -211,6 +303,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: -2,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'Selon RTE 2050, un moratoire éolien coupe la principale source de nouvelles capacités décarbonées mobilisables avant la mise en service des EPR2 (~2038+), créant un déficit d’électrification.',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-4',
@@ -234,6 +338,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-CLIM-4'],
+            justification:
+              'La levée de l’obligation DPE sans plan alternatif de rénovation globale ralentit la résorption des passoires thermiques dans le bâtiment (CAE / I4CE ; HCC).',
+            refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-6',
@@ -245,6 +361,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Retarde l’électrification du parc automobile, premier poste d’émissions de gaz à effet de serre en France selon la SNBC 3 (HCC).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-7',
@@ -268,6 +395,24 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
         refs: ['RN_PROG', 'OFCE'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: -0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-CLIM-3'],
+            justification:
+              'Protège le pouvoir d’achat des ménages ruraux captifs de la voiture mais subventionne directement la consommation d’énergies fossiles à coût budgétaire élevé.',
+            theses: {
+              theseFavorable:
+                'Évite une hausse régressive des taxes sur les carburants sans alternatives de transport en zone rurale (leçons des Gilets jaunes, Douenne & Fabre 2022).',
+              risqueOuCritique:
+                'Une baisse généralisée de TVA sur les carburants affaiblit le signal-prix carbone et subventionne indifféremment les ménages aisés et modestes au détriment des investissements verts (Pisani-Ferry & Mahfouz, 2023).',
+            },
+            refs: ['TAXE_CARBONE_SUEDE_GJ', 'PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-9',
@@ -302,6 +447,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'L’assouplissement du ZAN réduit la protection des sols naturels et accroît le risque d’imperméabilisation et d’inondation souligné par le HCC.',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-12',
@@ -313,6 +469,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Freine la transition agroécologique et la réduction des émissions/intrants agricoles suivies par la SNBC 3 (HCC).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-13',
@@ -370,6 +537,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Soutien au socle nucléaire pilotable décarboné, indispensable selon RTE 2050 pour limiter les coûts de flexibilité.',
+            refs: ['RTE_2050'],
+          },
+        ],
       },
       {
         axeId: 'ecol-3',
@@ -381,6 +559,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL', 'LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'L’arrêt des soutiens aux EnR ralentit les nouvelles capacités décarbonées disponibles avant 2038, créant un déficit intermédiaire d’électrification selon RTE 2050.',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-4',
@@ -404,6 +594,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-CLIM-4'],
+            justification:
+              'La suppression du DPE et des obligations locatives supprime le principal levier incitatif à la rénovation des passoires thermiques (CAE / I4CE ; HCC).',
+            refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-6',
@@ -415,6 +617,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Sans plan ferroviaire ni soutien à l’électrification automobile, l’opposition à l’échéance 2035 et aux ZFE retarde la décarbonation des transports (HCC / SNBC 3).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-7',
@@ -448,6 +661,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG', 'LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La contraction de l’investissement public (−15 Md€/an) contredit le besoin d’investissements publics additionnels (+25–35 Md€/an) établi par Pisani-Ferry & Mahfouz (2023).',
+            refs: ['PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-10',
@@ -470,6 +694,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_ECOLE_BUREAUCRATIE'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: -1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'L’abrogation des contraintes ZAN accroît l’artificialisation des sols, la vulnérabilité au ruissellement et l’érosion des puits carbone (HCC / SNBC 3).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-12',
@@ -540,6 +775,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['LFI_AEC_2027', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: -1,
+            horizon: 'long-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-1'],
+            justification:
+              'Selon RTE 2050 et Jarvis et al. (2022), la sortie du nucléaire et l’abandon des EPR2 accroissent nettement les coûts réseaux/stockage et le risque de tensions ou de recours fossile transitoire.',
+            refs: ['JARVIS_2022_NUKE', 'RTE_2050'],
+          },
+        ],
       },
       {
         axeId: 'ecol-3',
@@ -552,6 +799,23 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_PLANS', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification:
+              'Accélération rapide des capacités renouvelables et marines à court-moyen terme (RTE 2050), mais devant compenser à terme le retrait nucléaire.',
+            theses: {
+              theseFavorable:
+                'L’éolien et le solaire sont les filières décarbonées déployables le plus rapidement avant 2035 pour accompagner l’électrification.',
+              risqueOuCritique:
+                'Sans socle nucléaire, atteindre 100 % d’EnR exige un surdimensionnement très coûteux des réseaux et du stockage saisonnier (RTE 2050).',
+            },
+            refs: ['RTE_2050', 'JARVIS_2022_NUKE'],
+          },
+        ],
       },
       {
         axeId: 'ecol-4',
@@ -576,6 +840,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S2', 'LFI_PLANS'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-CLIM-4'],
+            justification:
+              'La rénovation globale performante couplée à un plan de formation RGE répond directement aux goulots identifiés par le CAE et I4CE, malgré un risque de tension inflationniste sur le BTP.',
+            refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-6',
@@ -588,6 +864,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S3', 'LFI_PLANS'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Oriente la demande vers des véhicules électriques légers économes en batteries, cohérent avec la baisse d’émissions des transports (HCC / SNBC 3).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-7',
@@ -599,6 +886,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_PLANS', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Investissements structurants sur le fret et les lignes du quotidien ciblant la baisse des émissions routières dans la SNBC 3.',
+            refs: ['HCC_SNBC3', 'PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-8',
@@ -611,6 +909,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-3'],
+            justification:
+              'Supprime les subventions fossiles et corrige les effets régressifs par l’accompagnement social et les alternatives de transport (Douenne & Fabre, 2022).',
+            refs: ['TAXE_CARBONE_SUEDE_GJ', 'PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-9',
@@ -623,6 +933,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'LFI_S4', 'LFI_PLANS'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Mobilisation budgétaire et bancaire supérieure aux seuils requis identifiés par Pisani-Ferry & Mahfouz (2023), avec aléa sur la soutenabilité du crédit bancaire public.',
+            refs: ['PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-10',
@@ -634,6 +955,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Rénovation des réseaux contre les fuites et tarification progressive favorisant la sobriété hydrique (HCC).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-11',
@@ -645,6 +977,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Protection des puits de carbone forestiers et application stricte du ZAN répondant à la dégradation des puits forestiers documentée par le HCC.',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-12',
@@ -656,6 +999,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Répond au retard du secteur agricole dans la SNBC 3 (intrants azotés et élevage intensif) avec accompagnement économique des transitions.',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-13',
@@ -679,6 +1033,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: 2,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Dotation budgétaire immédiate et massive (10 Md€/an) dédiée à l’adaptation aux canicules, inondations et retrait-gonflement des argiles (HCC ; Pisani-Ferry & Mahfouz, 2023).',
+            refs: ['HCC_SNBC3', 'PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-15',
@@ -715,6 +1080,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['PHIL_THEME_2026', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'Relance nucléaire d’ampleur (+8 EPR2 soit 14 au total) garantissant le socle électrique décarboné à long terme, mais exposée aux risques de coûts et délais documentés par la Cour des comptes (2025).',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-3',
@@ -726,6 +1103,24 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'Maintien d’un mix combiné nucléaire + EnR cohérent avec RTE 2050, sans cible chiffrée de puissance renouvelable d’ici 2035.',
+            theses: {
+              theseFavorable:
+                'Évite le trou capacitaire d’un moratoire sur les EnR tout en préparant la montée en charge nucléaire.',
+              risqueOuCritique:
+                'L’absence de trajectoire chiffrée sur les réseaux et les EnR laisse incertain le rythme réel d’électrification avant 2038 (Cour des comptes, 2025).',
+            },
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-4',
@@ -781,6 +1176,24 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-ECO-CLIM-3'],
+            justification:
+              'Privilégie l’acceptabilité sociale en évitant un choc de fiscalité carbone sans compensation, mais ne propose pas de signal-prix redistribué ni de baisse des niches fossiles.',
+            theses: {
+              theseFavorable:
+                'Évite une hausse régressive pesant sur les ménages périurbains et ruraux (Douenne & Fabre, 2022).',
+              risqueOuCritique:
+                'Renonce à la fois au signal-prix et aux recettes de suppression des niches brunes pour financer la transition (Pisani-Ferry & Mahfouz, 2023).',
+            },
+            refs: ['TAXE_CARBONE_SUEDE_GJ', 'PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-9',
@@ -793,6 +1206,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Financement ciblé et soutenable pour l’adaptation (2 Md€/an), mais nettement inférieur aux besoins globaux d’investissement transition chiffrés par Pisani-Ferry & Mahfouz (2023).',
+            refs: ['PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-10',
@@ -837,6 +1261,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Cible la décarbonation des procédés industriels difficiles à électrifier (ciment, chimie) prévue dans la SNBC 3.',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-14',
@@ -849,6 +1284,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Mécanisme concret et directement actionnable protégeant les populations vulnérables (EHPAD, hôpitaux, écoles) contre les canicules (HCC).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-15',
@@ -885,6 +1331,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RET_THEME_2026', 'RTE_2050'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: 1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La prolongation maximale du parc existant (sous aval ASNR) est le levier de production décarbonée le plus compétitif selon RTE 2050, tandis que les RNR ne produiront qu’à long terme.',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-3',
@@ -897,6 +1354,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d2',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-ECO-CLIM-2'],
+            justification:
+              'L’arrêt des soutiens à l’éolien terrestre freine le déploiement des capacités électriques décarbonées requises avant l’arrivée des EPR2 post-2038 (RTE 2050).',
+            refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+          },
+        ],
       },
       {
         axeId: 'ecol-4',
@@ -919,6 +1388,18 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-ECO-CLIM-4'],
+            justification:
+              'L’assouplissement du DPE sans plan alternatif de rénovation globale freine la sortie des logements énergivores (CAE / I4CE ; HCC).',
+            refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-6',
@@ -930,6 +1411,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -1,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Retarde l’électrification du parc routier sans plan ferroviaire ni soutien alternatif à la mobilité décarbonée (HCC / SNBC 3).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-7',
@@ -963,6 +1455,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026', 'RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La contraction globale de l’investissement public (−12 Md€/an) réduit les marges de financement public pourtant nécessaires selon Pisani-Ferry & Mahfouz (2023).',
+            refs: ['PISANI_FERRY_MAHFOUZ_2023'],
+          },
+        ],
       },
       {
         axeId: 'ecol-10',
@@ -985,6 +1488,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Relâche les garde-fous contre l’artificialisation des sols et le ruissellement urbain soulignés par le HCC.',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-12',
@@ -996,6 +1510,17 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Freine la réduction des intrants agricoles prévue par la SNBC 3 (HCC).',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-13',

@@ -51,6 +51,21 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PROG', 'GLUCK_CEPIC'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-FIN-4'],
+            justification: 'Affiche un bouclage excédentaire (+66 Md€ vs +50 Md€) évitant un choc obligataire, tout en reposant sur des recettes patrimoniales volatiles.',
+            theses: {
+              theseFavorable: 'Affiche une couverture intégrale des dépenses nouvelles sans dérive du déficit primaire (OFCE).',
+              risqueOuCritique: 'Les recettes patrimoniales très concentrées comportent un aléa d’exécution et un risque constitutionnel (CPO 2026).',
+            },
+            refs: ['GLUCK_PROG', 'CPO_2026', 'OBR_UK'],
+          },
+        ],
       },
       {
         axeId: 'fin-5',
@@ -75,6 +90,21 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_CEPIC', 'IPP_FISCALITE'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-FIN-3'],
+            justification: 'Cible la régressivité au sommet (CPO 2026) mais reste exposée à 20–30 % d’érosion comportementale et au contrôle de non-confiscation.',
+            theses: {
+              theseFavorable: 'Corrige l’optimisation via holdings patrimoniales et dégage des recettes nettes positives (SSB Norvège).',
+              risqueOuCritique: 'Risque d’exil fiscal ciblé et de censure du Conseil constitutionnel sur un taux de 5 % cumulé (Kleven et al., 2020).',
+            },
+            refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'CPO_2026'],
+          },
+        ],
       },
       {
         axeId: 'fin-7',
@@ -121,6 +151,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PLAN_ECO', 'GLUCK_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-FIN-2'],
+            justification: 'Préserve l’investissement public productif tout en supprimant des niches brunes et des aides peu conditionnées (Sénat 2025).',
+            refs: ['SENAT_AIDES_2025', 'GLUCK_PLAN_ECO'],
+          },
+        ],
       },
       {
         axeId: 'fin-11',
@@ -132,6 +173,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_PLAN_ECO'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-1'],
+            justification: 'Soutient l’investissement civil local (rénovation des écoles) et prône une règle d’or verte protégeant l’investissement public.',
+            refs: ['SCHULDENBREMSE_2025', 'BOM_LIGTHART_2014'],
+          },
+        ],
       },
       {
         axeId: 'fin-12',
@@ -286,6 +338,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_CONTRE_BUDGET', 'COUR_COMPTES'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -2,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-FIN-4'],
+            justification: 'Très fort écart de crédibilité entre les économies affichées (fraude 22 Md€, priorité nationale −29 Md€) et les recouvrements nets documentés (Cour des comptes, OFCE).',
+            refs: ['COUR_COMPTES_FRAUDE_2025', 'OFCE', 'MONTAIGNE'],
+          },
+        ],
       },
       {
         axeId: 'fin-10',
@@ -310,6 +373,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-4', 'P-FIN-1'],
+            justification: 'Une ponction de 18,4 Md€ sur les collectivités ampute historiquement l’investissement public civil local (~70 % de l’investissement civil en France).',
+            refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'fin-12',
@@ -333,6 +407,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['RN_CONTRE_BUDGET', 'MONTAIGNE'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-FIN-4'],
+            justification: 'Le plafonnement unilatéral de la contribution UE (−9 Md€) et le financement par des économies bloquées juridiquement exposent à un risque de spreads souverains.',
+            refs: ['MONTAIGNE', 'LAUBACH_2009', 'OBR_UK'],
+          },
+        ],
       },
       {
         axeId: 'fin-14',
@@ -462,6 +547,16 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG', 'IFRAP'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Les rendements affichés de −22 Md€/an sur la fraude sociale et les prestations dépassent largement les estimations recouvrables de la Cour des comptes.',
+            refs: ['COUR_COMPTES_FRAUDE_2025', 'FIPECO'],
+          },
+        ],
       },
       {
         axeId: 'fin-10',
@@ -486,6 +581,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_SIMUL'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-4'],
+            justification: 'Restaure une autonomie fiscale locale responsabilisante conformément aux recommandations du rapport Woerth (2024).',
+            refs: ['RAPPORT_WOERTH_2024', 'LISN_SIMUL'],
+          },
+        ],
       },
       {
         axeId: 'fin-12',
@@ -497,6 +603,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-2'],
+            justification: 'Priorité à la réduction des dépenses de fonctionnement et transparence comptable visant la détente des spreads souverains (Laubach, 2009).',
+            refs: ['LAUBACH_2009', 'BORGY_SPREADS'],
+          },
+        ],
       },
       {
         axeId: 'fin-13',
@@ -520,6 +637,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['LISN_PROG', 'FMI_WEO_2023'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: -2,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-1', 'P-FIN-2'],
+            justification: 'Une règle d’or interdisant même l’emprunt d’investissement (−15 Md€/an) en récession reproduit les biais de la Schuldenbremse allemande et l’effet dénominateur.',
+            refs: ['SCHULDENBREMSE_2025', 'BLANCHARD_LEIGH_2013', 'EYRAUD_WEBER_2013'],
+          },
+        ],
       },
       {
         axeId: 'fin-15',
@@ -604,6 +732,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_S1', 'IPP_FISCALITE', 'CPO_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-3'],
+            justification: 'L’ampleur des hausses patrimoniales et successorales (+190 Md€ bruts à terme) subit une érosion comportementale (20–30 %, Norvège/Kleven) et un risque constitutionnel.',
+            refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'CPO_2026'],
+          },
+        ],
       },
       {
         axeId: 'fin-7',
@@ -652,6 +791,16 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_S1', 'LFI_S6', 'CPO_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            justification: 'Supprime des dépenses fiscales jugées peu efficientes (CPO 2026, Bozio & Wasmer 2024) tout en préservant l’investissement public.',
+            refs: ['CPO_2026', 'BOZIO_WASMER_2024'],
+          },
+        ],
       },
       {
         axeId: 'fin-11',
@@ -663,6 +812,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-DEM-4'],
+            justification: 'Sécurise les ressources des collectivités qui portent ~70 % de l’investissement public civil en France.',
+            refs: ['RAPPORT_WOERTH_2024', 'BOM_LIGTHART_2014'],
+          },
+        ],
       },
       {
         axeId: 'fin-12',
@@ -675,6 +835,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
         refs: ['LFI_S6', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-FIN-5'],
+            justification: 'Si la réaffectation CADES (+19 Md€) relève du droit interne, le gel de 597 Md€ BCE et le financement primaire à 0 % se heurtent à l’art. 123 TFUE.',
+            refs: ['BDF_DETENTION', 'BCE_PSPP', 'LAUBACH_2009'],
+          },
+        ],
       },
       {
         axeId: 'fin-13',
@@ -758,6 +929,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_PROG', 'CAE'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-FIN-4'],
+            justification: 'Évite les baisses d’impôts non financées en compensant intégralement −50 Md€ d’allègements par −50 Md€ d’aides publiques (HCFP/Fipeco).',
+            refs: ['PHIL_PROG', 'FIPECO', 'HCFP'],
+          },
+        ],
       },
       {
         axeId: 'fin-5',
@@ -826,6 +1008,20 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_PROG', 'PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Rationalise les dépenses fiscales peu évaluées tout en préservant une règle budgétaire européenne, mais sa faisabilité sectorielle est débattue.',
+            theses: {
+              theseFavorable: 'Substitue une baisse fiscale transparente à 50 Md€ d’aides dispersées sur 211 Md€ (Sénat 2025).',
+              risqueOuCritique: 'Exclure les exonérations bas salaires et le CIR rend la cible de 50 Md€ difficile à atteindre sans frapper l’agriculture ou la R&D (Fipeco/CAE).',
+            },
+            refs: ['SENAT_AIDES_2025', 'FIPECO', 'CAE'],
+          },
+        ],
       },
       {
         axeId: 'fin-11',
@@ -848,6 +1044,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-2'],
+            justification: 'Trajectoire conforme aux standards HCFP et Pacte de stabilité (< 2,5 % en 2032), réduisant le risque de tension sur les taux souverains.',
+            refs: ['LAUBACH_2009', 'BORGY_SPREADS', 'HCFP'],
+          },
+        ],
       },
       {
         axeId: 'fin-13',
@@ -871,6 +1078,21 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026', 'PHIL_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: -0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            precedentIds: ['P-FIN-1'],
+            justification: 'Ancre la discipline budgétaire mais expose à la rigidité pro-cyclique observée en Allemagne (Schuldenbremse) si l’investissement public n’est pas protégé.',
+            theses: {
+              theseFavorable: 'Verrouille durablement la trajectoire de désendettement contre le biais déficitaire.',
+              risqueOuCritique: 'Le précédent allemand (réformé en 2025) montre le risque de sous-investissement chronique si la règle d’or bloque le capital public.',
+            },
+            refs: ['SCHULDENBREMSE_2025', 'FMI_WEO_2023'],
+          },
+        ],
       },
       {
         axeId: 'fin-15',
@@ -989,6 +1211,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_PROG', 'COUR_COMPTES', 'IFRAP'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            precedentIds: ['P-FIN-4'],
+            justification: 'Les rendements escomptés sur la fraude (+8 Md€ / −4 Md€) et les coupes de −197 Md€ bruts en 5 ans subissent une forte décote d’exécution (Cour des comptes, Fipeco).',
+            refs: ['COUR_COMPTES_FRAUDE_2025', 'FIPECO', 'BLANCHARD_LEIGH_2013'],
+          },
+        ],
       },
       {
         axeId: 'fin-10',
@@ -1012,6 +1245,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_LCP_SENAT'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d4',
+            amplitude: -1,
+            horizon: 'court-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-2', 'P-DEM-4'],
+            justification: 'La baisse de −12 Md€/an d’investissement public et de −10 Md€/an sur les collectivités pèse sur le capital public en phase de récession.',
+            refs: ['BLANCHARD_LEIGH_2013', 'RAPPORT_WOERTH_2024', 'FMI_WEO_2023'],
+          },
+        ],
       },
       {
         axeId: 'fin-12',
@@ -1023,6 +1267,17 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_PROG'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 1,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'consensus-empirique',
+            precedentIds: ['P-FIN-2'],
+            justification: 'Trajectoire conforme aux règles européennes (< 3 % en 2032) sans recours à des leviers monétaires hors traités, soutenant la crédibilité OAT.',
+            refs: ['LAUBACH_2009', 'BORGY_SPREADS'],
+          },
+        ],
       },
       {
         axeId: 'fin-13',

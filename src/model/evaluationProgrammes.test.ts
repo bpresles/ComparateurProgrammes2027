@@ -72,54 +72,70 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
     expect(totalMesures).toBe(900)
   })
 
-  it('calcule une note finale exactement égale à la somme arithmétique des 4 piliers, sans plafond artificiel, et comprise strictement entre 0 et 100', () => {
+  it('calcule deux évaluations complètes sur 100 (Impact sur le fond et Qualité formelle) strictement comprises entre 0 et 100', () => {
     for (const sc of ['median', '100'] as const) {
       const comparaison = calculerComparaison(sc)
 
       for (const cat of CATEGORIES_PROGRAMMES) {
         for (const cand of CANDIDATS) {
           const evalCat = calculerEvaluationCategorie(cat.id, cand.id, comparaison)
-          expect(evalCat.piliers).toHaveLength(4)
 
-          const somme = evalCat.piliers.reduce((acc, p) => acc + p.score, 0)
-          const sommeMax = evalCat.piliers.reduce((acc, p) => acc + p.max, 0)
-          expect(sommeMax).toBe(100)
-          expect(evalCat.sommeExacte).toBeCloseTo(somme, 10)
-          expect(evalCat.noteFinale).toBe(Math.round(somme))
+          // 1. Impact sur le fond (4 dimensions, somme max = 100)
+          const fond = evalCat.evaluationFond
+          expect(fond.dimensions).toHaveLength(4)
+          const sommeFond = fond.dimensions.reduce((acc, d) => acc + d.score, 0)
+          const sommeMaxFond = fond.dimensions.reduce((acc, d) => acc + d.max, 0)
+          expect(sommeMaxFond).toBe(100)
+          expect(fond.sommeExacte).toBeCloseTo(sommeFond, 10)
+          expect(fond.noteFinale).toBe(Math.round(sommeFond))
+          expect(fond.noteFinale).toBeGreaterThan(0)
+          expect(fond.noteFinale).toBeLessThan(100)
+          expect(fond.sommeExacte).toBeGreaterThan(0)
+          expect(fond.sommeExacte).toBeLessThan(100)
 
-          // Vérification empirique naturelle : aucun programme n'atteint 0/100 ni 100/100
-          expect(evalCat.noteFinale).toBeGreaterThan(0)
-          expect(evalCat.noteFinale).toBeLessThan(100)
-          expect(evalCat.sommeExacte).toBeGreaterThan(0)
-          expect(evalCat.sommeExacte).toBeLessThan(100)
+          for (const d of fond.dimensions) {
+            expect(d.score).toBeGreaterThanOrEqual(0)
+            expect(d.score).toBeLessThanOrEqual(d.max)
+          }
 
-          for (const p of evalCat.piliers) {
+          // Rétrocompatibilité des champs principaux : pointent vers evaluationFond
+          expect(evalCat.sommeExacte).toBeCloseTo(fond.sommeExacte, 10)
+          expect(evalCat.noteFinale).toBe(fond.noteFinale)
+
+          // 2. Qualité formelle (3 piliers : 40 + 30 + 30 = 100)
+          const forme = evalCat.evaluationFormelle
+          expect(forme.piliers).toHaveLength(3)
+          const sommeForme = forme.piliers.reduce((acc, p) => acc + p.score, 0)
+          const sommeMaxForme = forme.piliers.reduce((acc, p) => acc + p.max, 0)
+          expect(sommeMaxForme).toBe(100)
+          expect(forme.sommeExacte).toBeCloseTo(sommeForme, 10)
+          expect(forme.noteFinale).toBe(Math.round(sommeForme))
+          expect(forme.noteFinale).toBeGreaterThan(0)
+          expect(forme.noteFinale).toBeLessThan(100)
+
+          for (const p of forme.piliers) {
             expect(p.score).toBeGreaterThanOrEqual(0)
             expect(p.score).toBeLessThanOrEqual(p.max)
-            if (p.criteres) {
-              const sCrit = p.criteres.reduce((acc, c) => acc + c.score, 0)
-              expect(sCrit).toBeCloseTo(p.score, 8)
-            }
           }
         }
       }
     }
   })
 
-  it('répercute le basculement de scénario médian / 100 % sur la faisabilité et les catégories macroéconomiques', () => {
+  it('répercute le basculement de scénario médian / 100 % sur la faisabilité formelle et l’ordre de comparer', () => {
     const cmpMedian = calculerComparaison('median')
     const cmp100 = calculerComparaison('100')
 
-    // En scénario 100 %, la faisabilité (Pilier D) est >= au scénario médian dès qu'il existe des contraintes UE/constitutionnelles/RH
     for (const cat of CATEGORIES_PROGRAMMES) {
       for (const cand of CANDIDATS) {
         const evMed = calculerEvaluationCategorie(cat.id, cand.id, cmpMedian)
         const ev100 = calculerEvaluationCategorie(cat.id, cand.id, cmp100)
-        expect(ev100.piliers[3].score).toBeGreaterThanOrEqual(evMed.piliers[3].score - 1e-9)
+        expect(ev100.evaluationFormelle.piliers[2].score).toBeGreaterThanOrEqual(
+          evMed.evaluationFormelle.piliers[2].score - 1e-9,
+        )
       }
     }
 
-    // Cohérence macro : calculerComparatifCategorie retourne les évaluations dans l'ordre demandé
     const liste = calculerComparatifCategorie(
       'economie',
       ['glucksmann', 'lisnard', 'melenchon'],

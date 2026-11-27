@@ -9,6 +9,7 @@ import { calculerEvaluationCategorie } from './evaluationProgrammes'
 import type {
   CategorieProgrammeId,
   EvaluationCategorie,
+  ModeEvaluation,
   RubriqueCategorie,
 } from './programmesTypes'
 import type { CandidatId, ScenarioExecution } from './types'
@@ -23,8 +24,13 @@ export interface LigneClassementDomaine {
   parti: string
   couleurVar: string
   rang: number
+  /** Score exact selon le mode actif ('fond' par défaut, ou 'forme'). */
   scoreExact: number
   noteFinale: number
+  scoreFondExact: number
+  noteFond: number
+  scoreFormeExact: number
+  noteForme: number
   evaluation: EvaluationCategorie
 }
 
@@ -32,6 +38,7 @@ export interface ResultatClassementDomaine {
   domaine: CategorieProgrammeId
   rubrique: RubriqueCategorie
   scenario: ScenarioExecution
+  mode: ModeEvaluation
   lignes: readonly LigneClassementDomaine[]
 }
 
@@ -42,13 +49,19 @@ export interface LigneClassementGlobalDomaines {
   parti: string
   couleurVar: string
   rang: number
+  /** Moyenne exacte des 10 domaines selon le mode actif ('fond' par défaut, ou 'forme'). */
   scoreExact: number
   noteFinale: number
+  scoreFondExact: number
+  noteFond: number
+  scoreFormeExact: number
+  noteForme: number
   parCategorie: Record<CategorieProgrammeId, EvaluationCategorie>
 }
 
 export interface ResultatClassementGlobalDomaines {
   scenario: ScenarioExecution
+  mode: ModeEvaluation
   lignes: readonly LigneClassementGlobalDomaines[]
 }
 
@@ -85,23 +98,36 @@ function attribuerRangs<T extends { id: CandidatId; scoreExact: number }>(
 }
 
 /**
- * Classe les 6 candidats sur une des 10 catégories thématiques à partir de l'évaluation dynamique sur 100.
+ * Classe les 6 candidats sur une des 10 catégories thématiques à partir de l'évaluation sur 100
+ * selon le mode actif : 'fond' (par défaut, Impact sur le fond) ou 'forme' (Qualité formelle).
  */
 export function calculerClassementDomaine(
   comparaison: ComparaisonComplete,
   domaine: CategorieProgrammeId,
+  mode: ModeEvaluation = 'fond',
 ): ResultatClassementDomaine {
   const rubrique = CATEGORIES_PROGRAMMES_PAR_ID[domaine]
   const brutes = CANDIDATS.map((cand) => {
     const evaluation = calculerEvaluationCategorie(domaine, cand.id, comparaison)
+    const scoreFondExact = evaluation.evaluationFond.sommeExacte
+    const noteFond = evaluation.evaluationFond.noteFinale
+    const scoreFormeExact = evaluation.evaluationFormelle.sommeExacte
+    const noteForme = evaluation.evaluationFormelle.noteFinale
+    const scoreExact = mode === 'fond' ? scoreFondExact : scoreFormeExact
+    const noteFinale = mode === 'fond' ? noteFond : noteForme
+
     return {
       id: cand.id,
       nom: cand.nom,
       nomCourt: cand.nomCourt,
       parti: cand.parti,
       couleurVar: cand.couleurVar,
-      scoreExact: evaluation.sommeExacte,
-      noteFinale: evaluation.noteFinale,
+      scoreExact,
+      noteFinale,
+      scoreFondExact,
+      noteFond,
+      scoreFormeExact,
+      noteForme,
       evaluation,
     }
   })
@@ -110,25 +136,33 @@ export function calculerClassementDomaine(
     domaine,
     rubrique,
     scenario: comparaison.scenario,
+    mode,
     lignes: attribuerRangs(brutes),
   }
 }
 
 /**
- * Classe les 6 candidats sur la moyenne équipondérée (10 % chacun) des 10 catégories thématiques.
+ * Classe les 6 candidats sur la moyenne équipondérée (10 % chacun) des 10 catégories thématiques
+ * selon le mode actif ('fond' par défaut, ou 'forme').
  */
 export function calculerClassementGlobalDomaines(
   comparaison: ComparaisonComplete,
+  mode: ModeEvaluation = 'fond',
 ): ResultatClassementGlobalDomaines {
   const brutes = CANDIDATS.map((cand) => {
     const parCategorie = {} as Record<CategorieProgrammeId, EvaluationCategorie>
-    let somme = 0
+    let sommeFond = 0
+    let sommeForme = 0
     for (const cat of CATEGORIES_PROGRAMMES) {
       const ev = calculerEvaluationCategorie(cat.id, cand.id, comparaison)
       parCategorie[cat.id] = ev
-      somme += ev.sommeExacte
+      sommeFond += ev.evaluationFond.sommeExacte
+      sommeForme += ev.evaluationFormelle.sommeExacte
     }
-    const scoreExact = somme / CATEGORIES_PROGRAMMES.length
+    const scoreFondExact = sommeFond / CATEGORIES_PROGRAMMES.length
+    const scoreFormeExact = sommeForme / CATEGORIES_PROGRAMMES.length
+    const scoreExact = mode === 'fond' ? scoreFondExact : scoreFormeExact
+
     return {
       id: cand.id,
       nom: cand.nom,
@@ -137,12 +171,17 @@ export function calculerClassementGlobalDomaines(
       couleurVar: cand.couleurVar,
       scoreExact,
       noteFinale: Math.round(scoreExact),
+      scoreFondExact,
+      noteFond: Math.round(scoreFondExact),
+      scoreFormeExact,
+      noteForme: Math.round(scoreFormeExact),
       parCategorie,
     }
   })
 
   return {
     scenario: comparaison.scenario,
+    mode,
     lignes: attribuerRangs(brutes),
   }
 }
