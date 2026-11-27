@@ -1,0 +1,157 @@
+{
+  "description": "Liste des sources officielles surveillées automatiquement pour détecter les mises à jour des programmes de la présidentielle 2027.",
+  "sources": [
+    {
+      "id": "gluck-pp-sitemap",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Place Publique — Sitemap (pages projet et propositions)",
+      "type": "sitemap",
+      "url": "https://place-publique.eu/sitemap.xml",
+      "filtreUrl": "/(pages|posts)/.*(projet|programme|livret|plan|ecolog|econom|sante|educ|retraite|defens|cultur|democrat|budget|fiscal)"
+    },
+    {
+      "id": "gluck-pp-projet",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Place Publique — Page Le Projet",
+      "type": "html",
+      "url": "https://place-publique.eu/pages/69jA2SKIG5udlNX7wI3dmc/le-projet"
+    },
+    {
+      "id": "gluck-wiki-sitemap",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "WikiGlucksmann — Sitemap (pages et PDF programme)",
+      "type": "sitemap",
+      "url": "https://www.wikiglucksmann.fr/sitemap.xml",
+      "filtreUrl": "(programme|\\.pdf$)"
+    },
+    {
+      "id": "gluck-wiki-programme",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "WikiGlucksmann — Synthèse du programme 2027",
+      "type": "html",
+      "url": "https://www.wikiglucksmann.fr/programme.html"
+    },
+    {
+      "id": "gluck-wiki-pdf",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "WikiGlucksmann — PDF du programme 2027",
+      "type": "pdf",
+      "url": "https://www.wikiglucksmann.fr/programme-raphael-glucksmann-2027.pdf"
+    },
+    {
+      "id": "rn-site-officiel",
+      "candidatId": "lepen",
+      "candidatNom": "Marine Le Pen",
+      "libelle": "Rassemblement national — Site officiel (contrôle manuel si protégé anti-bot)",
+      "type": "html",
+      "url": "https://rassemblementnational.fr/",
+      "inaccessibleAttendu": true
+    },
+    {
+      "id": "lisnard-ne-sitemap",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "Nouvelle Énergie — Sitemap (sections Notre Programme)",
+      "type": "sitemap",
+      "url": "https://www.unenouvelleenergie.fr/pages-sitemap.xml",
+      "filtreUrl": "/notre-programme/"
+    },
+    {
+      "id": "lisnard-simulateur",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "Équipe David Lisnard 2027 — Simulateur budgétaire officiel",
+      "type": "html",
+      "url": "https://simulateur-lisnard2027.fr/"
+    },
+    {
+      "id": "lfi-programme-sitemap",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — Sitemap L'Avenir en commun 2026–2027",
+      "type": "sitemap",
+      "url": "https://melenchon2027.fr/lfi_programme_2026-sitemap.xml"
+    },
+    {
+      "id": "lfi-plans-thematiques",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — Page Plans thématiques (liens PDF)",
+      "type": "html",
+      "url": "https://melenchon2027.fr/programme/plans-thematiques/"
+    },
+    {
+      "id": "lfi-pdf-comptes-publics",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Comptes publics",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+    },
+    {
+      "id": "lfi-pdf-sante",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan santé",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf"
+    },
+    {
+      "id": "philippe-sitemap",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Sitemap (pages /programme)",
+      "type": "sitemap",
+      "url": "https://www.edouardphilippe.fr/sitemap.xml",
+      "filtreUrl": "/programme"
+    },
+    {
+      "id": "philippe-programme",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Page Programme",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/programme"
+    },
+    {
+      "id": "horizons-pages-sitemap",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Horizons — Sitemap des pages (projet et dossiers)",
+      "type": "sitemap",
+      "url": "https://horizonsleparti.fr/page-sitemap.xml",
+      "filtreUrl": "(projet|programme|propositions|idees|priorites)"
+    },
+    {
+      "id": "retailleau-sitemap",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Avec Retailleau — Sitemap (pages /projet et /simulateurs)",
+      "type": "sitemap",
+      "url": "https://www.avecretailleau.fr/sitemap.xml",
+      "filtreUrl": "/(projet|simulateurs)"
+    },
+    {
+      "id": "retailleau-projet",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Avec Retailleau — Page Projet",
+      "type": "html",
+      "url": "https://www.avecretailleau.fr/projet"
+    },
+    {
+      "id": "lr-pages-sitemap",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Les Républicains — Sitemap des pages (projet et propositions)",
+      "type": "sitemap",
+      "url": "https://republicains.fr/page-sitemap.xml",
+      "filtreUrl": "(projet|programme|propositions|plan|econom|retraite|sante|ecole)"
+    }
+  ]
+}

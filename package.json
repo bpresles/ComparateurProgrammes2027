@@ -10,7 +10,9 @@
     "preview": "bun --bun vite preview",
     "test": "bun test",
     "lint": "bun --bun eslint .",
-    "typecheck": "bun --bun tsc -b --noEmit"
+    "typecheck": "bun --bun tsc -b --noEmit",
+    "veille": "bun scripts/veille-programmes.ts",
+    "veille:update": "bun scripts/veille-programmes.ts --update-snapshots"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",

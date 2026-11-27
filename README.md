@@ -19,10 +19,21 @@ bun install          # Installer les dépendances
 bun run dev          # Lancer le serveur de développement Vite
 bun run typecheck    # Vérification TypeScript stricte
 bun run lint         # Vérification ESLint
-bun test             # Suite de tests (invariants, comparateur, 11 précédents H1–H11, format)
+bun test             # Suite de tests (invariants, comparateur, 11 précédents H1–H11, veille, format)
 bun run build        # Compilation production (dist/)
 bun run preview      # Prévisualisation du build de production
+bun run veille       # Vérifier si les sites / PDFs des 6 candidats ont évolué
+bun run veille:update # Mettre à jour veille/snapshots.json après intégration des nouveautés
 ```
+
+## Veille automatique des programmes
+
+Le workflow GitHub Actions `.github/workflows/veille-programmes.yml` s’exécute automatiquement deux fois par semaine (lundi et jeudi à 07h00 UTC, et à la demande via *Run workflow*) :
+
+- `veille/sources.json` recense les sitemaps, pages programmes et PDFs officiels des 6 candidats.
+- `scripts/veille-programmes.ts` compare chaque source à l’empreinte versionnée dans `veille/snapshots.json` (en filtrant le bruit dynamique HTML).
+- Dès qu’un vrai changement est détecté (nouvelle page, PDF modifié, texte mis à jour ou source devenue inaccessible), le workflow ouvre (ou met à jour sans doublon) une **GitHub Issue** labellisée `veille-programmes` contenant les diffs détaillés et la checklist d’intégration.
+- Une fois les mesures vérifiées et intégrées dans `src/data/`, exécutez `bun run veille:update` pour rafraîchir `veille/snapshots.json`.
 
 ## Architecture
 

@@ -10,4 +10,8 @@ export default tseslint.config(
     extends: [js.configs.recommended, ...tseslint.configs.recommended, reactHooks.configs.flat['recommended-latest']],
     languageOptions: { ecmaVersion: 2023, globals: globals.browser },
   },
+  {
+    files: ['scripts/**/*.ts'],
+    languageOptions: { ecmaVersion: 2023, globals: globals.node },
+  },
 )

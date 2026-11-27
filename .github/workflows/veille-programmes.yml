@@ -1,0 +1,124 @@
+name: Veille des programmes 2027
+
+on:
+  schedule:
+    # Chaque lundi et jeudi à 07:00 UTC (08:00/09:00 heure de Paris)
+    - cron: '0 7 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: veille-programmes
+  cancel-in-progress: true
+
+jobs:
+  detecter-changements:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - name: Vérifier les sites et PDFs des programmes
+        run: |
+          bun scripts/veille-programmes.ts \
+            --rapport /tmp/veille-rapport.md \
+            --json /tmp/veille-resume.json
+          cat /tmp/veille-rapport.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ouvrir ou mettre à jour une Issue GitHub si changements détectés
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs')
+            const resume = JSON.parse(fs.readFileSync('/tmp/veille-resume.json', 'utf8'))
+            const rapport = fs.readFileSync('/tmp/veille-rapport.md', 'utf8')
+
+            if (!resume.changementsDetectes) {
+              core.info('Aucun changement détecté sur les sources surveillées.')
+              return
+            }
+
+            const { owner, repo } = context.repo
+            const label = 'veille-programmes'
+            const marqueur = `<!-- veille-empreinte:${resume.empreinteChangements} -->`
+
+            try {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: label,
+                color: '1e3a5f',
+                description: 'Changement détecté automatiquement sur un site de programme 2027',
+              })
+            } catch (err) {
+              if (err.status !== 422) throw err
+            }
+
+            const { data: issuesOuvertes } = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              labels: label,
+              sort: 'updated',
+              direction: 'desc',
+              per_page: 5,
+            })
+
+            const candidats =
+              Array.isArray(resume.candidatsTouches) && resume.candidatsTouches.length > 0
+                ? resume.candidatsTouches.join(', ')
+                : 'sources suivies'
+            const titre = `Veille programmes 2027 : changements détectés (${candidats})`
+
+            if (issuesOuvertes.length > 0) {
+              const existante = issuesOuvertes[0]
+              const dejaDansCorps = (existante.body || '').includes(marqueur)
+              let dejaDansCommentaires = false
+
+              if (!dejaDansCorps) {
+                const { data: commentaires } = await github.rest.issues.listComments({
+                  owner,
+                  repo,
+                  issue_number: existante.number,
+                  per_page: 30,
+                })
+                dejaDansCommentaires = commentaires.some((c) => (c.body || '').includes(marqueur))
+              }
+
+              if (dejaDansCorps || dejaDansCommentaires) {
+                core.info(
+                  `Changements déjà signalés (empreinte ${resume.empreinteChangements}) dans l'issue #${existante.number}.`,
+                )
+                return
+              }
+
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: existante.number,
+                body: rapport,
+              })
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: existante.number,
+                title: titre,
+              })
+              core.info(`Issue #${existante.number} mise à jour avec de nouveaux changements.`)
+              return
+            }
+
+            const { data: creee } = await github.rest.issues.create({
+              owner,
+              repo,
+              title: titre,
+              body: rapport,
+              labels: [label],
+            })
+            core.info(`Nouvelle issue #${creee.number} créée : ${creee.html_url}`)
