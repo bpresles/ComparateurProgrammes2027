@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'bun:test'
+import { ecrireUrlComparateur, lireUrlComparateur } from './useComparateurState'
+
+describe('Synchronisation URL du comparateur', () => {
+  it('retourne la vue Comparateur de programmes par défaut, le Scénario médian, les 6 candidats + référence et 2032', () => {
+    const etat = lireUrlComparateur('')
+    expect(etat.vue).toBe('programmes')
+    expect(etat.scenario).toBe('median')
+    expect(etat.anneeTableau).toBe(2032)
+    expect(etat.critereClassement).toBe('programme')
+    expect(etat.horizonClassement).toBe('2027-2035')
+    expect(etat.categorieProgramme).toBe('economie')
+    expect(etat.candidatsCompares).toEqual([
+      'melenchon',
+      'glucksmann',
+      'philippe',
+      'lisnard',
+      'retailleau',
+      'lepen',
+    ])
+    expect(etat.seriesActives).toEqual([
+      'glucksmann',
+      'lepen',
+      'lisnard',
+      'melenchon',
+      'philippe',
+      'retailleau',
+      'baseline',
+    ])
+  })
+
+  it('lit et sérialise proprement un duel et une année personnalisée sur le comparateur macro-économique', () => {
+    const etat = lireUrlComparateur('?scenario=100&candidats=glucksmann,philippe&annee=2030')
+    expect(etat.vue).toBe('comparateur')
+    expect(etat.scenario).toBe('100')
+    expect(etat.anneeTableau).toBe(2030)
+    expect(etat.seriesActives).toEqual(['glucksmann', 'philippe', 'baseline'])
+
+    const qs = ecrireUrlComparateur(etat)
+    expect(qs).toBe('vue=comparateur&scenario=100&candidats=glucksmann%2Cphilippe&annee=2030')
+  })
+
+  it('gère le masquage complet des candidats tout en conservant la référence', () => {
+    const etat = lireUrlComparateur('?candidats=aucun')
+    expect(etat.seriesActives).toEqual(['baseline'])
+    expect(ecrireUrlComparateur(etat)).toContain('candidats=aucun')
+  })
+
+  it('lit et sérialise proprement la page Classement (Global, domaine thématique ou sous-onglets macro d’Économie)', () => {
+    const defaut = lireUrlComparateur('?vue=classement')
+    expect(defaut.vue).toBe('classement')
+    expect(defaut.domaineClassement).toBe('global-domaines')
+    expect(defaut.critereClassement).toBe('programme')
+
+    const domaine = lireUrlComparateur('?vue=classement&domaine=ecologie&scenario=100')
+    expect(domaine.domaineClassement).toBe('ecologie')
+    expect(ecrireUrlComparateur(domaine)).toBe('vue=classement&scenario=100&domaine=ecologie')
+
+    const ecoProgramme = lireUrlComparateur('?vue=classement&domaine=economie')
+    expect(ecoProgramme.domaineClassement).toBe('economie')
+    expect(ecoProgramme.critereClassement).toBe('programme')
+    expect(ecrireUrlComparateur(ecoProgramme)).toBe(
+      'vue=classement&scenario=median&domaine=economie',
+    )
+
+    const macro = lireUrlComparateur('?vue=classement&scenario=100&critere=deficit&horizon=2035')
+    expect(macro.vue).toBe('classement')
+    expect(macro.domaineClassement).toBe('economie')
+    expect(macro.scenario).toBe('100')
+    expect(macro.critereClassement).toBe('deficit')
+    expect(macro.horizonClassement).toBe(2035)
+
+    const qs = ecrireUrlComparateur(macro)
+    expect(qs).toContain('vue=classement')
+    expect(qs).toContain('domaine=economie')
+    expect(qs).toContain('critere=deficit')
+    expect(qs).toContain('horizon=2035')
+
+    const ancienMacro = lireUrlComparateur('?vue=classement&domaine=macro')
+    expect(ancienMacro.domaineClassement).toBe('economie')
+    expect(ancienMacro.critereClassement).toBe('global')
+  })
+
+  it('lit et sérialise proprement la page Programmes avec catégorie et 1 à 6 candidats triés de gauche à droite', () => {
+    const defaut = lireUrlComparateur('?vue=programmes')
+    expect(defaut.vue).toBe('programmes')
+    expect(defaut.categorieProgramme).toBe('economie')
+    expect(defaut.candidatsCompares).toEqual([
+      'melenchon',
+      'glucksmann',
+      'philippe',
+      'lisnard',
+      'retailleau',
+      'lepen',
+    ])
+
+    const perso = lireUrlComparateur(
+      '?vue=programmes&categorie=ecologie&compare=philippe,retailleau,lepen,melenchon,glucksmann,lisnard&scenario=100',
+    )
+    expect(perso.vue).toBe('programmes')
+    expect(perso.scenario).toBe('100')
+    expect(perso.categorieProgramme).toBe('ecologie')
+    expect(perso.candidatsCompares).toEqual([
+      'melenchon',
+      'glucksmann',
+      'philippe',
+      'lisnard',
+      'retailleau',
+      'lepen',
+    ])
+
+    const qs = ecrireUrlComparateur(perso)
+    expect(qs).toBe(
+      'scenario=100&categorie=ecologie&compare=melenchon%2Cglucksmann%2Cphilippe%2Clisnard%2Cretailleau%2Clepen',
+    )
+  })
+
+  it('déduplique, filtre les IDs invalides, trie de gauche à droite et retombe sur défaut si tous invalides', () => {
+    const avecDoublons = lireUrlComparateur(
+      '?vue=programmes&categorie=inconnue&compare=philippe,glucksmann,philippe,retailleau,lisnard',
+    )
+    expect(avecDoublons.categorieProgramme).toBe('economie')
+    expect(avecDoublons.candidatsCompares).toEqual([
+      'glucksmann',
+      'philippe',
+      'lisnard',
+      'retailleau',
+    ])
+
+    const tousInvalides = lireUrlComparateur('?vue=programmes&compare=inconnu,autre')
+    expect(tousInvalides.candidatsCompares).toEqual([
+      'melenchon',
+      'glucksmann',
+      'philippe',
+      'lisnard',
+      'retailleau',
+      'lepen',
+    ])
+  })
+})

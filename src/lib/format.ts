@@ -1,0 +1,43 @@
+const NBSP = '\u00A0'
+
+const cache = new Map<string, Intl.NumberFormat>()
+
+function nf(decimales: number, signe: boolean): Intl.NumberFormat {
+  const cle = `${decimales}|${signe}`
+  let f = cache.get(cle)
+  if (!f) {
+    f = new Intl.NumberFormat('fr-FR', {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales,
+      signDisplay: signe ? 'exceptZero' : 'auto',
+    })
+    cache.set(cle, f)
+  }
+  return f
+}
+
+/** Évite l'affichage « -0,0 » après arrondi. */
+const net = (v: number, d: number) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v)
+
+export function fmtNombre(v: number, decimales = 1, signe = false): string {
+  return nf(decimales, signe).format(net(v, decimales))
+}
+
+export function fmtPct(v: number, decimales = 1, signe = false): string {
+  return `${fmtNombre(v, decimales, signe)}${NBSP}%`
+}
+
+export function fmtPts(v: number, decimales = 1, signe = true): string {
+  const abs = Math.abs(net(v, decimales))
+  const mot = abs >= 2 ? 'pts' : 'pt'
+  return `${fmtNombre(v, decimales, signe)}${NBSP}${mot}`
+}
+
+export function fmtMd(
+  v: number,
+  opts: { decimales?: number; signe?: boolean; unite?: boolean } = {},
+): string {
+  const { decimales = 1, signe = false, unite = true } = opts
+  const s = fmtNombre(v, decimales, signe)
+  return unite ? `${s}${NBSP}Md€` : s
+}

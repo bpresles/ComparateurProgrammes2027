@@ -1,0 +1,152 @@
+import { BookOpen, Columns3, LineChart, Moon, Scale, Sun, Trophy } from 'lucide-react'
+import type { ScenarioExecution } from '../../model/types'
+import type { VueApplication } from '../../state/useComparateurState'
+import type { Theme } from '../../state/useTheme'
+
+interface Props {
+  vue: VueApplication
+  onChangerVue: (v: VueApplication) => void
+  scenario: ScenarioExecution
+  onChangerScenario: (s: ScenarioExecution) => void
+  onOuvrirMethode: () => void
+  theme: Theme
+  onBasculerTheme: () => void
+}
+
+const EXPLICATION_SCENARIO: Record<ScenarioExecution, string> = {
+  median:
+    'Exécution réaliste, tenant compte des délais et frottements habituels (taux identiques pour tous les candidats).',
+  '100':
+    'Application intégrale de toutes les mesures budgétaires et réformes annoncées par chaque programme.',
+}
+
+export function EnTete({
+  vue,
+  onChangerVue,
+  scenario,
+  onChangerScenario,
+  onOuvrirMethode,
+  theme,
+  onBasculerTheme,
+}: Props) {
+  const libelleTheme = theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'
+
+  return (
+    <header className="bg-entete text-white shadow-sm">
+      <div className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 sm:py-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex min-w-0 items-start gap-3">
+            <Scale aria-hidden="true" className="mt-0.5 h-7 w-7 shrink-0 text-white/90" />
+            <div className="min-w-0">
+              <h1 className="text-lg font-extrabold leading-tight sm:text-2xl">
+                Comparateur de programmes — Présidentielle 2027
+              </h1>
+              <p className="mt-0.5 text-xs text-white/85 sm:text-sm">
+                Programmes par thème et impact économique estimé sur 10 ans (2026–2035) par rapport à la tendance actuelle
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={onOuvrirMethode}
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-white/12 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/22"
+            >
+              <BookOpen aria-hidden="true" className="h-4 w-4" />
+              <span className="hidden sm:inline">Méthode et sources</span>
+              <span className="sm:hidden">Méthode</span>
+            </button>
+            <button
+              type="button"
+              onClick={onBasculerTheme}
+              aria-label={libelleTheme}
+              title={libelleTheme}
+              className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/12 text-white transition-colors hover:bg-white/22"
+            >
+              {theme === 'dark' ? (
+                <Sun aria-hidden="true" className="h-5 w-5" />
+              ) : (
+                <Moon aria-hidden="true" className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        <nav
+          aria-label="Navigation principale"
+          className="mt-4 inline-flex max-w-full flex-wrap gap-1 rounded-xl bg-black/20 p-1"
+        >
+          {(
+            [
+              { id: 'programmes', label: 'Comparateur de programmes', icone: Columns3 },
+              { id: 'comparateur', label: 'Comparateur macro-économique', icone: LineChart },
+              { id: 'classement', label: 'Classement', icone: Trophy },
+            ] as const
+          ).map((item) => {
+            const actif = vue === item.id
+            const Icone = item.icone
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={actif ? 'page' : undefined}
+                onClick={() => onChangerVue(item.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  actif
+                    ? 'bg-white text-[#17212e] shadow-xs'
+                    : 'text-white/85 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <Icone aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span>{item.label}</span>
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="mt-4 rounded-xl bg-white/10 p-3 sm:flex sm:items-center sm:justify-between sm:gap-4">
+          <div className="min-w-0">
+            <span className="text-xs font-semibold uppercase tracking-wide text-white/80">
+              Hypothèse d’exécution
+            </span>
+            <p className="mt-0.5 text-xs text-white/90 sm:text-sm" aria-live="polite">
+              {EXPLICATION_SCENARIO[scenario]}
+            </p>
+          </div>
+
+          <div
+            role="radiogroup"
+            aria-label="Hypothèse d’exécution des programmes"
+            className="mt-2.5 inline-flex shrink-0 rounded-lg bg-black/20 p-1 sm:mt-0"
+          >
+            {(
+              [
+                { id: 'median', label: 'Scénario médian' },
+                { id: '100', label: 'Programme à 100 %' },
+              ] as const
+            ).map((opt) => {
+              const actif = scenario === opt.id
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={actif}
+                  onClick={() => onChangerScenario(opt.id)}
+                  className={`rounded-md px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                    actif
+                      ? 'bg-white text-[#17212e] shadow-xs'
+                      : 'text-white/85 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

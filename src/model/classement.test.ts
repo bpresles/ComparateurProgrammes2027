@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'bun:test'
+import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques'
+import { calculerClassement, CRITERES_CLASSEMENT, HORIZONS_CLASSEMENT } from './classement'
+import {
+  calculerClassementDomaine,
+  calculerClassementGlobalDomaines,
+} from './classementDomaines'
+import { calculerComparaison } from './comparateur'
+
+describe('Classement des programmes économiques', () => {
+  it('classe les 6 candidats (rangs 1 à 6) et positionne la référence Sans réforme sans rang', () => {
+    const cmp = calculerComparaison('median')
+    for (const critere of CRITERES_CLASSEMENT) {
+      const res = calculerClassement(cmp, critere.id, '2027-2035')
+      expect(res.lignes).toHaveLength(7)
+
+      const candidats = res.lignes.filter((l) => !l.estReference)
+      const refs = res.lignes.filter((l) => l.estReference)
+      expect(candidats).toHaveLength(6)
+      expect(refs).toHaveLength(1)
+      expect(refs[0].rang).toBeNull()
+      expect(refs[0].id).toBe('baseline')
+
+      // Rangs candidats compris entre 1 et 6 et non décroissants
+      for (let i = 0; i < candidats.length; i++) {
+        expect(candidats[i].rang).toBeGreaterThanOrEqual(1)
+        expect(candidats[i].rang).toBeLessThanOrEqual(6)
+        if (i > 0) {
+          expect(candidats[i].rang!).toBeGreaterThanOrEqual(candidats[i - 1].rang!)
+        }
+      }
+    }
+  })
+
+  it('respecte le sens de tri exact de chaque critère (plus haut pour global/croissance, plus bas pour chômage/déficit/dette)', () => {
+    for (const sc of ['median', '100'] as const) {
+      const cmp = calculerComparaison(sc)
+      for (const horizon of HORIZONS_CLASSEMENT) {
+        for (const crit of CRITERES_CLASSEMENT) {
+          const res = calculerClassement(cmp, crit.id, horizon.id)
+          for (let i = 1; i < res.lignes.length; i++) {
+            const prec = res.lignes[i - 1].valeurPrincipale
+            const cour = res.lignes[i].valeurPrincipale
+            if (crit.plusHautEstMieux) {
+              expect(prec).toBeGreaterThanOrEqual(cour - 1e-6)
+            } else {
+              expect(prec).toBeLessThanOrEqual(cour + 1e-6)
+            }
+          }
+        }
+      }
+    }
+  })
+
+  it('calcule un indice Global objectif (moyenne à parts égales des 4 sous-scores sur repères fixes, sans 0 ni 100 artificiel)', () => {
+    for (const sc of ['median', '100'] as const) {
+      const cmp = calculerComparaison(sc)
+      for (const horizon of HORIZONS_CLASSEMENT) {
+        const res = calculerClassement(cmp, 'global', horizon.id)
+        for (const ligne of res.lignes) {
+          const { croissance, chomage, deficit, dette, global } = ligne.sousScores
+          for (const s of [croissance, chomage, deficit, dette, global]) {
+            expect(s).toBeGreaterThanOrEqual(0)
+            expect(s).toBeLessThanOrEqual(100)
+          }
+          expect(global).toBeCloseTo((croissance + chomage + deficit + dette) / 4, 8)
+          expect(ligne.valeurPrincipale).toBeCloseTo(global, 8)
+          // Aucun programme ni la référence n'obtient artificiellement 100/100 ou 0/100
+          expect(global).toBeGreaterThan(5)
+          expect(global).toBeLessThan(95)
+        }
+      }
+    }
+  })
+
+  it('calcule correctement les écarts à la trajectoire Sans réforme', () => {
+    const cmp = calculerComparaison('100')
+    const res = calculerClassement(cmp, 'dette', 2035)
+    expect(res.reference.ecartBaseline).toBeCloseTo(0, 8)
+    expect(res.reference.meilleurQueBaseline).toBeNull()
+
+    for (const l of res.lignes) {
+      if (l.estReference) continue
+      expect(l.ecartBaseline).toBeCloseTo(l.metriques.dette - res.reference.metriques.dette, 8)
+      if (l.metriques.dette < res.reference.metriques.dette - 1e-4) {
+        expect(l.meilleurQueBaseline).toBe(true)
+      }
+    }
+  })
+
+  it('classe les 6 candidats par domaine thématique et sur la moyenne globale des 10 domaines', () => {
+    for (const sc of ['median', '100'] as const) {
+      const cmp = calculerComparaison(sc)
+
+      for (const cat of CATEGORIES_PROGRAMMES) {
+        const resDom = calculerClassementDomaine(cmp, cat.id)
+        expect(resDom.lignes).toHaveLength(6)
+        for (let i = 0; i < resDom.lignes.length; i++) {
+          const l = resDom.lignes[i]
+          expect(l.scoreExact).toBeGreaterThan(0)
+          expect(l.scoreExact).toBeLessThan(100)
+          expect(l.rang).toBeGreaterThanOrEqual(1)
+          expect(l.rang).toBeLessThanOrEqual(6)
+          if (i > 0) {
+            expect(resDom.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
+          }
+        }
+      }
+
+      const resGlob = calculerClassementGlobalDomaines(cmp)
+      expect(resGlob.lignes).toHaveLength(6)
+      for (let i = 0; i < resGlob.lignes.length; i++) {
+        const l = resGlob.lignes[i]
+        const moyenneAttendue =
+          CATEGORIES_PROGRAMMES.reduce((s, c) => s + l.parCategorie[c.id].sommeExacte, 0) /
+          CATEGORIES_PROGRAMMES.length
+        expect(l.scoreExact).toBeCloseTo(moyenneAttendue, 8)
+        expect(l.scoreExact).toBeGreaterThan(0)
+        expect(l.scoreExact).toBeLessThan(100)
+        if (i > 0) {
+          expect(resGlob.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
+        }
+      }
+    }
+  })
+})

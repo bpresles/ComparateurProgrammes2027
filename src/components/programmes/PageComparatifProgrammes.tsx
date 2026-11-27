@@ -1,0 +1,639 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  BookOpen,
+  Briefcase,
+  ExternalLink,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Hourglass,
+  Info,
+  Landmark,
+  Leaf,
+  LineChart,
+  Palette,
+  Plus,
+  Scale,
+  Search,
+  Shield,
+  Trophy,
+  X,
+} from 'lucide-react'
+import { CANDIDATS, CANDIDATS_ECHIQUIER } from '../../data/candidats'
+import {
+  CATEGORIES_PROGRAMMES,
+  CATEGORIES_PROGRAMMES_PAR_ID,
+  PROGRAMMES_THEMATIQUES,
+} from '../../data/programmesThematiques'
+import { SOURCES } from '../../data/sources'
+import type { ComparaisonComplete } from '../../model/comparateur'
+import { calculerComparatifCategorie } from '../../model/evaluationProgrammes'
+import type {
+  CategorieProgrammeId,
+  IconeCategorieProgramme,
+  MesureThematique,
+  NiveauPrecision,
+} from '../../model/programmesTypes'
+import type { CandidatId } from '../../model/types'
+import { MAX_CANDIDATS_COMPARES } from '../../state/useComparateurState'
+import { CarteNoteCategorie } from './CarteNoteCategorie'
+
+interface Props {
+  comparaison: ComparaisonComplete
+  categorie: CategorieProgrammeId
+  onChangerCategorie: (c: CategorieProgrammeId) => void
+  candidatsCompares: readonly CandidatId[]
+  onBasculerCandidat: (id: CandidatId, maxColonnes?: number) => void
+  onRemplacerCandidat: (index: number, nouveauId: CandidatId) => void
+  onAjouterCandidat: (maxColonnes?: number) => void
+  onAfficherTousCandidats: (maxColonnes?: number) => void
+  onRetirerCandidat: (index: number) => void
+  onOuvrirFiche: (id: CandidatId) => void
+  onVoirComparateur: () => void
+  onVoirClassement: () => void
+  onOuvrirMethode: () => void
+}
+
+/**
+ * Calcule le nombre maximal de colonnes candidats affichables côte à côte sans retour à la ligne
+ * ni défilement horizontal, en garantissant au moins 240 px par colonne + 190 px pour la colonne d'axe.
+ */
+function calculerMaxColonnesEcran(largeurConteneurPx: number): number {
+  if (largeurConteneurPx < 720) return 1
+  return Math.max(2, Math.min(MAX_CANDIDATS_COMPARES, Math.floor((largeurConteneurPx - 190) / 252)))
+}
+
+type FiltreMesures = 'toutes' | 'chiffrees'
+
+const ICONES_CATEGORIES: Record<IconeCategorieProgramme, typeof Factory> = {
+  Factory,
+  Briefcase,
+  Leaf,
+  GraduationCap,
+  HeartPulse,
+  Hourglass,
+  Scale,
+  Landmark,
+  Palette,
+  Shield,
+}
+
+const STATUT_BADGES: Record<
+  NiveauPrecision,
+  { label: string; classe: string }
+> = {
+  'chiffre-calendrier': {
+    label: 'Mesure chiffrée',
+    classe: 'bg-info-soft text-info',
+  },
+  'mesure-concrete': {
+    label: 'Proposition précise',
+    classe: 'bg-brand-soft text-brand',
+  },
+  orientation: {
+    label: 'Orientation générale',
+    classe: 'bg-neutre-soft text-ink-soft',
+  },
+  'non-precise': {
+    label: 'Non précisé à ce stade',
+    classe: 'border border-dashed border-line bg-surface-alt text-ink-soft',
+  },
+}
+
+const CANDIDATS_PAR_ID = Object.fromEntries(CANDIDATS.map((c) => [c.id, c])) as Record<
+  CandidatId,
+  (typeof CANDIDATS)[number]
+>
+
+function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
+  const estVide = mesure.niveauPrecision === 'non-precise'
+  const statut = STATUT_BADGES[mesure.niveauPrecision]
+
+  return (
+    <div
+      className={`flex h-full flex-col justify-between rounded-xl border p-3.5 ${
+        estVide
+          ? 'border-dashed border-line/80 bg-surface-alt/50'
+          : 'border-line bg-surface shadow-2xs'
+      }`}
+    >
+      <div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span
+            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${statut.classe}`}
+          >
+            {statut.label}
+          </span>
+          {mesure.badgeChiffre && (
+            <span className="nombre inline-flex items-center rounded-full border border-line bg-surface-alt px-2 py-0.5 text-[11px] font-bold text-ink">
+              {mesure.badgeChiffre}
+            </span>
+          )}
+        </div>
+
+        <h4
+          className={`mt-2 text-sm font-bold leading-snug ${
+            estVide ? 'text-ink-soft' : 'text-ink'
+          }`}
+        >
+          {mesure.titre}
+        </h4>
+        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{mesure.resume}</p>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-line/60 pt-2">
+        {mesure.refs.map((refId) => {
+          const s = SOURCES[refId]
+          return (
+            <a
+              key={refId}
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${s.auteur} — ${s.titre} (${s.date})`}
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+            >
+              <span>{s.auteur.split('/')[0].trim()}</span>
+              <ExternalLink aria-hidden="true" className="h-3 w-3" />
+            </a>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export function PageComparatifProgrammes({
+  comparaison,
+  categorie,
+  onChangerCategorie,
+  candidatsCompares,
+  onBasculerCandidat,
+  onRemplacerCandidat,
+  onAjouterCandidat,
+  onAfficherTousCandidats,
+  onRetirerCandidat,
+  onOuvrirFiche,
+  onVoirComparateur,
+  onVoirClassement,
+  onOuvrirMethode,
+}: Props) {
+  const [filtreMesures, setFiltreMesures] = useState<FiltreMesures>('toutes')
+  const [masquerSansMesure, setMasquerSansMesure] = useState(false)
+  const [recherche, setRecherche] = useState('')
+  const conteneurRef = useRef<HTMLDivElement>(null)
+  const [largeurConteneur, setLargeurConteneur] = useState<number>(() =>
+    typeof window !== 'undefined' ? Math.min(1920, window.innerWidth) - 48 : 1400,
+  )
+
+  useEffect(() => {
+    const el = conteneurRef.current
+    if (!el) return
+    const mettreAJour = () => {
+      const w = el.getBoundingClientRect().width
+      if (w > 0) setLargeurConteneur(w)
+    }
+    mettreAJour()
+    if (typeof ResizeObserver !== 'undefined') {
+      const obs = new ResizeObserver(mettreAJour)
+      obs.observe(el)
+      return () => obs.disconnect()
+    }
+    window.addEventListener('resize', mettreAJour)
+    return () => window.removeEventListener('resize', mettreAJour)
+  }, [])
+
+  const maxColonnesEcran = calculerMaxColonnesEcran(largeurConteneur)
+  const candidatsVisibles = useMemo(
+    () => candidatsCompares.slice(0, maxColonnesEcran),
+    [candidatsCompares, maxColonnesEcran],
+  )
+  const nbColonnes = candidatsVisibles.length
+  const nbMasquesEcran = candidatsCompares.length - candidatsVisibles.length
+
+  const rubrique = CATEGORIES_PROGRAMMES_PAR_ID[categorie]
+  const donneesCategorie = PROGRAMMES_THEMATIQUES[categorie]
+
+  const evaluations = useMemo(
+    () => calculerComparatifCategorie(categorie, candidatsVisibles, comparaison),
+    [categorie, candidatsVisibles, comparaison],
+  )
+
+  const lignesFiltrees = useMemo(() => {
+    const requete = recherche.trim().toLowerCase()
+
+    return rubrique.axes
+      .map((axe, idx) => {
+        const mesures = candidatsVisibles.map(
+          (id) => donneesCategorie.mesuresParCandidat[id].find((m) => m.axeId === axe.id)!,
+        )
+        return { axe, numero: idx + 1, mesures }
+      })
+      .filter(({ axe, mesures }) => {
+        if (masquerSansMesure && mesures.every((m) => m.niveauPrecision === 'non-precise')) {
+          return false
+        }
+        if (
+          filtreMesures === 'chiffrees' &&
+          !mesures.some(
+            (m) => m.niveauChiffrage === 'chiffre-finance' || m.niveauChiffrage === 'chiffre-partiel',
+          )
+        ) {
+          return false
+        }
+        if (requete.length > 0) {
+          const texteAxe = `${axe.libelle} ${axe.descriptionCourte}`.toLowerCase()
+          const texteMesures = mesures
+            .map((m) => `${m.titre} ${m.resume} ${m.badgeChiffre ?? ''}`.toLowerCase())
+            .join(' ')
+          if (!texteAxe.includes(requete) && !texteMesures.includes(requete)) {
+            return false
+          }
+        }
+        return true
+      })
+  }, [rubrique, candidatsVisibles, donneesCategorie, masquerSansMesure, filtreMesures, recherche])
+
+  const gridTemplateDesktop =
+    nbColonnes === 1
+      ? 'md:grid-cols-[240px_minmax(0,1fr)]'
+      : nbColonnes === 2
+        ? 'md:grid-cols-[190px_repeat(2,minmax(0,1fr))]'
+        : nbColonnes === 3
+          ? 'md:grid-cols-[190px_repeat(3,minmax(0,1fr))]'
+          : nbColonnes === 4
+            ? 'md:grid-cols-[190px_repeat(4,minmax(0,1fr))]'
+            : nbColonnes === 5
+              ? 'md:grid-cols-[190px_repeat(5,minmax(0,1fr))]'
+              : 'md:grid-cols-[190px_repeat(6,minmax(0,1fr))]'
+
+  return (
+    <div ref={conteneurRef} className="space-y-5">
+      {/* Sélection des 10 catégories + des 1 à 6 candidats + filtres */}
+      <section
+        aria-label="Paramètres du comparatif des programmes"
+        className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-extrabold text-ink sm:text-xl">
+              Comparateur de programmes
+            </h2>
+            <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
+              Comparez jusqu’à {MAX_CANDIDATS_COMPARES} candidats côte à côte sur 10 rubriques et 15 axes concrets chacun, avec sources vérifiées et notation objective sur 100.
+            </p>
+          </div>
+          <span className="nombre inline-flex shrink-0 items-center rounded-full border border-line bg-surface-alt px-3 py-1 text-xs font-bold text-ink">
+            {nbColonnes} / {maxColonnesEcran} colonne{maxColonnesEcran > 1 ? 's' : ''}
+            {maxColonnesEcran < MAX_CANDIDATS_COMPARES ? ' (largeur écran)' : ' affichées'}
+          </span>
+        </div>
+
+        {/* Barre des 10 catégories */}
+        <div
+          role="tablist"
+          aria-label="Catégories thématiques des programmes"
+          className="mt-4 flex flex-wrap gap-1.5"
+        >
+          {CATEGORIES_PROGRAMMES.map((cat) => {
+            const actif = cat.id === categorie
+            const Icone = ICONES_CATEGORIES[cat.icone]
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={actif}
+                onClick={() => onChangerCategorie(cat.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                  actif
+                    ? 'border-brand bg-brand text-on-brand shadow-xs'
+                    : 'border-line bg-surface-alt text-ink hover:border-brand/50 hover:bg-brand-soft hover:text-brand'
+                }`}
+              >
+                <Icone aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span>{cat.label}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Description et référentiels de la catégorie active */}
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-alt px-3.5 py-2.5 text-xs text-ink-soft sm:text-sm">
+          <span>
+            <strong className="text-ink">{rubrique.label} :</strong> {rubrique.description}
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="font-semibold text-ink-soft">Référentiels :</span>
+            {rubrique.referentielsInstitutionnels.map((refId) => {
+              const s = SOURCES[refId]
+              return (
+                <a
+                  key={refId}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`${s.auteur} — ${s.titre}`}
+                  className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand-soft"
+                >
+                  <span>{s.auteur.split('(')[0].split('/')[0].trim()}</span>
+                  <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
+                </a>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Sélecteur rapide des 1 à 6 candidats (de gauche à droite, adapté à la largeur disponible) */}
+        <div className="mt-4 space-y-2 border-t border-line/70 pt-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+              Candidats (de gauche à droite) :
+            </span>
+            {CANDIDATS_ECHIQUIER.map((cand) => {
+              const visible = candidatsVisibles.includes(cand.id)
+              const selectionneMaisMasque = !visible && candidatsCompares.includes(cand.id)
+              const desactive =
+                (!visible && nbColonnes >= maxColonnesEcran) || (visible && nbColonnes <= 1)
+              return (
+                <button
+                  key={cand.id}
+                  type="button"
+                  aria-pressed={visible}
+                  disabled={desactive}
+                  onClick={() => onBasculerCandidat(cand.id, maxColonnesEcran)}
+                  title={
+                    !visible && nbColonnes >= maxColonnesEcran
+                      ? `${maxColonnesEcran} colonne${maxColonnesEcran > 1 ? 's' : ''} maximum sur cette largeur d’écran (retirez un candidat ou agrandissez la fenêtre)`
+                      : undefined
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                    visible
+                      ? 'border-brand bg-brand-soft text-ink shadow-2xs'
+                      : selectionneMaisMasque
+                        ? 'border-dashed border-brand/60 bg-surface-alt text-ink-soft hover:text-ink'
+                        : 'border-line bg-surface-alt text-ink-soft hover:border-brand/50 hover:text-ink disabled:opacity-45'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: cand.couleurVar }}
+                  />
+                  <span>{cand.nomCourt}</span>
+                </button>
+              )
+            })}
+
+            {nbColonnes < maxColonnesEcran && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onAjouterCandidat(maxColonnesEcran)}
+                  className="inline-flex items-center gap-1 rounded-full border border-dashed border-brand px-3 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                >
+                  <Plus aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span>Ajouter</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onAfficherTousCandidats(maxColonnesEcran)}
+                  className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                >
+                  {maxColonnesEcran === MAX_CANDIDATS_COMPARES
+                    ? `Tout afficher (${MAX_CANDIDATS_COMPARES})`
+                    : `Remplir (${maxColonnesEcran} colonnes)`}
+                </button>
+              </>
+            )}
+          </div>
+          {nbMasquesEcran > 0 && (
+            <p className="text-xs text-ink-soft">
+              {nbMasquesEcran} candidat{nbMasquesEcran > 1 ? 's' : ''} supplémentaire
+              {nbMasquesEcran > 1 ? 's' : ''} masqué{nbMasquesEcran > 1 ? 's' : ''} automatiquement
+              pour conserver des colonnes lisibles sans retour à la ligne sur cette largeur d’écran
+              (agrandissez la fenêtre ou changez de candidat via le menu d’une colonne).
+            </p>
+          )}
+        </div>
+
+        {/* Barre de filtres et recherche instantanée */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="group"
+              aria-label="Filtrer par chiffrage"
+              className="inline-flex rounded-lg border border-line bg-surface-alt p-0.5"
+            >
+              {(
+                [
+                  { id: 'toutes', label: 'Toutes les mesures (15)' },
+                  { id: 'chiffrees', label: 'Mesures chiffrées' },
+                ] as const
+              ).map((opt) => {
+                const actif = filtreMesures === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={actif}
+                    onClick={() => setFiltreMesures(opt.id)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                      actif
+                        ? 'bg-brand text-on-brand'
+                        : 'text-ink-soft hover:bg-brand-soft hover:text-brand'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={masquerSansMesure}
+                onChange={(e) => setMasquerSansMesure(e.target.checked)}
+                className="h-4 w-4 rounded border-line accent-brand"
+              />
+              <span>Masquer les axes sans mesure</span>
+            </label>
+          </div>
+
+          <div className="relative w-full sm:w-72">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft"
+            />
+            <input
+              type="search"
+              value={recherche}
+              onChange={(e) => setRecherche(e.target.value)}
+              aria-label={`Rechercher dans la catégorie ${rubrique.label}`}
+              placeholder="Rechercher (ex. nucléaire, Parcoursup)…"
+              className="w-full rounded-lg border border-line bg-surface-alt py-1.5 pl-8 pr-8 text-xs text-ink placeholder:text-ink-soft focus:border-brand focus:bg-surface sm:text-sm"
+            />
+            {recherche && (
+              <button
+                type="button"
+                onClick={() => setRecherche('')}
+                aria-label="Effacer la recherche"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink"
+              >
+                <X aria-hidden="true" className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* En-tête collant des 1 à 6 colonnes visibles (toujours sur une seule ligne, sans retour à la ligne) */}
+      <section
+        aria-label="Évaluation synthétique des candidats sélectionnés"
+        className="md:sticky md:top-2 md:z-20"
+      >
+        <div className={`grid grid-cols-1 gap-3 ${gridTemplateDesktop}`}>
+          <div className="hidden rounded-xl border border-line bg-surface/95 p-3.5 shadow-xs backdrop-blur-xs md:flex md:flex-col md:justify-between">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wide text-brand">
+                {rubrique.estMacro ? 'Connecté au simulateur' : 'Référentiels sectoriels'}
+              </span>
+              <h3 className="mt-0.5 text-base font-extrabold text-ink">{rubrique.label}</h3>
+              <p className="mt-1 text-xs text-ink-soft">
+                {lignesFiltrees.length} axe{lignesFiltrees.length > 1 ? 's' : ''} affiché
+                {lignesFiltrees.length > 1 ? 's' : ''} sur 15
+              </p>
+            </div>
+            <div className="mt-2 text-[11px] text-ink-soft">
+              Scénario actif :{' '}
+              <strong className="text-ink">
+                {comparaison.scenario === 'median' ? 'Médian' : '100 %'}
+              </strong>
+            </div>
+          </div>
+
+          {evaluations.map((evalCat, idx) => (
+            <CarteNoteCategorie
+              key={`${evalCat.candidatId}-${idx}`}
+              evaluation={evalCat}
+              indexColonne={idx}
+              nbColonnes={nbColonnes}
+              onRemplacerCandidat={onRemplacerCandidat}
+              onRetirerColonne={onRetirerCandidat}
+              onOuvrirFiche={onOuvrirFiche}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Grille comparative des 15 axes */}
+      <section aria-label={`Comparatif détaillé des axes — ${rubrique.label}`} className="space-y-3">
+        {lignesFiltrees.length === 0 ? (
+          <div className="rounded-xl border border-line bg-surface p-8 text-center">
+            <p className="text-sm font-semibold text-ink">
+              Aucun axe ne correspond aux filtres sélectionnés dans « {rubrique.label} ».
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setFiltreMesures('toutes')
+                setMasquerSansMesure(false)
+                setRecherche('')
+              }}
+              className="mt-3 rounded-lg border border-line bg-surface-alt px-3.5 py-1.5 text-xs font-semibold text-brand hover:bg-brand-soft"
+            >
+              Réinitialiser les filtres
+            </button>
+          </div>
+        ) : (
+          lignesFiltrees.map(({ axe, numero, mesures }) => (
+            <article
+              key={axe.id}
+              className={`grid grid-cols-1 gap-3 rounded-2xl border border-line/80 bg-surface-alt/50 p-3 md:border-0 md:bg-transparent md:p-0 ${gridTemplateDesktop}`}
+            >
+              {/* Colonne titre de l'axe */}
+              <div className="flex flex-col justify-center rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
+                <span className="nombre text-[11px] font-bold uppercase tracking-wide text-brand">
+                  Axe {numero} / 15
+                </span>
+                <h3 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
+                  {axe.libelle}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                  {axe.descriptionCourte}
+                </p>
+              </div>
+
+              {/* Colonnes candidats (toujours 1 ligne en desktop, 1 colonne sur mobile) */}
+              {mesures.map((mesure, idx) => {
+                const cand = CANDIDATS_PAR_ID[candidatsVisibles[idx]]
+                return (
+                  <div key={`${axe.id}-${cand.id}-${idx}`} className="flex flex-col">
+                    <div className="mb-1 flex items-center gap-1.5 px-1 md:hidden">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: cand.couleurVar }}
+                      />
+                      <span className="text-xs font-bold text-ink">{cand.nom}</span>
+                    </div>
+                    <CelluleMesure mesure={mesure} />
+                  </div>
+                )
+              })}
+            </article>
+          ))
+        )}
+      </section>
+
+      {/* Note méthodologique transparente */}
+      <section
+        aria-label="Comment sont calculées les notes des programmes"
+        className="rounded-xl border border-line bg-surface p-4 text-xs leading-relaxed text-ink-soft shadow-xs sm:p-5 sm:text-sm"
+      >
+        <div className="flex items-start gap-2.5">
+          <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <div className="space-y-2">
+            <p>
+              <strong className="text-ink">
+                Une notation objective sur 100 sans parti pris idéologique ni plafond artificiel :
+              </strong>{' '}
+              dans chaque catégorie, la note affichée correspond à la somme exacte de 4 piliers symétriques. Pour les 4 catégories liées au simulateur (<strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>), le Pilier A (35 pts) est calculé en direct à partir des trajectoires 2026–2035 (et des 4 paramètres du COR pour la retraite), complété par la précision sur 15 axes (25 pts), le chiffrage (20 pts) et la faisabilité juridique/matérielle (20 pts). Pour les 6 catégories sectorielles, les 4 piliers mesurent la précision (25 pts), le chiffrage (25 pts), l’adéquation à 6 critères vérifiables issus des organismes publics indépendants — HCC/SNBC 3, RTE, OCDE PISA, DREES/HCAAM, Commission de Venise, Cour des comptes/DEPS, LPM — (30 pts) et la faisabilité (20 pts).
+            </p>
+            <p>
+              <strong className="text-ink">Pourquoi aucun candidat n’atteint 100/100 :</strong>{' '}
+              la note maximale supposerait simultanément d’atteindre les cibles macroéconomiques idéales, de couvrir les 15 axes avec des mesures chiffrées et financées, d’obtenir 5/5 sur les 6 critères institutionnels et de ne rencontrer aucune contrainte constitutionnelle, européenne, de recrutement ou de délai industriel. Les cases marquées <strong className="text-ink">« Non précisé à ce stade »</strong> signalent les points sur lesquels le programme public publié à fin novembre 2026 ne comporte pas de proposition documentée.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                onClick={onVoirComparateur}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+              >
+                <LineChart aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Comparateur macro-économique (2026–2035)</span>
+              </button>
+              <button
+                type="button"
+                onClick={onVoirClassement}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+              >
+                <Trophy aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Voir le classement général</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOuvrirMethode}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+              >
+                <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Consulter la méthode et les sources</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

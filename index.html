@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comparateur de programmes — Présidentielle 2027 (2026–2035)</title>
+    <meta name="description" content="Comparateur neutre et pédagogique des programmes de la présidentielle 2027 (10 grands thèmes) et de leur impact économique et budgétaire sur 10 ans (2026–2035)." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Comparateur de programmes — Présidentielle 2027 (2026–2035)" />
+    <meta property="og:description" content="Comparez 6 programmes de la présidentielle 2027 par thème (10 catégories) et leur impact estimé sur la croissance, le chômage, les finances publiques et la dette d’ici 2035." />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        var t = 'light';
+        try {
+          var v = localStorage.getItem('theme');
+          if (v === 'light' || v === 'dark') t = v;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
