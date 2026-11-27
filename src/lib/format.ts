@@ -41,9 +41,3 @@ export function fmtMd(
   const s = fmtNombre(v, decimales, signe)
   return unite ? `${s}${NBSP}Md€` : s
 }
-
-/** Ramène mathématiquement une note (score / max) sur une échelle de 0 à 20. */
-export function ramenerSur20(score: number, max: number): number {
-  if (max <= 0) return 0
-  return (score / max) * 20
-}

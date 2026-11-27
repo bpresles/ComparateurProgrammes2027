@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { versCsv } from './csv'
-import { fmtMd, fmtNombre, fmtPct, fmtPts, ramenerSur20 } from './format'
+import { fmtMd, fmtNombre, fmtPct, fmtPts } from './format'
 
 describe('format et export CSV', () => {
   it('utilise la virgule décimale, l’espace insécable et évite -0,0', () => {
@@ -10,9 +10,6 @@ describe('format et export CSV', () => {
     expect(fmtNombre(-0.0001, 1, true)).toBe('0,0')
     expect(fmtPts(-1.4, 1, true)).toBe('-1,4\u00A0pt')
     expect(fmtPts(2.5, 1, true)).toBe('+2,5\u00A0pts')
-    expect(ramenerSur20(17.5, 35)).toBe(10)
-    expect(ramenerSur20(30, 40)).toBe(15)
-    expect(ramenerSur20(5, 0)).toBe(0)
   })
 
   it('génère un CSV avec BOM UTF-8, point-virgule et échappement des guillemets', () => {

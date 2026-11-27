@@ -23,7 +23,7 @@ import {
 } from 'lucide-react'
 import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre, fmtPts, ramenerSur20 } from '../../lib/format'
+import { fmtNombre, fmtPts } from '../../lib/format'
 import {
   calculerClassement,
   CRITERES_CLASSEMENT,
@@ -728,11 +728,8 @@ export function PageClassement({
                           <span className="text-[11px] font-semibold text-ink-soft">
                             {dim.code} — {dim.libelle}
                           </span>
-                          <span
-                            title={`${fmtNombre(dim.score, 1)}/${dim.max} (poids ${dim.max} %)`}
-                            className="nombre shrink-0 text-xs font-bold text-ink"
-                          >
-                            {fmtNombre(ramenerSur20(dim.score, dim.max), 1)}/20
+                          <span className="nombre shrink-0 text-xs font-bold text-ink">
+                            {fmtNombre(dim.score, 1)}/{dim.max}
                           </span>
                         </div>
                         <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">
@@ -754,11 +751,8 @@ export function PageClassement({
                           <span className="text-[11px] font-semibold text-ink-soft">
                             {pilier.id} — {pilier.titre}
                           </span>
-                          <span
-                            title={`${fmtNombre(pilier.score, 1)}/${pilier.max} (poids ${pilier.max} %)`}
-                            className="nombre shrink-0 text-xs font-bold text-ink"
-                          >
-                            {fmtNombre(ramenerSur20(pilier.score, pilier.max), 1)}/20
+                          <span className="nombre shrink-0 text-xs font-bold text-ink">
+                            {fmtNombre(pilier.score, 1)}/{pilier.max}
                           </span>
                         </div>
                         <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">

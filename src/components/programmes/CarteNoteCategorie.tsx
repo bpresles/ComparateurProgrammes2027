@@ -3,7 +3,7 @@ import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Scale, X
 import { CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre, ramenerSur20 } from '../../lib/format'
+import { fmtNombre } from '../../lib/format'
 import type {
   EvaluationCategorie,
   ModeEvaluation,
@@ -225,11 +225,8 @@ export function CarteNoteCategorie({
                     <span className="font-bold text-ink">
                       {dim.code} — {dim.libelle}
                     </span>
-                    <span
-                      title={`${fmtNombre(dim.score, 1)} / ${dim.max} (poids ${dim.max} %)`}
-                      className="nombre shrink-0 font-bold text-brand"
-                    >
-                      {fmtNombre(ramenerSur20(dim.score, dim.max), 1)} / 20
+                    <span className="nombre shrink-0 font-bold text-brand">
+                      {fmtNombre(dim.score, 1)} / {dim.max}
                     </span>
                   </div>
                   <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
@@ -360,11 +357,8 @@ export function CarteNoteCategorie({
                     <span className="font-semibold text-ink">
                       {pilier.id} — {pilier.titre}
                     </span>
-                    <span
-                      title={`${fmtNombre(pilier.score, 1)} / ${pilier.max} (poids ${pilier.max} %)`}
-                      className="nombre shrink-0 font-bold text-ink"
-                    >
-                      {fmtNombre(ramenerSur20(pilier.score, pilier.max), 1)} / 20
+                    <span className="nombre shrink-0 font-bold text-ink">
+                      {fmtNombre(pilier.score, 1)} / {pilier.max}
                     </span>
                   </div>
                   <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
