@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
+  ArrowLeftRight,
   BookOpen,
   Briefcase,
   ExternalLink,
@@ -48,24 +49,15 @@ interface Props {
   modeEvaluation: ModeEvaluation
   onChangerModeEvaluation: (m: ModeEvaluation) => void
   candidatsCompares: readonly CandidatId[]
-  onBasculerCandidat: (id: CandidatId, maxColonnes?: number) => void
+  onBasculerCandidat: (id: CandidatId) => void
   onRemplacerCandidat: (index: number, nouveauId: CandidatId) => void
-  onAjouterCandidat: (maxColonnes?: number) => void
-  onAfficherTousCandidats: (maxColonnes?: number) => void
+  onAjouterCandidat: () => void
+  onAfficherTousCandidats: () => void
   onRetirerCandidat: (index: number) => void
   onOuvrirFiche: (id: CandidatId) => void
   onVoirComparateur: () => void
   onVoirClassement: () => void
   onOuvrirMethode: () => void
-}
-
-/**
- * Calcule le nombre maximal de colonnes candidats affichables côte à côte sans retour à la ligne
- * ni défilement horizontal, en garantissant au moins 240 px par colonne + 190 px pour la colonne d'axe.
- */
-function calculerMaxColonnesEcran(largeurConteneurPx: number): number {
-  if (largeurConteneurPx < 720) return 1
-  return Math.max(2, Math.min(MAX_CANDIDATS_COMPARES, Math.floor((largeurConteneurPx - 190) / 252)))
 }
 
 type FiltreMesures = 'toutes' | 'chiffrees'
@@ -258,42 +250,19 @@ export function PageComparatifProgrammes({
   const [filtreMesures, setFiltreMesures] = useState<FiltreMesures>('toutes')
   const [masquerSansMesure, setMasquerSansMesure] = useState(false)
   const [recherche, setRecherche] = useState('')
-  const conteneurRef = useRef<HTMLDivElement>(null)
-  const [largeurConteneur, setLargeurConteneur] = useState<number>(() =>
-    typeof window !== 'undefined' ? Math.min(1920, window.innerWidth) - 48 : 1400,
-  )
+  const headerScrollRef = useRef<HTMLDivElement>(null)
+  const bodyScrollRef = useRef<HTMLDivElement>(null)
+  const syncingScrollRef = useRef<'header' | 'body' | null>(null)
+  const [estDebordeHorizontalement, setEstDebordeHorizontalement] = useState(false)
 
-  useEffect(() => {
-    const el = conteneurRef.current
-    if (!el) return
-    const mettreAJour = () => {
-      const w = el.getBoundingClientRect().width
-      if (w > 0) setLargeurConteneur(w)
-    }
-    mettreAJour()
-    if (typeof ResizeObserver !== 'undefined') {
-      const obs = new ResizeObserver(mettreAJour)
-      obs.observe(el)
-      return () => obs.disconnect()
-    }
-    window.addEventListener('resize', mettreAJour)
-    return () => window.removeEventListener('resize', mettreAJour)
-  }, [])
-
-  const maxColonnesEcran = calculerMaxColonnesEcran(largeurConteneur)
-  const candidatsVisibles = useMemo(
-    () => candidatsCompares.slice(0, maxColonnesEcran),
-    [candidatsCompares, maxColonnesEcran],
-  )
-  const nbColonnes = candidatsVisibles.length
-  const nbMasquesEcran = candidatsCompares.length - candidatsVisibles.length
+  const nbColonnes = candidatsCompares.length
 
   const rubrique = CATEGORIES_PROGRAMMES_PAR_ID[categorie]
   const donneesCategorie = PROGRAMMES_THEMATIQUES[categorie]
 
   const evaluations = useMemo(
-    () => calculerComparatifCategorie(categorie, candidatsVisibles, comparaison),
-    [categorie, candidatsVisibles, comparaison],
+    () => calculerComparatifCategorie(categorie, candidatsCompares, comparaison),
+    [categorie, candidatsCompares, comparaison],
   )
 
   const lignesFiltrees = useMemo(() => {
@@ -301,7 +270,7 @@ export function PageComparatifProgrammes({
 
     return rubrique.axes
       .map((axe, idx) => {
-        const mesures = candidatsVisibles.map(
+        const mesures = candidatsCompares.map(
           (id) => donneesCategorie.mesuresParCandidat[id].find((m) => m.axeId === axe.id)!,
         )
         return { axe, numero: idx + 1, mesures }
@@ -329,23 +298,60 @@ export function PageComparatifProgrammes({
         }
         return true
       })
-  }, [rubrique, candidatsVisibles, donneesCategorie, masquerSansMesure, filtreMesures, recherche])
+  }, [rubrique, candidatsCompares, donneesCategorie, masquerSansMesure, filtreMesures, recherche])
 
-  const gridTemplateDesktop =
+  useEffect(() => {
+    const el = bodyScrollRef.current ?? headerScrollRef.current
+    if (!el) return
+    const mettreAJour = () => {
+      setEstDebordeHorizontalement(el.scrollWidth > el.clientWidth + 2)
+    }
+    mettreAJour()
+    if (typeof ResizeObserver !== 'undefined') {
+      const obs = new ResizeObserver(mettreAJour)
+      obs.observe(el)
+      return () => obs.disconnect()
+    }
+    window.addEventListener('resize', mettreAJour)
+    return () => window.removeEventListener('resize', mettreAJour)
+  }, [nbColonnes, lignesFiltrees.length])
+
+  const synchroniserScroll = useCallback((source: 'header' | 'body') => {
+    if (syncingScrollRef.current === (source === 'header' ? 'body' : 'header')) {
+      return
+    }
+    const headerEl = headerScrollRef.current
+    const bodyEl = bodyScrollRef.current
+    if (!headerEl || !bodyEl) return
+
+    const srcEl = source === 'header' ? headerEl : bodyEl
+    const dstEl = source === 'header' ? bodyEl : headerEl
+    if (Math.abs(dstEl.scrollLeft - srcEl.scrollLeft) < 1) return
+
+    syncingScrollRef.current = source
+    dstEl.scrollLeft = srcEl.scrollLeft
+    window.requestAnimationFrame(() => {
+      if (syncingScrollRef.current === source) {
+        syncingScrollRef.current = null
+      }
+    })
+  }, [])
+
+  const gridTemplateColonnes =
     nbColonnes === 1
-      ? 'md:grid-cols-[240px_minmax(0,1fr)]'
+      ? 'grid-cols-[150px_minmax(240px,1fr)] md:grid-cols-[240px_minmax(0,1fr)]'
       : nbColonnes === 2
-        ? 'md:grid-cols-[190px_repeat(2,minmax(0,1fr))]'
+        ? 'grid-cols-[150px_repeat(2,minmax(240px,1fr))] md:grid-cols-[190px_repeat(2,minmax(240px,1fr))]'
         : nbColonnes === 3
-          ? 'md:grid-cols-[190px_repeat(3,minmax(0,1fr))]'
+          ? 'grid-cols-[150px_repeat(3,minmax(240px,1fr))] md:grid-cols-[190px_repeat(3,minmax(240px,1fr))]'
           : nbColonnes === 4
-            ? 'md:grid-cols-[190px_repeat(4,minmax(0,1fr))]'
+            ? 'grid-cols-[150px_repeat(4,minmax(240px,1fr))] md:grid-cols-[190px_repeat(4,minmax(240px,1fr))]'
             : nbColonnes === 5
-              ? 'md:grid-cols-[190px_repeat(5,minmax(0,1fr))]'
-              : 'md:grid-cols-[190px_repeat(6,minmax(0,1fr))]'
+              ? 'grid-cols-[150px_repeat(5,minmax(240px,1fr))] md:grid-cols-[190px_repeat(5,minmax(240px,1fr))]'
+              : 'grid-cols-[150px_repeat(6,minmax(240px,1fr))] md:grid-cols-[190px_repeat(6,minmax(240px,1fr))]'
 
   return (
-    <div ref={conteneurRef} className="space-y-5">
+    <div className="w-full max-w-full space-y-5 overflow-x-clip">
       {/* Sélection des 10 catégories + des 1 à 6 candidats + filtres */}
       <section
         aria-label="Paramètres du comparatif des programmes"
@@ -391,8 +397,8 @@ export function PageComparatifProgrammes({
               })}
             </div>
             <span className="nombre inline-flex shrink-0 items-center rounded-full border border-line bg-surface-alt px-3 py-1 text-xs font-bold text-ink">
-              {nbColonnes} / {maxColonnesEcran} colonne{maxColonnesEcran > 1 ? 's' : ''}
-              {maxColonnesEcran < MAX_CANDIDATS_COMPARES ? ' (largeur écran)' : ' affichées'}
+              {nbColonnes} / {MAX_CANDIDATS_COMPARES} colonne{nbColonnes > 1 ? 's' : ''} affichée
+              {nbColonnes > 1 ? 's' : ''}
             </span>
           </div>
         </div>
@@ -452,35 +458,26 @@ export function PageComparatifProgrammes({
           </div>
         </div>
 
-        {/* Sélecteur rapide des 1 à 6 candidats (de gauche à droite, adapté à la largeur disponible) */}
+        {/* Sélecteur rapide des 1 à 6 candidats (de gauche à droite) */}
         <div className="mt-4 space-y-2 border-t border-line/70 pt-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
               Candidats (de gauche à droite) :
             </span>
             {CANDIDATS_ECHIQUIER.map((cand) => {
-              const visible = candidatsVisibles.includes(cand.id)
-              const selectionneMaisMasque = !visible && candidatsCompares.includes(cand.id)
-              const desactive =
-                (!visible && nbColonnes >= maxColonnesEcran) || (visible && nbColonnes <= 1)
+              const selectionne = candidatsCompares.includes(cand.id)
+              const desactive = selectionne && nbColonnes <= 1
               return (
                 <button
                   key={cand.id}
                   type="button"
-                  aria-pressed={visible}
+                  aria-pressed={selectionne}
                   disabled={desactive}
-                  onClick={() => onBasculerCandidat(cand.id, maxColonnesEcran)}
-                  title={
-                    !visible && nbColonnes >= maxColonnesEcran
-                      ? `${maxColonnesEcran} colonne${maxColonnesEcran > 1 ? 's' : ''} maximum sur cette largeur d’écran (retirez un candidat ou agrandissez la fenêtre)`
-                      : undefined
-                  }
+                  onClick={() => onBasculerCandidat(cand.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
-                    visible
+                    selectionne
                       ? 'border-brand bg-brand-soft text-ink shadow-2xs'
-                      : selectionneMaisMasque
-                        ? 'border-dashed border-brand/60 bg-surface-alt text-ink-soft hover:text-ink'
-                        : 'border-line bg-surface-alt text-ink-soft hover:border-brand/50 hover:text-ink disabled:opacity-45'
+                      : 'border-line bg-surface-alt text-ink-soft hover:border-brand/50 hover:text-ink disabled:opacity-45'
                   }`}
                 >
                   <span
@@ -493,11 +490,11 @@ export function PageComparatifProgrammes({
               )
             })}
 
-            {nbColonnes < maxColonnesEcran && (
+            {nbColonnes < MAX_CANDIDATS_COMPARES && (
               <>
                 <button
                   type="button"
-                  onClick={() => onAjouterCandidat(maxColonnesEcran)}
+                  onClick={() => onAjouterCandidat()}
                   className="inline-flex items-center gap-1 rounded-full border border-dashed border-brand px-3 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                 >
                   <Plus aria-hidden="true" className="h-3.5 w-3.5" />
@@ -505,24 +502,14 @@ export function PageComparatifProgrammes({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onAfficherTousCandidats(maxColonnesEcran)}
+                  onClick={() => onAfficherTousCandidats()}
                   className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                 >
-                  {maxColonnesEcran === MAX_CANDIDATS_COMPARES
-                    ? `Tout afficher (${MAX_CANDIDATS_COMPARES})`
-                    : `Remplir (${maxColonnesEcran} colonnes)`}
+                  Tout afficher ({MAX_CANDIDATS_COMPARES})
                 </button>
               </>
             )}
           </div>
-          {nbMasquesEcran > 0 && (
-            <p className="text-xs text-ink-soft">
-              {nbMasquesEcran} candidat{nbMasquesEcran > 1 ? 's' : ''} supplémentaire
-              {nbMasquesEcran > 1 ? 's' : ''} masqué{nbMasquesEcran > 1 ? 's' : ''} automatiquement
-              pour conserver des colonnes lisibles sans retour à la ligne sur cette largeur d’écran
-              (agrandissez la fenêtre ou changez de candidat via le menu d’une colonne).
-            </p>
-          )}
         </div>
 
         {/* Barre de filtres et recherche instantanée */}
@@ -596,48 +583,66 @@ export function PageComparatifProgrammes({
         </div>
       </section>
 
-      {/* En-tête collant des 1 à 6 colonnes visibles (toujours sur une seule ligne, sans retour à la ligne) */}
+      {estDebordeHorizontalement && (
+        <div className="flex items-center gap-1.5 text-xs font-medium text-ink-soft">
+          <ArrowLeftRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-brand" />
+          <span>
+            Faites défiler horizontalement le tableau pour comparer les {nbColonnes} colonnes.
+          </span>
+        </div>
+      )}
+
+      {/* En-tête collant des 1 à 6 colonnes (toujours sur une seule ligne, avec scroll horizontal sur petit écran) */}
       <section
         aria-label="Évaluation synthétique des candidats sélectionnés"
-        className="md:sticky md:top-2 md:z-20"
+        className="w-full max-w-full min-w-0 md:sticky md:top-2 md:z-20"
       >
-        <div className={`grid grid-cols-1 gap-3 ${gridTemplateDesktop}`}>
-          <div className="hidden rounded-xl border border-line bg-surface/95 p-3.5 shadow-xs backdrop-blur-xs md:flex md:flex-col md:justify-between">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-wide text-brand">
-                {rubrique.estMacro ? 'Connecté au simulateur' : 'Référentiels sectoriels'}
-              </span>
-              <h3 className="mt-0.5 text-base font-extrabold text-ink">{rubrique.label}</h3>
-              <p className="mt-1 text-xs text-ink-soft">
-                {lignesFiltrees.length} axe{lignesFiltrees.length > 1 ? 's' : ''} affiché
-                {lignesFiltrees.length > 1 ? 's' : ''} sur 15
-              </p>
+        <div
+          ref={headerScrollRef}
+          onScroll={() => synchroniserScroll('header')}
+          className="w-full max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <div className={`grid w-fit min-w-full gap-3 ${gridTemplateColonnes}`}>
+            <div className="flex flex-col justify-between rounded-xl border border-line bg-surface/95 p-3.5 shadow-xs backdrop-blur-xs">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wide text-brand">
+                  {rubrique.estMacro ? 'Connecté au simulateur' : 'Référentiels sectoriels'}
+                </span>
+                <h3 className="mt-0.5 text-base font-extrabold text-ink">{rubrique.label}</h3>
+                <p className="mt-1 text-xs text-ink-soft">
+                  {lignesFiltrees.length} axe{lignesFiltrees.length > 1 ? 's' : ''} affiché
+                  {lignesFiltrees.length > 1 ? 's' : ''} sur 15
+                </p>
+              </div>
+              <div className="mt-2 text-[11px] text-ink-soft">
+                Scénario actif :{' '}
+                <strong className="text-ink">
+                  {comparaison.scenario === 'median' ? 'Médian' : '100 %'}
+                </strong>
+              </div>
             </div>
-            <div className="mt-2 text-[11px] text-ink-soft">
-              Scénario actif :{' '}
-              <strong className="text-ink">
-                {comparaison.scenario === 'median' ? 'Médian' : '100 %'}
-              </strong>
-            </div>
-          </div>
 
-          {evaluations.map((evalCat, idx) => (
-            <CarteNoteCategorie
-              key={`${evalCat.candidatId}-${idx}`}
-              evaluation={evalCat}
-              modeEvaluation={modeEvaluation}
-              indexColonne={idx}
-              nbColonnes={nbColonnes}
-              onRemplacerCandidat={onRemplacerCandidat}
-              onRetirerColonne={onRetirerCandidat}
-              onOuvrirFiche={onOuvrirFiche}
-            />
-          ))}
+            {evaluations.map((evalCat, idx) => (
+              <CarteNoteCategorie
+                key={`${evalCat.candidatId}-${idx}`}
+                evaluation={evalCat}
+                modeEvaluation={modeEvaluation}
+                indexColonne={idx}
+                nbColonnes={nbColonnes}
+                onRemplacerCandidat={onRemplacerCandidat}
+                onRetirerColonne={onRetirerCandidat}
+                onOuvrirFiche={onOuvrirFiche}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Grille comparative des 15 axes */}
-      <section aria-label={`Comparatif détaillé des axes — ${rubrique.label}`} className="space-y-3">
+      <section
+        aria-label={`Comparatif détaillé des axes — ${rubrique.label}`}
+        className="w-full max-w-full min-w-0"
+      >
         {lignesFiltrees.length === 0 ? (
           <div className="rounded-xl border border-line bg-surface p-8 text-center">
             <p className="text-sm font-semibold text-ink">
@@ -656,43 +661,51 @@ export function PageComparatifProgrammes({
             </button>
           </div>
         ) : (
-          lignesFiltrees.map(({ axe, numero, mesures }) => (
-            <article
-              key={axe.id}
-              className={`grid grid-cols-1 gap-3 rounded-2xl border border-line/80 bg-surface-alt/50 p-3 md:border-0 md:bg-transparent md:p-0 ${gridTemplateDesktop}`}
-            >
-              {/* Colonne titre de l'axe */}
-              <div className="flex flex-col justify-center rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
-                <span className="nombre text-[11px] font-bold uppercase tracking-wide text-brand">
-                  Axe {numero} / 15
-                </span>
-                <h3 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
-                  {axe.libelle}
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                  {axe.descriptionCourte}
-                </p>
-              </div>
-
-              {/* Colonnes candidats (toujours 1 ligne en desktop, 1 colonne sur mobile) */}
-              {mesures.map((mesure, idx) => {
-                const cand = CANDIDATS_PAR_ID[candidatsVisibles[idx]]
-                return (
-                  <div key={`${axe.id}-${cand.id}-${idx}`} className="flex flex-col">
-                    <div className="mb-1 flex items-center gap-1.5 px-1 md:hidden">
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: cand.couleurVar }}
-                      />
-                      <span className="text-xs font-bold text-ink">{cand.nom}</span>
-                    </div>
-                    <CelluleMesure mesure={mesure} />
+          <div
+            ref={bodyScrollRef}
+            onScroll={() => synchroniserScroll('body')}
+            className="w-full max-w-full overflow-x-auto pb-2"
+          >
+            <div className="w-fit min-w-full space-y-3">
+              {lignesFiltrees.map(({ axe, numero, mesures }) => (
+                <article
+                  key={axe.id}
+                  className={`grid w-fit min-w-full gap-3 ${gridTemplateColonnes}`}
+                >
+                  {/* Colonne titre de l'axe */}
+                  <div className="flex flex-col justify-center rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
+                    <span className="nombre text-[11px] font-bold uppercase tracking-wide text-brand">
+                      Axe {numero} / 15
+                    </span>
+                    <h3 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
+                      {axe.libelle}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                      {axe.descriptionCourte}
+                    </p>
                   </div>
-                )
-              })}
-            </article>
-          ))
+
+                  {/* Colonnes candidats */}
+                  {mesures.map((mesure, idx) => {
+                    const cand = CANDIDATS_PAR_ID[candidatsCompares[idx]]
+                    return (
+                      <div key={`${axe.id}-${cand.id}-${idx}`} className="flex flex-col">
+                        <div className="mb-1 flex items-center gap-1.5 px-1 md:hidden">
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-2.5 w-2.5 rounded-full"
+                            style={{ backgroundColor: cand.couleurVar }}
+                          />
+                          <span className="text-xs font-bold text-ink">{cand.nom}</span>
+                        </div>
+                        <CelluleMesure mesure={mesure} />
+                      </div>
+                    )
+                  })}
+                </article>
+              ))}
+            </div>
+          </div>
         )}
       </section>
 
