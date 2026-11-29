@@ -55,6 +55,7 @@ interface Props {
   modeEvaluation: ModeEvaluation
   onChangerModeEvaluation: (m: ModeEvaluation) => void
   onOuvrirFiche: (id: CandidatId) => void
+  onOuvrirAppreciation: (id: CandidatId) => void
   onVoirComparateur: () => void
   onVoirDomaineProgrammes: (categorieId: CategorieProgrammeId) => void
   onOuvrirMethode: () => void
@@ -137,11 +138,13 @@ function CarteLigneMacro({
   critere,
   detailMetriques,
   onOuvrirFiche,
+  onOuvrirAppreciation,
 }: {
   ligne: LigneClassement
   critere: CritereClassement
   detailMetriques: Record<CritereElementaire, string>
   onOuvrirFiche: (id: CandidatId) => void
+  onOuvrirAppreciation: (id: CandidatId) => void
 }) {
   const estRef = ligne.estReference
   const largeurBarre = Math.max(4, Math.min(100, ligne.scoreVisuel))
@@ -173,6 +176,7 @@ function CarteLigneMacro({
               />
               <h3 className="text-base font-extrabold text-ink sm:text-lg">{ligne.nom}</h3>
               {!estRef && (
+                <>
                 <button
                   type="button"
                   onClick={() => onOuvrirFiche(ligne.id as CandidatId)}
@@ -181,6 +185,15 @@ function CarteLigneMacro({
                   <span>Fiche chiffrée</span>
                   <ArrowRight aria-hidden="true" className="h-3 w-3" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() => onOuvrirAppreciation(ligne.id as CandidatId)}
+                  className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                >
+                  <span>Appréciation</span>
+                  <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                </button>
+                </>
               )}
             </div>
             <p className="mt-0.5 text-xs text-ink-soft">{ligne.parti}</p>
@@ -280,6 +293,7 @@ export function PageClassement({
   modeEvaluation,
   onChangerModeEvaluation,
   onOuvrirFiche,
+  onOuvrirAppreciation,
   onVoirComparateur,
   onVoirDomaineProgrammes,
   onOuvrirMethode,
@@ -567,6 +581,14 @@ export function PageClassement({
                           <span>Fiche chiffrée</span>
                           <ArrowRight aria-hidden="true" className="h-3 w-3" />
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => onOuvrirAppreciation(ligne.id)}
+                          className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                        >
+                          <span>Appréciation</span>
+                          <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                        </button>
                       </div>
                       <p className="mt-0.5 text-xs text-ink-soft">{ligne.parti}</p>
                     </div>
@@ -702,6 +724,14 @@ export function PageClassement({
                         >
                           <span>Fiche chiffrée</span>
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => onOuvrirAppreciation(ligne.id)}
+                          className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                        >
+                          <span>Appréciation</span>
+                          <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                        </button>
                       </div>
                       <p className="mt-0.5 text-xs text-ink-soft">
                         {ligne.parti} · {ligne.evaluation.ratios.axesDocumentes}/15 axes documentés
@@ -826,6 +856,7 @@ export function PageClassement({
                 critere={critereMacroActif}
                 detailMetriques={classementMacro.metaHorizon.detailMetriques}
                 onOuvrirFiche={onOuvrirFiche}
+                onOuvrirAppreciation={onOuvrirAppreciation}
               />
             ))}
           </ol>

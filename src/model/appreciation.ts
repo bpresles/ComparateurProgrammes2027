@@ -1,0 +1,228 @@
+import { CANDIDATS } from '../data/candidats'
+import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques'
+import { mentionBaccalaureat, type MentionBac, type NiveauMention } from '../lib/format'
+import { calculerClassementGlobalDomaines } from './classementDomaines'
+import type { ComparaisonComplete } from './comparateur'
+import type {
+  CategorieProgrammeId,
+  EvaluationCategorie,
+  ModeEvaluation,
+} from './programmesTypes'
+import type { CandidatId } from './types'
+
+/** Un élément de la colonne « Points positifs » ou « Points négatifs ». */
+export interface PointBulletin {
+  titre: string
+  detail?: string
+}
+
+export interface BulletinDomaine {
+  id: CategorieProgrammeId
+  label: string
+  noteSur100: number
+  noteSur20: number
+  mention: MentionBac
+  positifs: readonly PointBulletin[]
+  negatifs: readonly PointBulletin[]
+  appreciation: string
+}
+
+export interface BulletinCandidat {
+  candidatId: CandidatId
+  nom: string
+  parti: string
+  couleurVar: string
+  mode: ModeEvaluation
+  rang: number
+  noteSur100: number
+  noteSur20: number
+  mention: MentionBac
+  appreciation: string
+  domaines: readonly BulletinDomaine[]
+}
+
+const MAX_POINTS = 4
+/** Au-dessus de ce ratio score/max, un sous-critère compte comme favorable ; en dessous de SEUIL_BAS, défavorable. */
+const SEUIL_HAUT = 0.6
+const SEUIL_BAS = 0.4
+
+/** Phrase d'ouverture du correcteur selon la mention. */
+const OUVERTURE: Record<NiveauMention, string> = {
+  felicitations: 'Copie remarquable, qui mérite les félicitations du jury.',
+  'tres-bien': 'Très belle copie, solide et cohérente.',
+  bien: 'Bonne copie, sérieuse dans l’ensemble.',
+  'assez-bien': 'Copie honnête, mais encore inégale.',
+  passable: 'Copie juste passable : le minimum est atteint, sans plus.',
+  insuffisant: 'Copie insuffisante : trop de lacunes pour valider le niveau attendu.',
+  'tres-insuffisant': 'Copie très insuffisante : le sujet n’est quasiment pas traité.',
+}
+
+const CONSEIL: Record<NiveauMention, string> = {
+  felicitations: 'Peu de marges de progression, à condition de tenir ces engagements dans la durée.',
+  'tres-bien': 'Il manque peu de choses pour atteindre l’excellence.',
+  bien: 'Quelques précisions supplémentaires permettraient de viser plus haut.',
+  'assez-bien': 'Davantage de rigueur et de précision sont attendues pour progresser.',
+  passable: 'Un travail de fond est nécessaire pour convaincre.',
+  insuffisant: 'Il faut reprendre l’ensemble du raisonnement avant de prétendre à la moyenne.',
+  'tres-insuffisant': 'Il faut tout reprendre depuis le début.',
+}
+
+function liste(items: readonly string[]): string {
+  if (items.length <= 1) return items[0] ?? ''
+  return `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`
+}
+
+function minuscule(texte: string): string {
+  return texte.charAt(0).toLowerCase() + texte.slice(1)
+}
+
+/**
+ * Extrait les éléments qui ont fait monter ou descendre la note d'un domaine, selon le mode actif :
+ * - « fond » : mesures à impact documenté (positif / négatif) et sous-critères macro, inaction pénalisée ;
+ * - « forme » : précision, chiffrage et faisabilité (F1/F2/F3) et axes non documentés.
+ */
+function extrairePoints(
+  ev: EvaluationCategorie,
+  mode: ModeEvaluation,
+): { positifs: PointBulletin[]; negatifs: PointBulletin[] } {
+  const positifs: { p: PointBulletin; poids: number }[] = []
+  const negatifs: { p: PointBulletin; poids: number }[] = []
+
+  if (mode === 'fond') {
+    for (const dim of ev.evaluationFond.dimensions) {
+      for (const imp of dim.impactsAppliques) {
+        if (imp.contributionPonderee === 0) continue
+        const point = {
+          titre: imp.mesureTitre,
+          detail: `${imp.justification} (${dim.libelle})`,
+        }
+        const cible = imp.contributionPonderee > 0 ? positifs : negatifs
+        cible.push({ p: point, poids: Math.abs(imp.contributionPonderee) })
+      }
+      for (const m of dim.detailMacro ?? []) {
+        const ratio = m.max > 0 ? m.score / m.max : 0.5
+        if (ratio >= SEUIL_HAUT) positifs.push({ p: { titre: m.libelle }, poids: ratio })
+        else if (ratio <= SEUIL_BAS) negatifs.push({ p: { titre: m.libelle }, poids: 1 - ratio })
+      }
+      if (dim.penaliteInactionAppliquee) {
+        negatifs.push({
+          p: {
+            titre: `Aucune mesure documentée sur « ${dim.libelle} »`,
+            detail: 'Une légère pénalité d’inaction s’applique à cette dimension.',
+          },
+          poids: 0.5,
+        })
+      }
+    }
+  } else {
+    for (const pilier of ev.evaluationFormelle.piliers) {
+      const ratio = pilier.score / pilier.max
+      const point = { titre: pilier.titre, detail: pilier.description }
+      if (ratio >= SEUIL_HAUT) positifs.push({ p: point, poids: ratio })
+      else if (ratio <= SEUIL_BAS) negatifs.push({ p: point, poids: 1 - ratio })
+    }
+    const manquants = 15 - ev.ratios.axesDocumentes
+    if (manquants > 0) {
+      negatifs.push({
+        p: {
+          titre: `${manquants} axe${manquants > 1 ? 's' : ''} sur 15 non documenté${manquants > 1 ? 's' : ''}`,
+          detail: 'Aucune proposition retrouvée dans les sources publiques.',
+        },
+        poids: manquants / 15,
+      })
+    }
+  }
+
+  const trier = (l: { p: PointBulletin; poids: number }[]) =>
+    l
+      .sort((a, b) => b.poids - a.poids)
+      .slice(0, MAX_POINTS)
+      .map((x) => x.p)
+  return { positifs: trier(positifs), negatifs: trier(negatifs) }
+}
+
+function appreciationDomaine(
+  label: string,
+  mention: MentionBac,
+  positifs: readonly PointBulletin[],
+  negatifs: readonly PointBulletin[],
+): string {
+  const parties = [OUVERTURE[mention.niveau]]
+  if (positifs.length > 0) {
+    parties.push(`Point fort : ${minuscule(positifs[0].titre).replace(/\.$/, '')}.`)
+  }
+  if (negatifs.length > 0) {
+    parties.push(`À corriger : ${minuscule(negatifs[0].titre).replace(/\.$/, '')}.`)
+  }
+  parties.push(CONSEIL[mention.niveau])
+  return `${label} — ${parties.join(' ')}`
+}
+
+function appreciationGlobale(
+  nom: string,
+  rang: number,
+  mention: MentionBac,
+  meilleurs: readonly BulletinDomaine[],
+  faibles: readonly BulletinDomaine[],
+): string {
+  const parties = [`${OUVERTURE[mention.niveau]} ${nom} termine ${rang === 1 ? '1er' : `${rang}e`} sur ${CANDIDATS.length}.`]
+  if (meilleurs.length > 0) {
+    parties.push(`Les meilleurs résultats se trouvent en ${liste(meilleurs.map((d) => d.label))}.`)
+  }
+  if (faibles.length > 0) {
+    parties.push(`Les points faibles se concentrent sur ${liste(faibles.map((d) => d.label))}.`)
+  }
+  parties.push(CONSEIL[mention.niveau])
+  return parties.join(' ')
+}
+
+/** Construit le bulletin de notes complet (note globale + 10 domaines) d'un candidat. */
+export function construireBulletin(
+  comparaison: ComparaisonComplete,
+  candidatId: CandidatId,
+  mode: ModeEvaluation = 'fond',
+): BulletinCandidat {
+  const classement = calculerClassementGlobalDomaines(comparaison, mode)
+  const ligne = classement.lignes.find((l) => l.id === candidatId)
+  if (!ligne) throw new Error(`Candidat inconnu : ${candidatId}`)
+
+  const domaines: BulletinDomaine[] = CATEGORIES_PROGRAMMES.map((cat) => {
+    const ev = ligne.parCategorie[cat.id]
+    const noteSur100 =
+      mode === 'fond' ? ev.evaluationFond.sommeExacte : ev.evaluationFormelle.sommeExacte
+    const mention = mentionBaccalaureat(noteSur100)
+    const { positifs, negatifs } = extrairePoints(ev, mode)
+    return {
+      id: cat.id,
+      label: cat.label,
+      noteSur100,
+      noteSur20: noteSur100 / 5,
+      mention,
+      positifs,
+      negatifs,
+      appreciation: appreciationDomaine(cat.label, mention, positifs, negatifs),
+    }
+  })
+
+  const mention = mentionBaccalaureat(ligne.scoreExact)
+  const parNote = [...domaines].sort((a, b) => b.noteSur100 - a.noteSur100)
+  const meilleurs = parNote.slice(0, 2).filter((d) => d.noteSur100 >= 50)
+  const faibles = parNote
+    .slice(-2)
+    .reverse()
+    .filter((d) => d.noteSur100 < 50 && !meilleurs.includes(d))
+
+  return {
+    candidatId,
+    nom: ligne.nom,
+    parti: ligne.parti,
+    couleurVar: ligne.couleurVar,
+    mode,
+    rang: ligne.rang,
+    noteSur100: ligne.scoreExact,
+    noteSur20: ligne.scoreExact / 5,
+    mention,
+    appreciation: appreciationGlobale(ligne.nom, ligne.rang, mention, meilleurs, faibles),
+    domaines,
+  }
+}

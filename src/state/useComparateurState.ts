@@ -21,7 +21,7 @@ import type { CategorieProgrammeId, ModeEvaluation } from '../model/programmesTy
 import type { CandidatId, ScenarioExecution, SerieId } from '../model/types'
 
 export type AnneeSynthese = (typeof ANNEES_SYNTHESE)[number]
-export type VueApplication = 'comparateur' | 'classement' | 'programmes' | 'mentions-legales'
+export type VueApplication = 'comparateur' | 'classement' | 'programmes' | 'mentions-legales' | 'appreciation'
 
 const IDS_CANDIDATS = new Set<CandidatId>(CANDIDATS.map((c) => c.id))
 const ANNEES_VALIDES = new Set<number>(ANNEES_SYNTHESE)
@@ -45,6 +45,7 @@ export interface EtatComparateurUrl {
   horizonClassement: HorizonClassement
   categorieProgramme: CategorieProgrammeId
   candidatsCompares: CandidatId[]
+  candidatAppreciation: CandidatId
 }
 
 export function lireUrlComparateur(search: string): EtatComparateurUrl {
@@ -57,11 +58,13 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
         ? 'classement'
         : vueParam === 'mentions-legales'
           ? 'mentions-legales'
-          : vueParam === 'programmes'
-            ? 'programmes'
-            : q.has('candidats') || q.has('annee') || q.has('reference')
-              ? 'comparateur'
-              : 'programmes'
+          : vueParam === 'appreciation'
+            ? 'appreciation'
+            : vueParam === 'programmes'
+              ? 'programmes'
+              : q.has('candidats') || q.has('annee') || q.has('reference')
+                ? 'comparateur'
+                : 'programmes'
   const sc = q.get('scenario')
   const scenario: ScenarioExecution = sc === '100' ? '100' : 'median'
   const me = q.get('modeEval')
@@ -121,6 +124,12 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
     }
   }
 
+  const appParam = q.get('candidat')
+  const candidatAppreciation: CandidatId =
+    appParam && IDS_CANDIDATS.has(appParam as CandidatId)
+      ? (appParam as CandidatId)
+      : CANDIDATS_COMPARES_DEFAUT[0]
+
   const candParam = q.get('candidats')
   const refParam = q.get('reference')
   let seriesActives: SerieId[]
@@ -152,6 +161,7 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
     horizonClassement,
     categorieProgramme,
     candidatsCompares,
+    candidatAppreciation,
   }
 }
 
@@ -165,6 +175,15 @@ export function ecrireUrlComparateur(etat: EtatComparateurUrl): string {
     q.set('vue', 'comparateur')
   } else if (etat.vue === 'classement') {
     q.set('vue', 'classement')
+  }
+  if (etat.vue === 'appreciation') {
+    q.set('vue', 'appreciation')
+    q.set('candidat', etat.candidatAppreciation)
+    q.set('scenario', etat.scenario)
+    if (etat.modeEvaluation === 'forme') {
+      q.set('modeEval', 'forme')
+    }
+    return q.toString()
   }
   q.set('scenario', etat.scenario)
 
@@ -225,6 +244,9 @@ export function useComparateurState() {
   const [modeEvaluation, setModeEvaluation] = useState<ModeEvaluation>(initial.modeEvaluation)
   const [candidatsCompares, setCandidatsCompares] = useState<CandidatId[]>(
     initial.candidatsCompares,
+  )
+  const [candidatAppreciation, setCandidatAppreciation] = useState<CandidatId>(
+    initial.candidatAppreciation,
   )
   const [anneeSurvolee, setAnneeSurvolee] = useState<number | null>(null)
   const [candidatFicheId, setCandidatFicheId] = useState<CandidatId | null>(null)
@@ -298,6 +320,12 @@ export function useComparateurState() {
     })
   }, [])
 
+  const ouvrirAppreciation = useCallback((id: CandidatId) => {
+    setCandidatAppreciation(id)
+    setVue('appreciation')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+
   const minuteur = useRef<number | undefined>(undefined)
   useEffect(() => {
     window.clearTimeout(minuteur.current)
@@ -313,6 +341,7 @@ export function useComparateurState() {
         horizonClassement,
         categorieProgramme,
         candidatsCompares,
+        candidatAppreciation,
       })
       try {
         window.history.replaceState(null, '', `${window.location.pathname}?${qs}`)
@@ -332,6 +361,7 @@ export function useComparateurState() {
     horizonClassement,
     categorieProgramme,
     candidatsCompares,
+    candidatAppreciation,
   ])
 
   return {
@@ -363,6 +393,8 @@ export function useComparateurState() {
     retirerCandidatCompare,
     anneeSurvolee,
     setAnneeSurvolee,
+    candidatAppreciation,
+    ouvrirAppreciation,
     candidatFicheId,
     setCandidatFicheId,
     methodeOuverte,

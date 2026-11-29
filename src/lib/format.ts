@@ -71,3 +71,18 @@ export function mentionBaccalaureat(noteSur100: number): MentionBac {
   if (sur20 >= 5) return { niveau: 'insuffisant', label: 'Insuffisant', court: 'Insuffisant', couleur: 'rouge' }
   return { niveau: 'tres-insuffisant', label: 'Très insuffisant', court: 'Très insuffisant', couleur: 'rouge' }
 }
+
+export type ResultatExamen = 'admis' | 'admis-mention' | 'admis-felicitations' | 'recale'
+
+const NIVEAUX_AVEC_MENTION: ReadonlySet<NiveauMention> = new Set(['assez-bien', 'bien', 'tres-bien'])
+
+/**
+ * « Admis » dès 10/20 ; « Admis avec mention » dès la mention « Assez bien » (12/20) ;
+ * « Admis avec félicitations » dès 18/20 ; « Recalé » en dessous de 10/20.
+ */
+export function resultatExamen(noteSur100: number): ResultatExamen {
+  const { niveau } = mentionBaccalaureat(noteSur100)
+  if (niveau === 'felicitations') return 'admis-felicitations'
+  if (NIVEAUX_AVEC_MENTION.has(niveau)) return 'admis-mention'
+  return niveau === 'passable' ? 'admis' : 'recale'
+}

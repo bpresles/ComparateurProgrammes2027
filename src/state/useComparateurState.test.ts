@@ -160,4 +160,14 @@ describe('Synchronisation URL du comparateur', () => {
       'vue=classement&scenario=median&domaine=sante&modeEval=forme',
     )
   })
+
+  it('lit et écrit la vue Appréciation avec le candidat concerné (valeur invalide ignorée)', () => {
+    const etat = lireUrlComparateur('?vue=appreciation&candidat=lisnard&modeEval=forme')
+    expect(etat.vue).toBe('appreciation')
+    expect(etat.candidatAppreciation).toBe('lisnard')
+    const qs = ecrireUrlComparateur(etat)
+    expect(lireUrlComparateur(`?${qs}`).candidatAppreciation).toBe('lisnard')
+    expect(qs).toContain('vue=appreciation')
+    expect(lireUrlComparateur('?vue=appreciation&candidat=inconnu').candidatAppreciation).toBe('melenchon')
+  })
 })

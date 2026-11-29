@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { versCsv } from './csv'
-import { fmtMd, fmtNombre, fmtPct, fmtPts, mentionBaccalaureat } from './format'
+import { fmtMd, fmtNombre, fmtPct, fmtPts, mentionBaccalaureat, resultatExamen } from './format'
 
 describe('format et export CSV', () => {
   it('utilise la virgule décimale, l’espace insécable et évite -0,0', () => {
@@ -36,5 +36,17 @@ describe('format et export CSV', () => {
     const csv = versCsv(['Candidat', 'Note'], [['x;y', 'dit "oui"']])
     expect(csv.startsWith('\uFEFF')).toBe(true)
     expect(csv).toContain('"x;y";"dit ""oui"""')
+  })
+
+  it('attribue « Admis » dès 10/20 et « Admis avec mention » dès 12/20 (Assez bien), « Admis avec félicitations » dès 18/20, « Recalé » en dessous de 10/20', () => {
+    expect(resultatExamen(49.9)).toBe('recale') // 9,98/20
+    expect(resultatExamen(50)).toBe('admis') // 10/20 : passable
+    expect(resultatExamen(59.9)).toBe('admis') // < 12/20
+    expect(resultatExamen(60)).toBe('admis-mention') // 12/20 : assez bien
+    expect(resultatExamen(80)).toBe('admis-mention') // 16/20 : très bien
+    expect(resultatExamen(89.9)).toBe('admis-mention') // < 18/20
+    expect(resultatExamen(90)).toBe('admis-felicitations') // 18/20
+    expect(resultatExamen(95)).toBe('admis-felicitations')
+    expect(resultatExamen(0)).toBe('recale')
   })
 })

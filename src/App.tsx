@@ -1,3 +1,4 @@
+import { PageAppreciation } from './components/appreciation/PageAppreciation'
 import { PageClassement } from './components/classement/PageClassement'
 import { FicheCandidat, SectionComprendreProgrammes } from './components/comparateur/FicheCandidat'
 import { GrilleIndicateurs } from './components/comparateur/GrilleIndicateurs'
@@ -50,12 +51,20 @@ export default function App() {
             modeEvaluation={etat.modeEvaluation}
             onChangerModeEvaluation={etat.setModeEvaluation}
             onOuvrirFiche={etat.setCandidatFicheId}
+            onOuvrirAppreciation={etat.ouvrirAppreciation}
             onVoirComparateur={() => etat.setVue('comparateur')}
             onVoirDomaineProgrammes={(catId) => {
               etat.setCategorieProgramme(catId)
               etat.setVue('programmes')
             }}
             onOuvrirMethode={() => etat.setMethodeOuverte(true)}
+          />
+        ) : etat.vue === 'appreciation' ? (
+          <PageAppreciation
+            comparaison={etat.comparaison}
+            candidatId={etat.candidatAppreciation}
+            modeEvaluation={etat.modeEvaluation}
+            onRetour={() => etat.setVue('classement')}
           />
         ) : etat.vue === 'mentions-legales' ? (
           <PageMentionsLegales onRetour={() => etat.setVue('programmes')} />
