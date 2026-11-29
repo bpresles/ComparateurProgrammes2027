@@ -188,7 +188,13 @@ function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
                       )
                     })}
                   </div>
+                  {imp.libelle && <p className="mt-1 font-semibold text-ink">{imp.libelle}</p>}
                   <p className="mt-1 text-ink-soft">{imp.justification}</p>
+                  {imp.attenuePar && (
+                    <p className="mt-1 text-ink-soft">
+                      <strong className="text-ink">Atténué par :</strong> {imp.attenuePar}
+                    </p>
+                  )}
                   {imp.theses && (
                     <div className="mt-1 space-y-0.5 rounded bg-surface p-1.5 text-[10px] text-ink-soft">
                       <div>

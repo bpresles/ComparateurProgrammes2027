@@ -77,6 +77,16 @@ export interface ImpactMesureFond {
   niveauPreuve: NiveauPreuveFond
   precedentIds?: readonly string[]
   justification: string
+  /**
+   * Nom précis de l'élément de la mesure concerné par cet impact (ex. « Exit tax renforcée et impôt universel »),
+   * lorsqu'il diffère du titre de la mesure. Utilisé pour l'affichage du bulletin.
+   */
+  libelle?: string
+  /**
+   * Pour un impact négatif : garde-fous, compensations ou mesures d'accompagnement prévus ailleurs dans le même
+   * programme qui répondent à cet effet (ils doivent aussi figurer, avec leur propre impact favorable, sur la mesure concernée).
+   */
+  attenuePar?: string
   /** Requis lorsque niveauPreuve === 'debat-academique' : expose les deux thèses sourcées. */
   theses?: ThesesControverse
   refs: readonly SourceId[]

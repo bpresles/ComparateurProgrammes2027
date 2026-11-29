@@ -5,6 +5,14 @@ export const DATE_VERIFICATION = '27/11/2026'
 
 export const SOURCES: Record<SourceId, SourceReference> = {
   // --- Programmes candidats ---
+  LFI_REVOLUTION_FISCALE: {
+    id: 'LFI_REVOLUTION_FISCALE',
+    categorie: 'programme',
+    auteur: 'La France insoumise (texte repris sur lavenirencommun.org, site non officiel)',
+    titre: 'L’Avenir en commun — Faire la révolution fiscale (livre imprimé, p. 58–60)',
+    date: 'Édition 2027 (date de mise à jour non indiquée)',
+    url: 'https://www.lavenirencommun.org/programme/une-economie-au-service-des-besoins/faire-la-revolution-fiscale/',
+  },
   GLUCK_PROG: {
     id: 'GLUCK_PROG',
     categorie: 'programme',

@@ -48,6 +48,7 @@ export type CategorieSource =
   | 'academique-sectoriel'
 
 export type SourceId =
+  | 'LFI_REVOLUTION_FISCALE'
   | 'GLUCK_PROG'
   | 'GLUCK_PLAN_ECO'
   | 'GLUCK_CEPIC'

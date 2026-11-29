@@ -79,8 +79,8 @@ function ColonnePoints({
         </p>
       ) : (
         <ul className="mt-2 list-disc space-y-2 pl-4 text-sm marker:text-ink-soft">
-          {points.map((p) => (
-            <li key={p.titre} className="text-ink">
+          {points.map((p, i) => (
+            <li key={`${i}-${p.titre}`} className="text-ink">
               <span className="font-semibold">{p.titre}</span>
               {p.detail && <span className="block text-xs leading-relaxed text-ink-soft">{p.detail}</span>}
             </li>

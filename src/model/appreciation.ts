@@ -41,7 +41,7 @@ export interface BulletinCandidat {
   domaines: readonly BulletinDomaine[]
 }
 
-const MAX_POINTS = 4
+const MAX_POINTS = 6
 /** Au-dessus de ce ratio score/max, un sous-critère compte comme favorable ; en dessous de SEUIL_BAS, défavorable. */
 const SEUIL_HAUT = 0.6
 const SEUIL_BAS = 0.4
@@ -93,8 +93,10 @@ function extrairePoints(
       for (const imp of dim.impactsAppliques) {
         if (imp.contributionPonderee === 0) continue
         const point = {
-          titre: imp.mesureTitre,
-          detail: `${imp.justification} (${dim.libelle})`,
+          titre: imp.libelle ?? imp.mesureTitre,
+          detail: `${imp.justification}${
+            imp.contributionPonderee < 0 && imp.attenuePar ? ` Atténué par : ${imp.attenuePar}.` : ''
+          } (${dim.libelle})`,
         }
         const cible = imp.contributionPonderee > 0 ? positifs : negatifs
         cible.push({ p: point, poids: Math.abs(imp.contributionPonderee) })
