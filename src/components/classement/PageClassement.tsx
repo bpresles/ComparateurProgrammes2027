@@ -599,7 +599,7 @@ export function PageClassement({
                       <TamponMention noteSur100={ligne.scoreExact} />
                       <div>
                         <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
-                          {modeEvaluation === 'fond' ? 'Impact fond (principal)' : 'Qualité formelle (principal)'}
+                          {modeEvaluation === 'fond' ? 'Impact fond' : 'Qualité formelle'}
                         </div>
                         <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
                           {fmtNombre(ligne.scoreExact / 5, 1)}&nbsp;/&nbsp;20
@@ -607,25 +607,6 @@ export function PageClassement({
                         <div className="nombre mt-0.5 text-[11px] font-semibold text-ink-soft">
                           {fmtNombre(ligne.scoreExact, 1)}&nbsp;/&nbsp;100
                         </div>
-                      </div>
-                    </div>
-                    <div className="rounded-lg border border-line bg-surface-alt px-2.5 py-1">
-                      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
-                        {modeEvaluation === 'fond' ? 'Qualité formelle' : 'Impact fond'}
-                      </div>
-                      <div className="nombre text-sm font-bold text-ink-soft">
-                        {fmtNombre(
-                          (modeEvaluation === 'fond' ? ligne.scoreFormeExact : ligne.scoreFondExact) / 5,
-                          1,
-                        )}
-                        &nbsp;/&nbsp;20
-                      </div>
-                      <div className="nombre text-[10px] font-medium text-ink-soft">
-                        {fmtNombre(
-                          modeEvaluation === 'fond' ? ligne.scoreFormeExact : ligne.scoreFondExact,
-                          1,
-                        )}
-                        &nbsp;/&nbsp;100
                       </div>
                     </div>
                   </div>
@@ -651,10 +632,6 @@ export function PageClassement({
                       modeEvaluation === 'fond'
                         ? ev.evaluationFond.noteFinale
                         : ev.evaluationFormelle.noteFinale
-                    const noteSecondaire =
-                      modeEvaluation === 'fond'
-                        ? ev.evaluationFormelle.noteFinale
-                        : ev.evaluationFond.noteFinale
                     return (
                       <button
                         key={cat.id}
@@ -673,9 +650,6 @@ export function PageClassement({
                         <MentionPastille noteSur100={notePrimaire} />
                         <span className="nombre shrink-0 text-xs font-bold text-ink">
                           {notePrimaire}
-                          <span className="ml-1 text-[10px] font-normal text-ink-soft">
-                            ({noteSecondaire})
-                          </span>
                         </span>
                       </button>
                     )
@@ -753,29 +727,6 @@ export function PageClassement({
                         <div className="nombre mt-0.5 text-[11px] font-semibold text-ink-soft">
                           {fmtNombre(ligne.scoreExact, 1)}&nbsp;/&nbsp;100
                         </div>
-                      </div>
-                    </div>
-                    <div className="rounded-lg border border-line bg-surface-alt px-2.5 py-1">
-                      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
-                        {modeEvaluation === 'fond' ? 'Qualité formelle' : 'Impact fond'}
-                      </div>
-                      <div className="nombre text-sm font-bold text-ink-soft">
-                        {fmtNombre(
-                          (modeEvaluation === 'fond'
-                            ? ligne.evaluation.evaluationFormelle.sommeExacte
-                            : ligne.evaluation.evaluationFond.sommeExacte) / 5,
-                          1,
-                        )}
-                        &nbsp;/&nbsp;20
-                      </div>
-                      <div className="nombre text-[10px] font-medium text-ink-soft">
-                        {fmtNombre(
-                          modeEvaluation === 'fond'
-                            ? ligne.evaluation.evaluationFormelle.sommeExacte
-                            : ligne.evaluation.evaluationFond.sommeExacte,
-                          1,
-                        )}
-                        &nbsp;/&nbsp;100
                       </div>
                     </div>
                   </div>
