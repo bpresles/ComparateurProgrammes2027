@@ -29,7 +29,8 @@ describe('Bulletin de notes par candidat', () => {
         expect(d.noteSur20).toBeLessThanOrEqual(20)
         expect(d.positifs.length).toBeLessThanOrEqual(6)
         expect(d.negatifs.length).toBeLessThanOrEqual(6)
-        expect(d.appreciation).toContain(d.label)
+        expect(d.appreciation.length).toBeGreaterThan(0)
+        expect(d.appreciation).not.toContain(`${d.label} —`)
       }
     }
   })

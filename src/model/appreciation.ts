@@ -48,13 +48,13 @@ const SEUIL_BAS = 0.4
 
 /** Phrase d'ouverture du correcteur selon la mention. */
 const OUVERTURE: Record<NiveauMention, string> = {
-  felicitations: 'Copie remarquable, qui mérite les félicitations du jury.',
-  'tres-bien': 'Très belle copie, solide et cohérente.',
-  bien: 'Bonne copie, sérieuse dans l’ensemble.',
-  'assez-bien': 'Copie honnête, mais encore inégale.',
-  passable: 'Copie juste passable : le minimum est atteint, sans plus.',
-  insuffisant: 'Copie insuffisante : trop de lacunes pour valider le niveau attendu.',
-  'tres-insuffisant': 'Copie très insuffisante : le sujet n’est quasiment pas traité.',
+  felicitations: 'Programme remarquable, qui mérite les félicitations du jury.',
+  'tres-bien': 'Très beau programme, solide et cohérent.',
+  bien: 'Bon programme, sérieux dans l’ensemble.',
+  'assez-bien': 'Programme honnête, mais encore inégal.',
+  passable: 'Programme juste passable : le minimum est atteint, sans plus.',
+  insuffisant: 'Programme insuffisant : trop de lacunes pour valider le niveau attendu.',
+  'tres-insuffisant': 'Programme très insuffisant : le sujet n’est quasiment pas traité.',
 }
 
 const CONSEIL: Record<NiveauMention, string> = {
@@ -144,7 +144,6 @@ function extrairePoints(
 }
 
 function appreciationDomaine(
-  label: string,
   mention: MentionBac,
   positifs: readonly PointBulletin[],
   negatifs: readonly PointBulletin[],
@@ -157,7 +156,7 @@ function appreciationDomaine(
     parties.push(`À corriger : ${minuscule(negatifs[0].titre).replace(/\.$/, '')}.`)
   }
   parties.push(CONSEIL[mention.niveau])
-  return `${label} — ${parties.join(' ')}`
+  return parties.join(' ')
 }
 
 function appreciationGlobale(
@@ -202,7 +201,7 @@ export function construireBulletin(
       mention,
       positifs,
       negatifs,
-      appreciation: appreciationDomaine(cat.label, mention, positifs, negatifs),
+      appreciation: appreciationDomaine(mention, positifs, negatifs),
     }
   })
 

@@ -98,38 +98,40 @@ function CarteDomaine({ domaine }: { domaine: BulletinDomaine }) {
       aria-label={`Domaine ${domaine.label}`}
       className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-        <div className="min-w-0">
-          <h4 className="text-base font-extrabold text-ink sm:text-lg">{domaine.label}</h4>
-          <p
-            className={`text-xs font-bold ${
-              domaine.mention.couleur === 'vert'
-                ? 'text-mention-vert'
-                : domaine.mention.couleur === 'orange'
-                  ? 'text-mention-orange'
-                  : 'text-mention-rouge'
-            }`}
-          >
-            {libelleMention(domaine.mention)}
-          </p>
+      <div className="border-b border-line pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h4 className="text-base font-extrabold text-ink sm:text-lg">{domaine.label}</h4>
+            <p
+              className={`text-xs font-bold ${
+                domaine.mention.couleur === 'vert'
+                  ? 'text-mention-vert'
+                  : domaine.mention.couleur === 'orange'
+                    ? 'text-mention-orange'
+                    : 'text-mention-rouge'
+              }`}
+            >
+              {libelleMention(domaine.mention)}
+            </p>
+          </div>
+          <div>
+            <NoteRouge noteSur20={domaine.noteSur20} />
+            <Felicitations mention={domaine.mention} />
+          </div>
         </div>
-        <div>
-          <NoteRouge noteSur20={domaine.noteSur20} />
-          <Felicitations mention={domaine.mention} />
-        </div>
+
+        <blockquote
+          style={STYLO}
+          className="mt-3 rounded-lg border-l-4 border-mention-rouge bg-surface-alt px-4 py-3 text-sm leading-relaxed text-mention-rouge"
+        >
+          {domaine.appreciation}
+        </blockquote>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
         <ColonnePoints titre="Points positifs" points={domaine.positifs} positif />
         <ColonnePoints titre="Points négatifs" points={domaine.negatifs} positif={false} />
       </div>
-
-      <blockquote
-        style={STYLO}
-        className="mt-4 rounded-lg border-l-4 border-mention-rouge bg-surface-alt px-4 py-3 text-sm leading-relaxed text-mention-rouge"
-      >
-        {domaine.appreciation}
-      </blockquote>
     </section>
   )
 }
