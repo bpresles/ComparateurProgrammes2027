@@ -409,6 +409,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification: 'Coût net élevé (~18 Md€/an) sans recette dédiée pérenne ; le renvoi aux économies globales contestées et à la natalité (+25 ans) creuse le déséquilibre COR.',
+            attenuePar: 'mise en œuvre législative progressive subordonnée à l’état des comptes publics (ret-15)',
             refs: ['COR_RAPPORT', 'MONTAIGNE'],
           },
         ],
@@ -456,6 +457,20 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_CONTRE_BUDGET'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'La mise en œuvre progressive, subordonnée à l’état des comptes publics, limite le risque de déséquilibre immédiat lié au coût net du retour vers 62 ans.',
+            theses: {
+              theseFavorable: 'Subordonner le calendrier à l’état des comptes publics évite d’aggraver le déséquilibre en période de tension budgétaire.',
+              risqueOuCritique: 'Le garde-fou ne crée aucune recette et rend le calendrier de la réforme incertain.',
+            },
+            refs: ['RN_CONTRE_BUDGET', 'COR_RAPPORT'],
+          },
+        ],
       },
     ],
     lisnard: [
@@ -882,6 +897,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification: 'Choc financier de +51 Md€/an en 2030 face au vieillissement COR, reposant sur l’hypothèse d’un rendement intégral des cotisations sur dividendes et de la CADES.',
+            attenuePar: 'ajustement automatique des recettes par contribution sur les revenus financiers (ret-15)',
             refs: ['COR_RAPPORT', 'LFI_S6'],
           },
         ],
@@ -929,6 +945,20 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'L’ajustement des recettes par contribution sur les revenus financiers répond directement au risque d’un rendement insuffisant des cotisations sur dividendes.',
+            theses: {
+              theseFavorable: 'Un ajustement automatique des recettes par contribution sur les revenus financiers couvre le risque de rendement inférieur aux hypothèses du chiffrage.',
+              risqueOuCritique: 'Le mécanisme n’est ni calibré ni chiffré, et son rendement dépend d’une assiette de revenus financiers exposée à la mobilité.',
+            },
+            refs: ['LFI_AEC_2027', 'COR_RAPPORT'],
+          },
+        ],
       },
     ],
     philippe: [

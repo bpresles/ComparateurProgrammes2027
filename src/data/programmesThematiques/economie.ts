@@ -922,6 +922,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-ECO-4'],
             justification: 'Efficace sur l’énergie régulée (mécanisme ibérique), mais un blocage élargi des prix alimentaires comporte des risques de distorsions d’offre.',
+            attenuePar: 'prix planchers agricoles couvrant les coûts de production (eco-9), qui protègent l’offre amont',
             theses: {
               theseFavorable: 'Protège rapidement les ménages modestes contre les chocs de prix énergétiques et les hausses de marges concentrées.',
               risqueOuCritique: 'Les précédents de blocage administratif large sur des marchés concurrentiels provoquent ruptures d’approvisionnement et rattrapages ultérieurs (DGCCRF).',
@@ -951,6 +952,20 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027', 'LFI_PLANS'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Des prix planchers couvrant les coûts de production protègent l’offre amont des agriculteurs contre l’écrasement des marges que pourrait provoquer un blocage des prix.',
+            theses: {
+              theseFavorable: 'Garantir un prix couvrant les coûts de production soutient l’offre agricole et limite les ruptures d’approvisionnement qu’un blocage des prix aval pourrait provoquer.',
+              risqueOuCritique: 'Des prix planchers renchérissent les denrées pour les consommateurs et peuvent créer des excédents ; le programme ne détaille ni le niveau ni le financement.',
+            },
+            refs: ['LFI_AEC_2027', 'LFI_PLANS'],
+          },
+        ],
       },
       {
         axeId: 'eco-10',

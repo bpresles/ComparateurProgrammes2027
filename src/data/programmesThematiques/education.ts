@@ -1407,6 +1407,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
             precedentIds: ['P-EDU-3'],
             justification:
               'Hausse directe des frais sans prêts contingents au revenu (frein à l’accès selon Murphy et al., 2019) combinée à une division par 2,5 des étudiants étrangers affaiblissant le vivier doctoral et la recherche.',
+            attenuePar: 'refonte du barème des bourses vers les classes moyennes, en contrepartie de l’instauration des frais (edu-13), non chiffrée',
             refs: ['MURPHY_TUITION_2019', 'DEPP_RERS'],
           },
         ],
@@ -1422,6 +1423,18 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         capaciteExecution: 'directe',
         refs: ['RET_THEME_2026'],
         impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'La refonte du barème des bourses est présentée en contrepartie de l’instauration des frais d’inscription, pour aider davantage les classes moyennes.',
+            theses: {
+              theseFavorable: 'Une refonte des bourses accompagnant l’instauration des frais limite le frein à l’accès des étudiants des classes moyennes.',
+              risqueOuCritique: 'Le barème n’est pas chiffré, aucun prêt contingent au revenu n’est prévu (Murphy et al., 2019) et l’attractivité auprès des étudiants étrangers n’est pas traitée.',
+            },
+            refs: ['RET_THEME_2026', 'MURPHY_TUITION_2019'],
+          },
           {
             dimensionId: 'edu-d3',
             amplitude: -0.5,

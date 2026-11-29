@@ -98,6 +98,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-FIN-3'],
             justification: 'Cible la régressivité au sommet (CPO 2026) mais reste exposée à 20–30 % d’érosion comportementale et au contrôle de non-confiscation.',
+            attenuePar: 'alignement fiscal des holdings patrimoniales et coopération européenne renforcée contre les paradis fiscaux (fin-9)',
             theses: {
               theseFavorable: 'Corrige l’optimisation via holdings patrimoniales et dégage des recettes nettes positives (SSB Norvège).',
               risqueOuCritique: 'Risque d’exil fiscal ciblé et de censure du Conseil constitutionnel sur un taux de 5 % cumulé (Kleven et al., 2020).',
@@ -139,6 +140,20 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_WIKI', 'CPO_2026'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'L’alignement fiscal des holdings patrimoniales et la coopération européenne renforcée contre les paradis fiscaux visent à limiter le contournement de la contribution exceptionnelle.',
+            theses: {
+              theseFavorable: 'Aligner la fiscalité des holdings patrimoniales et coopérer au niveau européen réduit l’optimisation et le contournement de la contribution (CPO 2026).',
+              risqueOuCritique: 'La mesure dépend d’accords européens dont l’issue est incertaine et son rendement n’est que partiellement chiffré.',
+            },
+            refs: ['GLUCK_WIKI', 'CPO_2026'],
+          },
+        ],
       },
       {
         axeId: 'fin-10',
