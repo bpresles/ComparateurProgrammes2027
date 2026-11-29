@@ -22,6 +22,16 @@ describe('format et export CSV', () => {
     expect(mentionBaccalaureat(20).label).toBe('Très insuffisant')
   })
 
+  it('expose un niveau et un libellé court pour illustrer la mention', () => {
+    expect(mentionBaccalaureat(92)).toMatchObject({ niveau: 'felicitations', court: 'Félicitations' })
+    expect(mentionBaccalaureat(80)).toMatchObject({ niveau: 'tres-bien', court: 'Très bien' })
+    expect(mentionBaccalaureat(70)).toMatchObject({ niveau: 'bien', court: 'Bien' })
+    expect(mentionBaccalaureat(61.9)).toMatchObject({ niveau: 'assez-bien', court: 'Assez bien' })
+    expect(mentionBaccalaureat(54.1)).toMatchObject({ niveau: 'passable', court: 'Passable' })
+    expect(mentionBaccalaureat(45)).toMatchObject({ niveau: 'insuffisant', court: 'Insuffisant' })
+    expect(mentionBaccalaureat(20)).toMatchObject({ niveau: 'tres-insuffisant', court: 'Très insuffisant' })
+  })
+
   it('génère un CSV avec BOM UTF-8, point-virgule et échappement des guillemets', () => {
     const csv = versCsv(['Candidat', 'Note'], [['x;y', 'dit "oui"']])
     expect(csv.startsWith('\uFEFF')).toBe(true)

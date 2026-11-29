@@ -42,19 +42,32 @@ export function fmtMd(
   return unite ? `${s}${NBSP}Md€` : s
 }
 
+export type NiveauMention =
+  | 'felicitations'
+  | 'tres-bien'
+  | 'bien'
+  | 'assez-bien'
+  | 'passable'
+  | 'insuffisant'
+  | 'tres-insuffisant'
+
 export interface MentionBac {
+  niveau: NiveauMention
   label: string
-  ton: 'info' | 'brand' | 'neutre' | 'attention'
+  /** Libellé court, adapté à une légende sous un pictogramme. */
+  court: string
+  couleur: 'vert' | 'orange' | 'rouge'
 }
 
 /** Retourne la mention (barème du Baccalauréat) ou l'appréciation associée à une note sur 100. */
 export function mentionBaccalaureat(noteSur100: number): MentionBac {
   const sur20 = noteSur100 / 5
-  if (sur20 >= 18) return { label: 'Très bien · Félicitations du jury', ton: 'info' }
-  if (sur20 >= 16) return { label: 'Mention Très bien', ton: 'info' }
-  if (sur20 >= 14) return { label: 'Mention Bien', ton: 'info' }
-  if (sur20 >= 12) return { label: 'Mention Assez bien', ton: 'brand' }
-  if (sur20 >= 10) return { label: 'Passable', ton: 'neutre' }
-  if (sur20 >= 5) return { label: 'Insuffisant', ton: 'attention' }
-  return { label: 'Très insuffisant', ton: 'attention' }
+  if (sur20 >= 18)
+    return { niveau: 'felicitations', label: 'Très bien · Félicitations du jury', court: 'Félicitations', couleur: 'vert' }
+  if (sur20 >= 16) return { niveau: 'tres-bien', label: 'Mention Très bien', court: 'Très bien', couleur: 'vert' }
+  if (sur20 >= 14) return { niveau: 'bien', label: 'Mention Bien', court: 'Bien', couleur: 'vert' }
+  if (sur20 >= 12) return { niveau: 'assez-bien', label: 'Mention Assez bien', court: 'Assez bien', couleur: 'orange' }
+  if (sur20 >= 10) return { niveau: 'passable', label: 'Passable', court: 'Passable', couleur: 'orange' }
+  if (sur20 >= 5) return { niveau: 'insuffisant', label: 'Insuffisant', court: 'Insuffisant', couleur: 'rouge' }
+  return { niveau: 'tres-insuffisant', label: 'Très insuffisant', court: 'Très insuffisant', couleur: 'rouge' }
 }

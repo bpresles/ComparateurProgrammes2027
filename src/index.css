@@ -20,6 +20,9 @@
   --color-info: #2b5fa8;
   --color-info-soft: #e3edfa;
   --color-neutre-soft: #ebeef2;
+  --color-mention-vert: #1f7a3d;
+  --color-mention-orange: #c2570c;
+  --color-mention-rouge: #b42318;
   --color-entete: #1e3a5f;
   --color-on-brand: #ffffff;
 
@@ -70,6 +73,9 @@ html[data-theme='dark'] {
   --color-info: #7fb0f0;
   --color-info-soft: #1a2c47;
   --color-neutre-soft: #232c3a;
+  --color-mention-vert: #5fd18a;
+  --color-mention-orange: #f59e4b;
+  --color-mention-rouge: #f87171;
   --color-entete: #101a29;
   --color-on-brand: #0e1624;
 
