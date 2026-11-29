@@ -98,7 +98,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-FIN-3'],
             justification: 'Cible la régressivité au sommet (CPO 2026) mais reste exposée à 20–30 % d’érosion comportementale et au contrôle de non-confiscation.',
-            attenuePar: 'alignement fiscal des holdings patrimoniales et coopération européenne renforcée contre les paradis fiscaux (fin-9)',
+            attenuePar: 'alignement fiscal des holdings patrimoniales et coopération européenne renforcée contre les paradis fiscaux',
             theses: {
               theseFavorable: 'Corrige l’optimisation via holdings patrimoniales et dégage des recettes nettes positives (SSB Norvège).',
               risqueOuCritique: 'Risque d’exil fiscal ciblé et de censure du Conseil constitutionnel sur un taux de 5 % cumulé (Kleven et al., 2020).',
@@ -755,7 +755,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-FIN-3'],
             justification: 'L’ampleur des hausses patrimoniales et successorales (+190 Md€ bruts à terme) subit une érosion comportementale (20–30 %, Norvège/Kleven) et un risque constitutionnel.',
-            attenuePar: 'exit tax renforcée et impôt universel contre l’évasion fiscale (programme « Faire la révolution fiscale »), renforcement du contrôle fiscal (fin-9) ; le dispositif de l’exit tax n’est pas détaillé',
+            attenuePar: 'exit tax renforcée et impôt universel contre l’évasion fiscale (programme « Faire la révolution fiscale »), renforcement du contrôle fiscal ; le dispositif de l’exit tax n’est pas détaillé',
             refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'CPO_2026'],
           },
         ],

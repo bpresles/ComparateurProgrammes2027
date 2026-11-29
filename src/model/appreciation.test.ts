@@ -65,4 +65,21 @@ describe('Bulletin de notes par candidat', () => {
     }
     expect(nb).toBeGreaterThan(0)
   })
+
+  it('n’affiche aucune référence d’axe dans les textes du bulletin', () => {
+    const RE = /\b(?:ecol|eco|cul|def|dem|edu|emp|fin|ret|san)-\d{1,2}\b/
+    for (const cand of CANDIDATS) {
+      for (const mode of ['fond', 'forme'] as const) {
+        const b = construireBulletin(cmp, cand.id, mode)
+        expect(b.appreciation).not.toMatch(RE)
+        for (const d of b.domaines) {
+          expect(d.appreciation).not.toMatch(RE)
+          for (const pt of [...d.positifs, ...d.negatifs]) {
+            expect(pt.titre).not.toMatch(RE)
+            expect(pt.detail ?? '').not.toMatch(RE)
+          }
+        }
+      }
+    }
+  })
 })

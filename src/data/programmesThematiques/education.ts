@@ -1407,7 +1407,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
             precedentIds: ['P-EDU-3'],
             justification:
               'Hausse directe des frais sans prêts contingents au revenu (frein à l’accès selon Murphy et al., 2019) combinée à une division par 2,5 des étudiants étrangers affaiblissant le vivier doctoral et la recherche.',
-            attenuePar: 'refonte du barème des bourses vers les classes moyennes, en contrepartie de l’instauration des frais (edu-13), non chiffrée',
+            attenuePar: 'refonte du barème des bourses vers les classes moyennes, en contrepartie de l’instauration des frais, non chiffrée',
             refs: ['MURPHY_TUITION_2019', 'DEPP_RERS'],
           },
         ],

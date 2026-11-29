@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'bun:test'
+import { CANDIDATS } from './candidats'
+import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from './programmesThematiques'
+import { SOURCES } from './sources'
+
+/** Clés dont la valeur est un identifiant technique (jamais affiché tel quel). */
+const CLES_TECHNIQUES = new Set([
+  'id',
+  'axeId',
+  'axeIds',
+  'mesureId',
+  'dimensionId',
+  'refs',
+  'refsPrincipales',
+  'referentielsInstitutionnels',
+])
+
+/** Références internes : identifiants d'axes (« eco-4 ») et noms de fichiers du code (« moteur.ts »). */
+const REFERENCE_INTERNE =
+  /\b(?:ecol|eco|cul|def|dem|edu|emp|fin|ret|san)-\d{1,2}\b|\b[\w-]+\.(?:ts|tsx|json)\b/
+
+function collecterTextes(valeur: unknown, chemin: string, sortie: [string, string][]): void {
+  if (typeof valeur === 'string') {
+    // Un texte affiché contient au moins un espace ; les chaînes sans espace sont des identifiants.
+    if (valeur.includes(' ')) sortie.push([chemin, valeur])
+  } else if (Array.isArray(valeur)) {
+    valeur.forEach((v, i) => collecterTextes(v, `${chemin}[${i}]`, sortie))
+  } else if (valeur && typeof valeur === 'object') {
+    for (const [cle, v] of Object.entries(valeur)) {
+      if (!CLES_TECHNIQUES.has(cle)) collecterTextes(v, `${chemin}.${cle}`, sortie)
+    }
+  }
+}
+
+describe('Textes affichés sur le front', () => {
+  it('ne contiennent aucune référence visible à des identifiants ou fichiers internes', () => {
+    const textes: [string, string][] = []
+    collecterTextes(PROGRAMMES_THEMATIQUES, 'programmes', textes)
+    collecterTextes(CATEGORIES_PROGRAMMES, 'categories', textes)
+    collecterTextes(SOURCES, 'sources', textes)
+    collecterTextes(CANDIDATS, 'candidats', textes)
+    expect(textes.length).toBeGreaterThan(1000)
+    const fautifs = textes.filter(([, t]) => REFERENCE_INTERNE.test(t)).map(([c, t]) => `${c} : ${t}`)
+    expect(fautifs).toEqual([])
+  })
+})

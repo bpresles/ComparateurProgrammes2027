@@ -312,7 +312,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             precedentIds: ['P-ECO-CLIM-2'],
             justification:
               'Selon RTE 2050, un moratoire éolien coupe la principale source de nouvelles capacités décarbonées mobilisables avant la mise en service des EPR2 (~2038+), créant un déficit d’électrification.',
-            attenuePar: 'relance du nucléaire : prolongation du parc existant et nouveaux EPR2 (ecol-2)',
+            attenuePar: 'relance du nucléaire : prolongation du parc existant et nouveaux EPR2',
             refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
           },
         ],
@@ -569,7 +569,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             precedentIds: ['P-ECO-CLIM-2'],
             justification:
               'L’arrêt des soutiens aux EnR ralentit les nouvelles capacités décarbonées disponibles avant 2038, créant un déficit intermédiaire d’électrification selon RTE 2050.',
-            attenuePar: 'relance du nucléaire comme pilier bas-carbone souverain (ecol-2)',
+            attenuePar: 'relance du nucléaire comme pilier bas-carbone souverain',
             refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
           },
         ],
@@ -786,7 +786,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             precedentIds: ['P-ECO-CLIM-1'],
             justification:
               'Selon RTE 2050 et Jarvis et al. (2022), la sortie du nucléaire et l’abandon des EPR2 accroissent nettement les coûts réseaux/stockage et le risque de tensions ou de recours fossile transitoire.',
-            attenuePar: 'déploiement massif des énergies renouvelables et marines (ecol-3), censé compenser le retrait nucléaire',
+            attenuePar: 'déploiement massif des énergies renouvelables et marines, censé compenser le retrait nucléaire',
             refs: ['JARVIS_2022_NUKE', 'RTE_2050'],
           },
         ],
@@ -1366,7 +1366,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             precedentIds: ['P-ECO-CLIM-2'],
             justification:
               'L’arrêt des soutiens à l’éolien terrestre freine le déploiement des capacités électriques décarbonées requises avant l’arrivée des EPR2 post-2038 (RTE 2050).',
-            attenuePar: 'prolongation du nucléaire à 80 ans, EPR2 et 4e génération (ecol-2)',
+            attenuePar: 'prolongation du nucléaire à 80 ans, EPR2 et 4e génération',
             refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
           },
         ],

@@ -42,7 +42,7 @@ export const CATEGORIES_PROGRAMMES: readonly RubriqueCategorie[] = [
         axeIds: ['eco-1', 'eco-14'],
         critiqueSiInaction: true,
         estDimensionMacro: true,
-        ancrageEmpirique: 'Moteur macro (moteur.ts), Blanchard & Leigh (2013), Bom & Ligthart (2014)',
+        ancrageEmpirique: 'Moteur macro du comparateur, Blanchard & Leigh (2013), Bom & Ligthart (2014)',
       },
       {
         id: 'eco-d2',
@@ -113,7 +113,7 @@ export const CATEGORIES_PROGRAMMES: readonly RubriqueCategorie[] = [
         axeIds: ['emp-5'],
         critiqueSiInaction: true,
         estDimensionMacro: true,
-        ancrageEmpirique: 'Moteur macro (moteur.ts), INSEE, Unédic',
+        ancrageEmpirique: 'Moteur macro du comparateur, INSEE, Unédic',
       },
       {
         id: 'emp-d2',
@@ -508,7 +508,7 @@ export const CATEGORIES_PROGRAMMES: readonly RubriqueCategorie[] = [
         axeIds: ['ret-1', 'ret-2', 'ret-9'],
         critiqueSiInaction: true,
         estDimensionMacro: true,
-        ancrageEmpirique: 'Moteur macro (moteur.ts), COR (2024–2026)',
+        ancrageEmpirique: 'Moteur macro du comparateur, COR (2024–2026)',
       },
       {
         id: 'ret-d2',
@@ -680,7 +680,7 @@ export const CATEGORIES_PROGRAMMES: readonly RubriqueCategorie[] = [
         axeIds: ['fin-1', 'fin-3'],
         critiqueSiInaction: true,
         estDimensionMacro: true,
-        ancrageEmpirique: 'Moteur macro (moteur.ts), HCFP, Pacte de stabilité',
+        ancrageEmpirique: 'Moteur macro du comparateur, HCFP, Pacte de stabilité',
       },
       {
         id: 'fin-d2',
@@ -691,7 +691,7 @@ export const CATEGORIES_PROGRAMMES: readonly RubriqueCategorie[] = [
         axeIds: ['fin-2', 'fin-15'],
         critiqueSiInaction: true,
         estDimensionMacro: true,
-        ancrageEmpirique: 'Moteur macro (moteur.ts), Bercy prospectif (2026)',
+        ancrageEmpirique: 'Moteur macro du comparateur, Bercy prospectif (2026)',
       },
       {
         id: 'fin-d3',

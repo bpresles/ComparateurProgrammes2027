@@ -293,7 +293,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
               'La contraction globale des subventions hors patrimoine accentue l’effet de ciseaux budgétaire signalé par la Cour des comptes (2026).',
-            attenuePar: 'plan de sauvegarde du patrimoine (cul-5)',
+            attenuePar: 'plan de sauvegarde du patrimoine',
             refs: ['COUR_COMPTES_PATRIMOINE_2026'],
           },
         ],
@@ -384,7 +384,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
             precedentIds: ['P-CUL-1'],
             justification:
               'La privatisation de l’audiovisuel public (~3,8 Md€) supprime le premier financeur de la création documentaire/fiction indépendante et accroît la concentration oligopolistique (Cagé, ARCOM, Cour des comptes 2025).',
-            attenuePar: 'maintien du modèle du CNC (cul-8), qui cofinance la création',
+            attenuePar: 'maintien du modèle du CNC, qui cofinance la création',
             refs: ['COUR_COMPTES_AUDIOVISUEL_2025', 'CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
           },
         ],
@@ -549,7 +549,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
               'La contraction des crédits centraux sans plan patrimonial dédié laisse ouvert le financement des grands chantiers nationaux (Cour des comptes, 2026).',
-            attenuePar: 'priorité à la restauration du patrimoine par les communes et le mécénat (cul-5), sans enveloppe nationale chiffrée',
+            attenuePar: 'priorité à la restauration du patrimoine par les communes et le mécénat, sans enveloppe nationale chiffrée',
             refs: ['COUR_COMPTES_PATRIMOINE_2026'],
           },
         ],
