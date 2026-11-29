@@ -48,6 +48,25 @@ export interface EtatComparateurUrl {
   candidatAppreciation: CandidatId
 }
 
+/**
+ * Hypothèse d'exécution réellement appliquée. En mode « Qualité formelle », l'hypothèse « programme à 100 % »
+ * est imposée (la note juge le programme, pas son exécution) sur les vues qui utilisent ce mode : comparateur
+ * de programmes, classement (hors critères macro-économiques de l'onglet Économie) et bulletin.
+ */
+export function resoudreScenario(
+  scenario: ScenarioExecution,
+  modeEvaluation: ModeEvaluation,
+  vue: VueApplication,
+  domaineClassement: DomaineClassement,
+  critereClassement: SousVueEconomieClassement,
+): { scenario: ScenarioExecution; verrouille: boolean } {
+  const vueMacro =
+    vue === 'classement' && domaineClassement === 'economie' && critereClassement !== 'programme'
+  const utiliseLeMode = vue === 'programmes' || vue === 'appreciation' || (vue === 'classement' && !vueMacro)
+  const verrouille = modeEvaluation === 'forme' && utiliseLeMode
+  return { scenario: verrouille ? '100' : scenario, verrouille }
+}
+
 export function lireUrlComparateur(search: string): EtatComparateurUrl {
   const q = new URLSearchParams(search)
   const vueParam = q.get('vue')
@@ -252,7 +271,14 @@ export function useComparateurState() {
   const [candidatFicheId, setCandidatFicheId] = useState<CandidatId | null>(null)
   const [methodeOuverte, setMethodeOuverte] = useState(false)
 
-  const comparaison = useMemo(() => calculerComparaison(scenario), [scenario])
+  const { scenario: scenarioEffectif, verrouille: scenarioVerrouille } = resoudreScenario(
+    scenario,
+    modeEvaluation,
+    vue,
+    domaineClassement,
+    critereClassement,
+  )
+  const comparaison = useMemo(() => calculerComparaison(scenarioEffectif), [scenarioEffectif])
 
   const basculerSerie = useCallback((id: SerieId) => {
     setSeriesActives((prev) =>
@@ -368,6 +394,8 @@ export function useComparateurState() {
     vue,
     setVue,
     scenario,
+    scenarioEffectif,
+    scenarioVerrouille,
     setScenario,
     modeEvaluation,
     setModeEvaluation,

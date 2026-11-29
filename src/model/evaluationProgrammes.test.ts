@@ -122,19 +122,25 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
     }
   })
 
-  it('répercute le basculement de scénario médian / 100 % sur la faisabilité formelle et l’ordre de comparer', () => {
+  it('évalue la qualité formelle avec l’hypothèse « programme à 100 % » quel que soit le scénario actif, sans changer l’impact sur le fond', () => {
     const cmpMedian = calculerComparaison('median')
     const cmp100 = calculerComparaison('100')
+    let fondDiffere = false
 
     for (const cat of CATEGORIES_PROGRAMMES) {
       for (const cand of CANDIDATS) {
         const evMed = calculerEvaluationCategorie(cat.id, cand.id, cmpMedian)
         const ev100 = calculerEvaluationCategorie(cat.id, cand.id, cmp100)
-        expect(ev100.evaluationFormelle.piliers[2].score).toBeGreaterThanOrEqual(
-          evMed.evaluationFormelle.piliers[2].score - 1e-9,
+        expect(evMed.evaluationFormelle.sommeExacte).toBe(ev100.evaluationFormelle.sommeExacte)
+        expect(evMed.evaluationFormelle.piliers.map((p) => p.score)).toEqual(
+          ev100.evaluationFormelle.piliers.map((p) => p.score),
         )
+        if (Math.abs(evMed.evaluationFond.sommeExacte - ev100.evaluationFond.sommeExacte) > 1e-9) {
+          fondDiffere = true
+        }
       }
     }
+    expect(fondDiffere).toBe(true)
 
     const liste = calculerComparatifCategorie(
       'economie',

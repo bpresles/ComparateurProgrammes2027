@@ -28,7 +28,8 @@ export default function App() {
       <EnTete
         vue={etat.vue}
         onChangerVue={etat.setVue}
-        scenario={etat.scenario}
+        scenario={etat.scenarioEffectif}
+        scenarioVerrouille={etat.scenarioVerrouille}
         onChangerScenario={etat.setScenario}
         onOuvrirMethode={() => etat.setMethodeOuverte(true)}
         theme={theme}

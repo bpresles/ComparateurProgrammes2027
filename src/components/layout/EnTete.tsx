@@ -1,4 +1,4 @@
-import { BookOpen, Columns3, LineChart, Moon, Scale, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Columns3, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
 import type { ScenarioExecution } from '../../model/types'
 import type { VueApplication } from '../../state/useComparateurState'
 import type { Theme } from '../../state/useTheme'
@@ -7,11 +7,16 @@ interface Props {
   vue: VueApplication
   onChangerVue: (v: VueApplication) => void
   scenario: ScenarioExecution
+  /** Vrai en mode « Qualité formelle » : l'hypothèse « programme à 100 % » est imposée. */
+  scenarioVerrouille: boolean
   onChangerScenario: (s: ScenarioExecution) => void
   onOuvrirMethode: () => void
   theme: Theme
   onBasculerTheme: () => void
 }
+
+const EXPLICATION_VERROUILLEE =
+  'Qualité formelle : le programme est évalué appliqué à 100 % (hypothèse imposée), car cette note juge la qualité du programme proposé et non son exécution.'
 
 const EXPLICATION_SCENARIO: Record<ScenarioExecution, string> = {
   median:
@@ -24,6 +29,7 @@ export function EnTete({
   vue,
   onChangerVue,
   scenario,
+  scenarioVerrouille,
   onChangerScenario,
   onOuvrirMethode,
   theme,
@@ -111,7 +117,7 @@ export function EnTete({
               Hypothèse d’exécution
             </span>
             <p className="mt-0.5 text-xs text-white/90 sm:text-sm" aria-live="polite">
-              {EXPLICATION_SCENARIO[scenario]}
+              {scenarioVerrouille ? EXPLICATION_VERROUILLEE : EXPLICATION_SCENARIO[scenario]}
             </p>
           </div>
 
@@ -127,19 +133,25 @@ export function EnTete({
               ] as const
             ).map((opt) => {
               const actif = scenario === opt.id
+              const desactive = scenarioVerrouille && !actif
               return (
                 <button
                   key={opt.id}
                   type="button"
                   role="radio"
                   aria-checked={actif}
+                  disabled={desactive}
+                  title={desactive ? 'Hypothèse imposée en mode Qualité formelle' : undefined}
                   onClick={() => onChangerScenario(opt.id)}
-                  className={`rounded-md px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-sm font-semibold transition-colors ${
                     actif
                       ? 'bg-white text-[#17212e] shadow-xs'
-                      : 'text-white/85 hover:bg-white/10 hover:text-white'
+                      : desactive
+                        ? 'text-white/40'
+                        : 'text-white/85 hover:bg-white/10 hover:text-white'
                   }`}
                 >
+                  {scenarioVerrouille && actif && <Lock aria-hidden="true" className="h-3.5 w-3.5" />}
                   {opt.label}
                 </button>
               )

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { ecrireUrlComparateur, lireUrlComparateur } from './useComparateurState'
+import { ecrireUrlComparateur, lireUrlComparateur, resoudreScenario } from './useComparateurState'
 
 describe('Synchronisation URL du comparateur', () => {
   it('retourne la vue Comparateur de programmes par défaut, le Scénario médian, les 6 candidats + référence et 2032', () => {
@@ -169,5 +169,28 @@ describe('Synchronisation URL du comparateur', () => {
     expect(lireUrlComparateur(`?${qs}`).candidatAppreciation).toBe('lisnard')
     expect(qs).toContain('vue=appreciation')
     expect(lireUrlComparateur('?vue=appreciation&candidat=inconnu').candidatAppreciation).toBe('melenchon')
+  })
+
+  it('impose l’hypothèse 100 % en mode Qualité formelle (programmes, classement, bulletin), pas ailleurs', () => {
+    // Mode « impact sur le fond » : le choix de l’utilisateur est respecté partout
+    expect(resoudreScenario('median', 'fond', 'classement', 'global-domaines', 'programme')).toEqual({
+      scenario: 'median',
+      verrouille: false,
+    })
+    // Mode « qualité formelle » : 100 % imposé sur les vues qui utilisent ce mode
+    for (const vue of ['programmes', 'classement', 'appreciation'] as const) {
+      expect(resoudreScenario('median', 'forme', vue, 'global-domaines', 'programme')).toEqual({
+        scenario: '100',
+        verrouille: true,
+      })
+    }
+    // Critères macro-économiques de l’onglet Économie et comparateur macro : indépendants du mode
+    expect(resoudreScenario('median', 'forme', 'classement', 'economie', 'global').verrouille).toBe(false)
+    expect(resoudreScenario('median', 'forme', 'comparateur', 'global-domaines', 'programme').scenario).toBe('median')
+    // Déjà à 100 % : pas de changement de valeur, mais le choix reste verrouillé en mode formel
+    expect(resoudreScenario('100', 'forme', 'appreciation', 'ecologie', 'programme')).toEqual({
+      scenario: '100',
+      verrouille: true,
+    })
   })
 })

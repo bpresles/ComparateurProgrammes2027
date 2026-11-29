@@ -60,6 +60,12 @@ export function calculerEvaluationFormelleMesures(
 }
 
 /**
+ * La qualité formelle juge le programme proposé (précision, chiffrage, faisabilité) et non son exécution :
+ * elle est toujours évaluée avec l'hypothèse « programme à 100 % », quel que soit le scénario actif.
+ */
+export const SCENARIO_QUALITE_FORMELLE: ScenarioExecution = '100'
+
+/**
  * Calcule les deux évaluations distinctes et complémentaires d'un candidat dans une catégorie :
  * 1. Impact sur le fond (/100) — indicateur principal par défaut (`sommeExacte`, `noteFinale`, `evaluationFond`)
  * 2. Qualité formelle (/100) — indicateur secondaire (`evaluationFormelle`)
@@ -72,7 +78,7 @@ export function calculerEvaluationCategorie(
   const mesures = PROGRAMMES_THEMATIQUES[categorieId].mesuresParCandidat[candidatId]
   const { evaluationFormelle, ratios } = calculerEvaluationFormelleMesures(
     mesures,
-    comparaison.scenario,
+    SCENARIO_QUALITE_FORMELLE,
   )
   const evaluationFond = calculerEvaluationFond(categorieId, candidatId, comparaison)
 
