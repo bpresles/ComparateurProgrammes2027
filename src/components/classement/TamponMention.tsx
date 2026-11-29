@@ -91,3 +91,27 @@ export function TamponMention({ noteSur100 }: { noteSur100: number }) {
     </svg>
   )
 }
+
+const FONDS_POINT: Record<MentionBac['couleur'], string> = {
+  vert: 'bg-mention-vert',
+  orange: 'bg-mention-orange',
+  rouge: 'bg-mention-rouge',
+}
+
+/**
+ * Mention d'une puce de domaine : petit cercle coloré suivi du libellé complet.
+ * À placer dans un conteneur `@container` : sur les puces trop étroites, seul le cercle reste
+ * (le libellé est alors dans l'infobulle et pour les lecteurs d'écran).
+ */
+export function MentionPastille({ noteSur100 }: { noteSur100: number }) {
+  const mention = mentionBaccalaureat(noteSur100)
+  return (
+    <span
+      title={mention.label}
+      className={`hidden min-w-max flex-1 items-center justify-center gap-1 self-center whitespace-nowrap text-[10px] font-bold leading-none @min-[6.5rem]:flex ${COULEURS[mention.couleur]}`}
+    >
+      <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${FONDS_POINT[mention.couleur]}`} />
+      <span className="sr-only @min-[10rem]:not-sr-only">{mention.court}</span>
+    </span>
+  )
+}

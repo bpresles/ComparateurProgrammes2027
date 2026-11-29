@@ -24,7 +24,7 @@ import {
 import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
 import { fmtNombre, fmtPts } from '../../lib/format'
-import { TamponMention } from './TamponMention'
+import { MentionPastille, TamponMention } from './TamponMention'
 import {
   calculerClassement,
   CRITERES_CLASSEMENT,
@@ -643,11 +643,12 @@ export function PageClassement({
                           }
                           onChangerDomaine(cat.id)
                         }}
-                        className="flex items-baseline justify-between gap-1.5 rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-1.5 text-left transition-colors hover:border-brand/60 hover:bg-brand-soft/40"
+                        className="@container flex items-baseline justify-between gap-1.5 rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-1.5 text-left transition-colors hover:border-brand/60 hover:bg-brand-soft/40"
                       >
                         <span className="truncate text-[11px] font-semibold text-ink-soft">
                           {cat.labelCourt}
                         </span>
+                        <MentionPastille noteSur100={notePrimaire} />
                         <span className="nombre shrink-0 text-xs font-bold text-ink">
                           {notePrimaire}
                           <span className="ml-1 text-[10px] font-normal text-ink-soft">
