@@ -23,7 +23,7 @@ import {
 } from 'lucide-react'
 import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre, fmtPts } from '../../lib/format'
+import { fmtNombre, fmtPts, mentionBaccalaureat, type MentionBac } from '../../lib/format'
 import {
   calculerClassement,
   CRITERES_CLASSEMENT,
@@ -118,6 +118,27 @@ function formaterEcartMacro(critere: CritereClassement, ecart: number): string {
   return `${fmtPts(ecart, 1, true)} vs sans réforme`
 }
 
+const CLASSES_MENTION: Record<MentionBac['ton'], string> = {
+  info: 'bg-info-soft text-info',
+  brand: 'bg-brand-soft text-brand',
+  neutre: 'bg-neutre-soft text-ink',
+  attention: 'bg-attention-soft text-attention',
+}
+
+function BadgeMentionBac({ noteSur100 }: { noteSur100: number }) {
+  const mention = mentionBaccalaureat(noteSur100)
+  if (!mention) return null
+  return (
+    <div className="mt-1">
+      <span
+        className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${CLASSES_MENTION[mention.ton]}`}
+      >
+        {mention.label}
+      </span>
+    </div>
+  )
+}
+
 function BadgeRang({ rang }: { rang: number }) {
   return (
     <span
@@ -187,10 +208,22 @@ function CarteLigneMacro({
         </div>
 
         <div className="text-right">
-          <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
-            {formaterValeurMacro(critere, ligne.valeurPrincipale)}
-          </div>
-          <div className="mt-0.5 text-xs font-medium text-ink-soft">
+          {critere === 'global' ? (
+            <>
+              <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
+                {fmtNombre(ligne.valeurPrincipale / 5, 1)}&nbsp;/&nbsp;20
+              </div>
+              <div className="nombre mt-0.5 text-xs font-semibold text-ink-soft">
+                {fmtNombre(ligne.valeurPrincipale, 1)}&nbsp;/&nbsp;100
+              </div>
+              <BadgeMentionBac noteSur100={ligne.valeurPrincipale} />
+            </>
+          ) : (
+            <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
+              {formaterValeurMacro(critere, ligne.valeurPrincipale)}
+            </div>
+          )}
+          <div className="mt-1 text-xs font-medium text-ink-soft">
             {estRef ? (
               <span>Trajectoire de référence</span>
             ) : (
@@ -557,20 +590,31 @@ export function PageClassement({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-3 text-right">
+                  <div className="flex flex-wrap items-start justify-end gap-3 text-right">
                     <div>
                       <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
                         {modeEvaluation === 'fond' ? 'Impact fond (principal)' : 'Qualité formelle (principal)'}
                       </div>
                       <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
+                        {fmtNombre(ligne.scoreExact / 5, 1)}&nbsp;/&nbsp;20
+                      </div>
+                      <div className="nombre mt-0.5 text-[11px] font-semibold text-ink-soft">
                         {fmtNombre(ligne.scoreExact, 1)}&nbsp;/&nbsp;100
                       </div>
+                      <BadgeMentionBac noteSur100={ligne.scoreExact} />
                     </div>
                     <div className="rounded-lg border border-line bg-surface-alt px-2.5 py-1">
                       <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
                         {modeEvaluation === 'fond' ? 'Qualité formelle' : 'Impact fond'}
                       </div>
                       <div className="nombre text-sm font-bold text-ink-soft">
+                        {fmtNombre(
+                          (modeEvaluation === 'fond' ? ligne.scoreFormeExact : ligne.scoreFondExact) / 5,
+                          1,
+                        )}
+                        &nbsp;/&nbsp;20
+                      </div>
+                      <div className="nombre text-[10px] font-medium text-ink-soft">
                         {fmtNombre(
                           modeEvaluation === 'fond' ? ligne.scoreFormeExact : ligne.scoreFondExact,
                           1,
@@ -681,24 +725,40 @@ export function PageClassement({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-end gap-3 text-right">
+                  <div className="flex flex-wrap items-start justify-end gap-3 text-right">
                     <div>
                       <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
                         {modeEvaluation === 'fond' ? 'Impact fond' : 'Qualité formelle'}
                       </div>
                       <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
-                        {ligne.noteFinale}&nbsp;/&nbsp;100
+                        {fmtNombre(ligne.scoreExact / 5, 1)}&nbsp;/&nbsp;20
                       </div>
-                      <div className="nombre mt-0.5 text-[11px] text-ink-soft">
-                        Exact : {fmtNombre(ligne.scoreExact, 1)}
+                      <div className="nombre mt-0.5 text-[11px] font-semibold text-ink-soft">
+                        {fmtNombre(ligne.scoreExact, 1)}&nbsp;/&nbsp;100
                       </div>
+                      <BadgeMentionBac noteSur100={ligne.scoreExact} />
                     </div>
                     <div className="rounded-lg border border-line bg-surface-alt px-2.5 py-1">
                       <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
                         {modeEvaluation === 'fond' ? 'Qualité formelle' : 'Impact fond'}
                       </div>
                       <div className="nombre text-sm font-bold text-ink-soft">
-                        {modeEvaluation === 'fond' ? ligne.noteForme : ligne.noteFond}&nbsp;/&nbsp;100
+                        {fmtNombre(
+                          (modeEvaluation === 'fond'
+                            ? ligne.evaluation.evaluationFormelle.sommeExacte
+                            : ligne.evaluation.evaluationFond.sommeExacte) / 5,
+                          1,
+                        )}
+                        &nbsp;/&nbsp;20
+                      </div>
+                      <div className="nombre text-[10px] font-medium text-ink-soft">
+                        {fmtNombre(
+                          modeEvaluation === 'fond'
+                            ? ligne.evaluation.evaluationFormelle.sommeExacte
+                            : ligne.evaluation.evaluationFond.sommeExacte,
+                          1,
+                        )}
+                        &nbsp;/&nbsp;100
                       </div>
                     </div>
                   </div>

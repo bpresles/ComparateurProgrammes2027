@@ -41,3 +41,20 @@ export function fmtMd(
   const s = fmtNombre(v, decimales, signe)
   return unite ? `${s}${NBSP}Md€` : s
 }
+
+export interface MentionBac {
+  label: string
+  ton: 'info' | 'brand' | 'neutre' | 'attention'
+}
+
+/** Retourne la mention (barème du Baccalauréat) ou l'appréciation associée à une note sur 100. */
+export function mentionBaccalaureat(noteSur100: number): MentionBac {
+  const sur20 = noteSur100 / 5
+  if (sur20 >= 18) return { label: 'Très bien · Félicitations du jury', ton: 'info' }
+  if (sur20 >= 16) return { label: 'Mention Très bien', ton: 'info' }
+  if (sur20 >= 14) return { label: 'Mention Bien', ton: 'info' }
+  if (sur20 >= 12) return { label: 'Mention Assez bien', ton: 'brand' }
+  if (sur20 >= 10) return { label: 'Passable', ton: 'neutre' }
+  if (sur20 >= 5) return { label: 'Insuffisant', ton: 'attention' }
+  return { label: 'Très insuffisant', ton: 'attention' }
+}
