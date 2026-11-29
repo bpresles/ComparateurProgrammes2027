@@ -64,6 +64,7 @@ export default function App() {
             comparaison={etat.comparaison}
             candidatId={etat.candidatAppreciation}
             modeEvaluation={etat.modeEvaluation}
+            onChangerModeEvaluation={etat.setModeEvaluation}
             onRetour={() => etat.setVue('classement')}
           />
         ) : etat.vue === 'mentions-legales' ? (

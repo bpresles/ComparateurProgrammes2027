@@ -16,6 +16,7 @@ interface Props {
   comparaison: ComparaisonComplete
   candidatId: CandidatId
   modeEvaluation: ModeEvaluation
+  onChangerModeEvaluation: (m: ModeEvaluation) => void
   onRetour: () => void
 }
 
@@ -134,7 +135,13 @@ function CarteDomaine({ domaine }: { domaine: BulletinDomaine }) {
 }
 
 /** Bulletin de notes de l'« Épreuve nationale de Balivernologie » pour un candidat. */
-export function PageAppreciation({ comparaison, candidatId, modeEvaluation, onRetour }: Props) {
+export function PageAppreciation({
+  comparaison,
+  candidatId,
+  modeEvaluation,
+  onChangerModeEvaluation,
+  onRetour,
+}: Props) {
   const bulletin = useMemo(
     () => construireBulletin(comparaison, candidatId, modeEvaluation),
     [comparaison, candidatId, modeEvaluation],
@@ -151,11 +158,42 @@ export function PageAppreciation({ comparaison, candidatId, modeEvaluation, onRe
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           <span>Retour au classement</span>
         </button>
-        <p className="text-xs text-ink-soft">
-          Notation selon l’{modeEvaluation === 'fond' ? 'impact sur le fond' : 'qualité formelle'} · classé{' '}
-          {bulletin.rang}
-          {bulletin.rang === 1 ? 'er' : 'e'} sur 6
-        </p>
+        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+          <p className="text-xs text-ink-soft">
+            Notation selon {modeEvaluation === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · classé{' '}
+            {bulletin.rang}
+            {bulletin.rang === 1 ? 'er' : 'e'} sur 6
+          </p>
+          <div
+            role="group"
+            aria-label="Mode de notation : Impact sur le fond ou Qualité formelle"
+            className="inline-flex flex-wrap rounded-lg border border-line bg-surface-alt p-0.5"
+          >
+            {(
+              [
+                { id: 'fond', label: 'Impact sur le fond' },
+                { id: 'forme', label: 'Qualité formelle' },
+              ] as const
+            ).map((opt) => {
+              const actif = modeEvaluation === opt.id
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={actif}
+                  onClick={() => onChangerModeEvaluation(opt.id)}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
+                    actif
+                      ? 'bg-brand text-on-brand'
+                      : 'text-ink-soft hover:bg-brand-soft hover:text-brand'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
       </div>
 
       <header className="rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-8">
