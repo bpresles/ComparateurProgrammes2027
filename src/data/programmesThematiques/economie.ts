@@ -447,6 +447,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-ECO-3'],
             justification: 'Évite le retrait immédiat de logements F/G du marché locatif mais ralentit la rénovation et expose les ménages modestes aux passoires thermiques.',
+            attenuePar: 'baisse de la TVA énergie à 5,5 % (eco-5), qui allège la facture énergétique des ménages ; la rénovation elle-même n’est pas traitée',
             theses: {
               theseFavorable: 'Maintient à court terme des biens classés F/G sur le marché locatif privé tendu.',
               risqueOuCritique: 'Retarde la baisse des factures énergétiques des locataires et accroît la vulnérabilité aux prix de l’énergie (CAE/I4CE).',
@@ -567,6 +568,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'debat-academique',
             justification: 'Réduit le saupoudrage d’aides peu évaluées mais exerce une contraction brutale en bas de cycle sur les filières industrielles aidées.',
+            attenuePar: 'baisse générale des impôts de production (C3S et CVAE, eco-2) présentée comme contrepartie de la réduction des aides, sans ciblage des filières aidées',
             theses: {
               theseFavorable: 'Remplace des subventions sectorielles inefficaces (Sénat 2025) par des baisses générales de fiscalité et charges.',
               risqueOuCritique: 'En récession technique, couper −40 Md€ d’aides et −15 Md€ d’investissement public freine fortement la demande et la R&D (Blanchard & Leigh).',
@@ -789,6 +791,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-ECO-1'],
             justification: 'Le rétablissement de la CVAE (+3 Md€) alourdit un impôt de production reconnu par le CAE comme pénalisant pour les chaînes industrielles.',
+            attenuePar: 'investissement productif planifié sur 10 filières (eco-1) et crédit fléché du pôle public bancaire (eco-4, eco-13)',
             refs: ['MARTIN_TRANNOY_2019', 'LFI_S1'],
           },
         ],

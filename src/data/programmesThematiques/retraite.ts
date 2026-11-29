@@ -557,6 +557,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'debat-academique',
             justification: 'Préserve les pensions < 2 200 € tout en réduisant le pouvoir d’achat des retraites moyennes-hautes pour financer la transition.',
+            attenuePar: 'socle garanti d’au moins 1 000 €/mois (ret-4), qui protège les petites pensions',
             theses: {
               theseFavorable: 'Fait contribuer les retraités aisés plutôt que les actifs pour absorber le coût de transition.',
               risqueOuCritique: 'Érode le taux de remplacement réel des classes moyennes retraitées en cas d’inflation persistante.',
@@ -651,6 +652,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             horizon: 'long-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification: 'Facilite l’accession immobilière mais réduit d’autant la rente viagère disponible au moment de la retraite.',
+            attenuePar: 'socle garanti d’au moins 1 000 €/mois (ret-4)',
             refs: ['OCDE_PENSIONS_2025', 'LISN_SIMUL'],
           },
         ],

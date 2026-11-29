@@ -508,6 +508,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-EMP-3'],
             justification: 'Vise une activation à la Hartz à moyen terme, mais Schmieder et al. (2016) montrent un effet très faible en récession et un report vers l’assistance.',
+            attenuePar: 'baisse de 35 Md€ des cotisations et charges négatives pour l’embauche de bénéficiaires du RSA (emp-2)',
             theses: {
               theseFavorable: 'Accélère la reprise d’emploi à moyen terme (lois Hartz, Dustmann et al., 2014).',
               risqueOuCritique: 'En phase de récession technique (> 8,2 % chômage), le durcissement déprime la demande et dégrade l’appariement salarial (Schmieder et al., 2016).',
@@ -1171,6 +1172,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-EMP-3'],
             justification: 'Logique d’activation inspirée de Hartz, mais une coupe de −30 Md€ en récession technique entraîne un choc de demande et un report vers l’assistance.',
+            attenuePar: 'allègement de 30 Md€/an pesant sur les entreprises et le travail pour encourager l’embauche (emp-2)',
             theses: {
               theseFavorable: 'Incite financièrement à la reprise rapide d’emploi sur le modèle des réformes allemandes (Dustmann et al., 2014).',
               risqueOuCritique: 'Schmieder et al. (2016) et Blanchard & Leigh (2013) documentent un faible effet retour à l’emploi en bas de cycle et une hausse de la pauvreté.',

@@ -463,6 +463,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
             niveauPreuve: 'evaluation-institutionnelle',
             precedentIds: ['P-SAN-1'],
             justification: 'L’exercice en 5e année apporte un léger renfort, mais le refus de toute régulation laisse entière la crise des déserts médicaux à court/moyen terme.',
+            attenuePar: 'doublement du nombre d’étudiants en médecine d’ici 2030 (san-2), dont l’effet n’est attendu qu’à long terme',
             refs: ['BEDARFSPLANUNG_DE', 'HCAAM_DREES'],
           },
         ],
