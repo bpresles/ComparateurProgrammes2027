@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from '../data/candidats'
-import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques'
+import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from '../data/programmesThematiques'
 import { construireBulletin } from './appreciation'
 import { calculerClassementGlobalDomaines } from './classementDomaines'
 import { calculerComparaison } from './comparateur'
@@ -38,5 +38,30 @@ describe('Bulletin de notes par candidat', () => {
     const b = construireBulletin(cmp, 'philippe', 'fond')
     const moyenne = b.domaines.reduce((a, d) => a + d.noteSur100, 0) / b.domaines.length
     expect(moyenne).toBeCloseTo(b.noteSur100, 9)
+  })
+
+  it('Mélenchon : l’exit tax atténue l’érosion d’assiette (point négatif) et apparaît en point positif', () => {
+    const eco = construireBulletin(cmp, 'melenchon', 'fond').domaines.find((d) => d.id === 'economie')!
+    const isf = eco.negatifs.find((p) => p.titre.startsWith('ISF climatique'))
+    expect(isf?.detail).toContain('Atténué par')
+    expect(isf?.detail).toContain('exit tax')
+    expect(eco.positifs.some((p) => p.titre.includes('Exit tax'))).toBe(true)
+  })
+
+  it('« attenuePar » n’est renseigné que sur des impacts négatifs, avec un texte non vide', () => {
+    let nb = 0
+    for (const donnees of Object.values(PROGRAMMES_THEMATIQUES)) {
+      for (const mesures of Object.values(donnees.mesuresParCandidat)) {
+        for (const m of mesures) {
+          for (const imp of m.impactsFond ?? []) {
+            if (imp.attenuePar === undefined) continue
+            nb += 1
+            expect(imp.amplitude).toBeLessThan(0)
+            expect(imp.attenuePar.trim().length).toBeGreaterThan(15)
+          }
+        }
+      }
+    }
+    expect(nb).toBeGreaterThan(0)
   })
 })

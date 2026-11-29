@@ -740,6 +740,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-FIN-3'],
             justification: 'L’ampleur des hausses patrimoniales et successorales (+190 Md€ bruts à terme) subit une érosion comportementale (20–30 %, Norvège/Kleven) et un risque constitutionnel.',
+            attenuePar: 'exit tax renforcée et impôt universel contre l’évasion fiscale (programme « Faire la révolution fiscale »), renforcement du contrôle fiscal (fin-9) ; le dispositif de l’exit tax n’est pas détaillé',
             refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'CPO_2026'],
           },
         ],
@@ -770,15 +771,30 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       },
       {
         axeId: 'fin-9',
-        titre: 'Plan antifraude fiscale (+2 Md€ An 1) et moyens DGFiP',
+        titre: 'Plan antifraude fiscale (+2 Md€ An 1), exit tax renforcée et impôt universel',
         resume:
-          'Renforcement des effectifs de contrôle fiscal et récupération de 2 Md€ dès 2027 sur l’évasion fiscale internationale.',
+          'Renforcement des effectifs de contrôle fiscal et récupération de 2 Md€ dès 2027 sur l’évasion fiscale internationale, rétablissement d’une exit tax renforcée et impôt universel (entreprises selon l’activité réalisée en France, et particuliers).',
         badgeChiffre: '+2 Md€ (An 1)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'COUR_COMPTES'],
+        refs: ['LFI_S1', 'LFI_REVOLUTION_FISCALE', 'COUR_COMPTES'],
+        impactsFond: [
+          {
+            dimensionId: 'fin-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            libelle: 'Exit tax renforcée et impôt universel contre l’évasion fiscale',
+            justification: 'Le programme rétablit une exit tax renforcée et instaure un impôt universel (entreprises selon l’activité réalisée en France, particuliers) : ces dispositifs visent à limiter l’érosion d’assiette que provoqueraient l’exil fiscal et le transfert de bénéfices.',
+            theses: {
+              theseFavorable: 'Renchérir le départ et taxer selon l’activité réelle en France réduit l’intérêt de l’exil fiscal et du transfert de bénéfices, et protège le rendement des prélèvements sur les hauts patrimoines.',
+              risqueOuCritique: 'Le programme ne précise ni les conditions, ni la durée, ni le périmètre de l’exit tax : son efficacité et sa compatibilité avec le droit européen restent à établir, et l’impôt universel (5 Md€ sur les multinationales) ne couvre pas à lui seul l’érosion potentielle des prélèvements sur le capital.',
+            },
+            refs: ['LFI_REVOLUTION_FISCALE', 'LFI_S1', 'KLEVEN_2020'],
+          },
+        ],
       },
       {
         axeId: 'fin-10',
