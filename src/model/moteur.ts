@@ -116,10 +116,9 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
     )
 
     const recettesMd = (SOCLE_2026.recettesPctPib / 100) * pibNominal
-    const depPrimPct =
-      SOCLE_2026.depensesPrimairesPctPib + TENDANCIEL_PARAMS.deriveDepensesPrimairesParAnPct * i
+    const depPrimPct = TENDANCIEL_PARAMS.depensesPrimairesPctPib[i]
     const depensesPrimairesMd = (depPrimPct / 100) * pibNominal
-    const chargeInteretsMd = (SOCLE_2026.interetsPctPib / 100) * pibNominal
+    const chargeInteretsMd = (TENDANCIEL_PARAMS.interetsPctPib[i] / 100) * pibNominal
     const depensesTotalesMd = depensesPrimairesMd + chargeInteretsMd
     const deficitMd = depensesTotalesMd - recettesMd
     const detteMd = prev.detteMd + deficitMd

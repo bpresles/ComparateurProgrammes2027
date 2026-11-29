@@ -12,19 +12,29 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     expect(p2026.croissanceReelle).toBeCloseTo(0.1, 6)
     expect(p2026.chomageBit).toBeCloseTo(8.2, 6)
     expect(p2026.recettesPct).toBeCloseTo(52.2, 6)
-    expect(p2026.depensesPct).toBeCloseTo(57.6, 6)
-    expect(p2026.deficitPct).toBeCloseTo(5.4, 6)
-    expect(p2026.dettePct).toBeGreaterThan(119.5)
-    expect(p2026.dettePct).toBeLessThan(120.2)
+    expect(p2026.depensesPct).toBeCloseTo(57.7, 6)
+    expect(p2026.deficitPct).toBeCloseTo(5.5, 6) // Commission européenne, nov. 2026
+    // Chiffre publié par la Commission européenne (nov. 2026) : 119,2 % du PIB.
+    expect(p2026.dettePct).toBeCloseTo(119.2, 6)
+
+    const p2027d = base.find((p) => p.annee === 2027)!
+    // Dette 2027 publiée par la Commission européenne : 122,1 % du PIB.
+    expect(p2027d.dettePct).toBeCloseTo(122.1, 1)
 
     const p2027 = base.find((p) => p.annee === 2027)!
-    expect(p2027.croissanceReelle).toBeGreaterThanOrEqual(0.3)
-    expect(p2027.croissanceReelle).toBeLessThanOrEqual(0.6)
+    // Commission européenne (17/11/2026) : croissance 0,6 % en 2027 et 1,4 % en 2028
+    expect(p2027.croissanceReelle).toBeCloseTo(0.6, 3)
+    expect(base.find((p) => p.annee === 2028)!.croissanceReelle).toBeCloseTo(1.4, 3)
+    // Déficit 5,4 % (2027), 5,7 % (2028) ; dette 122,1 % (2027), 123,2 % (2028)
+    expect(p2027.deficitPct).toBeCloseTo(5.4, 4)
+    expect(base.find((p) => p.annee === 2028)!.deficitPct).toBeCloseTo(5.7, 4)
+    expect(base.find((p) => p.annee === 2028)!.dettePct).toBeCloseTo(123.2, 1)
 
     const p2030 = base.find((p) => p.annee === 2030)!
-    expect(p2030.deficitPct).toBeCloseTo(5.4, 6)
-    expect(p2030.dettePct).toBeGreaterThan(129.0)
-    expect(p2030.dettePct).toBeLessThan(132.5)
+    // Au-delà de 2028 : structure 2028 maintenue (déficit 5,7 %), extrapolation du projet sans source externe
+    expect(p2030.deficitPct).toBeCloseTo(5.7, 6)
+    expect(p2030.dettePct).toBeGreaterThan(126.0)
+    expect(p2030.dettePct).toBeLessThan(131.0)
   })
 
   it('un programme vide reproduit identiquement la trajectoire de référence', () => {

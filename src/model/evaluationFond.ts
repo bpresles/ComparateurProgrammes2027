@@ -59,7 +59,7 @@ function calculerScoreDimensionMacro(
         },
         {
           id: 'eco-f-m2',
-          libelle: `Gain de PIB potentiel 2035 vs tendanciel (${fmtPct(gainPibPotentielPct, 2, true)})`,
+          libelle: `Capacité de production (PIB potentiel) en 2035 : ${fmtPct(gainPibPotentielPct, 2, true)} vs tendance sans réforme`,
           score: (scorePotentiel / 100) * dim.poids * 0.3,
           max: dim.poids * 0.3,
           detail: 'Repère absolu de −3,0 % à +4,0 % de PIB potentiel cumulé en 2035.',
