@@ -228,7 +228,7 @@ export function PageAppreciation({
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
           <div className="min-w-0 flex-1 basis-80">
             <h3 className="text-xs font-extrabold uppercase tracking-wide text-ink-soft">
-              Appréciation générale du correcteur
+              Appréciation générale de Balivernologie
             </h3>
             <p style={STYLO} className="mt-2 text-base leading-relaxed text-mention-rouge sm:text-lg">
               {bulletin.appreciation}
