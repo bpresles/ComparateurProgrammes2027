@@ -630,8 +630,8 @@ export function PageClassement({
                     const ev = ligne.parCategorie[cat.id]
                     const notePrimaire =
                       modeEvaluation === 'fond'
-                        ? ev.evaluationFond.noteFinale
-                        : ev.evaluationFormelle.noteFinale
+                        ? ev.evaluationFond.sommeExacte
+                        : ev.evaluationFormelle.sommeExacte
                     return (
                       <button
                         key={cat.id}
@@ -649,7 +649,7 @@ export function PageClassement({
                         </span>
                         <MentionPastille noteSur100={notePrimaire} />
                         <span className="nombre shrink-0 text-xs font-bold text-ink">
-                          {notePrimaire}
+                          {fmtNombre(notePrimaire, 1)}
                         </span>
                       </button>
                     )

@@ -52,8 +52,8 @@ export function CarteNoteCategorie({
 }: Props) {
   const [detailOuvert, setDetailOuvert] = useState(false)
   const candidat = CANDIDATS_ECHIQUIER.find((c) => c.id === evaluation.candidatId)!
-  const noteFond = evaluation.evaluationFond.noteFinale
-  const noteFormelle = evaluation.evaluationFormelle.noteFinale
+  const noteFond = fmtNombre(evaluation.evaluationFond.sommeExacte, 1)
+  const noteFormelle = fmtNombre(evaluation.evaluationFormelle.sommeExacte, 1)
   const estModeFond = modeEvaluation === 'fond'
   const scoreActifExact = estModeFond
     ? evaluation.evaluationFond.sommeExacte
