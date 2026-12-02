@@ -136,7 +136,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
           'Préservation des obligations de contribution des diffuseurs et des plateformes au financement de la création cinématographique européenne.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['GLUCK_LIVRETS'],
         impactsFond: [
@@ -204,7 +204,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
           'Application stricte du droit d’auteur et transparence sur les données d’entraînement des modèles d’IA (AI Act européen).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
         impactsFond: [

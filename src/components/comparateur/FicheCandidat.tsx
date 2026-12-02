@@ -179,11 +179,16 @@ export function FicheCandidat({
             </h3>
             <ul className="mt-1 space-y-1 text-ink-soft">
               {transfertsInternes.map((t) => (
-                <li key={t.id}>
+                <li key={t.id} title={t.note}>
                   • {t.libelle} :{' '}
                   <strong className="nombre text-ink">0 Md€ en solde APU consolidé</strong>{' '}
                   (réallocation interne {t.perimetreInterne ?? 'entre administrations publiques'} :{' '}
                   {fmtMd(t.montantAnneePleine, { signe: true })}/an, neutre au sens de Maastricht dans tous les scénarios).
+                  {t.note && (
+                    <span className="mt-0.5 block pl-2.5 text-[11px] text-ink-soft/90">
+                      {t.note}
+                    </span>
+                  )}
                 </li>
               ))}
               {candidat.leviers.investissementHorsApu && (

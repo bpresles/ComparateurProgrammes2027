@@ -45,7 +45,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
           'Appartenance à l’Alliance atlantique tout en réduisant la dépendance technologique et militaire aux États-Unis via une défense européenne.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_LIVRETS'],
         impactsFond: [
@@ -333,7 +333,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
           'Opposition à la mutualisation supranationale et aux emprunts communs de défense au profit de partenariats souverains ciblés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RN_THEME_2026'],
       },
@@ -1090,7 +1090,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
           'Maintien des engagements atlantiques tout en préparant les Européens à assumer une part nettement supérieure de leur sécurité conventionnelle.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
         impactsFond: [
@@ -1136,7 +1136,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
           'Poursuite de l’aide militaire et de l’accompagnement stratégique de Kiev dans le cadre européen.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['PHIL_THEME_2026'],
         impactsFond: [
@@ -1419,7 +1419,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
           'Maintien de la posture de fermeté face aux menaces russes et aux crises géopolitiques majeures.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
         impactsFond: [

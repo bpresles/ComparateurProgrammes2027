@@ -32,25 +32,26 @@ export const SCENARIOS_EXECUTION: readonly {
     id: 'median',
     label: 'Scénario médian',
     labelCourt: 'Médian',
-    legende: 'À traités européens constants, réalisme économique et hors transfert interne CADES',
+    legende:
+      'À traités européens constants, réalisme économique et comptabilité consolidée (Maastricht)',
     infobulle:
-      'Palier A (dépenses/baisses d’impôts 100 %, économies et assiettes mobiles pondérées), Palier B (15–20 %), Palier C (35 %), Palier D strictement à 0 %, taux d’emprunt réaliste (60 % pôle bancaire), spreads OAT symétriques et CADES à 0 % consolidé.',
+      'Palier A (dépenses/baisses d’impôts 100 %, économies et assiettes mobiles pondérées), Palier B (15–20 %), Palier C (35 %), Palier D strictement à 0 %, taux d’emprunt réaliste sur les enveloppes de prêts publics, spreads OAT symétriques et comptabilité consolidée SEC 2010 (transferts internes APU neutres).',
   },
   {
     id: 'rupture',
     label: 'Rupture / Révision des traités',
     labelCourt: 'Rupture / Traités',
-    legende: 'Leviers européens et monétaires débloqués, réalisme économique et comptable maintenu',
+    legende: 'Leviers européens et monétaires débloqués, réalisme économique maintenu',
     infobulle:
-      'Paliers B, C et D débloqués (avec stock BCE décroissant de 597 Md€ à ~60 Md€/an), tout en conservant le réalisme économique du scénario médian sur le Palier A, les taux d’emprunt, les spreads de marché sur la dette privée et la neutralité CADES (0 %).',
+      'Paliers B, C et D débloqués (dans leurs plafonds techniques réels, dont l’amortissement naturel du stock BCE), tout en conservant le réalisme économique du scénario médian sur le Palier A, les taux d’emprunt, les spreads de marché sur la dette privée et la comptabilité consolidée SEC 2010.',
   },
   {
     id: '100',
     label: 'Programme à 100 %',
     labelCourt: 'Programme à 100 %',
-    legende: 'Exécution intégrale des mesures annoncées, hors double compte comptable CADES',
+    legende: 'Exécution intégrale des mesures annoncées, en comptabilité consolidée (Maastricht)',
     infobulle:
-      'Application intégrale (100 %) des mesures sur tous les paliers (A, B, C, D) sans décote comportementale, tout en maintenant l’identité comptable CADES = 0 % consolidé (SEC 2010) et l’amortissement naturel du stock BCE.',
+      'Application intégrale (100 %) des mesures sur tous les paliers (A, B, C, D) sans décote comportementale, en comptabilité consolidée SEC 2010 (sans double compte de transferts internes entre administrations publiques) et dans les plafonds techniques réels.',
   },
 ] as const
 

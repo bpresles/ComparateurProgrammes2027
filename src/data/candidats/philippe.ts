@@ -1,6 +1,15 @@
 import type { ProgrammeCandidat } from '../../model/types'
 
-/** Programme Édouard Philippe (Horizons). Montants en Md€ constants 2026. */
+/**
+ * Programme Édouard Philippe (Horizons). Montants en Md€ constants 2026 (flux annuels à plein régime 2032).
+ * Note de bouclage documentaire : le plan affiché « près de 150 Md€ d'économies » pour ramener le déficit sous 2,5 %
+ * en 2032 est ventilé par Horizons en 50 % dépenses sociales / 25 % État-collectivités / 25 % croissance, séparément
+ * du « deal fiscal » neutre (−50 Md€ aides / −50 Md€ impôts de production). Les seules économies concrètement
+ * documentées hors deal fiscal totalisent −45 Md€/an en 2032 (−20 retraites, −10 chômage/maladie, −15 État/250 000
+ * postes, soit ~140 Md€ cumulés sur 2027–2031), ce qui laisse ~65 Md€/an d'économies supplémentaires non ventilées à
+ * fin novembre 2026 : par fidélité documentaire, seules les mesures chiffrées sont codées (déficit 2032 à 4,6 % en
+ * Programme à 100 % et 5,3 % en Médian).
+ */
 export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
   id: 'philippe',
   nom: 'Édouard Philippe',

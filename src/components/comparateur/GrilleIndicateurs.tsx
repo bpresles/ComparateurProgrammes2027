@@ -88,7 +88,7 @@ export function GrilleIndicateurs({
           </span>
         </div>
         <span className="text-[11px] font-medium text-ink-soft">
-          Périmètre APU consolidé (SEC 2010) · CADES = 0 Md€ consolidé
+          Périmètre APU consolidé (SEC 2010 / Maastricht) · Transferts internes neutres
         </span>
       </div>
 

@@ -1386,7 +1386,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
           'Respect des règles de la zone euro et coopération stratégique renforcée au sein des institutions de l’Union européenne.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
-        vecteurJuridique: 'accord-ue-ou-traite',
+        vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['PHIL_THEME_2026'],
         impactsFond: [
