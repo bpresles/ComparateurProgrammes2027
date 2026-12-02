@@ -66,8 +66,13 @@ export function FicheCandidat({
 
   if (!candidat) return null
 
-  const depenses = candidat.mesures.filter((m) => SENS_CATEGORIE[m.categorie] === 'depense')
-  const recettes = candidat.mesures.filter((m) => SENS_CATEGORIE[m.categorie] === 'recette')
+  const depenses = candidat.mesures.filter(
+    (m) => !m.transfertInterneApu && SENS_CATEGORIE[m.categorie] === 'depense',
+  )
+  const recettes = candidat.mesures.filter(
+    (m) => !m.transfertInterneApu && SENS_CATEGORIE[m.categorie] === 'recette',
+  )
+  const transfertsInternes = candidat.mesures.filter((m) => m.transfertInterneApu)
 
   return (
     <div
@@ -123,7 +128,14 @@ export function FicheCandidat({
                   key={m.id}
                   className="flex items-baseline justify-between gap-2 rounded-md border border-line/70 bg-surface-alt/60 px-2.5 py-1.5"
                 >
-                  <span className="text-ink">{m.libelle}</span>
+                  <span className="text-ink">
+                    {m.libelle}
+                    {m.palierJuridique && m.palierJuridique !== 'A' && (
+                      <span className="ml-1.5 inline-flex items-center rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
+                        Palier {m.palierJuridique}
+                      </span>
+                    )}
+                  </span>
                   <span className="nombre shrink-0 font-semibold text-ink">
                     {fmtMd(m.montantAnneePleine, { signe: true })}
                   </span>
@@ -140,7 +152,14 @@ export function FicheCandidat({
                   key={m.id}
                   className="flex items-baseline justify-between gap-2 rounded-md border border-line/70 bg-surface-alt/60 px-2.5 py-1.5"
                 >
-                  <span className="text-ink">{m.libelle}</span>
+                  <span className="text-ink">
+                    {m.libelle}
+                    {m.palierJuridique && m.palierJuridique !== 'A' && (
+                      <span className="ml-1.5 inline-flex items-center rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
+                        Palier {m.palierJuridique}
+                      </span>
+                    )}
+                  </span>
                   <span className="nombre shrink-0 font-semibold text-ink">
                     {fmtMd(m.montantAnneePleine, { signe: true })}
                   </span>
@@ -152,10 +171,21 @@ export function FicheCandidat({
 
         {(candidat.leviers.investissementHorsApu ||
           candidat.leviers.leviersMonetairesInterets ||
-          candidat.leviers.achatsTitresDetteMd) && (
+          candidat.leviers.achatsTitresDetteMd ||
+          transfertsInternes.length > 0) && (
           <div className="mt-4 rounded-lg border border-line bg-surface-alt p-3 text-xs">
-            <h3 className="font-bold text-ink">Leviers hors budget direct et opérations financières</h3>
+            <h3 className="font-bold text-ink">
+              Leviers hors budget direct, opérations financières et transferts internes (SEC 2010)
+            </h3>
             <ul className="mt-1 space-y-1 text-ink-soft">
+              {transfertsInternes.map((t) => (
+                <li key={t.id}>
+                  • {t.libelle} :{' '}
+                  <strong className="nombre text-ink">0 Md€ en solde APU consolidé</strong>{' '}
+                  (réallocation interne {t.perimetreInterne ?? 'entre administrations publiques'} :{' '}
+                  {fmtMd(t.montantAnneePleine, { signe: true })}/an, neutre au sens de Maastricht dans tous les scénarios).
+                </li>
+              ))}
               {candidat.leviers.investissementHorsApu && (
                 <li>
                   • {candidat.leviers.investissementHorsApu.description} :{' '}
@@ -169,13 +199,14 @@ export function FicheCandidat({
                   • {candidat.leviers.leviersMonetairesInterets.description} : jusqu’à{' '}
                   <strong className="nombre text-ink">
                     {fmtMd(candidat.leviers.leviersMonetairesInterets.montantMaxAnneePleine)}/an
-                  </strong>
+                  </strong>{' '}
+                  (plafond initial, amorti avec le stock BCE).
                 </li>
               )}
               {candidat.leviers.achatsTitresDetteMd &&
                 Object.entries(candidat.leviers.achatsTitresDetteMd).map(([an, md]) => (
                   <li key={an}>
-                    • Acquisition de titres publics en {an} (inscrite en dette, hors déficit) :{' '}
+                    • Acquisition de titres publics en {an} (inscrite en dette hors déficit SEC 2010, portée en intérêts au taux OAT de marché) :{' '}
                     <strong className="nombre text-ink">{fmtMd(md, { signe: true })}</strong>
                   </li>
                 ))}

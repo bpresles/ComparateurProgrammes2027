@@ -23,10 +23,13 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       id: 'gluck-inv-pub',
       libelle: 'Plan transition écologique (volet national : rénovation, rail, renouvelables)',
       categorie: 'inv_public',
+      palierJuridique: 'A',
+      partAjoutCapaciteProductive: 0.40,
       montantAnneePleine: 25.0,
       profil: [0.35, 0.70, 0.90, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['GLUCK_PLAN_ECO', 'GLUCK_PROG'],
+      refs: ['GLUCK_PLAN_ECO', 'GLUCK_PROG', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
+      note: '40 % d’ajout net de capacité productive (rail, réseaux, industrie) et 60 % de substitution d’actifs (rénovation thermique, remplacement EnR) selon Pisani-Ferry & Mahfouz (2023) / DG Trésor (2025).',
     },
     {
       id: 'gluck-retraites',
@@ -117,9 +120,11 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
     investissementHorsApu: {
       montantAnneePleine: 15.0,
       profil: [0, 0.25, 0.50, 0.75, 0.90, 1, 1, 1, 1],
-      estInstitutionnelUE: true,
-      description: 'Mutualisation européenne / BEI (part UE du plan 200 Md€ / 5 ans)',
-      refs: ['GLUCK_PLAN_ECO'],
+      palierJuridique: 'C',
+      typeEnveloppe: 'co_financement_ue',
+      partAjoutCapaciteProductive: 0.50,
+      description: 'Mutualisation européenne / BEI — Palier C (35 % en médian, 100 % en Rupture/100 % ; 50 % ajout capacitaire net)',
+      refs: ['GLUCK_PLAN_ECO', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
     },
     coutsEvitesBudgetaires: {
       montantAnneePleine: 1.5,
@@ -140,6 +145,7 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
     },
     regulationPrixEnergie: {
       profilImpactInflationPts: [-0.2, -0.2, -0.05, 0, 0, 0, 0, 0, 0],
+      palierJuridique: 'C',
     },
     emploisPublicsDelta: {
       postesMillions: 0.04,

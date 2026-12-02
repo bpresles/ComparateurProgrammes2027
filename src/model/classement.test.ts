@@ -33,7 +33,7 @@ describe('Classement des programmes économiques', () => {
   })
 
   it('respecte le sens de tri exact de chaque critère (plus haut pour global/croissance, plus bas pour chômage/déficit/dette)', () => {
-    for (const sc of ['median', '100'] as const) {
+    for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
       for (const horizon of HORIZONS_CLASSEMENT) {
         for (const crit of CRITERES_CLASSEMENT) {
@@ -53,7 +53,7 @@ describe('Classement des programmes économiques', () => {
   })
 
   it('calcule un indice Global objectif (moyenne à parts égales des 4 sous-scores sur repères fixes, sans 0 ni 100 artificiel)', () => {
-    for (const sc of ['median', '100'] as const) {
+    for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
       for (const horizon of HORIZONS_CLASSEMENT) {
         const res = calculerClassement(cmp, 'global', horizon.id)
@@ -89,7 +89,7 @@ describe('Classement des programmes économiques', () => {
   })
 
   it('classe les 6 candidats par domaine thématique et sur la moyenne globale des 10 domaines (modes fond et forme)', () => {
-    for (const sc of ['median', '100'] as const) {
+    for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
 
       for (const mode of ['fond', 'forme'] as const) {

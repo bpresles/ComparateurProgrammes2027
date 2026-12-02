@@ -165,14 +165,27 @@ function evaluerDimensionNonMacro(
   mesures: readonly MesureThematique[],
   scenario: ScenarioExecution,
 ): SousNoteDimensionFond {
-  const aUneMesureDocumentee = mesures.some(
+  const mesuresDimension = mesures.filter((m) => dim.axeIds.includes(m.axeId))
+  const aUneMesureActive = mesures.some(
     (m) =>
       m.niveauPrecision !== 'non-precise' &&
+      m.natureAbsence !== 'inaction-assumee' &&
       (dim.axeIds.includes(m.axeId) ||
         (m.impactsFond?.some((imp) => imp.dimensionId === dim.id) ?? false)),
   )
 
-  const penaliteInactionAppliquee = dim.critiqueSiInaction && !aUneMesureDocumentee
+  // Étanchéité Fond vs Forme :
+  // - Inaction / statu quo assumé (natureAbsence === 'inaction-assumee') -> pénalité −10 % (socle 40 %) ;
+  // - Livret thématique ou chiffrage non encore publié (natureAbsence === 'non-publie' / par défaut) ->
+  //   neutre sur le fond (socle conservé à 50 %), sanctionné uniquement dans la Qualité formelle (F1 / F2).
+  const inactionAssumee =
+    !aUneMesureActive && mesuresDimension.some((m) => m.natureAbsence === 'inaction-assumee')
+  const penaliteInactionAppliquee = dim.critiqueSiInaction && inactionAssumee
+  const statutCouverture: SousNoteDimensionFond['statutCouverture'] = aUneMesureActive
+    ? 'documente'
+    : penaliteInactionAppliquee
+      ? 'inaction-assumee'
+      : 'non-publie'
   const socle = penaliteInactionAppliquee
     ? SOCLE_TENDANCIEL - PENALITE_INACTION
     : SOCLE_TENDANCIEL
@@ -219,6 +232,7 @@ function evaluerDimensionNonMacro(
     max: dim.poids,
     estMacro: false,
     penaliteInactionAppliquee,
+    statutCouverture,
     impactsAppliques,
     precedentsIds: Array.from(precedentsSet),
     ancrageEmpirique: dim.ancrageEmpirique,
@@ -275,6 +289,7 @@ export function evaluerFondSurMesures(
         max: dim.poids,
         estMacro: true,
         penaliteInactionAppliquee: false,
+        statutCouverture: 'documente',
         detailMacro: macro.detailMacro,
         impactsAppliques,
         precedentsIds: Array.from(precedentsDim),

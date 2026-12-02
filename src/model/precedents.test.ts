@@ -51,7 +51,7 @@ describe('Validation historique et théorique — 11 précédents (H1–H11)', (
     expect(simule.points[6].deficitPct).toBeLessThan(baseline[6].deficitPct)
   })
 
-  it('H5 : Austérité Zone euro (2011–2013) & seuil critique Giraud — multiplicateur plus fort en bas de cycle et hausse initiale D/Y', () => {
+  it('H5 : Austérité Zone euro (2011–2013) & seuil critique Eyraud & Weber — multiplicateur plus fort en bas de cycle et hausse initiale D/Y', () => {
     const { basDeCycle, hautDeCycle } = rejouerH5AusteriteCycle()
     const perteBas = basDeCycle.simule.points[1].croissanceReelle - basDeCycle.baseline[1].croissanceReelle
     const perteHaut = hautDeCycle.simule.points[1].croissanceReelle - hautDeCycle.baseline[1].croissanceReelle

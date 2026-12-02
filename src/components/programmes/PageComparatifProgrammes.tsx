@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react'
 import { CANDIDATS, CANDIDATS_ECHIQUIER } from '../../data/candidats'
+import { SCENARIOS_META } from '../../data/parametresModele'
 import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
 import {
   CATEGORIES_PROGRAMMES,
@@ -620,10 +621,13 @@ export function PageComparatifProgrammes({
                   {lignesFiltrees.length > 1 ? 's' : ''} sur 15
                 </p>
               </div>
-              <div className="mt-2 text-[11px] text-ink-soft">
+              <div
+                className="mt-2 text-[11px] text-ink-soft"
+                title={SCENARIOS_META[comparaison.scenario].legende}
+              >
                 Scénario actif :{' '}
                 <strong className="text-ink">
-                  {comparaison.scenario === 'median' ? 'Médian' : '100 %'}
+                  {SCENARIOS_META[comparaison.scenario].labelCourt}
                 </strong>
               </div>
             </div>
@@ -725,13 +729,13 @@ export function PageComparatifProgrammes({
           <div className="space-y-2">
             <p>
               <strong className="text-ink">
-                Dissociation entre Impact sur le fond (/100) et Qualité formelle (/100) :
+                Dissociation étanche entre Impact sur le fond (/100) et Qualité formelle (/100) :
               </strong>{' '}
-              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % (ramené à 40 % par une légère pénalité d’inaction de −10 % si aucun axe critique n’est documenté) ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. L’indicateur secondaire (<strong className="text-ink">Qualité formelle</strong>) mesure séparément la précision des 15 axes (40 pts), le chiffrage (30 pts) et la faisabilité juridique et matérielle (30 pts).
+              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle</strong> (F1 : précision sur 40 pts, F2 : chiffrage sur 30 pts, F3 : faisabilité sur 30 pts).
             </p>
             <p>
               <strong className="text-ink">Neutralité, précédents et controverses :</strong>{' '}
-              les impacts positifs ou négatifs sont calibrés sur des études empiriques et ~39 précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement « Non précisé à ce stade » obtient 40/100 sur le fond (tendance + inaction) et 0/100 sur la qualité formelle.
+              les impacts positifs ou négatifs sont calibrés sur des études empiriques et 39 précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement non encore publié obtient 50/100 sur le fond (neutre) et 0/100 sur la qualité formelle, tandis qu’un statu quo assumé sur des dimensions critiques obtient 40/100 sur le fond.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button

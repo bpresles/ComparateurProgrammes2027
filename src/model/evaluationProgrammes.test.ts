@@ -41,6 +41,8 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
           }
           if (m.niveauPrecision === 'non-precise') {
             expect(m.titre).toBe('Non précisé à ce stade')
+            expect(m.natureAbsence).toBeDefined()
+            expect(['non-publie', 'inaction-assumee']).toContain(m.natureAbsence!)
             expect(m.niveauChiffrage).toBe('non-chiffre')
             expect(m.vecteurJuridique).toBe('non-applicable')
             expect(m.capaciteExecution).toBe('non-applicable')
@@ -73,7 +75,7 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
   })
 
   it('calcule deux évaluations complètes sur 100 (Impact sur le fond et Qualité formelle) strictement comprises entre 0 et 100', () => {
-    for (const sc of ['median', '100'] as const) {
+    for (const sc of ['median', 'rupture', '100'] as const) {
       const comparaison = calculerComparaison(sc)
 
       for (const cat of CATEGORIES_PROGRAMMES) {
@@ -124,14 +126,17 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
 
   it('évalue la qualité formelle avec l’hypothèse « programme à 100 % » quel que soit le scénario actif, sans changer l’impact sur le fond', () => {
     const cmpMedian = calculerComparaison('median')
+    const cmpRupture = calculerComparaison('rupture')
     const cmp100 = calculerComparaison('100')
     let fondDiffere = false
 
     for (const cat of CATEGORIES_PROGRAMMES) {
       for (const cand of CANDIDATS) {
         const evMed = calculerEvaluationCategorie(cat.id, cand.id, cmpMedian)
+        const evRup = calculerEvaluationCategorie(cat.id, cand.id, cmpRupture)
         const ev100 = calculerEvaluationCategorie(cat.id, cand.id, cmp100)
         expect(evMed.evaluationFormelle.sommeExacte).toBe(ev100.evaluationFormelle.sommeExacte)
+        expect(evRup.evaluationFormelle.sommeExacte).toBe(ev100.evaluationFormelle.sommeExacte)
         expect(evMed.evaluationFormelle.piliers.map((p) => p.score)).toEqual(
           ev100.evaluationFormelle.piliers.map((p) => p.score),
         )

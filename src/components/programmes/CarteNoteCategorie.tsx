@@ -169,7 +169,7 @@ export function CarteNoteCategorie({
           {nbInactions > 0 && (
             <span
               className="inline-flex items-center gap-0.5 rounded-full bg-attention-soft px-1.5 py-0.5 text-[10px] font-semibold text-attention"
-              title="Pénalité légère d’inaction appliquée aux dimensions critiques sans aucun axe documenté"
+              title="Pénalité d’inaction (−10 %) appliquée aux dimensions critiques où un statu quo est assumé"
             >
               <AlertTriangle aria-hidden="true" className="h-2.5 w-2.5" />
               <span>{nbInactions} inaction</span>
@@ -236,7 +236,12 @@ export function CarteNoteCategorie({
                   {dim.penaliteInactionAppliquee && (
                     <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-attention-soft px-2 py-0.5 text-[10px] font-semibold text-attention">
                       <AlertTriangle aria-hidden="true" className="h-3 w-3 shrink-0" />
-                      <span>Légère pénalité d’inaction (−10 %) : aucun axe documenté</span>
+                      <span>Pénalité d’inaction (−10 %) : statu quo assumé</span>
+                    </div>
+                  )}
+                  {!dim.penaliteInactionAppliquee && dim.statutCouverture === 'non-publie' && (
+                    <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-neutre-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+                      <span>Volet non encore publié — neutre sur le fond (50 %), sanctionné en Qualité formelle</span>
                     </div>
                   )}
 

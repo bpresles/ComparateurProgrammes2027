@@ -45,7 +45,7 @@ export const PRECEDENTS_HISTORIQUES: readonly PrecedentHistorique[] = [
     choc: 'Coupes rapides dans des dépenses à fort effet d’entraînement (investissement et consommation publics) alors que l’économie est en bas de cycle.',
     mecanisme: 'Effet récessif amplifié en bas de cycle : le recul de l’activité fait initialement monter le ratio dette/PIB par effet dénominateur.',
     enseignement: 'Couper l’investissement public en période fragile peut aggraver temporairement le poids de la dette dans le PIB.',
-    refs: ['BLANCHARD_LEIGH_2013', 'GIRAUD_2026'],
+    refs: ['EYRAUD_WEBER_2013', 'BLANCHARD_LEIGH_2013', 'DELONG_SUMMERS_2012'],
   },
   {
     id: 'H6',

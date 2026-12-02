@@ -28,6 +28,13 @@ export const SCORE_JURIDIQUE: Record<ScenarioExecution, Record<VecteurJuridique,
     'accord-ue-ou-traite': 0.3,
     'non-applicable': 0.0,
   },
+  rupture: {
+    'loi-ordinaire-decret': 1.0,
+    'accord-social-ou-lo': 0.7,
+    'revision-constitution': 0.4,
+    'accord-ue-ou-traite': 0.85,
+    'non-applicable': 0.0,
+  },
   '100': {
     'loi-ordinaire-decret': 1.0,
     'accord-social-ou-lo': 0.85,
@@ -39,6 +46,12 @@ export const SCORE_JURIDIQUE: Record<ScenarioExecution, Record<VecteurJuridique,
 
 export const SCORE_CAPACITE: Record<ScenarioExecution, Record<CapaciteExecution, number>> = {
   median: {
+    directe: 1.0,
+    'tensions-capacite': 0.65,
+    'contrainte-majeure': 0.35,
+    'non-applicable': 0.0,
+  },
+  rupture: {
     directe: 1.0,
     'tensions-capacite': 0.65,
     'contrainte-majeure': 0.35,
@@ -102,11 +115,12 @@ export function calculerRatiosMesures(
 
 /**
  * Pondération de réalisation sur le fond selon le scénario :
- * - En scénario « 100 % », les effets positifs sont évalués à plein régime (1,0).
- * - En scénario « médian », un effet positif dépendant d'un accord UE/traité ou d'une
- *   contrainte majeure (ex. emprunt commun 15 Md€, fonds 500 Md€, doublement médecins) est
- *   pondéré à la baisse (facteur ∈ [0,56 ; 1,0]).
- * - Les amplitudes négatives (effets pervers documentés) restent à 1,0 dans les deux scénarios.
+ * - En « Programme à 100 % », les effets positifs sont évalués à plein régime (1,0).
+ * - En « Rupture / Révision des traités », les verrous juridiques européens/monétaires sont levés
+ *   (accord-ue-ou-traite relevé), mais les contraintes capacitaires et domestiques restent identiques au médian.
+ * - En « Scénario médian », un effet positif dépendant d'un accord UE/traité ou d'une contrainte majeure
+ *   est pondéré à la baisse (facteur ∈ [0,56 ; 1,0]).
+ * - Les amplitudes négatives (effets pervers documentés) restent à 1,0 dans les trois scénarios.
  */
 export function coefficientRealisationFond(
   mesure: MesureThematique,
@@ -114,7 +128,7 @@ export function coefficientRealisationFond(
   scenario: ScenarioExecution,
 ): number {
   if (amplitude <= 0 || scenario === '100') return 1.0
-  const j = SCORE_JURIDIQUE.median[mesure.vecteurJuridique]
-  const k = SCORE_CAPACITE.median[mesure.capaciteExecution]
+  const j = SCORE_JURIDIQUE[scenario][mesure.vecteurJuridique]
+  const k = SCORE_CAPACITE[scenario][mesure.capaciteExecution]
   return 0.35 + 0.65 * (0.6 * j + 0.4 * k)
 }

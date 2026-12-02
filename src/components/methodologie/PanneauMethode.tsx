@@ -75,34 +75,64 @@ export function PanneauMethode({
         <section className="mt-5 space-y-3 text-sm leading-relaxed text-ink">
           <h3 className="text-base font-bold">Comment fonctionne ce comparateur ?</h3>
           <p>
-            <strong>1. Un point de départ commun fin novembre 2026 (récession technique) :</strong> toutes les courbes partent des comptes nationaux détaillés de l’Insee du 27 novembre 2026 (T3 révisé à −0,2 %, acquis 2026 à +0,1 %, chômage 8,2 %, épargne record 17,9 %), des prévisions d’automne de la Commission européenne et du PLF 2027 (recettes publiques 52,2 % du PIB, dépenses 57,6 %, déficit 5,4 % et dette 119,8 %). Sans réforme, la sortie de récession reste très graduelle (+0,4 % en 2027, +0,7 % en 2028 puis autour de 1,1 % à moyen terme), portant la dette tendancielle vers 139,7 % en 2035.
+            <strong>1. Un point de départ commun fin novembre 2026 (récession technique) :</strong> toutes les courbes partent des comptes nationaux détaillés de l’Insee du 27 novembre 2026 (T3 révisé à −0,2 %, acquis 2026 à +0,1 %, chômage BIT à 8,2 %, épargne record à 17,9 %) et des prévisions d’automne de la Commission européenne du 17 novembre 2026 (recettes publiques 52,2 % du PIB, dépenses 57,7 %, déficit 5,5 % et dette 119,2 % en 2026 ; croissance +0,6 % en 2027 et +1,4 % en 2028 ; déficit 5,4 % puis 5,7 %). Sans réforme, la structure 2028 est prolongée à politique inchangée, portant la dette tendancielle à 140,3 % du PIB en 2035.
           </p>
           <p>
-            <strong>2. « Scénario médian » contre « Programme à 100 % » :</strong> le scénario « Programme à 100 % » applique intégralement toutes les mesures budgétaires, réformes et leviers annoncés. Le « Scénario médian », sélectionné par défaut, applique les mêmes règles réalistes à tous les candidats : les hausses de dépenses votées et les baisses d’impôts coûtent 100 %, tandis que les économies administratives, les hausses d’impôts sur assiettes mobiles et les leviers dépendant d’un accord européen, monétaire ou constitutionnel sont pondérés selon les taux empiriques (Cour des comptes, HCFP, précédents européens ; pour les leviers monétaires : gel BCE 50 %, primaire 60 %, circuit du Trésor et CADES à 100 %, conformément au simulateur de référence).
+            <strong>2. Neutralité comptable stricte de la CADES (périmètre APU consolidé / SEC 2010) :</strong> la CRDS et la fraction de CSG affectées à la CADES (~19 Md€/an) figurent déjà dans les 52,2 % de recettes publiques de la trajectoire de base. Leur réaffectation vers la Sécurité sociale constitue un transfert interne entre administrations publiques : elle améliore le solde comptable propre à la branche Retraites / Sécurité sociale, mais son impact sur le solde public consolidé (APU) et la dette Maastricht vaut strictement <strong>0 Md€ dans les trois scénarios</strong> (y compris « Rupture / Révision des traités » et « Programme à 100 % »).
+          </p>
+          <div className="space-y-2 rounded-xl border border-line bg-surface-alt/60 p-3.5 text-xs sm:text-sm">
+            <p className="font-bold text-ink">
+              3. Grille juridique à 4 paliers et architecture à 3 scénarios (strictement symétriques pour les 6 candidats)
+            </p>
+            <ul className="list-disc space-y-1 pl-5 text-ink-soft">
+              <li>
+                <strong className="text-ink">Palier A (droit national interne — loi ordinaire / PLF) :</strong> dépenses votées et baisses d’impôts à 100 % ; économies administratives et recettes sur assiettes mobiles pondérées empiriquement (Cour des comptes, HCFP, SSB Norvège, Kleven 2020).
+              </li>
+              <li>
+                <strong className="text-ink">Palier B (droit UE existant, institution indépendante ou règles prudentielles) :</strong> forte décote en scénario médian reflétant l’absence de contrôle direct du gouvernement (20 % pour un fléchage incitatif d’épargne compatible art. 63 TFUE et Bâle III ; 15 % pour un soutien BCE sur le marché secondaire hors crise systémique).
+              </li>
+              <li>
+                <strong className="text-ink">Palier C (négociation européenne à majorité qualifiée / cofinancement UE) :</strong> pondération modérée documentée de 35 % en scénario médian (fonds mutualisés type BEI / NextGenerationEU 2, régulation électrique négociée).
+              </li>
+              <li>
+                <strong className="text-ink">Palier D (unanimité des 27 ou rupture unilatérale avec le droit UE) :</strong> achat primaire BCE (art. 123 TFUE), gel unilatéral du stock BCE, planchers obligatoires de bons du Trésor (art. 63 TFUE), coupe unilatérale de la contribution au budget UE, primauté nationale unilatérale sur le droit UE et sortie unilatérale du marché européen de l’électricité — <strong>strictement 0 % en Scénario médian</strong>.
+              </li>
+            </ul>
+            <ul className="list-disc space-y-1 border-t border-line/70 pt-2 pl-5 text-ink-soft">
+              <li>
+                <strong className="text-ink">Scénario médian (par défaut) :</strong> <em>À traités européens constants, réalisme économique et hors transfert interne CADES</em> — Palier A pondéré empiriquement, Palier B à 15–20 %, Palier C à 35 %, Palier D à 0 % strict, taux d’emprunt réaliste sur les enveloppes de prêts publics (60 % pour un pôle public bancaire national, calibré entre les prêts NGEU / Funcas et la capacité d’origination CDC/Bpifrance).
+              </li>
+              <li>
+                <strong className="text-ink">Rupture / Révision des traités :</strong> <em>Leviers européens et monétaires débloqués, réalisme économique et comptable maintenu</em> — isole l’effet du déblocage des Paliers B, C et D (avec amortissement naturel du stock BCE PSPP/PEPP de 597 Md€ fin oct. 2026 au rythme observé de ~60 Md€/an), tout en maintenant intégralement le réalisme économique sur le Palier A, le taux d’emprunt réaliste (60 %), les spreads de marché sur la part de dette financée sur les marchés privés (60 % si planchers domestiques activés, la détention non-résidente atteignant ~53 % selon la Banque de France) et la neutralité CADES (0 %).
+              </li>
+              <li>
+                <strong className="text-ink">Programme à 100 % :</strong> <em>Exécution intégrale des mesures annoncées, hors double compte comptable CADES</em> — exécution à 100 % sur tous les paliers sans décote comportementale, tout en maintenant l’identité comptable CADES = 0 % consolidé et l’amortissement naturel du stock BCE entre 2027 et 2035.
+              </li>
+            </ul>
+          </div>
+          <p>
+            <strong>4. Mécanismes macroéconomiques, investissement productif et primes de risque (spreads OAT) :</strong> en récession et sous-emploi, le multiplicateur budgétaire dépend du cycle et peut franchir le seuil critique <span className="nombre">k_crit = 1 / (τ + d)</span> établi par la littérature institutionnelle (<strong>Eyraud &amp; Weber, FMI 2013</strong> ; <strong>Blanchard &amp; Leigh, AER/FMI 2013</strong> ; <strong>DeLong &amp; Summers, 2012</strong>), provoquant une hausse initiale du ratio dette/PIB lors de coupes rapides. Pour les plans d’investissement des 6 programmes, la frontière issue de <strong>Pisani-Ferry &amp; Mahfouz (2023)</strong> et de la <strong>DG Trésor (2025)</strong> s’applique uniformément : rendement durable de 2 %/an net uniquement sur l’ajout net de capacité productive (40–50 % pour les plans mixtes transition/filières/EPR2, 65 % sur la FBCF civile coupée) et rendement net nul sur la pure substitution d’actifs (rénovation thermique, renouvellement de parc). Le contenu en importations plus élevé de la FBCF (<strong>32,3 % Insee</strong> contre 22–24,6 % sur la demande finale totale) est pris en compte via une IRF dédiée sur les investissements intensifs en équipements et un seuil de fuite commerciale sur surchauffe d’investissement (&gt; 1,2 % PIB, rétention 68 %) — approximation agrégée assumée en l’absence de modèle entrées-sorties désagrégé branche par branche. Enfin, la charge d’intérêts évolue dynamiquement au taux marginal OAT sur tout écart de dette (y compris les rachats de titres financiers hors déficit SEC 2010 comme Engie, ~48 Md€ en 2028) et les spreads souverains réagissent de manière symétrique (élasticités <strong>Laubach 2009</strong> et <strong>Borgy et al. 2011</strong> : 2,5 bps/pt de dette portés à 4,0 bps au-delà de 130 %, 18 bps/pt de déficit) entre un choc de déficit primaire non financé (calibré sur l’épisode britannique de 2022) et un bras de fer juridique non résolu avec la BCE ou les traités UE (jusqu’à +35 bps en scénario médian).
           </p>
           <p>
-            <strong>3. Comment les indicateurs réagissent entre eux :</strong> l’effet d’une relance comme d’une cure d’économies dépend de la conjoncture de départ : en situation de récession et de sous-emploi, des coupes rapides de dépenses pèsent plus fortement sur l’activité, l’emploi et les rentrées fiscales, ce qui peut faire temporairement monter la dette rapportée au PIB avant un éventuel redressement. Les investissements productifs (montant en charge progressivement, jusqu’à 10 ans pour les plans sectoriels lourds) soutiennent l’activité et accumulent un capital durable qui rapporte 2 % de PIB par an net de dépréciation ; symétriquement, réduire l’investissement public pèse sur le potentiel de croissance futur. Chaque euro de PIB supplémentaire génère 35 centimes de recettes publiques. Les baisses d’impôts sur les entreprises ou le capital produisent des effets d’offre plus progressifs et modérés, calibrés sur les évaluations ex post françaises et internationales, tandis que les réformes des retraites, du travail et des filières modifient la trajectoire du chômage BIT.
-          </p>
-          <p>
-            <strong>4. Limites d’une simulation sur 10 ans :</strong> cet outil ne prédit pas les chocs internationaux imprévus (crises énergétiques, géopolitiques ou décisions monétaires mondiales). Il compare les ordres de grandeur dans un même cadre comptable exact : chaque année, le déficit affiché correspond strictement à l’écart entre dépenses totales et recettes publiques, qui s’ajoute (avec les éventuels rachats d’actions publiques hors déficit, comme Engie en 2028) au stock de dette.
+            <strong>5. Limites d’une simulation sur 10 ans :</strong> cet outil ne prédit pas les chocs internationaux imprévus (crises énergétiques, géopolitiques ou décisions monétaires mondiales). Il compare les ordres de grandeur dans un même cadre comptable exact : chaque année, le déficit consolidé affiché correspond strictement à l’écart entre dépenses totales et recettes publiques, qui s’ajoute (avec les éventuels rachats d’actions publiques hors déficit) au stock de dette Maastricht.
           </p>
         </section>
 
         <section className="mt-7 border-t border-line pt-5">
           <h3 className="text-base font-bold text-ink">
-            Évaluation des 10 secteurs : Impact sur le fond vs Qualité formelle
+            Évaluation des 10 secteurs : étanchéité entre Impact sur le fond et Qualité formelle
           </h3>
           <div className="mt-2 space-y-2 text-xs leading-relaxed text-ink-soft sm:text-sm">
             <p>
               <strong>1. Deux indicateurs dissociés sur 100 :</strong> chaque programme est noté sur{' '}
               <strong>l’Impact sur le fond (/100)</strong> (indicateur principal par défaut) et sur la{' '}
-              <strong>Qualité formelle (/100)</strong> (indicateur secondaire toujours visible : précision F1 sur 40 pts, chiffrage F2 sur 30 pts et faisabilité F3 sur 30 pts).
+              <strong>Qualité formelle (/100)</strong> (indicateur secondaire toujours visible : précision F1 sur 40 pts, chiffrage F2 sur 30 pts et faisabilité F3 sur 30 pts, toujours évaluée à programme 100 %).
             </p>
             <p>
-              <strong>2. Cohérence macroéconomique et socle tendanciel :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035. Pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>, ramené à <strong>40 %</strong> par une légère pénalité d’inaction (−10 %) lorsqu’aucun axe rattaché n’est documenté, puis ajusté via une saturation douce bornée strictement dans (0, max).
+              <strong>2. Cohérence macroéconomique, socle tendanciel et pénalité d’inaction :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035. Pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>. Afin de garantir une étanchéité complète entre fond et forme : un <strong>livret thématique ou chiffrage non encore publié</strong> reste strictement neutre sur le fond (socle conservé à <strong>50 %</strong>) et n’est sanctionné que dans la <strong>Qualité formelle (F1 / F2)</strong> ; seule une <strong>inaction ou un statu quo assumé</strong> face à un problème structurel documenté déclenche la pénalité de −10 % (socle ramené à <strong>40 %</strong>) sur l’Impact sur le fond.
             </p>
             <p>
-              <strong>3. Réalisation et controverses académiques :</strong> en scénario médian, les effets positifs sont pondérés par la faisabilité juridique et capacitaire tandis que les effets négatifs ou d’inertie conservent leur plein poids. Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
+              <strong>3. Réalisation et controverses académiques :</strong> en scénario médian, les effets positifs sont pondérés par la faisabilité juridique et capacitaire tandis que les effets négatifs ou d’inertie conservent leur plein poids ; en scénario « Rupture / Révision des traités », les verrous juridiques européens sont levés tout en maintenant les contraintes capacitaires. Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
             </p>
           </div>
         </section>

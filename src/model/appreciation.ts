@@ -109,8 +109,8 @@ function extrairePoints(
       if (dim.penaliteInactionAppliquee) {
         negatifs.push({
           p: {
-            titre: `Aucune mesure documentée sur « ${dim.libelle} »`,
-            detail: 'Une légère pénalité d’inaction s’applique à cette dimension.',
+            titre: `Statu quo assumé sur « ${dim.libelle} »`,
+            detail: 'Une pénalité d’inaction (−10 %) s’applique face à un problème structurel non traité par choix programmatique.',
           },
           poids: 0.5,
         })

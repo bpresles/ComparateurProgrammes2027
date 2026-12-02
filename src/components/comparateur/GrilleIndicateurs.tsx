@@ -1,5 +1,7 @@
+import { Info } from 'lucide-react'
 import { ANNEES } from '../../data/baseline'
 import { TOUTES_SERIES } from '../../data/candidats'
+import { SCENARIOS_META } from '../../data/parametresModele'
 import type { ComparaisonComplete } from '../../model/comparateur'
 import type { IndicateurCle, SerieId } from '../../model/types'
 import type { SerieGraphique } from '../charts/CourbesComparees'
@@ -70,9 +72,26 @@ export function GrilleIndicateurs({
   onSurvolAnnee,
 }: Props) {
   const metasActives = TOUTES_SERIES.filter((m) => seriesActives.includes(m.id))
+  const metaScenario = SCENARIOS_META[comparaison.scenario]
 
   return (
-    <section aria-label="Trajectoires des six indicateurs économiques de 2026 à 2035">
+    <section aria-label="Trajectoires des six indicateurs économiques de 2026 à 2035" className="space-y-3">
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs shadow-2xs sm:text-sm"
+        title={metaScenario.infobulle}
+      >
+        <div className="flex items-center gap-2 text-ink">
+          <Info aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
+          <span>
+            <strong className="font-bold text-brand">{metaScenario.label} :</strong>{' '}
+            <span className="text-ink-soft">{metaScenario.legende}.</span>
+          </span>
+        </div>
+        <span className="text-[11px] font-medium text-ink-soft">
+          Périmètre APU consolidé (SEC 2010) · CADES = 0 Md€ consolidé
+        </span>
+      </div>
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
         {INDICATEURS.map((ind) => {
           const series: SerieGraphique[] = metasActives.map((meta) => ({

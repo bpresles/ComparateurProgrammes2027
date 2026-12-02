@@ -17,44 +17,65 @@ function correlationSpearman(rangsA: readonly number[], rangsB: readonly number[
 }
 
 describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () => {
-  it('1. Neutralité du socle (40/100 fond vs < 35 négatif et > 55 positif) et levée de pénalité d’inaction', () => {
+  it('1. Étanchéité Fond vs Forme : livret non publié neutre (50/100 fond, 0 forme) vs inaction assumée (40/100 fond)', () => {
     const categoriesNonMacro = CATEGORIES_PROGRAMMES.filter((c) => !c.estMacro)
     expect(categoriesNonMacro).toHaveLength(6)
 
     for (const cat of categoriesNonMacro) {
-      const mesuresVides: MesureThematique[] = cat.axes.map((axe) => ({
+      const mesuresNonPubliees: MesureThematique[] = cat.axes.map((axe) => ({
         axeId: axe.id,
         titre: 'Non précisé à ce stade',
-        resume: 'Aucune mesure documentée.',
+        resume: 'Livret thématique non encore publié.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
         refs: ['GLUCK_PROG'],
       }))
+      const mesuresInactionAssumee: MesureThematique[] = mesuresNonPubliees.map((m) => ({
+        ...m,
+        resume: 'Statu quo assumé face à un problème structurel documenté.',
+        natureAbsence: 'inaction-assumee',
+      }))
 
-      for (const sc of ['median', '100'] as const) {
-        const fondVide = evaluerFondSurMesures(cat.id, mesuresVides, sc)
-        const { evaluationFormelle: formeVide } = calculerEvaluationFormelleMesures(mesuresVides, sc)
+      for (const sc of ['median', 'rupture', '100'] as const) {
+        const fondNonPublie = evaluerFondSurMesures(cat.id, mesuresNonPubliees, sc)
+        const { evaluationFormelle: formeNonPublie } = calculerEvaluationFormelleMesures(
+          mesuresNonPubliees,
+          sc,
+        )
+        // Livret non publié : 0 en Qualité formelle (F1/F2), mais strictement neutre à 50/100 sur le fond
+        expect(formeNonPublie.sommeExacte).toBe(0)
+        expect(formeNonPublie.noteFinale).toBe(0)
+        expect(fondNonPublie.sommeExacte).toBeCloseTo(50, 8)
+        expect(fondNonPublie.noteFinale).toBe(50)
+        for (const dim of fondNonPublie.dimensions) {
+          expect(dim.penaliteInactionAppliquee).toBe(false)
+          expect(dim.statutCouverture).toBe('non-publie')
+          expect(dim.score).toBeCloseTo(dim.max * 0.5, 8)
+        }
 
-        expect(formeVide.sommeExacte).toBe(0)
-        expect(formeVide.noteFinale).toBe(0)
-        expect(fondVide.sommeExacte).toBeCloseTo(40, 8)
-        expect(fondVide.noteFinale).toBe(40)
-        for (const dim of fondVide.dimensions) {
+        // Inaction / statu quo assumé : pénalité de −10 % -> 40/100 sur le fond
+        const fondInaction = evaluerFondSurMesures(cat.id, mesuresInactionAssumee, sc)
+        expect(fondInaction.sommeExacte).toBeCloseTo(40, 8)
+        expect(fondInaction.noteFinale).toBe(40)
+        for (const dim of fondInaction.dimensions) {
           expect(dim.penaliteInactionAppliquee).toBe(true)
+          expect(dim.statutCouverture).toBe('inaction-assumee')
           expect(dim.score).toBeCloseTo(dim.max * 0.4, 8)
         }
       }
 
-      // L'ajout d'une mesure neutre (amplitude 0) sur D1 lève la pénalité d'inaction sur D1 -> 50 %
+      // L'ajout d'une mesure neutre (amplitude 0) sur D1 lève la pénalité d'inaction assumée sur D1 -> 50 %
       const dim1 = cat.dimensionsFond[0]
-      const mesuresAvecD1: MesureThematique[] = mesuresVides.map((m) =>
+      const mesuresAvecD1: MesureThematique[] = mesuresInactionAssumee.map((m) =>
         m.axeId === dim1.axeIds[0]
           ? {
               ...m,
               titre: 'Orientation neutre documentée',
               niveauPrecision: 'orientation',
+              natureAbsence: undefined,
               vecteurJuridique: 'loi-ordinaire-decret',
               capaciteExecution: 'directe',
               impactsFond: [
@@ -189,8 +210,10 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     }))
 
     const fMedSynth = evaluerFondSurMesures(cat.id, mesuresContraintes, 'median')
+    const fRupSynth = evaluerFondSurMesures(cat.id, mesuresContraintes, 'rupture')
     const f100Synth = evaluerFondSurMesures(cat.id, mesuresContraintes, '100')
-    expect(f100Synth.dimensions[0].score).toBeGreaterThan(fMedSynth.dimensions[0].score)
+    expect(fRupSynth.dimensions[0].score).toBeGreaterThan(fMedSynth.dimensions[0].score)
+    expect(f100Synth.dimensions[0].score).toBeGreaterThan(fRupSynth.dimensions[0].score)
 
     for (const c of CATEGORIES_PROGRAMMES) {
       if (c.estMacro) continue
@@ -291,10 +314,13 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
       expect(rho).toBeGreaterThan(0.4)
     }
 
-    // Fin du paradoxe antérieur : 6e en macro (Lisnard) ne figure plus dans le top 2 en Économie (fond)
+    // Cohérence de bas de classement : les deux programmes en bas du classement macro (Le Pen et Lisnard) restent en bas du classement Économie (fond)
     const ecoFond = calculerClassementDomaine(cmp, 'economie', 'fond')
     const rangLisnardEco = ecoFond.lignes.find((l) => l.id === 'lisnard')!.rang
-    expect(rangMacroParId.get('lisnard')).toBe(6)
+    const rangLePenEco = ecoFond.lignes.find((l) => l.id === 'lepen')!.rang
+    expect(rangMacroParId.get('lisnard')).toBeGreaterThanOrEqual(5)
+    expect(rangMacroParId.get('lepen')).toBeGreaterThanOrEqual(5)
     expect(rangLisnardEco).toBeGreaterThanOrEqual(5)
+    expect(rangLePenEco).toBeGreaterThanOrEqual(5)
   })
 })

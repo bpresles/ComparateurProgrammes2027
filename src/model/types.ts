@@ -2,7 +2,16 @@
 
 export type Annee = 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 | 2034 | 2035
 
-export type ScenarioExecution = 'median' | '100'
+export type ScenarioExecution = 'median' | 'rupture' | '100'
+
+/**
+ * Grille juridique uniforme à 4 paliers appliquée aux 6 programmes :
+ * - A : droit national interne (loi ordinaire / PLF / LFSS)
+ * - B : droit UE existant dépendant d'une institution indépendante (BCE marché secondaire) ou de règles prudentielles (art. 63 TFUE, Bâle III)
+ * - C : négociation européenne à majorité qualifiée / cofinancement UE (emprunt BEI/NGEU 2, dérogations négociables)
+ * - D : révision des traités UE à l'unanimité des 27 ou rupture unilatérale (art. 123 TFUE, gel BCE, planchers obligatoires, coupe budget UE, sortie unilatérale marché élec)
+ */
+export type PalierJuridique = 'A' | 'B' | 'C' | 'D'
 
 export type CategorieInstrument =
   | 'inv_public'
@@ -27,7 +36,8 @@ export type SousTypeMesure =
   | 'holdings_successions'
   | 'exonerations_hautes'
   | 'capitalisation'
-  | 'souverain_national'
+  | 'regularisation'
+  | 'contribution_ue'
 
 export type SensInstrument = 'depense' | 'recette'
 
@@ -129,11 +139,13 @@ export type SourceId =
   | 'OFCE_EMOD'
   | 'LAUBACH_2009'
   | 'BOM_LIGTHART_2014'
-  | 'GIRAUD_2026'
   | 'INSEE_RECESSION_NOV2026'
   | 'CE_AUTOMNE_2026'
   | 'EYRAUD_WEBER_2013'
   | 'DELONG_SUMMERS_2012'
+  | 'DG_TRESOR_2025'
+  | 'INSEE_TES_IMPORT'
+  | 'FUNCAS_NGEU'
   | 'RAMEY_2019'
   | 'GUAJARDO_2014'
   | 'EGGERTSSON_2014'
@@ -211,6 +223,20 @@ export interface MesureProgramme {
   libelle: string
   categorie: CategorieInstrument
   sousType?: SousTypeMesure
+  /** Palier juridique (A = droit interne par défaut, B = droit UE/institution indépendante, C = négociation UE, D = révision traités/rupture). */
+  palierJuridique?: PalierJuridique
+  /**
+   * Transfert interne entre administrations publiques (SEC 2010, ex. CADES -> Sécurité sociale) :
+   * impact consolidé APU et dette Maastricht strictement nul (0 Md€) dans tous les scénarios.
+   */
+  transfertInterneApu?: boolean
+  /** Périmètre interne bénéficiaire lorsque transfertInterneApu vaut true (ex. « Sécurité sociale / Retraites »). */
+  perimetreInterne?: string
+  /**
+   * Part d'ajout net de capacité productive (entre 0 et 1, règle Pisani-Ferry & Mahfouz 2023 / DG Trésor 2025)
+   * pour les dépenses d'investissement public (0 = pure substitution d'actifs, 1 = ajout capacitaire net pur).
+   */
+  partAjoutCapaciteProductive?: number
   /** Montant en Md€ constants 2026 en année pleine (positif = hausse de dépense ou de recette). */
   montantAnneePleine: number
   /** Profil de montée en charge sur les 9 années 2027–2035 (valeurs entre 0 et 1). */
@@ -223,21 +249,33 @@ export interface MesureProgramme {
 export interface LevierMonetaireLigne {
   id: string
   libelle: string
+  palierJuridique: PalierJuridique
+  /** Pour les lignes de Palier B, distingue le soutien BCE marché secondaire du fléchage incitatif d'épargne. */
+  sousTypePalierB?: 'bce_secondaire' | 'flechage_epargne'
   montantMaxAnneePleine: number
   profil: readonly number[]
-  tauxMedian: number
-  taux100: number
-  /** Si vrai, son activation à 100 % neutralise la surprime de confrontation sur le marché obligataire. */
-  neutraliseSpreadMarche?: boolean
+  /**
+   * Si vrai, l'économie d'intérêts suit l'amortissement naturel du stock PSPP/PEPP détenu par
+   * l'Eurosystème (597 Md€ fin oct. 2026, tombées ~60 Md€/an) en euros nominaux.
+   */
+  amortissementStockBce?: boolean
+  /**
+   * Si vrai, lorsqu'activé (Rupture / 100 % uniquement), réduit la part de la dette refinancée
+   * sur les marchés privés internationaux tout en laissant la fraction non-résidente (~60 %) exposée aux spreads.
+   */
+  attenueSpreadPartDomestique?: boolean
 }
 
 export interface LeviersStructurels {
   investissementHorsApu?: {
     montantAnneePleine: number
     profil: readonly number[]
-    estInstitutionnelUE?: boolean
-    /** Taux d'exécution spécifique en médian (par défaut : 1,0 pour pôle bancaire/financement domestique, 0,60 si accord UE). */
-    tauxMedianSpecifique?: number
+    /** Palier juridique de l'enveloppe hors APU ('B' pôle bancaire, 'C' emprunt UE, 'A' privé/national). */
+    palierJuridique?: PalierJuridique
+    /** Type d'enveloppe hors APU déterminant le taux d'emprunt / tirage réaliste en Médian et Rupture. */
+    typeEnveloppe?: 'co_financement_ue' | 'pole_bancaire_national' | 'prive_standard'
+    /** Part d'ajout net de capacité productive (Pisani-Ferry & Mahfouz 2023 / DG Trésor 2025). */
+    partAjoutCapaciteProductive?: number
     description: string
     refs: readonly SourceId[]
   }
@@ -248,7 +286,7 @@ export interface LeviersStructurels {
   }
   /** Achats de titres / nationalisations (ex. Engie) : ajoutés à la dette de l'année sans entrer dans le déficit (SEC 2010). */
   achatsTitresDetteMd?: Readonly<Record<number, number>>
-  /** Économies d'intérêts via leviers monétaires / Trésor (détail par ligne ou agrégé). */
+  /** Économies d'intérêts via leviers monétaires / Trésor (détail par ligne et palier juridique). */
   leviersMonetairesInterets?: {
     montantMaxAnneePleine: number
     profil: readonly number[]
@@ -283,6 +321,10 @@ export interface LeviersStructurels {
   regulationPrixEnergie?: {
     /** Impact désinflationniste annuel (pts d'inflation, <= 0) sur 2027–2035. */
     profilImpactInflationPts: readonly number[]
+    /** Palier juridique du volet européen/réglementaire (par défaut 'A'). */
+    palierJuridique?: PalierJuridique
+    /** Pour un dispositif mixte (ex. L.410-2 national + sortie marché électrique UE), part relevant du Palier A (0..1). */
+    partPalierA?: number
   }
   regleOrOuCredibilite?: boolean
   risqueConfrontationTraites?: boolean

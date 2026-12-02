@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées et chiffrées des 5 candidats pour la catégorie Retraite (15 axes + 4 critères COR). */
+/** Données sourcées et chiffrées des 6 candidats pour la catégorie Retraite (15 axes + 4 critères COR). */
 export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
   categorieId: 'retraite',
   mesuresParCandidat: {
@@ -147,6 +147,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme spécifique des régimes spéciaux ou de la fonction publique.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -207,6 +208,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée sur le cumul emploi-retraite.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -218,6 +220,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme détaillée des pensions de réversion.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -229,6 +232,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de dispositif chiffré de validation des années d’études.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -364,6 +368,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme spécifique des régimes spéciaux ou de la fonction publique.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -442,6 +447,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure nouvelle sur la validation gratuite des années d’études.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -587,6 +593,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif nouveau spécifique sur les critères de pénibilité.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -598,6 +605,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas d’adaptation particulière pour les carrières longues dans le passage à 65 ans.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -678,6 +686,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée des pensions de réversion.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -689,6 +698,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de mesure spécifique sur la prise en compte des années d’études.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -860,8 +870,8 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         axeId: 'ret-9',
         titre: 'Cotisations sur les dividendes (+19 Md€) et hausse du SMIC',
         resume:
-          'Financement par 19 Md€/an de cotisations sociales sur les dividendes et revenus financiers, les hausses de salaires, l’égalité salariale et la réaffectation CADES (+19 Md€).',
-        badgeChiffre: '+19 Md€ div. + 19 Md€ CADES',
+          'Financement par 19 Md€/an de cotisations sociales sur les dividendes et revenus financiers, hausses de salaires et réaffectation interne CADES → Sécurité sociale (+19 Md€/an pour la branche retraites, neutre à 0 Md€ sur le déficit public consolidé SEC 2010).',
+        badgeChiffre: '+19 Md€ div. · +19 Md€ CADES (interne Sécu)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -896,7 +906,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             amplitude: -1,
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
-            justification: 'Choc financier de +51 Md€/an en 2030 face au vieillissement COR, reposant sur l’hypothèse d’un rendement intégral des cotisations sur dividendes et de la CADES.',
+            justification: 'Choc financier de +51 Md€/an en 2030 face au vieillissement COR : la réaffectation CADES (+19 Md€/an) soulage la branche retraites par transfert interne mais reste strictement neutre (0 Md€) sur le déficit consolidé des administrations publiques (SEC 2010).',
             attenuePar: 'ajustement automatique des recettes par contribution sur les revenus financiers',
             refs: ['COR_RAPPORT', 'LFI_S6'],
           },
@@ -908,6 +918,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 privilégie le départ plein à 60 ans sans mise en avant du cumul emploi-retraite.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1154,6 +1165,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme annoncée des pensions de réversion.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1165,6 +1177,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure nouvelle sur la validation des années d’études.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1249,6 +1262,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de barème chiffré nouveau pour le minimum de pension.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1293,6 +1307,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas les bornes d’âge modifiées pour les carrières longues.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1326,6 +1341,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de suppression ou réforme de l’abattement fiscal de 10 % des retraités.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1349,6 +1365,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif nouveau sur le cumul emploi-retraite.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1360,6 +1377,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée sur les pensions de réversion.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1371,6 +1389,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure nouvelle sur les trimestres d’études.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1492,7 +1511,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
           critereId: 'ret-c1',
           score: 0.5,
           justification:
-            'Recettes dédiées importantes (+19 Md€ dividendes, +19 Md€ CADES), mais dépendance à la croissance salariale et à la réaffectation CADES face au coût de 51 Md€/an.',
+            'Recettes dédiées importantes sur la branche retraites (+19 Md€ dividendes, +19 Md€ de réallocation interne CADES → Sécu, neutre sur le solde public consolidé SEC 2010), face à un coût brut de 51 Md€/an.',
           refs: ['LFI_S6', 'COR_RAPPORT'],
         },
         {

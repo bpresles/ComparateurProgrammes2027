@@ -2,13 +2,14 @@ import type { ProgrammeCandidat } from '../../model/types'
 
 /**
  * Programme Jean-Luc Mélenchon (La France insoumise).
- * Aligné sur les montants sourcés S1–S52 du simulateur de référence (euros 2026, 1 €2027 ≈ 1 / 1,015 €2026) :
- * - Cadrage An 1 (S1) : 81,7 Md€ de dépenses, 106,4 Md€ de recettes ;
- * - Année pleine (2030) : +85 Md€ dépenses sociales, +84 Md€ recettes sociales/fiscales, +19 Md€ CADES (S6) ;
- * - 10 filières productives (P50 = 119,7 Md€/an = 18,7 Md€ État dont 10 Md€ en An 1 + 101,0 Md€ Pôle public bancaire),
- *   montée en charge linéaire sur 10 ans à partir de 2028 (Funcas/Espagne) ;
- * - Leviers monétaires/Trésor (gel BCE 50 % / primaire 60 % / Trésor 100 % en Médian ; 100 % en Programme à 100 %) ;
- * - Rachat d'Engie (47,9 Md€ en dette en 2028, hors déficit SEC 2010), régularisation et dépenses nouveaux habitants.
+ * Montants sourcés en euros constants 2026 (1 €2027 ≈ 1 / 1,015 €2026) :
+ * - Cadrage An 1 : 81,7 Md€ de dépenses, 106,4 Md€ de recettes ;
+ * - Année pleine (2030) : +85 Md€ dépenses sociales, +84 Md€ recettes sociales/fiscales ;
+ * - Réaffectation CADES (+19 Md€/an) : transfert interne ASSO -> Sécurité sociale (SEC 2010), strictement neutre (0 Md€) sur le déficit consolidé APU dans les 3 scénarios ;
+ * - 10 filières productives (119,7 Md€/an = 18,7 Md€ État dont 10 Md€ en An 1 + 101,0 Md€ Pôle public bancaire),
+ *   montée en charge linéaire sur 10 ans dès 2028, taux d'emprunt réaliste (60 % en Médian/Rupture) et 45 % d'ajout net de capacité productive (Pisani-Ferry & Mahfouz 2023 / DG Trésor 2025) ;
+ * - Leviers monétaires/Trésor classés par paliers juridiques (Palier B : fléchage épargne 20 % / BCE secondaire 15 % ; Palier D : 0 % strict en Médian, débloqués en Rupture/100 % avec amortissement naturel du stock BCE de 597 Md€ à ~60 Md€/an) ;
+ * - Rachat d'Engie (47,9 Md€ en dette en 2028, hors déficit SEC 2010 mais porté en charge d'intérêts au taux marginal OAT).
  */
 const INV_10_ANS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] as const
 const AN1_VERS_AP = [1 / 3, 2 / 3, 1, 1, 1, 1, 1, 1, 1] as const
@@ -31,7 +32,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
     'Investissement dans 10 filières productives (119,7 Md€/an au P50 avec le pôle public bancaire), montant en charge sur 10 ans à partir de 2028.',
     'Financement par 106,4 Md€ de nouvelles recettes dès 2027 puis +84 Md€/an en 2030 (ISF climatique, taxe > 100 M€, héritage maximal, IR 14 tranches, niches, bascule mutuelles).',
     'Passage du SMIC net à 1 600–1 700 €, retour de la retraite à 60 ans, régularisation des travailleurs et encadrement ciblé des prix de l’énergie.',
-    'Mobilisation de la CADES (+19 Md€/an), du circuit du Trésor et de leviers auprès de la BCE (partiels en scénario médian, complets à 100 %), plus rachat d’Engie en 2028.',
+    'Réaffectation de la CADES (+19 Md€/an vers la Sécurité sociale, neutre sur le déficit consolidé APU), circuit du Trésor, leviers BCE (0 % sur le Palier D à traités constants, débloqués en Rupture avec stock BCE décroissant) et rachat d’Engie en 2028.',
   ],
   refsPrincipales: ['LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_S5', 'LFI_S6', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
   mesures: [
@@ -49,10 +50,13 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       id: 'lfi-inv-filieres-etat',
       libelle: 'Dotation État additionnelle des 10 filières productives (montée sur 10 ans dès 2028)',
       categorie: 'inv_public',
+      palierJuridique: 'A',
+      partAjoutCapaciteProductive: 0.45,
       montantAnneePleine: 8.68 * E27,
       profil: INV_10_ANS,
       statut: 'officiel-programme',
-      refs: ['LFI_S2', 'LFI_S3', 'LFI_PLANS'],
+      refs: ['LFI_S2', 'LFI_S3', 'LFI_PLANS', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
+      note: '45 % d’ajout net de capacité productive (rail, industrie, numérique, spatial, santé) et 55 % de substitution d’actifs (rénovation thermique BTP, renouvellement auto/EnR) selon Pisani-Ferry & Mahfouz (2023) / DG Trésor (2025).',
     },
     {
       id: 'lfi-conso-an1',
@@ -230,7 +234,8 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       id: 'lfi-regul',
       libelle: 'Cotisations sociales issues de la régularisation de travailleurs (à partir de 2028)',
       categorie: 'recettes_conso_ecolo_fraude',
-      sousType: 'souverain_national',
+      sousType: 'regularisation',
+      palierJuridique: 'A',
       montantAnneePleine: 2.15 * E27,
       profil: [0, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'hypothese-modelisation',
@@ -238,23 +243,27 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
     },
     {
       id: 'lfi-cades',
-      libelle: 'Réaffectation du flux CRDS/CSG de la CADES vers la Sécurité sociale (19 Md€/an)',
+      libelle: 'Réaffectation du flux CRDS/CSG de la CADES vers la Sécurité sociale (19 Md€/an — transfert interne APU)',
       categorie: 'recettes_conso_ecolo_fraude',
-      sousType: 'souverain_national',
+      palierJuridique: 'A',
+      transfertInterneApu: true,
+      perimetreInterne: 'Sécurité sociale / Retraites',
       montantAnneePleine: 19.0 * E27,
       profil: ZERO_VERS_AP,
       statut: 'officiel-programme',
-      refs: ['LFI_S6'],
-      note: 'Flux comptabilisé côté recettes selon la convention du simulateur de référence (neutre en comptabilité consolidée stricte).',
+      refs: ['LFI_S6', 'INSEE_COMPTES'],
+      note: 'Identité comptable SEC 2010 : la CRDS figure déjà dans les 52,2 % de recettes publiques de base. Impact strictement nul (0 Md€) sur le déficit public consolidé (APU) et la dette Maastricht dans tous les scénarios ; réallocation interne uniquement sur le périmètre Sécurité sociale / Retraites.',
     },
   ],
   leviers: {
     investissementHorsApu: {
       montantAnneePleine: 111.0 * E27,
       profil: INV_10_ANS,
-      tauxMedianSpecifique: 1.0,
-      description: 'Investissement des 10 filières productives (Pôle public bancaire + dotation filières, total P50 = 119,7 Md€/an sur 10 ans dès 2028)',
-      refs: ['LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_PLANS'],
+      palierJuridique: 'A',
+      typeEnveloppe: 'pole_bancaire_national',
+      partAjoutCapaciteProductive: 0.45,
+      description: 'Prêts des 10 filières productives via le Pôle public bancaire (111 Md€/an annoncés sur 10 ans dès 2028 ; taux de tirage réaliste de 60 % en Médian/Rupture, 45 % ajout capacitaire net)',
+      refs: ['LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_PLANS', 'FUNCAS_NGEU', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
     },
     coutsEvitesBudgetaires: {
       montantAnneePleine: 4.525 * E27,
@@ -269,31 +278,45 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       lignes: [
         {
           id: 'gel-bce',
-          libelle: 'Gel / conversion des titres détenus par la BCE (597 Md€) et fin des OATi',
+          libelle: 'Gel / conversion des titres détenus par la BCE (stock initial 597 Md€, amorti ~60 Md€/an)',
+          palierJuridique: 'D',
           montantMaxAnneePleine: 18.226 * E27,
           profil: ZERO_VERS_AP,
-          tauxMedian: 0.50,
-          taux100: 1.0,
+          amortissementStockBce: true,
         },
         {
           id: 'primaire-bce',
-          libelle: 'Financement primaire BCE à 0 % (corrigé du double-compte bonification)',
-          montantMaxAnneePleine: 6.5 * E27,
+          libelle: 'Achat direct par la BCE sur le marché primaire à 0 % (interdit art. 123 TFUE)',
+          palierJuridique: 'D',
+          montantMaxAnneePleine: 5.5 * E27,
           profil: DEMI_VERS_AP,
-          tauxMedian: 0.60,
-          taux100: 1.0,
         },
         {
-          id: 'circuit-tresor',
-          libelle: 'Rétablissement du circuit du Trésor (planchers bons du Trésor et assurance-vie)',
-          montantMaxAnneePleine: 8.5 * E27,
+          id: 'secondaire-bce',
+          libelle: 'Soutien BCE sur le marché secondaire / TPI (soumis au Conseil des gouverneurs indépendant)',
+          palierJuridique: 'B',
+          sousTypePalierB: 'bce_secondaire',
+          montantMaxAnneePleine: 1.0 * E27,
           profil: DEMI_VERS_AP,
-          tauxMedian: 1.0,
-          taux100: 1.0,
-          neutraliseSpreadMarche: true,
+        },
+        {
+          id: 'tresor-flechage-epargne',
+          libelle: 'Fléchage incitatif de l’épargne et de l’assurance-vie vers les OAT (compatible art. 63 TFUE / Bâle III)',
+          palierJuridique: 'B',
+          sousTypePalierB: 'flechage_epargne',
+          montantMaxAnneePleine: 3.5 * E27,
+          profil: DEMI_VERS_AP,
+        },
+        {
+          id: 'tresor-planchers-obligatoires',
+          libelle: 'Planchers obligatoires de bons du Trésor (contraires à la libre circulation des capitaux, art. 63 TFUE)',
+          palierJuridique: 'D',
+          montantMaxAnneePleine: 5.0 * E27,
+          profil: DEMI_VERS_AP,
+          attenueSpreadPartDomestique: true,
         },
       ],
-      description: 'Gel BCE (50 % en médian / 100 % à 100 %), financement primaire (60 % / 100 %) et circuit du Trésor (100 %)',
+      description: 'Palier B (fléchage épargne 20 % et BCE secondaire 15 % en médian) et Palier D (gel BCE à stock décroissant, primaire BCE art. 123 TFUE et planchers obligatoires : 0 % strict en médian, débloqués en Rupture et 100 %)',
       refs: ['BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP', 'LFI_S6'],
     },
     emploisFilieresInvest: {
@@ -314,6 +337,8 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
     },
     regulationPrixEnergie: {
       profilImpactInflationPts: [-0.4, -0.4, -0.15, 0, 0, 0, 0, 0, 0],
+      palierJuridique: 'D',
+      partPalierA: 0.5,
     },
     emploisPublicsDelta: {
       postesMillions: 0.15,

@@ -37,10 +37,12 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       id: 'lisn-inv-pub',
       libelle: 'Contraction de l’investissement public sous règle d’or excluant l’emprunt',
       categorie: 'inv_public',
+      palierJuridique: 'A',
+      partAjoutCapaciteProductive: 0.65,
       montantAnneePleine: -15.0,
       profil: [0.35, 0.65, 0.85, 1, 1, 1, 1, 1, 1],
       statut: 'evaluation-externe',
-      refs: ['LISN_PROG', 'FMI_WEO_2023'],
+      refs: ['LISN_PROG', 'FMI_WEO_2023', 'DG_TRESOR_2025'],
     },
     {
       id: 'lisn-retraites',

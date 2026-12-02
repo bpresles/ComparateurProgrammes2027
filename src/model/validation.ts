@@ -12,7 +12,7 @@ export interface ResultatPrecedent {
 
 function rejouerChoc(
   programme: EntreeSimulationProgramme,
-  scenario: 'median' | '100',
+  scenario: 'median' | 'rupture' | '100',
   options?: OptionsMoteur,
 ): ResultatPrecedent {
   return {
@@ -200,7 +200,7 @@ export function rejouerH4Hartz(): ResultatPrecedent {
   )
 }
 
-/** H5 : Austérité en zone euro (bas de cycle vs haut de cycle) et seuil critique de Giraud. */
+/** H5 : Austérité en zone euro (bas de cycle vs haut de cycle) et seuil critique Eyraud & Weber (2013). */
 export function rejouerH5AusteriteCycle(): {
   basDeCycle: ResultatPrecedent
   hautDeCycle: ResultatPrecedent
@@ -279,9 +279,7 @@ export function rejouerH7LizTruss(): ResultatPrecedent {
           refs: [],
         },
       ],
-      leviers: {
-        risqueConfrontationTraites: true,
-      },
+      leviers: {},
     },
     'median',
   )

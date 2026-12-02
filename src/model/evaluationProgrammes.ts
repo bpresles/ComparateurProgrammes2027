@@ -42,7 +42,9 @@ export function calculerEvaluationFormelleMesures(
     description:
       scenario === 'median'
         ? 'Vecteur juridique (60 %) et capacités RH/industrielles (40 %) en scénario médian.'
-        : 'Vecteur juridique (60 %) et capacités RH/industrielles (40 %) en scénario 100 %.',
+        : scenario === 'rupture'
+          ? 'Vecteur juridique (60 %, traités UE débloqués) et capacités RH/industrielles (40 %) en scénario Rupture.'
+          : 'Vecteur juridique (60 %) et capacités RH/industrielles (40 %) en scénario 100 %.',
     score: 30 * ratios.faisabilite,
     max: 30,
   }

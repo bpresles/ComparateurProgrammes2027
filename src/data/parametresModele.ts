@@ -1,14 +1,64 @@
-import type { CategorieInstrument, SensInstrument, SousTypeMesure } from '../model/types'
+import type {
+  CategorieInstrument,
+  PalierJuridique,
+  ScenarioExecution,
+  SensInstrument,
+  SousTypeMesure,
+} from '../model/types'
 
 /**
  * Paramètres calibrés du moteur unifié sur la littérature empirique de haut niveau de preuve :
- * - Multiplicateurs dépendants du cycle (Blanchard & Leigh 2013, Ramey 2019, Guajardo-Leigh-Pescatori 2014, Mésange G2017/04) ;
- * - Rendement durable du capital productif : 2 %/an net de dépréciation (Insee, Ramey, Caselli-Feyrer), symétrique en hausse comme en coupe (FMI 2023) ;
+ * - Multiplicateurs dépendants du cycle (Blanchard & Leigh 2013, Eyraud & Weber 2013, Ramey 2019, Guajardo-Leigh-Pescatori 2014, Mésange G2017/04) ;
+ * - Rendement durable du capital productif : 2 %/an net de dépréciation (Insee, Ramey, Bom & Ligthart 2014),
+ *   appliqué uniquement à la part d'ajout net de capacité productive (Pisani-Ferry & Mahfouz 2023 ; DG Trésor 2025),
+ *   avec rendement net nul pour la pure substitution d'actifs ;
+ * - Contenu en importations de la FBCF : 32,3 % (Insee) contre 22–24,6 % sur la demande finale totale ;
  * - Évaluations ex post des politiques d'offre françaises (France Stratégie oct. 2023 sur ISF/PFU/IS, Carbonnier et al. 2022 sur CICE, Bozio & Wasmer 2024) ;
  * - Paradoxe du labeur sous politique BCE restrictive (Eggertsson, Ferrero & Raffo 2014) et hystérèse en récession profonde (DeLong & Summers 2012, FMI 2023) ;
- * - Asymétrie réaliste d'exécution en Scénario médian (identique pour les 5 candidats).
+ * - Grille juridique à 4 paliers (A/B/C/D) et 3 scénarios strictement symétriques pour les 6 candidats ;
+ * - Primes de risque souveraines (spreads OAT) symétriques (Laubach 2009 ; Borgy, Laubach, Mésonnier & Renne 2011 ; H7 OBR UK 2022).
  * Zéro logique ici.
  */
+
+/** Métadonnées canoniques des 3 scénarios d'exécution (sélecteur UI, légendes graphiques, export CSV, URL). */
+export const SCENARIOS_EXECUTION: readonly {
+  id: ScenarioExecution
+  label: string
+  labelCourt: string
+  legende: string
+  infobulle: string
+}[] = [
+  {
+    id: 'median',
+    label: 'Scénario médian',
+    labelCourt: 'Médian',
+    legende: 'À traités européens constants, réalisme économique et hors transfert interne CADES',
+    infobulle:
+      'Palier A (dépenses/baisses d’impôts 100 %, économies et assiettes mobiles pondérées), Palier B (15–20 %), Palier C (35 %), Palier D strictement à 0 %, taux d’emprunt réaliste (60 % pôle bancaire), spreads OAT symétriques et CADES à 0 % consolidé.',
+  },
+  {
+    id: 'rupture',
+    label: 'Rupture / Révision des traités',
+    labelCourt: 'Rupture / Traités',
+    legende: 'Leviers européens et monétaires débloqués, réalisme économique et comptable maintenu',
+    infobulle:
+      'Paliers B, C et D débloqués (avec stock BCE décroissant de 597 Md€ à ~60 Md€/an), tout en conservant le réalisme économique du scénario médian sur le Palier A, les taux d’emprunt, les spreads de marché sur la dette privée et la neutralité CADES (0 %).',
+  },
+  {
+    id: '100',
+    label: 'Programme à 100 %',
+    labelCourt: 'Programme à 100 %',
+    legende: 'Exécution intégrale des mesures annoncées, hors double compte comptable CADES',
+    infobulle:
+      'Application intégrale (100 %) des mesures sur tous les paliers (A, B, C, D) sans décote comportementale, tout en maintenant l’identité comptable CADES = 0 % consolidé (SEC 2010) et l’amortissement naturel du stock BCE.',
+  },
+] as const
+
+export const SCENARIOS_META: Record<ScenarioExecution, (typeof SCENARIOS_EXECUTION)[number]> = {
+  median: SCENARIOS_EXECUTION[0],
+  rupture: SCENARIOS_EXECUTION[1],
+  '100': SCENARIOS_EXECUTION[2],
+}
 
 export const SENS_CATEGORIE: Record<CategorieInstrument, SensInstrument> = {
   inv_public: 'depense',
@@ -26,8 +76,9 @@ export const SENS_CATEGORIE: Record<CategorieInstrument, SensInstrument> = {
 }
 
 /**
- * Taux d'exécution symétriques en Scénario médian (appliqués aux économies de dépenses et aux hausses de recettes ;
- * en Programme à 100 %, tout vaut 1,00 ; les hausses de dépenses et baisses d'impôts coûtent 100 % dans les deux scénarios).
+ * Taux d'exécution empiriques (réalisme économique et comportemental) appliqués de façon identique
+ * en « Scénario médian » ET en « Rupture / Révision des traités » (en « Programme à 100 % », tout vaut 1,00 ;
+ * les hausses de dépenses votées et les baisses d'impôts coûtent 100 % dans les 3 scénarios).
  */
 export const TAUX_EXECUTION_MEDIAN: Record<CategorieInstrument, number> = {
   inv_public: 0.85,
@@ -51,14 +102,56 @@ export const TAUX_EXECUTION_SOUS_TYPE_MEDIAN: Partial<Record<SousTypeMesure, num
   mutuelles: 0.85,
   holdings_successions: 0.82,
   capitalisation: 0.90,
-  souverain_national: 1.0,
+  regularisation: 0.85,
+  contribution_ue: 1.0,
 }
 
+/**
+ * Pondérations juridiques par palier et par scénario (strictement symétriques pour les 6 candidats) :
+ * - Palier A (droit interne) : 100 % dans les 3 scénarios (puis taux empiriques ci-dessus en médian/rupture).
+ * - Palier B (droit UE existant, institution indépendante / prudentiel) : forte décote en médian
+ *   (20 % fléchage épargne compatible art. 63 TFUE/Bâle III ; 15 % soutien BCE marché secondaire hors crise systémique),
+ *   débloqué à 100 % en Rupture et en Programme à 100 %.
+ * - Palier C (négociation UE majorité qualifiée / cofinancement BEI-NGEU 2) : 35 % en médian, 100 % en Rupture et 100 %.
+ * - Palier D (unanimité des 27 / rupture unilatérale traités UE) : 0 % strict en médian, 100 % du plafond technique en Rupture et 100 %.
+ */
+export const TAUX_PALIER_JURIDIQUE: Record<ScenarioExecution, Record<PalierJuridique, number>> = {
+  median: {
+    A: 1.0,
+    B: 0.20,
+    C: 0.35,
+    D: 0.0,
+  },
+  rupture: {
+    A: 1.0,
+    B: 1.0,
+    C: 1.0,
+    D: 1.0,
+  },
+  '100': {
+    A: 1.0,
+    B: 1.0,
+    C: 1.0,
+    D: 1.0,
+  },
+}
+
+/** Distinction fine au sein du Palier B en Scénario médian (fourchettes 15–25 % épargne, 10–20 % BCE secondaire). */
+export const TAUX_PALIER_B_MEDIAN = {
+  flechage_epargne: 0.20,
+  bce_secondaire: 0.15,
+} as const
+
 export const TAUX_EXECUTION_LEVIERS_MEDIAN = {
-  /** Leviers dépendant d'un accord européen, BCE ou révision constitutionnelle (aligné sur primaire 60 % / gel BCE 50 %). */
-  leviersInstitutionnels: 0.60,
-  /** Investissement productif financé hors budget par pôle bancaire ou fonds nationaux. */
-  investissementHorsApuPrive: 0.95,
+  /**
+   * Taux de tirage / d'emprunt réaliste sur une enveloppe massive de prêts publics via une banque publique nationale
+   * (maintenu identique en Médian et en Rupture) : intermédiaire documenté entre le taux d'absorption des prêts
+   * NextGenerationEU (~30–45 %, Funcas) et la capacité d'origination d'une banque publique nationale (CDC/Bpifrance/KfW)
+   * sous contraintes prudentielles Bâle III et demande de crédit des entreprises.
+   */
+  poleBancaireNational: 0.60,
+  /** Financement privé / hors APU domestique de taille standard (ex. cofinancement hors contraintes bancaires massives). */
+  investissementHorsApuPrive: 0.90,
   retraites: 0.85,
   marcheTravail: 0.85,
   smic: 0.90,
@@ -71,7 +164,8 @@ export type CleIrf =
   | 'niches_fiscales'
   | 'mutuelles'
   | 'capitalisation'
-  | 'souverain_national'
+  | 'regularisation'
+  | 'contribution_ue'
   | 'investissement_hors_apu'
 
 /**
@@ -79,6 +173,7 @@ export type CleIrf =
  * En sous-emploi fin 2026 (output gap ≈ −2 %, kappa ≈ 1,16), une coupe de dépenses publiques (conso_publique_baisse, transferts)
  * atteint un multiplicateur effectif CT de 0,90 à 1,20, cohérent avec Blanchard & Leigh (2013), Ramey (2019) et Guajardo et al. (2014).
  * À l'inverse, les baisses d'impôts capital/IS/cotisations reflètent les évaluations ex post (France Stratégie 2023, Carbonnier et al. 2022).
+ * L'IRF de `investissement_hors_apu` intègre le contenu en importations plus élevé de la FBCF équipements (32,3 % Insee vs 22–24,6 % demande finale).
  */
 export const TABLE_IRF: Record<CleIrf, readonly number[]> = {
   inv_public: [1.12, 1.32, 1.24, 1.14, 1.03, 0.94, 0.86, 0.80, 0.74],
@@ -97,12 +192,16 @@ export const TABLE_IRF: Record<CleIrf, readonly number[]> = {
   mutuelles: [-0.05, -0.05, -0.04, -0.02, -0.01, 0.0, 0.0, 0.0, 0.0],
   /** Bascule capitalisation : redirection d'une cotisation répartition (consommée par les retraités) vers épargne financière (légèrement récessif CT). */
   capitalisation: [0.20, 0.22, 0.18, 0.13, 0.09, 0.06, 0.04, 0.02, 0.0],
-  souverain_national: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-  investissement_hors_apu: [1.10, 1.30, 1.22, 1.12, 1.02, 0.93, 0.85, 0.79, 0.74],
+  /** Régularisation de travailleurs : bascule vers l'économie formelle sans choc récessif sur la demande agrégée. */
+  regularisation: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  /** Réduction du transfert net au budget de l'UE : effet marginal sur la demande intérieure française (retour indirect via partenaires UE). */
+  contribution_ue: [0.05, 0.05, 0.04, 0.03, 0.02, 0.01, 0.0, 0.0, 0.0],
+  /** Investissement productif hors APU (équipements, filières, BEI/NGEU) : IRF ajustée du différentiel de contenu en importations FBCF (32,3 % Insee vs ~24 % demande finale). */
+  investissement_hors_apu: [0.98, 1.16, 1.09, 1.00, 0.91, 0.83, 0.76, 0.70, 0.65],
 }
 
 export const COEFF_OFFRE = {
-  /** Rendement durable du capital accumulé (public + filières productives) : 2 %/an net de dépréciation (symétrique si l'investissement est coupé). */
+  /** Rendement durable du capital productif net accumulé (ajout net de capacités, hors substitution) : 2 %/an net de dépréciation. */
   rendementCapitalNet: 0.02,
   /** Effet offre de l'âge effectif de retraite (+0,35 % de PIB potentiel par an d'âge effectif, lissé sur ~10 ans). */
   thetaRet: 0.0035,
@@ -120,7 +219,7 @@ export const COEFF_OFFRE = {
   hystereseParPtSousEmploi: 0.0008,
   seuilHystereseOg: -2.2,
   plafondHysterese: 0.025,
-  /** Multiplicateur légèrement plus élevé en Programme à 100 % (1,45 / 1,35 ≈ 1,07). */
+  /** Multiplicateur légèrement plus élevé en Programme à 100 % (confiance d'exécution intégrale). */
   bonusConfiance100: 1.07,
 } as const
 
@@ -131,9 +230,16 @@ export const COEFF_DEMANDE = {
   retroactionTaux: -0.35,
   /** Poids de la désinflation sur le taux d'intérêt réel en union monétaire contrainte (Eggertsson, Ferrero & Raffo 2014). */
   poidsDesinflationTauxReel: 0.50,
-  /** Seuil de surchauffe de la demande courante (hors investissements productifs créateurs de capacités). */
+  /** Seuil de surchauffe de la demande courante (au-delà : fuite commerciale vers les importations). */
   seuilSurchauffeCourante: 0.95,
   retentionApresFuite: 0.70,
+  /**
+   * Seuil de surchauffe capacité/équipements sur les plans d'investissement massifs (% PIB d'impulsion) :
+   * au-delà, le contenu marginal en importations FBCF (repère Insee 32,3 % vs 22–24,6 % demande finale)
+   * écrête l'impulsion domestique (rétention domestique 68 % sur la tranche excédentaire).
+   */
+  seuilSurchauffeInvest: 1.20,
+  retentionApresFuiteInvest: 0.68,
   pentePhillips: 0.22,
   coutSmicInflation: 0.02,
   inflationPlancher: 0.2,
@@ -159,18 +265,38 @@ export const COEFF_TRAVAIL = {
 } as const
 
 export const COEFF_FINANCES = {
-  /** Recettes publiques induites sur le surcroît d'activité : 35 centimes par euro de PIB (symétrique du simulateur de référence). */
+  /** Recettes publiques induites sur le surcroît d'activité : 35 centimes par euro de PIB (élasticité cyclique APU). */
   tauxRecettesActivite: 0.35,
   /** Stabilisateur dépenses chômage net (indemnisation directe hors effet recettes déjà capté par tauxRecettesActivite). */
   stabilisateurChomage: 0.0018,
+  /** Élasticité du spread OAT au ratio dette/PIB : 2,5 bps par point de dette (Laubach 2009 ; Borgy et al. 2011). */
   spreadParPtDette: 0.025,
+  /** Surprime non linéaire continue au-dessus de 130 % du PIB : +1,5 bp/pt supplémentaire (soit 4,0 bps/pt au-dessus de 130 %, Borgy et al. 2011). */
   spreadSurprime130: 0.015,
   seuilDetteSpread: 130,
-  spreadParPtDeficit: 0.15,
+  /** Élasticité du spread OAT au déficit public : 18 bps par point de déficit (Laubach 2009 : 20–30 bps ; Borgy et al. 2011 : 15–25 bps). */
+  spreadParPtDeficit: 0.18,
+  /** Bonus crédibilité budgétaire (H3 Canada Paul Martin) : −20 bps dès que le déficit s'améliore d'au moins 1 pt sans confrontation juridique UE. */
   spreadInstRegleOr: -0.20,
   seuilAmeliorationDeficitCredible: 1.0,
+  /**
+   * Symétrie des chocs de crédibilité en Scénario médian (calibrés sur H7 — mini-budget UK 2022) :
+   * 1) Choc de déficit primaire non financé : déclenché au-delà de +0,8 pt de dégradation du solde primaire vs tendance
+   *    (+35 bps par point au-delà du seuil, plafonné à +45 bps).
+   * 2) Choc de confrontation juridique UE / BCE (Palier D non résolu en Médian) : jusqu'à +35 bps (rampe lisse entre 3 % et 5 % de déficit, plancher 40 %).
+   */
+  seuilChocDeficitPrimaire: 0.8,
+  penteChocDeficitPrimaire: 0.35,
+  plafondChocDeficitPrimaire: 0.45,
   spreadInstConfrontation: 0.35,
-  seuilDeficitConfrontation: 6.0,
+  seuilBasDeficitConfrontation: 3.0,
+  seuilHautDeficitConfrontation: 5.0,
+  plancherRatioConfrontation: 0.40,
+  /**
+   * Part de la dette restant financée sur les marchés privés (détention non-résidente ~53 %, BdF)
+   * lorsque des planchers obligatoires domestiques du Trésor (Palier D) sont activés en Rupture / 100 %.
+   */
+  partMarchePriveSousTresorComplet: 0.60,
   spreadMin: -0.35,
   spreadMax: 2.5,
   tauxMarcheMin: 1.0,

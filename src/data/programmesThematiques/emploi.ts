@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées et chiffrées des 5 candidats pour la catégorie Emploi (15 axes). */
+/** Données sourcées et chiffrées des 6 candidats pour la catégorie Emploi (15 axes). */
 export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
   categorieId: 'emploi',
   mesuresParCandidat: {
@@ -117,6 +117,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de dispositif chiffré spécifique sur la rémunération des stages ou une dotation universelle jeunes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -183,6 +184,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan quantifié sur la réduction des accidents du travail.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -389,6 +391,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan chiffré spécifique sur les accidents du travail ou la qualité de vie au travail.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -400,6 +403,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de dispositif nouveau chiffré dédié à l’égalité salariale femmes-hommes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -602,6 +606,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure dédiée aux accidents du travail.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -613,6 +618,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif nouveau spécifique à l’égalité salariale femmes-hommes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1034,6 +1040,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif chiffré sur les quotas d’immigration de travail.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1068,6 +1075,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition nouvelle chiffrée sur l’égalité professionnelle femmes-hommes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1079,6 +1087,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme spécifique du statut des travailleurs des plateformes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1210,6 +1219,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de dispositif chiffré nouveau spécifique à la rémunération des stages.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1289,6 +1299,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de mesure spécifique nouvelle sur l’égalité salariale femmes-hommes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1300,6 +1311,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition dédiée au statut des plateformes numériques.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

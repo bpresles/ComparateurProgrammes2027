@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react'
 import { ANNEES_SYNTHESE } from '../../data/baseline'
 import { TOUTES_SERIES } from '../../data/candidats'
+import { SCENARIOS_META } from '../../data/parametresModele'
 import { telechargerCsv, versCsv } from '../../lib/csv'
 import { fmtNombre } from '../../lib/format'
 import type { ComparaisonComplete } from '../../model/comparateur'
@@ -34,8 +35,7 @@ export function TableauSynthese({
       'Déficit (% PIB)',
       'Dette (% PIB)',
     ]
-    const labelScenario =
-      comparaison.scenario === 'median' ? 'Scénario médian' : 'Programme à 100 %'
+    const labelScenario = SCENARIOS_META[comparaison.scenario].label
     const lignes: string[][] = []
 
     for (const meta of metasActives) {
@@ -174,7 +174,7 @@ export function TableauSynthese({
             </tbody>
           </table>
           <p className="mt-2 text-xs text-ink-soft">
-            Unités : croissance en %/an, chômage en % de la population active, recettes, dépenses, déficit et dette en % du PIB. Un déficit positif signifie que les dépenses dépassent les recettes.
+            Scénario actif : <strong className="text-ink">{SCENARIOS_META[comparaison.scenario].label}</strong> ({SCENARIOS_META[comparaison.scenario].legende}). Unités : croissance en %/an, chômage en % de la population active, recettes, dépenses, déficit et dette en % du PIB. Un déficit positif signifie que les dépenses dépassent les recettes.
           </p>
         </div>
       ) : (

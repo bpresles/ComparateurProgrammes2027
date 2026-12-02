@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées des 5 candidats pour la catégorie Éducation (15 axes + 6 critères OCDE PISA / Cour des comptes). */
+/** Données sourcées des 6 candidats pour la catégorie Éducation (15 axes + 6 critères OCDE PISA / Cour des comptes). */
 export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
   categorieId: 'education',
   mesuresParCandidat: {
@@ -66,6 +66,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas de plafond chiffré d’élèves par classe au primaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -122,6 +123,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée spécifique du statut des AESH.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -156,6 +158,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme chiffrée du baccalauréat ou du brevet.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -167,6 +170,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan sectoriel chiffré spécifique pour les lycées professionnels.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -178,6 +182,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme spécifique de Parcoursup.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -279,6 +284,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas de plafond numérique d’élèves par classe au niveau national.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -342,6 +348,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique sur le statut ou le recrutement des AESH.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -353,6 +360,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan pluriannuel dédié à la rénovation thermique du bâti scolaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -432,6 +440,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas de trajectoire budgétaire chiffrée dédiée à la recherche publique.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -628,6 +637,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée spécifique pour les AESH.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -716,6 +726,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan spécifique sur le numérique ou l’IA à l’école.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1115,6 +1126,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de modification annoncée de la carte scolaire ou du statut du privé sous contrat.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1137,6 +1149,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de mesure nouvelle chiffrée sur l’école inclusive ou les AESH.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1215,6 +1228,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée des bourses étudiantes.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1237,6 +1251,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de disposition spécifique nouvelle sur les écrans ou l’IA à l’école.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1305,6 +1320,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas d’objectif chiffré d’effectifs par classe.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1349,6 +1365,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de disposition nouvelle chiffrée sur les AESH.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1360,6 +1377,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan d’investissement chiffré dédié au bâti scolaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

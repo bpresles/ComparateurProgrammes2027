@@ -102,12 +102,12 @@ export const PRECEDENTS_SECTORIELS: readonly PrecedentSectoriel[] = [
   {
     id: 'P-FIN-5',
     categorieId: 'finances_publiques',
-    titre: 'Cadre TFUE art. 123 (interdiction financement monétaire) & CADES',
-    periode: 'Traités UE en vigueur',
-    choc: 'Stratégies de gel des titres détenus par la BCE (597 Md€) ou de financement primaire à 0 % vs réaffectation interne type CADES.',
-    mecanisme: 'L’art. 123 TFUE interdit le financement monétaire direct des États ; le gel BCE se heurte à un blocage juridique européen certain, contrairement aux outils fiscaux internes (CADES).',
-    enseignement: 'Les économies d’intérêts dépendant d’une révision des traités BCE comportent un risque majeur d’inexécution en scénario médian.',
-    refs: ['BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
+    titre: 'Cadre TFUE art. 123 (interdiction financement monétaire) & neutralité comptable CADES',
+    periode: 'Traités UE en vigueur & SEC 2010',
+    choc: 'Gel des titres détenus par la BCE (597 Md€ décroissants), financement primaire à 0 %, planchers obligatoires (Palier D) et réaffectation interne de la CADES (19 Md€/an).',
+    mecanisme: 'L’art. 123 TFUE interdit le financement monétaire direct et le gel BCE, et l’art. 63 TFUE interdit les planchers obligatoires (0 % en scénario médian à traités constants). La réaffectation CADES → Sécurité sociale est un transfert interne entre administrations publiques (SEC 2010) : elle améliore le solde propre de la Sécurité sociale mais a un impact strictement nul (0 Md€) sur le déficit consolidé et la dette Maastricht.',
+    enseignement: 'Les leviers de Palier D sont nuls à traités constants et la CADES reste comptablement neutre au sens de Maastricht dans tous les scénarios.',
+    refs: ['BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP', 'INSEE_COMPTES'],
   },
 
   // --- 3. Emploi ---

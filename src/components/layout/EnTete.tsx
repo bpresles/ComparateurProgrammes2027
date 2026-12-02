@@ -1,4 +1,5 @@
-import { BookOpen, Columns3, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Columns3, Info, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
+import { SCENARIOS_EXECUTION, SCENARIOS_META } from '../../data/parametresModele'
 import type { ScenarioExecution } from '../../model/types'
 import type { VueApplication } from '../../state/useComparateurState'
 import type { Theme } from '../../state/useTheme'
@@ -17,13 +18,6 @@ interface Props {
 
 const EXPLICATION_VERROUILLEE =
   'Qualité formelle : le programme est évalué appliqué à 100 % (hypothèse imposée), car cette note juge la qualité du programme proposé et non son exécution.'
-
-const EXPLICATION_SCENARIO: Record<ScenarioExecution, string> = {
-  median:
-    'Exécution réaliste, tenant compte des délais et frottements habituels (taux identiques pour tous les candidats).',
-  '100':
-    'Application intégrale de toutes les mesures budgétaires et réformes annoncées par chaque programme.',
-}
 
 export function EnTete({
   vue,
@@ -111,27 +105,33 @@ export function EnTete({
           })}
         </nav>
 
-        <div className="mt-4 rounded-xl bg-white/10 p-3 sm:flex sm:items-center sm:justify-between sm:gap-4">
+        <div className="mt-4 rounded-xl bg-white/10 p-3 lg:flex lg:items-center lg:justify-between lg:gap-4">
           <div className="min-w-0">
-            <span className="text-xs font-semibold uppercase tracking-wide text-white/80">
-              Hypothèse d’exécution
-            </span>
-            <p className="mt-0.5 text-xs text-white/90 sm:text-sm" aria-live="polite">
-              {scenarioVerrouille ? EXPLICATION_VERROUILLEE : EXPLICATION_SCENARIO[scenario]}
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold uppercase tracking-wide text-white/80">
+                Hypothèse d’exécution
+              </span>
+              {!scenarioVerrouille && (
+                <span
+                  title={SCENARIOS_META[scenario].infobulle}
+                  aria-label={SCENARIOS_META[scenario].infobulle}
+                  className="inline-flex cursor-help items-center text-white/75 hover:text-white"
+                >
+                  <Info aria-hidden="true" className="h-3.5 w-3.5" />
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 text-xs text-white/95 sm:text-sm" aria-live="polite">
+              {scenarioVerrouille ? EXPLICATION_VERROUILLEE : SCENARIOS_META[scenario].legende}
             </p>
           </div>
 
           <div
             role="radiogroup"
             aria-label="Hypothèse d’exécution des programmes"
-            className="mt-2.5 inline-flex shrink-0 rounded-lg bg-black/20 p-1 sm:mt-0"
+            className="mt-2.5 inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-black/20 p-1 lg:mt-0 lg:shrink-0"
           >
-            {(
-              [
-                { id: 'median', label: 'Scénario médian' },
-                { id: '100', label: 'Programme à 100 %' },
-              ] as const
-            ).map((opt) => {
+            {SCENARIOS_EXECUTION.map((opt) => {
               const actif = scenario === opt.id
               const desactive = scenarioVerrouille && !actif
               return (
@@ -141,9 +141,13 @@ export function EnTete({
                   role="radio"
                   aria-checked={actif}
                   disabled={desactive}
-                  title={desactive ? 'Hypothèse imposée en mode Qualité formelle' : undefined}
+                  title={
+                    desactive
+                      ? 'Hypothèse imposée en mode Qualité formelle'
+                      : `${opt.legende} — ${opt.infobulle}`
+                  }
                   onClick={() => onChangerScenario(opt.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     actif
                       ? 'bg-white text-[#17212e] shadow-xs'
                       : desactive
@@ -152,7 +156,7 @@ export function EnTete({
                   }`}
                 >
                   {scenarioVerrouille && actif && <Lock aria-hidden="true" className="h-3.5 w-3.5" />}
-                  {opt.label}
+                  <span>{opt.label}</span>
                 </button>
               )
             })}

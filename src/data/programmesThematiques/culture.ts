@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées des 5 candidats pour la catégorie Culture (15 axes + 6 critères DEPS/Cour des comptes/ARCOM). */
+/** Données sourcées des 6 candidats pour la catégorie Culture (15 axes + 6 critères DEPS/Cour des comptes/ARCOM). */
 export const DONNEES_CULTURE: DonneesCategorieProgramme = {
   categorieId: 'culture',
   mesuresParCandidat: {
@@ -66,6 +66,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme chiffrée du statut des intermittents ou des artistes-auteurs.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -77,6 +78,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique face au mur d’investissement patrimonial.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -246,6 +248,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan chiffré nouveau pour la francophonie.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -257,6 +260,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de mesure nouvelle de gratuité des musées ou bibliothèques.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -268,6 +272,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré dédié au sport et à la vie associative.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -337,6 +342,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme chiffrée du statut des intermittents du spectacle ni des artistes-auteurs.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -480,6 +486,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée spécifique sur les droits d’auteur face à l’IA générative.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -491,6 +498,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas d’évolution spécifique des quotas de diffusion sur les plateformes de streaming.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -513,6 +521,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas de nouvelle grille tarifaire pour les musées nationaux ou les bibliothèques.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -524,6 +533,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne présente pas de plan d’investissement chiffré dédié aux équipements sportifs.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -599,6 +609,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme chiffrée du régime des intermittents.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -656,6 +667,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de disposition nouvelle chiffrée sur les aides à la presse ou le livre.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -667,6 +679,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme spécifique du CNC ou de la chronologie des médias.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -678,6 +691,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de maintien ou de réforme du Pass Culture.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -717,6 +731,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition spécifique sur les droits d’auteur et l’IA.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -728,6 +743,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de mesure nouvelle sur les quotas des plateformes de streaming.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -750,6 +766,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée sur la tarification des musées.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -761,6 +778,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de programme budgétaire spécifique pour le sport ou les associations.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1132,6 +1150,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif chiffré nouveau sur les aides à la création.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1143,6 +1162,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition nouvelle sur les intermittents ou les artistes-auteurs.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1165,6 +1185,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne tranche pas sur le mode de financement futur ou une réforme de l’audiovisuel public.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1176,6 +1197,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure chiffrée nouvelle sur la presse ou les librairies.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1187,6 +1209,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas d’évolution du CNC ou de la chronologie des médias.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1198,6 +1221,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas d’évolution chiffrée du Pass Culture.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1237,6 +1261,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure nouvelle sur les droits d’auteur et l’IA.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1248,6 +1273,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de régulation nouvelle des plateformes de streaming.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1270,6 +1296,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition tarifaire nouvelle pour les musées et bibliothèques.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1281,6 +1308,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique pour le sport ou les associations.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1327,6 +1355,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif nouveau d’aides publiques à la création.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1338,6 +1367,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée du statut des intermittents.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1383,6 +1413,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée nouvelle des aides à la presse ou au livre.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1394,6 +1425,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de modification de la chronologie des médias ou du CNC.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1438,6 +1470,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de disposition nouvelle sur les droits d’auteur face à l’IA.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1449,6 +1482,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée sur les plateformes de streaming.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1471,6 +1505,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure nouvelle sur les musées ou bibliothèques.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1482,6 +1517,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré dédié au sport et aux associations.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

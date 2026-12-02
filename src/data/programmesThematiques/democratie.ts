@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées des 5 candidats pour la catégorie Démocratie (15 axes + 6 critères Commission de Venise/CC). */
+/** Données sourcées des 6 candidats pour la catégorie Démocratie (15 axes + 6 critères Commission de Venise/CC). */
 export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
   categorieId: 'democratie',
   mesuresParCandidat: {
@@ -100,6 +100,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré de fusion ou suppression d’agences de l’État.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -123,6 +124,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de modification du non-cumul des mandats ou de révocabilité.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -167,6 +169,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas d’abaissement de l’âge du droit de vote à 16 ans.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -299,6 +302,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas la suppression formelle de l’article 49.3.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -487,6 +491,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan spécifique dédié à la lutte contre les ingérences informationnelles étrangères.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -498,6 +503,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne propose pas de réforme institutionnelle dédiée au CESE ou aux corps intermédiaires.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -545,6 +551,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne propose pas de passage au scrutin proportionnel intégral.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -672,6 +679,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure chiffrée de révocabilité ou de modification du cumul des mandats.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -728,6 +736,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas d’abaissement du droit de vote à 16 ans.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -762,6 +771,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan législatif dédié aux ingérences numériques étrangères.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1281,6 +1291,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée sur le cumul des mandats ou le statut des élus.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1292,6 +1303,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de nouvelle loi spécifique sur la HATVP ou le lobbying.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1326,6 +1338,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne propose pas d’abaissement de l’âge du droit de vote.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1337,6 +1350,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de projet législatif chiffré sur la concentration des médias.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1348,6 +1362,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif nouveau spécifique contre la désinformation.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1534,6 +1549,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure nouvelle chiffrée sur le cumul des mandats.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1545,6 +1561,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée nouvelle de la HATVP ou du lobbying.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1579,6 +1596,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne propose pas de modification de l’âge du droit de vote ou du vote blanc.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1635,6 +1653,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme institutionnelle du dialogue avec les syndicats ou le CESE.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées et chiffrées des 5 candidats pour la catégorie Économie (15 axes). */
+/** Données sourcées et chiffrées des 6 candidats pour la catégorie Économie (15 axes). */
 export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
   categorieId: 'economie',
   mesuresParCandidat: {
@@ -221,6 +221,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan chiffré spécifique de simplification normative pour les entreprises.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -255,6 +256,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas de liste chiffrée de nationalisations ou de privatisations d’entreprises publiques.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1175,6 +1177,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 privilégie la stabilité fiscale sur le capital sans nouvelle hausse d’impôt patrimonial ni suppression totale des successions.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1208,6 +1211,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan sectoriel chiffré spécifique pour l’agriculture.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1219,6 +1223,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de dispositif fiscal ou budgétaire chiffré dédié au logement.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1285,6 +1290,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit ni vague de nationalisations ni programme chiffré de privatisations.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1421,6 +1427,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique sur la construction de logements.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

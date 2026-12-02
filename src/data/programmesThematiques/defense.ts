@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées des 5 candidats pour la catégorie Défense (15 axes + 6 critères LPM 2024-2030/RNS). */
+/** Données sourcées des 6 candidats pour la catégorie Défense (15 axes + 6 critères LPM 2024-2030/RNS). */
 export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
   categorieId: 'defense',
   mesuresParCandidat: {
@@ -137,6 +137,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas de cible chiffrée spécifique d’effectifs pour la réserve opérationnelle.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -148,6 +149,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition de rétablissement du service militaire obligatoire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -159,6 +161,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de format chiffré nouveau pour la Marine nationale ou l’Outre-mer.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -236,6 +239,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de doctrine chiffrée sur l’IA militaire ou le renseignement.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -411,6 +415,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas de rétablissement d’un service militaire obligatoire généralisé.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -495,6 +500,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan d’investissement chiffré spécifique sur les constellations satellitaires.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -638,6 +644,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas d’enveloppe bilatérale chiffrée nouvelle pour l’Ukraine.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -660,6 +667,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas d’objectif chiffré d’effectifs pour la réserve opérationnelle.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -671,6 +679,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition de rétablissement d’un service national obligatoire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -682,6 +691,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de format chiffré nouveau pour la Marine nationale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -693,6 +703,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de programme d’équipement chiffré sur les drones ou la défense aérienne.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -704,6 +715,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan budgétaire spécifique de cyberdéfense.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -715,6 +727,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de feuille de route chiffrée sur la défense spatiale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -726,6 +739,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de stratégie d’IA militaire dédiée.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -938,6 +952,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de cible chiffrée nouvelle sur les systèmes de défense antimissile ou de drones.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1240,6 +1255,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de cible chiffrée sur les systèmes sol-air ou les drones.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1251,6 +1267,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de volet chiffré spécifique sur la cyberdéfense.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1262,6 +1279,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée dédiée à l’espace militaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1273,6 +1291,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan spécifique sur l’IA militaire ou le renseignement.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1483,6 +1502,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de cible chiffrée nouvelle pour la Marine nationale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1494,6 +1514,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de programme chiffré nouveau sur les drones ou la défense antiaérienne.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1505,6 +1526,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de budget chiffré spécifique pour la cyberdéfense.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1516,6 +1538,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée dédiée au domaine spatial militaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

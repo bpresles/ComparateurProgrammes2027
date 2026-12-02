@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées et chiffrées des 5 candidats pour la catégorie Finances publiques (15 axes). */
+/** Données sourcées et chiffrées des 6 candidats pour la catégorie Finances publiques (15 axes). */
 export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
   categorieId: 'finances_publiques',
   mesuresParCandidat: {
@@ -125,6 +125,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas de modification générale des taux normaux de TVA.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -240,6 +241,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas de cessions d’actifs ni de rachats de participations publiques chiffrés.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -693,7 +695,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-2',
         titre: 'Stabilisation du ratio dette/PIB par le multiplicateur d’investissement',
         resume:
-          'Trajectoire appuyée sur la croissance induite par les 10 filières productives, la CADES et les leviers monétaires sur les 597 Md€ détenus par la BCE.',
+          'Trajectoire appuyée sur la croissance induite par les 10 filières productives et les leviers monétaires sur les 597 Md€ détenus par la BCE (en amortissement naturel ~60 Md€/an ; la CADES est neutre en périmètre consolidé SEC 2010).',
         badgeChiffre: '597 Md€ BCE',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -859,8 +861,8 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-12',
         titre: 'Circuit du Trésor, gel BCE, financement primaire et CADES',
         resume:
-          'Économies d’intérêts jusqu’à 33,2 Md€/an (circuit du Trésor, gel de 597 Md€ BCE, financement primaire) et réaffectation de 19 Md€/an de la CADES.',
-        badgeChiffre: '33,2 Md€ + 19 Md€ CADES',
+          'Économies d’intérêts jusqu’à 33,2 Md€/an en plafond théorique (circuit du Trésor, gel de 597 Md€ BCE décroissants, financement primaire) ; la réaffectation CADES (+19 Md€/an) constitue un transfert interne à la Sécurité sociale neutre (0 Md€) sur le déficit consolidé APU.',
+        badgeChiffre: '33,2 Md€ max · CADES neutre APU',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -873,7 +875,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             precedentIds: ['P-FIN-5'],
-            justification: 'Si la réaffectation CADES (+19 Md€) relève du droit interne, le gel de 597 Md€ BCE et le financement primaire à 0 % se heurtent à l’art. 123 TFUE.',
+            justification: 'La réaffectation CADES (+19 Md€) est un transfert interne APU neutre (0 Md€) sur le solde consolidé SEC 2010 ; le gel du stock BCE, le financement primaire à 0 % et les planchers obligatoires relèvent du Palier D (art. 123 et 63 TFUE : 0 % en scénario médian à traités constants).',
             refs: ['BDF_DETENTION', 'BCE_PSPP', 'LAUBACH_2009'],
           },
         ],
@@ -1001,6 +1003,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de réforme chiffrée des droits de succession.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1012,6 +1015,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne propose pas de modification des taux de TVA.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1131,6 +1135,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de liste chiffrée de privatisations ou de nationalisations.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1215,6 +1220,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de barème chiffré spécifique sur les droits de succession.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

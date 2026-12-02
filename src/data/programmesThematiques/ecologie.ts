@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées des 5 candidats pour la catégorie Écologie (15 axes + 6 critères HCC/SNBC3/RTE). */
+/** Données sourcées des 6 candidats pour la catégorie Écologie (15 axes + 6 critères HCC/SNBC3/RTE). */
 export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
   categorieId: 'ecologie',
   mesuresParCandidat: {
@@ -184,6 +184,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique sur la gestion quantitative de l’eau.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -251,6 +252,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif chiffré sur la consigne ou les filières de recyclage.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -499,6 +501,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de fonds pluriannuel chiffré spécifiquement dédié à l’adaptation climatique.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -637,6 +640,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan d’investissement ferroviaire chiffré, dans un cadre global réduisant l’investissement public (−15 Md€).',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1142,6 +1146,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de refonte chiffrée spécifique de MaPrimeRénov’ ou du DPE.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1153,6 +1158,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure chiffrée spécifique sur les ZFE ou le leasing social.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1164,6 +1170,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne présente pas d’enveloppe chiffrée dédiée aux infrastructures ferroviaires.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1227,6 +1234,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique sur la ressource en eau.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1249,6 +1257,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan spécifique sur la réduction des pesticides.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1305,6 +1314,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne présente pas de mesure chiffrée nouvelle sur l’économie circulaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1433,6 +1443,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan d’investissement chiffré dédié au ferroviaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1554,6 +1565,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de mesure chiffrée nouvelle sur le recyclage et l’économie circulaire.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',

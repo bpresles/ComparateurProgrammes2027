@@ -135,7 +135,7 @@ export interface LigneClassement {
   parti: string
   couleurVar: string
   estReference: boolean
-  /** Rang de 1 à 5 parmi les candidats ; null pour la trajectoire de référence « Sans réforme ». */
+  /** Rang de 1 à 6 parmi les candidats ; null pour la trajectoire de référence « Sans réforme ». */
   rang: number | null
   valeurPrincipale: number
   /** Écart vs « Sans réforme » dans l'unité du critère (points de % ou points d'indice global). */
@@ -248,7 +248,7 @@ function scoreSurEchelleObjective(critere: CritereElementaire, valeur: number): 
 }
 
 /**
- * Calcule le classement déterministe et transparent des 5 programmes (avec positionnement
+ * Calcule le classement déterministe et transparent des 6 programmes (avec positionnement
  * de la trajectoire « Sans réforme » comme repère) pour un critère et un horizon donnés.
  */
 export function calculerClassement(

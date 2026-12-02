@@ -193,4 +193,26 @@ describe('Synchronisation URL du comparateur', () => {
       verrouille: true,
     })
   })
+
+  it('lit et sérialise proprement le 3e scénario ?scenario=rupture sur toutes les vues', () => {
+    const comp = lireUrlComparateur('?vue=comparateur&scenario=rupture&annee=2035')
+    expect(comp.scenario).toBe('rupture')
+    expect(ecrireUrlComparateur(comp)).toBe('vue=comparateur&scenario=rupture&annee=2035')
+
+    const prog = lireUrlComparateur('?vue=programmes&scenario=rupture&categorie=finances_publiques')
+    expect(prog.scenario).toBe('rupture')
+    expect(ecrireUrlComparateur(prog)).toContain('scenario=rupture')
+
+    const invalide = lireUrlComparateur('?vue=comparateur&scenario=inconnu')
+    expect(invalide.scenario).toBe('median')
+
+    expect(resoudreScenario('rupture', 'fond', 'programmes', 'global-domaines', 'programme')).toEqual({
+      scenario: 'rupture',
+      verrouille: false,
+    })
+    expect(resoudreScenario('rupture', 'forme', 'programmes', 'global-domaines', 'programme')).toEqual({
+      scenario: '100',
+      verrouille: true,
+    })
+  })
 })

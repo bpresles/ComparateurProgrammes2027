@@ -32,6 +32,16 @@ export type NiveauPrecision =
   | 'orientation' // Principe général ou intention sans mécanisme détaillé
   | 'non-precise' // Aucune proposition documentée dans les sources publiques
 
+/**
+ * Distingue explicitement deux situations d'absence de mesure afin de garantir l'étanchéité
+ * entre Impact sur le fond et Qualité formelle :
+ * - 'non-publie' : livret thématique ou chiffrage non encore publié -> neutre sur le fond (socle 50 %),
+ *   sanctionné uniquement dans la Qualité formelle (F1 / F2) ;
+ * - 'inaction-assumee' : statu quo ou refus d'action assumé face à un problème structurel documenté ->
+ *   pénalité d'inaction (−10 %, socle ramené à 40 %) maintenue sur l'Impact sur le fond.
+ */
+export type NatureAbsenceMesure = 'non-publie' | 'inaction-assumee'
+
 export type NiveauChiffrage =
   | 'chiffre-finance' // Coût/gain chiffré ET financement ou évaluation indépendante identifié
   | 'chiffre-partiel' // Montant ou cible volumétrique chiffré sans bouclage complet
@@ -135,6 +145,8 @@ export interface MesureThematique {
   /** Repère chiffré affiché en badge (ex. « +20 % sur 5 ans », « 200 Md€ / 5 ans ») */
   badgeChiffre?: string
   niveauPrecision: NiveauPrecision
+  /** Précise si une absence ou un statu quo relève d'un livret/chiffrage non encore publié ou d'une inaction assumée. */
+  natureAbsence?: NatureAbsenceMesure
   niveauChiffrage: NiveauChiffrage
   vecteurJuridique: VecteurJuridique
   capaciteExecution: CapaciteExecution
@@ -220,8 +232,10 @@ export interface SousNoteDimensionFond {
   score: number
   max: number
   estMacro: boolean
-  /** Indique si la légère pénalité d'inaction (−10 % de la dimension) s'est appliquée faute d'axe documenté. */
+  /** Indique si la pénalité d'inaction (−10 % de la dimension) s'est appliquée pour statu quo / inaction assumée. */
   penaliteInactionAppliquee: boolean
+  /** Couverture de la dimension : documentée, livret non encore publié (neutre sur le fond) ou inaction assumée (−10 %). */
+  statutCouverture: 'documente' | 'non-publie' | 'inaction-assumee'
   detailMacro?: readonly SousNoteCritere[]
   impactsAppliques: readonly ImpactAppliqueFond[]
   precedentsIds: readonly string[]

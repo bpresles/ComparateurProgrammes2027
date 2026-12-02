@@ -85,7 +85,8 @@ export function lireUrlComparateur(search: string): EtatComparateurUrl {
                 ? 'comparateur'
                 : 'programmes'
   const sc = q.get('scenario')
-  const scenario: ScenarioExecution = sc === '100' ? '100' : 'median'
+  const scenario: ScenarioExecution =
+    sc === '100' ? '100' : sc === 'rupture' ? 'rupture' : 'median'
   const me = q.get('modeEval')
   const modeEvaluation: ModeEvaluation = me === 'forme' ? 'forme' : 'fond'
 

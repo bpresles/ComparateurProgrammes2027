@@ -43,7 +43,10 @@ export const SOCLE_2026 = {
   tauxApparentPct: 2.11,
   maturiteDetteAns: 8.5,
   muRenouvellement: 0.118,
+  /** Stock d'OAT détenu par l'Eurosystème (PSPP 359,5 Md€ + PEPP 237,5 Md€, BCE 31/10/2026). */
   stockOatBceMd: 597.0,
+  /** Rythme annuel moyen d'amortissement naturel (tombées non réinvesties sous QT Eurosystème, Md€/an). */
+  tombeesAnnuellesBceMd: 60.0,
 } as const
 
 /**

@@ -9,13 +9,17 @@ import {
   TAUX_EXECUTION_LEVIERS_MEDIAN,
   TAUX_EXECUTION_MEDIAN,
   TAUX_EXECUTION_SOUS_TYPE_MEDIAN,
+  TAUX_PALIER_B_MEDIAN,
+  TAUX_PALIER_JURIDIQUE,
   type CleIrf,
 } from '../data/parametresModele'
 import type {
   CategorieInstrument,
+  LevierMonetaireLigne,
   LeviersStructurels,
   MesureProgramme,
   OptionsMoteur,
+  PalierJuridique,
   PointAnnuel,
   ProgrammeCandidat,
   ResultatSimulation,
@@ -25,25 +29,139 @@ import type {
 
 const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v))
 
+/**
+ * Fraction du stock initial d'OAT détenu par l'Eurosystème (597 Md€ fin oct. 2026) encore en portefeuille
+ * l'année donnée, compte tenu de l'amortissement naturel PSPP/PEPP (~60 Md€/an de tombées non réinvesties).
+ */
+export function ratioStockBceResiduel(annee: number): number {
+  const ecoule = Math.max(0, annee - SOCLE_2026.annee)
+  const stockResiduel = Math.max(
+    0,
+    SOCLE_2026.stockOatBceMd - SOCLE_2026.tombeesAnnuellesBceMd * ecoule,
+  )
+  return stockResiduel / SOCLE_2026.stockOatBceMd
+}
+
 export function tauxExecutionMesure(
   categorie: CategorieInstrument,
   sousType: SousTypeMesure | undefined,
   scenario: ScenarioExecution,
   montantAnneePleine?: number,
+  palierJuridique: PalierJuridique = 'A',
+  transfertInterneApu = false,
 ): number {
+  // Identité comptable SEC 2010 : un transfert interne entre administrations publiques (ex. CADES -> Sécu)
+  // a un impact strictement nul (0 Md€) sur le solde public consolidé et la dette Maastricht dans TOUS les scénarios.
+  if (transfertInterneApu) return 0.0
   if (scenario === '100') return 1.0
-  // Asymétrie budgétaire réaliste et symétrique pour tous les candidats :
-  // - les hausses de dépenses votées (> 0) et baisses d'impôts (< 0) coûtent 100 % (pas de sous-exécution fictive réduisant le déficit) ;
+
+  // Réalisme économique et comportemental (strictement identique en Scénario médian et en Rupture / Révision des traités) :
+  // - les hausses de dépenses votées (> 0) et baisses d'impôts (< 0) coûtent 100 % ;
   // - les économies de dépenses (< 0) et hausses de recettes (> 0) subissent les taux empiriques de réalisation/recouvrement.
+  let rhoEco: number
   if (montantAnneePleine !== undefined) {
     const sens = SENS_CATEGORIE[categorie]
-    if (sens === 'depense' && montantAnneePleine > 0) return 1.0
-    if (sens === 'recette' && montantAnneePleine < 0 && sousType !== 'capitalisation') return 1.0
+    if (sens === 'depense' && montantAnneePleine > 0) {
+      rhoEco = 1.0
+    } else if (sens === 'recette' && montantAnneePleine < 0 && sousType !== 'capitalisation') {
+      rhoEco = 1.0
+    } else if (sousType && TAUX_EXECUTION_SOUS_TYPE_MEDIAN[sousType] !== undefined) {
+      rhoEco = TAUX_EXECUTION_SOUS_TYPE_MEDIAN[sousType]!
+    } else {
+      rhoEco = TAUX_EXECUTION_MEDIAN[categorie]
+    }
+  } else if (sousType && TAUX_EXECUTION_SOUS_TYPE_MEDIAN[sousType] !== undefined) {
+    rhoEco = TAUX_EXECUTION_SOUS_TYPE_MEDIAN[sousType]!
+  } else {
+    rhoEco = TAUX_EXECUTION_MEDIAN[categorie]
   }
-  if (sousType && TAUX_EXECUTION_SOUS_TYPE_MEDIAN[sousType] !== undefined) {
-    return TAUX_EXECUTION_SOUS_TYPE_MEDIAN[sousType]!
+
+  // Facteur juridique selon la grille à 4 paliers (A/B/C/D) :
+  // en Médian, Palier D = 0 % strict ; en Rupture, Paliers B/C/D débloqués à 100 %.
+  const rhoJuridique = TAUX_PALIER_JURIDIQUE[scenario][palierJuridique]
+  return rhoEco * rhoJuridique
+}
+
+export function tauxExecutionLevierMonetaire(
+  ligne: LevierMonetaireLigne,
+  scenario: ScenarioExecution,
+): number {
+  if (scenario === '100' || scenario === 'rupture') return 1.0
+  if (ligne.palierJuridique === 'B') {
+    return ligne.sousTypePalierB === 'bce_secondaire'
+      ? TAUX_PALIER_B_MEDIAN.bce_secondaire
+      : TAUX_PALIER_B_MEDIAN.flechage_epargne
   }
-  return TAUX_EXECUTION_MEDIAN[categorie]
+  return TAUX_PALIER_JURIDIQUE.median[ligne.palierJuridique]
+}
+
+export function tauxExecutionInvHorsApu(
+  h: NonNullable<LeviersStructurels['investissementHorsApu']>,
+  scenario: ScenarioExecution,
+): number {
+  if (scenario === '100') return 1.0
+  const palier: PalierJuridique =
+    h.palierJuridique ?? (h.typeEnveloppe === 'co_financement_ue' ? 'C' : 'A')
+  const rhoJur = TAUX_PALIER_JURIDIQUE[scenario][palier]
+  const rhoEco =
+    h.typeEnveloppe === 'pole_bancaire_national'
+      ? TAUX_EXECUTION_LEVIERS_MEDIAN.poleBancaireNational
+      : h.typeEnveloppe === 'co_financement_ue'
+        ? 1.0
+        : TAUX_EXECUTION_LEVIERS_MEDIAN.investissementHorsApuPrive
+  return rhoEco * rhoJur
+}
+
+function tauxExecutionRegulationPrix(
+  reg: NonNullable<LeviersStructurels['regulationPrixEnergie']>,
+  scenario: ScenarioExecution,
+): number {
+  if (scenario === '100') return 1.0
+  const palier = reg.palierJuridique ?? 'A'
+  const partA = reg.partPalierA ?? (palier === 'A' ? 1.0 : 0.0)
+  const rhoJur =
+    partA * TAUX_PALIER_JURIDIQUE[scenario].A +
+    (1 - partA) * TAUX_PALIER_JURIDIQUE[scenario][palier]
+  return TAUX_EXECUTION_LEVIERS_MEDIAN.regulationPrix * rhoJur
+}
+
+/**
+ * Calcule le ratio moyen de réalisation du plan d'investissement (inv_public > 0 + inv_hors_apu > 0)
+ * afin d'aligner strictement les emplois directs des filières et les coûts publics évités sur les
+ * volumes d'investissement réellement décaissés dans chaque scénario.
+ */
+function ratioRealisationPlanInvestissement(
+  mesures: readonly MesureProgramme[],
+  leviers: LeviersStructurels,
+  scenario: ScenarioExecution,
+): number {
+  if (scenario === '100') return 1.0
+  let totalAnnonce = 0
+  let totalRealise = 0
+
+  for (const m of mesures) {
+    if (m.categorie === 'inv_public' && m.montantAnneePleine > 0 && !m.transfertInterneApu) {
+      const rho = tauxExecutionMesure(
+        m.categorie,
+        m.sousType,
+        scenario,
+        m.montantAnneePleine,
+        m.palierJuridique,
+        m.transfertInterneApu,
+      )
+      totalAnnonce += m.montantAnneePleine
+      totalRealise += m.montantAnneePleine * rho
+    }
+  }
+
+  if (leviers.investissementHorsApu && leviers.investissementHorsApu.montantAnneePleine > 0) {
+    const h = leviers.investissementHorsApu
+    const rhoH = tauxExecutionInvHorsApu(h, scenario)
+    totalAnnonce += h.montantAnneePleine
+    totalRealise += h.montantAnneePleine * rhoH
+  }
+
+  return totalAnnonce > 0 ? totalRealise / totalAnnonce : 1.0
 }
 
 function creerPoint2026(og2026: number): PointAnnuel {
@@ -148,7 +266,7 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
       dettePct: (detteMd / pibNominal) * 100,
       spreadSouverain: 0,
       tauxMarche,
-      tauxApparent: SOCLE_2026.tauxApparentPct,
+      tauxApparent: prev.detteMd > 0 ? (chargeInteretsMd / prev.detteMd) * 100 : SOCLE_2026.tauxApparentPct,
       recettesNouvellesDirectesMd: 0,
       fuiteExterieureActive: false,
       ogFiscalBrut: 0,
@@ -162,6 +280,7 @@ interface AgregatsAnnee {
   depensesMdConst: number
   recettesMdConst: number
   invPublicMdConst: number
+  capitalProductifNetMdConst: number
   impotsProdIsDomestiquesMdConst: number
   impotsCapitalEtNichesMdConst: number
   cotisStandardMdConst: number
@@ -176,10 +295,10 @@ function agregerMesuresAnnee(
   indexAnneeReforme: number,
   scenario: ScenarioExecution,
 ): AgregatsAnnee {
-  const is100 = scenario === '100'
   let depensesMdConst = 0
   let recettesMdConst = 0
   let invPublicMdConst = 0
+  let capitalProductifNetMdConst = 0
   let impotsProdIsDomestiquesMdConst = 0
   let impotsCapitalEtNichesMdConst = 0
   let cotisStandardMdConst = 0
@@ -187,8 +306,18 @@ function agregerMesuresAnnee(
   const parCleIrf: Partial<Record<CleIrf, number>> = {}
 
   for (const m of mesures) {
+    // Transfert interne APU (ex. CADES -> Sécurité sociale) : strictement 0 Md€ consolidé dans tous les scénarios.
+    if (m.transfertInterneApu) continue
+
     const coefProfil = m.profil[indexAnneeReforme] ?? 1
-    const rho = tauxExecutionMesure(m.categorie, m.sousType, scenario, m.montantAnneePleine)
+    const rho = tauxExecutionMesure(
+      m.categorie,
+      m.sousType,
+      scenario,
+      m.montantAnneePleine,
+      m.palierJuridique,
+      m.transfertInterneApu,
+    )
     const montantEff = m.montantAnneePleine * coefProfil * rho
 
     if (SENS_CATEGORIE[m.categorie] === 'depense') {
@@ -197,7 +326,12 @@ function agregerMesuresAnnee(
       recettesMdConst += montantEff
     }
 
-    if (m.categorie === 'inv_public') invPublicMdConst += montantEff
+    if (m.categorie === 'inv_public') {
+      invPublicMdConst += montantEff
+      // Frontière uniforme investissement productif vs substitution (Pisani-Ferry & Mahfouz 2023 ; DG Trésor 2025)
+      const partProductive = m.partAjoutCapaciteProductive ?? 1.0
+      capitalProductifNetMdConst += montantEff * partProductive
+    }
 
     if (m.categorie === 'impots_production_is') {
       if (m.sousType === 'niches_fiscales' || m.sousType === 'multinationales') {
@@ -220,7 +354,8 @@ function agregerMesuresAnnee(
     let cleIrf: CleIrf = m.categorie
     if (m.sousType === 'mutuelles') cleIrf = 'mutuelles'
     else if (m.sousType === 'capitalisation') cleIrf = 'capitalisation'
-    else if (m.sousType === 'souverain_national') cleIrf = 'souverain_national'
+    else if (m.sousType === 'regularisation') cleIrf = 'regularisation'
+    else if (m.sousType === 'contribution_ue') cleIrf = 'contribution_ue'
     else if (m.sousType === 'niches_fiscales' || m.sousType === 'multinationales') {
       cleIrf = 'niches_fiscales'
     }
@@ -231,14 +366,10 @@ function agregerMesuresAnnee(
   let invHorsApuMdConst = 0
   if (leviers.investissementHorsApu) {
     const h = leviers.investissementHorsApu
-    const rhoH = is100
-      ? 1.0
-      : h.tauxMedianSpecifique !== undefined
-        ? h.tauxMedianSpecifique
-        : h.estInstitutionnelUE
-          ? TAUX_EXECUTION_LEVIERS_MEDIAN.leviersInstitutionnels
-          : TAUX_EXECUTION_LEVIERS_MEDIAN.investissementHorsApuPrive
+    const rhoH = tauxExecutionInvHorsApu(h, scenario)
     invHorsApuMdConst = h.montantAnneePleine * (h.profil[indexAnneeReforme] ?? 1) * rhoH
+    const partProductiveH = h.partAjoutCapaciteProductive ?? 1.0
+    capitalProductifNetMdConst += invHorsApuMdConst * partProductiveH
     parCleIrf.investissement_hors_apu = (parCleIrf.investissement_hors_apu ?? 0) + invHorsApuMdConst
   }
 
@@ -246,6 +377,7 @@ function agregerMesuresAnnee(
     depensesMdConst,
     recettesMdConst,
     invPublicMdConst,
+    capitalProductifNetMdConst,
     impotsProdIsDomestiquesMdConst,
     impotsCapitalEtNichesMdConst,
     cotisStandardMdConst,
@@ -264,7 +396,7 @@ export interface EntreeSimulationProgramme {
 
 /**
  * Simule la trajectoire macroéconomique et budgétaire 2026–2035 d'un programme
- * selon le scénario d'exécution ('median' ou '100').
+ * selon le scénario d'exécution ('median', 'rupture' ou '100').
  */
 export function simulerProgramme(
   programme: EntreeSimulationProgramme | ProgrammeCandidat,
@@ -274,7 +406,11 @@ export function simulerProgramme(
   const base = calculerTrajectoireBase(options)
   const points: PointAnnuel[] = [{ ...base[0] }]
   const is100 = scenario === '100'
-  const rhoInst = is100 ? 1.0 : TAUX_EXECUTION_LEVIERS_MEDIAN.leviersInstitutionnels
+  const ratioInvestPlan = ratioRealisationPlanInvestissement(
+    programme.mesures,
+    programme.leviers,
+    scenario,
+  )
 
   // Variables d'état dynamiques
   let capitalProdCumuleConst = 0
@@ -285,6 +421,7 @@ export function simulerProgramme(
   let deltaTauCap = 0
   let deltaUChomInst = 0
   let frictionRetraite = 0
+  let deltaTauxApparent = 0
   let ageCiblePrec = 0
   let smicPrec = 0
   let emploisPubPrec = 0
@@ -303,7 +440,7 @@ export function simulerProgramme(
 
     const agg = agregerMesuresAnnee(programme.mesures, programme.leviers, k, scenario)
 
-    // 1. Bloc Offre : PIB potentiel Y*_t (rendement durable du capital accumulé à 2 %/an net dès l'année suivante)
+    // 1. Bloc Offre : PIB potentiel Y*_t (rendement durable à 2 %/an net uniquement sur l'ajout net de capacité productive)
     const gainCapitalPotentiel =
       COEFF_OFFRE.rendementCapitalNet * (capitalProdCumuleConst / prev.pibReel)
 
@@ -341,7 +478,7 @@ export function simulerProgramme(
     const pibPotentiel = b.pibPotentiel * facteurOffre
     const croissancePotentielle = (pibPotentiel / prev.pibPotentiel - 1) * 100
 
-    // 2. Bloc Demande : convolution IRF (investissement productif vs demande courante), fuite extérieure, taux, prix
+    // 2. Bloc Demande : convolution IRF, fuite extérieure (demande courante + FBCF équipements), taux, prix
     let sommeIrfInvest = 0
     let sommeIrfCourant = 0
     for (const cle of Object.keys(TABLE_IRF) as CleIrf[]) {
@@ -371,16 +508,23 @@ export function simulerProgramme(
       COEFF_DEMANDE.kappaMin,
       COEFF_DEMANDE.kappaMax,
     )
-    const ogInvest = kappa * sommeIrfInvest
+    const ogInvestBrut = kappa * sommeIrfInvest
+    const fuiteInvestActive = ogInvestBrut > COEFF_DEMANDE.seuilSurchauffeInvest
+    const ogInvestNet = fuiteInvestActive
+      ? COEFF_DEMANDE.seuilSurchauffeInvest +
+        COEFF_DEMANDE.retentionApresFuiteInvest * (ogInvestBrut - COEFF_DEMANDE.seuilSurchauffeInvest)
+      : ogInvestBrut
+
     const ogCourantBrut = kappa * sommeIrfCourant
-    const fuiteExterieureActive = ogCourantBrut > COEFF_DEMANDE.seuilSurchauffeCourante
-    const ogCourantNet = fuiteExterieureActive
+    const fuiteCouranteActive = ogCourantBrut > COEFF_DEMANDE.seuilSurchauffeCourante
+    const ogCourantNet = fuiteCouranteActive
       ? COEFF_DEMANDE.seuilSurchauffeCourante +
         COEFF_DEMANDE.retentionApresFuite * (ogCourantBrut - COEFF_DEMANDE.seuilSurchauffeCourante)
       : ogCourantBrut
 
-    const ogFiscalBrut = ogInvest + ogCourantBrut
-    const ogFiscalNet = ogInvest + ogCourantNet
+    const fuiteExterieureActive = fuiteCouranteActive || fuiteInvestActive
+    const ogFiscalBrut = ogInvestBrut + ogCourantBrut
+    const ogFiscalNet = ogInvestNet + ogCourantNet
 
     // Paradoxe du labeur en union monétaire contrainte (Eggertsson, Ferrero & Raffo 2014) :
     // le taux d'intérêt réel augmente si le programme accentue la désinflation (prev.inflation < bPrev.inflation) ou creuse le spread.
@@ -390,7 +534,7 @@ export function simulerProgramme(
     const ogTaux = COEFF_DEMANDE.retroactionTaux * deltaTauxReelPrev
     const piReg = programme.leviers.regulationPrixEnergie
       ? (programme.leviers.regulationPrixEnergie.profilImpactInflationPts[k] ?? 0) *
-        (is100 ? 1.0 : TAUX_EXECUTION_LEVIERS_MEDIAN.regulationPrix)
+        tauxExecutionRegulationPrix(programme.leviers.regulationPrixEnergie, scenario)
       : 0
     const ogRegPrix = COEFF_DEMANDE.coeffDemandeRegPrix * Math.abs(piReg)
 
@@ -456,7 +600,7 @@ export function simulerProgramme(
     let immigresFilieres = 0
     if (programme.leviers.emploisFilieresInvest) {
       const ef = programme.leviers.emploisFilieresInvest
-      const coefSc = is100 ? 1.0 : 0.96
+      const coefSc = is100 ? 1.0 : ratioInvestPlan
       const chomCible = ef.emploisChomeursAnneePleineM * (ef.profil[k] ?? 1) * coefSc
       immigresFilieres = ef.travailleursImmigresAnneePleineM * (ef.profil[k] ?? 1) * coefSc
       deltaEmploisChomFilieres = chomCible - emploisChomFilieresPrec
@@ -495,8 +639,7 @@ export function simulerProgramme(
       COEFF_TRAVAIL.chomageMax,
     )
 
-    // 4. Finances publiques, leviers monétaires, spread souverain et dette
-    // Prélèvements nouveaux proportionnels au PIB avec programme + 35 % sur le surcroît réel d'activité (aligné 96f51f7).
+    // 4. Finances publiques, leviers monétaires (4 paliers + stock BCE décroissant), spread souverain symétrique et dette
     const recettesTendancielles = b.recettesMd * (deflateur / b.deflateur)
     const recettesNouvellesDirectesMd =
       (agg.recettesMdConst / SOCLE_2026.pibNominalMd) * pibNominal
@@ -507,7 +650,7 @@ export function simulerProgramme(
     const coutsEvitesMd = programme.leviers.coutsEvitesBudgetaires
       ? programme.leviers.coutsEvitesBudgetaires.montantAnneePleine *
         (programme.leviers.coutsEvitesBudgetaires.profil[k] ?? 1) *
-        (is100 ? 1.0 : TAUX_EXECUTION_LEVIERS_MEDIAN.coutsEvites) *
+        (is100 ? 1.0 : TAUX_EXECUTION_LEVIERS_MEDIAN.coutsEvites * ratioInvestPlan) *
         deflateur
       : 0
 
@@ -517,68 +660,109 @@ export function simulerProgramme(
       coutsEvitesMd +
       COEFF_FINANCES.stabilisateurChomage * (chomageBit - b.chomageBit) * pibNominal
 
-    // Leviers monétaires sur la charge d'intérêts
+    // Leviers monétaires et Trésor sur la charge d'intérêts (grille à 4 paliers + amortissement naturel du stock BCE)
     let leviersMonetairesMd = 0
-    let spreadNeutraliseParTresor = false
+    let partMarchePrive = 1.0
     if (programme.leviers.leviersMonetairesInterets) {
       const lm = programme.leviers.leviersMonetairesInterets
       if (lm.lignes && lm.lignes.length > 0) {
         for (const ligne of lm.lignes) {
-          const taux = is100 ? ligne.taux100 : ligne.tauxMedian
-          leviersMonetairesMd += ligne.montantMaxAnneePleine * (ligne.profil[k] ?? 1) * taux * deflateur
-          if (ligne.neutraliseSpreadMarche && taux >= 1.0) {
-            spreadNeutraliseParTresor = true
+          const taux = tauxExecutionLevierMonetaire(ligne, scenario)
+          if (taux <= 0) continue
+          const facteurNominal = ligne.amortissementStockBce
+            ? ratioStockBceResiduel(annee)
+            : deflateur
+          leviersMonetairesMd +=
+            ligne.montantMaxAnneePleine * (ligne.profil[k] ?? 1) * taux * facteurNominal
+          if (ligne.attenueSpreadPartDomestique && taux >= 1.0) {
+            partMarchePrive = COEFF_FINANCES.partMarchePriveSousTresorComplet
           }
         }
       } else {
-        leviersMonetairesMd = lm.montantMaxAnneePleine * (lm.profil[k] ?? 1) * rhoInst * deflateur
+        const tauxDefaut = TAUX_PALIER_JURIDIQUE[scenario].D
+        leviersMonetairesMd =
+          lm.montantMaxAnneePleine * (lm.profil[k] ?? 1) * tauxDefaut * deflateur
       }
     }
 
-    let spreadInst = 0
-    if (
-      programme.leviers.regleOrOuCredibilite &&
-      prev.deficitPct <= bPrev.deficitPct - COEFF_FINANCES.seuilAmeliorationDeficitCredible
-    ) {
-      spreadInst += COEFF_FINANCES.spreadInstRegleOr * rhoInst
-    }
-    if (
-      programme.leviers.risqueConfrontationTraites &&
-      !spreadNeutraliseParTresor &&
-      prev.deficitPct > COEFF_FINANCES.seuilDeficitConfrontation
-    ) {
-      spreadInst += COEFF_FINANCES.spreadInstConfrontation * (1 - rhoInst)
+    // Spread souverain OAT : fondamentaux continus (Laubach 2009 ; Borgy et al. 2011) + symétrie stricte des chocs de crédibilité
+    const effetDetteSpread =
+      COEFF_FINANCES.spreadParPtDette * (prev.dettePct - bPrev.dettePct) +
+      COEFF_FINANCES.spreadSurprime130 *
+        (Math.max(0, prev.dettePct - COEFF_FINANCES.seuilDetteSpread) -
+          Math.max(0, bPrev.dettePct - COEFF_FINANCES.seuilDetteSpread))
+    const effetDeficitSpread =
+      COEFF_FINANCES.spreadParPtDeficit * (prev.deficitPct - bPrev.deficitPct)
+
+    // Canal 1 (symétrique dans les 3 scénarios) : choc de déficit primaire non financé (calibré sur H7 — mini-budget UK 2022)
+    const defPrimPrevPct = ((prev.depensesPrimairesMd - prev.recettesMd) / prev.pibNominal) * 100
+    const bDefPrimPrevPct = ((bPrev.depensesPrimairesMd - bPrev.recettesMd) / bPrev.pibNominal) * 100
+    const deltaDefPrimPrev = defPrimPrevPct - bDefPrimPrevPct
+    const spreadChocBudgetaire = Math.min(
+      COEFF_FINANCES.plafondChocDeficitPrimaire,
+      COEFF_FINANCES.penteChocDeficitPrimaire *
+        Math.max(0, deltaDefPrimPrev - COEFF_FINANCES.seuilChocDeficitPrimaire),
+    )
+
+    // Canal 2 (en Scénario médian uniquement) : bras de fer juridique non résolu avec la BCE / traités UE (Palier D)
+    // En Rupture / Révision des traités et Programme à 100 %, l'obstacle juridique UE est levé par hypothèse,
+    // mais les contraintes macroéconomiques réelles (fondamentaux dette/déficit + Canal 1) restent actives.
+    const conflitUeNonResolu =
+      scenario === 'median' && Boolean(programme.leviers.risqueConfrontationTraites)
+    let spreadChocUe = 0
+    if (conflitUeNonResolu) {
+      const ratioConflit = clamp(
+        (prev.deficitPct - COEFF_FINANCES.seuilBasDeficitConfrontation) /
+          (COEFF_FINANCES.seuilHautDeficitConfrontation -
+            COEFF_FINANCES.seuilBasDeficitConfrontation),
+        COEFF_FINANCES.plancherRatioConfrontation,
+        1.0,
+      )
+      spreadChocUe = COEFF_FINANCES.spreadInstConfrontation * ratioConflit
     }
 
-    const ecartDettePrev = prev.dettePct - bPrev.dettePct
+    let spreadBonusCredibilite = 0
+    if (
+      programme.leviers.regleOrOuCredibilite &&
+      !conflitUeNonResolu &&
+      prev.deficitPct <= bPrev.deficitPct - COEFF_FINANCES.seuilAmeliorationDeficitCredible
+    ) {
+      spreadBonusCredibilite = COEFF_FINANCES.spreadInstRegleOr
+    }
+
     const spreadSouverainBrut = clamp(
-      COEFF_FINANCES.spreadParPtDette * ecartDettePrev +
-        COEFF_FINANCES.spreadSurprime130 *
-          Math.max(0, prev.dettePct - COEFF_FINANCES.seuilDetteSpread) *
-          Math.sign(ecartDettePrev) +
-        COEFF_FINANCES.spreadParPtDeficit * (prev.deficitPct - bPrev.deficitPct) +
-        spreadInst,
+      effetDetteSpread +
+        effetDeficitSpread +
+        spreadChocBudgetaire +
+        spreadChocUe +
+        spreadBonusCredibilite,
       COEFF_FINANCES.spreadMin,
       COEFF_FINANCES.spreadMax,
     )
-    // Lorsque le circuit du Trésor est mobilisé à 100 %, il neutralise à la fois la panique et la sur-compression de marché.
-    const spreadSouverain = spreadNeutraliseParTresor ? 0 : spreadSouverainBrut
+    const spreadSouverain = spreadSouverainBrut * partMarchePrive
 
     const tauxMarche = Math.max(COEFF_FINANCES.tauxMarcheMin, b.tauxMarche + spreadSouverain)
     const mu = SOCLE_2026.muRenouvellement
-    const tauxApparent = (1 - mu) * prev.tauxApparent + mu * (b.tauxApparent + spreadSouverain)
+    deltaTauxApparent = (1 - mu) * deltaTauxApparent + mu * spreadSouverain
 
+    // Dynamique complète de la charge d'intérêts :
+    // - renouvellement progressif du stock de base au rythme mu (8,5 ans) ;
+    // - écart de dette cumulé (y compris les rachats de titres financiers hors déficit type Engie ~48 Md€, demi-année à l'émission)
+    //   financé au taux marginal OAT de marché (tauxMarche).
+    const achatsTitresMd = programme.leviers.achatsTitresDetteMd?.[annee] ?? 0
+    const ecartDetteBaseMd = prev.detteMd - bPrev.detteMd + 0.5 * achatsTitresMd
     const chargeInteretsMd = Math.max(
       0,
       b.chargeInteretsMd * (deflateur / b.deflateur) +
-        (tauxApparent / 100) * (prev.detteMd - bPrev.detteMd) +
-        ((tauxApparent - b.tauxApparent) / 100) * bPrev.detteMd -
+        (tauxMarche / 100) * ecartDetteBaseMd +
+        (deltaTauxApparent / 100) * bPrev.detteMd -
         leviersMonetairesMd,
     )
+    const tauxApparent =
+      prev.detteMd > 0 ? (chargeInteretsMd / prev.detteMd) * 100 : SOCLE_2026.tauxApparentPct
 
     const depensesTotalesMd = depensesPrimairesMd + chargeInteretsMd
     const deficitMd = depensesTotalesMd - recettesMd
-    const achatsTitresMd = programme.leviers.achatsTitresDetteMd?.[annee] ?? 0
     const detteMd = prev.detteMd + deficitMd + achatsTitresMd
 
     points.push({
@@ -612,9 +796,9 @@ export function simulerProgramme(
       ogFiscalBrut,
     })
 
-    // Accumulation du capital productif (positif si investissement, négatif si coupes d'investissement)
+    // Accumulation du capital productif net (uniquement la part d'ajout net de capacité productive, hors substitution)
     // et hystérèse potentielle en cas d'aggravation profonde du sous-emploi (DeLong & Summers 2012, FMI 2023).
-    capitalProdCumuleConst += agg.invPublicMdConst + agg.invHorsApuMdConst
+    capitalProdCumuleConst += agg.capitalProductifNetMdConst
     const aggravationSousEmploi =
       outputGap < COEFF_OFFRE.seuilHystereseOg
         ? Math.max(0, b.outputGap - outputGap)

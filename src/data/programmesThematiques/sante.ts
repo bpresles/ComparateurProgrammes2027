@@ -1,6 +1,6 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
 
-/** Données sourcées des 5 candidats pour la catégorie Santé (15 axes + 6 critères DREES/HCAAM/HAS). */
+/** Données sourcées des 6 candidats pour la catégorie Santé (15 axes + 6 critères DREES/HCAAM/HAS). */
 export const DONNEES_SANTE: DonneesCategorieProgramme = {
   categorieId: 'sante',
   mesuresParCandidat: {
@@ -114,6 +114,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne propose pas de bascule complète des mutuelles vers un « 100 % Sécu » ni de hausse des franchises.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -168,6 +169,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de loi grand âge chiffrée spécifique pour les EHPAD.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -190,6 +192,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de mesure restrictive chiffrée sur les arrêts maladie.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -201,6 +204,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif chiffré sur l’IA médicale ou la télémédecine.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -338,6 +342,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan pluriannuel chiffré consacré spécifiquement à la psychiatrie ou à la santé mentale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -349,6 +354,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de programme chiffré dédié à la médecine scolaire ou aux campagnes de dépistage.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -360,6 +366,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne présente pas de dispositif réglementaire nouveau sur la santé environnementale ou les polluants.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -415,6 +422,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne précise pas de stratégie chiffrée sur la télémédecine ou l’IA médicale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -566,6 +574,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan chiffré spécifique pour la psychiatrie ou la santé mentale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -588,6 +597,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique sur la santé environnementale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -599,6 +609,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme chiffrée des EHPAD ou du grand âge.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1046,6 +1057,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne prévoit pas de réforme de la répartition Sécurité sociale / mutuelles.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1057,6 +1069,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de plan chiffré spécifique sur la psychiatrie ou la santé mentale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1079,6 +1092,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de disposition nouvelle chiffrée sur l’alimentation ou les polluants.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1112,6 +1126,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan industriel spécifique contre les pénuries de médicaments.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1150,6 +1165,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition nouvelle chiffrée sur la santé numérique.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1161,6 +1177,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne présente pas de proposition chiffrée de modification de l’AME.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1196,6 +1213,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne fixe pas d’objectif chiffré annuel d’étudiants formés en médecine.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1240,6 +1258,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de dispositif chiffré nouveau sur les urgences hospitalières.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1251,6 +1270,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne modifie pas la répartition entre Sécurité sociale et complémentaires.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1262,6 +1282,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan chiffré spécifique pour la psychiatrie.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1273,6 +1294,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de plan chiffré nouveau en matière de prévention.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1284,6 +1306,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne comporte pas de proposition chiffrée sur la santé environnementale.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1295,6 +1318,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de réforme chiffrée sur le grand âge ou les EHPAD.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
@@ -1306,6 +1330,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         resume:
           'Le programme public disponible à fin novembre 2026 ne détaille pas de dispositif chiffré de souveraineté pharmaceutique.',
         niveauPrecision: 'non-precise',
+        natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
