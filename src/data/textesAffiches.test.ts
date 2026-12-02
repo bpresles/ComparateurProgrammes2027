@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from './candidats'
 import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from './programmesThematiques'
@@ -42,5 +44,21 @@ describe('Textes affichés sur le front', () => {
     expect(textes.length).toBeGreaterThan(1000)
     const fautifs = textes.filter(([, t]) => REFERENCE_INTERNE.test(t)).map(([c, t]) => `${c} : ${t}`)
     expect(fautifs).toEqual([])
+  })
+
+  it('aligne la page Méthode et le README sur le socle baseline sans anciens chiffres obsolètes', () => {
+    const methode = readFileSync(
+      resolve(import.meta.dir, '../components/methodologie/PanneauMethode.tsx'),
+      'utf8',
+    )
+    const readme = readFileSync(resolve(import.meta.dir, '../../README.md'), 'utf8')
+    // PanneauMethode dérive dynamiquement ses jalons chiffrés du socle et de la trajectoire tendancielle
+    expect(methode).toContain("from '../../data/baseline'")
+    expect(methode).toContain("from '../../model/moteur'")
+
+    const chiffresObsoletes =
+      /119[,.]8|139[,.]7|0[,.]4\s*%\s*en\s*2027|0[,.]45\s*%|0[,.]7\s*%\s*en\s*2028|0[,.]75\s*%|dépenses\s*57[,.]6/i
+    expect(chiffresObsoletes.test(methode)).toBe(false)
+    expect(chiffresObsoletes.test(readme)).toBe(false)
   })
 })

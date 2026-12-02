@@ -1,10 +1,24 @@
 import { useEffect } from 'react'
 import { ExternalLink, X } from 'lucide-react'
+import { SOCLE_2026 } from '../../data/baseline'
 import { PRECEDENTS_HISTORIQUES } from '../../data/precedentsHistoriques'
 import { PRECEDENTS_SECTORIELS } from '../../data/precedentsSectoriels'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { CATEGORIES_SOURCES_LABELS, DATE_VERIFICATION, SOURCES } from '../../data/sources'
+import { fmtPct } from '../../lib/format'
+import { calculerTrajectoireBase } from '../../model/moteur'
 import type { CategorieSource, SourceReference } from '../../model/types'
+
+const TRAJECTOIRE_BASE = calculerTrajectoireBase()
+const BASE_2026 = TRAJECTOIRE_BASE[0]
+const BASE_2027 = TRAJECTOIRE_BASE[1]
+const BASE_2028 = TRAJECTOIRE_BASE[2]
+const BASE_2029 = TRAJECTOIRE_BASE[3]
+const BASE_2030 = TRAJECTOIRE_BASE[4]
+const BASE_2032 = TRAJECTOIRE_BASE[6]
+const BASE_2035 = TRAJECTOIRE_BASE[9]
+const CROISSANCE_MOY_BASE_27_35 =
+  (Math.pow(BASE_2035.pibReel / BASE_2026.pibReel, 1 / 9) - 1) * 100
 
 const ORDRE_CATEGORIES: readonly CategorieSource[] = [
   'programme',
@@ -75,7 +89,7 @@ export function PanneauMethode({
         <section className="mt-5 space-y-3 text-sm leading-relaxed text-ink">
           <h3 className="text-base font-bold">Comment fonctionne ce comparateur ?</h3>
           <p>
-            <strong>1. Un point de départ commun fin novembre 2026 (récession technique) :</strong> toutes les courbes partent des comptes nationaux détaillés de l’Insee du 27 novembre 2026 (T3 révisé à −0,2 %, acquis 2026 à +0,1 %, chômage BIT à 8,2 %, épargne record à 17,9 %) et des prévisions d’automne de la Commission européenne du 17 novembre 2026 (recettes publiques 52,2 % du PIB, dépenses 57,7 %, déficit 5,5 % et dette 119,2 % en 2026 ; croissance +0,6 % en 2027 et +1,4 % en 2028 ; déficit 5,4 % puis 5,7 %). Sans réforme, la structure 2028 est prolongée à politique inchangée, portant la dette tendancielle à 140,3 % du PIB en 2035.
+            <strong>1. Un point de départ commun fin novembre 2026 (récession technique) :</strong> toutes les courbes partent des comptes nationaux détaillés de l’Insee du 27 novembre 2026 (T3 révisé à −0,2 %, acquis 2026 à {fmtPct(SOCLE_2026.croissanceReellePct, 1, true)}, chômage BIT à {fmtPct(SOCLE_2026.chomageBitPct)}, taux d’épargne record à 17,9 %) et des prévisions d’automne de la Commission européenne du 17 novembre 2026 (recettes publiques {fmtPct(SOCLE_2026.recettesPctPib)} du PIB, dépenses {fmtPct(SOCLE_2026.depensesPctPib)}, déficit 2026 à <strong>{fmtPct(SOCLE_2026.deficitPctPib)}</strong> et dette fin 2026 à <strong>{fmtPct(SOCLE_2026.dettePctPib)}</strong> du PIB). Sur la trajectoire tendancielle sans réforme, la croissance suit une reprise graduelle de {fmtPct(BASE_2027.croissanceReelle, 1, true)} en 2027 et {fmtPct(BASE_2028.croissanceReelle, 1, true)} en 2028, puis {fmtPct(BASE_2029.croissanceReelle)} en 2029 et {fmtPct(BASE_2030.croissanceReelle, 2)} à partir de 2030 (soit <strong>{fmtPct(CROISSANCE_MOY_BASE_27_35, 2, true)}/an</strong> en moyenne sur 2027–2035), avec un déficit à {fmtPct(BASE_2027.deficitPct)} en 2027 puis <strong>{fmtPct(BASE_2028.deficitPct)}</strong> dès 2028 (structure 2028 prolongée à politique inchangée), portant la dette tendancielle à <strong>{fmtPct(BASE_2032.dettePct)}</strong> du PIB en 2032 et <strong>{fmtPct(BASE_2035.dettePct)}</strong> en 2035.
           </p>
           <p>
             <strong>2. Neutralité comptable stricte de la CADES (périmètre APU consolidé / SEC 2010) :</strong> la CRDS et la fraction de CSG affectées à la CADES (~19 Md€/an) figurent déjà dans les 52,2 % de recettes publiques de la trajectoire de base. Leur réaffectation vers la Sécurité sociale constitue un transfert interne entre administrations publiques : elle améliore le solde comptable propre à la branche Retraites / Sécurité sociale, mais son impact sur le solde public consolidé (APU) et la dette Maastricht vaut strictement <strong>0 Md€ dans les trois scénarios</strong> (y compris « Rupture / Révision des traités » et « Programme à 100 % »).

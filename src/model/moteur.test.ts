@@ -36,11 +36,19 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     expect(base.find((p) => p.annee === 2028)!.deficitPct).toBeCloseTo(5.7, 4)
     expect(base.find((p) => p.annee === 2028)!.dettePct).toBeCloseTo(123.2, 1)
 
+    const p2029 = base.find((p) => p.annee === 2029)!
     const p2030 = base.find((p) => p.annee === 2030)!
-    // Au-delà de 2028 : structure 2028 maintenue (déficit 5,7 %), extrapolation du projet sans source externe
+    const p2032 = base.find((p) => p.annee === 2032)!
+    const p2035 = base.find((p) => p.annee === 2035)!
+    // Au-delà de 2028 : structure 2028 maintenue (déficit 5,7 %), croissance potentielle 1,0 % (2029) puis 1,05 % (2030–2035)
+    expect(p2029.croissanceReelle).toBeCloseTo(1.0, 4)
+    expect(p2030.croissanceReelle).toBeCloseTo(1.05, 4)
+    expect(p2035.croissanceReelle).toBeCloseTo(1.05, 4)
+    const cagr2735 = (Math.pow(p2035.pibReel / p2026.pibReel, 1 / 9) - 1) * 100
+    expect(cagr2735).toBeCloseTo(1.03, 2)
     expect(p2030.deficitPct).toBeCloseTo(5.7, 6)
-    expect(p2030.dettePct).toBeGreaterThan(126.0)
-    expect(p2030.dettePct).toBeLessThan(131.0)
+    expect(p2032.dettePct).toBeCloseTo(133.3, 1)
+    expect(p2035.dettePct).toBeCloseTo(140.3, 1)
   })
 
   it('un programme vide reproduit identiquement la trajectoire de référence', () => {
