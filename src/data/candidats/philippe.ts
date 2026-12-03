@@ -7,8 +7,8 @@ import type { ProgrammeCandidat } from '../../model/types'
  * du « deal fiscal » neutre (−50 Md€ aides / −50 Md€ impôts de production). Les seules économies concrètement
  * documentées hors deal fiscal totalisent −45 Md€/an en 2032 (−20 retraites, −10 chômage/maladie, −15 État/250 000
  * postes, soit ~140 Md€ cumulés sur 2027–2031), ce qui laisse ~65 Md€/an d'économies supplémentaires non ventilées à
- * fin novembre 2026 : par fidélité documentaire, seules les mesures chiffrées sont codées (déficit 2032 à 4,6 % en
- * Programme à 100 % et 5,3 % en Médian).
+ * fin novembre 2026 : par fidélité documentaire, seules les mesures chiffrées sont codées (déficit 2032 à 5,4 % en
+ * Programme à 100 % et 6,1 % en Médian).
  */
 export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
   id: 'philippe',
@@ -44,7 +44,7 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       montantAnneePleine: -20.0,
       profil: [0.15, 0.35, 0.55, 0.75, 0.90, 1, 1, 1, 1],
       statut: 'evaluation-externe',
-      refs: ['PHIL_LCP_SENAT', 'COR_RAPPORT'],
+      refs: ['PHIL_LCP_SENAT', 'COR_RAPPORT', 'IPP_RETRAITES_2026'],
     },
     {
       id: 'phil-fonc',
@@ -62,7 +62,7 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       montantAnneePleine: -10.0,
       profil: [0.30, 0.70, 0.90, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['PHIL_PROG', 'UNEDIC'],
+      refs: ['PHIL_PROG', 'UNEDIC', 'UNEDIC_DEGRESSIVITE_2025'],
     },
     {
       id: 'phil-alloc-fam',
@@ -98,7 +98,8 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       montantAnneePleine: -5.0,
       profil: [0.30, 0.75, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['PHIL_PROG'],
+      refs: ['PHIL_PROG', 'CAHUC_CARCILLO_2014', 'PFL_2026'],
+      note: 'Les évaluations empiriques de la défiscalisation des heures supplémentaires (Cahuc & Carcillo 2014) ne mettent pas en évidence d’effet significatif sur le volume total d’heures travaillées ; l’effet offre retenu ci-dessous correspond uniquement à la flexibilité des accords d’entreprise sur le temps de travail.',
     },
   ],
   leviers: {
@@ -110,7 +111,7 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       deltaPts: -0.45,
     },
     offreHeuresPct: {
-      pctCible: 0.8,
+      pctCible: 0.5,
     },
     emploisPublicsDelta: {
       postesMillions: -0.25,

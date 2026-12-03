@@ -36,19 +36,27 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     expect(base.find((p) => p.annee === 2028)!.deficitPct).toBeCloseTo(5.7, 4)
     expect(base.find((p) => p.annee === 2028)!.dettePct).toBeCloseTo(123.2, 1)
 
+    const p2028 = base.find((p) => p.annee === 2028)!
     const p2029 = base.find((p) => p.annee === 2029)!
     const p2030 = base.find((p) => p.annee === 2030)!
     const p2032 = base.find((p) => p.annee === 2032)!
     const p2035 = base.find((p) => p.annee === 2035)!
-    // Au-delà de 2028 : structure 2028 maintenue (déficit 5,7 %), croissance potentielle 1,0 % (2029) puis 1,05 % (2030–2035)
+    // Au-delà de 2028 : dépenses primaires maintenues à leur niveau 2028, intérêts endogènes par renouvellement de la dette
+    // au taux OAT de marché (taux apparent croissant vers le taux de marché, sans baisse artificielle).
     expect(p2029.croissanceReelle).toBeCloseTo(1.0, 4)
     expect(p2030.croissanceReelle).toBeCloseTo(1.05, 4)
     expect(p2035.croissanceReelle).toBeCloseTo(1.05, 4)
     const cagr2735 = (Math.pow(p2035.pibReel / p2026.pibReel, 1 / 9) - 1) * 100
     expect(cagr2735).toBeCloseTo(1.03, 2)
-    expect(p2030.deficitPct).toBeCloseTo(5.7, 6)
-    expect(p2032.dettePct).toBeCloseTo(133.3, 1)
-    expect(p2035.dettePct).toBeCloseTo(140.3, 1)
+    expect(p2029.tauxApparent).toBeGreaterThan(p2028.tauxApparent)
+    expect(p2032.tauxApparent).toBeGreaterThan(p2029.tauxApparent)
+    expect(p2035.tauxApparent).toBeGreaterThan(p2032.tauxApparent)
+    expect(p2035.tauxApparent).toBeLessThan(p2035.tauxMarche)
+    expect(p2030.deficitPct).toBeCloseTo(6.12, 2)
+    expect(p2032.deficitPct).toBeCloseTo(6.47, 2)
+    expect(p2035.deficitPct).toBeCloseTo(6.93, 2)
+    expect(p2032.dettePct).toBeCloseTo(133.0, 1)
+    expect(p2035.dettePct).toBeCloseTo(141.2, 1)
   })
 
   it('un programme vide reproduit identiquement la trajectoire de référence', () => {
@@ -312,5 +320,147 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     )
     expect(relance.points[1].croissanceReelle).toBeGreaterThan(base[1].croissanceReelle)
     expect(relance.points[1].chomageBit).toBeLessThan(base[1].chomageBit)
+  })
+
+  it('applique la transmission asymétrique des baisses de TVA (Benzarti & Carloni 2019), la pondération TTF et la semi-élasticité ~0,57', () => {
+    const base = calculerTrajectoireBase()
+    const hausseTva = simulerProgramme(
+      {
+        id: 'tva-hausse',
+        nom: 'Hausse taxes conso',
+        mesures: [
+          {
+            id: 'm-tva-h',
+            libelle: 'Hausse taxes consommation',
+            categorie: 'recettes_conso_ecolo_fraude',
+            montantAnneePleine: 20,
+            profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+            statut: 'hypothese-modelisation',
+            refs: [],
+          },
+        ],
+        leviers: {},
+      },
+      '100',
+    )
+    const baisseTva = simulerProgramme(
+      {
+        id: 'tva-baisse',
+        nom: 'Baisse TVA',
+        mesures: [
+          {
+            id: 'm-tva-b',
+            libelle: 'Baisse TVA énergie',
+            categorie: 'recettes_conso_ecolo_fraude',
+            sousType: 'tva_baisse',
+            montantAnneePleine: -20,
+            profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+            statut: 'hypothese-modelisation',
+            refs: [],
+          },
+        ],
+        leviers: {},
+      },
+      '100',
+    )
+    const impactHausse = Math.abs(hausseTva.points[2].pibReel - base[2].pibReel)
+    const impactBaisse = Math.abs(baisseTva.points[2].pibReel - base[2].pibReel)
+    expect(impactBaisse).toBeLessThan(impactHausse)
+
+    // Semi-élasticité du solde public au PIB : pour +1 pt de PIB réel induit (via investissement hors APU neutre en dépense),
+    // le ratio déficit/PIB s'améliore d'environ 0,55 à 0,62 pt (repère Commission européenne / OCDE / PFL : ~0,57 pt).
+    const chocPibPur = simulerProgramme(
+      {
+        id: 'choc-pib-pur',
+        nom: 'Choc PIB hors APU',
+        mesures: [],
+        leviers: {
+          investissementHorsApu: {
+            montantAnneePleine: 30,
+            profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+            description: 'Choc test semi-élasticité',
+            refs: [],
+          },
+        },
+      },
+      '100',
+    )
+    const deltaPibPct = ((chocPibPur.points[1].pibReel / base[1].pibReel) - 1) * 100
+    const deltaDeficitPct = base[1].deficitPct - chocPibPur.points[1].deficitPct
+    const semiElasticite = deltaDeficitPct / deltaPibPct
+    expect(semiElasticite).toBeGreaterThan(0.54)
+    expect(semiElasticite).toBeLessThan(0.64)
+
+    // Pondération empirique TTF (50 %) et fraude fiscale (45 %) en Médian, 100 % en Programme à 100 %
+    expect(tauxExecutionMesure('recettes_conso_ecolo_fraude', 'ttf', 'median', 5, 'A')).toBe(0.5)
+    expect(tauxExecutionMesure('recettes_conso_ecolo_fraude', 'fraude', 'median', 8, 'A')).toBe(0.45)
+    expect(tauxExecutionMesure('recettes_conso_ecolo_fraude', 'ttf', '100', 5, 'A')).toBe(1.0)
+    // Kérosène international (Palier C) : 35 % * 0,82 en Médian, 100 % en Programme à 100 %
+    expect(
+      tauxExecutionMesure('recettes_conso_ecolo_fraude', undefined, 'median', 2.5, 'C'),
+    ).toBeCloseTo(0.82 * 0.35, 6)
+  })
+
+  it('applique symétriquement le canal offre de la population active migratoire et la pondération nette économies immigration', () => {
+    const base = calculerTrajectoireBase()
+    const profilCumul = [1 / 9, 2 / 9, 3 / 9, 4 / 9, 5 / 9, 6 / 9, 7 / 9, 8 / 9, 1]
+
+    const restriction = simulerProgramme(
+      {
+        id: 'mig-restrict',
+        nom: 'Restriction migratoire',
+        mesures: [],
+        leviers: {
+          migrationPopulationActiveM: {
+            actifsMillionsCible: -0.4,
+            profil: profilCumul,
+            palierJuridique: 'A',
+            description: 'Test restriction flux',
+            refs: [],
+          },
+        },
+      },
+      '100',
+    )
+    const apport = simulerProgramme(
+      {
+        id: 'mig-apport',
+        nom: 'Apport migratoire',
+        mesures: [],
+        leviers: {
+          migrationPopulationActiveM: {
+            actifsMillionsCible: 0.4,
+            profil: profilCumul,
+            palierJuridique: 'A',
+            description: 'Test apport flux',
+            refs: [],
+          },
+        },
+      },
+      '100',
+    )
+
+    // Symétrie stricte sur le PIB potentiel (Ortega & Peri 2014 ; FMI Jaumotte et al. 2016 ; d'Albis et al. 2018)
+    const ecartNeg = (restriction.points[9].pibPotentiel / base[9].pibPotentiel - 1) * 100
+    const ecartPos = (apport.points[9].pibPotentiel / base[9].pibPotentiel - 1) * 100
+    expect(ecartNeg).toBeLessThan(-1.0)
+    expect(ecartPos).toBeGreaterThan(1.0)
+    expect(Math.abs(ecartNeg + ecartPos)).toBeLessThan(1e-9)
+
+    // Apport migratoire : pas de hausse du chômage agrégé (d'Albis et al. 2018–2019) ;
+    // Restriction migratoire : léger frottement d'appariement sur le NAIRU et les prix (East et al. JOLE 2023 ; Clemens et al. AER 2018)
+    expect(Math.abs(apport.points[9].chomageBit - base[9].chomageBit)).toBeLessThan(0.05)
+    expect(restriction.points[9].chomageBit).toBeGreaterThan(base[9].chomageBit + 0.05)
+    expect(restriction.points[9].chomageBit).toBeLessThan(base[9].chomageBit + 0.30)
+    expect(restriction.points[9].inflation).toBeGreaterThan(base[9].inflation)
+    // Effet budgétaire induit via stabilisateurs automatiques : moins de PIB potentiel dégrade le déficit/PIB
+    expect(restriction.points[9].deficitPct).toBeGreaterThan(base[9].deficitPct)
+    expect(apport.points[9].deficitPct).toBeLessThan(base[9].deficitPct)
+
+    // Pondération empirique commune économies immigration (35 % Médian/Rupture, 0 % Palier D en Médian, 100 % en 100 %)
+    expect(tauxExecutionMesure('fraude_efficience', 'economies_immigration', 'median', -14, 'A')).toBe(0.35)
+    expect(tauxExecutionMesure('fraude_efficience', 'economies_immigration', 'median', -15, 'D')).toBe(0)
+    expect(tauxExecutionMesure('fraude_efficience', 'economies_immigration', 'rupture', -15, 'D')).toBe(0.35)
+    expect(tauxExecutionMesure('fraude_efficience', 'economies_immigration', '100', -15, 'D')).toBe(1)
   })
 })

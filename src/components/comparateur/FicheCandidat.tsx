@@ -172,6 +172,7 @@ export function FicheCandidat({
         {(candidat.leviers.investissementHorsApu ||
           candidat.leviers.leviersMonetairesInterets ||
           candidat.leviers.achatsTitresDetteMd ||
+          candidat.leviers.migrationPopulationActiveM ||
           transfertsInternes.length > 0) && (
           <div className="mt-4 rounded-lg border border-line bg-surface-alt p-3 text-xs">
             <h3 className="font-bold text-ink">
@@ -215,6 +216,19 @@ export function FicheCandidat({
                     <strong className="nombre text-ink">{fmtMd(md, { signe: true })}</strong>
                   </li>
                 ))}
+              {candidat.leviers.migrationPopulationActiveM && (
+                <li>
+                  • {candidat.leviers.migrationPopulationActiveM.description} :{' '}
+                  <strong className="nombre text-ink">
+                    {candidat.leviers.migrationPopulationActiveM.actifsMillionsCible >= 0 ? '+' : '−'}
+                    {Math.round(
+                      Math.abs(candidat.leviers.migrationPopulationActiveM.actifsMillionsCible) *
+                        1_000_000,
+                    ).toLocaleString('fr-FR')}{' '}
+                    actifs à horizon 2035
+                  </strong>
+                </li>
+              )}
             </ul>
           </div>
         )}

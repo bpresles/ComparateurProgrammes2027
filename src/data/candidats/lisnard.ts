@@ -60,7 +60,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       montantAnneePleine: -24.0,
       profil: [0.30, 0.65, 0.85, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LISN_PROG', 'LISN_SIMUL'],
+      refs: ['LISN_PROG', 'LISN_SIMUL', 'UNEDIC_DEGRESSIVITE_2025'],
     },
     {
       id: 'lisn-aides-ent',
@@ -73,12 +73,29 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
     },
     {
       id: 'lisn-fraude',
-      libelle: 'Lutte contre la fraude sociale et maîtrise des coûts liés à l’immigration',
+      libelle: 'Lutte contre la fraude sociale et gains de gestion administrative',
       categorie: 'fraude_efficience',
-      montantAnneePleine: -22.0,
+      montantAnneePleine: -12.0,
       profil: [0.25, 0.55, 0.80, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LISN_PROG', 'IFRAP'],
+      refs: ['LISN_PROG', 'IFRAP', 'HCFIPS_2024'],
+    },
+    {
+      id: 'lisn-immig',
+      libelle: 'Maîtrise des coûts liés à l’immigration et restriction des prestations non contributives',
+      categorie: 'fraude_efficience',
+      sousType: 'economies_immigration',
+      montantAnneePleine: -10.0,
+      profil: [0.25, 0.55, 0.80, 1, 1, 1, 1, 1, 1],
+      statut: 'officiel-programme',
+      refs: [
+        'LISN_PROG',
+        'CEPII_CHOJNICKI_RAGOT_2022',
+        'OCDE_MIGRATION_2021',
+        'EVIN_STEFANINI_2023',
+        'IRDES_AME',
+      ],
+      note: 'Pondération empirique nette commune économies immigration (35 % en Médian/Rupture : solde net CEPII/OCDE et report hospitalier AME Evin-Stefanini 2023).',
     },
     {
       id: 'lisn-regalien',
@@ -105,7 +122,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       montantAnneePleine: -18.0,
       profil: [0.30, 0.70, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LISN_PROG', 'INSEE_SUCCESSIONS', 'FRANCE_STRATEGIE_2023'],
+      refs: ['LISN_PROG', 'INSEE_SUCCESSIONS', 'FRANCE_STRATEGIE_2023', 'COUR_COMPTES_DUTREIL_2026', 'PFL_2026'],
     },
     {
       id: 'lisn-cotis',
@@ -114,7 +131,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       montantAnneePleine: -35.0,
       profil: [0.20, 0.50, 0.75, 0.90, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LISN_SIMUL', 'CARBONNIER_2022'],
+      refs: ['LISN_SIMUL', 'CARBONNIER_2022', 'COTTET_2024'],
     },
     {
       id: 'lisn-ir-menages',
@@ -138,11 +155,11 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
     {
       id: 'lisn-contrib-locale',
       libelle: 'Contribution locale résidentielle rénovée et élargie',
-      categorie: 'recettes_conso_ecolo_fraude',
+      categorie: 'impots_menages_travail',
       montantAnneePleine: 7.0,
       profil: [0, 0.50, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LISN_SIMUL'],
+      refs: ['LISN_SIMUL', 'PFL_2026'],
     },
   ],
   leviers: {
@@ -159,6 +176,22 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
     emploisPublicsDelta: {
       postesMillions: -0.3,
       profil: [0.25, 0.50, 0.75, 0.90, 1, 1, 1, 1, 1],
+    },
+    migrationPopulationActiveM: {
+      actifsMillionsCible: -0.25,
+      profil: [1 / 9, 2 / 9, 3 / 9, 4 / 9, 5 / 9, 6 / 9, 7 / 9, 8 / 9, 1],
+      palierJuridique: 'A',
+      description:
+        'Contraction cumulée de la population active liée à la réduction des flux d’immigration extra-européenne (~−28 000 actifs/an vs tendance INSEE/COR)',
+      refs: [
+        'INSEE_COR_DEMO_2026',
+        'DALBIS_BOUBTANE_2018',
+        'ORTEGA_PERI_2014',
+        'FMI_JAUMOTTE_2016',
+        'EAST_HINES_2023',
+        'CLEMENS_LEWIS_2018',
+        'BREXIT_PORTES_OBR',
+      ],
     },
     regleOrOuCredibilite: true,
   },

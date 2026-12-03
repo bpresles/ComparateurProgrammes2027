@@ -119,7 +119,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 10.5 * E27,
       profil: [0, 0, 0.01, 0.09, 0.23, 0.40, 0.60, 0.80, 1.0],
       statut: 'hypothese-modelisation',
-      refs: ['INSEE_COMPTES', 'INSEE_EMPLOI'],
+      refs: ['INSEE_COMPTES', 'INSEE_EMPLOI', 'CEPII_CHOJNICKI_RAGOT_2022', 'OCDE_MIGRATION_2021'],
     },
 
     // --- Recettes cadrage An 1 (106,4 Md€2027 dès 2027) ---
@@ -130,7 +130,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 19.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1', 'LFI_S6'],
+      refs: ['LFI_S1', 'LFI_S6', 'IPP_PFU_2025', 'FRANCE_STRATEGIE_2023'],
     },
     {
       id: 'lfi-an1-holdings-succ',
@@ -140,7 +140,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 35.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1', 'IPP_FISCALITE', 'CPO_2026', 'SSB_NORVEGE'],
+      refs: ['LFI_S1', 'IPP_FISCALITE', 'CPO_2026', 'COUR_COMPTES_DUTREIL_2026', 'SSB_NORVEGE', 'PFL_2026'],
     },
     {
       id: 'lfi-an1-niches',
@@ -172,10 +172,21 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       refs: ['LFI_S1', 'LFI_S6'],
     },
     {
-      id: 'lfi-an1-fin',
-      libelle: 'Taxe sur les transactions financières (5 Md€), rachats d’actions (2,5) et crypto (1)',
+      id: 'lfi-an1-ttf',
+      libelle: 'Taxe sur les transactions financières (élargissement intrajournalier et hausse du taux)',
       categorie: 'recettes_conso_ecolo_fraude',
-      montantAnneePleine: 8.5 * E27,
+      sousType: 'ttf',
+      montantAnneePleine: 5.0 * E27,
+      profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+      statut: 'officiel-programme',
+      refs: ['LFI_S1', 'CAPELLE_BLANCARD_2024', 'PFL_2026'],
+      note: 'Montant affiché de 5 Md€ en Programme à 100 % ; pondéré à 50 % en Médian/Rupture au regard du rendement empirique documenté (~2 Md€/an à 0,6 % avec transactions intrajournalières, Capelle-Blancard 2024).',
+    },
+    {
+      id: 'lfi-an1-rachats-crypto',
+      libelle: 'Taxe sur les rachats d’actions (2,5 Md€) et fiscalité des crypto-actifs (1 Md€)',
+      categorie: 'impots_capital_patrimoine',
+      montantAnneePleine: 3.5 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1'],
@@ -188,7 +199,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 2.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1', 'COUR_COMPTES'],
+      refs: ['LFI_S1', 'COUR_COMPTES', 'DGFIP_CONTROLE_2025'],
     },
 
     // --- Recettes année pleine (84 Md€2027, montée 2028–2030) + régularisation + CADES ---
@@ -209,7 +220,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 20.0 * E27,
       profil: ZERO_VERS_AP,
       statut: 'evaluation-externe',
-      refs: ['LFI_S6', 'BOZIO_WASMER_2024'],
+      refs: ['LFI_S6', 'BOZIO_WASMER_2024', 'COTTET_2024', 'PFL_2026'],
     },
     {
       id: 'lfi-ap-ir-csg',
@@ -239,7 +250,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 2.15 * E27,
       profil: [0, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'hypothese-modelisation',
-      refs: ['INSEE_EMPLOI'],
+      refs: ['INSEE_EMPLOI', 'INSEE_COR_DEMO_2026', 'DALBIS_BOUBTANE_2018'],
     },
     {
       id: 'lfi-cades',

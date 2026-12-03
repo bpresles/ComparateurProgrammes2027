@@ -125,6 +125,19 @@ function tauxExecutionRegulationPrix(
   return TAUX_EXECUTION_LEVIERS_MEDIAN.regulationPrix * rhoJur
 }
 
+function tauxExecutionMigration(
+  mig: NonNullable<LeviersStructurels['migrationPopulationActiveM']>,
+  scenario: ScenarioExecution,
+): number {
+  if (scenario === '100') return 1.0
+  const palier = mig.palierJuridique ?? 'A'
+  const partA = mig.partPalierA ?? (palier === 'A' ? 1.0 : 0.0)
+  const rhoJur =
+    partA * TAUX_PALIER_JURIDIQUE[scenario].A +
+    (1 - partA) * TAUX_PALIER_JURIDIQUE[scenario][palier]
+  return TAUX_EXECUTION_LEVIERS_MEDIAN.migration * rhoJur
+}
+
 /**
  * Calcule le ratio moyen de réalisation du plan d'investissement (inv_public > 0 + inv_hors_apu > 0)
  * afin d'aligner strictement les emplois directs des filières et les coûts publics évités sur les
@@ -236,7 +249,22 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
     const recettesMd = (SOCLE_2026.recettesPctPib / 100) * pibNominal
     const depPrimPct = TENDANCIEL_PARAMS.depensesPrimairesPctPib[i]
     const depensesPrimairesMd = (depPrimPct / 100) * pibNominal
-    const chargeInteretsMd = (TENDANCIEL_PARAMS.interetsPctPib[i] / 100) * pibNominal
+    const interetsFixesPct = TENDANCIEL_PARAMS.interetsPctPib[i]
+    let chargeInteretsMd: number
+    if (interetsFixesPct !== null) {
+      chargeInteretsMd = (interetsFixesPct / 100) * pibNominal
+    } else {
+      // Renouvellement progressif du stock existant (maturité 8,5 ans, mu = 0,118) et financement du besoin net
+      // nouveau au taux OAT de marché : assure une convergence cohérente du taux apparent (CE DSM 2025 / PFL 2026).
+      const prev2 = i >= 2 ? points[i - 2] : prev
+      const partAncienne =
+        prev.detteMd > 0
+          ? clamp(((1 - SOCLE_2026.muRenouvellement) * prev2.detteMd) / prev.detteMd, 0, 1)
+          : 0
+      const tauxApparentCourant =
+        partAncienne * prev.tauxApparent + (1 - partAncienne) * tauxMarche
+      chargeInteretsMd = (tauxApparentCourant / 100) * prev.detteMd
+    }
     const depensesTotalesMd = depensesPrimairesMd + chargeInteretsMd
     const deficitMd = depensesTotalesMd - recettesMd
     const detteMd = prev.detteMd + deficitMd
@@ -356,7 +384,11 @@ function agregerMesuresAnnee(
     else if (m.sousType === 'capitalisation') cleIrf = 'capitalisation'
     else if (m.sousType === 'regularisation') cleIrf = 'regularisation'
     else if (m.sousType === 'contribution_ue') cleIrf = 'contribution_ue'
-    else if (m.sousType === 'niches_fiscales' || m.sousType === 'multinationales') {
+    else if (m.sousType === 'tva_baisse') cleIrf = 'tva_baisse'
+    else if (m.sousType === 'ttf') cleIrf = 'ttf'
+    else if (m.sousType === 'fraude' && SENS_CATEGORIE[m.categorie] === 'recette') {
+      cleIrf = 'fraude_fiscale'
+    } else if (m.sousType === 'niches_fiscales' || m.sousType === 'multinationales') {
       cleIrf = 'niches_fiscales'
     }
 
@@ -419,6 +451,8 @@ export function simulerProgramme(
   let heuresTrav = 0
   let deltaTauProd = 0
   let deltaTauCap = 0
+  let deltaPopActiveMigLisse = 0
+  let actifsMigPolitiquePrec = 0
   let deltaUChomInst = 0
   let frictionRetraite = 0
   let deltaTauxApparent = 0
@@ -439,6 +473,28 @@ export function simulerProgramme(
     const bPrev = base[i - 1]
 
     const agg = agregerMesuresAnnee(programme.mesures, programme.leviers, k, scenario)
+
+    // Flux d'actifs immigrés (filières productives > 0 ; restriction de politique migratoire < 0)
+    let deltaEmploisChomFilieres = 0
+    let deltaImmigresFilieres = 0
+    let immigresFilieres = 0
+    if (programme.leviers.emploisFilieresInvest) {
+      const ef = programme.leviers.emploisFilieresInvest
+      const coefSc = is100 ? 1.0 : ratioInvestPlan
+      const chomCible = ef.emploisChomeursAnneePleineM * (ef.profil[k] ?? 1) * coefSc
+      immigresFilieres = ef.travailleursImmigresAnneePleineM * (ef.profil[k] ?? 1) * coefSc
+      deltaEmploisChomFilieres = chomCible - emploisChomFilieresPrec
+      deltaImmigresFilieres = immigresFilieres - immigresFilieresPrec
+      emploisChomFilieresPrec = chomCible
+      immigresFilieresPrec = immigresFilieres
+    }
+    const actifsMigPolitique = programme.leviers.migrationPopulationActiveM
+      ? programme.leviers.migrationPopulationActiveM.actifsMillionsCible *
+        (programme.leviers.migrationPopulationActiveM.profil[k] ?? 1) *
+        tauxExecutionMigration(programme.leviers.migrationPopulationActiveM, scenario)
+      : 0
+    const deltaActifsMigPolitique = actifsMigPolitique - actifsMigPolitiquePrec
+    actifsMigPolitiquePrec = actifsMigPolitique
 
     // 1. Bloc Offre : PIB potentiel Y*_t (rendement durable à 2 %/an net uniquement sur l'ajout net de capacité productive)
     const gainCapitalPotentiel =
@@ -466,12 +522,19 @@ export function simulerProgramme(
       (1 - COEFF_OFFRE.lissageCap) * deltaTauCap +
       COEFF_OFFRE.lissageCap * (agg.impotsCapitalEtNichesMdConst / prev.pibReel)
 
+    const deltaPopActiveMigCible =
+      (immigresFilieres + actifsMigPolitique) / SOCLE_2026.populationActiveM
+    deltaPopActiveMigLisse =
+      (1 - COEFF_OFFRE.lissageMig) * deltaPopActiveMigLisse +
+      COEFF_OFFRE.lissageMig * deltaPopActiveMigCible
+
     const facteurOffre =
       1 +
       gainCapitalPotentiel -
       hystereseCumulee +
       COEFF_OFFRE.thetaRet * deltaAgeLisse +
-      COEFF_OFFRE.thetaTrav * heuresTrav -
+      COEFF_OFFRE.thetaTrav * heuresTrav +
+      COEFF_OFFRE.thetaMig * deltaPopActiveMigLisse -
       COEFF_OFFRE.thetaProd * deltaTauProd -
       COEFF_OFFRE.thetaCap * deltaTauCap
 
@@ -551,9 +614,18 @@ export function simulerProgramme(
     smicPrec = smicCible
 
     const piCouts = COEFF_DEMANDE.coutSmicInflation * deltaSmic
+    const fluxRestrictionMigPct =
+      deltaActifsMigPolitique < 0
+        ? (Math.abs(deltaActifsMigPolitique) / SOCLE_2026.populationActiveM) * 100
+        : 0
+    const piPenurieMig = COEFF_DEMANDE.inflationPenurieMigParPtFlux * fluxRestrictionMigPct
     const inflation = Math.max(
       COEFF_DEMANDE.inflationPlancher,
-      b.inflation + COEFF_DEMANDE.pentePhillips * (outputGap - b.outputGap) + piCouts + piReg,
+      b.inflation +
+        COEFF_DEMANDE.pentePhillips * (outputGap - b.outputGap) +
+        piCouts +
+        piPenurieMig +
+        piReg,
     )
     const deflateur = prev.deflateur * (1 + inflation / 100)
     const pibNominal = prev.pibNominal * (1 + croissanceReelle / 100) * (1 + inflation / 100)
@@ -581,7 +653,14 @@ export function simulerProgramme(
     frictionRetraite =
       COEFF_TRAVAIL.amortissementFrictionRetraite * frictionRetraite + coeffFriction * deltaAgeEtape
 
-    const nairu = b.nairu + deltaUCoutTrav + deltaUChomInst + frictionRetraite
+    const deltaUNairuPenurieMig =
+      actifsMigPolitique < 0
+        ? COEFF_TRAVAIL.nairuPenurieMigParPt *
+          ((Math.abs(actifsMigPolitique) / SOCLE_2026.populationActiveM) * 100)
+        : 0
+
+    const nairu =
+      b.nairu + deltaUCoutTrav + deltaUChomInst + frictionRetraite + deltaUNairuPenurieMig
 
     const empPubCible = programme.leviers.emploisPublicsDelta
       ? programme.leviers.emploisPublicsDelta.postesMillions *
@@ -594,20 +673,6 @@ export function simulerProgramme(
       : 0
     const deltaEmploisPub = empPubCible - emploisPubPrec
     emploisPubPrec = empPubCible
-
-    let deltaEmploisChomFilieres = 0
-    let deltaImmigresFilieres = 0
-    let immigresFilieres = 0
-    if (programme.leviers.emploisFilieresInvest) {
-      const ef = programme.leviers.emploisFilieresInvest
-      const coefSc = is100 ? 1.0 : ratioInvestPlan
-      const chomCible = ef.emploisChomeursAnneePleineM * (ef.profil[k] ?? 1) * coefSc
-      immigresFilieres = ef.travailleursImmigresAnneePleineM * (ef.profil[k] ?? 1) * coefSc
-      deltaEmploisChomFilieres = chomCible - emploisChomFilieresPrec
-      deltaImmigresFilieres = immigresFilieres - immigresFilieresPrec
-      emploisChomFilieresPrec = chomCible
-      immigresFilieresPrec = immigresFilieres
-    }
 
     const popActiveCourante = SOCLE_2026.populationActiveM + immigresFilieres
     const effetDilutionImmigres =

@@ -8,12 +8,14 @@ import type {
 
 /**
  * Paramètres calibrés du moteur unifié sur la littérature empirique de haut niveau de preuve :
- * - Multiplicateurs dépendants du cycle (Blanchard & Leigh 2013, Eyraud & Weber 2013, Ramey 2019, Guajardo-Leigh-Pescatori 2014, Mésange G2017/04) ;
+ * - Multiplicateurs dépendants du cycle (Blanchard & Leigh 2013, Eyraud & Weber 2013, Ramey 2019, Guajardo-Leigh-Pescatori 2014, Mésange G2017/04, PFL 2026) ;
+ * - Transmission asymétrique des baisses de TVA (Benzarti & Carloni 2019) et séparation fiscale TVA/accises vs fraude/TTF (Capelle-Blancard 2024) ;
  * - Rendement durable du capital productif : 2 %/an net de dépréciation (Insee, Ramey, Bom & Ligthart 2014),
  *   appliqué uniquement à la part d'ajout net de capacité productive (Pisani-Ferry & Mahfouz 2023 ; DG Trésor 2025),
  *   avec rendement net nul pour la pure substitution d'actifs ;
  * - Contenu en importations de la FBCF : 32,3 % (Insee) contre 22–24,6 % sur la demande finale totale ;
- * - Évaluations ex post des politiques d'offre françaises (France Stratégie oct. 2023 sur ISF/PFU/IS, Carbonnier et al. 2022 sur CICE, Bozio & Wasmer 2024) ;
+ * - Évaluations ex post des politiques d'offre françaises (France Stratégie oct. 2023 sur ISF/PFU/IS, Carbonnier et al. 2022 sur CICE, Bozio & Wasmer 2024, Cottet 2024, Cour des comptes nov. 2026 sur Dutreil) ;
+ * - Stabilisateurs automatiques recalés sur la semi-élasticité France Commission européenne / OCDE / PFL (~0,57 pt de solde par pt de PIB) ;
  * - Paradoxe du labeur sous politique BCE restrictive (Eggertsson, Ferrero & Raffo 2014) et hystérèse en récession profonde (DeLong & Summers 2012, FMI 2023) ;
  * - Grille juridique à 4 paliers (A/B/C/D) et 3 scénarios strictement symétriques pour les 6 candidats ;
  * - Primes de risque souveraines (spreads OAT) symétriques (Laubach 2009 ; Borgy, Laubach, Mésonnier & Renne 2011 ; H7 OBR UK 2022).
@@ -88,7 +90,8 @@ export const TAUX_EXECUTION_MEDIAN: Record<CategorieInstrument, number> = {
   transferts_menages: 0.85,
   retraites_pensions: 0.85,
   aides_entreprises: 0.75,
-  fraude_efficience: 0.55,
+  /** Recouvrement empirique fraude sociale / efficience (HCFiPS 2024 : 121 M€ recouvrés sur 1,6 Md€ redressés ; Cour des comptes). */
+  fraude_efficience: 0.50,
   impots_menages_travail: 0.86,
   impots_capital_patrimoine: 0.78,
   impots_production_is: 0.86,
@@ -97,7 +100,16 @@ export const TAUX_EXECUTION_MEDIAN: Record<CategorieInstrument, number> = {
 }
 
 export const TAUX_EXECUTION_SOUS_TYPE_MEDIAN: Partial<Record<SousTypeMesure, number>> = {
-  fraude: 0.55,
+  /** Contrôle fiscal incrémental plafonné par les rendements DGFiP 2025 (~2,8 Md€/an hors facturation électronique déjà votée). */
+  fraude: 0.45,
+  /**
+   * Économies affichées sur l'immigration / AME / priorité nationale : solde net comptable de l'ensemble de la population
+   * immigrée en France compris entre 0 et −0,5 % PIB (CEPII Chojnicki-Ragot-Sokhna 2022 ; OCDE 2021) et report de coûts
+   * hospitaliers sur la suppression de l'AME (Evin-Stefanini 2023 ; IRDES).
+   */
+  economies_immigration: 0.35,
+  /** Taxe sur les transactions financières : rendement documenté ~2 Md€/an à 0,6 % + intrajournalier (Capelle-Blancard 2024) vs 5 Md€ affichés. */
+  ttf: 0.50,
   multinationales: 0.78,
   niches_fiscales: 0.82,
   mutuelles: 0.85,
@@ -158,10 +170,15 @@ export const TAUX_EXECUTION_LEVIERS_MEDIAN = {
   smic: 0.90,
   regulationPrix: 0.85,
   coutsEvites: 0.95,
+  /** Taux d'exécution réaliste d'une inflexion durable des flux migratoires nets (inertie administrative, juridictionnelle et démographique). */
+  migration: 0.70,
 } as const
 
 export type CleIrf =
   | CategorieInstrument
+  | 'tva_baisse'
+  | 'fraude_fiscale'
+  | 'ttf'
   | 'niches_fiscales'
   | 'mutuelles'
   | 'capitalisation'
@@ -172,24 +189,33 @@ export type CleIrf =
 /**
  * Réponses impulsionnelles en niveau (% PIB réel par +1 % PIB permanent) aux horizons tau = 0..8 (hors modulation kappa du cycle).
  * En sous-emploi fin 2026 (output gap ≈ −2 %, kappa ≈ 1,16), une coupe de dépenses publiques (conso_publique_baisse, transferts)
- * atteint un multiplicateur effectif CT de 0,90 à 1,20, cohérent avec Blanchard & Leigh (2013), Ramey (2019) et Guajardo et al. (2014).
- * À l'inverse, les baisses d'impôts capital/IS/cotisations reflètent les évaluations ex post (France Stratégie 2023, Carbonnier et al. 2022).
+ * atteint un multiplicateur effectif CT de 0,90 à 1,20, cohérent avec Blanchard & Leigh (2013), Ramey (2019), Guajardo et al. (2014) et Mésange (G2017/04).
+ * Les profils IR/CSG/TH et taxes sur la consommation (hausses) reflètent une persistance intermédiaire vers Mésange (Tableau A.1, PFL 2026),
+ * tandis que `tva_baisse` intègre la transmission asymétrique aux prix (~50 % capté par les marges, Benzarti & Carloni 2019),
+ * et `fraude_fiscale` / `ttf` sont dissociés des taxes sur la consommation (Capelle-Blancard & Havrylchyk 2016).
  * L'IRF de `investissement_hors_apu` intègre le contenu en importations plus élevé de la FBCF équipements (32,3 % Insee vs 22–24,6 % demande finale).
  */
 export const TABLE_IRF: Record<CleIrf, readonly number[]> = {
   inv_public: [1.12, 1.32, 1.24, 1.14, 1.03, 0.94, 0.86, 0.80, 0.74],
-  conso_publique_hausse: [0.50, 0.60, 0.50, 0.38, 0.28, 0.20, 0.14, 0.10, 0.08],
+  conso_publique_hausse: [0.55, 0.66, 0.56, 0.44, 0.33, 0.24, 0.17, 0.12, 0.09],
   conso_publique_baisse: [0.85, 0.95, 0.80, 0.60, 0.42, 0.28, 0.18, 0.12, 0.08],
   transferts_menages: [0.62, 0.70, 0.56, 0.40, 0.28, 0.20, 0.14, 0.10, 0.08],
   retraites_pensions: [0.48, 0.54, 0.44, 0.32, 0.22, 0.16, 0.11, 0.08, 0.06],
   aides_entreprises: [0.28, 0.34, 0.28, 0.22, 0.16, 0.12, 0.08, 0.06, 0.04],
   fraude_efficience: [0.20, 0.20, 0.15, 0.10, 0.07, 0.05, 0.04, 0.03, 0.02],
-  impots_menages_travail: [-0.40, -0.45, -0.36, -0.28, -0.20, -0.15, -0.11, -0.08, -0.06],
+  impots_menages_travail: [-0.45, -0.50, -0.44, -0.36, -0.28, -0.21, -0.15, -0.11, -0.08],
   impots_capital_patrimoine: [-0.15, -0.18, -0.16, -0.14, -0.12, -0.10, -0.08, -0.07, -0.06],
   impots_production_is: [-0.20, -0.26, -0.28, -0.26, -0.24, -0.21, -0.18, -0.16, -0.14],
   niches_fiscales: [-0.24, -0.28, -0.24, -0.20, -0.16, -0.13, -0.10, -0.08, -0.07],
   cotisations_cout_travail: [-0.22, -0.28, -0.28, -0.26, -0.24, -0.21, -0.18, -0.16, -0.14],
-  recettes_conso_ecolo_fraude: [-0.28, -0.32, -0.24, -0.18, -0.14, -0.11, -0.08, -0.06, -0.05],
+  /** Taxes sur la consommation, accises et niches écologiques (hausses : profil Mésange modéré en écart de production). */
+  recettes_conso_ecolo_fraude: [-0.32, -0.48, -0.45, -0.38, -0.30, -0.23, -0.17, -0.12, -0.08],
+  /** Baisses de TVA : transmission asymétrique partielle aux prix consommateurs (~50 % capté par les marges, Benzarti & Carloni 2019). */
+  tva_baisse: [-0.22, -0.30, -0.26, -0.21, -0.16, -0.12, -0.09, -0.06, -0.04],
+  /** Recouvrement de fraude fiscale : impact macroéconomique modéré, dissocié des taxes de consommation de masse. */
+  fraude_fiscale: [-0.18, -0.22, -0.18, -0.14, -0.11, -0.08, -0.06, -0.04, -0.03],
+  /** Taxe sur les transactions financières (TTF) : impact faible sur la consommation réelle (Capelle-Blancard & Havrylchyk 2016). */
+  ttf: [-0.18, -0.22, -0.20, -0.17, -0.14, -0.11, -0.09, -0.07, -0.06],
   mutuelles: [-0.05, -0.05, -0.04, -0.02, -0.01, 0.0, 0.0, 0.0, 0.0],
   /** Bascule capitalisation : redirection d'une cotisation répartition (consommée par les retraités) vers épargne financière (légèrement récessif CT). */
   capitalisation: [0.20, 0.22, 0.18, 0.13, 0.09, 0.06, 0.04, 0.02, 0.0],
@@ -216,6 +242,14 @@ export const COEFF_OFFRE = {
   /** Effet offre très faible de la fiscalité du capital / successions (France Stratégie oct. 2023, SSB Norvège). */
   thetaCap: 0.03,
   lissageCap: 0.30,
+  /**
+   * Élasticité du PIB potentiel à la population active migratoire (ajustement du capital physique + complémentarité
+   * des tâches dans les métiers en tension : Ortega & Peri 2014, FMI Jaumotte et al. 2016, d'Albis et al. 2018/2019,
+   * East et al. JOLE 2023 ; calibrée à 0,95 pour rester prudente sous la borne haute PGF du FMI).
+   * Lissage rapide (0,85) car les profils migratoires sont déjà cumulatifs année par année (pas de double retard).
+   */
+  thetaMig: 0.95,
+  lissageMig: 0.85,
   /** Hystérèse macroéconomique en cas d'aggravation profonde du sous-emploi (DeLong & Summers 2012, FMI 2023). */
   hystereseParPtSousEmploi: 0.0008,
   seuilHystereseOg: -2.2,
@@ -243,6 +277,8 @@ export const COEFF_DEMANDE = {
   retentionApresFuiteInvest: 0.68,
   pentePhillips: 0.22,
   coutSmicInflation: 0.02,
+  /** Tension inflationniste sectorielle (services, BTP, soin) par point annuel de contraction migratoire de la population active (Brexit CER/OBR). */
+  inflationPenurieMigParPtFlux: 0.20,
   inflationPlancher: 0.2,
   coeffDemandeRegPrix: 0.15,
 } as const
@@ -260,14 +296,24 @@ export const COEFF_TRAVAIL = {
   nairuCotisStandard: 0.14,
   nairuCotisHautes: 0.06,
   lissageChomageInst: 0.22,
+  /**
+   * Hausse du NAIRU d'appariement (courbe de Beveridge) par point de contraction cumulée de la population active migratoire :
+   * la pénurie dans les métiers pénibles non substituables bloque des emplois natifs complémentaires (East et al. JOLE 2023 ;
+   * Clemens, Lewis & Postel AER 2018 ; Brexit CER/OBR ; DARES).
+   */
+  nairuPenurieMigParPt: 0.12,
   frictionRetraiteHausse: 0.14,
   frictionRetraiteBaisse: 0.18,
   amortissementFrictionRetraite: 0.75,
 } as const
 
 export const COEFF_FINANCES = {
-  /** Recettes publiques induites sur le surcroît d'activité : 35 centimes par euro de PIB (élasticité cyclique APU). */
-  tauxRecettesActivite: 0.35,
+  /**
+   * Recettes publiques induites sur le surcroît d'activité : 47 centimes par euro de PIB (élasticité recettes/PIB ≈ 0,90),
+   * donnant avec l'effet dénominateur et le stabilisateur chômage une semi-élasticité totale du solde/PIB de ~0,57–0,58 pt
+   * par point de PIB réel (repère Commission européenne / OCDE / PFL 2026).
+   */
+  tauxRecettesActivite: 0.47,
   /** Stabilisateur dépenses chômage net (indemnisation directe hors effet recettes déjà capté par tauxRecettesActivite). */
   stabilisateurChomage: 0.0018,
   /** Élasticité du spread OAT au ratio dette/PIB : 2,5 bps par point de dette (Laubach 2009 ; Borgy et al. 2011). */

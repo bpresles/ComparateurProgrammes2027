@@ -53,7 +53,9 @@ export const SOCLE_2026 = {
  * Paramètres annuels tendanciels (2026–2035), calés sur la Commission européenne (prévisions d'automne du 17/11/2026)
  * pour 2027 et 2028 : croissance réelle 0,6 % puis 1,4 %, déficit 5,4 % puis 5,7 %, dette 122,1 % puis 123,2 % du PIB.
  * 2026 : croissance de l'Insee (acquis +0,1 %, publié le 27/11/2026, postérieur à la prévision de la Commission : 0,4 %).
- * Au-delà de 2028, aucune prévision retenue : écart de production, déficit et charge d'intérêts maintenus à leur niveau 2028.
+ * Au-delà de 2028 : écart de production et dépenses primaires maintenus à leur niveau 2028, tandis que la charge
+ * d'intérêts évolue de façon endogène au rythme du renouvellement de la dette (maturité 8,5 ans) et du taux OAT de
+ * marché, en cohérence avec le Debt Sustainability Monitor 2025 (Commission européenne) et le Public Finance Lab (2026).
  */
 export const TENDANCIEL_PARAMS = {
   /** Croissance potentielle tendancielle (%/an). */
@@ -68,21 +70,24 @@ export const TENDANCIEL_PARAMS = {
    * Déflateur du PIB (%/an), déduit des ratios de dette et de déficit publiés par la Commission (le déflateur
    * lui-même n'est pas publié ; l'inflation IPCH de 2,6 % / 2,9 % / 2,1 % n'est pas le déflateur du PIB) :
    * 1,66 % (2026), 1,53 % (2027), 2,48 % (2028) font ressortir la dette à 119,2 %, 122,1 % et 123,2 % du PIB.
-   * 1,5 %/an dès 2029 : hypothèse du projet.
+   * 2,0 %/an dès 2029 : cible officielle d'inflation de la BCE (convention du Debt Sustainability Monitor).
    */
-  inflationPct: [1.66, 1.53, 2.48, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5] as readonly number[],
+  inflationPct: [1.66, 1.53, 2.48, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] as readonly number[],
   /** NAIRU tendanciel (% de la population active) : 8,2 % (en cohérence avec T3 2026). */
   nairuPct: [8.2, 8.25, 8.3, 8.3, 8.25, 8.2, 8.2, 8.2, 8.2, 8.2] as readonly number[],
   /**
    * Charge d'intérêts (% du PIB) : 2,6 % (2026), 3,0 % (2027), 3,3 % (2028) selon la Commission européenne
-   * (prévisions d'automne, 17/11/2026) ; maintenue à 3,3 % au-delà (hypothèse du projet : structure 2028 constante).
+   * (prévisions d'automne, 17/11/2026) ; `null` au-delà pour calculer dynamiquement le refinancement du stock
+   * (maturité 8,5 ans, mu = 0,118) et des nouveaux emprunts au taux OAT de marché (taux apparent croissant vers ~3,4 %
+   * en 2035, évitant toute baisse artificielle de la charge d'intérêts en part de PIB).
    */
-  interetsPctPib: [2.6, 3.0, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3] as readonly number[],
+  interetsPctPib: [2.6, 3.0, 3.3, null, null, null, null, null, null, null] as readonly (number | null)[],
   /**
    * Dépenses primaires (% du PIB), déduites pour reproduire le déficit publié par la Commission : 5,5 % (2026),
-   * 5,4 % (2027), 5,7 % (2028), avec des recettes à 52,2 % du PIB. Maintenues à leur niveau 2028 au-delà.
+   * 5,4 % (2027), 5,7 % (2028), avec des recettes à 52,2 % du PIB. Maintenues à leur niveau 2028 au-delà (hors
+   * intérêts endogènes).
    */
   depensesPrimairesPctPib: [55.1, 54.6, 54.6, 54.6, 54.6, 54.6, 54.6, 54.6, 54.6, 54.6] as readonly number[],
-  /** Taux OAT 10 ans marginal de référence (%) : ~4,0 % fin 2026–2027 sous politique BCE restrictive. */
+  /** Taux OAT 10 ans marginal de référence (%) : ~4,0 % fin 2026–2027 (spread OAT-Bund ~150 bps nov. 2026, PFL 2026). */
   tauxMarcheOatPct: [4.0, 4.0, 3.8, 3.7, 3.6, 3.6, 3.6, 3.6, 3.6, 3.6] as readonly number[],
 } as const

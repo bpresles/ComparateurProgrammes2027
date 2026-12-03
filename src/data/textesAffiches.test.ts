@@ -57,7 +57,7 @@ describe('Textes affichés sur le front', () => {
     expect(methode).toContain("from '../../model/moteur'")
 
     const chiffresObsoletes =
-      /119[,.]8|139[,.]7|0[,.]4\s*%\s*en\s*2027|0[,.]45\s*%|0[,.]7\s*%\s*en\s*2028|0[,.]75\s*%|dépenses\s*57[,.]6/i
+      /119[,.]8|133[,.]3|139[,.]7|140[,.]3|5[,.]7\s*%\s*dès\s*2028|0[,.]4\s*%\s*en\s*2027|0[,.]45\s*%|0[,.]7\s*%\s*en\s*2028|0[,.]75\s*%|dépenses\s*57[,.]6/i
     expect(chiffresObsoletes.test(methode)).toBe(false)
     expect(chiffresObsoletes.test(readme)).toBe(false)
   })

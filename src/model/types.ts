@@ -30,6 +30,9 @@ export type CategorieInstrument =
 export type SousTypeMesure =
   | 'standard'
   | 'fraude'
+  | 'economies_immigration'
+  | 'ttf'
+  | 'tva_baisse'
   | 'multinationales'
   | 'niches_fiscales'
   | 'mutuelles'
@@ -207,6 +210,26 @@ export type SourceId =
   | 'MENGER_2005_INTERMITTENTS'
   | 'LOI_LANG_EVAL'
   | 'IA_DROITS_AUTEUR_2026'
+  | 'PFL_2026'
+  | 'CE_DSM_2025'
+  | 'COUR_COMPTES_DUTREIL_2026'
+  | 'HCFIPS_2024'
+  | 'DGFIP_CONTROLE_2025'
+  | 'IPP_PFU_2025'
+  | 'IPP_RETRAITES_2026'
+  | 'CAPELLE_BLANCARD_2024'
+  | 'BENZARTI_CARLONI_2019'
+  | 'COTTET_2024'
+  | 'UNEDIC_DEGRESSIVITE_2025'
+  | 'CEPII_CHOJNICKI_RAGOT_2022'
+  | 'OCDE_MIGRATION_2021'
+  | 'DALBIS_BOUBTANE_2018'
+  | 'FMI_JAUMOTTE_2016'
+  | 'ORTEGA_PERI_2014'
+  | 'INSEE_COR_DEMO_2026'
+  | 'EAST_HINES_2023'
+  | 'CLEMENS_LEWIS_2018'
+  | 'BREXIT_PORTES_OBR'
 
 export interface SourceReference {
   id: SourceId
@@ -299,6 +322,19 @@ export interface LeviersStructurels {
     emploisChomeursAnneePleineM: number
     travailleursImmigresAnneePleineM: number
     profil: readonly number[]
+  }
+  /**
+   * Choc cumulé sur la population active issu de la politique migratoire hors filières d'investissement
+   * (millions d'actifs par rapport à la tendance démographique INSEE/COR ; négatif en cas de restriction forte des flux).
+   */
+  migrationPopulationActiveM?: {
+    actifsMillionsCible: number
+    profil: readonly number[]
+    palierJuridique?: PalierJuridique
+    /** Pour une politique mixte (droit national + révision constitutionnelle/traités), part relevant du Palier A (0..1). */
+    partPalierA?: number
+    description: string
+    refs: readonly SourceId[]
   }
   retraitesDeltaAge?: {
     deltaAnsCible: number
