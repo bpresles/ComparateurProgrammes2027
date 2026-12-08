@@ -1,7 +1,7 @@
 import type { SourceId, SourceReference } from '../model/types'
 
 /** Registre complet et typé des sources (programmes, institutions, littérature académique). Zéro logique ici. */
-export const DATE_VERIFICATION = '03/12/2026'
+export const DATE_VERIFICATION = '08/12/2026'
 
 export const SOURCES: Record<SourceId, SourceReference> = {
   // --- Programmes candidats ---
@@ -164,6 +164,16 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     titre: 'L’Avenir en commun — Le programme de la Nouvelle France (écologie, éducation, culture, défense, VIe République)',
     date: 'Novembre 2026',
     url: 'https://melenchon2027.fr/',
+  },
+  LFI_ECOLO_2026: {
+    id: 'LFI_ECOLO_2026',
+    categorie: 'programme',
+    auteur: 'La France insoumise & Les Écologistes',
+    titre: 'Projet de protocole d’accord de coalition 2027 — « Union populaire pour la 6e République »',
+    date: '30/11/2026',
+    url: 'https://melenchon2027.fr/',
+    precision:
+      'Accord programmatique de coalition (13 pages) complétant L’Avenir en commun autour de la candidature de Jean-Luc Mélenchon (bifurcation écologique, droits sociaux, services publics, écorégions, Europe, OTAN/défense européenne, Ukraine).',
   },
   PHIL_PROG: {
     id: 'PHIL_PROG',

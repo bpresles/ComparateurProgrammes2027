@@ -762,12 +762,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         axeId: 'def-1',
         titre: 'Refus des hausses budgétaires dictées par les standards OTAN',
         resume:
-          'Maintien d’un budget de défense adapté à l’autonomie nationale en refusant les cibles imposées de l’extérieur (3 %–5 % PIB) et les coupes sociales.',
+          'Maintien d’un budget de défense adapté à l’autonomie nationale en refusant les cibles imposées de l’extérieur (3 %–5 % PIB), les coupes sociales et la participation à une course vers l’économie d’armement.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'def-d1',
@@ -804,73 +804,92 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'def-4',
-        titre: 'Retrait immédiat du commandement intégré puis sortie de l’OTAN',
+        titre: 'Sortie graduelle de l’OTAN conditionnée aux capacités UE et au vote parlementaire',
         resume:
-          'Sortie immédiate du commandement militaire intégré de l’OTAN dès 2027 puis retrait par étapes de l’organisation au profit d’une politique altermondialiste et non-alignée.',
-        badgeChiffre: 'Sortie de l’OTAN',
-        niveauPrecision: 'chiffre-calendrier',
+          'Sortie progressive de l’OTAN (en commençant par le commandement intégré) conditionnée à la construction de capacités européennes autonomes et crédibles et à l’effectivité de la clause de défense mutuelle du TFUE, soumise au vote de l’Assemblée nationale.',
+        badgeChiffre: 'Sortie graduelle OTAN (conditionnée)',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
-        capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        capaciteExecution: 'contrainte-majeure',
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'def-d2',
-            amplitude: -2,
-            horizon: 'court-terme',
+            amplitude: -1,
+            horizon: 'moyen-terme',
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-DEF-2'],
             justification:
-              'Dans une Europe élargie (Suède, Finlande) en contexte post-2022, le retrait complet de l’OTAN entraîne une perte d’interopérabilité, d’accès au renseignement et un isolement diplomatique majeur (IRSEM).',
+              'L’accord remplace le retrait unilatéral immédiat par une sortie graduelle conditionnée aux capacités UE et au vote parlementaire, mais le retrait du commandement intégré puis de l’Alliance réduit l’influence française sur les normes d’interopérabilité et la planification alliée (IRSEM).',
             refs: ['OTAN_1966_2009_IRSEM', 'SIPRI_IISS_2025'],
           },
         ],
       },
       {
         axeId: 'def-5',
-        titre: 'Refus de l’Europe de la défense intégrée et critique réarmement UE',
+        titre: 'Coopérations renforcées UE, partenariats industriels et préférence européenne',
         resume:
-          'Opposition aux fonds militaires communs et au réarmement conventionnel jugé facteur d’escalade ; priorité à une conférence de paix paneuropéenne.',
+          'Proposition de coopérations renforcées aux États européens volontaires, partenariats industriels militaires sur les encapacitants stratégiques et obligation stricte d’achat de matériel souverain sous licence UE dans tout programme européen, sans course vers l’économie d’armement.',
+        badgeChiffre: 'Préférence UE armement',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
-        capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        capaciteExecution: 'tensions-capacite',
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'def-d2',
-            amplitude: -1,
+            amplitude: 0.5,
             horizon: 'moyen-terme',
-            niveauPreuve: 'evaluation-institutionnelle',
+            niveauPreuve: 'debat-academique',
             precedentIds: ['P-DEF-3'],
             justification:
-              'L’opposition simultanée au réarmement européen et à l’OTAN prive la BITD et la sécurité territoriale des mutualisations européennes face aux menaces de haute intensité (SIPRI).',
+              'L’accord engage un tournant vers des coopérations européennes de défense et une préférence européenne sur les achats d’armement (SIPRI), tout en maintenant le refus d’une hausse coordonnée des budgets militaires.',
+            theses: {
+              theseFavorable:
+                'Les coopérations renforcées, les partenariats industriels sur les encapacitants stratégiques et la préférence européenne stricte d’achat réduisent la fragmentation des matériels européens (SIPRI).',
+              risqueOuCritique:
+                'Le refus parallèle d’une hausse coordonnée des budgets d’armement et l’objectif maintenu de sortie graduelle de l’OTAN limitent l’adhésion des partenaires d’Europe du Nord et de l’Est.',
+            },
             refs: ['SIPRI_IISS_2025', 'OTAN_1966_2009_IRSEM'],
           },
         ],
       },
       {
         axeId: 'def-6',
-        titre: 'Diplomatie de paix, droit international et cessez-le-feu négocié',
+        titre: 'Condamnation de la Russie, aide financière, livraisons d’armes et sanctions',
         resume:
-          'Soutien au droit international et à la souveraineté ukrainienne en mettant l’accent sur la désescalade, le refus d’engagement de troupes au sol et la négociation.',
+          'Condamnation de l’invasion russe et défense de l’intangibilité des frontières ; poursuite du soutien financier et des livraisons d’armes et matériel civil à l’Ukraine (sans affaiblir nos armées), maintien des sanctions et saisie des avoirs d’oligarques, annulation de la dette ukrainienne et garanties de sécurité pour une paix acceptée par le peuple ukrainien.',
+        badgeChiffre: 'Armes, aide fin. & sanctions',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'def-d2',
+            amplitude: 1,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'Alignement explicite sur la coalition européenne de soutien à l’Ukraine par livraisons d’armes, aide financière, sanctions ciblant les oligarques et défense de l’intangibilité des frontières (IISS ; LPM).',
+            refs: ['LPM_2030', 'SIPRI_IISS_2025'],
+          },
+        ],
       },
       {
         axeId: 'def-7',
-        titre: 'Nationalisation d’entreprises stratégiques (ArianeGroup) et BITD',
+        titre: 'Nationalisation d’ArianeGroup, partenariats BITD UE et préférence européenne',
         resume:
-          'Pôle public d’industries stratégiques incluant la nationalisation d’ArianeGroup et la fin des composants soumis à la réglementation américaine ITAR.',
-        badgeChiffre: 'Nationalisation ArianeGroup',
+          'Pôle public d’industries stratégiques (nationalisation d’ArianeGroup, sortie des composants ITAR), partenariats industriels militaires européens sur les encapacitants stratégiques et clause stricte d’achat de matériel souverain sous licence d’un État membre de l’UE.',
+        badgeChiffre: 'ArianeGroup / Préférence UE',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLANS'],
         impactsFond: [
           {
             dimensionId: 'def-d1',
@@ -960,14 +979,14 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'def-12',
-        titre: 'Souveraineté logicielle et protection cyber des infrastructures',
+        titre: 'Sortie des dépendances US (open source), moratoire datacenters et cyberdéfense',
         resume:
-          'Sortie des logiciels propriétaires américains dans l’État et les armées au profit de solutions libres souveraines.',
-        niveauPrecision: 'orientation',
+          'Loi sur les libertés numériques, plan de sortie des dépendances logicielles américaines (risque Kill switch, open source et libre, infrastructures décentralisées), moratoire sur les centres de données non-souverains et soutien aux outils de pointe en cybersécurité.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'def-d4',
@@ -1015,14 +1034,14 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'def-15',
-        titre: 'Contrôle strict du Parlement sur les exportations d’armes',
+        titre: 'Contrôle parlementaire des ventes d’armes, embargo Israël et droit international',
         resume:
-          'Interdiction des ventes d’armement aux pays en guerre contre des populations civiles et soumission des licences à l’aval parlementaire.',
+          'Embargo strict sur les livraisons d’armes et biens à double usage à Israël, suspension de l’accord UE-Israël, appui aux décisions CIJ/CPI (Palestine et Ukraine), contrôle parlementaire des licences et fin des ventes contre des civils.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
     ],
     philippe: [
@@ -1612,12 +1631,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
     },
     melenchon: {
       criteres: [
-        { critereId: 'def-c1', score: 0.25, justification: 'Refus des cibles OTAN (3–5 % PIB) sans trajectoire budgétaire chiffrée alternative comparée à la LPM.', refs: ['LFI_AEC_2027', 'LPM_2030'] },
+        { critereId: 'def-c1', score: 0.25, justification: 'Refus des cibles OTAN (3–5 % PIB) et d’une course vers l’économie d’armement, sans trajectoire budgétaire chiffrée alternative comparée à la LPM.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LPM_2030'] },
         { critereId: 'def-c2', score: 0.5, justification: 'Autonomie décisionnelle stricte de la dissuasion mais tension avec l’objectif affiché de désarmement multilatéral.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'def-c3', score: 0.75, justification: 'Mesures précises (nationalisation d’ArianeGroup, sortie de la dépendance ITAR), sous contrainte financière et industrielle.', refs: ['LFI_AEC_2027', 'LFI_PLANS'] },
+        { critereId: 'def-c3', score: 0.75, justification: 'Mesures précises (ArianeGroup, sortie ITAR, partenariats industriels UE et préférence européenne stricte d’achat), sous contrainte financière et industrielle.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLANS'] },
         { critereId: 'def-c4', score: 0.5, justification: 'Service écologique obligatoire et garde nationale citoyenne, sans objectif chiffré pour la réserve militaire.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'def-c5', score: 0.75, justification: 'Position doctrinale très claire et détaillée (sortie commandement puis OTAN, non-alignement), très éloignée du consensus allié.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'def-c6', score: 0.5, justification: 'Accent mis sur le spatial (ArianeGroup) et les logiciels libres cyber, mais rien sur drones/antimissile.', refs: ['LFI_AEC_2027', 'LFI_PLANS'] },
+        { critereId: 'def-c5', score: 0.75, justification: 'Position infléchie et précisée : sortie graduelle et conditionnée de l’OTAN (vote Parlement), coopérations européennes de défense et soutien financier/armé + sanctions pour l’Ukraine.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'] },
+        { critereId: 'def-c6', score: 0.5, justification: 'Plan détaillé de souveraineté numérique/cyber (open source, moratoire datacenters non-souverains) et spatial (ArianeGroup), mais rien sur drones/antimissile.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLANS'] },
       ],
     },
     philippe: {

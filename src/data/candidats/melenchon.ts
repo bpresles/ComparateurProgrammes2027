@@ -1,7 +1,7 @@
 import type { ProgrammeCandidat } from '../../model/types'
 
 /**
- * Programme Jean-Luc Mélenchon (La France insoumise).
+ * Programme Jean-Luc Mélenchon (La France insoumise · Les Écologistes — accord de coalition du 30/11/2026 « Union populaire pour la 6e République »).
  * Montants sourcés en euros constants 2026 (1 €2027 ≈ 1 / 1,015 €2026) :
  * - Cadrage An 1 : 81,7 Md€ de dépenses, 106,4 Md€ de recettes ;
  * - Année pleine (2030) : +85 Md€ dépenses sociales, +84 Md€ recettes sociales/fiscales ;
@@ -23,28 +23,28 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
   nom: 'Jean-Luc Mélenchon',
   nomCourt: 'J.-L. Mélenchon',
   nomFamille: 'Mélenchon',
-  parti: 'La France insoumise',
+  parti: 'La France insoumise · Les Écologistes',
   couleurVar: 'var(--color-cand-melenchon)',
   couleurClair: '#ff2800',
   couleurSombre: '#ff3b1f',
   resumePoints: [
-    'Plan de relance des services publics, des prestations sociales et de la planification écologique (81,7 Md€ dès 2027, 166,7 Md€/an en 2030).',
-    'Investissement dans 10 filières productives (119,7 Md€/an au P50 avec le pôle public bancaire), montant en charge sur 10 ans à partir de 2028.',
-    'Financement par 106,4 Md€ de nouvelles recettes dès 2027 puis +84 Md€/an en 2030 (ISF climatique, taxe > 100 M€, héritage maximal, IR 14 tranches, niches, bascule mutuelles).',
-    'Passage du SMIC net à 1 600–1 700 €, retour de la retraite à 60 ans, régularisation des travailleurs et encadrement ciblé des prix de l’énergie.',
-    'Réaffectation de la CADES (+19 Md€/an vers la Sécurité sociale, neutre sur le déficit consolidé APU), circuit du Trésor, leviers BCE (0 % sur le Palier D à traités constants, débloqués en Rupture avec stock BCE décroissant) et rachat d’Engie en 2028.',
+    'Coalition « Union populaire pour la 6e République » (LFI & Les Écologistes, accord du 30/11/2026) : plan de relance des services publics, prestations et bifurcation écologique (81,7 Md€ dès 2027, 166,7 Md€/an en 2030).',
+    'Investissement dans 10 filières productives (119,7 Md€/an au P50 avec le pôle public bancaire CDC/BPI/Banque Postale, prêts 0 % décarbonation PME/ETI), montant en charge sur 10 ans dès 2028.',
+    'Financement par 106,4 Md€ de nouvelles recettes dès 2027 puis +84 Md€/an en 2030 (ISF climatique, impôt plancher et taxe > 100 M€, héritage maximal, IR/IS progressifs, niches, bascule mutuelles).',
+    'SMIC porté à 1 700 € net (+16 % réel), garantie d’autonomie à 1 337 €/mois (dès 18 ans, 16 ans lycée pro), blocage des prix énergie/carburant/essentiels et retraite à 60 ans (40 annuités).',
+    'Écorégions à autonomie fiscale, budget UE visé à 2 % du PIB en 2035, sortie graduelle et conditionnée de l’OTAN (vote Parlement), coopérations de défense UE et soutien financier/armé à l’Ukraine ; CADES neutre APU, Palier D BCE et rachat d’Engie maintenus.',
   ],
-  refsPrincipales: ['LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_S5', 'LFI_S6', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
+  refsPrincipales: ['LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_S5', 'LFI_S6', 'LFI_ECOLO_2026', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
   mesures: [
     // --- Dépenses cadrage An 1 (81,7 Md€2027 constants dès 2027) ---
     {
       id: 'lfi-inv-an1',
-      libelle: 'Fonds d’adaptation au dérèglement climatique (inclus dans le cadrage An 1)',
+      libelle: 'Fonds d’adaptation au dérèglement climatique / PNACC (inclus dans le cadrage An 1)',
       categorie: 'conso_publique_hausse',
       montantAnneePleine: 10.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1'],
+      refs: ['LFI_S1', 'LFI_ECOLO_2026'],
     },
     {
       id: 'lfi-inv-filieres-etat',
@@ -78,12 +78,12 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
     },
     {
       id: 'lfi-transf-an1',
-      libelle: 'Garantie jeunes, indexation allocations/APL, zéro sans-abri et chômage (An 1)',
+      libelle: 'Garantie d’autonomie jeunes (1 337 €/mois dès 18 ans, 16 ans lycée pro), allocations/APL, zéro sans-abri et chômage (An 1)',
       categorie: 'transferts_menages',
       montantAnneePleine: 23.5 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1', 'LFI_S6'],
+      refs: ['LFI_S1', 'LFI_S6', 'LFI_ECOLO_2026'],
     },
     {
       id: 'lfi-transf-ap',
@@ -130,7 +130,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 19.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1', 'LFI_S6', 'IPP_PFU_2025', 'FRANCE_STRATEGIE_2023'],
+      refs: ['LFI_S1', 'LFI_S6', 'LFI_ECOLO_2026', 'IPP_PFU_2025', 'FRANCE_STRATEGIE_2023'],
     },
     {
       id: 'lfi-an1-holdings-succ',
@@ -140,7 +140,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       montantAnneePleine: 35.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
-      refs: ['LFI_S1', 'IPP_FISCALITE', 'CPO_2026', 'COUR_COMPTES_DUTREIL_2026', 'SSB_NORVEGE', 'PFL_2026'],
+      refs: ['LFI_S1', 'LFI_ECOLO_2026', 'IPP_FISCALITE', 'CPO_2026', 'COUR_COMPTES_DUTREIL_2026', 'SSB_NORVEGE', 'PFL_2026'],
     },
     {
       id: 'lfi-an1-niches',
@@ -243,14 +243,14 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
     },
     {
       id: 'lfi-regul',
-      libelle: 'Cotisations sociales issues de la régularisation de travailleurs (à partir de 2028)',
+      libelle: 'Cotisations sociales issues de la régularisation (travailleurs, étudiants, parents) à partir de 2028',
       categorie: 'recettes_conso_ecolo_fraude',
       sousType: 'regularisation',
       palierJuridique: 'A',
       montantAnneePleine: 2.15 * E27,
       profil: [0, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'hypothese-modelisation',
-      refs: ['INSEE_EMPLOI', 'INSEE_COR_DEMO_2026', 'DALBIS_BOUBTANE_2018'],
+      refs: ['LFI_ECOLO_2026', 'INSEE_EMPLOI', 'INSEE_COR_DEMO_2026', 'DALBIS_BOUBTANE_2018'],
     },
     {
       id: 'lfi-cades',
@@ -328,7 +328,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
         },
       ],
       description: 'Palier B (fléchage épargne 20 % et BCE secondaire 15 % en médian) et Palier D (gel BCE à stock décroissant, primaire BCE art. 123 TFUE et planchers obligatoires : 0 % strict en médian, débloqués en Rupture et 100 %)',
-      refs: ['BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP', 'LFI_S6'],
+      refs: ['BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP', 'LFI_S6', 'LFI_ECOLO_2026'],
     },
     emploisFilieresInvest: {
       emploisChomeursAnneePleineM: 0.65,
@@ -340,7 +340,8 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: AN1_VERS_AP,
     },
     smicChocReelPct: {
-      pctCible: 12.0,
+      // SMIC net désormais fixé à 1 700 €2027 (≈ 1 675 €2026 constants vs ~1 445 € net fin 2026, soit ~+16 % réel contre +12 % sur la fourchette 1 600–1 700 €).
+      pctCible: 16.0,
       profil: [0.60, 1, 1, 1, 1, 1, 1, 1, 1],
     },
     chomageNairuCible: {

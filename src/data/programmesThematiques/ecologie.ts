@@ -760,27 +760,27 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
     melenchon: [
       {
         axeId: 'ecol-1',
-        titre: 'Inscription de la « règle verte » dans la Constitution et planification',
+        titre: 'État d’urgence écologique, « règle verte » constitutionnelle et Pacte vert UE',
         resume:
-          'Règle verte interdisant de prélever plus que la nature ne peut reconstituer, sortie des énergies fossiles avant 2050 et planification écologique centrale.',
-        badgeChiffre: 'Règle verte / Fossiles < 2050',
+          'Règle verte interdisant de prélever plus que la nature ne peut reconstituer, État-providence climatique, sortie des énergies fossiles en 2050, renforcement du Pacte vert européen et annulation des paquets de dérégulation Omnibus.',
+        badgeChiffre: 'Règle verte / Fossiles 2050',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'HCC_SNBC3'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'HCC_SNBC3'],
       },
       {
         axeId: 'ecol-2',
-        titre: 'Sortie progressive du nucléaire et abandon des EPR2',
+        titre: 'Sortie du nucléaire (100 % EnR 2060), fin EPR-2/SMR et moratoire CIGEO',
         resume:
-          'Abandon du programme EPR2 et fermeture planifiée des réacteurs nucléaires au profit d’une trajectoire 100 % énergies renouvelables repoussée à 2060.',
+          'Abandon des EPR-2 et des petits réacteurs modulaires (SMR), fermeture planifiée des réacteurs nucléaires vers 100 % EnR en 2060, annulation de la fusion IRSN/ASN et moratoire sur CIGEO.',
         badgeChiffre: '100 % EnR (2060)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_AEC_2027', 'RTE_2050'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'RTE_2050'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -789,7 +789,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-ECO-CLIM-1'],
             justification:
-              'Selon RTE 2050 et Jarvis et al. (2022), la sortie du nucléaire et l’abandon des EPR2 accroissent nettement les coûts réseaux/stockage et le risque de tensions ou de recours fossile transitoire.',
+              'Selon RTE 2050 et Jarvis et al. (2022), la sortie du nucléaire et l’abandon des EPR-2 et SMR accroissent nettement les coûts réseaux/stockage et le risque de tensions ou de recours fossile transitoire.',
             attenuePar: 'déploiement massif des énergies renouvelables et marines, censé compenser le retrait nucléaire',
             refs: ['JARVIS_2022_NUKE', 'RTE_2050'],
           },
@@ -797,15 +797,15 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ecol-3',
-        titre: 'Déploiement massif des énergies renouvelables et énergies marines',
+        titre: 'Déploiement massif des énergies renouvelables, marines et coopératives',
         resume:
-          'Investissements planifiés dans l’éolien en mer, le solaire, la géothermie et la filière mer pour atteindre 100 % d’EnR à horizon 2060.',
+          'Investissements planifiés dans l’éolien, le solaire, les énergies marines et les coopératives énergétiques locales pour atteindre 100 % d’EnR en 2060, et refus de privatisation des barrages hydroélectriques.',
         badgeChiffre: 'Filières EnR / Mer',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_PLANS', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_PLANS', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -826,27 +826,27 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ecol-4',
-        titre: 'Pôle public de l’énergie, rachat d’Engie et tarifs réglementés',
+        titre: 'Pôle public de l’énergie, rachat d’Engie et refus privatisation barrages',
         resume:
-          'Rachat d’Engie en 2028 (47,9 Md€), sortie du marché européen de l’électricité (ARENH/tarif marginal) et rétablissement des tarifs réglementés encadrés.',
+          'Rachat d’Engie en 2028 (47,9 Md€), refus de mise en concurrence des barrages hydroélectriques, sortie du marché européen de l’électricité et tarifs réglementés.',
         badgeChiffre: '47,9 Md€ (Engie)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_S6', 'CE_MECANISME_IBERIQUE'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S6', 'CE_MECANISME_IBERIQUE'],
       },
       {
         axeId: 'ecol-5',
-        titre: 'Plan BTP : rénovation complète de 700 000 à 900 000 logements/an',
+        titre: 'Objectif 700 000 rénovations/an et hausse du Fonds chaleur collectif',
         resume:
-          'Isolation performante intégrée au plan BTP/logement avec prise en charge publique modulée selon le revenu et formation de 200 000 à 300 000 bâtisseurs.',
-        badgeChiffre: 'Plan BTP-Logement',
+          'Rénovation thermique complète portée à 700 000 logements/an (Plan BTP/logement, formation RGE de bâtisseurs) et renforcement du Fonds chaleur pour le logement collectif.',
+        badgeChiffre: '700 000 rénov./an + Fonds chaleur',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S2', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_PLANS'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -855,22 +855,22 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             niveauPreuve: 'evaluation-institutionnelle',
             precedentIds: ['P-ECO-CLIM-4'],
             justification:
-              'La rénovation globale performante couplée à un plan de formation RGE répond directement aux goulots identifiés par le CAE et I4CE, malgré un risque de tension inflationniste sur le BTP.',
+              'La rénovation globale performante (cible harmonisée à 700 000/an) couplée à un plan de formation RGE et à la hausse du Fonds chaleur répond directement aux goulots identifiés par le CAE et I4CE.',
             refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
           },
         ],
       },
       {
         axeId: 'ecol-6',
-        titre: 'Plan Auto : petite voiture électrique populaire et rétrofit',
+        titre: 'Parc social d’1 million de véhicules électriques et Plan Auto',
         resume:
-          'Soutien industriel à la production en France de véhicules électriques légers et accessibles ainsi qu’au rétrofit, via la filière automobile du pôle public bancaire.',
-        badgeChiffre: 'Plan Auto 2026',
+          'Construction d’un parc social d’1 million de véhicules électriques accessibles et soutien industriel via la filière automobile du pôle public bancaire et le rétrofit.',
+        badgeChiffre: '1 M VE parc social + Plan Auto',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S3', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S3', 'LFI_PLANS'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -878,21 +878,22 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'Oriente la demande vers des véhicules électriques légers économes en batteries, cohérent avec la baisse d’émissions des transports (HCC / SNBC 3).',
+              'Oriente la demande vers des véhicules électriques légers et un parc social d’1 million de VE, cohérent avec la baisse d’émissions des transports (HCC / SNBC 3).',
             refs: ['HCC_SNBC3'],
           },
         ],
       },
       {
         axeId: 'ecol-7',
-        titre: 'Plan ferroviaire, gratuité ciblée et report modal fret/voyageurs',
+        titre: 'Monopole public ferroviaire, Fret SNCF et abandon Lyon-Turin / autoroutes',
         resume:
-          'Réouverture des petites lignes, développement du fret ferroviaire et tarification sociale/gratuité progressive des transports collectifs du quotidien.',
+          'Reconstitution d’une entreprise publique ferroviaire en monopole, retour sur le démantèlement de Fret SNCF, petites lignes et baisse des billets ; moratoire sur les projets autoroutiers et abandon du Canal Seine-Nord et du Lyon-Turin.',
+        badgeChiffre: 'Monopole SNCF / Moratoire autoroutes',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
-        vecteurJuridique: 'loi-ordinaire-decret',
+        vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_PLANS', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_PLANS', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -900,7 +901,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'Investissements structurants sur le fret et les lignes du quotidien ciblant la baisse des émissions routières dans la SNBC 3.',
+              'Investissements structurants sur le fret SNCF, les lignes du quotidien et le moratoire autoroutier ciblant la baisse des émissions routières (SNBC 3) ; l’abandon du Lyon-Turin et la remise en cause de la concurrence ferroviaire UE suscitent toutefois débats et contraintes juridiques européennes.',
             refs: ['HCC_SNBC3', 'PISANI_FERRY_MAHFOUZ_2023'],
           },
         ],
@@ -976,36 +977,37 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ecol-11',
-        titre: 'Renforcement de l’ONF/OFB, ZAN strict et service écologique',
+        titre: '10 % des mers en protection stricte (2030), 30 % AMP, ZAN et ONF/OFB',
         resume:
-          'Embauches à l’ONF et l’OFB, application stricte du ZAN, protection des forêts diversifiées et instauration d’un service écologique obligatoire.',
-        niveauPrecision: 'mesure-concrete',
+          'Protection stricte sans activité extractive de 10 % des zones maritimes et fonds marins d’ici 2030, renforcement de 30 % d’Aires Marines Protégées avec zones de non-prélèvement, interdiction des fermes-usines et chasses cruelles (chasse à courre, glu, déterrage), ZAN strict et embauches ONF/OFB.',
+        badgeChiffre: '10 % mers 2030 / 30 % AMP',
+        niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
-            amplitude: 0.5,
+            amplitude: 1,
             horizon: 'long-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'Protection des puits de carbone forestiers et application stricte du ZAN répondant à la dégradation des puits forestiers documentée par le HCC.',
-            refs: ['HCC_SNBC3'],
+              'Ajoute des cibles chiffrées et datées de protection marine (10 % strict en 2030, 30 % AMP renforcées) et l’interdiction des fermes-usines au renforcement ONF/OFB et au ZAN face à la dégradation des puits et écosystèmes (HCC ; ADEME).',
+            refs: ['HCC_SNBC3', 'ADEME_TRANSITION'],
           },
         ],
       },
       {
         axeId: 'ecol-12',
-        titre: 'Sortie planifiée des pesticides de synthèse et élevage paysan',
+        titre: 'Fin acétamipride/flupyradifurone, fermes-usines, cantines bio et PAC',
         resume:
-          'Interdiction programmée des pesticides les plus dangereux et des fermes-usines avec accompagnement financier et prix planchers pour les exploitants.',
+          'Interdiction de l’acétamipride, du flupyradifurone et des fermes-usines, revenu plancher et aides bio, cantines scolaires gratuites 100 % bio/locales, caisses de Sécurité sociale de l’alimentation et réforme agroécologique de la PAC.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -1013,33 +1015,33 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             horizon: 'long-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'Répond au retard du secteur agricole dans la SNBC 3 (intrants azotés et élevage intensif) avec accompagnement économique des transitions.',
+              'Répond au retard du secteur agricole dans la SNBC 3 (pesticides, élevage intensif) avec accompagnement économique, réforme PAC et débouchés bio garantis.',
             refs: ['HCC_SNBC3'],
           },
         ],
       },
       {
         axeId: 'ecol-13',
-        titre: 'Décarbonation planifiée des filières industrielles via pôle bancaire',
+        titre: 'Prêts 0 % PME/ETI, décarbonation industrielle et contrôle 6 majors fossiles',
         resume:
-          'Crédits bonifiés du pôle public bancaire conditionnés à des objectifs contraignants de baisse d’émissions pour l’acier, le ciment et la chimie.',
+          'Prêt long terme à taux réduit ou nul et guichet unique pour la décarbonation des PME/ETI via le pôle public bancaire (CDC, Bpifrance, Banque Postale), contrôle public des 6 majors fossiles et retrait coordonné des traités protégeant les fossiles.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
-        vecteurJuridique: 'loi-ordinaire-decret',
+        vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S4', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S4', 'LFI_PLANS'],
       },
       {
         axeId: 'ecol-14',
-        titre: 'Fonds d’adaptation climatique de 10 Md€/an dès 2027',
+        titre: 'Fonds adaptation 10 Md€/an, PNACC et socialisation des risques climatiques',
         resume:
-          'Enveloppe annuelle immédiate de 10 Md€ inscrite dans le cadrage An 1 pour l’adaptation des territoires, écoles, réseaux et littoraux.',
-        badgeChiffre: '10 Md€/an dès 2027',
+          'Financement du Plan national d’adaptation au changement climatique (10 Md€/an dès 2027), socialisation des nouveaux risques (retrait-gonflement d’argile), feux de forêt, inondations et végétalisation des hôpitaux, EHPAD, crèches et écoles.',
+        badgeChiffre: '10 Md€/an + PNACC + RGA',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -1047,7 +1049,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'Dotation budgétaire immédiate et massive (10 Md€/an) dédiée à l’adaptation aux canicules, inondations et retrait-gonflement des argiles (HCC ; Pisani-Ferry & Mahfouz, 2023).',
+              'Dotation budgétaire immédiate et massive (10 Md€/an) couplée au financement du PNACC et à la socialisation du risque retrait-gonflement des argiles (HCC ; Pisani-Ferry & Mahfouz, 2023).',
             refs: ['HCC_SNBC3', 'PISANI_FERRY_MAHFOUZ_2023'],
           },
         ],
@@ -1606,11 +1608,11 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
     },
     melenchon: {
       criteres: [
-        { critereId: 'ecol-c1', score: 0.75, justification: 'Règle verte, sortie des fossiles avant 2050 et plans filières détaillés, mais dépendance forte à la planification bancaire.', refs: ['LFI_AEC_2027', 'HCC_SNBC3'] },
-        { critereId: 'ecol-c2', score: 0.5, justification: 'Planification 100 % EnR repoussée à 2060 ; RTE souligne toutefois des risques et coûts réseaux accrus en cas de sortie du nucléaire.', refs: ['LFI_AEC_2027', 'RTE_2050'] },
-        { critereId: 'ecol-c3', score: 1.0, justification: 'Plan BTP/logement très détaillé et chiffré (rénovation complète massive, formation de bâtisseurs, prise en charge progressive).', refs: ['LFI_S2'] },
-        { critereId: 'ecol-c4', score: 0.75, justification: 'Plan Auto électrique populaire et plan rail chiffrés dans les 10 filières, mais montée en charge industrielle de 10 ans.', refs: ['LFI_S3', 'LFI_PLANS'] },
-        { critereId: 'ecol-c5', score: 0.75, justification: 'Fonds d’adaptation immédiat de 10 Md€/an dès 2027, moyens ONF/OFB et régies publiques de l’eau.', refs: ['LFI_S1', 'LFI_AEC_2027'] },
+        { critereId: 'ecol-c1', score: 0.75, justification: 'Règle verte, Pacte vert UE renforcé, sortie des fossiles en 2050 et plans filières détaillés, mais dépendance forte à la planification bancaire.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'HCC_SNBC3'] },
+        { critereId: 'ecol-c2', score: 0.5, justification: 'Trajectoire 100 % EnR en 2060 avec fin EPR-2/SMR et moratoire CIGEO ; RTE souligne toutefois des risques et coûts réseaux accrus en cas de sortie du nucléaire.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'RTE_2050'] },
+        { critereId: 'ecol-c3', score: 1.0, justification: 'Objectif de 700 000 rénovations/an, hausse du Fonds chaleur collectif et plan BTP/logement très détaillé (formation RGE, prise en charge progressive).', refs: ['LFI_ECOLO_2026', 'LFI_S2'] },
+        { critereId: 'ecol-c4', score: 0.75, justification: 'Parc social d’1 million de VE, monopole SNCF/Fret, prêts 0 % décarbonation PME/ETI, sous contrainte juridique UE et avec abandon du Lyon-Turin.', refs: ['LFI_ECOLO_2026', 'LFI_S3', 'LFI_PLANS'] },
+        { critereId: 'ecol-c5', score: 1.0, justification: 'Fonds d’adaptation de 10 Md€/an, financement du PNACC, socialisation du risque RGA, 10 % d’aires maritimes strictes en 2030 (30 % AMP), eau publique et ONF/OFB.', refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027'] },
         { critereId: 'ecol-c6', score: 0.75, justification: 'Financement budgétaire et bancaire chiffré, mais reposant sur le pôle public bancaire (101 Md€) et des réformes fiscales contestées.', refs: ['LFI_S4', 'LFI_S1'] },
       ],
     },

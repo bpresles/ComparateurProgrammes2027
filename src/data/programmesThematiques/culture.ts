@@ -828,14 +828,14 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-3',
-        titre: 'Soutien renforcé au spectacle vivant et aux lieux indépendants',
+        titre: 'Liberté de création, diffusion et soutien au spectacle vivant',
         resume:
-          'Revalorisation des subventions aux compagnies, festivals, tiers-lieux et scènes locales via des conventions pluriannuelles.',
+          'Garantie de la liberté de création, de diffusion et de programmation artistique, et revalorisation des subventions aux compagnies, festivals, tiers-lieux et scènes locales via des conventions pluriannuelles.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'cul-d2',
@@ -924,14 +924,14 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-7',
-        titre: 'Conditionnement des aides à la presse au pluralisme et prix du livre',
+        titre: 'Déconcentration médias et industries culturelles, presse et prix du livre',
         resume:
-          'Réorientation des aides à la presse vers les titres indépendants, protection stricte de la loi Lang sur le prix unique du livre et soutien aux librairies.',
+          'Loi de déconcentration de la propriété des médias et des industries culturelles, réorientation des aides presse vers les titres indépendants, défense de la loi Lang sur le prix unique du livre et soutien aux librairies.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'cul-d4',
@@ -1016,14 +1016,14 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-11',
-        titre: 'Rémunération juste des créateurs face à l’IA générative',
+        titre: 'Protection droits d’auteur et exception culturelle face à l’IA et géants du numérique',
         resume:
-          'Obligation de consentement et de rémunération des artistes-auteurs dont les œuvres servent à entraîner des modèles d’intelligence artificielle.',
+          'Protection des droits d’auteur et de l’exception culturelle face aux multinationales du numérique et à l’intelligence artificielle : consentement et rémunération des créateurs dont les œuvres entraînent des modèles d’IA.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'cul-d2',
@@ -1061,14 +1061,14 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-13',
-        titre: 'Promotion d’une francophonie solidaire et plurilingue',
+        titre: 'Académie francophone, francophonie des peuples et langues régionales',
         resume:
-          'Soutien à la diffusion du français et des coopérations culturelles francophones sur un pied d’égalité.',
-        niveauPrecision: 'orientation',
+          'Création d’une académie francophone pour une francophonie des peuples, associée à l’enseignement et à la promotion culturelle des langues régionales et minoritaires.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'cul-14',
@@ -1100,14 +1100,14 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-15',
-        titre: 'Soutien à la vie associative et au sport populaire pour tous',
+        titre: 'Plan national contre la solitude, vie associative et éducation populaire',
         resume:
-          'Création d’un fonds de soutien aux associations locales et équipements sportifs de proximité après les Jeux olympiques.',
-        niveauPrecision: 'orientation',
+          'Plan national de lutte contre la solitude préservant les lieux de sociabilité (dont les cafés) et les espaces conviviaux publics, réaffirmation du soutien au secteur associatif, à l’éducation populaire et au sport populaire.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
     ],
     philippe: [
@@ -1559,11 +1559,11 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
     melenchon: {
       criteres: [
         { critereId: 'cul-c1', score: 0.75, justification: 'Cible affichée de 1 % du PIB pour la culture et l’éducation populaire, avec calendrier d’atteinte à préciser.', refs: ['LFI_AEC_2027', 'DEPS_CULTURE'] },
-        { critereId: 'cul-c2', score: 0.75, justification: 'Mesures précises sur l’intermittence (annexes 8/10), les droits sociaux des auteurs et la rémunération face à l’IA.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'cul-c3', score: 0.5, justification: 'Réinvestissement budgétaire direct dans le patrimoine contre le mécénat fiscal, mais sans enveloppe chiffrée face au mur de 5 Md€.', refs: ['LFI_AEC_2027', 'DEPS_CULTURE'] },
-        { critereId: 'cul-c4', score: 0.75, justification: 'Réorientation chiffrée du Pass Culture vers l’école, gratuité des musées nationaux et bibliothèques.', refs: ['LFI_AEC_2027', 'DEPS_CULTURE'] },
-        { critereId: 'cul-c5', score: 0.75, justification: 'Redevance audiovisuelle progressive, gouvernance élargie et loi anticoncentration de la presse.', refs: ['LFI_AEC_2027', 'ARCOM_CULTURE'] },
-        { critereId: 'cul-c6', score: 0.75, justification: 'Consolidation du CNC, de la chronologie des médias et des quotas/contributions des plateformes de streaming.', refs: ['LFI_AEC_2027', 'ARCOM_CULTURE'] },
+        { critereId: 'cul-c2', score: 0.75, justification: 'Liberté de création/programmation, intermittence (annexes 8/10), droits sociaux des auteurs et protection des droits face aux multinationales du numérique et à l’IA.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'] },
+        { critereId: 'cul-c3', score: 0.5, justification: 'Réinvestissement patrimonial direct, académie francophone des peuples et langues régionales/minoritaires, sans enveloppe chiffrée face au mur de 5 Md€.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'DEPS_CULTURE'] },
+        { critereId: 'cul-c4', score: 0.75, justification: 'Réorientation chiffrée du Pass Culture vers l’école, gratuité des musées nationaux, bibliothèques et plan national contre la solitude (associations, éducation populaire).', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'DEPS_CULTURE'] },
+        { critereId: 'cul-c5', score: 0.75, justification: 'Redevance audiovisuelle progressive, gouvernance élargie et loi de déconcentration des médias et des industries culturelles.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'ARCOM_CULTURE'] },
+        { critereId: 'cul-c6', score: 0.75, justification: 'Consolidation du CNC, exception culturelle protégée face aux géants du numérique et à l’IA, chronologie des médias et quotas/contributions streaming.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'ARCOM_CULTURE'] },
       ],
     },
     philippe: {

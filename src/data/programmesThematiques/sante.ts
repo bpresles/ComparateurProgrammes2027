@@ -685,14 +685,14 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
     melenchon: [
       {
         axeId: 'san-1',
-        titre: 'Régulation de l’installation des médecins et centres de santé publics',
+        titre: 'Régulation de l’installation, MSP et centres de santé publics',
         resume:
-          'Encadrement de l’installation dans les zones sur-dotées, création d’un corps de médecins salariés et déploiement de centres de santé publics.',
+          'Régulation de l’installation des médecins en zones sur-dotées, maillage de centres de santé publics en exercice salarié et de maisons de santé pluriprofessionnelles (MSP).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'san-d1',
@@ -700,21 +700,21 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             precedentIds: ['P-SAN-1'],
-            justification: 'Le conventionnement sélectif en zones sur-dotées couplé aux centres de santé s’aligne sur les expériences allemandes (Bedarfsplanung) et la Cour des comptes.',
+            justification: 'Le conventionnement sélectif en zones sur-dotées couplé aux centres de santé et MSP s’aligne sur les expériences allemandes (Bedarfsplanung) et la Cour des comptes.',
             refs: ['BEDARFSPLANUNG_DE', 'HCAAM_DREES'],
           },
         ],
       },
       {
         axeId: 'san-2',
-        titre: 'Augmentation massive des places en faculté de médecine et bourses',
+        titre: 'Hausse des places en médecine et généralisation des contrats d’études',
         resume:
-          'Plan pluriannuel de formation de médecins et soignants, suppression de la sélection Parcoursup et allocations d’études contre engagement en zone sous-dotée.',
+          'Plan pluriannuel de formation de médecins et soignants, suppression de Parcoursup en santé et généralisation des contrats d’études dans les formations médicales et paramédicales.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_S5'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5'],
       },
       {
         axeId: 'san-3',
@@ -729,15 +729,15 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-4',
-        titre: 'Recrutement de 100 000 soignants et réouverture des lits fermés',
+        titre: 'Recrutement de 100 000 soignants et arrêt des fermetures de lits',
         resume:
-          'Plan de recrutement de 100 000 professionnels à l’hôpital (montée 2028–2030 dans les +16 Md€/an de conso publique) et moratoire sur les fermetures de lits.',
+          'Plan de recrutement pluriannuel des personnels à l’hôpital (100 000 soignants, +16 Md€/an en montée 2028–2030), arrêt des fermetures et réouverture de lits, et rafraîchissement/végétalisation des hôpitaux via le PNACC.',
         badgeChiffre: '+100 000 soignants',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_S6'],
         impactsFond: [
           {
             dimensionId: 'san-d2',
@@ -753,13 +753,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-5',
         titre: 'Abrogation de la T2A et gestion démocratique de l’hôpital',
         resume:
-          'Suppression de la tarification à l’activité (T2A), financement par dotation globale selon les besoins et réintégration des soignants dans la gouvernance.',
+          'Fin de la tarification à l’activité (T2A), financement par dotation globale selon les besoins et réintégration des soignants dans la gouvernance.',
         badgeChiffre: 'Abrogation T2A',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S5'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5'],
         impactsFond: [
           {
             dimensionId: 'san-d2',
@@ -778,14 +778,25 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-6',
-        titre: 'Réouverture des services d’urgences et maternités de proximité',
+        titre: 'Permanence des soins obligatoire par département et réouverture d’urgences',
         resume:
-          'Plan de réouverture et de maintien des urgences et maternités publiques grâce aux recrutements de soignants et aux centres de santé.',
+          'Participation obligatoire de l’ensemble des médecins à la permanence des soins dans chaque département, réouverture des urgences et maternités publiques grâce aux recrutements et aux centres de santé/MSP.',
+        badgeChiffre: 'Permanence soins oblig./dép.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: 0.5,
+            horizon: 'court-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Le rétablissement de la permanence des soins obligatoire dans chaque département répond directement aux recommandations de la Cour des comptes et du HCAAM pour désengorger les urgences hospitalières.',
+            refs: ['HCAAM_DREES', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'san-7',
@@ -797,7 +808,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_S6'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -836,36 +847,36 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-9',
-        titre: 'Renforcement de la médecine scolaire, PMI et médecine du travail',
+        titre: 'Prévention, médecine scolaire/PMI et politique de santé reproductive',
         resume:
-          'Création de postes de médecins et infirmiers scolaires, relance des PMI et gratuité des dépistages et bilans préventifs.',
+          'Création de postes de médecins et infirmiers scolaires, relance des PMI, gratuité des dépistages et bilans préventifs, et politique de santé reproductive tout au long de la vie articulant prévention, soins, libertés et santé environnementale.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5'],
       },
       {
         axeId: 'san-10',
-        titre: 'Interdiction des perturbateurs endocriniens et PFAS, Nutri-Score',
+        titre: 'Interdiction totale PFAS/perturbateurs, cantines bio et cannabis encadré',
         resume:
-          'Plan de santé environnementale interdisant les polluants éternels (PFAS), réduisant les pesticides et rendant le Nutri-Score obligatoire.',
+          'Interdiction totale des PFAS et perturbateurs endocriniens (principe de précaution), fin de l’acétamipride et du flupyradifurone, cantines 100 % bio gratuites, caisses locales de Sécurité sociale de l’alimentation, Nutri-Score obligatoire et légalisation encadrée du cannabis.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027'],
       },
       {
         axeId: 'san-11',
-        titre: 'Service public du grand âge et ratio soignants en EHPAD',
+        titre: 'Service public du grand âge, EHPAD végétalisés et ratio soignants',
         resume:
-          'Création d’un service public de la perte d’autonomie avec normes d’encadrement minimales en EHPAD et soutien au maintien à domicile.',
+          'Service public de la perte d’autonomie avec normes d’encadrement minimales en EHPAD, maintien à domicile, plan contre la solitude et rafraîchissement/végétalisation des EHPAD (PNACC).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027'],
       },
       {
         axeId: 'san-12',
@@ -928,14 +939,14 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-15',
-        titre: 'Maintien de l’AME et intégration dans le droit commun',
+        titre: 'Maintien de l’AME, intégration droit commun et abrogation lois asile',
         resume:
-          'Défense et intégration de l’Aide médicale d’État dans l’Assurance maladie universelle afin d’éviter les renoncements aux soins.',
+          'Garantie d’accès à l’Aide médicale d’État (intégration dans l’Assurance maladie universelle) et abrogation des lois asile/immigration et de la circulaire Retailleau afin d’éviter les renoncements aux soins.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S5'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -1428,10 +1439,10 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
     },
     melenchon: {
       criteres: [
-        { critereId: 'san-c1', score: 0.75, justification: 'Objectif de 100 000 soignants chiffré et bourses contre engagement, mais délai de formation des médecins en faculté.', refs: ['LFI_S5', 'HCAAM_DREES'] },
-        { critereId: 'san-c2', score: 0.75, justification: 'Régulation de l’installation et centres de santé publics avec médecins salariés dans les zones sous-dotées.', refs: ['LFI_S5'] },
-        { critereId: 'san-c3', score: 0.75, justification: 'Plan détaillé (100 000 soignants, +16 Md€/an, fin T2A, réouverture lits/urgences), sous tension de recrutement RH.', refs: ['LFI_S5', 'LFI_S6'] },
-        { critereId: 'san-c4', score: 0.75, justification: 'Remboursement des psychologues, médecine scolaire/PMI et plan santé environnementale (PFAS, pesticides).', refs: ['LFI_S5'] },
+        { critereId: 'san-c1', score: 0.75, justification: 'Objectif de 100 000 soignants chiffré et généralisation des contrats d’études, mais délai de formation des médecins en faculté.', refs: ['LFI_ECOLO_2026', 'LFI_S5', 'HCAAM_DREES'] },
+        { critereId: 'san-c2', score: 0.75, justification: 'Régulation de l’installation, centres de santé publics salariés, MSP et permanence des soins obligatoire dans chaque département.', refs: ['LFI_ECOLO_2026', 'LFI_S5'] },
+        { critereId: 'san-c3', score: 0.75, justification: 'Plan détaillé (100 000 soignants, +16 Md€/an, fin T2A, arrêt fermetures lits, permanence des soins, réouverture urgences), sous tension RH.', refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_S6'] },
+        { critereId: 'san-c4', score: 0.75, justification: 'Remboursement des psychologues, médecine scolaire/PMI, santé reproductive tout au long de la vie et plan santé environnementale (interdiction totale PFAS/perturbateurs, cantines bio, SSA).', refs: ['LFI_ECOLO_2026', 'LFI_S5'] },
         { critereId: 'san-c5', score: 0.75, justification: 'Plan « 100 % Sécu » chiffré (23 Md€ bascule mutuelles contre +10 Md€ transferts et +16 Md€ conso), avec débats sur la gestion.', refs: ['LFI_S5', 'LFI_S6', 'HCAAM_DREES'] },
         { critereId: 'san-c6', score: 0.75, justification: 'Pôle public du médicament contre les pénuries et souveraineté d’hébergement des données de santé.', refs: ['LFI_S5'] },
       ],

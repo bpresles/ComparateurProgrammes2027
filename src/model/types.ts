@@ -81,6 +81,7 @@ export type SourceId =
   | 'LFI_S6'
   | 'LFI_PLANS'
   | 'LFI_AEC_2027'
+  | 'LFI_ECOLO_2026'
   | 'PHIL_PROG'
   | 'PHIL_LCP_SENAT'
   | 'PHIL_THEME_2026'

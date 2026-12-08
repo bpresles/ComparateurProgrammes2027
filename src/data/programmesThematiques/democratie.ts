@@ -823,7 +823,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -853,7 +853,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -871,13 +871,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-3',
         titre: 'Suppression de l’article 49.3 et régime parlementaire renforcé',
         resume:
-          'Abrogation immédiate du 49.3, des ordonnances de l’art. 38 et du vote bloqué au profit d’une prééminence de l’Assemblée nationale.',
+          'Abrogation immédiate du 49.3, des ordonnances de l’art. 38 et du vote bloqué au profit du contrôle et de la prééminence du Parlement sur l’exécutif.',
         badgeChiffre: 'Abrogation 49.3',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -900,7 +900,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -922,14 +922,15 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-5',
-        titre: 'Clause de compétence générale et dotations indexées aux communes',
+        titre: 'Création d’écorégions à autonomie fiscale, péréquation et moyens des communes',
         resume:
-          'Rétablissement de la clause de compétence générale des collectivités, maintien des communes et péréquation financière renforcée.',
+          'Remplacement des régions actuelles par des écorégions (bassins versants, façades, massifs, histoire/langues) dotées de compétences renforcées, droit à réglementation (sous clause de non-régression), expérimentation et autonomie fiscale couplée à une péréquation solidaire ; moyens rétablis pour les communes, autonomie Corse, statuts Outre-mer et processus d’indépendance en Kanaky-Nouvelle-Calédonie.',
+        badgeChiffre: 'Écorégions & autonomie fiscale',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'loi-ordinaire-decret',
-        capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        vecteurJuridique: 'revision-constitution',
+        capaciteExecution: 'tensions-capacite',
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -937,22 +938,22 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'L’indexation des dotations et la péréquation territoriale sécurisent la capacité d’investissement local face à l’érosion réelle des ressources (Woerth, 2024 ; Cour des comptes).',
+              'L’autonomie fiscale des écorégions couplée à une péréquation solidaire et au soutien communal répond directement au rapport Woerth (2024), malgré la complexité institutionnelle et constitutionnelle du redécoupage régional.',
             refs: ['RAPPORT_WOERTH_2024', 'COUR_COMPTES'],
           },
         ],
       },
       {
         axeId: 'dem-6',
-        titre: 'Renforcement des services publics de proximité (+150 000 postes)',
+        titre: 'Services publics à moins de 15 min et création de 150 000 postes',
         resume:
-          'Fin de la RGPP/Action publique : réouverture des guichets de proximité (trésoreries, gares, postes) et création de 150 000 postes.',
-        badgeChiffre: '+150 000 postes',
+          'Fin de la RGPP : dotation de chaque territoire d’un accueil physique des services publics à 15 minutes maximum (voiture ou transports en commun), réouverture des guichets ruraux et quartiers populaires et création de 150 000 postes.',
+        badgeChiffre: '+150 000 postes / < 15 min',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -1011,14 +1012,14 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-10',
-        titre: 'Indépendance du parquet et réforme du Conseil constitutionnel',
+        titre: 'Indépendance du parquet, moyens justice et organisme indépendant IGPN/IGGN',
         resume:
-          'Rattachement du parquet au Conseil supérieur de la magistrature (CSM) indépendant et fin des nominations politiques au Conseil constitutionnel.',
+          'Indépendance du parquet vis-à-vis de l’exécutif (CSM), fin des nominations politiques au Conseil constitutionnel, investissements massifs dans les tribunaux et l’accès au droit, remplacement de l’IGPN/IGGN par un organisme indépendant sous Défenseur des droits, police de proximité, dissolution de la BRAV-M et interdiction LBD/grenades de désencerclement.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'CEPEJ_JUSTICE_2024'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
@@ -1026,8 +1027,8 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'consensus-empirique',
             justification:
-              'Répond directement aux recommandations constantes de la Commission de Venise sur le détachement du parquet vis-à-vis de l’exécutif et la composition du Conseil constitutionnel.',
-            refs: ['VENISE_CC'],
+              'Répond directement aux recommandations constantes de la Commission de Venise (indépendance du parquet, Conseil constitutionnel) et de la CEPEJ sur les moyens des tribunaux et le contrôle indépendant des forces de sécurité.',
+            refs: ['VENISE_CC', 'CEPEJ_JUSTICE_2024'],
           },
         ],
       },
@@ -1041,18 +1042,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'dem-12',
-        titre: 'Loi anticoncentration des médias et conseil de déontologie',
+        titre: 'Loi anticoncentration des médias et industries culturelles',
         resume:
-          'Interdiction à un groupe industriel ou financier dépendant de la commande publique de détenir des médias généralistes et droit d’agrément des rédactions.',
+          'Loi de déconcentration de la propriété des médias et industries culturelles, interdiction de détention par des groupes dépendants de la commande publique et droit d’agrément des rédactions.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d4',
@@ -1067,23 +1068,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-13',
-        titre: 'Souveraineté numérique face aux ingérences et financements opaques',
+        titre: 'Régulation des plateformes Big Tech contre les ingérences et libertés numériques',
         resume:
-          'Transparence algorithmique et lutte contre les financements étrangers des campagnes et plateformes.',
-        niveauPrecision: 'orientation',
+          'Régulation des plateformes numériques américaines et chinoises contre les ingérences étrangères (notamment russes et israéliennes) et manipulations d’opinion, loi sur les libertés numériques, sortie des dépendances logicielles et moratoire sur les centres de données non-souverains.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d4',
-            amplitude: 0.5,
-            horizon: 'moyen-terme',
+            amplitude: 1,
+            horizon: 'court-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             justification:
-              'Renforce la transparence algorithmique et le contrôle des financements étrangers, sans instrument chiffré dédié.',
-            refs: ['CAGE_MEDIAS_2020'],
+              'Dispositif concret ciblant les ingérences informationnelles étrangères par la régulation des grandes plateformes numériques, l’encadrement strict des lobbies et la souveraineté numérique (Cagé, 2020 ; Commission de Venise).',
+            refs: ['CAGE_MEDIAS_2020', 'VENISE_CC'],
           },
         ],
       },
@@ -1100,23 +1101,30 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-15',
-        titre: 'Désobéissance ciblée aux traités UE contraires au mandat populaire',
+        titre: 'Révision des traités UE, budget à 2 % du PIB et dérogations sous État de droit',
         resume:
-          'Refus d’appliquer les règles européennes incompatibles avec la planification écologique et sociale (pacte de stabilité, directives libéralisation).',
-        niveauPrecision: 'mesure-concrete',
+          'Coalitions pour réviser les traités (Parlement européen renforcé, fin unanimité fiscale, budget UE à 2 % du PIB en 2035) ; refus du pacte budgétaire et de la concurrence sur les services publics via clauses de sauvegarde, négociations avec la Commission et décisions temporairement dérogatoires uniquement si nécessaire et dans le respect de l’État de droit.',
+        badgeChiffre: 'Budget UE 2 % PIB (2035)',
+        niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
-            amplitude: -1,
+            amplitude: -0.5,
             horizon: 'court-terme',
-            niveauPreuve: 'consensus-empirique',
+            niveauPreuve: 'debat-academique',
             precedentIds: ['P-DEM-3'],
             justification:
-              'La désobéissance unilatérale aux traités et directives UE expose à des procédures d’infraction CJUE et au gel potentiel de fonds européens (Commission de Venise).',
+              'L’accord atténue la désobéissance unilatérale (négociation des traités, clauses de sauvegarde, respect affiché de l’État de droit), mais maintient le recours à des dérogations temporaires source potentielle de contentieux UE.',
+            theses: {
+              theseFavorable:
+                'Vise la démocratisation institutionnelle de l’UE (Parlement européen renforcé, fin de l’unanimité fiscale, budget à 2 % du PIB), privilégie les clauses de sauvegarde et négociations avec la Commission, et encadre toute dérogation temporaire par le respect de l’État de droit.',
+              risqueOuCritique:
+                'Le refus maintenu du pacte budgétaire et de règles de concurrence (monopole ferroviaire, énergie) avec recours possible à des dérogations temporaires expose toujours à des procédures d’infraction CJUE et gels de fonds européens (Commission de Venise).',
+            },
             refs: ['VENISE_CC'],
           },
         ],
@@ -1719,10 +1727,10 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       criteres: [
         { critereId: 'dem-c1', score: 0.75, justification: 'Procédure constituante explicitée (élection proportionnelle puis référendum), mais soumise à un blocage possible du Congrès sous la Ve.', refs: ['LFI_AEC_2027', 'VENISE_CC'] },
         { critereId: 'dem-c2', score: 0.75, justification: 'Suppression du 49.3 et des ordonnances et régime parlementaire fort, renvoyant les détails à la Constituante.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'dem-c3', score: 1.0, justification: 'Dispositif complet et précis : proportionnelle intégrale, RIC 4 volets, vote à 16 ans et reconnaissance du vote blanc.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'dem-c4', score: 0.5, justification: 'Clause de compétence générale et dotations indexées, mais sans refonte fiscale locale autonome détaillée.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'dem-c5', score: 0.75, justification: 'Indépendance du parquet au CSM, réforme du Conseil constitutionnel, HATVP, loi anticoncentration médias et révocabilité.', refs: ['LFI_AEC_2027', 'VENISE_CC'] },
-        { critereId: 'dem-c6', score: 0.5, justification: 'Consolidation des droits fondamentaux, mais risques juridiques liés à la désobéissance aux traités européens.', refs: ['LFI_AEC_2027', 'VENISE_CC'] },
+        { critereId: 'dem-c3', score: 1.0, justification: 'Dispositif complet et précis réaffirmé par l’accord de coalition : proportionnelle, RIC révocatoire, vote à 16 ans et vote blanc.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'] },
+        { critereId: 'dem-c4', score: 0.75, justification: 'Big bang des écorégions dotées de droit à réglementation, autonomie fiscale et péréquation solidaire, couplé au soutien aux communes et aux guichets à 15 min.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'RAPPORT_WOERTH_2024'] },
+        { critereId: 'dem-c5', score: 0.75, justification: 'Indépendance du parquet au CSM, organisme indépendant remplaçant IGPN/IGGN sous Défenseur des droits, Conseil constitutionnel, HATVP, loi déconcentration médias et révocabilité.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'VENISE_CC'] },
+        { critereId: 'dem-c6', score: 0.5, justification: 'Consolidation des droits fondamentaux et régulation des Big Tech anti-ingérences, mais risques juridiques résiduels liés aux dérogations temporaires UE même encadrées par l’État de droit.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'VENISE_CC'] },
       ],
     },
     philippe: {

@@ -650,15 +650,15 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
     melenchon: [
       {
         axeId: 'emp-1',
-        titre: 'Revalorisation du SMIC net à 1 600–1 700 € (+12 % réel)',
+        titre: 'Revalorisation du SMIC net à 1 700 € (+16 % réel) et échelle mobile',
         resume:
-          'Augmentation immédiate du SMIC net dès 2027 (+12 % réel), complétée par la convocation d’une conférence nationale sur les salaires et l’indexation sur l’inflation.',
-        badgeChiffre: 'SMIC 1 600–1 700 € net',
+          'Augmentation du SMIC net à 1 700 € avec accompagnement spécifique des TPE/PME, conférence sociale d’urgence sur les salaires et instauration d’une échelle mobile des salaires.',
+        badgeChiffre: 'SMIC 1 700 € net',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6'],
         impactsFond: [
           {
             dimensionId: 'emp-d3',
@@ -666,10 +666,10 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-EMP-2'],
-            justification: 'Réduit fortement la pauvreté laborieuse et soutient la consommation, mais l’ampleur (+12 % immédiat) expose les TPE exposées à des pertes d’emploi modérées.',
+            justification: 'Réduit fortement la pauvreté laborieuse et soutient la consommation, mais la cible fixée à 1 700 € net (+16 % réel) et l’échelle mobile exposent les TPE/PME malgré l’accompagnement prévu.',
             theses: {
-              theseFavorable: 'Effet net positif sur le pouvoir d’achat des bas salaires et la consommation intérieure (AIReF 2020 ; Dube 2019).',
-              risqueOuCritique: 'Au-delà de +10–15 %, les études espagnoles (BdE 2021) mesurent des destructions d’emplois sur les jeunes et peu qualifiés.',
+              theseFavorable: 'Effet net positif sur le pouvoir d’achat des bas salaires et la consommation intérieure, atténué pour les petites entreprises par l’accompagnement TPE/PME (AIReF 2020 ; Dube 2019).',
+              risqueOuCritique: 'Au-delà de +10–15 %, les études espagnoles (BdE 2021) mesurent des destructions d’emplois sur les jeunes et peu qualifiés, et l’échelle mobile crée un risque de boucle prix-salaires.',
             },
             refs: ['DUBE_2019', 'AIREF_2020', 'BDE_2021'],
           },
@@ -699,23 +699,27 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       },
       {
         axeId: 'emp-3',
-        titre: 'Application stricte des 35 h et passage progressif aux 32 h',
+        titre: 'Réouverture de la RTT (métiers pénibles/décalés) et droit à la déconnexion',
         resume:
-          'Majoration des heures supplémentaires, rétablissement de la 6e semaine de congés payés et réduction hebdomadaire vers les 32 heures dans les métiers pénibles.',
-        badgeChiffre: 'Vers 32 h / 6e semaine',
+          'L’accord de coalition privilégie la réouverture de la discussion sur la baisse du temps de travail (semaine et année) en ciblant les métiers pénibles ou à horaires décalés et crée un droit opposable à la déconnexion, tout en maintenant l’horizon 32 h dans L’Avenir en commun.',
+        badgeChiffre: 'RTT ciblée / Déconnexion',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'emp-d2',
-            amplitude: -1,
+            amplitude: -0.5,
             horizon: 'moyen-terme',
-            niveauPreuve: 'consensus-empirique',
+            niveauPreuve: 'debat-academique',
             precedentIds: ['P-EMP-4'],
-            justification: 'Crépon et al. (2005) et Askenazy (2013) montrent qu’une RTT vers 32 h sans modération salariale ni allègements dédiés alourdit fortement le coût horaire.',
+            justification: 'La priorité donnée dans l’accord aux métiers pénibles et à la négociation atténue le choc d’un passage généralisé aux 32 h, mais une RTT sans modération salariale alourdit le coût horaire (Crépon et al., 2005 ; Askenazy, 2013).',
+            theses: {
+              theseFavorable: 'L’accord de coalition cible prioritairement les métiers pénibles et horaires décalés par négociation et ajoute un droit opposable à la déconnexion, évitant le choc uniforme d’un passage immédiat à 32 h.',
+              risqueOuCritique: 'La perspective de réduction du temps de travail maintenue sans modération salariale ni allègements dédiés expose à un renchérissement du coût horaire (Crépon et al., 2005 ; Askenazy, 2013).',
+            },
             refs: ['CREPON_2005_35H', 'ASKENAZY_2013'],
           },
         ],
@@ -756,15 +760,15 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       },
       {
         axeId: 'emp-7',
-        titre: 'Garantie jeunes d’autonomie et gratification des stages',
+        titre: 'Garantie d’autonomie à 1 337 €/mois dès 18 ans (16 ans lycée pro)',
         resume:
-          'Création d’une garantie d’autonomie pour les jeunes en formation/recherche d’emploi incluse dans les 23,5 Md€ du cadrage An 1 et hausse de la gratification des stages.',
-        badgeChiffre: 'Cadrage An 1 (23,5 Md€)',
+          'Création d’une garantie d’autonomie portant les jeunes au seuil de pauvreté (1 337 €/mois) dès 18 ans, et dès 16 ans pour les élèves de lycées professionnels (incluse dans le cadrage An 1), plus gratification des stages.',
+        badgeChiffre: '1 337 €/mois (18 ans / 16 ans pro)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6'],
       },
       {
         axeId: 'emp-8',
@@ -806,15 +810,15 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       },
       {
         axeId: 'emp-10',
-        titre: 'Régularisation des travailleurs sans-papiers des métiers en tension',
+        titre: 'Régularisation (travailleurs, étudiants, parents) et abrogation lois asile',
         resume:
-          'Régularisation des travailleurs et mobilisation de main-d’œuvre pour les filières productives (+2,15 Md€/an de cotisations sociales nettes dès 2028).',
+          'Régularisation des travailleurs, étudiants et parents d’enfants scolarisés sans-papiers, abrogation des lois asile/immigration et de la circulaire Retailleau (+2,15 Md€/an de cotisations sociales nettes dès 2028 via les filières).',
         badgeChiffre: '+2,15 Md€ cotis.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'INSEE_EMPLOI'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'INSEE_EMPLOI'],
         impactsFond: [
           {
             dimensionId: 'emp-d4',
@@ -828,36 +832,37 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       },
       {
         axeId: 'emp-11',
-        titre: 'Abrogation de la loi Travail et rétablissement des CHSCT',
+        titre: 'Pouvoir salarié : préemption coopérative, participation direction, CHSCT',
         resume:
-          'Rétablissement de la hiérarchie des normes (principe de faveur de la branche), fusion inversée des CSE pour recréer les CHSCT et sécurité sociale professionnelle.',
+          'Rétablissement de la hiérarchie des normes et des CHSCT, droit de préemption coopératif des salariés en cas de revente de l’entreprise, participation effective à la direction et rétablissement des élections Sécurité sociale.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'emp-12',
-        titre: 'Recrutement d’inspecteurs du travail et reconnaissance burn-out',
+        titre: 'Adaptation du Code du travail aux chaleurs extrêmes et droit déconnexion',
         resume:
-          'Hausse des effectifs de l’inspection du travail, rétablissement des CHSCT et reconnaissance de l’épuisement professionnel comme maladie professionnelle.',
+          'Adaptation du Code du travail aux impacts climatiques (4 travailleurs sur 10 exposés aux chaleurs extrêmes), droit opposable à la déconnexion, recrutement d’inspecteurs du travail, CHSCT et reconnaissance du burn-out.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'emp-13',
-        titre: 'Plan contraignant d’égalité salariale femmes-hommes',
+        titre: 'Congé parental égal obligatoire (20 sem./parent) et contrôle salarial',
         resume:
-          'Sanctions financières automatiques pour les entreprises ne résorbant pas les écarts salariaux et allongement du congé paternité/second parent.',
-        niveauPrecision: 'mesure-concrete',
+          'Remplacement des congés maternité/paternité par un congé d’accueil de l’enfant identique et obligatoire de 20 semaines par parent (allongeable pour allaitement), sanctions financières accrues avec contrôle salarié, et défiscalisation des pensions alimentaires perçues.',
+        badgeChiffre: '20 sem. oblig./parent',
+        niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
-        capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        capaciteExecution: 'tensions-capacite',
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'emp-14',

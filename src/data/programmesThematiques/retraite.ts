@@ -719,15 +719,15 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
     melenchon: [
       {
         axeId: 'ret-1',
-        titre: 'Retour à 62 ans dès 2027 puis passage à 60 ans d’ici 2030',
+        titre: 'Abrogation réforme Borne, retour à 62 ans (2027) puis 60 ans (2030)',
         resume:
-          'Abrogation immédiate de la réforme 2023 en 2027 (9 Md€) puis généralisation du droit au départ à 60 ans à taux plein entre 2028 et 2030.',
+          'Abrogation immédiate de la réforme 2023 en 2027 (9 Md€) puis objectif d’un retour à la retraite à 60 ans à taux plein d’ici 2030.',
         badgeChiffre: '62 ans (2027) → 60 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_S6', 'COR_RAPPORT'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6', 'COR_RAPPORT'],
       },
       {
         axeId: 'ret-2',
@@ -739,7 +739,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S6', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S6', 'LFI_AEC_2027'],
       },
       {
         axeId: 'ret-3',
@@ -812,15 +812,15 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ret-6',
-        titre: 'Départ anticipé dès 55 ans pour les métiers pénibles',
+        titre: 'Pénibilité dès 55 ans et trimestres pour carrières hachées / temps partiel',
         resume:
-          'Rétablissement des 4 critères de pénibilité supprimés en 2017 et ouverture d’un départ dès 55 ans pour les travaux les plus exposés.',
-        badgeChiffre: 'Dès 55 ans',
+          'Rétablissement des 4 critères de pénibilité supprimés en 2017 (départ dès 55 ans) et meilleure reconnaissance de la pénibilité, des carrières hachées et des emplois à temps partiel (majoritairement occupés par des femmes) dans le calcul des trimestres.',
+        badgeChiffre: 'Dès 55 ans + pénibilité/femmes',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ret-d4',
@@ -828,21 +828,21 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-RET-3'],
-            justification: 'Corrige les inégalités d’espérance de vie en bonne santé (DREES EVSI) et évite le passage par l’invalidité/chômage des travailleurs exposés.',
+            justification: 'Corrige les inégalités d’espérance de vie en bonne santé (DREES EVSI) et compense les décotes subies sur les carrières hachées et le temps partiel (majoritairement féminin).',
             refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
           },
         ],
       },
       {
         axeId: 'ret-7',
-        titre: 'Départ anticipé pour les carrières longues',
+        titre: 'Départ anticipé carrières longues, carrières hachées et temps partiel',
         resume:
-          'Maintien et élargissement du dispositif permettant aux actifs ayant commencé tôt de partir avant 60 ans sans décote.',
+          'Maintien et élargissement du départ anticipé avant 60 ans pour les débuts d’activité précoces et intégration renforcée des carrières hachées et du temps partiel.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ret-d4',
@@ -948,14 +948,14 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ret-15',
-        titre: 'Pilotage paritaire et financement automatique des besoins',
+        titre: 'Élections Sécurité sociale, pilotage paritaire et recettes financières',
         resume:
-          'Gestion démocratique des caisses avec les syndicats et ajustement des recettes par contribution sur les revenus financiers.',
+          'Rétablissement des élections à la Sécurité sociale, gestion démocratique des caisses avec les syndicats et ajustement des recettes par contribution sur les revenus financiers.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ret-d2',
@@ -1525,8 +1525,8 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
           critereId: 'ret-c3',
           score: 0.75,
           justification:
-            'Départ anticipé dès 55 ans pour la pénibilité et maintien des carrières longues à 40 annuités, sous réserve des décrets d’application.',
-          refs: ['LFI_AEC_2027'],
+            'Départ anticipé dès 55 ans pour la pénibilité, carrières longues à 40 annuités et prise en compte accrue des carrières hachées et du temps partiel féminin, sous réserve des décrets d’application.',
+          refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         },
         {
           critereId: 'ret-c4',

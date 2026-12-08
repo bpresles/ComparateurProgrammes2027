@@ -781,26 +781,26 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-3',
-        titre: 'Scolarité obligatoire jusqu’à 18 ans et gratuité réelle',
+        titre: 'Scolarité obligatoire jusqu’à 18 ans et cantine gratuite 100 % bio',
         resume:
-          'Extension de l’obligation de formation jusqu’à 18 ans et gratuité intégrale de l’école (fournitures, cantines bio et locales, transports scolaires).',
-        badgeChiffre: 'Obligatoire jusqu’à 18 ans',
+          'Extension de l’obligation de formation jusqu’à 18 ans et gratuité intégrale de l’école (fournitures, cantine scolaire gratuite, locale et 100 % bio, transports scolaires).',
+        badgeChiffre: 'Obligatoire 18 ans / Cantine bio',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'edu-4',
-        titre: 'Service public petite enfance et baisse des effectifs par classe',
+        titre: 'Service public petite enfance, moratoire crèches privées et effectifs',
         resume:
-          'Développement d’un service public de la petite enfance et diminution des effectifs par classe notamment dans les réseaux prioritaires.',
+          'Développement d’un véritable service public de la petite enfance accompagné d’un moratoire sur les crèches privées lucratives, et baisse des effectifs par classe notamment en éducation prioritaire.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -838,14 +838,14 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-7',
-        titre: 'Laïcité de séparation et présence accrue de personnels éducatifs',
+        titre: 'Laïcité, lutte contre les discriminations et éducation affective/sexuelle',
         resume:
-          'Application stricte de la loi de 1905 et recrutement de CPE, assistants d’éducation, psychologues et infirmiers scolaires.',
+          'Application de la loi de 1905, recrutement de CPE, psychologues et infirmiers scolaires, prévention des violences sexistes et sexuelles via l’éducation à la vie affective, relationnelle et sexuelle et lutte contre toutes discriminations.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'edu-8',
@@ -871,14 +871,14 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-9',
-        titre: 'Rénovation thermique des écoles dans le plan BTP et adaptation',
+        titre: 'Écoles « refuges climatiques » : rénovation, rafraîchissement et végétalisation',
         resume:
-          'Intégration de la rénovation énergétique des écoles, collèges et lycées dans le plan BTP et le fonds d’adaptation de 10 Md€/an.',
+          'Transformation des écoles, crèches et établissements éducatifs en refuges climatiques (rénovation thermique dans le plan BTP, rafraîchissement et végétalisation financés via le PNACC et le fonds de 10 Md€/an).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S2', 'LFI_S1'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_S1'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -921,26 +921,27 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-11',
-        titre: 'Revalorisation des lycées professionnels sous statut scolaire',
+        titre: 'Lycées professionnels publics et garantie 1 337 €/mois dès 16 ans',
         resume:
-          'Maintien des formations professionnelles sous statut scolaire public et augmentation des moyens matériels et d’encadrement.',
-        niveauPrecision: 'mesure-concrete',
-        niveauChiffrage: 'non-chiffre',
+          'Priorité à l’enseignement professionnel sous statut scolaire public pour les métiers de la conversion écologique, et versement de la garantie d’autonomie à 1 337 €/mois dès 16 ans pour les élèves de lycées professionnels.',
+        badgeChiffre: 'Garantie 1 337 € dès 16 ans',
+        niveauPrecision: 'chiffre-calendrier',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'edu-12',
-        titre: 'Abrogation de Parcoursup et accès garanti à l’université',
+        titre: 'Abrogation de Parcoursup et Mon Master, création de places',
         resume:
-          'Suppression de Parcoursup, garantie d’inscription dans la filière choisie grâce à l’ouverture de places financées et gratuité universitaire.',
-        badgeChiffre: 'Fin de Parcoursup',
+          'Suppression de Parcoursup et de Mon Master, création de places financées à l’université et dans l’enseignement supérieur et gratuité universitaire.',
+        badgeChiffre: 'Fin Parcoursup & Mon Master',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -948,12 +949,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'debat-academique',
             justification:
-              'L’accès garanti sans régulation expose les filières en tension (STAPS, droit, psychologie, santé) à une saturation et à un échec élevé en L1 tant que les créations de places suivent avec retard.',
+              'L’abrogation simultanée de Parcoursup et de Mon Master sans régulation expose les filières en tension (STAPS, droit, psychologie, santé, masters) à une saturation et à un échec élevé en L1 tant que les créations de places suivent avec retard.',
             theses: {
               theseFavorable:
                 'Lève les biais socio-territoriaux d’orientation et élargit l’accès démocratique à l’enseignement supérieur.',
               risqueOuCritique:
-                'Sans calibrage rapide des capacités d’accueil et d’encadrement, la fin des critères de régulation risque d’accroître les taux d’abandon en première année.',
+                'Sans calibrage rapide des capacités d’accueil et d’encadrement, la fin des critères de régulation risque d’accroître les taux d’abandon en première année et l’engorgement en master.',
             },
             refs: ['DEPP_RERS', 'COUR_COMPTES'],
           },
@@ -961,15 +962,15 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-13',
-        titre: 'Garantie d’autonomie jeunesse et repas CROUS à 1 € pour tous',
+        titre: 'Garantie d’autonomie à 1 337 €/mois (dès 18 ans) et repas CROUS à 1 €',
         resume:
-          'Allocation d’autonomie pour les étudiants et jeunes en formation (incluse dans le cadrage An 1) et généralisation du repas universitaire à 1 €.',
-        badgeChiffre: 'Repas 1 € + Garantie jeunes',
+          'Garantie d’autonomie fixée au seuil de pauvreté (1 337 €/mois) dès 18 ans pour tous les jeunes (et dès 16 ans en lycée professionnel, incluse dans le cadrage An 1) et généralisation du repas CROUS à 1 €.',
+        badgeChiffre: '1 337 €/mois + Repas 1 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -984,14 +985,14 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-14',
-        titre: 'Financement récurrent de la recherche et objectif 3 % PIB R&D',
+        titre: 'Recherche publique, liberté académique et statut jeunes chercheurs',
         resume:
-          'Réduction de la part des appels à projets au profit des dotations récurrentes des universités et laboratoires publics.',
+          'Investissements dans la recherche publique (objectif 3 % PIB R&D), dotations récurrentes, défense de la liberté académique, statut protecteur pour les jeunes chercheurs et écosystème d’innovation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'edu-15',
@@ -1542,10 +1543,10 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       criteres: [
         { critereId: 'edu-c1', score: 0.75, justification: 'Point d’indice +10 % (17 Md€) et pré-recrutements rémunérés chiffrés, sous tension de recrutement rapide.', refs: ['LFI_S1', 'LFI_AEC_2027', 'OCDE_PISA'] },
         { critereId: 'edu-c2', score: 0.5, justification: 'Scolarité jusqu’à 18 ans et baisse des effectifs par classe, sans méthode détaillée sur le rattrapage des savoirs PISA.', refs: ['LFI_AEC_2027', 'OCDE_PISA'] },
-        { critereId: 'edu-c3', score: 0.75, justification: 'Titularisation des AESH, gratuité complète (cantines, fournitures), et mixité contraignante pour le privé.', refs: ['LFI_AEC_2027'] },
+        { critereId: 'edu-c3', score: 0.75, justification: 'Titularisation des AESH, gratuité complète (cantines 100 % bio gratuites, fournitures), service public petite enfance et mixité contraignante pour le privé.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'] },
         { critereId: 'edu-c4', score: 0.5, justification: 'Renforcement des effectifs et des équipes médico-sociales, mais peu d’autonomie de pilotage local.', refs: ['LFI_AEC_2027'] },
-        { critereId: 'edu-c5', score: 0.75, justification: 'Fin de Parcoursup, garantie d’autonomie jeune et repas à 1 €, sous contrainte de capacités d’accueil universitaire.', refs: ['LFI_AEC_2027', 'LFI_S1'] },
-        { critereId: 'edu-c6', score: 0.75, justification: 'Rénovation des écoles intégrée au plan BTP et au fonds d’adaptation climatique de 10 Md€/an.', refs: ['LFI_S2', 'LFI_S1'] },
+        { critereId: 'edu-c5', score: 0.75, justification: 'Fin de Parcoursup et Mon Master, garantie d’autonomie à 1 337 €/mois (18 ans, 16 ans lycée pro) et statut jeunes chercheurs, sous contrainte de capacités d’accueil.', refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S1'] },
+        { critereId: 'edu-c6', score: 0.75, justification: 'Écoles « refuges climatiques » intégrées au plan BTP, au PNACC et au fonds d’adaptation climatique de 10 Md€/an.', refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_S1'] },
       ],
     },
     philippe: {

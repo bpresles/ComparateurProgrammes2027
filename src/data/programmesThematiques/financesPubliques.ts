@@ -736,19 +736,19 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S6'],
       },
       {
         axeId: 'fin-6',
         titre: 'ISF climatique (10 Md€), fin flat tax (9 Md€) et taxe > 100 M€ (15 Md€)',
         resume:
-          'Suppression du PFU, instauration d’un ISF climatique et taxation des patrimoines > 100 M€ holdings incluses dès le cadrage An 1.',
+          'Abolition du PFU, instauration d’un ISF climatique renforcé et d’un impôt plancher sur les grandes fortunes (> 100 M€, holdings incluses) dès le cadrage An 1.',
         badgeChiffre: '+34 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'IPP_FISCALITE', 'CPO_2026'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'IPP_FISCALITE', 'CPO_2026'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -764,15 +764,15 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       },
       {
         axeId: 'fin-7',
-        titre: 'Réforme des successions et héritage maximal (+20 Md€/an)',
+        titre: 'Réforme des méga-héritages et héritage maximal (+20 Md€/an)',
         resume:
-          'Plafonnement des très grands héritages (héritage maximal) et hausse de la progressivité des droits de succession dès 2027.',
+          'Plafonnement des très grands héritages (héritage maximal) et meilleure imposition des méga-héritages dès 2027.',
         badgeChiffre: '+20 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'INSEE_SUCCESSIONS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'INSEE_SUCCESSIONS'],
       },
       {
         axeId: 'fin-8',
@@ -790,13 +790,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-9',
         titre: 'Plan antifraude fiscale (+2 Md€ An 1), exit tax renforcée et impôt universel',
         resume:
-          'Renforcement des effectifs de contrôle fiscal et récupération de 2 Md€ dès 2027 sur l’évasion fiscale internationale, rétablissement d’une exit tax renforcée et impôt universel (entreprises selon l’activité réalisée en France, et particuliers).',
+          'Renforcement des moyens humains et services de contrôle contre l’évasion fiscale (+2 Md€ dès 2027 en cadrage An 1), rétablissement d’une exit tax renforcée et impôt universel (entreprises selon l’activité réalisée en France, et particuliers).',
         badgeChiffre: '+2 Md€ (An 1)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_REVOLUTION_FISCALE', 'COUR_COMPTES'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_REVOLUTION_FISCALE', 'COUR_COMPTES'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -815,15 +815,15 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       },
       {
         axeId: 'fin-10',
-        titre: 'Suppression de 22 Md€ de niches fiscales et sociales dès 2027',
+        titre: 'Suppression de 22 Md€ de niches injustes/nuisibles dès 2027',
         resume:
-          'Suppression immédiate des niches fiscales jugées inefficaces (22 Md€ An 1) et révision des exonérations > 1,6 SMIC (+20 Md€ en 2030).',
+          'Suppression immédiate des niches fiscales injustes, inefficaces ou écologiquement nuisibles (22 Md€ An 1) et révision des exonérations > 1,6 SMIC (+20 Md€ en 2030).',
         badgeChiffre: '+22 Md€ + 20 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_S6', 'CPO_2026'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6', 'CPO_2026'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -837,14 +837,14 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       },
       {
         axeId: 'fin-11',
-        titre: 'Revalorisation des dotations aux collectivités locales',
+        titre: 'Autonomie fiscale des écorégions, péréquation et moyens des communes',
         resume:
-          'Indexation de la DGF sur l’inflation et soutien financier aux investissements locaux écologiques et scolaires.',
+          'Dotation des écorégions de moyens financiers et fiscaux propres couplés à une péréquation solidaire inter-régionale, rétablissement des moyens des communes et indexation DGF pour les investissements locaux.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -852,22 +852,22 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             precedentIds: ['P-DEM-4'],
-            justification: 'Sécurise les ressources des collectivités qui portent ~70 % de l’investissement public civil en France.',
+            justification: 'Sécurise l’autonomie fiscale et les ressources des écorégions et communes qui portent ~70 % de l’investissement public civil en France.',
             refs: ['RAPPORT_WOERTH_2024', 'BOM_LIGTHART_2014'],
           },
         ],
       },
       {
         axeId: 'fin-12',
-        titre: 'Circuit du Trésor, gel BCE, financement primaire et CADES',
+        titre: 'Circuit du Trésor, objectif gel BCE, financement primaire et CADES',
         resume:
-          'Économies d’intérêts jusqu’à 33,2 Md€/an en plafond théorique (circuit du Trésor, gel de 597 Md€ BCE décroissants, financement primaire) ; la réaffectation CADES (+19 Md€/an) constitue un transfert interne à la Sécurité sociale neutre (0 Md€) sur le déficit consolidé APU.',
+          'Économies d’intérêts jusqu’à 33,2 Md€/an en plafond théorique (circuit du Trésor, objectif de gel des 597 Md€ de dette BCE décroissants réaffirmé dans l’accord, financement primaire) ; la réaffectation CADES (+19 Md€/an) constitue un transfert interne à la Sécurité sociale neutre (0 Md€) sur le déficit consolidé APU.',
         badgeChiffre: '33,2 Md€ max · CADES neutre APU',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_S6', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S6', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -882,14 +882,15 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       },
       {
         axeId: 'fin-13',
-        titre: 'Abandon des critères du Pacte de stabilité européen',
+        titre: 'Refus du Pacte de stabilité et budget européen porté à 2 % du PIB en 2035',
         resume:
-          'Refus des règles des 3 % et des procédures pour déficit excessif de l’UE au profit d’une règle verte d’investissement.',
-        niveauPrecision: 'mesure-concrete',
+          'Fin des règles austéritaires du Semestre européen et du Pacte budgétaire, augmentation des ressources propres UE pour porter le budget européen à 2 % du PIB en 2035, clauses de sauvegarde et dérogations temporaires dans le respect de l’État de droit.',
+        badgeChiffre: 'Budget UE 2 % PIB (2035)',
+        niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
       },
       {
         axeId: 'fin-14',

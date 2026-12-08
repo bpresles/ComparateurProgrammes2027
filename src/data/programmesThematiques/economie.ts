@@ -764,27 +764,27 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
     melenchon: [
       {
         axeId: 'eco-1',
-        titre: 'Planification de 10 filières productives (BTP, auto, mer, spatial…)',
+        titre: 'Planification de 10 filières et relocalisations (textile, sidérurgie, auto)',
         resume:
-          'Investissement productif de 119,7 Md€/an à plein régime (18,7 Md€ État et 101 Md€ pôle public bancaire) montant en charge sur 10 ans dès 2028.',
+          'Investissement productif de 119,7 Md€/an à plein régime (18,7 Md€ État et 101 Md€ pôle public bancaire) montant sur 10 ans dès 2028, avec stratégie de relocalisation industrielle (textile, sidérurgie, automobile).',
         badgeChiffre: '119,7 Md€/an (P50)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S2', 'LFI_S3', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_S3', 'LFI_PLANS'],
       },
       {
         axeId: 'eco-2',
-        titre: 'Rétablissement de la CVAE, barème progressif de l’IS et GAFAM',
+        titre: 'Progressivité de l’IS, rétablissement de la CVAE et contribution GAFAM',
         resume:
-          'Rétablissement de la CVAE (3 Md€), hausse ciblée de l’IS (3 Md€) et contribution des multinationales, GAFAM et superprofits (13,9 Md€) dès 2027.',
+          'Introduction d’une véritable progressivité de l’IS pour que les petites entreprises paient moins (+3 Md€ nets), rétablissement de la CVAE (3 Md€) et contribution des multinationales, GAFAM et superprofits (13,9 Md€) dès 2027.',
         badgeChiffre: '+19,9 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -822,22 +822,23 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-4',
-        titre: 'Création d’un pôle public bancaire et circuit du Trésor',
+        titre: 'Pôle public bancaire (CDC, BPI, Banque Postale) et circuit du Trésor',
         resume:
-          'Constitution d’un pôle public bancaire (101 Md€/an de crédits fléchés à terme) à partir de la CDC et de BPI, complété par des planchers obligatoires de bons du Trésor.',
+          'Constitution d’un pôle public bancaire (CDC, Bpifrance, Banque Postale) alimenté par l’épargne réglementée (101 Md€/an de crédits fléchés à terme), avec prêts long terme à taux zéro/réduit et guichet unique de décarbonation pour les PME/ETI.',
         badgeChiffre: '101 Md€/an crédits',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S4', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S4', 'LFI_S6'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
             amplitude: 0.5,
             horizon: 'moyen-terme',
             niveauPreuve: 'debat-academique',
-            justification: 'Oriente massivement le crédit vers les filières productives (Juhász, Lane & Rodrik, 2024), mais expose à un risque d’éviction et d’allocation politique.',
+            justification:
+              'Oriente massivement le crédit vers les filières productives (Juhász, Lane & Rodrik, 2024), mais expose à un risque d’éviction et d’allocation politique.',
             theses: {
               theseFavorable: 'Fournit un financement patient de long terme à 10 filières industrielles à fort multiplicateur.',
               risqueOuCritique: 'Risque de capture rentière ou de fragilisation bilantielle si les critères de rentabilité et de discipline publique font défaut.',
@@ -848,15 +849,15 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-5',
-        titre: 'IR à 14 tranches, CSG progressive et prestations sociales',
+        titre: 'IR/CSG progressifs, SMIC à 1 700 € net et garantie 1 337 €/mois',
         resume:
-          'Refonte de l’impôt sur le revenu à 14 tranches et de la CSG (+22 Md€/an en 2030), revalorisation du SMIC, des APL, du RSA et de l’ASPA au seuil de pauvreté.',
+          'Refonte progressive de l’IR et de la CSG (+22 Md€/an en 2030), défiscalisation des pensions alimentaires perçues, SMIC à 1 700 € net, garantie d’autonomie à 1 337 €/mois (18 ans, 16 ans lycée pro) et revalorisation des APL, du RSA et de l’ASPA.',
         badgeChiffre: '+22 Md€ / +50,5 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -872,13 +873,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-6',
         titre: 'ISF climatique, fin flat tax, taxe > 100 M€ et héritage maximal',
         resume:
-          'ISF climatique (10 Md€), fin du PFU (9 Md€), taxe sur les patrimoines > 100 M€ holdings incluses (15 Md€), réforme successorale (20 Md€) et cotisations dividendes (19 Md€). Le programme y associe le rétablissement d’une exit tax renforcée et un impôt universel (entreprises selon l’activité réalisée en France, et particuliers) contre l’évasion fiscale.',
+          'ISF climatique (10 Md€), fin du PFU (9 Md€), impôt plancher et taxe sur les grandes fortunes > 100 M€ holdings incluses (15 Md€), réforme des méga-héritages (20 Md€) et cotisations dividendes (19 Md€). Le programme y associe le rétablissement d’une exit tax renforcée et un impôt universel (entreprises selon l’activité réalisée en France, et particuliers) contre l’évasion fiscale.',
         badgeChiffre: '+73 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_S6', 'LFI_REVOLUTION_FISCALE', 'IPP_FISCALITE'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6', 'LFI_REVOLUTION_FISCALE', 'IPP_FISCALITE'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -907,15 +908,15 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-7',
-        titre: 'Blocage des prix de première nécessité et tarifs réglementés énergie',
+        titre: 'Blocage des prix de l’énergie, du carburant et d’un panier essentiel',
         resume:
-          'Encadrement ciblé des prix de l’énergie et des marges agroalimentaires en vertu de l’article L.410-2 du Code de commerce et retour aux tarifs réglementés.',
-        badgeChiffre: 'Art. L.410-2',
+          'Blocage des prix de l’énergie, du carburant et d’un panier de produits de première nécessité en vertu de l’article L.410-2 du Code de commerce, et retour aux tarifs réglementés.',
+        badgeChiffre: 'Art. L.410-2 (énergie/carburant)',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S6', 'CODE_COMMERCE_L410_2', 'CE_MECANISME_IBERIQUE'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S6', 'CODE_COMMERCE_L410_2', 'CE_MECANISME_IBERIQUE'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -923,11 +924,11 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-ECO-4'],
-            justification: 'Efficace sur l’énergie régulée (mécanisme ibérique), mais un blocage élargi des prix alimentaires comporte des risques de distorsions d’offre.',
+            justification: 'Efficace sur l’énergie régulée (mécanisme ibérique), mais un blocage élargi au carburant et aux produits alimentaires comporte des risques de distorsions d’offre.',
             attenuePar: 'prix planchers agricoles couvrant les coûts de production, qui protègent l’offre amont',
             theses: {
               theseFavorable: 'Protège rapidement les ménages modestes contre les chocs de prix énergétiques et les hausses de marges concentrées.',
-              risqueOuCritique: 'Les précédents de blocage administratif large sur des marchés concurrentiels provoquent ruptures d’approvisionnement et rattrapages ultérieurs (DGCCRF).',
+              risqueOuCritique: 'Les précédents de blocage administratif large sur des marchés concurrentiels et les carburants provoquent ruptures d’approvisionnement, subventions coûteuses ou rattrapages ultérieurs (DGCCRF).',
             },
             refs: ['CE_MECANISME_IBERIQUE', 'DGCCRF', 'INSEE_MARGES'],
           },
@@ -935,25 +936,25 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-8',
-        titre: 'Protectionnisme solidaire et sortie des accords de libre-échange',
+        titre: 'Protectionnisme écologique et solidaire, fin libre-échange et traités fossiles',
         resume:
-          'Fin des traités de libre-échange (Mercosur, CETA), instauration de taxes kilométriques et sociales aux frontières et relocalisation des commandes publiques.',
+          'Refus de ratification des traités de libre-échange nuisibles au climat (Mercosur, CETA), retrait coordonné des traités protégeant les énergies fossiles, clause de l’Européenne la plus favorisée et protectionnisme écologique/solidaire aux frontières UE.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_AEC_2027', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S6'],
       },
       {
         axeId: 'eco-9',
-        titre: 'Prix planchers agricoles et planification agroécologique',
+        titre: 'Revenu plancher agricole, réforme PAC, cantines bio et SSA',
         resume:
-          'Garantie de prix planchers rémunérateurs couvrant les coûts de production des agriculteurs et soutien public à la conversion biologique et paysanne.',
+          'Revenu plancher rémunérateur pour les agriculteurs, réforme juste de la PAC en faveur de l’agroécologie, aides à la conversion bio, cantines scolaires gratuites 100 % bio et locales et soutien aux caisses locales de Sécurité sociale de l’alimentation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLANS'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -965,21 +966,21 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
               theseFavorable: 'Garantir un prix couvrant les coûts de production soutient l’offre agricole et limite les ruptures d’approvisionnement qu’un blocage des prix aval pourrait provoquer.',
               risqueOuCritique: 'Des prix planchers renchérissent les denrées pour les consommateurs et peuvent créer des excédents ; le programme ne détaille ni le niveau ni le financement.',
             },
-            refs: ['LFI_AEC_2027', 'LFI_PLANS'],
+            refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLANS'],
           },
         ],
       },
       {
         axeId: 'eco-10',
-        titre: 'Plan BTP-logement : 200 000 logements publics/an et encadrement loyers',
+        titre: 'Gel puis encadrement des loyers, réquisition et 200 000 logements publics/an',
         resume:
-          'Plan d’investissement dédié au BTP et au logement social/très social, généralisation de l’encadrement des loyers et garantie universelle des loyers.',
-        badgeChiffre: 'Plan BTP-Logement',
+          'Gel immédiat des loyers avant généralisation de l’encadrement, réquisition facilitée des logements vides, garantie universelle des loyers, rétablissement des aides aux organismes HLM et plan BTP de 200 000 logements publics/an.',
+        badgeChiffre: 'Gel loyers + Plan BTP',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S2', 'LFI_S1'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_S1'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -987,10 +988,10 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'debat-academique',
             precedentIds: ['P-ECO-3', 'P-ECO-2'],
-            justification: 'Le choc d’offre de 200 000 logements publics atténue les tensions locatives, tandis que l’encadrement généralisé risque de contracter l’offre privée.',
+            justification: 'Le choc d’offre de 200 000 logements publics et les aides HLM atténuent les tensions locatives, tandis que le gel puis l’encadrement des loyers risquent de contracter l’offre privée.',
             theses: {
               theseFavorable: 'Construit massivement du logement abordable et protège immédiatement le reste à vivre des locataires.',
-              risqueOuCritique: 'Kholodilin (2024) montre que l’encadrement strict contracte l’offre locative privée si les chantiers publics tardent à compenser.',
+              risqueOuCritique: 'Kholodilin (2024) montre que le gel puis l’encadrement strict contractent l’offre locative privée et la rénovation si les chantiers publics tardent à compenser.',
             },
             refs: ['KHOLODILIN_2024', 'LFI_S2'],
           },
@@ -998,15 +999,15 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-11',
-        titre: 'Taxe GAFAM, filière numérique souveraine et logiciels libres',
+        titre: 'Taxe GAFAM, sortie dépendances US (open source) et moratoire datacenters',
         resume:
-          'Taxation accrue des géants du numérique (+3,9 Md€/an dès 2027), priorité aux logiciels libres dans l’administration et filière industrielle semi-conducteurs/IA.',
-        badgeChiffre: '+3,9 Md€/an',
+          'Taxation des géants numériques (+3,9 Md€/an), loi sur les libertés numériques, plan de sortie des dépendances US via l’open source, le libre et des infrastructures décentralisées, et moratoire sur les centres de données non-souverains.',
+        badgeChiffre: '+3,9 Md€ / Moratoire datacenters',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_PLANS'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_PLANS'],
       },
       {
         axeId: 'eco-12',
@@ -1021,26 +1022,26 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-13',
-        titre: 'Pôle public bancaire et crédit à taux zéro pour les TPE/PME',
+        titre: 'Prêts 0 % décarbonation PME/ETI, guichet unique et accompagnement SMIC',
         resume:
-          'Accès des TPE/PME et artisans au crédit bonifié du pôle public bancaire, baisse des cotisations ciblée sous 1,6 SMIC et sécurisation des délais de paiement.',
+          'Prêts long terme à taux réduit ou taux zéro et guichet unique de transition pour les PME/ETI via le pôle public bancaire (CDC, BPI, Banque Postale), plus accompagnement spécifique TPE/PME pour le SMIC à 1 700 € net.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S4', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S4', 'LFI_S6'],
       },
       {
         axeId: 'eco-14',
-        titre: 'Désobéissance aux règles budgétaires UE et négociation BCE',
+        titre: 'Révision traités UE, budget à 2 % du PIB (2035), gel BCE et dérogations',
         resume:
-          'Affranchissement du Pacte de stabilité et de croissance, demande à la BCE d’un financement primaire à 0 % et gel/conversion des 597 Md€ de dette détenus.',
-        badgeChiffre: '597 Md€ titres BCE',
+          'Coalitions pour réviser les traités (fin unanimité fiscale, réforme Semestre européen et mandat BCE), budget UE porté à 2 % du PIB en 2035, objectif de gel des 597 Md€ de dette BCE, refus du pacte budgétaire via clauses de sauvegarde et dérogations temporaires sous État de droit.',
+        badgeChiffre: 'Budget UE 2 % PIB (2035) · Gel BCE',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_S6', 'BDF_DETENTION', 'BCE_PSPP'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S6', 'BDF_DETENTION', 'BCE_PSPP'],
       },
       {
         axeId: 'eco-15',
