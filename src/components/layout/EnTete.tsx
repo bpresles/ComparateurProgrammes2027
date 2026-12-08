@@ -1,17 +1,18 @@
 import { BookOpen, Columns3, Info, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
 import { SCENARIOS_EXECUTION, SCENARIOS_META } from '../../data/parametresModele'
 import type { ScenarioExecution } from '../../model/types'
+import { urlAccueil, urlClassement, urlComparateur, urlMethode } from '../../seo/routes'
 import type { VueApplication } from '../../state/useComparateurState'
 import type { Theme } from '../../state/useTheme'
+import { LienInterne } from '../ui/LienInterne'
 
 interface Props {
   vue: VueApplication
-  onChangerVue: (v: VueApplication) => void
+  onNaviguer: (href: string) => void
   scenario: ScenarioExecution
   /** Vrai en mode « Qualité formelle » : l'hypothèse « programme à 100 % » est imposée. */
   scenarioVerrouille: boolean
   onChangerScenario: (s: ScenarioExecution) => void
-  onOuvrirMethode: () => void
   theme: Theme
   onBasculerTheme: () => void
 }
@@ -21,11 +22,10 @@ const EXPLICATION_VERROUILLEE =
 
 export function EnTete({
   vue,
-  onChangerVue,
+  onNaviguer,
   scenario,
   scenarioVerrouille,
   onChangerScenario,
-  onOuvrirMethode,
   theme,
   onBasculerTheme,
 }: Props) {
@@ -38,9 +38,13 @@ export function EnTete({
           <div className="flex min-w-0 items-start gap-3">
             <Scale aria-hidden="true" className="mt-0.5 h-7 w-7 shrink-0 text-white/90" />
             <div className="min-w-0">
-              <h1 className="text-lg font-extrabold leading-tight sm:text-2xl">
+              <LienInterne
+                href={urlAccueil()}
+                onNaviguer={onNaviguer}
+                className="block text-lg font-extrabold leading-tight text-white hover:underline sm:text-2xl"
+              >
                 Comparateur de programmes — Présidentielle 2027
-              </h1>
+              </LienInterne>
               <p className="mt-0.5 text-xs text-white/85 sm:text-sm">
                 Programmes par thème et impact économique estimé sur 10 ans (2026–2035) par rapport à la tendance actuelle
               </p>
@@ -48,15 +52,20 @@ export function EnTete({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={onOuvrirMethode}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-white/12 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/22"
+            <LienInterne
+              href={urlMethode()}
+              onNaviguer={onNaviguer}
+              aria-current={vue === 'methode' ? 'page' : undefined}
+              className={`inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
+                vue === 'methode'
+                  ? 'bg-white text-[#17212e] shadow-xs'
+                  : 'bg-white/12 text-white hover:bg-white/22'
+              }`}
             >
               <BookOpen aria-hidden="true" className="h-4 w-4" />
               <span className="hidden sm:inline">Méthode et sources</span>
               <span className="sm:hidden">Méthode</span>
-            </button>
+            </LienInterne>
             <button
               type="button"
               onClick={onBasculerTheme}
@@ -79,19 +88,34 @@ export function EnTete({
         >
           {(
             [
-              { id: 'programmes', label: 'Comparateur de programmes', icone: Columns3 },
-              { id: 'comparateur', label: 'Comparateur macro-économique', icone: LineChart },
-              { id: 'classement', label: 'Classement', icone: Trophy },
+              {
+                id: 'programmes',
+                href: urlAccueil(),
+                label: 'Comparateur de programmes',
+                icone: Columns3,
+              },
+              {
+                id: 'comparateur',
+                href: urlComparateur(),
+                label: 'Comparateur macro-économique',
+                icone: LineChart,
+              },
+              {
+                id: 'classement',
+                href: urlClassement(),
+                label: 'Classement',
+                icone: Trophy,
+              },
             ] as const
           ).map((item) => {
             const actif = vue === item.id
             const Icone = item.icone
             return (
-              <button
+              <LienInterne
                 key={item.id}
-                type="button"
+                href={item.href}
                 aria-current={actif ? 'page' : undefined}
-                onClick={() => onChangerVue(item.id)}
+                onNaviguer={onNaviguer}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   actif
                     ? 'bg-white text-[#17212e] shadow-xs'
@@ -100,7 +124,7 @@ export function EnTete({
               >
                 <Icone aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
-              </button>
+              </LienInterne>
             )
           })}
         </nav>

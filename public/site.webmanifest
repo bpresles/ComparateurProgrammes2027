@@ -1,0 +1,27 @@
+{
+  "name": "Comparateur de programmes — Présidentielle 2027 | Balivernologie",
+  "short_name": "Comparateur 2027",
+  "description": "Comparateur neutre et sourcé des 6 programmes de la présidentielle 2027 sur 10 thèmes, 150 axes et leur impact économique 2026–2035.",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#1e3a5f",
+  "background_color": "#f5f7fa",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

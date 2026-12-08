@@ -4,12 +4,16 @@ import { CANDIDATS } from '../../data/candidats'
 import { SENS_CATEGORIE } from '../../data/parametresModele'
 import { SOURCES } from '../../data/sources'
 import { fmtMd } from '../../lib/format'
-import type { CandidatId } from '../../model/types'
+import type { CandidatId, ProgrammeCandidat } from '../../model/types'
+import { urlCandidat } from '../../seo/routes'
+import { LienInterne } from '../ui/LienInterne'
 
 export function SectionComprendreProgrammes({
   onOuvrirFiche,
+  onNaviguer,
 }: {
   onOuvrirFiche: (id: CandidatId) => void
+  onNaviguer: (href: string) => void
 }) {
   return (
     <section
@@ -18,40 +22,227 @@ export function SectionComprendreProgrammes({
     >
       <h2 className="text-base font-bold text-ink">Comprendre chaque programme</h2>
       <p className="mt-0.5 text-sm text-ink-soft">
-        Cliquez sur un candidat pour lire ses 5 mesures phares en langage clair et accéder aux sources officielles.
+        Consultez le bulletin détaillé de chaque candidat sur 10 thèmes ou ouvrez l’aperçu chiffré en langage clair.
       </p>
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {CANDIDATS.map((c) => (
-          <button
+          <div
             key={c.id}
-            type="button"
-            onClick={() => onOuvrirFiche(c.id)}
-            className="flex flex-col items-start rounded-lg border border-line bg-surface-alt/60 p-3 text-left transition-colors hover:border-brand hover:bg-brand-soft/40"
+            className="flex flex-col justify-between rounded-lg border border-line bg-surface-alt/60 p-3 text-left transition-colors hover:border-brand/60"
           >
-            <div className="flex w-full items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="inline-block h-3 w-3 shrink-0 rounded-full"
-                style={{ backgroundColor: c.couleurVar }}
-              />
-              <span className="font-bold text-ink">{c.nom}</span>
+            <div>
+              <div className="flex w-full items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-3 w-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: c.couleurVar }}
+                />
+                <span className="font-bold text-ink">{c.nom}</span>
+              </div>
+              <span className="mt-0.5 block text-xs text-ink-soft">{c.parti}</span>
             </div>
-            <span className="mt-0.5 text-xs text-ink-soft">{c.parti}</span>
-            <span className="mt-2 text-xs font-semibold text-brand">Lire les 5 points →</span>
-          </button>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2 text-xs">
+              <LienInterne
+                href={urlCandidat(c.id)}
+                onNaviguer={onNaviguer}
+                className="font-semibold text-brand hover:underline"
+              >
+                Bulletin complet →
+              </LienInterne>
+              <button
+                type="button"
+                onClick={() => onOuvrirFiche(c.id)}
+                className="font-medium text-ink-soft hover:text-brand hover:underline"
+              >
+                Aperçu chiffré
+              </button>
+            </div>
+          </div>
         ))}
       </div>
     </section>
   )
 }
 
+export function DetailsChiffrageCandidat({
+  candidat,
+  niveauTitre = 'h3',
+}: {
+  candidat: ProgrammeCandidat
+  niveauTitre?: 'h3' | 'h4'
+}) {
+  const Titre = niveauTitre
+  const depenses = candidat.mesures.filter(
+    (m) => !m.transfertInterneApu && SENS_CATEGORIE[m.categorie] === 'depense',
+  )
+  const recettes = candidat.mesures.filter(
+    (m) => !m.transfertInterneApu && SENS_CATEGORIE[m.categorie] === 'recette',
+  )
+  const transfertsInternes = candidat.mesures.filter((m) => m.transfertInterneApu)
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <Titre className="text-sm font-bold text-ink">En bref</Titre>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink">
+          {candidat.resumePoints.map((pt, idx) => (
+            <li key={idx}>{pt}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <Titre className="text-sm font-bold text-ink">Dépenses et économies</Titre>
+          <ul className="mt-2 space-y-1.5 text-xs">
+            {depenses.map((m) => (
+              <li
+                key={m.id}
+                className="flex items-baseline justify-between gap-2 rounded-md border border-line/70 bg-surface-alt/60 px-2.5 py-1.5"
+              >
+                <span className="text-ink">
+                  {m.libelle}
+                  {m.palierJuridique && m.palierJuridique !== 'A' && (
+                    <span className="ml-1.5 inline-flex items-center rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
+                      Palier {m.palierJuridique}
+                    </span>
+                  )}
+                </span>
+                <span className="nombre shrink-0 font-semibold text-ink">
+                  {fmtMd(m.montantAnneePleine, { signe: true })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <Titre className="text-sm font-bold text-ink">Recettes, impôts et cotisations</Titre>
+          <ul className="mt-2 space-y-1.5 text-xs">
+            {recettes.map((m) => (
+              <li
+                key={m.id}
+                className="flex items-baseline justify-between gap-2 rounded-md border border-line/70 bg-surface-alt/60 px-2.5 py-1.5"
+              >
+                <span className="text-ink">
+                  {m.libelle}
+                  {m.palierJuridique && m.palierJuridique !== 'A' && (
+                    <span className="ml-1.5 inline-flex items-center rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
+                      Palier {m.palierJuridique}
+                    </span>
+                  )}
+                </span>
+                <span className="nombre shrink-0 font-semibold text-ink">
+                  {fmtMd(m.montantAnneePleine, { signe: true })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {(candidat.leviers.investissementHorsApu ||
+        candidat.leviers.leviersMonetairesInterets ||
+        candidat.leviers.achatsTitresDetteMd ||
+        candidat.leviers.migrationPopulationActiveM ||
+        transfertsInternes.length > 0) && (
+        <div className="rounded-lg border border-line bg-surface-alt p-3 text-xs">
+          <Titre className="font-bold text-ink">
+            Leviers hors budget direct, opérations financières et transferts internes (SEC 2010)
+          </Titre>
+          <ul className="mt-1 space-y-1 text-ink-soft">
+            {transfertsInternes.map((t) => (
+              <li key={t.id} title={t.note}>
+                • {t.libelle} :{' '}
+                <strong className="nombre text-ink">0 Md€ en solde APU consolidé</strong>{' '}
+                (réallocation interne {t.perimetreInterne ?? 'entre administrations publiques'} :{' '}
+                {fmtMd(t.montantAnneePleine, { signe: true })}/an, neutre au sens de Maastricht dans tous les scénarios).
+                {t.note && (
+                  <span className="mt-0.5 block pl-2.5 text-[11px] text-ink-soft/90">
+                    {t.note}
+                  </span>
+                )}
+              </li>
+            ))}
+            {candidat.leviers.investissementHorsApu && (
+              <li>
+                • {candidat.leviers.investissementHorsApu.description} :{' '}
+                <strong className="nombre text-ink">
+                  {fmtMd(candidat.leviers.investissementHorsApu.montantAnneePleine, { signe: true })}/an
+                </strong>
+              </li>
+            )}
+            {candidat.leviers.leviersMonetairesInterets && (
+              <li>
+                • {candidat.leviers.leviersMonetairesInterets.description} : jusqu’à{' '}
+                <strong className="nombre text-ink">
+                  {fmtMd(candidat.leviers.leviersMonetairesInterets.montantMaxAnneePleine)}/an
+                </strong>{' '}
+                (plafond initial, amorti avec le stock BCE).
+              </li>
+            )}
+            {candidat.leviers.achatsTitresDetteMd &&
+              Object.entries(candidat.leviers.achatsTitresDetteMd).map(([an, md]) => (
+                <li key={an}>
+                  • Acquisition de titres publics en {an} (inscrite en dette hors déficit SEC 2010, portée en intérêts au taux OAT de marché) :{' '}
+                  <strong className="nombre text-ink">{fmtMd(md, { signe: true })}</strong>
+                </li>
+              ))}
+            {candidat.leviers.migrationPopulationActiveM && (
+              <li>
+                • {candidat.leviers.migrationPopulationActiveM.description} :{' '}
+                <strong className="nombre text-ink">
+                  {candidat.leviers.migrationPopulationActiveM.actifsMillionsCible >= 0 ? '+' : '−'}
+                  {Math.round(
+                    Math.abs(candidat.leviers.migrationPopulationActiveM.actifsMillionsCible) *
+                      1_000_000,
+                  ).toLocaleString('fr-FR')}{' '}
+                  actifs à horizon 2035
+                </strong>
+              </li>
+            )}
+          </ul>
+        </div>
+      )}
+
+      <div className="border-t border-line pt-3">
+        <Titre className="text-sm font-bold text-ink">Sources consultées</Titre>
+        <ul className="mt-2 space-y-1.5 text-xs">
+          {candidat.refsPrincipales.map((refId) => {
+            const s = SOURCES[refId]
+            return (
+              <li key={s.id} className="flex items-start justify-between gap-2">
+                <span className="text-ink-soft">
+                  <strong className="text-ink">{s.auteur}</strong> — {s.titre} ({s.date})
+                </span>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+                >
+                  <span>Lien</span>
+                  <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
 export function FicheCandidat({
   candidatId,
   onFermer,
+  onNaviguer,
 }: {
   candidatId: CandidatId | null
   onFermer: () => void
+  onNaviguer: (href: string) => void
 }) {
   const candidat = candidatId ? CANDIDATS.find((c) => c.id === candidatId) ?? null : null
 
@@ -65,14 +256,6 @@ export function FicheCandidat({
   }, [candidat, onFermer])
 
   if (!candidat) return null
-
-  const depenses = candidat.mesures.filter(
-    (m) => !m.transfertInterneApu && SENS_CATEGORIE[m.categorie] === 'depense',
-  )
-  const recettes = candidat.mesures.filter(
-    (m) => !m.transfertInterneApu && SENS_CATEGORIE[m.categorie] === 'recette',
-  )
-  const transfertsInternes = candidat.mesures.filter((m) => m.transfertInterneApu)
 
   return (
     <div
@@ -111,151 +294,20 @@ export function FicheCandidat({
         </div>
 
         <div className="mt-4">
-          <h3 className="text-sm font-bold text-ink">En bref</h3>
-          <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink">
-            {candidat.resumePoints.map((pt, idx) => (
-              <li key={idx}>{pt}</li>
-            ))}
-          </ul>
+          <DetailsChiffrageCandidat candidat={candidat} niveauTitre="h3" />
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <h3 className="text-sm font-bold text-ink">Dépenses et économies</h3>
-            <ul className="mt-2 space-y-1.5 text-xs">
-              {depenses.map((m) => (
-                <li
-                  key={m.id}
-                  className="flex items-baseline justify-between gap-2 rounded-md border border-line/70 bg-surface-alt/60 px-2.5 py-1.5"
-                >
-                  <span className="text-ink">
-                    {m.libelle}
-                    {m.palierJuridique && m.palierJuridique !== 'A' && (
-                      <span className="ml-1.5 inline-flex items-center rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
-                        Palier {m.palierJuridique}
-                      </span>
-                    )}
-                  </span>
-                  <span className="nombre shrink-0 font-semibold text-ink">
-                    {fmtMd(m.montantAnneePleine, { signe: true })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-bold text-ink">Recettes, impôts et cotisations</h3>
-            <ul className="mt-2 space-y-1.5 text-xs">
-              {recettes.map((m) => (
-                <li
-                  key={m.id}
-                  className="flex items-baseline justify-between gap-2 rounded-md border border-line/70 bg-surface-alt/60 px-2.5 py-1.5"
-                >
-                  <span className="text-ink">
-                    {m.libelle}
-                    {m.palierJuridique && m.palierJuridique !== 'A' && (
-                      <span className="ml-1.5 inline-flex items-center rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
-                        Palier {m.palierJuridique}
-                      </span>
-                    )}
-                  </span>
-                  <span className="nombre shrink-0 font-semibold text-ink">
-                    {fmtMd(m.montantAnneePleine, { signe: true })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {(candidat.leviers.investissementHorsApu ||
-          candidat.leviers.leviersMonetairesInterets ||
-          candidat.leviers.achatsTitresDetteMd ||
-          candidat.leviers.migrationPopulationActiveM ||
-          transfertsInternes.length > 0) && (
-          <div className="mt-4 rounded-lg border border-line bg-surface-alt p-3 text-xs">
-            <h3 className="font-bold text-ink">
-              Leviers hors budget direct, opérations financières et transferts internes (SEC 2010)
-            </h3>
-            <ul className="mt-1 space-y-1 text-ink-soft">
-              {transfertsInternes.map((t) => (
-                <li key={t.id} title={t.note}>
-                  • {t.libelle} :{' '}
-                  <strong className="nombre text-ink">0 Md€ en solde APU consolidé</strong>{' '}
-                  (réallocation interne {t.perimetreInterne ?? 'entre administrations publiques'} :{' '}
-                  {fmtMd(t.montantAnneePleine, { signe: true })}/an, neutre au sens de Maastricht dans tous les scénarios).
-                  {t.note && (
-                    <span className="mt-0.5 block pl-2.5 text-[11px] text-ink-soft/90">
-                      {t.note}
-                    </span>
-                  )}
-                </li>
-              ))}
-              {candidat.leviers.investissementHorsApu && (
-                <li>
-                  • {candidat.leviers.investissementHorsApu.description} :{' '}
-                  <strong className="nombre text-ink">
-                    {fmtMd(candidat.leviers.investissementHorsApu.montantAnneePleine, { signe: true })}/an
-                  </strong>
-                </li>
-              )}
-              {candidat.leviers.leviersMonetairesInterets && (
-                <li>
-                  • {candidat.leviers.leviersMonetairesInterets.description} : jusqu’à{' '}
-                  <strong className="nombre text-ink">
-                    {fmtMd(candidat.leviers.leviersMonetairesInterets.montantMaxAnneePleine)}/an
-                  </strong>{' '}
-                  (plafond initial, amorti avec le stock BCE).
-                </li>
-              )}
-              {candidat.leviers.achatsTitresDetteMd &&
-                Object.entries(candidat.leviers.achatsTitresDetteMd).map(([an, md]) => (
-                  <li key={an}>
-                    • Acquisition de titres publics en {an} (inscrite en dette hors déficit SEC 2010, portée en intérêts au taux OAT de marché) :{' '}
-                    <strong className="nombre text-ink">{fmtMd(md, { signe: true })}</strong>
-                  </li>
-                ))}
-              {candidat.leviers.migrationPopulationActiveM && (
-                <li>
-                  • {candidat.leviers.migrationPopulationActiveM.description} :{' '}
-                  <strong className="nombre text-ink">
-                    {candidat.leviers.migrationPopulationActiveM.actifsMillionsCible >= 0 ? '+' : '−'}
-                    {Math.round(
-                      Math.abs(candidat.leviers.migrationPopulationActiveM.actifsMillionsCible) *
-                        1_000_000,
-                    ).toLocaleString('fr-FR')}{' '}
-                    actifs à horizon 2035
-                  </strong>
-                </li>
-              )}
-            </ul>
-          </div>
-        )}
-
-        <div className="mt-5 border-t border-line pt-3">
-          <h3 className="text-sm font-bold text-ink">Sources consultées</h3>
-          <ul className="mt-2 space-y-1.5 text-xs">
-            {candidat.refsPrincipales.map((refId) => {
-              const s = SOURCES[refId]
-              return (
-                <li key={s.id} className="flex items-start justify-between gap-2">
-                  <span className="text-ink-soft">
-                    <strong className="text-ink">{s.auteur}</strong> — {s.titre} ({s.date})
-                  </span>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
-                  >
-                    <span>Lien</span>
-                    <ExternalLink aria-hidden="true" className="h-3 w-3" />
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+        <div className="mt-5 flex justify-end border-t border-line pt-3">
+          <LienInterne
+            href={urlCandidat(candidat.id)}
+            onNaviguer={(href) => {
+              onFermer()
+              onNaviguer(href)
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-on-brand transition-opacity hover:opacity-90"
+          >
+            <span>Consulter le bulletin complet (10 domaines) →</span>
+          </LienInterne>
         </div>
       </div>
     </div>

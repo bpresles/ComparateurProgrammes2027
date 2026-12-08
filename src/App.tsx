@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { PageAppreciation } from './components/appreciation/PageAppreciation'
 import { PageClassement } from './components/classement/PageClassement'
 import { FicheCandidat, SectionComprendreProgrammes } from './components/comparateur/FicheCandidat'
@@ -5,16 +6,34 @@ import { GrilleIndicateurs } from './components/comparateur/GrilleIndicateurs'
 import { SelecteurCandidats } from './components/comparateur/SelecteurCandidats'
 import { TableauSynthese } from './components/comparateur/TableauSynthese'
 import { EnTete } from './components/layout/EnTete'
+import { FilAriane } from './components/layout/FilAriane'
+import { PageIntrouvable } from './components/layout/PageIntrouvable'
 import { PiedDePage } from './components/layout/PiedDePage'
 import { PageMentionsLegales } from './components/legal/PageMentionsLegales'
-import { PanneauMethode } from './components/methodologie/PanneauMethode'
+import { PageMethode } from './components/methodologie/PageMethode'
 import { PageComparatifProgrammes } from './components/programmes/PageComparatifProgrammes'
-import { useComparateurState } from './state/useComparateurState'
+import { construireMetadataPage } from './seo/metadata'
+import { useDocumentMeta } from './seo/useDocumentMeta'
+import { useComparateurState, type UrlInitiale } from './state/useComparateurState'
 import { useTheme } from './state/useTheme'
 
-export default function App() {
-  const etat = useComparateurState()
+interface Props {
+  urlInitiale?: UrlInitiale
+}
+
+export default function App({ urlInitiale }: Props) {
+  const etat = useComparateurState(urlInitiale)
   const { theme, basculer } = useTheme()
+
+  const meta = useMemo(
+    () => construireMetadataPage(etat.etatUrl, etat.comparaison),
+    [etat.etatUrl, etat.comparaison],
+  )
+  useDocumentMeta(meta)
+
+  const naviguerAvecScroll = (href: string) => {
+    etat.naviguerVers(href, { defilerHaut: true })
+  }
 
   return (
     <>
@@ -27,11 +46,10 @@ export default function App() {
 
       <EnTete
         vue={etat.vue}
-        onChangerVue={etat.setVue}
+        onNaviguer={naviguerAvecScroll}
         scenario={etat.scenarioEffectif}
         scenarioVerrouille={etat.scenarioVerrouille}
         onChangerScenario={etat.setScenario}
-        onOuvrirMethode={() => etat.setMethodeOuverte(true)}
         theme={theme}
         onBasculerTheme={basculer}
       />
@@ -40,25 +58,19 @@ export default function App() {
         id="contenu"
         className="mx-auto max-w-[1920px] space-y-5 px-4 py-5 sm:px-6 sm:py-6"
       >
+        <FilAriane breadcrumbs={meta.breadcrumbs} onNaviguer={naviguerAvecScroll} />
+
         {etat.vue === 'classement' ? (
           <PageClassement
             comparaison={etat.comparaison}
             domaine={etat.domaineClassement}
-            onChangerDomaine={etat.setDomaineClassement}
             critere={etat.critereClassement}
-            onChangerCritere={etat.setCritereClassement}
             horizon={etat.horizonClassement}
             onChangerHorizon={etat.setHorizonClassement}
             modeEvaluation={etat.modeEvaluation}
             onChangerModeEvaluation={etat.setModeEvaluation}
             onOuvrirFiche={etat.setCandidatFicheId}
-            onOuvrirAppreciation={etat.ouvrirAppreciation}
-            onVoirComparateur={() => etat.setVue('comparateur')}
-            onVoirDomaineProgrammes={(catId) => {
-              etat.setCategorieProgramme(catId)
-              etat.setVue('programmes')
-            }}
-            onOuvrirMethode={() => etat.setMethodeOuverte(true)}
+            onNaviguer={(href) => etat.naviguerVers(href)}
           />
         ) : etat.vue === 'appreciation' ? (
           <PageAppreciation
@@ -66,15 +78,18 @@ export default function App() {
             candidatId={etat.candidatAppreciation}
             modeEvaluation={etat.modeEvaluation}
             onChangerModeEvaluation={etat.setModeEvaluation}
-            onRetour={() => etat.setVue('classement')}
+            onNaviguer={naviguerAvecScroll}
           />
+        ) : etat.vue === 'methode' ? (
+          <PageMethode onNaviguer={naviguerAvecScroll} />
         ) : etat.vue === 'mentions-legales' ? (
-          <PageMentionsLegales onRetour={() => etat.setVue('programmes')} />
+          <PageMentionsLegales onNaviguer={naviguerAvecScroll} />
+        ) : etat.vue === 'introuvable' ? (
+          <PageIntrouvable onNaviguer={naviguerAvecScroll} />
         ) : etat.vue === 'programmes' ? (
           <PageComparatifProgrammes
             comparaison={etat.comparaison}
             categorie={etat.categorieProgramme}
-            onChangerCategorie={etat.setCategorieProgramme}
             modeEvaluation={etat.modeEvaluation}
             onChangerModeEvaluation={etat.setModeEvaluation}
             candidatsCompares={etat.candidatsCompares}
@@ -84,12 +99,22 @@ export default function App() {
             onAfficherTousCandidats={etat.afficherTousCandidatsCompares}
             onRetirerCandidat={etat.retirerCandidatCompare}
             onOuvrirFiche={etat.setCandidatFicheId}
-            onVoirComparateur={() => etat.setVue('comparateur')}
-            onVoirClassement={() => etat.setVue('classement')}
-            onOuvrirMethode={() => etat.setMethodeOuverte(true)}
+            onNaviguer={(href) => etat.naviguerVers(href)}
           />
         ) : (
           <>
+            <section
+              aria-label="Présentation du comparateur macro-économique"
+              className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
+            >
+              <h1 className="text-lg font-extrabold text-ink sm:text-xl">
+                Comparateur macro-économique — Présidentielle 2027 (2026–2035)
+              </h1>
+              <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
+                Simulez et comparez sur 10 ans l’impact de chaque programme sur la croissance du PIB, le chômage BIT, les recettes, les dépenses, le déficit et la dette publique face à la tendance sans réforme.
+              </p>
+            </section>
+
             <SelecteurCandidats
               seriesActives={etat.seriesActives}
               onBasculer={etat.basculerSerie}
@@ -112,27 +137,20 @@ export default function App() {
               onChangerAnnee={etat.setAnneeTableau}
             />
 
-            <SectionComprendreProgrammes onOuvrirFiche={etat.setCandidatFicheId} />
+            <SectionComprendreProgrammes
+              onOuvrirFiche={etat.setCandidatFicheId}
+              onNaviguer={naviguerAvecScroll}
+            />
           </>
         )}
       </main>
 
-      <PiedDePage
-        onOuvrirMethode={() => etat.setMethodeOuverte(true)}
-        onOuvrirMentionsLegales={() => {
-          etat.setVue('mentions-legales')
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }}
-      />
+      <PiedDePage onNaviguer={naviguerAvecScroll} />
 
       <FicheCandidat
         candidatId={etat.candidatFicheId}
         onFermer={() => etat.setCandidatFicheId(null)}
-      />
-
-      <PanneauMethode
-        ouverte={etat.methodeOuverte}
-        onFermer={() => etat.setMethodeOuverte(false)}
+        onNaviguer={naviguerAvecScroll}
       />
     </>
   )

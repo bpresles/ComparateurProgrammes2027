@@ -48,11 +48,11 @@ describe('Textes affichés sur le front', () => {
 
   it('aligne la page Méthode et le README sur le socle baseline sans anciens chiffres obsolètes', () => {
     const methode = readFileSync(
-      resolve(import.meta.dir, '../components/methodologie/PanneauMethode.tsx'),
+      resolve(import.meta.dir, '../components/methodologie/PageMethode.tsx'),
       'utf8',
     )
     const readme = readFileSync(resolve(import.meta.dir, '../../README.md'), 'utf8')
-    // PanneauMethode dérive dynamiquement ses jalons chiffrés du socle et de la trajectoire tendancielle
+    // PageMethode dérive dynamiquement ses jalons chiffrés du socle et de la trajectoire tendancielle
     expect(methode).toContain("from '../../data/baseline'")
     expect(methode).toContain("from '../../model/moteur'")
 

@@ -10,6 +10,8 @@ import type {
   NiveauPreuveFond,
 } from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
+import { urlCandidat } from '../../seo/routes'
+import { LienInterne } from '../ui/LienInterne'
 
 interface Props {
   evaluation: EvaluationCategorie
@@ -19,6 +21,7 @@ interface Props {
   onRemplacerCandidat: (index: number, nouveauId: CandidatId) => void
   onRetirerColonne: (index: number) => void
   onOuvrirFiche: (id: CandidatId) => void
+  onNaviguer: (href: string) => void
 }
 
 const BADGE_PREUVE: Record<NiveauPreuveFond, { label: string; classe: string }> = {
@@ -49,6 +52,7 @@ export function CarteNoteCategorie({
   onRemplacerCandidat,
   onRetirerColonne,
   onOuvrirFiche,
+  onNaviguer,
 }: Props) {
   const [detailOuvert, setDetailOuvert] = useState(false)
   const candidat = CANDIDATS_ECHIQUIER.find((c) => c.id === evaluation.candidatId)!
@@ -105,14 +109,24 @@ export function CarteNoteCategorie({
 
         <div className="mt-1 flex items-center justify-between gap-2 text-xs text-ink-soft">
           <span className="truncate">{candidat.parti}</span>
-          <button
-            type="button"
-            onClick={() => onOuvrirFiche(candidat.id)}
-            className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
-          >
-            <FileText aria-hidden="true" className="h-3 w-3" />
-            <span>Fiche chiffrée</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <LienInterne
+              href={urlCandidat(candidat.id)}
+              onNaviguer={onNaviguer}
+              className="font-semibold text-brand hover:underline"
+            >
+              Bulletin
+            </LienInterne>
+            <span aria-hidden="true" className="text-line">·</span>
+            <button
+              type="button"
+              onClick={() => onOuvrirFiche(candidat.id)}
+              className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
+            >
+              <FileText aria-hidden="true" className="h-3 w-3" />
+              <span>Fiche chiffrée</span>
+            </button>
+          </div>
         </div>
 
         {/* Deux notes côte à côte : Impact sur le fond (primaire par défaut) + Qualité formelle (secondaire) */}

@@ -24,7 +24,6 @@ import {
 import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
 import { fmtNombre, fmtPts } from '../../lib/format'
-import { MentionPastille, TamponMention } from './TamponMention'
 import {
   calculerClassement,
   CRITERES_CLASSEMENT,
@@ -41,24 +40,30 @@ import {
   type SousVueEconomieClassement,
 } from '../../model/classementDomaines'
 import type { ComparaisonComplete } from '../../model/comparateur'
-import type { CategorieProgrammeId, IconeCategorieProgramme, ModeEvaluation } from '../../model/programmesTypes'
+import type { IconeCategorieProgramme, ModeEvaluation } from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
+import {
+  urlCandidat,
+  urlCategorieProgramme,
+  urlClassement,
+  urlClassementDomaine,
+  urlClassementMacro,
+  urlComparateur,
+  urlMethode,
+} from '../../seo/routes'
+import { LienInterne } from '../ui/LienInterne'
+import { MentionPastille, TamponMention } from './TamponMention'
 
 interface Props {
   comparaison: ComparaisonComplete
   domaine: DomaineClassement
-  onChangerDomaine: (d: DomaineClassement) => void
   critere: SousVueEconomieClassement
-  onChangerCritere: (c: SousVueEconomieClassement) => void
   horizon: HorizonClassement
   onChangerHorizon: (h: HorizonClassement) => void
   modeEvaluation: ModeEvaluation
   onChangerModeEvaluation: (m: ModeEvaluation) => void
   onOuvrirFiche: (id: CandidatId) => void
-  onOuvrirAppreciation: (id: CandidatId) => void
-  onVoirComparateur: () => void
-  onVoirDomaineProgrammes: (categorieId: CategorieProgrammeId) => void
-  onOuvrirMethode: () => void
+  onNaviguer: (href: string) => void
 }
 
 const ICONES_CATEGORIES: Record<IconeCategorieProgramme, typeof Factory> = {
@@ -138,13 +143,13 @@ function CarteLigneMacro({
   critere,
   detailMetriques,
   onOuvrirFiche,
-  onOuvrirAppreciation,
+  onNaviguer,
 }: {
   ligne: LigneClassement
   critere: CritereClassement
   detailMetriques: Record<CritereElementaire, string>
   onOuvrirFiche: (id: CandidatId) => void
-  onOuvrirAppreciation: (id: CandidatId) => void
+  onNaviguer: (href: string) => void
 }) {
   const estRef = ligne.estReference
   const largeurBarre = Math.max(4, Math.min(100, ligne.scoreVisuel))
@@ -177,22 +182,22 @@ function CarteLigneMacro({
               <h3 className="text-base font-extrabold text-ink sm:text-lg">{ligne.nom}</h3>
               {!estRef && (
                 <>
-                <button
-                  type="button"
-                  onClick={() => onOuvrirFiche(ligne.id as CandidatId)}
-                  className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
-                >
-                  <span>Fiche chiffrée</span>
-                  <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOuvrirAppreciation(ligne.id as CandidatId)}
-                  className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
-                >
-                  <span>Appréciation</span>
-                  <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => onOuvrirFiche(ligne.id as CandidatId)}
+                    className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                  >
+                    <span>Fiche chiffrée</span>
+                    <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                  </button>
+                  <LienInterne
+                    href={urlCandidat(ligne.id as CandidatId)}
+                    onNaviguer={onNaviguer}
+                    className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
+                  >
+                    <span>Appréciation</span>
+                    <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                  </LienInterne>
                 </>
               )}
             </div>
@@ -285,18 +290,13 @@ function CarteLigneMacro({
 export function PageClassement({
   comparaison,
   domaine,
-  onChangerDomaine,
   critere,
-  onChangerCritere,
   horizon,
   onChangerHorizon,
   modeEvaluation,
   onChangerModeEvaluation,
   onOuvrirFiche,
-  onOuvrirAppreciation,
-  onVoirComparateur,
-  onVoirDomaineProgrammes,
-  onOuvrirMethode,
+  onNaviguer,
 }: Props) {
   const estVueMacro = domaine === 'economie' && critere !== 'programme'
   const critereMacroActif: CritereClassement | null =
@@ -323,6 +323,12 @@ export function PageClassement({
     [comparaison, critereMacroActif, horizon],
   )
 
+  const titreH1 = classementMacro
+    ? `Classement macro-économique 2027 : ${classementMacro.metaCritere.label}`
+    : classementDomaine
+      ? `Classement des programmes 2027 : ${classementDomaine.rubrique.label}`
+      : 'Classement des programmes — Présidentielle 2027'
+
   return (
     <div className="space-y-5">
       {/* Barre de sélection du domaine (identique au comparateur de programmes + Global) */}
@@ -332,9 +338,7 @@ export function PageClassement({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-ink sm:text-xl">
-              Classement des programmes
-            </h2>
+            <h1 className="text-lg font-extrabold text-ink sm:text-xl">{titreH1}</h1>
             <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
               Classement par défaut selon l’<strong className="text-ink">impact sur le fond (/100)</strong>, avec la <strong className="text-ink">qualité formelle (/100)</strong> affichée en parallèle et bascule dédiée. L’onglet « Économie » intègre les indicateurs macro-économiques 2026–2035.
             </p>
@@ -399,16 +403,14 @@ export function PageClassement({
         </div>
 
         {/* Sélecteur de domaine (ligne 1) */}
-        <div
-          role="radiogroup"
+        <nav
           aria-label="Domaine de classement"
           className="mt-4 flex flex-wrap gap-1.5"
         >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={domaine === 'global-domaines'}
-            onClick={() => onChangerDomaine('global-domaines')}
+          <LienInterne
+            href={urlClassement()}
+            aria-current={domaine === 'global-domaines' ? 'page' : undefined}
+            onNaviguer={onNaviguer}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
               domaine === 'global-domaines'
                 ? 'border-brand bg-brand text-on-brand shadow-xs'
@@ -417,18 +419,17 @@ export function PageClassement({
           >
             <Award aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>Global</span>
-          </button>
+          </LienInterne>
 
           {CATEGORIES_PROGRAMMES.map((cat) => {
             const actif = domaine === cat.id
             const Icone = ICONES_CATEGORIES[cat.icone]
             return (
-              <button
+              <LienInterne
                 key={cat.id}
-                type="button"
-                role="radio"
-                aria-checked={actif}
-                onClick={() => onChangerDomaine(cat.id)}
+                href={urlClassementDomaine(cat.id)}
+                aria-current={actif ? 'page' : undefined}
+                onNaviguer={onNaviguer}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                   actif
                     ? 'border-brand bg-brand text-on-brand shadow-xs'
@@ -437,23 +438,21 @@ export function PageClassement({
               >
                 <Icone aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span>{cat.label}</span>
-              </button>
+              </LienInterne>
             )
           })}
-        </div>
+        </nav>
 
         {/* Deuxième ligne quand Économie est sélectionnée : Note programme + indicateurs macro-économiques */}
         {domaine === 'economie' && (
-          <div
-            role="radiogroup"
+          <nav
             aria-label="Sous-critères Économie et macro-économie"
             className="mt-3 flex flex-wrap items-center gap-2 border-t border-line/70 pt-3"
           >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={critere === 'programme'}
-              onClick={() => onChangerCritere('programme')}
+            <LienInterne
+              href={urlClassementDomaine('economie')}
+              aria-current={critere === 'programme' ? 'page' : undefined}
+              onNaviguer={onNaviguer}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                 critere === 'programme'
                   ? 'border-brand bg-brand-soft text-brand shadow-2xs'
@@ -462,7 +461,7 @@ export function PageClassement({
             >
               <Columns3 aria-hidden="true" className="h-3.5 w-3.5" />
               <span>Note programme (15 axes)</span>
-            </button>
+            </LienInterne>
 
             <span
               aria-hidden="true"
@@ -476,12 +475,11 @@ export function PageClassement({
               const actif = c.id === critere
               const Icone = ICONES_CRITERES_MACRO[c.id]
               return (
-                <button
+                <LienInterne
                   key={c.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={actif}
-                  onClick={() => onChangerCritere(c.id)}
+                  href={urlClassementMacro(c.id)}
+                  aria-current={actif ? 'page' : undefined}
+                  onNaviguer={onNaviguer}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                     actif
                       ? 'border-brand bg-brand-soft text-brand shadow-2xs'
@@ -490,10 +488,10 @@ export function PageClassement({
                 >
                   <Icone aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>{c.label}</span>
-                </button>
+                </LienInterne>
               )
             })}
-          </div>
+          </nav>
         )}
 
         {/* Bandeau descriptif + référentiels */}
@@ -554,6 +552,7 @@ export function PageClassement({
       {/* Liste classée — Mode Global (moyenne des 10 domaines) */}
       {classementGlobal && (
         <section aria-label="Classement global sur les 10 domaines">
+          <h2 className="sr-only">Classement global sur les 10 domaines</h2>
           <ol className="space-y-3">
             {classementGlobal.lignes.map((ligne) => (
               <li
@@ -581,14 +580,14 @@ export function PageClassement({
                           <span>Fiche chiffrée</span>
                           <ArrowRight aria-hidden="true" className="h-3 w-3" />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => onOuvrirAppreciation(ligne.id)}
+                        <LienInterne
+                          href={urlCandidat(ligne.id)}
+                          onNaviguer={onNaviguer}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <span>Appréciation</span>
                           <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                        </button>
+                        </LienInterne>
                       </div>
                       <p className="mt-0.5 text-xs text-ink-soft">{ligne.parti}</p>
                     </div>
@@ -633,15 +632,10 @@ export function PageClassement({
                         ? ev.evaluationFond.sommeExacte
                         : ev.evaluationFormelle.sommeExacte
                     return (
-                      <button
+                      <LienInterne
                         key={cat.id}
-                        type="button"
-                        onClick={() => {
-                          if (cat.id === 'economie') {
-                            onChangerCritere('programme')
-                          }
-                          onChangerDomaine(cat.id)
-                        }}
+                        href={urlClassementDomaine(cat.id)}
+                        onNaviguer={onNaviguer}
                         className="@container flex items-baseline justify-between gap-1.5 rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-1.5 text-left transition-colors hover:border-brand/60 hover:bg-brand-soft/40"
                       >
                         <span className="truncate text-[11px] font-semibold text-ink-soft">
@@ -651,7 +645,7 @@ export function PageClassement({
                         <span className="nombre shrink-0 text-xs font-bold text-ink">
                           {fmtNombre(notePrimaire, 1)}
                         </span>
-                      </button>
+                      </LienInterne>
                     )
                   })}
                 </div>
@@ -664,6 +658,9 @@ export function PageClassement({
       {/* Liste classée — Mode Domaine thématique (1 des 10 catégories) */}
       {classementDomaine && (
         <section aria-label={`Classement pour le domaine ${classementDomaine.rubrique.label}`}>
+          <h2 className="sr-only">
+            Classement pour le domaine {classementDomaine.rubrique.label}
+          </h2>
           <ol className="space-y-3">
             {classementDomaine.lignes.map((ligne) => (
               <li
@@ -683,14 +680,14 @@ export function PageClassement({
                         <h3 className="text-base font-extrabold text-ink sm:text-lg">
                           {ligne.nom}
                         </h3>
-                        <button
-                          type="button"
-                          onClick={() => onVoirDomaineProgrammes(classementDomaine.domaine)}
+                        <LienInterne
+                          href={urlCategorieProgramme(classementDomaine.domaine)}
+                          onNaviguer={onNaviguer}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <Columns3 aria-hidden="true" className="h-3 w-3" />
                           <span>Voir les 15 mesures</span>
-                        </button>
+                        </LienInterne>
                         <button
                           type="button"
                           onClick={() => onOuvrirFiche(ligne.id)}
@@ -698,14 +695,14 @@ export function PageClassement({
                         >
                           <span>Fiche chiffrée</span>
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => onOuvrirAppreciation(ligne.id)}
+                        <LienInterne
+                          href={urlCandidat(ligne.id)}
+                          onNaviguer={onNaviguer}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <span>Appréciation</span>
                           <ArrowRight aria-hidden="true" className="h-3 w-3" />
-                        </button>
+                        </LienInterne>
                       </div>
                       <p className="mt-0.5 text-xs text-ink-soft">
                         {ligne.parti} · {ligne.evaluation.ratios.axesDocumentes}/15 axes documentés
@@ -801,6 +798,9 @@ export function PageClassement({
       {/* Liste classée — Mode Macro-économie (sous Économie, trajectoires 2026–2035) */}
       {classementMacro && critereMacroActif && (
         <section aria-label={`Résultats du classement par ${classementMacro.metaCritere.label}`}>
+          <h2 className="sr-only">
+            Résultats du classement par {classementMacro.metaCritere.label}
+          </h2>
           <ol className="space-y-3">
             {classementMacro.lignes.map((ligne) => (
               <CarteLigneMacro
@@ -809,7 +809,7 @@ export function PageClassement({
                 critere={critereMacroActif}
                 detailMetriques={classementMacro.metaHorizon.detailMetriques}
                 onOuvrirFiche={onOuvrirFiche}
-                onOuvrirAppreciation={onOuvrirAppreciation}
+                onNaviguer={onNaviguer}
               />
             ))}
           </ol>
@@ -831,34 +831,30 @@ export function PageClassement({
               l’onglet « Global » calcule la moyenne exacte à parts égales (10&nbsp;% chacun) des notes obtenues dans les 10 domaines. Par défaut, le classement reflète l’<strong className="text-ink">Impact sur le fond</strong> (cohérence macroéconomique simulée 2026–2035 pour Économie, Emploi, Retraite et Finances publiques, et bilan empirique pondéré des mesures et de l’inaction sur les 4 dimensions de chaque secteur). La bascule <strong className="text-ink">Qualité formelle</strong> permet à tout moment de reclasser les programmes selon leur degré de précision, chiffrage et faisabilité (F1/F2/F3), tout en conservant les deux notes visibles côte à côte.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() =>
-                  onVoirDomaineProgrammes(
-                    classementDomaine ? classementDomaine.domaine : 'economie',
-                  )
-                }
+              <LienInterne
+                href={urlCategorieProgramme(classementDomaine ? classementDomaine.domaine : 'economie')}
+                onNaviguer={onNaviguer}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <Columns3 aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Comparer les mesures en colonnes</span>
-              </button>
-              <button
-                type="button"
-                onClick={onVoirComparateur}
+              </LienInterne>
+              <LienInterne
+                href={urlComparateur()}
+                onNaviguer={onNaviguer}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <LineChart aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Explorer les courbes 2026–2035</span>
-              </button>
-              <button
-                type="button"
-                onClick={onOuvrirMethode}
+              </LienInterne>
+              <LienInterne
+                href={urlMethode()}
+                onNaviguer={onNaviguer}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Consulter la méthode et les sources</span>
-              </button>
+              </LienInterne>
             </div>
           </div>
         </div>

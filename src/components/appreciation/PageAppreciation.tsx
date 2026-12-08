@@ -1,5 +1,6 @@
 import { ArrowLeft, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useMemo } from 'react'
+import { CANDIDATS, CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { fmtNombre, type MentionBac } from '../../lib/format'
 import {
   construireBulletin,
@@ -9,7 +10,10 @@ import {
 import type { ComparaisonComplete } from '../../model/comparateur'
 import type { ModeEvaluation } from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
+import { urlCandidat, urlCategorieProgramme, urlClassement } from '../../seo/routes'
 import { TamponMention } from '../classement/TamponMention'
+import { DetailsChiffrageCandidat } from '../comparateur/FicheCandidat'
+import { LienInterne } from '../ui/LienInterne'
 import { TamponAdmis } from './TamponAdmis'
 
 interface Props {
@@ -17,7 +21,7 @@ interface Props {
   candidatId: CandidatId
   modeEvaluation: ModeEvaluation
   onChangerModeEvaluation: (m: ModeEvaluation) => void
-  onRetour: () => void
+  onNaviguer: (href: string) => void
 }
 
 /** Écriture « stylo rouge de correcteur ». */
@@ -68,10 +72,10 @@ function ColonnePoints({
   const couleur = positif ? 'text-mention-vert' : 'text-mention-rouge'
   return (
     <div>
-      <h5 className={`flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide ${couleur}`}>
+      <h4 className={`flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide ${couleur}`}>
         <Icone aria-hidden="true" className="h-3.5 w-3.5" />
         {titre}
-      </h5>
+      </h4>
       {points.length === 0 ? (
         <p className="mt-2 text-xs italic text-ink-soft">
           {positif
@@ -92,7 +96,13 @@ function ColonnePoints({
   )
 }
 
-function CarteDomaine({ domaine }: { domaine: BulletinDomaine }) {
+function CarteDomaine({
+  domaine,
+  onNaviguer,
+}: {
+  domaine: BulletinDomaine
+  onNaviguer: (href: string) => void
+}) {
   return (
     <section
       aria-label={`Domaine ${domaine.label}`}
@@ -101,7 +111,16 @@ function CarteDomaine({ domaine }: { domaine: BulletinDomaine }) {
       <div className="border-b border-line pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h4 className="text-base font-extrabold text-ink sm:text-lg">{domaine.label}</h4>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="text-base font-extrabold text-ink sm:text-lg">{domaine.label}</h3>
+              <LienInterne
+                href={urlCategorieProgramme(domaine.id)}
+                onNaviguer={onNaviguer}
+                className="text-xs font-semibold text-brand hover:underline"
+              >
+                Comparer les 15 axes →
+              </LienInterne>
+            </div>
             <p
               className={`text-xs font-bold ${
                 domaine.mention.couleur === 'vert'
@@ -142,24 +161,32 @@ export function PageAppreciation({
   candidatId,
   modeEvaluation,
   onChangerModeEvaluation,
-  onRetour,
+  onNaviguer,
 }: Props) {
   const bulletin = useMemo(
     () => construireBulletin(comparaison, candidatId, modeEvaluation),
     [comparaison, candidatId, modeEvaluation],
   )
+  const candidat = useMemo(
+    () => CANDIDATS.find((c) => c.id === candidatId)!,
+    [candidatId],
+  )
+  const autresCandidats = useMemo(
+    () => CANDIDATS_ECHIQUIER.filter((c) => c.id !== candidatId),
+    [candidatId],
+  )
 
   return (
     <article className="mx-auto max-w-5xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onRetour}
+        <LienInterne
+          href={urlClassement()}
+          onNaviguer={onNaviguer}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
           <span>Retour au classement</span>
-        </button>
+        </LienInterne>
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <p className="text-xs text-ink-soft">
             Notation selon {modeEvaluation === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · classé{' '}
@@ -210,7 +237,12 @@ export function PageAppreciation({
                 className="inline-block h-3.5 w-3.5 shrink-0 rounded-full"
                 style={{ backgroundColor: bulletin.couleurVar }}
               />
-              <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{bulletin.nom}</h2>
+              <h1 className="text-2xl font-extrabold text-ink sm:text-3xl">
+                {bulletin.nom}{' '}
+                <span className="block text-sm font-semibold text-ink-soft sm:inline sm:text-base">
+                  — Programme Présidentielle 2027
+                </span>
+              </h1>
             </div>
             <p className="mt-1 text-sm text-ink-soft">{bulletin.parti}</p>
           </div>
@@ -229,9 +261,9 @@ export function PageAppreciation({
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
           <div className="min-w-0 flex-1 basis-80">
-            <h3 className="text-xs font-extrabold uppercase tracking-wide text-ink-soft">
+            <h2 className="text-xs font-extrabold uppercase tracking-wide text-ink-soft">
               Appréciation générale de Balivernologie
-            </h3>
+            </h2>
             <p style={STYLO} className="mt-2 text-base leading-relaxed text-mention-rouge sm:text-lg">
               {bulletin.appreciation}
             </p>
@@ -240,11 +272,46 @@ export function PageAppreciation({
         </div>
       </header>
 
-      <div className="space-y-4">
+      <section aria-label="Notes par domaine sur 10 thèmes" className="space-y-4">
+        <h2 className="text-lg font-extrabold text-ink">Notes par domaine (10 thèmes)</h2>
         {bulletin.domaines.map((d) => (
-          <CarteDomaine key={d.id} domaine={d} />
+          <CarteDomaine key={d.id} domaine={d} onNaviguer={onNaviguer} />
         ))}
-      </div>
+      </section>
+
+      <section
+        aria-label={`Chiffrage budgétaire et sources du programme de ${candidat.nom}`}
+        className="rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-6"
+      >
+        <h2 className="mb-4 border-b border-line pb-3 text-lg font-extrabold text-ink">
+          Chiffrage budgétaire et sources du programme (année pleine, euros 2026)
+        </h2>
+        <DetailsChiffrageCandidat candidat={candidat} niveauTitre="h3" />
+      </section>
+
+      <section
+        aria-label="Autres candidats à la présidentielle 2027"
+        className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
+      >
+        <h2 className="text-sm font-bold text-ink">Comparer les autres candidats</h2>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {autresCandidats.map((c) => (
+            <LienInterne
+              key={c.id}
+              href={urlCandidat(c.id)}
+              onNaviguer={onNaviguer}
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand sm:text-sm"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+                style={{ backgroundColor: c.couleurVar }}
+              />
+              <span>{c.nom}</span>
+            </LienInterne>
+          ))}
+        </div>
+      </section>
 
       <p className="text-center text-xs text-ink-soft">
         Les notes et appréciations sont générées à partir du barème de la méthode. Elles ne constituent pas une recommandation de vote.

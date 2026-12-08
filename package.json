@@ -6,7 +6,7 @@
   "description": "Comparateur macroéconomique et budgétaire indépendant des programmes économiques de la présidentielle 2027 (trajectoire 2026–2035).",
   "scripts": {
     "dev": "bun --bun vite",
-    "build": "bun --bun tsc -b && bun --bun vite build",
+    "build": "bun --bun tsc -b && bun --bun vite build && bun --bun vite build --ssr src/entry-server.tsx --outDir node_modules/.tmp/ssr && bun scripts/prerender.ts",
     "preview": "bun --bun vite preview",
     "test": "bun test",
     "lint": "bun --bun eslint .",

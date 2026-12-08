@@ -40,13 +40,19 @@ import type {
   NiveauPrecision,
 } from '../../model/programmesTypes'
 import type { CandidatId } from '../../model/types'
+import {
+  urlCategorieProgramme,
+  urlClassement,
+  urlComparateur,
+  urlMethode,
+} from '../../seo/routes'
 import { MAX_CANDIDATS_COMPARES } from '../../state/useComparateurState'
+import { LienInterne } from '../ui/LienInterne'
 import { CarteNoteCategorie } from './CarteNoteCategorie'
 
 interface Props {
   comparaison: ComparaisonComplete
   categorie: CategorieProgrammeId
-  onChangerCategorie: (c: CategorieProgrammeId) => void
   modeEvaluation: ModeEvaluation
   onChangerModeEvaluation: (m: ModeEvaluation) => void
   candidatsCompares: readonly CandidatId[]
@@ -56,9 +62,7 @@ interface Props {
   onAfficherTousCandidats: () => void
   onRetirerCandidat: (index: number) => void
   onOuvrirFiche: (id: CandidatId) => void
-  onVoirComparateur: () => void
-  onVoirClassement: () => void
-  onOuvrirMethode: () => void
+  onNaviguer: (href: string) => void
 }
 
 type FiltreMesures = 'toutes' | 'chiffrees'
@@ -149,13 +153,13 @@ function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
           )}
         </div>
 
-        <h4
+        <h3
           className={`mt-2 text-sm font-bold leading-snug ${
             estVide ? 'text-ink-soft' : 'text-ink'
           }`}
         >
           {mesure.titre}
-        </h4>
+        </h3>
         <p className="mt-1 text-xs leading-relaxed text-ink-soft">{mesure.resume}</p>
 
         {mesure.impactsFond && mesure.impactsFond.length > 0 && (
@@ -240,7 +244,6 @@ function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
 export function PageComparatifProgrammes({
   comparaison,
   categorie,
-  onChangerCategorie,
   modeEvaluation,
   onChangerModeEvaluation,
   candidatsCompares,
@@ -250,9 +253,7 @@ export function PageComparatifProgrammes({
   onAfficherTousCandidats,
   onRetirerCandidat,
   onOuvrirFiche,
-  onVoirComparateur,
-  onVoirClassement,
-  onOuvrirMethode,
+  onNaviguer,
 }: Props) {
   const [filtreMesures, setFiltreMesures] = useState<FiltreMesures>('toutes')
   const [masquerSansMesure, setMasquerSansMesure] = useState(false)
@@ -357,6 +358,11 @@ export function PageComparatifProgrammes({
               ? 'grid-cols-[150px_repeat(5,minmax(240px,1fr))] md:grid-cols-[190px_repeat(5,minmax(240px,1fr))]'
               : 'grid-cols-[150px_repeat(6,minmax(240px,1fr))] md:grid-cols-[190px_repeat(6,minmax(240px,1fr))]'
 
+  const titreH1 =
+    categorie === 'economie'
+      ? 'Comparateur de programmes — Présidentielle 2027 : Économie'
+      : `Programmes Présidentielle 2027 : ${rubrique.label}`
+
   return (
     <div className="w-full max-w-full space-y-5 overflow-x-clip">
       {/* Sélection des 10 catégories + des 1 à 6 candidats + filtres */}
@@ -366,9 +372,7 @@ export function PageComparatifProgrammes({
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-extrabold text-ink sm:text-xl">
-              Comparateur de programmes
-            </h2>
+            <h1 className="text-lg font-extrabold text-ink sm:text-xl">{titreH1}</h1>
             <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
               Comparez jusqu’à {MAX_CANDIDATS_COMPARES} candidats côte à côte sur 10 rubriques et 15 axes concrets chacun, avec sources vérifiées et notation objective sur 100.
             </p>
@@ -411,8 +415,7 @@ export function PageComparatifProgrammes({
         </div>
 
         {/* Barre des 10 catégories */}
-        <div
-          role="tablist"
+        <nav
           aria-label="Catégories thématiques des programmes"
           className="mt-4 flex flex-wrap gap-1.5"
         >
@@ -420,12 +423,11 @@ export function PageComparatifProgrammes({
             const actif = cat.id === categorie
             const Icone = ICONES_CATEGORIES[cat.icone]
             return (
-              <button
+              <LienInterne
                 key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={actif}
-                onClick={() => onChangerCategorie(cat.id)}
+                href={urlCategorieProgramme(cat.id)}
+                aria-current={actif ? 'page' : undefined}
+                onNaviguer={onNaviguer}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                   actif
                     ? 'border-brand bg-brand text-on-brand shadow-xs'
@@ -434,10 +436,10 @@ export function PageComparatifProgrammes({
               >
                 <Icone aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span>{cat.label}</span>
-              </button>
+              </LienInterne>
             )
           })}
-        </div>
+        </nav>
 
         {/* Description et référentiels de la catégorie active */}
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-alt px-3.5 py-2.5 text-xs text-ink-soft sm:text-sm">
@@ -599,7 +601,7 @@ export function PageComparatifProgrammes({
         </div>
       )}
 
-      {/* En-tête collant des 1 à 6 colonnes (toujours sur une seule ligne, avec scroll horizontal sur petit écran) */}
+      {/* En-tête collant des 1 à 6 colonnes */}
       <section
         aria-label="Évaluation synthétique des candidats sélectionnés"
         className="w-full max-w-full min-w-0 md:sticky md:top-2 md:z-20"
@@ -615,7 +617,7 @@ export function PageComparatifProgrammes({
                 <span className="text-[11px] font-bold uppercase tracking-wide text-brand">
                   {rubrique.estMacro ? 'Connecté au simulateur' : 'Référentiels sectoriels'}
                 </span>
-                <h3 className="mt-0.5 text-base font-extrabold text-ink">{rubrique.label}</h3>
+                <h2 className="mt-0.5 text-base font-extrabold text-ink">{rubrique.label}</h2>
                 <p className="mt-1 text-xs text-ink-soft">
                   {lignesFiltrees.length} axe{lignesFiltrees.length > 1 ? 's' : ''} affiché
                   {lignesFiltrees.length > 1 ? 's' : ''} sur 15
@@ -642,6 +644,7 @@ export function PageComparatifProgrammes({
                 onRemplacerCandidat={onRemplacerCandidat}
                 onRetirerColonne={onRetirerCandidat}
                 onOuvrirFiche={onOuvrirFiche}
+                onNaviguer={onNaviguer}
               />
             ))}
           </div>
@@ -687,9 +690,9 @@ export function PageComparatifProgrammes({
                     <span className="nombre text-[11px] font-bold uppercase tracking-wide text-brand">
                       Axe {numero} / 15
                     </span>
-                    <h3 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
+                    <h2 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
                       {axe.libelle}
-                    </h3>
+                    </h2>
                     <p className="mt-1 text-xs leading-relaxed text-ink-soft">
                       {axe.descriptionCourte}
                     </p>
@@ -738,30 +741,30 @@ export function PageComparatifProgrammes({
               les impacts positifs ou négatifs sont calibrés sur des études empiriques et 39 précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement non encore publié obtient 50/100 sur le fond (neutre) et 0/100 sur la qualité formelle, tandis qu’un statu quo assumé sur des dimensions critiques obtient 40/100 sur le fond.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
-              <button
-                type="button"
-                onClick={onVoirComparateur}
+              <LienInterne
+                href={urlComparateur()}
+                onNaviguer={onNaviguer}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <LineChart aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Comparateur macro-économique (2026–2035)</span>
-              </button>
-              <button
-                type="button"
-                onClick={onVoirClassement}
+              </LienInterne>
+              <LienInterne
+                href={urlClassement()}
+                onNaviguer={onNaviguer}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <Trophy aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Voir le classement général</span>
-              </button>
-              <button
-                type="button"
-                onClick={onOuvrirMethode}
+              </LienInterne>
+              <LienInterne
+                href={urlMethode()}
+                onNaviguer={onNaviguer}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Consulter la méthode et les sources</span>
-              </button>
+              </LienInterne>
             </div>
           </div>
         </div>
