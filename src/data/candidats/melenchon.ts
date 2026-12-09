@@ -23,7 +23,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
   nom: 'Jean-Luc Mélenchon',
   nomCourt: 'J.-L. Mélenchon',
   nomFamille: 'Mélenchon',
-  parti: 'La France insoumise · Les Écologistes',
+  parti: 'La France insoumise · Les Écologistes · Génération·s',
   couleurVar: 'var(--color-cand-melenchon)',
   couleurClair: '#ff2800',
   couleurSombre: '#ff3b1f',
