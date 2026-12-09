@@ -7,15 +7,15 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
     glucksmann: [
       {
         axeId: 'emp-1',
-        titre: 'Revalorisation du SMIC (+4 % réel) et baisse de CSG',
+        titre: 'Revalorisation du SMIC (+100 € net, ~+7 %) et baisse de CSG',
         resume:
-          'Hausse modérée du salaire minimum (+4 % en termes réels) associée à une baisse progressive de la CSG (−15 Md€/an) sur les bas et moyens salaires.',
-        badgeChiffre: '+4 % SMIC / −15 Md€ CSG',
+          'Hausse immédiate du SMIC de 100 € net (~+7 % en termes réels) associée à une baisse progressive de la CSG (−15 Md€/an), portant le gain net au SMIC à +190 €/mois (cible ~1 700 € net).',
+        badgeChiffre: '+100 € SMIC / −15 Md€ CSG',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_PROG'],
+        refs: ['GLUCK_PROG', 'GLUCK_WIKI'],
         impactsFond: [
           {
             dimensionId: 'emp-d3',
@@ -23,8 +23,8 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
             horizon: 'court-terme',
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-EMP-2'],
-            justification: 'Une hausse modérée du SMIC (+4 %) combinée à une baisse de CSG accroît le revenu net du travail dans la zone où Dube (2019) mesure un effet emploi quasi nul.',
-            refs: ['DUBE_2019', 'GLUCK_PROG'],
+            justification: 'Une hausse de +100 € (~+7 %) du SMIC combinée à une baisse de CSG accroît nettement le revenu net du travail tout en restant dans la zone où Dube (2019) et AIReF/BdE mesurent un effet emploi modéré.',
+            refs: ['DUBE_2019', 'GLUCK_PROG', 'GLUCK_WIKI'],
           },
         ],
       },

@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "misAJourLe": "2026-11-27T16:02:44.456Z",
+  "misAJourLe": "2026-12-09T13:44:33.474Z",
   "snapshots": {
     "gluck-pp-projet": {
       "id": "gluck-pp-projet",
       "url": "https://place-publique.eu/pages/69jA2SKIG5udlNX7wI3dmc/le-projet",
       "type": "html",
       "empreinte": "9fa6e5661b078756be497309ec2b9f3bd6dae23bae58c86d473ed97617a57b0b",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "titre": "Le projet | Place publique",
       "lignesHtml": [
         "Soutenez la",
@@ -67,8 +67,8 @@
       "id": "gluck-pp-sitemap",
       "url": "https://place-publique.eu/sitemap.xml",
       "type": "sitemap",
-      "empreinte": "3447b7faa05443d5c4e311ece1bc6541546154c7133747819f60b0f725a9fa47",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "16b14d66df24087e9ac18329baa09eb7e940c8a887bea297af7b50881a765183",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://place-publique.eu/pages/69jA2SKIG5udlNX7wI3dmc/le-projet",
@@ -81,10 +81,6 @@
         {
           "loc": "https://place-publique.eu/pages/StqQsIhpkTsRX83NHHxa/l-equipe-projet",
           "lastmod": "2026-05-19"
-        },
-        {
-          "loc": "https://place-publique.eu/posts/4dFSUW5ZRZ36O2SvNhPLah/place-publique-jeunes-et-plus-de-50-elus-es-place-publique-pour-une-revolution-ecologique",
-          "lastmod": "2026-08-20"
         }
       ]
     },
@@ -92,24 +88,24 @@
       "id": "gluck-wiki-pdf",
       "url": "https://www.wikiglucksmann.fr/programme-raphael-glucksmann-2027.pdf",
       "type": "pdf",
-      "empreinte": "50e0332820b2cea710a5244eeeef959748b8db178cf100a08850923e5cc02d57",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
-      "tailleOctets": 393599,
-      "lastModified": "Wed, 25 Nov 2026 08:04:43 GMT"
+      "empreinte": "089585edd148534ec7167d35d1a2bddc3bbbbef13c24d0959f314a46fb7f536d",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
+      "tailleOctets": 396322,
+      "lastModified": "Thu, 03 Dec 2026 08:41:31 GMT"
     },
     "gluck-wiki-programme": {
       "id": "gluck-wiki-programme",
       "url": "https://www.wikiglucksmann.fr/programme.html",
       "type": "html",
-      "empreinte": "2d893e575bebac5979e2453f05b729386138fe7e6b194317cff4b52ac47a5eb0",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "f62d789ce429b6f979c864a736b5cc01ceb352f7a05714a4a035c64fb70ca4fc",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "titre": "Programme de Raphaël Glucksmann 2027 : propositions par thème",
       "lignesHtml": [
         "Programme 2027",
         "Les propositions de Raphaël Glucksmann, thème par thème",
-        "16 thèmes - 157 engagements documentés - 104 positions et 96 interventions vidéo vérifiées et sourcées - Dernier ajout : 22 novembre 2026",
+        "16 thèmes - 159 engagements documentés - 104 positions et 99 interventions vidéo vérifiées et sourcées - Dernier ajout : 3 décembre 2026",
         "Pour chaque grand thème de la campagne, cette page rassemble l'essentiel, le programme officiel publié par livrets depuis novembre 2026, les mesures annoncées depuis l'entrée en campagne, les engagements pris par Raphaël Glucksmann dans son livre « Nous avons encore envie » (mai 2026) et les chantiers de l'Acte I de Place Publique (juin 2025), puis ce qu'il a déclaré sur le sujet, vérifié et sourcé.",
-        "Télécharger le programme en PDF 58 pages, document non officiel à imprimer ou à partager",
+        "Télécharger le programme en PDF 63 pages, document non officiel à imprimer ou à partager",
         "Comment lire cette page",
         "Synthèse rédigée par WikiGlucksmann, pas un document officiel. Les engagements sont des reformulations courtes ; le badge indique l'origine (Programme 2027, Campagne, Livre, Acte I) et chaque ligne renvoie au texte d'origine. Sous les engagements, « Ce qu'il a dit » liste les positions du wiki, de la plus récente à la plus ancienne : le titre ouvre la position, « Voir la source » ouvre la source d'origine. Les interventions vidéo s'ouvrent de la même façon ; la lecture des vidéos est réservée aux membres de la communauté, le lien vers la diffusion d'origine est toujours affiché. Le niveau de source suit la règle du wiki : une source primaire rapporte directement ses propos, même publiée par un média ; une source secondaire est un texte collectif de Place Publique ou une synthèse.",
         "Programme 2027 programme officiel de Raphaël Glucksmann, publié par livrets depuis le 9 novembre 2026, avec le lien vers la page du livret",
@@ -118,10 +114,10 @@
         "Acte I chantier du projet de Place Publique (juin 2025), avec ses mesures phares",
         "Salaires, fiscalité et retraites",
         "Quel candidat pour les salaires et les retraites en 2027 ?",
-        "Raphaël Glucksmann veut que le travail paie à nouveau : SMIC à 1 700 euros net et CSG progressive ( 22 octobre 2026 ), hausse des salaires nets financée par une taxe sur les méga-héritages ( 25 août 2026 ), conférences salariales dans les métiers utiles (Acte I, chantier 16). Il abrogera la réforme des retraites de 2023 pour revenir à 62 ans, sans capitalisation, avec des départs anticipés selon la pénibilité ( 4 octobre 2026 ) ; pour financer l'ensemble, l'Acte I prévoit la suppression des niches inefficaces, un effort ciblé sur les très hauts patrimoines et une trajectoire crédible de désendettement (chantier-cadre). (dernière prise de position recensée le 22 octobre 2026)",
+        "Raphaël Glucksmann veut que le travail paie à nouveau : SMIC à 1 700 euros net et CSG progressive ( 22 octobre 2026 ), hausse immédiate de 100 euros du SMIC demandée avec les syndicats ( 14 novembre 2026 ), baisse de la CSG chiffrée à 100 euros de plus sur une fiche de paie à 2 000 euros par mois ( 8 novembre 2026 ), hausse des salaires nets financée par une taxe sur les méga-héritages, au-dessus de 2 millions d'euros ( 25 août 2026 , 8 novembre 2026 ), conférences salariales dans les métiers utiles (Acte I, chantier 16). Face aux écarts de rémunération, il retient le levier fiscal : taxation des superprofits à l'échelle européenne et des multinationales qui échappent à l'impôt ( 19 novembre 2026 ). Il abrogera la réforme des retraites de 2023 pour revenir à 62 ans, sans capitalisation, avec des départs anticipés selon la pénibilité ( 4 octobre 2026 ) ; pour financer l'ensemble, l'Acte I prévoit la suppression des niches inefficaces, un effort ciblé sur les très hauts patrimoines et une trajectoire crédible de désendettement (chantier-cadre). (dernière prise de position recensée le 19 novembre 2026)",
         "Sortir d'une société de rentiers et d'héritiers : faire que le travail paie à nouveau plus que le capital, financer la protection sociale autrement que par les seules cotisations sur les salaires, et réformer les retraites à partir des inégalités d'espérance de vie.",
-        "Mesure par mesure : Raphaël Glucksmann veut-il taxer les riches ? · Raphaël Glucksmann veut-il rétablir l'ISF ? · Raphaël Glucksmann veut-il alléger les droits de succession ? · Raphaël Glucksmann veut-il baisser les impôts ? · Raphaël Glucksmann veut-il supprimer des niches fiscales ? · Raphaël Glucksmann veut-il réduire la dette publique ? · Raphaël Glucksmann veut-il baisser la TVA ? · Raphaël Glucksmann veut-il augmenter le SMIC ? · Raphaël Glucksmann veut-il la retraite à 60 ans ? · Raphaël Glucksmann a-t-il chiffré son programme ?",
-        "Engagements 22",
+        "Mesure par mesure : Raphaël Glucksmann veut-il rééquilibrer l'impôt entre le travail et le capital ? · Raphaël Glucksmann veut-il taxer les superprofits des multinationales ? · Raphaël Glucksmann veut-il taxer les riches ? · Raphaël Glucksmann veut-il rétablir l'ISF ? · Raphaël Glucksmann veut-il alléger les droits de succession ? · Raphaël Glucksmann veut-il baisser les impôts ? · Raphaël Glucksmann veut-il supprimer des niches fiscales ? · Raphaël Glucksmann veut-il réduire la dette publique ? · Raphaël Glucksmann veut-il baisser la TVA ? · Raphaël Glucksmann veut-il augmenter le SMIC ? · Raphaël Glucksmann veut-il la retraite à 60 ans ? · Raphaël Glucksmann a-t-il chiffré son programme ?",
+        "Engagements 23",
         "Programme 2027 Instaurer une contribution exceptionnelle pour l'investissement climatique, levée une seule année sur les plus hauts patrimoines, qui rapporterait 50 milliards d'euros versés à un fonds dédié à la transition Livret « Révolution écologique », première partie (9 novembre 2026), page 9 Texte complet, page 9 du PDF",
         "Programme 2027 Supprimer dès les 100 premiers jours les exonérations fiscales sur le carburant des vols intérieurs, augmenter la taxe sur les billets d'avion et cibler les jets privés et les yachts Livret « Révolution écologique », première partie (9 novembre 2026), page 9 Texte complet, page 9 du PDF",
         "Programme 2027 Doubler le plafond du livret A et le fusionner avec le LDDS dans un Livret de souveraineté écologique et sociale rémunéré à 2,5 %, pour prêter aux collectivités à taux bas Livret « Révolution écologique », première partie (9 novembre 2026), page 10 Texte complet, page 10 du PDF",
@@ -133,6 +129,7 @@
         "Campagne Baisser la CSG sur les salaires pour gagner 100 euros sur la fiche de paie à 2000 euros par mois et 86 euros au SMIC BFM TV - Grand Oral 2027 - Interview par Marc Fauvelle et Marie Chantrait, 8 novembre 2026 - Voir l'intervention",
         "Campagne Baisser la CSG sur les salaires et la rendre progressive, en la finançant par la taxation des plus hauts patrimoines et des plus grands héritages RMC BFM TV - Face à Face - Interview par Apolline de Malherbe, 2 novembre 2026 - Voir l'intervention",
         "Campagne Porter le SMIC à 1 700 euros net par mois, réunir une conférence salariale et augmenter le pouvoir d'achat par une CSG progressive Raphaël Glucksmann - Plan de sortie de crise présenté à Matignon (22 octobre 2026), publié sur Instagram, copie archivée, 22 octobre 2026 - Voir la position",
+        "Campagne Augmenter directement le salaire net sur la fiche de paie des travailleurs France Inter - La Grande Matinale - Interview par Florence Paracuellos et Benjamin Duhamel, 12 octobre 2026 - Voir l'intervention",
         "Campagne Abroger la réforme des retraites de 2023, sans capitalisation, avec un âge légal à 62 ans et des départs anticipés selon la pénibilité BFMTV - Débat de la primaire Choisir 2027 (4 octobre 2026), 4 octobre 2026 - Voir la position",
         "Campagne Augmenter les salaires nets, environ 15 milliards d'euros, en taxant davantage les méga-héritages, le 1 % des plus gros franceinfo - Le vrai ou faux « Augmenter les salaires en taxant les plus gros héritages, la proposition de Raphaël Glucksmann est-elle réaliste ? » (25 août 2026), 25 août 2026 - Voir la position",
         "Livre Rééquilibrer la taxation entre le travail, le capital, la retraite et l'héritage Nous avons encore envie (Allary, mai 2026), chapitre « La République des travailleurs »",
@@ -176,7 +173,7 @@
         "Un ISF européen pour taxer les grandes fortunes Fiscalité 2024 place-publique.eu Voir la source",
         "Conférence européenne des salaires contre les écarts excessifs Travail 2024 place-publique.eu Voir la source",
         "Garantie locale de l'emploi : territoire zéro chômeur de longue durée Travail 2024 place-publique.eu Voir la source",
-        "Interventions vidéo Devenir membre pour voir les extraits Membre 18",
+        "Interventions vidéo Devenir membre pour voir les extraits Membre 19",
         "Rémunération des patrons du CAC 40 : Raphaël Glucksmann prône le levier fiscal et une taxation européenne des superprofits Fiscalité 19 novembre 2026 France Info TV - La matinale - Interview par Agathe Lambret et Simon Le Baron (source)",
         "Raphaël Glucksmann propose une taxation des plus hauts patrimoines pour financer un pass mobilité à 1 euro par jour pour les moins de 25 ans Écologie 16 novembre 2026 LCI TF1 - Grand débat aux Restos du Cœur - Animé par Amélie Carrouër et Gilles Bouleau (source)",
         "Raphaël Glucksmann oppose à M. Retailleau la progressivité de l'impôt pour les patrimoines de plus de 100 millions d'euros Fiscalité 16 novembre 2026 LCI TF1 - Grand débat aux Restos du Cœur - Animé par Amélie Carrouër et Gilles Bouleau (source)",
@@ -185,6 +182,7 @@
         "Raphaël Glucksmann veut taxer les méga héritages au-dessus de 2 millions d'euros Fiscalité 8 novembre 2026 BFM TV - Grand Oral 2027 - Interview par Marc Fauvelle et Marie Chantrait (source)",
         "SMIC : Raphaël Glucksmann soutient 100 euros de plus et propose une baisse de la CSG Travail 8 novembre 2026 BFM TV - Grand Oral 2027 - Interview par Marc Fauvelle et Marie Chantrait (source)",
         "Raphaël Glucksmann propose de baisser la CSG sur les salaires en taxant les plus grands héritages Fiscalité 2 novembre 2026 RMC BFM TV - Face à Face - Interview par Apolline de Malherbe (source)",
+        "Raphaël Glucksmann : la gauche social-démocrate « a d'abord perdu les travailleurs » Gauche 12 octobre 2026 France Inter - La Grande Matinale - Interview par Florence Paracuellos et Benjamin Duhamel (source)",
         "Retraites : abroger la réforme de 2023 et bâtir la justice par la pénibilité Social 4 octobre 2026 BFM TV - Débat Primaire de la gauche Choisir 2027 - Interview par Apolline de Malherbe et Maxime Switek (source)",
         "Retraites : Raphaël Glucksmann plaide pour la prise en compte de la pénibilité Social 30 septembre 2026 RMC BFM TV - Face à Face - Interview par Apolline de Malherbe (source)",
         "Raphaël Glucksmann pour une taxe européenne sur les superprofits des multinationales fossiles Fiscalité 23 septembre 2026 LCI - Débat Primaire de la gauche Choisir 2027 - Interview par David Pujadas face aux français (source)",
@@ -197,9 +195,9 @@
         "Retraites : abroger pour réformer sur la base de la justice sociale Social 23 juin 2025 France TV - C'est à vous - Interview par Anne-Élisabeth Lemoine et Patrick Cohen (source)",
         "Réindustrialisation et souveraineté économique",
         "Quel candidat pour la réindustrialisation et la souveraineté économique en 2027 ?",
-        "Raphaël Glucksmann veut faire de la révolution écologique une révolution industrielle et produire en Europe ce qui est stratégique : marchés publics réservés aux productions européennes ( 23 septembre 2026 ), « état d'urgence industrielle » face à la Chine ( 13 juin 2026 , 6 octobre 2026 ), fin des trois dépendances énergétique, industrielle et numérique ( 13 juin 2026 ). L'Acte I propose un « Buy European Act », des fonds régionaux pour entrer au capital d'entreprises clés, une industrie de la sobriété et de la réparation et un label pour orienter l'épargne des Français vers l'Europe (chantiers 4 et 5). (dernière prise de position recensée le 6 octobre 2026)",
+        "Raphaël Glucksmann veut faire de la révolution écologique une révolution industrielle et produire en Europe ce qui est stratégique : marchés publics européens réservés aux producteurs européens par un « Buy European Act », « dans les premiers jours du mandat » ( 19 novembre 2026 , 23 septembre 2026 ), « état d'urgence industrielle » face à la Chine ( 13 juin 2026 , 6 octobre 2026 ), fin des trois dépendances énergétique, industrielle et numérique ( 13 juin 2026 ). L'Acte I propose des fonds régionaux pour entrer au capital d'entreprises clés, une industrie de la sobriété et de la réparation et un label pour orienter l'épargne des Français vers l'Europe (chantiers 4 et 5). (dernière prise de position recensée le 19 novembre 2026)",
         "La France est le pays le plus désindustrialisé du G7. Réindustrialiser par la transition écologique, produire en Europe ce qui est stratégique et mobiliser l'épargne des Français plutôt que de la laisser financer les entreprises américaines.",
-        "Mesure par mesure : Raphaël Glucksmann veut-il protéger l'industrie européenne face à la Chine ? · Raphaël Glucksmann est-il protectionniste ? · Raphaël Glucksmann veut-il réduire la dette publique ? · Que propose Raphaël Glucksmann pour les entreprises ?",
+        "Mesure par mesure : Raphaël Glucksmann défend-il la souveraineté de la France ? · Raphaël Glucksmann veut-il protéger l'industrie européenne face à la Chine ? · Raphaël Glucksmann est-il protectionniste ? · Raphaël Glucksmann veut-il réduire la dette publique ? · Raphaël Glucksmann veut-il réindustrialiser la France ? · Que propose Raphaël Glucksmann pour les entreprises ?",
         "Engagements 12",
         "Programme 2027 Soutenir la production nationale de batteries et négocier avec les constructeurs un plan industriel adossé à la commande publique pour les pompes à chaleur, la mobilité électrique et la décarbonation de l'industrie Livret « Révolution écologique », première partie (9 novembre 2026), page 16 Texte complet, page 16 du PDF",
         "Programme 2027 Maîtriser l'installation des centres de données : impact environnemental, partage local de la valeur et récupération obligatoire de la chaleur fatale dans les réseaux locaux Livret « Révolution écologique », première partie (9 novembre 2026), page 16 Texte complet, page 16 du PDF",
@@ -233,9 +231,9 @@
         "Appel à un état d'urgence industrielle face à la concurrence chinoise Économie 13 juin 2026 BFM TV - Direct du Meeting du 13 juin 2026 - Discours de Raphaël Glucksmann (source)",
         "Énergie, climat et transports",
         "Quel candidat pour l'énergie, le climat et les transports en 2027 ?",
-        "Raphaël Glucksmann promet les « cent jours de la révolution écologique » dès son élection ( 25 août 2026 ), un leasing social d'un million de voitures électriques à 100 euros par mois ( 2 octobre 2026 ) et un « bouclier climat » d'adaptation au réchauffement ( 12 juillet 2026 ), avec un mix qui refuse d'opposer nucléaire et renouvelables ( 22 juin 2026 ). Il annonce 200 milliards d'euros d'investissements publics sur le quinquennat pour sortir des énergies fossiles ( 9 novembre 2026 ), financés notamment par une contribution exceptionnelle de 5 % sur les patrimoines de plus de 100 millions d'euros ( 9 novembre 2026 ), et veut inscrire la « République écologique » à l'article 1er de la Constitution ( 9 novembre 2026 ). L'Acte I veut faire baisser les prix de l'électricité en les fondant sur le coût de production plutôt que sur le marché, interdire le gaz russe (chantier 6), et relier les territoires par un Plan Rail et un service public de transport rural (chantier 12). (dernière prise de position recensée le 9 novembre 2026)",
+        "Raphaël Glucksmann promet les « cent jours de la révolution écologique » dès son élection ( 25 août 2026 ), un leasing social d'un million de voitures électriques à 100 euros par mois ( 2 octobre 2026 ), un pass mobilité à 1 euro par jour pour les moins de 25 ans ( 16 novembre 2026 ) et un « bouclier climat » d'adaptation au réchauffement ( 12 juillet 2026 ), avec un mix qui refuse d'opposer nucléaire et renouvelables ( 22 juin 2026 ). Il annonce 200 milliards d'euros d'investissements publics sur le quinquennat pour sortir des énergies fossiles ( 9 novembre 2026 ), financés notamment par une contribution exceptionnelle de 5 % sur les patrimoines de plus de 100 millions d'euros ( 9 novembre 2026 ), et veut inscrire la « République écologique » à l'article 1er de la Constitution ( 9 novembre 2026 ). L'Acte I veut faire baisser les prix de l'électricité en les fondant sur le coût de production plutôt que sur le marché, interdire le gaz russe (chantier 6), et relier les territoires par un Plan Rail et un service public de transport rural (chantier 12). (dernière prise de position recensée le 16 novembre 2026)",
         "Une révolution écologique qui est d'abord une politique d'indépendance et de pouvoir d'achat : électrification massive, nucléaire et renouvelables sans dogme, fin des dépendances fossiles, adaptation au réchauffement.",
-        "Mesure par mesure : Raphaël Glucksmann veut-il baisser la TVA ? · Raphaël Glucksmann défend-il le nucléaire ? · Raphaël Glucksmann veut-il sortir du nucléaire ? · Raphaël Glucksmann veut-il développer l'éolien et le solaire ? · Raphaël Glucksmann veut-il faire baisser le prix de l'électricité ? · Que propose Raphaël Glucksmann sur le prix du carburant ? · Que propose Raphaël Glucksmann pour les transports publics ? · Raphaël Glucksmann a-t-il chiffré son programme ?",
+        "Mesure par mesure : Raphaël Glucksmann défend-il la souveraineté de la France ? · Raphaël Glucksmann veut-il baisser la TVA ? · Raphaël Glucksmann défend-il le nucléaire ? · Raphaël Glucksmann veut-il sortir du nucléaire ? · Raphaël Glucksmann veut-il développer l'éolien et le solaire ? · Raphaël Glucksmann veut-il faire baisser le prix de l'électricité ? · Que propose Raphaël Glucksmann sur le prix du carburant ? · Que propose Raphaël Glucksmann pour les transports publics ? · Raphaël Glucksmann a-t-il chiffré son programme ?",
         "Engagements 20",
         "Programme 2027 Investir 200 milliards d'euros d'argent public sur le quinquennat pour sortir des énergies fossiles, avec la neutralité carbone en 2050 et la stabilisation de la dette à l'horizon 2032 Livret « Révolution écologique », première partie (9 novembre 2026), page 8 Texte complet, page 8 du PDF",
         "Programme 2027 Verser dès l'élection un chèque énergie de 500 euros à six millions de familles et de 200 euros à dix millions de familles des classes moyennes Livret « Révolution écologique », première partie (9 novembre 2026), page 12 Texte complet, page 12 du PDF",
@@ -295,10 +293,11 @@
         "Nucléaire : ouverture conditionnée à la rationalité économique et à l'objectif de décarbonation Écologie 6 juillet 2025 BFM TV - C'est pas tous les jours dimanche - Interview par Benjamin Duhamel (source)",
         "Agriculture, alimentation et eau",
         "Quel candidat pour les agriculteurs, l'alimentation, l'eau et la condition animale en 2027 ?",
-        "Raphaël Glucksmann annonce un grand plan d'adaptation pour l'agriculture ( 5 septembre 2026 ), la rémunération des services écologiques rendus par les agriculteurs ( 4 septembre 2026 ) et la transparence sur la répartition des prix alimentaires ( 4 septembre 2026 ). L'Acte I prévoit des prix planchers rémunérateurs, une PAC qui soutient l'emploi plutôt que l'hectare, des mesures miroirs et le refus du Mercosur (chantier 14), des « Parlements de l'eau » et le refus des méga-bassines (chantier 15), ainsi qu'un chantier sur la condition animale : fin par étapes de l'élevage en cage, interdiction de l'élevage pour la fourrure, moratoire sur la chasse des espèces menacées (chantier 13). (dernière prise de position recensée le 5 septembre 2026)",
+        "Raphaël Glucksmann annonce un grand plan d'adaptation pour l'agriculture ( 5 septembre 2026 ), la rémunération des services écologiques rendus par les agriculteurs ( 4 septembre 2026 ) et la transparence sur la répartition des prix alimentaires ( 4 septembre 2026 ) et sur les marges, avec un soutien aux organisations professionnelles pour fixer les prix ( 29 novembre 2026 ). L'Acte I prévoit des prix planchers rémunérateurs, une PAC qui soutient l'emploi plutôt que l'hectare, des mesures miroirs et le refus du Mercosur (chantier 14), des « Parlements de l'eau » et le refus des méga-bassines (chantier 15), ainsi qu'un chantier sur la condition animale : fin par étapes de l'élevage en cage, interdiction de l'élevage pour la fourrure, moratoire sur la chasse des espèces menacées (chantier 13). (dernière prise de position recensée le 29 novembre 2026)",
         "Garantir un revenu digne aux agriculteurs, reprendre le contrôle de l'alimentation face aux importations, protéger l'eau et les forêts comme biens communs.",
         "Mesure par mesure : Raphaël Glucksmann est-il protectionniste ?",
-        "Engagements 7",
+        "Engagements 8",
+        "Campagne Faire la transparence sur les marges et soutenir les organisations professionnelles pour fixer les prix TF1 - 20H Route Nationale - Interview par Anne-Claire Coudray, 29 novembre 2026 - Voir l'intervention",
         "Campagne Un grand plan d'adaptation pour l'agriculture, la révolution écologique étant présentée comme une chance pour les agriculteurs Article ICI (France 3 / France Bleu), 5 septembre 2026, 5 septembre 2026 - Voir la position",
         "Campagne Rémunérer les agriculteurs pour les services écologiques qu'ils rendent RMC BFM TV - Face à Face - Interview par Apolline de Malherbe, 4 septembre 2026 - Voir l'intervention",
         "Campagne Rendre transparente la répartition des prix alimentaires entre producteurs, industriels et distributeurs RMC BFM TV - Face à Face - Interview par Apolline de Malherbe, 4 septembre 2026 - Voir l'intervention",
@@ -322,7 +321,8 @@
         "La PAC doit rémunérer à l'emploi et à l'utilité écologique Écologie 15 mars 2024 reporterre.net Voir la source",
         "Autorité européenne de contrôle des prix alimentaires Social 2024 place-publique.eu Voir la source",
         "Refonder la PAC pour rémunérer l'emploi agricole Agriculture 2024 place-publique.eu Voir la source",
-        "Interventions vidéo Devenir membre pour voir les extraits Membre 3",
+        "Interventions vidéo Devenir membre pour voir les extraits Membre 4",
+        "Prix du lait : Raphaël Glucksmann demande la transparence sur les marges et un soutien aux organisations professionnelles Agriculture 29 novembre 2026 TF1 - 20H Route Nationale - Interview par Anne-Claire Coudray (source)",
         "Glucksmann propose de rémunérer les agriculteurs pour les services écologiques Agriculture 4 septembre 2026 RMC BFM TV - Face à Face - Interview par Apolline de Malherbe (source)",
         "Glucksmann veut rendre transparente la répartition des prix alimentaires Agriculture 4 septembre 2026 RMC BFM TV - Face à Face - Interview par Apolline de Malherbe (source)",
         "Visite de la ferme Fourcade à Bruges : sécheresse, transition écologique et refonte de la PAC Agriculture 14 juillet 2026 Place Publique - Déplacement à Bruges (Gironde) - Dialogue avec Jean-Denis Dubois",
@@ -397,7 +397,7 @@
         "Refonder les structures intégratrices au-delà de l'école pour enrayer la violence Éducation 12 juin 2025 France TV - Les 4 Vérités - Interview par Julien Arnaud (source)",
         "Santé, protection sociale et solidarités",
         "Quel candidat pour la santé, le grand âge et le handicap en 2027 ?",
-        "Raphaël Glucksmann veut renouer avec l'esprit de 1945 : soigner partout grâce à des projets territoriaux de santé, des maisons de santé et des permanences mobiles en zones rurales, en finir avec la tarification à l'acte à l'hôpital (Acte I, chantier 23) et faire de la santé mentale des jeunes une priorité nationale (chantier 24). Pour le grand âge, il propose un statut et une indemnité pour les proches aidants et des EHPAD recentrés sur les personnes très dépendantes (chantier 26) ; pour le handicap, un référent social unique et l'accessibilité universelle des transports et des logements neufs (chantier 28). Il a aussi proposé un statut des familles monoparentales ( 6 octobre 2026 ) et un dépistage de santé gratuit à 16 et 20 ans ( 22 octobre 2026 ). (dernière prise de position recensée le 22 octobre 2026)",
+        "Raphaël Glucksmann veut renouer avec l'esprit de 1945 : soigner partout grâce à des projets territoriaux de santé, des maisons de santé et des permanences mobiles en zones rurales, en finir avec la tarification à l'acte à l'hôpital (Acte I, chantier 23) et faire de la santé mentale des jeunes une priorité nationale (chantier 24). Pour le grand âge, il propose un statut et une indemnité pour les proches aidants et des EHPAD recentrés sur les personnes très dépendantes (chantier 26) ; pour le handicap, un référent social unique et l'accessibilité universelle des transports et des logements neufs (chantier 28). Il a aussi proposé un statut des familles monoparentales ( 6 octobre 2026 , 16 novembre 2026 ) et un dépistage de santé gratuit à 16 et 20 ans ( 22 octobre 2026 ). Pour les associations, il propose un cadre pluriannuel de cinq ans qui garantit le niveau de leurs subventions ( 16 novembre 2026 ). (dernière prise de position recensée le 16 novembre 2026)",
         "Renouer avec l'esprit de 1945 : soigner partout, financer la prévention hors de la logique budgétaire annuelle, simplifier la protection sociale et prendre soin des plus fragiles, du grand âge à l'enfance.",
         "Mesure par mesure : Que propose Raphaël Glucksmann pour l'hôpital public ? · Raphaël Glucksmann veut-il obliger les médecins à s'installer dans les déserts médicaux ?",
         "Engagements 10",
@@ -474,7 +474,7 @@
         "Quel candidat pour l'immigration et l'intégration en 2027 ?",
         "Raphaël Glucksmann refuse l'immigration zéro comme l'absence de régulation et veut une convention citoyenne pour trancher ( 28 mai 2026 ) ; il propose de régulariser les 300 000 travailleurs sans-papiers ( 29 octobre 2026 ). L'Acte I prévoit une force européenne de sauvetage en mer, des voies légales d'immigration de travail, l'abrogation de la loi de 2024, des guichets uniques pour les primo-arrivants et l'application effective des obligations de quitter le territoire (chantier 41). (dernière prise de position recensée le 29 octobre 2026)",
         "Ni immigration zéro ni absence de régulation : une politique humaine et efficace, décidée après une convention citoyenne, avec des voies légales, une intégration par le travail et la langue et l'application effective du droit.",
-        "Mesure par mesure : Raphaël Glucksmann veut-il accueillir plus de réfugiés ? · Que propose Raphaël Glucksmann sur les frontières et l'immigration ? · Raphaël Glucksmann veut-il des quotas d'immigration ? · Raphaël Glucksmann veut-il renégocier les accords européens sur l'immigration ?",
+        "Mesure par mesure : Raphaël Glucksmann veut-il une immigration régulée ? · Raphaël Glucksmann veut-il accueillir plus de réfugiés ? · Que propose Raphaël Glucksmann sur les frontières et l'immigration ? · Raphaël Glucksmann veut-il des quotas d'immigration ? · Raphaël Glucksmann veut-il renégocier les accords européens sur l'immigration ?",
         "Engagements 4",
         "Campagne Régulariser les 300 000 travailleurs sans-papiers, via la loi déposée par les députés socialistes à l'Assemblée Nationale Place Publique - Réseaux sociaux - Proposition d'une nouvelle mesure, 29 octobre 2026 - Voir l'intervention",
         "Campagne Régulariser les travailleurs sans-papiers pour mettre fin à la clandestinité qu'entretient l'hypocrisie actuelle BFMTV - Débat de la primaire Choisir 2027 (4 octobre 2026), 4 octobre 2026 - Voir la position",
@@ -500,9 +500,9 @@
         "Pour des filières légales d'immigration et une politique migratoire européenne assumée Immigration 2 avril 2024 France 2 - L'événement - Interview par Caroline Roux (source)",
         "Démocratie, institutions et services publics",
         "Quel candidat pour les institutions, les services publics et la fonction publique en 2027 ?",
-        "Candidat au nom de la défense de la démocratie ( 25 août 2026 ), Raphaël Glucksmann veut un président qui préside et un Parlement qui légifère : proportionnelle et vote de confiance pour investir le Premier ministre ( 23 juin 2025 ), motion de censure constructive pour en finir avec le 49.3, droit d'initiative citoyenne et vote à 16 ans (Acte I, chantiers 20 et 21). Pour les services publics, l'Acte I prévoit de revaloriser les salaires des agents et l'attractivité de la fonction publique, de garantir l'accès aux services essentiels à proximité et de mettre fin à la dépendance aux cabinets de conseil (chantier 22) ; son livre défend un « État efficace » comme condition de toute transformation sociale. (dernière prise de position recensée le 25 août 2026)",
+        "Candidat au nom de la défense de la démocratie ( 25 août 2026 ), Raphaël Glucksmann veut un président qui préside et un Parlement qui légifère : proportionnelle et vote de confiance pour investir le Premier Ministre ( 23 juin 2025 ), motion de censure constructive pour en finir avec le 49.3, droit d'initiative citoyenne et vote à 16 ans (Acte I, chantiers 20 et 21). Pour les services publics, l'Acte I prévoit de revaloriser les salaires des agents et l'attractivité de la fonction publique, de garantir l'accès aux services essentiels à proximité et de mettre fin à la dépendance aux cabinets de conseil (chantier 22) ; son livre défend un « État efficace » comme condition de toute transformation sociale. (dernière prise de position recensée le 25 août 2026)",
         "Mettre fin à la concentration présidentielle du pouvoir, faire vivre la démocratie entre deux élections par l'initiative citoyenne et les conventions, protéger le pluralisme des médias et redonner à l'État les moyens d'agir.",
-        "Mesure par mesure : Raphaël Glucksmann veut-il la proportionnelle ? · Raphaël Glucksmann veut-il le référendum d'initiative citoyenne ? · Raphaël Glucksmann veut-il une sixième République ? · Raphaël Glucksmann veut-il le droit de vote à 16 ans ?",
+        "Mesure par mesure : Raphaël Glucksmann veut-il une immigration régulée ? · Raphaël Glucksmann veut-il la proportionnelle ? · Raphaël Glucksmann veut-il le référendum d'initiative citoyenne ? · Raphaël Glucksmann veut-il une sixième République ? · Raphaël Glucksmann veut-il le droit de vote à 16 ans ?",
         "Engagements 12",
         "Programme 2027 Déclarer l'état d'urgence écologique et inscrire à l'article 1 de la Constitution que la République est aussi écologique Livret « Révolution écologique », première partie (9 novembre 2026), page 8 Texte complet, page 8 du PDF",
         "Programme 2027 Adopter une loi de programmation écologique, sur le modèle de la loi de programmation militaire, qui s'impose chaque année aux lois de finances Livret « Révolution écologique », première partie (9 novembre 2026), page 19 Texte complet, page 19 du PDF",
@@ -536,7 +536,8 @@
         "Lutter contre la mainmise de Bolloré sur le monde des idées Médias 17 avril 2026 place-publique.eu Voir la source",
         "Réformer les institutions : proportionnelle et vote de confiance Démocratie 23 juin 2025 publicsenat.fr Voir la source",
         "Urgence démocratique : un nouvel âge pour la participation citoyenne Démocratie 2024 place-publique.eu Voir la source",
-        "Interventions vidéo Devenir membre pour voir les extraits Membre 11",
+        "Interventions vidéo Devenir membre pour voir les extraits Membre 12",
+        "Au Salon des Maires, Raphaël Glucksmann plaide pour un nouveau contrat entre les maires et l'État Démocratie 25 novembre 2026 BFM TV - Direct - Déplacement au Salon de maires",
         "Raphaël Glucksmann refuse de « tronçonner » le modèle social face à la droite ultralibérale Social 22 novembre 2026 Franceinfo TV - Le grand enjeu du dimanche - Interview par Myriam Encaoua avec Céline Rousseaux et Yaël Goosz (source)",
         "Au Sommet de la construction FFB, Raphaël Glucksmann propose une loi de programmation pluriannuelle du logement Logement 19 novembre 2026 BFM2 - Grand oral des candidats au Sommet de la construction FFB - Animé par la Fédération Française du Bâtiment (source)",
         "Raphaël Glucksmann dénonce une « bureaucratie délirante » face aux usagers des services publics Démocratie 12 novembre 2026 France Info TV - Nos services publics - Interview par Myriam Encaoua et Jean-Rémi Baudot (source)",
@@ -550,9 +551,9 @@
         "Défense de la séparation des pouvoirs face aux attaques contre la justice et les institutions Démocratie 1er octobre 2025 France Inter - La Matinale - Interview par Benjamin Duhamel et Nicolas Demorand (source)",
         "Numérique et intelligence artificielle",
         "Quel candidat pour l'intelligence artificielle et les plateformes numériques en 2027 ?",
-        "Raphaël Glucksmann veut reprendre le contrôle sur les grandes plateformes : sanctions jusqu'à 6 % du chiffre d'affaires contre celles qui laissent circuler les appels à la destruction ( 22 octobre 2026 ), ultimatum à TikTok, à bannir s'il ne respecte pas les lois françaises ( 31 mai 2026 ), interdiction des réseaux sociaux aux moins de 15 ans (Acte I, chantier 8), « un premier pas » selon son livre. L'Acte I propose une Agence industrielle du numérique et de l'IA financée notamment par une hausse de la taxe GAFAM, un plan « IA 2030 », une autorité de protection des mineurs en ligne et la sortie de la dépendance aux GAFAM en cinq ans (chantiers 7 et 8). (dernière prise de position recensée le 22 octobre 2026)",
+        "Raphaël Glucksmann veut reprendre le contrôle sur les grandes plateformes : sanctions jusqu'à 6 % du chiffre d'affaires contre celles qui laissent circuler les appels à la destruction ( 22 octobre 2026 ), interdiction de la publicité microciblée, réseau social européen et fermeture des plateformes qui ne respectent pas les règles ( 12 novembre 2026 ), interdiction des réseaux sociaux aux moins de 15 ans (Acte I, chantier 8), « un premier pas » selon son livre. L'Acte I propose une Agence industrielle du numérique et de l'IA financée notamment par une hausse de la taxe GAFAM, un plan « IA 2030 », une autorité de protection des mineurs en ligne et la sortie de la dépendance aux GAFAM en cinq ans (chantiers 7 et 8). (dernière prise de position recensée le 12 novembre 2026)",
         "Sortir du statut de colonie numérique : reprendre le contrôle sur les plateformes, protéger les mineurs des algorithmes, bâtir une intelligence artificielle souveraine et sûre à l'échelle française puis européenne.",
-        "Mesure par mesure : Raphaël Glucksmann veut-il limiter le temps d'écran des enfants ? · Que propose Raphaël Glucksmann sur l'intelligence artificielle ?",
+        "Mesure par mesure : Raphaël Glucksmann défend-il la souveraineté de la France ? · Raphaël Glucksmann veut-il réguler les grandes plateformes numériques ? · Raphaël Glucksmann veut-il limiter le temps d'écran des enfants ? · Que propose Raphaël Glucksmann sur l'intelligence artificielle ?",
         "Engagements 5",
         "Campagne Sanctionner jusqu'à 6 % de leur chiffre d'affaires les plateformes qui ne retirent pas en temps réel les contenus appelant à la destruction Raphaël Glucksmann - Plan de sortie de crise présenté à Matignon (22 octobre 2026), publié sur Instagram, copie archivée, 22 octobre 2026 - Voir la position",
         "Livre Placer l'intelligence artificielle au cœur du contrat patriotique : définir un cadre, investir, former, orienter et démocratiser l'usage, puis proposer un contrat européen Nous avons encore envie (Allary, mai 2026), chapitre « Le pétrole du xxie siècle »",
@@ -582,7 +583,7 @@
         "Quel candidat pour la défense et l'armée en 2027 ?",
         "Raphaël Glucksmann se prépare à une guerre possible sur le sol européen avant 2029 ( 25 novembre 2025 ) : défense européenne autonome ( 1er octobre 2026 ), préférence européenne dans l'armement obtenue avec le programme EDIP ( 25 novembre 2025 ), fonds de 500 milliards d'euros par emprunt commun ( 19 février 2025 ), service national universel ( 24 novembre 2025 ). L'Acte I ajoute une production industrielle accélérée pour la haute intensité, des programmes de drones, un plan « cyber sentinelle » et une réserve opérationnelle massive (chantier 1), et propose d'étendre la dissuasion nucléaire française aux partenaires européens en gardant la décision d'emploi (chantier 2). (dernière prise de position recensée le 1er octobre 2026)",
         "Se préparer à une guerre possible sur le sol européen avant 2029 : loi de programmation adaptée à la haute intensité, industrie de défense mobilisée, réserve massive sur le modèle finlandais.",
-        "Mesure par mesure : Raphaël Glucksmann soutient-il l'Ukraine ? · Raphaël Glucksmann veut-il une armée européenne ? · Raphaël Glucksmann veut-il augmenter le budget de la défense ? · Raphaël Glucksmann veut-il sortir de l'OTAN ? · Raphaël Glucksmann veut-il un service national obligatoire ? · Raphaël Glucksmann veut-il résister à Vladimir Poutine ? · Raphaël Glucksmann veut-il tenir tête à Donald Trump ? · Raphaël Glucksmann est-il atlantiste ? · Raphaël Glucksmann a-t-il l'expérience des dossiers internationaux ?",
+        "Mesure par mesure : Raphaël Glucksmann veut-il renforcer la défense de la France ? · Raphaël Glucksmann défend-il la souveraineté de la France ? · Raphaël Glucksmann soutient-il l'Ukraine ? · Raphaël Glucksmann veut-il une armée européenne ? · Raphaël Glucksmann veut-il augmenter le budget de la défense ? · Raphaël Glucksmann veut-il sortir de l'OTAN ? · Raphaël Glucksmann veut-il un service national obligatoire ? · Raphaël Glucksmann veut-il résister à Vladimir Poutine ? · Raphaël Glucksmann veut-il tenir tête à Donald Trump ? · Raphaël Glucksmann est-il atlantiste ? · Raphaël Glucksmann a-t-il l'expérience des dossiers internationaux ?",
         "Engagements 6",
         "Campagne Saisir avec les partenaires européens les 210 milliards d'avoirs publics russes gelés pour financer l'aide à l'Ukraine France Info TV - La matinale - Interview par Agathe Lambret et Simon Le Baron, 19 novembre 2026 - Voir l'intervention",
         "Campagne Accélérer la construction d'une défense européenne souveraine et autonome, sans compter sur le soutien des États-Unis France Télévisions - Débat de la primaire Choisir 2027 (1 octobre 2026), 1er octobre 2026 - Voir la position",
@@ -615,7 +616,7 @@
         "Quel candidat pour l'Europe et la souveraineté en 2027 ?",
         "Pour Raphaël Glucksmann, il n'y a pas de souveraineté française sans puissance européenne : saut fédéral ( 23 juin 2026 ), emprunt commun et fin du droit de veto ( 26 mai 2026 ), pacte de souveraineté dont la défense est le premier pilier ( 28 mai 2026 ), soutien total à l'Ukraine ( 23 septembre 2026 ). L'Acte I prévoit un budget de l'Union massivement augmenté avec des ressources propres, un traité de refondation d'ici 2030 donnant l'initiative législative au Parlement Européen, et un « pacte girondin » clarifiant les compétences entre Europe, État, régions et communes (chantier 3). (dernière prise de position recensée le 23 septembre 2026)",
         "Il n'y a pas de souveraineté française sans puissance européenne : emprunt commun, ressources propres, fin du droit de veto, préférence européenne, soutien total à l'Ukraine, indépendance vis-à-vis des États-Unis de Trump comme de la Chine.",
-        "Mesure par mesure : Raphaël Glucksmann soutient-il l'Ukraine ? · Raphaël Glucksmann veut-il une armée européenne ? · Raphaël Glucksmann veut-il sortir de l'Union européenne ? · Raphaël Glucksmann veut-il résister à Vladimir Poutine ? · Raphaël Glucksmann veut-il tenir tête à Donald Trump ? · Raphaël Glucksmann veut-il protéger l'industrie européenne face à la Chine ? · Raphaël Glucksmann est-il atlantiste ? · Raphaël Glucksmann veut-il plus d'Europe ? · Raphaël Glucksmann est-il protectionniste ? · Raphaël Glucksmann a-t-il l'expérience des dossiers internationaux ? · Raphaël Glucksmann veut-il renégocier les accords européens sur l'immigration ?",
+        "Mesure par mesure : Raphaël Glucksmann veut-il renforcer la défense de la France ? · Raphaël Glucksmann défend-il la souveraineté de la France ? · Raphaël Glucksmann soutient-il l'Ukraine ? · Raphaël Glucksmann veut-il une armée européenne ? · Raphaël Glucksmann veut-il sortir de l'Union Européenne ? · Raphaël Glucksmann veut-il résister à Vladimir Poutine ? · Raphaël Glucksmann veut-il tenir tête à Donald Trump ? · Raphaël Glucksmann veut-il protéger l'industrie européenne face à la Chine ? · Raphaël Glucksmann est-il atlantiste ? · Raphaël Glucksmann veut-il plus d'Europe ? · Raphaël Glucksmann est-il protectionniste ? · Raphaël Glucksmann a-t-il l'expérience des dossiers internationaux ? · Raphaël Glucksmann veut-il taxer les superprofits des multinationales ? · Raphaël Glucksmann veut-il renégocier les accords européens sur l'immigration ? · Raphaël Glucksmann veut-il réindustrialiser la France ?",
         "Engagements 13",
         "Programme 2027 Défendre une taxe européenne sur les superprofits pétroliers et gaziers, que la France bloque aujourd'hui Livret « Révolution écologique », première partie (9 novembre 2026), page 9 Texte complet, page 9 du PDF",
         "Programme 2027 Lancer avec les partenaires européens un grand emprunt pour financer la transition écologique et mobiliser sans attendre tous les financements européens disponibles Livret « Révolution écologique », première partie (9 novembre 2026), page 10 Texte complet, page 10 du PDF",
@@ -650,7 +651,7 @@
         "Alerte sur les ingérences russes attendues lors de l'élection de 2027 Géopolitique 13 juin 2026 BFM TV - Direct du Meeting du 13 juin 2026 - Discours de Raphaël Glucksmann (source)",
         "Égalité et lutte contre les discriminations",
         "Quel candidat pour les droits des femmes et contre les discriminations en 2027 ?",
-        "Raphaël Glucksmann exige l'adoption immédiate d'une loi intégrale contre les violences sexistes et sexuelles, le démantèlement du patriarcat étant « la nouvelle frontière de notre République » ( 13 juin 2026 ), et il a proposé un statut des familles monoparentales, dont huit sur dix sont des mères seules ( 6 octobre 2026 ). L'Acte I prévoit un plan d'un milliard d'euros contre les violences inspiré de l'Espagne, l'inscription du consentement dans la définition du viol, un droit opposable à la garde d'enfant (chantier 38), l'alignement des droits de filiation des couples LGBTQIA+ (chantier 39), des récépissés de contrôle d'identité et un Défenseur des droits doté de pouvoirs de sanction (chantier 40). (dernière prise de position recensée le 6 octobre 2026)",
+        "Raphaël Glucksmann exige l'adoption immédiate d'une loi intégrale contre les violences sexistes et sexuelles, le démantèlement du patriarcat étant « la nouvelle frontière de notre République » ( 13 juin 2026 ), et il a proposé un statut des familles monoparentales, dont huit sur dix sont des mères seules ( 6 octobre 2026 ), avec places privilégiées en crèche, horaires de garde aménagés et pensions alimentaires prélevées à la source ( 16 novembre 2026 ). L'Acte I prévoit un plan d'un milliard d'euros contre les violences inspiré de l'Espagne, l'inscription du consentement dans la définition du viol, un droit opposable à la garde d'enfant (chantier 38), l'alignement des droits de filiation des couples LGBTQIA+ (chantier 39), des récépissés de contrôle d'identité et un Défenseur des droits doté de pouvoirs de sanction (chantier 40). (dernière prise de position recensée le 16 novembre 2026)",
         "Une République féministe et antiraciste, parce que l'égalité est une condition de la force collective : violences sexistes et sexuelles, égalité salariale, droits des personnes LGBTQIA+, discriminations.",
         "Engagements 8",
         "Campagne Créer un statut des familles monoparentales avec places privilégiées en crèche, horaires de garde aménagés et pension alimentaire prélevée à la source LCI TF1 - Grand débat aux Restos du Cœur - Animé par Amélie Carrouër et Gilles Bouleau, 16 novembre 2026 - Voir l'intervention",
@@ -684,7 +685,7 @@
         "Appel à l'adoption immédiate de la loi intégrale contre les violences sexistes et sexuelles après la mort de Lyhanna Droits humains 13 juin 2026 BFM TV - Direct du Meeting du 13 juin 2026 - Discours de Raphaël Glucksmann (source)",
         "Logement, territoires et Outre-mer",
         "Quel candidat pour le logement et l'Outre-mer en 2027 ?",
-        "Raphaël Glucksmann veut maintenir les aides au logement et encadrer les loyers pour les jeunes ( 22 octobre 2026 ), et il avait proposé dès 2024 d'obliger chaque État européen à construire ou rénover 5 % de logements sociaux par an ( 2024 ). L'Acte I propose un plan Marshall du logement : fonds national pour le foncier abordable, bail réel solidaire de masse, encadrement des loyers dans les zones tendues, fiscalité dissuasive sur la vacance longue, régulation des meublés touristiques et programme « logement d'abord » contre le sans-abrisme (chantier 31) ; pour les Outre-mer, le démantèlement des monopoles responsables de la vie chère, le plafonnement des prix des biens essentiels et un plan « Eau » (chantier 32). (dernière prise de position recensée le 22 octobre 2026)",
+        "Raphaël Glucksmann veut maintenir les aides au logement et encadrer les loyers pour les jeunes ( 22 octobre 2026 ), et il avait proposé dès 2024 d'obliger chaque État européen à construire ou rénover 5 % de logements sociaux par an ( 2024 ). Il propose une loi de programmation pluriannuelle du logement sur cinq ans, qui fixe les normes, les budgets, les aides et les financements, et s'engage sur la production : « l'objectif de 420 000 sera tenu » ( 19 novembre 2026 ). L'Acte I propose un plan Marshall du logement : fonds national pour le foncier abordable, bail réel solidaire de masse, encadrement des loyers dans les zones tendues, fiscalité dissuasive sur la vacance longue, régulation des meublés touristiques et programme « logement d'abord » contre le sans-abrisme (chantier 31) ; pour les Outre-mer, le démantèlement des monopoles responsables de la vie chère, le plafonnement des prix des biens essentiels et un plan « Eau » (chantier 32). (dernière prise de position recensée le 19 novembre 2026)",
         "Un plan Marshall pour le logement, l'encadrement des loyers là où ils explosent, et l'égalité réelle pour les Outre-mer face à la vie chère.",
         "Mesure par mesure : Raphaël Glucksmann veut-il construire des logements ? · Que propose Raphaël Glucksmann pour les transports publics ? · Que propose Raphaël Glucksmann pour l'Outre-mer ?",
         "Engagements 4",
@@ -757,14 +758,14 @@
         "Suspendre l'accord d'association UE-Israël pour imposer un cessez-le-feu à Gaza Droits humains 28 mai 2024 L'Evénement : Européennes 2024 - Interview par Caroline Roux (source)",
         "Glucksmann répond aux accusations de soutien inconditionnel à Israël Géopolitique 2 mai 2024 Libération - Grand oral des candidats aux européennes à la Sorbonne - Interview par Jonathan Bouchet-Pertersen et Jean Massiet (source)",
         "Questions fréquentes sur le programme de Raphaël Glucksmann",
-        "Raphaël Glucksmann est-il candidat à l'élection présidentielle de 2027 ? Oui. Raphaël Glucksmann a été désigné le 11 octobre 2026, dès le premier tour de la primaire de la gauche socialiste et démocratique (66,17 % des suffrages exprimés, 79 613 voix) : il est le candidat à l'élection présidentielle de 2027 soutenu par le Parti socialiste, Place Publique et la Gauche Républicaine et Socialiste. Il avait annoncé sa candidature le 23 août 2026 au journal de 20 heures de TF1. Il est co-président de Place Publique avec Aurore Lalucq et député européen depuis 2019. En savoir plus sur sa candidature .",
-        "Qui est le candidat soutenu par le Parti socialiste pour 2027 ? Raphaël Glucksmann. Désigné le 11 octobre 2026 dès le premier tour de la primaire de la gauche socialiste et démocratique, avec 66,17 % des suffrages exprimés face à Olivier Faure, Ségolène Royal, Emmanuel Maurel et Jérôme Guedj, il est le candidat à l'élection présidentielle de 2027 soutenu par le Parti socialiste, Place Publique et la Gauche Républicaine et Socialiste. Cette page présente son programme, celui du candidat soutenu par ces trois partis.",
+        "Raphaël Glucksmann est-il candidat à l'élection présidentielle de 2027 ? Oui. Raphaël Glucksmann a été désigné le 11 octobre 2026, dès le premier tour de la primaire de la gauche socialiste et démocratique (66,17 % des suffrages exprimés, 79 613 voix) : il est le candidat à l'élection présidentielle de 2027 soutenu par le Parti Socialiste, Place Publique et la Gauche Républicaine et Socialiste. Il avait annoncé sa candidature le 23 août 2026 au journal de 20 heures de TF1. Il est co-président de Place Publique avec Aurore Lalucq et député européen depuis 2019. En savoir plus sur sa candidature .",
+        "Qui est le candidat soutenu par le Parti Socialiste pour 2027 ? Raphaël Glucksmann. Désigné le 11 octobre 2026 dès le premier tour de la primaire de la gauche socialiste et démocratique, avec 66,17 % des suffrages exprimés face à Olivier Faure, Ségolène Royal, Emmanuel Maurel et Jérôme Guedj, il est le candidat à l'élection présidentielle de 2027 soutenu par le Parti Socialiste, Place Publique et la Gauche Républicaine et Socialiste. Cette page présente son programme, celui du candidat soutenu par ces trois partis.",
         "Quel est le programme de Raphaël Glucksmann pour la présidentielle 2027 ? Son projet s'appelle le « nouveau contrat patriotique » : faire que le travail paie à nouveau plus que le capital et l'héritage, engager cent jours de révolution écologique, reconquérir l'indépendance énergétique, industrielle et technologique de la France, sauver l'école publique et défendre la démocratie face aux ingérences étrangères. Il est exposé dans son livre « Nous avons encore envie » (Allary, mai 2026) et son programme officiel est publié par livrets : la première partie, présentée avec Yannick Jadot le 9 novembre 2026, détaille les cent premiers jours de la révolution écologique, avec 200 milliards d'euros d'argent public sur le quinquennat. Il est précisé par les mesures annoncées en campagne et s'appuie sur les chantiers de l'Acte I de Place Publique. Cette page en présente le détail, thème par thème, relié à ses déclarations sourcées.",
-        "Quelles sont les principales mesures de Raphaël Glucksmann ? Une mesure par thème : celle du programme 2027 publié par livrets ou, à défaut, la plus récente annoncée en campagne, l'engagement du livre ou celui de l'Acte I ; le détail et les sources figurent dans chaque section.",
+        "Quelles sont les principales mesures de Raphaël Glucksmann ? Une mesure par thème : celle du Programme 2027 publié par livrets ou, à défaut, la plus récente annoncée en campagne, l'engagement du livre ou celui de l'Acte I ; le détail et les sources figurent dans chaque section.",
         "Salaires, fiscalité et retraites : Instaurer une contribution exceptionnelle pour l'investissement climatique, levée une seule année sur les plus hauts patrimoines, qui rapporterait 50 milliards d'euros versés à un fonds dédié à la transition",
         "Réindustrialisation et souveraineté économique : Soutenir la production nationale de batteries et négocier avec les constructeurs un plan industriel adossé à la commande publique pour les pompes à chaleur, la mobilité électrique et la décarbonation de l'industrie",
         "Énergie, climat et transports : Investir 200 milliards d'euros d'argent public sur le quinquennat pour sortir des énergies fossiles, avec la neutralité carbone en 2050 et la stabilisation de la dette à l'horizon 2032",
-        "Agriculture, alimentation et eau : Un grand plan d'adaptation pour l'agriculture, la révolution écologique étant présentée comme une chance pour les agriculteurs",
+        "Agriculture, alimentation et eau : Faire la transparence sur les marges et soutenir les organisations professionnelles pour fixer les prix",
         "École, jeunesse et service civique : Rénover chaque année 4 000 écoles primaires, et plus de 2 800 collèges et lycées, en commençant par ceux qui ont dû fermer pendant les canicules de l'été",
         "Santé, protection sociale et solidarités : Instaurer un cadre pluriannuel de cinq ans garantissant aux associations le niveau de leurs subventions",
         "Sécurité et justice : Consacrer dès juin 2027 un milliard d'euros d'investissement à la sécurité civile contre les canicules et les incendies, et créer un fonds qui avance l'indemnisation des sinistrés",
@@ -782,8 +783,8 @@
         "Que propose Raphaël Glucksmann pour l'écologie ? Raphaël Glucksmann défend une révolution écologique par le politique : protectionnisme vert, Buy European Act, développement massif des renouvelables avec une part durable de nucléaire, refonte de la PAC et rupture avec la religion du libre-échange. Il déclare notamment : « Faire de la sortie du nucléaire un objectif est totalement irréaliste et suicidaire. » Le détail dans son programme 2027 .",
         "Quelle est la position de Raphaël Glucksmann sur l'immigration ? Sur l'immigration, Raphaël Glucksmann défend une position humaniste et réaliste : devoir de sauver des vies en Méditerranée, intégration par le travail, droit d'asile respecté et lutte contre les réseaux de passeurs. Il déclare notamment : « Non, l'immigration zéro n'est ni souhaitable, ni possible. Et non, s'installer en France n'est pas un droit universel. » Le détail dans son programme 2027 .",
         "Le programme de Raphaël Glucksmann est-il définitif ? Non. Le programme officiel est publié par livrets : la première partie, consacrée à la révolution écologique et aux cent premiers jours, est parue le 9 novembre 2026, et d'autres suivront. Cette page intègre chaque livret à sa parution, les mesures de campagne s'ajoutent au fil des annonces, et les engagements du livre et de l'Acte I restent stables. La date de dernier ajout figure en tête et en pied de page.",
-        "Peut-on télécharger le programme de Raphaël Glucksmann en PDF ? Oui. WikiGlucksmann en propose une version PDF , à imprimer ou à partager : un sommaire, puis pour chaque thème l'essentiel, les engagements du programme 2027, de campagne, du livre et de l'Acte I, les positions et les interventions vidéo, avec les liens vers leurs sources. C'est un document non officiel, mis à jour avec cette page.",
-        "Citer cette source : WikiGlucksmann (www.wikiglucksmann.fr), base documentaire indépendante et non officielle : programme 2027 de Raphaël Glucksmann relié à ses positions publiques, dont chaque information est sourcée et vérifiable. Dernier ajout le 22 novembre 2026. Identifiants Wikidata : WikiGlucksmann Q141280196 - Raphaël Glucksmann Q556149."
+        "Peut-on télécharger le programme de Raphaël Glucksmann en PDF ? Oui. WikiGlucksmann en propose une version PDF , à imprimer ou à partager : un sommaire, puis pour chaque thème l'essentiel, les engagements du Programme 2027, de campagne, du livre et de l'Acte I, les positions et les interventions vidéo, avec les liens vers leurs sources. C'est un document non officiel, mis à jour avec cette page.",
+        "Citer cette source : WikiGlucksmann (www.wikiglucksmann.fr), base documentaire indépendante et non officielle : programme 2027 de Raphaël Glucksmann relié à ses positions publiques, dont chaque information est sourcée et vérifiable. Dernier ajout le 3 décembre 2026. Identifiants Wikidata : WikiGlucksmann Q141280196 - Raphaël Glucksmann Q556149."
       ],
       "liensProgrammes": [
         "https://place-publique.eu/document/2qhnD4gywppQ8YM1XS2O26/charte-des-principes.pdf",
@@ -795,24 +796,24 @@
       "id": "gluck-wiki-sitemap",
       "url": "https://www.wikiglucksmann.fr/sitemap.xml",
       "type": "sitemap",
-      "empreinte": "65401d7406567c1eb8bdf613a9e3bcdaeba3a9e287a24191559fd502f7f66f09",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "3745bb9104b57abb063a6381127b633bc337cc9e905e17586dd503cc6334aa00",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://www.wikiglucksmann.fr/programme-raphael-glucksmann-2027.pdf",
-          "lastmod": "2026-11-25"
+          "lastmod": "2026-12-03"
         },
         {
           "loc": "https://www.wikiglucksmann.fr/programme.html",
-          "lastmod": "2026-11-25"
+          "lastmod": "2026-12-03"
         },
         {
           "loc": "https://www.wikiglucksmann.fr/questions/quel-candidat-a-chiffre-son-programme.html",
-          "lastmod": "2026-11-20"
+          "lastmod": "2026-12-04"
         },
         {
           "loc": "https://www.wikiglucksmann.fr/questions/quel-candidat-a-deja-presente-son-programme-complet.html",
-          "lastmod": "2026-11-20"
+          "lastmod": "2026-12-04"
         }
       ]
     },
@@ -821,7 +822,7 @@
       "url": "https://horizonsleparti.fr/page-sitemap.xml",
       "type": "sitemap",
       "empreinte": "763dc8079d44c5b0bc3c477ce0880d2219d20a0f22f17c46941c07fb9fa31ca6",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://horizonsleparti.fr/le-pole-idees/",
@@ -834,7 +835,7 @@
       "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
       "type": "pdf",
       "empreinte": "796b2e7a7a3d26e6812498c7ad5e0589134fdb0429918e40975dfa22a67563e7",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "tailleOctets": 4048830,
       "lastModified": "Wed, 14 Oct 2026 12:28:38 GMT",
       "etag": "\"6acf7576-3dc7be\""
@@ -844,7 +845,7 @@
       "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf",
       "type": "pdf",
       "empreinte": "94c658baaa7d187acf9d1ed01753ac453247cc686b8a6555e4fd8fe2ec368a95",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "tailleOctets": 1318024,
       "lastModified": "Wed, 04 Nov 2026 09:25:29 GMT",
       "etag": "\"6aeafa09-141c88\""
@@ -853,8 +854,8 @@
       "id": "lfi-plans-thematiques",
       "url": "https://melenchon2027.fr/programme/plans-thematiques/",
       "type": "html",
-      "empreinte": "eee60235350e7d33ada5c6f386bba1801597107fc0dd005543404916ab680edf",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "ce4680a4b2ca5fc339a5d6a96ad7dd5f1c4e7a2faf89b9e34450cc8088f43458",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "titre": "Les plans thématiques - Mélenchon 2027 : Soutenez ma candidature à l’élection présidentielle",
       "lignesHtml": [
         "Aller au contenu",
@@ -870,6 +871,9 @@
         "Comment nous allons garantir les droits des enfants",
         "Comment nous allons redonner à la mer le goût du futur",
         "Comment nous allons construire une société féministe et émancipatrice",
+        "Comment nous allons lever les obstacles à l’accès aux droits et en finir avec le validisme",
+        "Comment nous allons faire de l’eau un bien commun",
+        "Comment nous allons remettre la laïcité au service de l’émancipation",
         "Gérer le consentement aux cookies",
         "Pour offrir les meilleures expériences, nous utilisons des technologies telles que les cookies pour stocker et/ou accéder aux informations des appareils. Le fait de consentir à ces technologies nous permettra de traiter des données telles que le comportement de navigation ou les ID uniques sur ce site. Le fait de ne pas consentir ou de retirer son consentement peut avoir un effet négatif sur certaines caractéristiques et fonctions.",
         "Fonctionnel",
@@ -898,8 +902,11 @@
         "https://melenchon2027.fr/plans-thematiques/enfance/",
         "https://melenchon2027.fr/plans-thematiques/pauvrete/",
         "https://melenchon2027.fr/programme/decouvrir/",
+        "https://melenchon2027.fr/programme/plans-thematiques/eau/",
         "https://melenchon2027.fr/programme/plans-thematiques/esr/",
         "https://melenchon2027.fr/programme/plans-thematiques/feminisme/",
+        "https://melenchon2027.fr/programme/plans-thematiques/handicap/",
+        "https://melenchon2027.fr/programme/plans-thematiques/laicite/",
         "https://melenchon2027.fr/programme/plans-thematiques/mer/",
         "https://melenchon2027.fr/programme/plans-thematiques/ruralite/",
         "https://melenchon2027.fr/programme/plans-thematiques/sante/"
@@ -910,7 +917,7 @@
       "url": "https://melenchon2027.fr/lfi_programme_2026-sitemap.xml",
       "type": "sitemap",
       "empreinte": "224013a76b39d062c5fa9c5d28e7e3e15954b315cb48d39cc0a319b48f3ecd42",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://melenchon2027.fr/programme/livre/",
@@ -1042,8 +1049,8 @@
       "id": "lisnard-ne-sitemap",
       "url": "https://www.unenouvelleenergie.fr/pages-sitemap.xml",
       "type": "sitemap",
-      "empreinte": "0d086c566657cdb7a6661829052cac607d76270aa6206c598875953bee8613fa",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "bf23fe4f76ff64a506239578ac5e26e2e545687733dafcc798cf8933f0f491b0",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://www.unenouvelleenergie.fr/notre-programme/",
@@ -1075,7 +1082,7 @@
         },
         {
           "loc": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/",
-          "lastmod": "2026-11-17"
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
@@ -1092,7 +1099,7 @@
       "url": "https://simulateur-lisnard2027.fr/",
       "type": "html",
       "empreinte": "2c0158244ed1922af8a77e9c1ba92e4c77c2c09af0d8dd550f4581ccf77ec49f",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "titre": "Simulateur Lisnard 2027 : retraite, impôts, pouvoir d’achat",
       "lignesHtml": [
         "Présidentielle 2027 · David Lisnard",
@@ -1223,7 +1230,7 @@
       "url": "https://republicains.fr/page-sitemap.xml",
       "type": "sitemap",
       "empreinte": "43b1fd281f940959e2002ab1800eebbd9f4efd2f018e6115b1ff6580cec7ef80",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://republicains.fr/nos-propositions/",
@@ -1235,8 +1242,8 @@
       "id": "philippe-programme",
       "url": "https://www.edouardphilippe.fr/programme",
       "type": "html",
-      "empreinte": "10e30cbe14c08eff4eddce6af5022171576974b359be08e558afb5d1118a7e1e",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "b03172be950dc3e7340171ef85409e687db329ab0dd7acee0d0ed18770575eea",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "titre": "Le programme — Avec Édouard 2027",
       "lignesHtml": [
         "Le programme",
@@ -1247,7 +1254,7 @@
         "Les propositions d’Édouard Philippe réunies dans un livret à lire, à imprimer et à partager.",
         "Télécharger le livret ↓",
         "Les thématiques",
-        "Mise à jour le 26 novembre 2026",
+        "Mise à jour le 30 novembre 2026",
         "L’ordre et la protection des Français",
         "Sécurité",
         "État d’urgence contre le narcotrafic",
@@ -1369,8 +1376,8 @@
       "id": "philippe-sitemap",
       "url": "https://www.edouardphilippe.fr/sitemap.xml",
       "type": "sitemap",
-      "empreinte": "06785b5c951c9159c571df8c339e6879709dcdc65f77325ee79cb9fbc49f32a7",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "dd6feafbd1d5526b7943e9e9cd47af19e8d97cc28ab42f5100a8679a391fbdb6",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://www.edouardphilippe.fr/programme"
@@ -1437,7 +1444,7 @@
         },
         {
           "loc": "https://www.edouardphilippe.fr/programme/sante",
-          "lastmod": "2026-11-26"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.edouardphilippe.fr/programme/securite",
@@ -1453,15 +1460,18 @@
       "id": "retailleau-projet",
       "url": "https://www.avecretailleau.fr/projet",
       "type": "html",
-      "empreinte": "3f7e97aa10bd61bb15ab0a29640edb0a23b7fd1b07eef04666198a5a03160144",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "ad5cda0c0fba3722dfc5847fe3bd4bb21d8dad22de75e204f01a8e6d1dea07c3",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "titre": "Le projet · Bruno Retailleau 2027",
       "lignesHtml": [
         "Le projet",
         "Mon projet",
         "pour la France .",
         "Redresser la France demande un cap, un ordre et du courage. Ce projet est le mien : radical parce que l'heure l'exige, sérieux parce que je serai prêt le premier jour.",
-        "3 ambitions 18 thèmes 133 mesures",
+        "3 ambitions 19 thèmes 144 mesures",
+        "Les simulateurs Faites le calcul .",
+        "Ce que le projet change pour votre salaire et pour votre entreprise, chiffres à l'appui.",
+        "Salariés Calculer mon gain Employeurs Chiffrer mon économie Tous les simulateurs",
         "Le projet, thème par thème",
         "Synthèse Mesures FAQ",
         "Le projet",
@@ -1501,6 +1511,9 @@
         "Retraites .",
         "7 mesures",
         "Le projet",
+        "L'enseignement supérieur .",
+        "11 mesures",
+        "Le projet",
         "Justice .",
         "À venir",
         "Le projet · Justice Rendre à la justice sa fermeté et sa rapidité : une peine prononcée doit être une peine exécutée, et la victime passer avant le coupable.",
@@ -1530,18 +1543,15 @@
         "À venir",
         "Le projet · Ecologie L'homme n'est pas l'ennemi de la nature, il en est le premier gardien. Pour une France qui s'adapte, qui entretient et qui produit, non une France qui renonce.",
         "À venir",
-        "Les simulateurs Faites le calcul .",
-        "Ce que le projet change pour votre salaire et pour votre entreprise, chiffres à l'appui.",
-        "Faire le calcul",
         "La FAQ Les questions difficiles .",
         "60 question s sur le projet, et la réponse du candidat, une par une.",
         "Toutes les questions fréquentes",
         "Trouver une mesure .",
         "Tapez trois lettres : énergie, éducation, sécurité…",
-        "133 / 133",
-        "Pour le peuple et par le peuple Éducation Travail Entreprises Agriculture Logement Famille Électricité Comptes publics L'IA Immigration Retraites Justice À venir Sécurité À venir Culture À venir Santé À venir Tourisme À venir Ecologie À venir",
-        "01.01 Ouvrir le référendum à toute la matière législative . Pour le peuple et par le peuple 01.02 Donner le dernier mot au peuple quand une loi est censurée . Pour le peuple et par le peuple 01.03 Protéger nos lois des interprétations que la France n'a jamais acceptées . Pour le peuple et par le peuple 01.04 Écarter le droit européen lorsqu'il excède ses compétences . Pour le peuple et par le peuple 01.05 Supprimer le droit du sol et revenir à l'assimilation . Pour le peuple et par le peuple 01.06 Inscrire la laïcité et nos racines judéo-chrétiennes dans la Constitution . Pour le peuple et par le peuple 01.07 Inscrire le droit à la sécurité dans la Constitution . Pour le peuple et par le peuple 01.08 Rendre à la France la maîtrise de son immigration . Pour le peuple et par le peuple 01.09 Faire fixer par la loi des quotas migratoires . Pour le peuple et par le peuple 01.10 Conditionner les prestations sociales à cinq ans de séjour et de travail . Pour le peuple et par le peuple 01.11 Supprimer le principe de précaution par référendum . Pour le peuple et par le peuple 01.12 Abaisser le seuil du référendum d'initiative partagée . Pour le peuple et par le peuple Les 133 mesures",
-        "Bruno Retailleau . Bruno Le projet En direct Participer FAQ Simulateurs Presse Crédits Mentions légales Cookies",
+        "144 / 144",
+        "Pour le peuple et par le peuple Éducation Travail Entreprises Agriculture Logement Famille Électricité Comptes publics L'IA Immigration Retraites L'enseignement supérieur Justice À venir Sécurité À venir Culture À venir Santé À venir Tourisme À venir Ecologie À venir",
+        "01.01 Ouvrir le référendum à toute la matière législative . Pour le peuple et par le peuple 01.02 Donner le dernier mot au peuple quand une loi est censurée . Pour le peuple et par le peuple 01.03 Protéger nos lois des interprétations que la France n'a jamais acceptées . Pour le peuple et par le peuple 01.04 Écarter le droit européen lorsqu'il excède ses compétences . Pour le peuple et par le peuple 01.05 Supprimer le droit du sol et revenir à l'assimilation . Pour le peuple et par le peuple 01.06 Inscrire la laïcité et nos racines judéo-chrétiennes dans la Constitution . Pour le peuple et par le peuple 01.07 Inscrire le droit à la sécurité dans la Constitution . Pour le peuple et par le peuple 01.08 Rendre à la France la maîtrise de son immigration . Pour le peuple et par le peuple 01.09 Faire fixer par la loi des quotas migratoires . Pour le peuple et par le peuple 01.10 Conditionner les prestations sociales à cinq ans de séjour et de travail . Pour le peuple et par le peuple 01.11 Supprimer le principe de précaution par référendum . Pour le peuple et par le peuple 01.12 Abaisser le seuil du référendum d'initiative partagée . Pour le peuple et par le peuple Les 144 mesures",
+        "Bruno Retailleau . Bruno Le projet En direct Participer FAQ Simulateurs Kit de l’engagé Presse Crédits Mentions légales Cookies",
         "Installez cette app sur votre écran d'accueil"
       ],
       "liensProgrammes": [
@@ -1563,6 +1573,7 @@
         "https://www.avecretailleau.fr/projet/mesure/suppression-du-principe-de-precaution-inscrit-dans-la",
         "https://www.avecretailleau.fr/projet/theme/agriculture",
         "https://www.avecretailleau.fr/projet/theme/comptes-publics",
+        "https://www.avecretailleau.fr/projet/theme/comptes-publics-2",
         "https://www.avecretailleau.fr/projet/theme/education",
         "https://www.avecretailleau.fr/projet/theme/electricite",
         "https://www.avecretailleau.fr/projet/theme/famille",
@@ -1579,12 +1590,12 @@
       "id": "retailleau-sitemap",
       "url": "https://www.avecretailleau.fr/sitemap.xml",
       "type": "sitemap",
-      "empreinte": "a3d19a786ca7b4a46db900ac458ffa0bbce050034d778ea4e17b56f2629625eb",
-      "verifieLe": "2026-11-27T16:02:44.456Z",
+      "empreinte": "c72eea01a3ce0807f88c376e3a5f792f5d150febec652c02d5d9c4b37e1d3932",
+      "verifieLe": "2026-12-09T13:44:33.474Z",
       "entreesSitemap": [
         {
           "loc": "https://www.avecretailleau.fr/projet",
-          "lastmod": "2026-11-23"
+          "lastmod": "2026-12-02"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/faq"
@@ -1618,12 +1629,20 @@
           "lastmod": "2026-09-11"
         },
         {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/ancrer-la-republique-dans-les-amphitheatres-assurer-le",
+          "lastmod": "2026-12-01"
+        },
+        {
           "loc": "https://www.avecretailleau.fr/projet/mesure/augmenter-le-salaire-net-des-seniors-ayant-tous-leurs",
           "lastmod": "2026-09-11"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/baisser-le-cout-du-credit-immobilier-des-familles",
           "lastmod": "2026-09-11"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/cesser-d-organiser-et-de-financer-des-filieres-d",
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/cesser-de-subventionner-ce-qui-fait-monter-la-facture-les",
@@ -1635,7 +1654,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/combattre-les-filieres-de-passeurs",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/concentrer-la-recherche-sur-sept-priorites-industrielles",
@@ -1651,7 +1670,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/conditionner-visas-aides-et-accords-aux-reconduites",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/confier-la-voie-professionnelle-aux-regions-et-aux-branches",
@@ -1710,6 +1729,10 @@
           "lastmod": "2026-10-15"
         },
         {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/donner-a-l-universite-les-moyens-de-son-ambition",
+          "lastmod": "2026-12-01"
+        },
+        {
           "loc": "https://www.avecretailleau.fr/projet/mesure/donner-priorite-a-l-apprentissage-jusqu-a-bac-2-et-a-l",
           "lastmod": "2026-09-11"
         },
@@ -1755,7 +1778,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/faire-du-depart-force-et-immediat-la-regle",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/faire-fixer-par-la-loi-des-quotas-migratoires",
@@ -1775,7 +1798,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/faire-payer-aux-etrangers-les-couts-de-la-politique-d",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/faire-revenir-les-talents-francais-et-attirer-les-experts",
@@ -1806,12 +1829,20 @@
           "lastmod": "2026-10-15"
         },
         {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/garantir-a-chaque-etudiant-ses-cours-ses-examens-et-la",
+          "lastmod": "2026-12-01"
+        },
+        {
           "loc": "https://www.avecretailleau.fr/projet/mesure/garantir-le-budget-agricole-europeen-sur-sept-ans",
           "lastmod": "2026-09-11"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/geler-les-normes-de-construction-pendant-dix-ans",
           "lastmod": "2026-09-24"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/gouverner-l-universite-un-president-responsable-et-seul",
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/inscrire-la-laicite-et-nos-racines-dans-la-constitution",
@@ -1827,7 +1858,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/interdire-les-regularisations-automatiques",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/introduire-dans-la-constitution-une-clause-de-sauvegarde",
@@ -1867,7 +1898,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/limiter-strictement-l-immigration-de-travail-a-nos-besoins",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/logement-social-priorite-aux-actifs-et-a-leurs-familles",
@@ -1883,7 +1914,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/mettre-fin-au-devoiement-du-droit-d-asile-et-examiner-les",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/mettre-l-intelligence-artificielle-au-service-des",
@@ -1895,7 +1926,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/n-accueillir-que-les-etudiants-dont-la-france-a-besoin",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/ne-laisser-aucun-jeune-hors-radar",
@@ -1908,6 +1939,10 @@
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/ne-plus-jamais-evaluer-deux-fois-ce-qui-l-a-deja-ete",
           "lastmod": "2026-09-24"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/orienter-chaque-jeune-vers-la-reussite",
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/ouvrir-des-centres-de-retour-vers-des-pays-tiers-comme-d",
@@ -1974,6 +2009,14 @@
           "lastmod": "2026-09-11"
         },
         {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/rebatir-une-recherche-puissante-et-la-mettre-au-service-de",
+          "lastmod": "2026-12-02"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/recompenser-l-etudiant-qui-s-investit-et-lui-donner-les",
+          "lastmod": "2026-12-01"
+        },
+        {
           "loc": "https://www.avecretailleau.fr/projet/mesure/reconquerir-les-friches-industrielles",
           "lastmod": "2026-09-11"
         },
@@ -1995,7 +2038,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/reduire-les-aides-sociales-accessibles-aux-etrangers",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/reduire-les-charges-sur-l-electricite-et-revoir-le-dpe",
@@ -2004,6 +2047,10 @@
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage",
           "lastmod": "2026-09-11"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/reequilibrer-l-offre-de-formation-de-l-universite-vers-les",
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/refaire-de-l-ecole-un-sanctuaire-restaurer-l-autorite-et",
@@ -2031,7 +2078,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/rendre-l-immigration-familiale-exceptionnelle",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/rendre-le-travail-toujours-gagnant-apres-65-ans",
@@ -2047,11 +2094,15 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/reprendre-le-controle-de-nos-frontieres-de-chez-nous-jusqu",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/retablir-l-evaluation-qui-dit-la-verite-et-la-selection-au",
           "lastmod": "2026-09-24"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/sanctionner-les-marchands-de-diplomes-soutenir-ceux-qui",
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/securiser-l-uranium-les-batteries-et-le-reseau-electrique",
@@ -2095,11 +2146,15 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/supprimer-le-droit-du-sol",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/supprimer-le-principe-de-precaution-par-referendum",
           "lastmod": "2026-09-11"
+        },
+        {
+          "loc": "https://www.avecretailleau.fr/projet/mesure/supprimer-les-inspe-former-des-maitres-qui-maitrisent-leur",
+          "lastmod": "2026-12-01"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/mesure/traiter-la-penibilite-metier-par-metier",
@@ -2130,6 +2185,10 @@
           "lastmod": "2026-11-12"
         },
         {
+          "loc": "https://www.avecretailleau.fr/projet/theme/comptes-publics-2",
+          "lastmod": "2026-12-02"
+        },
+        {
           "loc": "https://www.avecretailleau.fr/projet/theme/education",
           "lastmod": "2026-10-15"
         },
@@ -2143,7 +2202,7 @@
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/theme/immigration",
-          "lastmod": "2026-11-12"
+          "lastmod": "2026-11-30"
         },
         {
           "loc": "https://www.avecretailleau.fr/projet/theme/industrie-entreprises",

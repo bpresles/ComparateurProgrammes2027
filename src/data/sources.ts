@@ -1,7 +1,7 @@
 import type { SourceId, SourceReference } from '../model/types'
 
 /** Registre complet et typé des sources (programmes, institutions, littérature académique). Zéro logique ici. */
-export const DATE_VERIFICATION = '08/12/2026'
+export const DATE_VERIFICATION = '09/12/2026'
 
 export const SOURCES: Record<SourceId, SourceReference> = {
   // --- Programmes candidats ---
@@ -41,9 +41,9 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     id: 'GLUCK_WIKI',
     categorie: 'programme',
     auteur: 'WikiGlucksmann',
-    titre: 'Synthèse documentée des prises de position économiques et fiscales',
-    date: '2026',
-    url: 'https://wikiglucksmann.fr/',
+    titre: 'Synthèse documentée des prises de position économiques et fiscales (SMIC +100 € / 1 700 € net, CSG, marges énergie/lait)',
+    date: 'Décembre 2026',
+    url: 'https://wikiglucksmann.fr/programme.html',
   },
   GLUCK_LIVRETS: {
     id: 'GLUCK_LIVRETS',
@@ -153,8 +153,8 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     id: 'LFI_PLANS',
     categorie: 'programme',
     auteur: 'La France insoumise',
-    titre: 'Plans thématiques d’investissement productif (10 filières)',
-    date: '2026',
+    titre: 'Plans thématiques d’investissement productif et plans sectoriels (10 filières, eau bien commun, handicap/validisme)',
+    date: '2026 (màj déc. 2026)',
     url: 'https://melenchon2027.fr/programme/plans-thematiques/',
   },
   LFI_AEC_2027: {
@@ -219,9 +219,9 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     id: 'RET_THEME_2026',
     categorie: 'programme',
     auteur: 'Bruno Retailleau / Les Républicains',
-    titre: 'Propositions sectorielles 2026 : Université/Parcoursup, déserts médicaux, nucléaire, droit à la sécurité et référendums',
-    date: '2026',
-    url: 'https://avecretailleau.fr/',
+    titre: 'Propositions sectorielles 2026 (19 thèmes, 144 mesures) : Enseignement supérieur (INSPÉ, INSHS CNRS, Parcoursup), déserts médicaux, nucléaire, sécurité et simulateurs',
+    date: 'Décembre 2026',
+    url: 'https://avecretailleau.fr/projet',
   },
 
   // --- Institutions statistiques et budgétaires ---

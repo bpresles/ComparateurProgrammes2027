@@ -1262,14 +1262,14 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
     retailleau: [
       {
         axeId: 'edu-1',
-        titre: 'Revalorisation conditionnée à la réorganisation et au mérite',
+        titre: 'Suppression des INSPÉ, Écoles du professorat et revalorisation au mérite',
         resume:
-          'Soutien à une amélioration de la rémunération en finançant les hausses par la réduction des postes administratifs et l’efficience.',
-        niveauPrecision: 'orientation',
+          'Concours disciplinaire dès la licence, deux années de master rémunérées en Écoles du professorat avec engagement décennal, et revalorisation liée aux économies administratives.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_PROG'],
+        refs: ['RET_PROG', 'RET_THEME_2026'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -1408,9 +1408,9 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-12',
-        titre: 'Suppression de Parcoursup, sélection universitaire et frais modérés',
+        titre: 'Fin de Parcoursup, gouvernance présidentielle et frais universitaires',
         resume:
-          'Remplacement de Parcoursup par une sélection directe fixée par les universités, frais d’inscription (~1 000 € licence / ~2 500 € master) et baisse de 500 000 à 200 000 étudiants étrangers.',
+          'Sélection universitaire directe, frais d’inscription (~1 000 € licence / ~2 500 € master), président seul chef de l’exécutif (35 % d’extérieurs au CA), encadrement du privé et quota de 200 000 étudiants étrangers.',
         badgeChiffre: '1 000 € / 2 500 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1474,13 +1474,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-14',
-        titre: 'Priorité à la recherche appliquée (IA, nucléaire, défense)',
+        titre: 'Suppression de l’INSHS du CNRS et priorité à l’ANR / recherche appliquée',
         resume:
-          'Orientation des financements universitaires et de recherche vers les filières stratégiques et réduction des coûts administratifs.',
-        niveauPrecision: 'orientation',
+          'Suppression de l’institut des sciences humaines du CNRS avec transfert des chercheurs vers les universités, et pilotage renforcé par l’ANR vers les filières industrielles (IA, nucléaire, défense).',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
-        capaciteExecution: 'directe',
+        capaciteExecution: 'tensions-capacite',
         refs: ['RET_THEME_2026'],
       },
       {
@@ -1561,11 +1561,11 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
     },
     retailleau: {
       criteres: [
-        { critereId: 'edu-c1', score: 0.25, justification: 'Principe de revalorisation au mérite financée par baisse des postes administratifs, sans cible chiffrée.', refs: ['RET_PROG', 'OCDE_PISA'] },
+        { critereId: 'edu-c1', score: 0.25, justification: 'Suppression des INSPÉ / Écoles du professorat avec engagement décennal, mais revalorisation au mérite non chiffrée.', refs: ['RET_PROG', 'RET_THEME_2026', 'OCDE_PISA'] },
         { critereId: 'edu-c2', score: 0.75, justification: 'Refondation claire sur lire, écrire, compter et relèvement de l’exigence des examens nationaux.', refs: ['RET_THEME_2026'] },
         { critereId: 'edu-c3', score: 0.25, justification: 'Refonte des bourses pour les classes moyennes mais aucune mesure sur les AESH ni sur la mixité.', refs: ['RET_THEME_2026'] },
         { critereId: 'edu-c4', score: 0.5, justification: 'Renforcement de l’autorité des chefs d’établissement et baisse de l’administratif, sans cible d’effectifs en classe.', refs: ['RET_THEME_2026', 'RET_LCP_SENAT'] },
-        { critereId: 'edu-c5', score: 0.75, justification: 'Propositions très précises sur le supérieur (fin de Parcoursup, frais 1 000 €/2 500 €, quota 200 000 étudiants étrangers).', refs: ['RET_THEME_2026'] },
+        { critereId: 'edu-c5', score: 0.75, justification: 'Volet supérieur très détaillé (fin de Parcoursup, frais 1 000 €/2 500 €, gouvernance présidentielle, suppression INSHS CNRS, quota 200 000 étudiants étrangers).', refs: ['RET_THEME_2026'] },
         { critereId: 'edu-c6', score: 0.0, justification: 'Aucun plan pluriannuel chiffré d’investissement pour le bâti scolaire publié à fin novembre 2026.', refs: ['RET_PROG'] },
       ],
     },

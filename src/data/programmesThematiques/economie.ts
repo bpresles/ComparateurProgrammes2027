@@ -140,9 +140,9 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-7',
-        titre: 'Régulation ciblée des prix de l’énergie',
+        titre: 'Régulation ciblée des prix de l’énergie et chèques énergie',
         resume:
-          'Encadrement temporaire des tarifs énergétiques pour protéger les ménages et les PME contre la volatilité des marchés de gros.',
+          'Encadrement temporaire des tarifs et marges (objectif −20 cts/L à la pompe) et chèques énergie de 200 à 500 € financés par les superprofits pour protéger les ménages et PME.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -173,14 +173,14 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-9',
-        titre: 'Soutien à la transition agricole et revenus paysans',
+        titre: 'Soutien à la transition agricole, transparence sur les marges et revenus paysans',
         resume:
-          'Accompagnement financier de la conversion agroécologique dans le cadre du plan de transition et défense de prix rémunérateurs face aux importations à bas coûts.',
+          'Accompagnement financier de la conversion agroécologique, transparence sur les marges (filière lait) avec appui aux organisations professionnelles pour fixer des prix rémunérateurs.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PROG', 'GLUCK_LIVRETS'],
+        refs: ['GLUCK_PROG', 'GLUCK_LIVRETS', 'GLUCK_WIKI'],
       },
       {
         axeId: 'eco-10',

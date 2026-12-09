@@ -13,7 +13,7 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
   resumePoints: [
     'Plan d’investissement écologique national de 25 Md€/an complété par 15 Md€/an d’emprunt européen.',
     'Abrogation de la réforme des retraites de 2023 et renforcement des services publics (école, hôpital, défense).',
-    'Baisse de 15 Md€/an de CSG pour les salaires bas et moyens, financée par la taxation des méga-héritages et de l’ISF climatique.',
+    'Baisse de 15 Md€/an de CSG pour les salaires bas et moyens et hausse immédiate de +100 € net du SMIC (~+7 %, portant le gain au SMIC à +190 €/mois vers ~1 700 € net), financées par méga-héritages et ISF climatique.',
     'Contribution exceptionnelle de 50 Md€ sur les très grands patrimoines financiers en 2027–2028 et taxation des superprofits.',
     'Recentralisation de 12 Md€/an d’aides aux entreprises sous conditions écologiques et sociales.',
   ],
@@ -152,7 +152,8 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       profil: [0.40, 0.80, 1, 1, 1, 1, 1, 1, 1],
     },
     smicChocReelPct: {
-      pctCible: 4.0,
+      // Hausse immédiate du SMIC annoncée à +100 € net (+86 à +90 € via la baisse de CSG pour viser ~1 700 € net) : ~+7 % réel sur le SMIC fin 2026.
+      pctCible: 7.0,
       profil: [0.50, 1, 1, 1, 1, 1, 1, 1, 1],
     },
     regulationPrixEnergie: {
