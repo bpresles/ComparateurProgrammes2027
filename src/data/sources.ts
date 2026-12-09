@@ -171,7 +171,7 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     auteur: 'La France insoumise & Les Écologistes',
     titre: 'Projet de protocole d’accord de coalition 2027 — « Union populaire pour la 6e République »',
     date: '30/11/2026',
-    url: 'https://melenchon2027.fr/',
+    url: 'https://lesecologistes.fr/document/5aaH2VyUySaU3GsMOg2Yvl/accord-coalition-v2.pdf',
     precision:
       'Accord programmatique de coalition (13 pages) complétant L’Avenir en commun autour de la candidature de Jean-Luc Mélenchon (bifurcation écologique, droits sociaux, services publics, écorégions, Europe, OTAN/défense européenne, Ukraine).',
   },
