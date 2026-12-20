@@ -1,10 +1,19 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { SOCLE_2026 } from '../../data/baseline'
+import {
+  FACTEUR_PRIX_2026_SUR_2024,
+  GINI_NIVEAU_VIE_2024,
+  NIVEAU_VIE_MEDIAN_2024,
+  NB_UC_CHAMP_ERFS_2021_M,
+  PARAMETRES_DISTRIBUTION_CENTRAUX,
+  TAUX_PAUVRETE_2024,
+} from '../../data/distribution'
 import { PRECEDENTS_HISTORIQUES } from '../../data/precedentsHistoriques'
 import { PRECEDENTS_SECTORIELS } from '../../data/precedentsSectoriels'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { CATEGORIES_SOURCES_LABELS, DATE_VERIFICATION, SOURCES } from '../../data/sources'
-import { fmtPct } from '../../lib/format'
+import { fmtNombre, fmtPct } from '../../lib/format'
+import { medianReelNowcast2026 } from '../../model/distribution'
 import { calculerTrajectoireBase } from '../../model/moteur'
 import type { CategorieSource, SourceReference } from '../../model/types'
 import { urlAccueil } from '../../seo/routes'
@@ -20,6 +29,7 @@ const BASE_2032 = TRAJECTOIRE_BASE[6]
 const BASE_2035 = TRAJECTOIRE_BASE[9]
 const CROISSANCE_MOY_BASE_27_35 =
   (Math.pow(BASE_2035.pibReel / BASE_2026.pibReel, 1 / 9) - 1) * 100
+const MEDIAN_NOWCAST_2026 = medianReelNowcast2026()
 
 const ORDRE_CATEGORIES: readonly CategorieSource[] = [
   'programme',
@@ -27,6 +37,7 @@ const ORDRE_CATEGORIES: readonly CategorieSource[] = [
   'institution-sectorielle',
   'academique-sectoriel',
   'academique-macro-dette',
+  'academique-distribution',
   'academique-salaire-emploi',
   'academique-fiscalite-patrimoine',
   'academique-retraites',
@@ -108,6 +119,54 @@ export function PageMethode({ onNaviguer }: Props) {
         </p>
         <p>
           <strong>5. Limites d’une simulation sur 10 ans :</strong> cet outil ne prédit pas les chocs internationaux imprévus (crises énergétiques, géopolitiques ou décisions monétaires mondiales). Il compare les ordres de grandeur dans un même cadre comptable exact : chaque année, le déficit consolidé affiché correspond strictement à l’écart entre dépenses totales et recettes publiques, qui s’ajoute (avec les éventuels rachats d’actions publiques hors déficit) au stock de dette Maastricht.
+        </p>
+      </section>
+
+      <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
+        <h2 className="text-lg font-bold">Module distributionnel — indicateurs 7 à 9</h2>
+        <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Définitions.</strong> Le niveau de vie est le revenu disponible du ménage divisé par ses unités de consommation (UC, échelle OCDE modifiée). Le <strong className="text-ink">Gini</strong> vaut 0 en cas d’égalité parfaite et 1 lorsqu’une personne détient tout le revenu. La <strong className="text-ink">pauvreté monétaire relative</strong> est l’indicateur FGT0 : part des personnes dont le niveau de vie est inférieur à 60 % du médian <em>contemporain</em>. Le <strong className="text-ink">pouvoir d’achat médian</strong> est l’indice du niveau de vie médian réel par UC déflaté par l’IPC, base 100 en 2026 ; il ne doit pas être confondu avec le RDB moyen par UC des comptes nationaux.
+        </p>
+        <div className="my-3 space-y-2 rounded-xl border border-line bg-surface-alt/60 p-3.5 text-xs sm:text-sm">
+          <p><strong className="text-ink">Calibration observée ERFS 2024 :</strong> médian {fmtNombre(NIVEAU_VIE_MEDIAN_2024, 0)} €, Gini {fmtNombre(GINI_NIVEAU_VIE_2024, 3)} et pauvreté {fmtNombre(TAUX_PAUVRETE_2024, 1)} %. Les déciles, le 95e centile, les moyennes par décile et les parts de masse INSEE servent à calibrer 1 000 classes de 0,1 % de population ; les moyennes de classes sont calculées analytiquement.</p>
+          <p><strong className="text-ink">Nowcast 2026 :</strong> la distribution réelle 2024 est reconduite et convertie en euros 2026 avec l’IPC 2025 (+0,9 %) puis 2026 (+2,6 %), soit un facteur {fmtNombre(FACTEUR_PRIX_2026_SUR_2024, 6)} et un médian de {fmtNombre(MEDIAN_NOWCAST_2026, 0)} €. Ce nowcast sera rebasé lorsque ERFS 2026 sera publié ; il ne s’agit pas d’une observation ERFS 2026.</p>
+          <p><strong className="text-ink">Conversion des montants en UC :</strong> les revenus sont en euros par UC, pas par personne. Le dénominateur est déduit du tableau ERFS 2021 par taille de ménage (revenu disponible moyen / niveau de vie moyen), soit environ {fmtNombre(NB_UC_CHAMP_ERFS_2021_M, 1)} M d’UC en 2021, prolongé au taux d’UC retenu. Faute de ratio UC/personne publié par centile, l’incidence suppose ce ratio constant entre classes ; les classes restent des parts de personnes.</p>
+          <p className="font-mono text-[11px] leading-relaxed text-ink-soft sm:text-xs">
+            Gini = 1 − 2 × aire sous la courbe de Lorenz · Pauvreté = 100 × P(Q(t,p) &lt; 0,6 × Q(t,0,5)) · PA(t) = 100 × Q(t,0,5) / Q(2026,0,5)
+          </p>
+        </div>
+        <p className="text-ink-soft">
+          <strong className="text-ink">Canaux contre la trajectoire sans réforme.</strong> Pour chaque année, le module part de la distribution 2026 et applique des écarts de niveau, sans cumuler une seconde fois les mesures annuelles : croissance réelle du PIB par UC ; ratio du PIB potentiel candidat/baseline (transmission centrale α = {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.passThroughPotentiel, 1)}) ; déflation par l’IPC candidat plutôt que par le déflateur du PIB ; choc énergie différencié selon les déciles (ratio bas/haut central {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.ratioInflationEnergieBasHaut, 1)}, facteur normalisé pour préserver le revenu moyen pondéré) ; choc de chômage amorti par les stabilisateurs automatiques (absorption centrale {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.absorptionChocChomage * 100, 0)} %) ; incidence du SMIC par quantile ; enfin mesures discrétionnaires en euros constants 2026 réparties selon les composantes INSEE et les centiles ciblés. Le facteur commun s’écrit conceptuellement :
+        </p>
+        <p className="my-2 rounded-lg bg-surface-alt px-3 py-2 font-mono text-[11px] text-ink-soft sm:text-xs">
+          facteur = [PIBréel(base,t) / PIBréel(base,2026)] / (1 + gUC)^(t−2026) × [PIBpot(candidat,t) / PIBpot(base,t)]^α × [IPC(base,t) / IPC(candidat,t)]^(1−β)
+        </p>
+        <p className="text-ink-soft">
+          Les paramètres centraux sont gUC = {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.croissanceUc * 100, 1)} %/an (prolongation de la tendance INSEE 2010–2024, pas une projection officielle), α = 1 et β = {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.indexationDeviationPrix, 1)} (les revenus suivent la baseline, pas les écarts d’inflation de politique). Le choc de chômage utilise la moyenne UE de Dolls–Fuest–Peichl (2012), pas une élasticité française estimée. La courbe SMIC utilise les élasticités de <em>revenu familial par quantile</em> de Dube (2019) ; son élasticité de pauvreté américaine à seuil absolu n’est pas transposée. Pour la TVA, la transmission retenue est celle des consommateurs à long terme de Benzarti–Carloni (13,6 %), et non 50 %.
+        </p>
+        <p className="text-ink-soft">
+          <strong className="text-ink">Classement et Impact sur le fond.</strong> Le score Global du Classement combine désormais sept critères à parts égales : croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat. Gini et pauvreté sont triés du plus bas au plus haut, le pouvoir d’achat du plus haut au plus bas. Dans la section Économie, la dimension D1 conserve sa structure (45 % croissance, 30 % PIB potentiel, 25 % score global) et affiche une ligne de contribution pour chacun des sept critères ; la moyenne globale des dix domaines en hérite.
+        </p>
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <article className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs">
+            <h3 className="font-bold text-ink">Précédent — consolidations OCDE</h3>
+            <p className="mt-1 text-ink-soft">Ball et al. (2013) associent une consolidation moyenne d’environ 1 % du PIB à +0,1 point de Gini à 1 an et +0,9 point à 8 ans ; Agnello–Sousa (2012) trouve aussi une hausse des inégalités, surtout avec des coupes de dépenses. Ce sont des validations de direction, pas des coefficients mécaniquement appliqués à chaque programme.</p>
+          </article>
+          <article className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs">
+            <h3 className="font-bold text-ink">Précédent — énergie France 2022</h3>
+            <p className="mt-1 text-ink-soft">L’Insee mesure un choc de dépenses liées à l’inflation plus de deux fois plus grand pour les 10 % modestes que pour les 10 % aisés, avec une absorption par le système socio-fiscal. Ce résultat motive la sensibilité différenciée ; le ratio 2,5 reste une hypothèse centrale, pas une estimation causale française.</p>
+          </article>
+          <article className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs">
+            <h3 className="font-bold text-ink">Précédent — Covid 2020</h3>
+            <p className="mt-1 text-ink-soft">L’Insee souligne que les mesures de soutien ont contenu la pauvreté malgré la crise, tout en alertant sur les ruptures de collecte et de mesure en 2020. Le module ne transforme pas ce précédent en une élasticité universelle.</p>
+          </article>
+          <article className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs">
+            <h3 className="font-bold text-ink">Précédent — SMIC et bas de distribution</h3>
+            <p className="mt-1 text-ink-soft">Dube (2019) documente des gains de revenu familial dans le bas de la distribution ; Cengiz et al. (2019, QJE) étudient séparément l’emploi des bas salaires sur 138 hausses. Les deux résultats ne sont ni confondus ni présentés comme une méta-analyse.</p>
+          </article>
+        </div>
+        <p className="mt-3 text-xs text-ink-soft sm:text-sm">
+          <strong className="text-ink">Limites explicites.</strong> Il s’agit d’un module statistique simplifié de quantiles, pas d’une microsimulation EUROMOD ni d’un modèle d’équilibre général avec ménages hétérogènes. Il ne reconstitue pas les barèmes individuels, les comportements de travail, les compositions de ménage ou les revenus non monétaires. La conversion des flux suppose un ratio UC/personne constant entre classes et les migrations n’ont pas d’incidence distributive fine modélisée. Les services publics de fonctionnement et cotisations patronales n’ont pas de transfert monétaire direct inventé : leurs canaux macro restent actifs, mais leur incidence ménage directe est une limite. Les élasticités SMIC de Dube étant des effets de forme réduite sur le revenu familial, leur combinaison avec le canal NAIRU du moteur peut surestimer légèrement la réponse d’emploi : ce chevauchement potentiel est une limite explicite. Les transferts sont plafonnés à zéro, les classes sont reclassées sur une distribution unique et les résultats sont des estimations conditionnelles aux hypothèses. Une inflation uniforme laisse le Gini et la pauvreté relative inchangés ; une baisse du taux relatif ne signifie donc pas nécessairement une baisse de la pauvreté absolue. Les méta-analyses et études citées éclairent les mécanismes et les ordres de grandeur, mais ne valident pas chaque paramètre comme un effet causal français précis.
         </p>
       </section>
 
@@ -217,6 +276,11 @@ export function PageMethode({ onNaviguer }: Props) {
                         {' — '}
                         <span className="text-ink-soft">{s.titre}</span>{' '}
                         <span className="text-ink-soft">({s.date})</span>
+                        {s.precision && (
+                          <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
+                            {s.precision}
+                          </p>
+                        )}
                       </div>
                       <a
                         href={s.url}

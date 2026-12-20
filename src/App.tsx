@@ -111,7 +111,7 @@ export default function App({ urlInitiale }: Props) {
                 Comparateur macro-économique — Présidentielle 2027 (2026–2035)
               </h1>
               <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
-                Simulez et comparez sur 10 ans l’impact de chaque programme sur la croissance du PIB, le chômage BIT, les recettes, les dépenses, le déficit et la dette publique face à la tendance sans réforme.
+                Simulez et comparez sur 10 ans l’impact de chaque programme sur la croissance du PIB, le chômage BIT, les finances publiques, les inégalités de niveau de vie, la pauvreté monétaire relative et le pouvoir d’achat médian face à la tendance sans réforme. Les trois derniers indicateurs sont des estimations conditionnelles du module distributionnel documenté dans la page Méthode.
               </p>
             </section>
 

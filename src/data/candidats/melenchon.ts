@@ -131,6 +131,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1', 'LFI_S6', 'LFI_ECOLO_2026', 'IPP_PFU_2025', 'FRANCE_STRATEGIE_2023'],
+      ciblageDistribution: { composante: 'ir_patrimoine', centileMin: 0.9 },
     },
     {
       id: 'lfi-an1-holdings-succ',
@@ -190,6 +191,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1'],
+      ciblageDistribution: { composante: 'revenus_patrimoine', centileMin: 0.9 },
     },
     {
       id: 'lfi-an1-fraude',
@@ -211,6 +213,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: ZERO_VERS_AP,
       statut: 'evaluation-externe',
       refs: ['LFI_S6'],
+      ciblageDistribution: { composante: 'revenus_patrimoine', centileMin: 0.7 },
     },
     {
       id: 'lfi-ap-exo-hautes',
@@ -230,6 +233,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: ZERO_VERS_AP,
       statut: 'evaluation-externe',
       refs: ['LFI_S6'],
+      ciblageDistribution: { composante: 'prelevements_menages', centileMin: 0.5 },
     },
     {
       id: 'lfi-ap-mutuelles',

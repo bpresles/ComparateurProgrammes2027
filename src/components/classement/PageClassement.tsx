@@ -85,6 +85,9 @@ const ICONES_CRITERES_MACRO = {
   chomage: Users,
   deficit: Wallet,
   dette: Landmark,
+  gini: Scale,
+  pauvrete: HeartPulse,
+  pouvoirAchat: TrendingUp,
 } as const
 
 const CRITERES_MACRO_DETAIL: readonly {
@@ -96,6 +99,9 @@ const CRITERES_MACRO_DETAIL: readonly {
   { id: 'chomage', label: 'Chômage BIT', format: (v) => `${fmtNombre(v, 1)}\u00A0%` },
   { id: 'deficit', label: 'Déficit public', format: (v) => `${fmtNombre(v, 1)}\u00A0%` },
   { id: 'dette', label: 'Dette publique', format: (v) => `${fmtNombre(v, 1)}\u00A0%` },
+  { id: 'gini', label: 'Gini', format: (v) => fmtNombre(v, 3) },
+  { id: 'pauvrete', label: 'Pauvreté relative', format: (v) => `${fmtNombre(v, 1)}\u00A0%` },
+  { id: 'pouvoirAchat', label: 'Pouvoir d’achat', format: (v) => `${fmtNombre(v, 1)}\u00A0base 100` },
 ]
 
 function formaterRang(rang: number): string {
@@ -111,7 +117,12 @@ function formaterValeurMacro(critere: CritereClassement, valeur: number): string
     case 'chomage':
     case 'deficit':
     case 'dette':
+    case 'pauvrete':
       return `${fmtNombre(valeur, 1)}\u00A0%`
+    case 'gini':
+      return fmtNombre(valeur, 3)
+    case 'pouvoirAchat':
+      return `${fmtNombre(valeur, 1)}\u00A0base 100`
   }
 }
 
@@ -121,6 +132,12 @@ function formaterEcartMacro(critere: CritereClassement, ecart: number): string {
   }
   if (critere === 'croissance') {
     return `${fmtPts(ecart, 2, true)}/an vs sans réforme`
+  }
+  if (critere === 'gini') {
+    return `${fmtNombre(ecart, 3, true)} vs sans réforme`
+  }
+  if (critere === 'pouvoirAchat') {
+    return `${fmtPts(ecart, 1, true)} d’indice vs sans réforme`
   }
   return `${fmtPts(ecart, 1, true)} vs sans réforme`
 }
@@ -256,7 +273,7 @@ function CarteLigneMacro({
         </div>
       </div>
 
-      <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-7">
         {CRITERES_MACRO_DETAIL.map((item) => {
           const actif = critere === item.id
           const valeur = ligne.metriques[item.id]
@@ -340,9 +357,15 @@ export function PageClassement({
           <div>
             <h1 className="text-lg font-extrabold text-ink sm:text-xl">{titreH1}</h1>
             <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
-              Classement par défaut selon l’<strong className="text-ink">impact sur le fond (/100)</strong>, avec la <strong className="text-ink">qualité formelle (/100)</strong> affichée en parallèle et bascule dédiée. L’onglet « Économie » intègre les indicateurs macro-économiques 2026–2035.
+              Classement par défaut selon l’<strong className="text-ink">impact sur le fond (/100)</strong>, avec la <strong className="text-ink">qualité formelle (/100)</strong> affichée en parallèle et bascule dédiée. L’onglet « Économie » intègre les sept indicateurs macro-économiques et distributionnels 2026–2035, y compris dans le score Global et l’Impact sur le fond.
             </p>
           </div>
+
+        {domaine === 'economie' && (
+          <p className="mt-2 rounded-lg bg-surface-alt px-3 py-2 text-xs leading-relaxed text-ink-soft">
+            Gini, pauvreté relative et pouvoir d’achat médian sont des estimations conditionnelles du module distributionnel simplifié (nowcast ERFS 2024 pour 2026), pas des mesures officielles. Leurs échelles de notation sont des conventions affichées dans le détail.
+          </p>
+        )}
 
           {!estVueMacro ? (
             <div
@@ -542,7 +565,7 @@ export function PageClassement({
               <strong className="text-ink">{classementMacro.metaCritere.label}</strong> (
               {classementMacro.metaHorizon.label}) : {classementMacro.metaCritere.description}
             </span>
-            <span className="shrink-0 font-semibold text-brand">
+            <span className="min-w-0 font-semibold text-brand sm:shrink-0">
               {classementMacro.metaCritere.directionTexte}
             </span>
           </div>

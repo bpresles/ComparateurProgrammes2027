@@ -6,6 +6,7 @@ import {
   calculerClassementGlobalDomaines,
 } from './classementDomaines'
 import { calculerComparaison } from './comparateur'
+import { calculerEvaluationCategorie } from './evaluationProgrammes'
 
 describe('Classement des programmes économiques', () => {
   it('classe les 6 candidats (rangs 1 à 6) et positionne la référence Sans réforme sans rang', () => {
@@ -32,7 +33,7 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('respecte le sens de tri exact de chaque critère (plus haut pour global/croissance, plus bas pour chômage/déficit/dette)', () => {
+  it('respecte le sens de tri exact de chaque critère (plus haut pour global/croissance/pouvoir d’achat, plus bas pour chômage/déficit/dette/Gini/pauvreté)', () => {
     for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
       for (const horizon of HORIZONS_CLASSEMENT) {
@@ -52,18 +53,39 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('calcule un indice Global objectif (moyenne à parts égales des 4 sous-scores sur repères fixes, sans 0 ni 100 artificiel)', () => {
+  it('calcule un indice Global objectif (moyenne à parts égales des 7 sous-scores sur repères fixes, sans 0 ni 100 artificiel)', () => {
     for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
       for (const horizon of HORIZONS_CLASSEMENT) {
         const res = calculerClassement(cmp, 'global', horizon.id)
         for (const ligne of res.lignes) {
-          const { croissance, chomage, deficit, dette, global } = ligne.sousScores
-          for (const s of [croissance, chomage, deficit, dette, global]) {
+          const {
+            croissance,
+            chomage,
+            deficit,
+            dette,
+            gini,
+            pauvrete,
+            pouvoirAchat,
+            global,
+          } = ligne.sousScores
+          for (const s of [
+            croissance,
+            chomage,
+            deficit,
+            dette,
+            gini,
+            pauvrete,
+            pouvoirAchat,
+            global,
+          ]) {
             expect(s).toBeGreaterThanOrEqual(0)
             expect(s).toBeLessThanOrEqual(100)
           }
-          expect(global).toBeCloseTo((croissance + chomage + deficit + dette) / 4, 8)
+          expect(global).toBeCloseTo(
+            (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7,
+            8,
+          )
           expect(ligne.valeurPrincipale).toBeCloseTo(global, 8)
           // Aucun programme ni la référence n'obtient artificiellement 100/100 ou 0/100
           expect(global).toBeGreaterThan(5)
@@ -134,5 +156,34 @@ describe('Classement des programmes économiques', () => {
         }
       }
     }
+  })
+
+  it('intègre Gini, pauvreté et pouvoir d’achat au global et au détail macro Économie', () => {
+    const cmp = calculerComparaison('median')
+    for (const critere of ['gini', 'pauvrete', 'pouvoirAchat'] as const) {
+      const res = calculerClassement(cmp, critere, '2027-2035')
+      expect(res.lignes).toHaveLength(7)
+      expect(Number.isFinite(res.reference.metriques[critere])).toBe(true)
+      expect(res.metaCritere.plusHautEstMieux).toBe(critere === 'pouvoirAchat')
+    }
+
+    const evaluation = calculerEvaluationCategorie('economie', 'melenchon', cmp)
+    const dimension = evaluation.evaluationFond.dimensions.find((d) => d.dimensionId === 'eco-d1')!
+    const details = dimension.detailMacro ?? []
+    expect(details.map((d) => d.id)).toEqual([
+      'eco-f-m1',
+      'eco-f-m2',
+      'eco-f-m3',
+      'eco-f-m4',
+      'eco-f-m5',
+      'eco-f-m6',
+      'eco-f-m7',
+      'eco-f-m8',
+    ])
+    expect(details.reduce((s, d) => s + d.score, 0)).toBeCloseTo(dimension.score, 8)
+    expect(details.reduce((s, d) => s + d.max, 0)).toBeCloseTo(dimension.max, 8)
+    expect(details.slice(-3).map((d) => d.libelle).join(' ')).toContain('Gini')
+    expect(details.slice(-3).map((d) => d.libelle).join(' ')).toContain('Pauvreté')
+    expect(details.slice(-3).map((d) => d.libelle).join(' ')).toContain('Pouvoir d’achat')
   })
 })

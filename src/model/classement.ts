@@ -2,7 +2,15 @@ import { BASELINE_SERIE, CANDIDATS } from '../data/candidats'
 import type { ComparaisonComplete } from './comparateur'
 import type { MetadataSerie, PointAnnuel, ScenarioExecution, SerieId } from './types'
 
-export type CritereClassement = 'global' | 'croissance' | 'chomage' | 'deficit' | 'dette'
+export type CritereClassement =
+  | 'global'
+  | 'croissance'
+  | 'chomage'
+  | 'deficit'
+  | 'dette'
+  | 'gini'
+  | 'pauvrete'
+  | 'pouvoirAchat'
 export type CritereElementaire = Exclude<CritereClassement, 'global'>
 export type HorizonClassement = '2027-2035' | 2030 | 2032 | 2035
 
@@ -21,8 +29,8 @@ export const CRITERES_CLASSEMENT: readonly MetaCritereClassement[] = [
     label: 'Global',
     labelCourt: 'Global',
     description:
-      'Indice synthétique sur 100 combinant à parts égales (25 % chacun) la croissance, le chômage, le déficit public et la dette publique.',
-    directionTexte: 'Score le plus élevé en premier (moyenne à parts égales des 4 critères)',
+      'Indice synthétique sur 100 combinant à parts égales (1/7 chacun) la croissance, le chômage, le déficit, la dette, le Gini, la pauvreté relative et le pouvoir d’achat médian.',
+    directionTexte: 'Score le plus élevé en premier (moyenne à parts égales des 7 critères)',
     plusHautEstMieux: true,
   },
   {
@@ -57,6 +65,30 @@ export const CRITERES_CLASSEMENT: readonly MetaCritereClassement[] = [
     directionTexte: 'Dette la plus basse en premier',
     plusHautEstMieux: false,
   },
+  {
+    id: 'gini',
+    label: 'Inégalités (Gini)',
+    labelCourt: 'Gini',
+    description: 'Indice de Gini du niveau de vie disponible par UC, entre 0 et 1.',
+    directionTexte: 'Gini le plus bas en premier',
+    plusHautEstMieux: false,
+  },
+  {
+    id: 'pauvrete',
+    label: 'Pauvreté relative',
+    labelCourt: 'Pauvreté',
+    description: 'Part des personnes sous 60 % du niveau de vie médian contemporain.',
+    directionTexte: 'Pauvreté la plus basse en premier',
+    plusHautEstMieux: false,
+  },
+  {
+    id: 'pouvoirAchat',
+    label: 'Pouvoir d’achat',
+    labelCourt: 'Pouvoir d’achat',
+    description: 'Niveau de vie médian réel par UC déflaté par l’IPC, base 100 en 2026.',
+    directionTexte: 'Pouvoir d’achat le plus élevé en premier',
+    plusHautEstMieux: true,
+  },
 ] as const
 
 export interface MetaHorizonClassement {
@@ -76,6 +108,9 @@ export const HORIZONS_CLASSEMENT: readonly MetaHorizonClassement[] = [
       chomage: 'Chômage moyen 2027–2035',
       deficit: 'Déficit moyen 2027–2035',
       dette: 'Dette en 2035',
+      gini: 'Gini moy. 2027–2035',
+      pauvrete: 'Pauvreté moy. 2027–2035',
+      pouvoirAchat: 'Pouvoir d’achat en 2035',
     },
   },
   {
@@ -87,6 +122,9 @@ export const HORIZONS_CLASSEMENT: readonly MetaHorizonClassement[] = [
       chomage: 'Chômage en 2030',
       deficit: 'Déficit en 2030',
       dette: 'Dette en 2030',
+      gini: 'Gini en 2030',
+      pauvrete: 'Pauvreté en 2030',
+      pouvoirAchat: 'Pouvoir d’achat en 2030',
     },
   },
   {
@@ -98,6 +136,9 @@ export const HORIZONS_CLASSEMENT: readonly MetaHorizonClassement[] = [
       chomage: 'Chômage en 2032',
       deficit: 'Déficit en 2032',
       dette: 'Dette en 2032',
+      gini: 'Gini en 2032',
+      pauvrete: 'Pauvreté en 2032',
+      pouvoirAchat: 'Pouvoir d’achat en 2032',
     },
   },
   {
@@ -109,6 +150,9 @@ export const HORIZONS_CLASSEMENT: readonly MetaHorizonClassement[] = [
       chomage: 'Chômage en 2035',
       deficit: 'Déficit en 2035',
       dette: 'Dette en 2035',
+      gini: 'Gini en 2035',
+      pauvrete: 'Pauvreté en 2035',
+      pouvoirAchat: 'Pouvoir d’achat en 2035',
     },
   },
 ] as const
@@ -118,6 +162,12 @@ export interface MetriquesSerieClassement {
   chomage: number
   deficit: number
   dette: number
+  /** Gini moyen sur la période, ou valeur à l’année cible. */
+  gini: number
+  /** Pauvreté relative moyenne sur la période, ou valeur à l’année cible (%). */
+  pauvrete: number
+  /** Indice de pouvoir d’achat médian à l’année de fin de période (base 100 en 2026). */
+  pouvoirAchat: number
 }
 
 export interface SousScoresClassement {
@@ -125,6 +175,9 @@ export interface SousScoresClassement {
   chomage: number
   deficit: number
   dette: number
+  gini: number
+  pauvrete: number
+  pouvoirAchat: number
   global: number
 }
 
@@ -193,7 +246,10 @@ function extraireMetriques(
     const chomage = periode.reduce((s, p) => s + p.chomageBit, 0) / nbAnnees
     const deficit = periode.reduce((s, p) => s + p.deficitPct, 0) / nbAnnees
     const dette = pFin.dettePct
-    return { croissance, chomage, deficit, dette }
+    const gini = periode.reduce((s, p) => s + p.giniNiveauVie, 0) / nbAnnees
+    const pauvrete = periode.reduce((s, p) => s + p.tauxPauvrete, 0) / nbAnnees
+    const pouvoirAchat = pFin.pouvoirAchatMedian
+    return { croissance, chomage, deficit, dette, gini, pauvrete, pouvoirAchat }
   }
 
   const pCible = points.find((p) => p.annee === horizon) ?? points[points.length - 1]
@@ -204,6 +260,9 @@ function extraireMetriques(
     chomage: pCible.chomageBit,
     deficit: pCible.deficitPct,
     dette: pCible.dettePct,
+    gini: pCible.giniNiveauVie,
+    pauvrete: pCible.tauxPauvrete,
+    pouvoirAchat: pCible.pouvoirAchatMedian,
   }
 }
 
@@ -213,6 +272,10 @@ function extraireMetriques(
  * - Chômage BIT : 11,5 % (0, chômage de masse) à 4,5 % (100, plein emploi frictionnel OCDE)
  * - Déficit public : 8,0 % PIB (0, dérive critique) à 0,0 % PIB (100, équilibre budgétaire ; 3 % Maastricht = 62,5)
  * - Dette publique : 160 % PIB (0, tension critique) à 60 % PIB (100, critère de Maastricht)
+ * - Gini : 0,45 (0, inégalités très élevées) à 0,20 (100, inégalités faibles)
+ * - Pauvreté relative : 25 % (0) à 5 % (100)
+ * - Pouvoir d’achat médian : indice 90 (0) à 110 (100), base 100 en 2026
+ * Les trois derniers repères sont des conventions de notation explicites, pas des seuils optimaux estimés.
  * Aucun programme ne peut ainsi obtenir artificiellement 100/100 ou 0/100 par simple comparaison relative.
  */
 export const ECHELLES_OBJECTIVES_CLASSEMENT: Record<
@@ -238,6 +301,21 @@ export const ECHELLES_OBJECTIVES_CLASSEMENT: Record<
     plancherZero: 160.0,
     plafondCent: 60.0,
     labelReference: 'de 160 % à 60 % du PIB (Maastricht)',
+  },
+  gini: {
+    plancherZero: 0.45,
+    plafondCent: 0.2,
+    labelReference: 'de 0,45 à 0,20 (convention de notation, pas un optimum estimé)',
+  },
+  pauvrete: {
+    plancherZero: 25.0,
+    plafondCent: 5.0,
+    labelReference: 'de 25 % à 5 % de pauvreté relative (convention de notation)',
+  },
+  pouvoirAchat: {
+    plancherZero: 90.0,
+    plafondCent: 110.0,
+    labelReference: 'd’un indice 90 à 110, base 100 en 2026 (convention de notation)',
   },
 } as const
 
@@ -275,8 +353,21 @@ export function calculerClassement(
     const chomage = scoreSurEchelleObjective('chomage', m.chomage)
     const deficit = scoreSurEchelleObjective('deficit', m.deficit)
     const dette = scoreSurEchelleObjective('dette', m.dette)
-    const global = (croissance + chomage + deficit + dette) / 4
-    sousScoresParId.set(id, { croissance, chomage, deficit, dette, global })
+    const gini = scoreSurEchelleObjective('gini', m.gini)
+    const pauvrete = scoreSurEchelleObjective('pauvrete', m.pauvrete)
+    const pouvoirAchat = scoreSurEchelleObjective('pouvoirAchat', m.pouvoirAchat)
+    const global =
+      (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7
+    sousScoresParId.set(id, {
+      croissance,
+      chomage,
+      deficit,
+      dette,
+      gini,
+      pauvrete,
+      pouvoirAchat,
+      global,
+    })
   }
 
   const baseScores = sousScoresParId.get('baseline')!
@@ -318,6 +409,9 @@ export function calculerClassement(
         chomage: metriques.chomage - baseMet.chomage,
         deficit: metriques.deficit - baseMet.deficit,
         dette: metriques.dette - baseMet.dette,
+        gini: metriques.gini - baseMet.gini,
+        pauvrete: metriques.pauvrete - baseMet.pauvrete,
+        pouvoirAchat: metriques.pouvoirAchat - baseMet.pouvoirAchat,
       },
       sousScores,
     }

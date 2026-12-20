@@ -66,6 +66,7 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       profil: [1, 1, 0, 0, 0, 0, 0, 0, 0],
       statut: 'officiel-programme',
       refs: ['GLUCK_CEPIC', 'IPP_FISCALITE'],
+      ciblageDistribution: { composante: 'ir_patrimoine', centileMin: 0.99 },
     },
     {
       id: 'gluck-heritages',
@@ -76,6 +77,7 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       profil: [0.40, 0.85, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['GLUCK_PROG', 'INSEE_SUCCESSIONS', 'CPO_2026', 'COUR_COMPTES_DUTREIL_2026', 'PFL_2026'],
+      ciblageDistribution: { composante: 'ir_patrimoine', centileMin: 0.99 },
     },
     {
       id: 'gluck-isf-clim',
@@ -95,6 +97,7 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       profil: [0.40, 0.85, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['GLUCK_PROG'],
+      ciblageDistribution: { composante: 'salaires', centileMax: 0.6 },
     },
     {
       id: 'gluck-superprofits',

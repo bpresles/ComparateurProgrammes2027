@@ -30,6 +30,8 @@ export const SOCLE_2026 = {
   pibNominalMd: PIB_2026_CALCULE,
   croissanceReellePct: CROISSANCE_2026,
   deflateurPct: INFLATION_DEFAUT,
+  /** IPC 2026 (Commission européenne), distinct du déflateur du PIB ci-dessus. */
+  inflationConsoPct: 2.6,
   chomageBitPct: 8.2,
   nairuPct: 8.2,
   populationActiveM: 31.834,
@@ -73,6 +75,8 @@ export const TENDANCIEL_PARAMS = {
    * 2,0 %/an dès 2029 : cible officielle d'inflation de la BCE (convention du Debt Sustainability Monitor).
    */
   inflationPct: [1.66, 1.53, 2.48, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] as readonly number[],
+  /** IPC (%/an) utilisé pour déflater le niveau de vie médian : 2,6 % en 2026, 2,9 % en 2027, 2,1 % en 2028, puis cible 2 %. */
+  inflationConsoPct: [2.6, 2.9, 2.1, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0] as readonly number[],
   /** NAIRU tendanciel (% de la population active) : 8,2 % (en cohérence avec T3 2026). */
   nairuPct: [8.2, 8.25, 8.3, 8.3, 8.25, 8.2, 8.2, 8.2, 8.2, 8.2] as readonly number[],
   /**

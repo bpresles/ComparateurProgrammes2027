@@ -43,34 +43,97 @@ function calculerScoreDimensionMacro(
     const gainPibPotentielPct = (p2035.pibPotentiel / base2035.pibPotentiel - 1) * 100
     const scoreCroiss = ligne.sousScores.croissance
     const scorePotentiel = clamp01((gainPibPotentielPct - -3.0) / (4.0 - -3.0)) * 100
-    const scoreGlobal = ligne.sousScores.global
-    const pct = 0.45 * scoreCroiss + 0.3 * scorePotentiel + 0.25 * scoreGlobal
+    // La structure historique est conservée : 45 % croissance + 30 % potentiel + 25 % score global.
+    // Le score global compte désormais 7 critères ; on décompose ses 25 % pour rendre chaque
+    // contribution visible, y compris les trois indicateurs distributionnels.
+    const poidsGlobal = 0.25
+    const poidsCritereGlobal = poidsGlobal / 7
+    const poidsCroissance = 0.45 + poidsCritereGlobal
+    const poidsPotentiel = 0.3
+    const pct =
+      poidsCroissance * scoreCroiss +
+      poidsPotentiel * scorePotentiel +
+      poidsCritereGlobal *
+        (ligne.sousScores.chomage +
+          ligne.sousScores.deficit +
+          ligne.sousScores.dette +
+          ligne.sousScores.gini +
+          ligne.sousScores.pauvrete +
+          ligne.sousScores.pouvoirAchat)
     const score = (pct / 100) * dim.poids
+    const detail = (
+      id: string,
+      libelle: string,
+      scoreSur100: number,
+      poids: number,
+      precision: string,
+    ): SousNoteCritere => ({
+      id,
+      libelle,
+      score: (scoreSur100 / 100) * dim.poids * poids,
+      max: dim.poids * poids,
+      detail: precision,
+    })
 
     return {
       score,
       detailMacro: [
-        {
-          id: 'eco-f-m1',
-          libelle: `Croissance réelle moy. 2027–2035 (${fmtNombre(ligne.metriques.croissance, 2, true)}\u00A0%/an)`,
-          score: (scoreCroiss / 100) * dim.poids * 0.45,
-          max: dim.poids * 0.45,
-          detail: `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.croissance.labelReference}.`,
-        },
-        {
-          id: 'eco-f-m2',
-          libelle: `Capacité de production (PIB potentiel) en 2035 : ${fmtPct(gainPibPotentielPct, 2, true)} vs tendance sans réforme`,
-          score: (scorePotentiel / 100) * dim.poids * 0.3,
-          max: dim.poids * 0.3,
-          detail: 'Repère absolu de −3,0 % à +4,0 % de PIB potentiel cumulé en 2035.',
-        },
-        {
-          id: 'eco-f-m3',
-          libelle: `Équilibre macroéconomique d’ensemble (${fmtNombre(scoreGlobal, 1)}/100)`,
-          score: (scoreGlobal / 100) * dim.poids * 0.25,
-          max: dim.poids * 0.25,
-          detail: 'Intègre les boucles chômage, déficit et dette du simulateur macro.',
-        },
+        detail(
+          'eco-f-m1',
+          `Croissance réelle moy. 2027–2035 (${fmtNombre(ligne.metriques.croissance, 2, true)}\u00A0%/an)`,
+          scoreCroiss,
+          poidsCroissance,
+          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.croissance.labelReference} ; poids direct 45 % + part du score global.`,
+        ),
+        detail(
+          'eco-f-m2',
+          `Capacité de production (PIB potentiel) en 2035 : ${fmtPct(gainPibPotentielPct, 2, true)} vs tendance sans réforme`,
+          scorePotentiel,
+          poidsPotentiel,
+          'Repère absolu de −3,0 % à +4,0 % de PIB potentiel cumulé en 2035.',
+        ),
+        detail(
+          'eco-f-m3',
+          `Chômage BIT moy. 2027–2035 (${fmtPct(ligne.metriques.chomage, 1)})`,
+          ligne.sousScores.chomage,
+          poidsCritereGlobal,
+          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.chomage.labelReference}.`,
+        ),
+        detail(
+          'eco-f-m4',
+          `Déficit public moy. 2027–2035 (${fmtPct(ligne.metriques.deficit, 1)})`,
+          ligne.sousScores.deficit,
+          poidsCritereGlobal,
+          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.deficit.labelReference}.`,
+        ),
+        detail(
+          'eco-f-m5',
+          `Dette publique en 2035 (${fmtPct(ligne.metriques.dette, 1)})`,
+          ligne.sousScores.dette,
+          poidsCritereGlobal,
+          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.dette.labelReference}.`,
+        ),
+        detail(
+          'eco-f-m6',
+          `Gini du niveau de vie (${fmtNombre(ligne.metriques.gini, 3)})`,
+          ligne.sousScores.gini,
+          poidsCritereGlobal,
+          `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.gini.labelReference} ; plus bas est meilleur.`,
+        ),
+        detail(
+          'eco-f-m7',
+          `Pauvreté relative sous 60 % du médian (${fmtPct(ligne.metriques.pauvrete, 1)})`,
+          ligne.sousScores.pauvrete,
+          poidsCritereGlobal,
+          `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pauvrete.labelReference} ; seuil mobile, plus bas est meilleur.`,
+        ),
+        detail(
+          'eco-f-m8',
+          `Pouvoir d’achat médian réel (${fmtNombre(ligne.metriques.pouvoirAchat, 1)} base 100 en 2026)`,
+          ligne.sousScores.pouvoirAchat,
+          poidsCritereGlobal,
+          `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pouvoirAchat.labelReference} ; plus haut est meilleur.`,
+        ),
       ],
     }
   }

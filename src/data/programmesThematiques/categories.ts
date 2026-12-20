@@ -36,13 +36,13 @@ export const CATEGORIES_PROGRAMMES: readonly RubriqueCategorie[] = [
       {
         id: 'eco-d1',
         code: 'D1',
-        libelle: 'Croissance & PIB potentiel 2027–2035',
-        description: 'Trajectoire macroéconomique simulée (croissance réelle, PIB potentiel et équilibre d’ensemble).',
+        libelle: 'Croissance, PIB potentiel & distribution 2027–2035',
+        description: 'Trajectoire simulée : croissance réelle, PIB potentiel, équilibre macro-budgétaire, Gini, pauvreté relative et pouvoir d’achat médian.',
         poids: 35,
         axeIds: ['eco-1', 'eco-14'],
         critiqueSiInaction: true,
         estDimensionMacro: true,
-        ancrageEmpirique: 'Moteur macro du comparateur, Blanchard & Leigh (2013), Bom & Ligthart (2014)',
+        ancrageEmpirique: 'Moteur macro et module distributionnel du comparateur, Blanchard & Leigh (2013), Bom & Ligthart (2014), Dube (2019), Dolls et al. (2012)'
       },
       {
         id: 'eco-d2',

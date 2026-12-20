@@ -58,6 +58,7 @@ export type CategorieSource =
   | 'academique-fiscalite-patrimoine'
   | 'academique-prix-marches'
   | 'academique-macro-dette'
+  | 'academique-distribution'
   | 'academique-sectoriel'
 
 export type SourceId =
@@ -231,6 +232,26 @@ export type SourceId =
   | 'EAST_HINES_2023'
   | 'CLEMENS_LEWIS_2018'
   | 'BREXIT_PORTES_OBR'
+  | 'INSEE_ERFS_2024'
+  | 'INSEE_DECILES_2024'
+  | 'INSEE_NIVEAU_VIE_DECILES_2024'
+  | 'INSEE_INEGALITES_2024'
+  | 'INSEE_DECOMP_NIVEAU_VIE_2021'
+  | 'INSEE_RDB_UC'
+  | 'INSEE_INFLATION_2022'
+  | 'INSEE_COVID_2020'
+  | 'DARES_MINIMA_SOCIAUX_2025'
+  | 'DUBE_DISTRIBUTION_2019'
+  | 'DOLLS_FUEST_PEICHL_2012'
+  | 'SINTOS_CHLETSOS_2023'
+  | 'BALL_ET_AL_2013'
+  | 'LERMAN_YITZHAKI_1985'
+  | 'FGT_1984'
+  | 'EUROMOD_DOC'
+  | 'EROSA_VENTURA_2002'
+  | 'AGNELLO_SOUSA_2012'
+  | 'PAQUIER_SICSIC_2022'
+  | 'CENGIZ_ET_AL_2019'
 
 export interface SourceReference {
   id: SourceId
@@ -240,6 +261,56 @@ export interface SourceReference {
   date: string
   url: string
   precision?: string
+}
+
+/** Composantes observées du niveau de vie utilisées pour répartir une mesure entre les quantiles. */
+export type ComposanteDistribution =
+  | 'salaires'
+  | 'pensions'
+  | 'allocations_chomage'
+  | 'minima_sociaux'
+  | 'prestations_logement'
+  | 'prestations_familiales'
+  | 'prime_activite'
+  | 'prestations_sociales'
+  | 'minima_sociaux_chomage'
+  | 'prestations_familiales_prime_activite'
+  | 'revenus_patrimoine'
+  | 'revenus_independants'
+  | 'prelevements_menages'
+  | 'ir_patrimoine'
+  | 'uniforme'
+
+export interface CiblageDistribution {
+  composante: ComposanteDistribution
+  /** Bornes de la population concernée, en proportions (0 = bas, 1 = haut). */
+  centileMin?: number
+  centileMax?: number
+  /** Part du montant traité comme revenu monétaire (le solde est en nature ou hors champ). */
+  partRevenuDisponible?: number
+}
+
+export interface FluxDistribution {
+  composante: ComposanteDistribution
+  centileMin: number
+  centileMax: number
+  /** Effet signé sur le revenu disponible des ménages, en Md€ constants 2026. */
+  montantRevenuMdConst: number
+}
+
+export interface ParametresDistribution {
+  /** Croissance annuelle du nombre d'UC (0,006 = 0,6 %). */
+  croissanceUc: number
+  /** Part d'un choc de chômage absorbée par les impôts et prestations automatiques. */
+  absorptionChocChomage: number
+  /** Rapport d'exposition à un choc de prix énergie entre le bas et le haut de distribution. */
+  ratioInflationEnergieBasHaut: number
+  /** Transmission du PIB potentiel au revenu primaire médian. */
+  passThroughPotentiel: number
+  /** Facteur appliqué à la courbe d'incidence du SMIC (0,66 = définition élargie de Dube). */
+  echelleIncidenceSmic: number
+  /** Part des écarts d'inflation par rapport à la baseline indexée sur les revenus (0 = aucune). */
+  indexationDeviationPrix: number
 }
 
 export interface MesureProgramme {
@@ -267,6 +338,12 @@ export interface MesureProgramme {
   profil: readonly number[]
   statut: StatutFiabilite
   refs: readonly SourceId[]
+  /** Incidence distributive optionnelle ; les règles communes par catégorie s'appliquent sinon. */
+  ciblageDistribution?: CiblageDistribution
+  /** Part du montant répercutée sur les prix à la consommation (0 à 1). */
+  transmissionPrixConso?: number
+  /** Distingue un choc de prix énergie d'un choc de prix commun pour son incidence distributive. */
+  chocPrixEnergie?: boolean
   note?: string
 }
 
@@ -405,7 +482,12 @@ export interface PointAnnuel {
   outputGap: number
   croissanceReelle: number
   croissancePotentielle: number
+  /** Déflateur du PIB (%/an), distinct de l'inflation des prix à la consommation. */
   inflation: number
+  /** Inflation IPC (%/an) utilisée pour le niveau de vie réel. */
+  inflationConso: number
+  /** Indice IPC cumulé, base 1 en 2026. */
+  indicePrixConso: number
   chomageBit: number
   nairu: number
   recettesMd: number
@@ -429,6 +511,18 @@ export interface PointAnnuel {
   fuiteExterieureActive: boolean
   /** Écart de production d'origine budgétaire avant écrêtement de surchauffe. */
   ogFiscalBrut: number
+  /** Coefficient de Gini du niveau de vie (revenu disponible par UC), entre 0 et 1. */
+  giniNiveauVie: number
+  /** Part de la population sous 60 % du niveau de vie médian contemporain (%). */
+  tauxPauvrete: number
+  /**
+   * Niveau de vie médian réel par UC, en euros constants 2026. Les revenus nominaux suivent
+   * la baseline (indexationDeviationPrix = 0) ; l'écart d'IPC candidat/baseline est appliqué
+   * comme déflation relative, ce qui explique le caractère conditionnel de ce champ.
+   */
+  niveauVieMedianReel: number
+  /** Indice du niveau de vie médian réel par UC, base 100 en 2026. */
+  pouvoirAchatMedian: number
 }
 
 export interface ResultatSimulation {
@@ -445,10 +539,15 @@ export type IndicateurCle =
   | 'depensesPct'
   | 'deficitPct'
   | 'dettePct'
+  | 'giniNiveauVie'
+  | 'tauxPauvrete'
+  | 'pouvoirAchatMedian'
 
 export interface OptionsMoteur {
   /** Permet aux tests historiques H5 de simuler un écart de production initial différent. */
   ogBaseOverride?: readonly number[]
+  /** Sensibilités du module distributionnel ; les valeurs centrales documentées s'appliquent sinon. */
+  distribution?: Partial<ParametresDistribution>
 }
 
 export interface PrecedentHistorique {

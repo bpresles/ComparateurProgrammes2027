@@ -1,4 +1,5 @@
 import { ANNEES, SOCLE_2026, TENDANCIEL_PARAMS } from '../data/baseline'
+import { CONSOMMATION_MENAGES_2026_MD } from '../data/distribution'
 import {
   COEFF_DEMANDE,
   COEFF_FINANCES,
@@ -13,8 +14,10 @@ import {
   TAUX_PALIER_JURIDIQUE,
   type CleIrf,
 } from '../data/parametresModele'
+import { appliquerDistributionAuPoint, regleDistributionMesure } from './distribution'
 import type {
   CategorieInstrument,
+  FluxDistribution,
   LevierMonetaireLigne,
   LeviersStructurels,
   MesureProgramme,
@@ -177,7 +180,7 @@ function ratioRealisationPlanInvestissement(
   return totalAnnonce > 0 ? totalRealise / totalAnnonce : 1.0
 }
 
-function creerPoint2026(og2026: number): PointAnnuel {
+function creerPoint2026(og2026: number, options: OptionsMoteur = {}): PointAnnuel {
   const y = SOCLE_2026.pibNominalMd
   const recettesMd = (SOCLE_2026.recettesPctPib / 100) * y
   const depensesPrimairesMd = (SOCLE_2026.depensesPrimairesPctPib / 100) * y
@@ -187,7 +190,7 @@ function creerPoint2026(og2026: number): PointAnnuel {
   const detteMd = SOCLE_2026.dette2026Md
   const pibPotentiel = y / (1 + og2026 / 100)
 
-  return {
+  const point: PointAnnuel = {
     annee: SOCLE_2026.annee,
     pibNominal: y,
     pibReel: y,
@@ -197,6 +200,8 @@ function creerPoint2026(og2026: number): PointAnnuel {
     croissanceReelle: SOCLE_2026.croissanceReellePct,
     croissancePotentielle: SOCLE_2026.croissanceReellePct,
     inflation: SOCLE_2026.deflateurPct,
+    inflationConso: SOCLE_2026.inflationConsoPct,
+    indicePrixConso: 1,
     chomageBit: SOCLE_2026.chomageBitPct,
     nairu: SOCLE_2026.nairuPct,
     recettesMd,
@@ -216,19 +221,26 @@ function creerPoint2026(og2026: number): PointAnnuel {
     recettesNouvellesDirectesMd: 0,
     fuiteExterieureActive: false,
     ogFiscalBrut: 0,
+    giniNiveauVie: 0,
+    tauxPauvrete: 0,
+    niveauVieMedianReel: 0,
+    pouvoirAchatMedian: 100,
   }
+  return appliquerDistributionAuPoint({ point, base: point, base2026: point, options })
 }
 
 /** Calcule la trajectoire tendancielle « Sans réforme » (2026–2035), alignée sur Insee / Banque de France / PLF 2027. */
 export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnuel[] {
   const ogSerie = options.ogBaseOverride ?? TENDANCIEL_PARAMS.outputGapPct
-  const points: PointAnnuel[] = [creerPoint2026(ogSerie[0])]
+  const points: PointAnnuel[] = [creerPoint2026(ogSerie[0], options)]
 
   for (let i = 1; i < ANNEES.length; i++) {
     const prev = points[i - 1]
     const gPot = TENDANCIEL_PARAMS.croissancePotentiellePct[i]
     const og = ogSerie[i]
     const pi = TENDANCIEL_PARAMS.inflationPct[i]
+    const inflationConso = TENDANCIEL_PARAMS.inflationConsoPct[i]
+    const indicePrixConso = prev.indicePrixConso * (1 + inflationConso / 100)
     const nairu = TENDANCIEL_PARAMS.nairuPct[i]
     const tauxMarche = TENDANCIEL_PARAMS.tauxMarcheOatPct[i]
 
@@ -269,7 +281,7 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
     const deficitMd = depensesTotalesMd - recettesMd
     const detteMd = prev.detteMd + deficitMd
 
-    points.push({
+    const point: PointAnnuel = {
       annee: ANNEES[i],
       pibNominal,
       pibReel,
@@ -279,6 +291,8 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
       croissanceReelle,
       croissancePotentielle: gPot,
       inflation: pi,
+      inflationConso,
+      indicePrixConso,
       chomageBit,
       nairu,
       recettesMd,
@@ -298,7 +312,14 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
       recettesNouvellesDirectesMd: 0,
       fuiteExterieureActive: false,
       ogFiscalBrut: 0,
-    })
+      giniNiveauVie: 0,
+      tauxPauvrete: 0,
+      niveauVieMedianReel: 0,
+      pouvoirAchatMedian: 100,
+    }
+    points.push(
+      appliquerDistributionAuPoint({ point, base: point, base2026: points[0], options }),
+    )
   }
 
   return points
@@ -315,6 +336,11 @@ interface AgregatsAnnee {
   cotisHautesMdConst: number
   invHorsApuMdConst: number
   parCleIrf: Partial<Record<CleIrf, number>>
+  fluxDistribution: FluxDistribution[]
+  /** Choc direct sur l'IPC, en points de pourcentage annuels. */
+  chocPrixConsoDirectPts: number
+  /** Part énergie du choc direct, pour son incidence différenciée par décile. */
+  chocPrixEnergieDirectPts: number
 }
 
 function agregerMesuresAnnee(
@@ -332,6 +358,9 @@ function agregerMesuresAnnee(
   let cotisStandardMdConst = 0
   let cotisHautesMdConst = 0
   const parCleIrf: Partial<Record<CleIrf, number>> = {}
+  const fluxDistribution: FluxDistribution[] = []
+  let chocPrixConsoDirectPts = 0
+  let chocPrixEnergieDirectPts = 0
 
   for (const m of mesures) {
     // Transfert interne APU (ex. CADES -> Sécurité sociale) : strictement 0 Md€ consolidé dans tous les scénarios.
@@ -347,6 +376,26 @@ function agregerMesuresAnnee(
       m.transfertInterneApu,
     )
     const montantEff = m.montantAnneePleine * coefProfil * rho
+
+    const regleDistribution = regleDistributionMesure(m)
+    if (regleDistribution.fluxRevenu && Math.abs(montantEff) > 1e-12) {
+      const sensRevenu = SENS_CATEGORIE[m.categorie] === 'depense' ? 1 : -1
+      fluxDistribution.push({
+        composante: regleDistribution.fluxRevenu.composante,
+        centileMin: regleDistribution.fluxRevenu.centileMin,
+        centileMax: regleDistribution.fluxRevenu.centileMax,
+        montantRevenuMdConst:
+          montantEff * regleDistribution.fluxRevenu.partRevenuDisponible * sensRevenu,
+      })
+    }
+    if (regleDistribution.transmissionPrixConso !== 0) {
+      const chocPrix =
+        (montantEff / CONSOMMATION_MENAGES_2026_MD) *
+        regleDistribution.transmissionPrixConso *
+        100
+      chocPrixConsoDirectPts += chocPrix
+      if (regleDistribution.chocPrixEnergie) chocPrixEnergieDirectPts += chocPrix
+    }
 
     if (SENS_CATEGORIE[m.categorie] === 'depense') {
       depensesMdConst += montantEff
@@ -416,6 +465,9 @@ function agregerMesuresAnnee(
     cotisHautesMdConst,
     invHorsApuMdConst,
     parCleIrf,
+    fluxDistribution,
+    chocPrixConsoDirectPts,
+    chocPrixEnergieDirectPts,
   }
 }
 
@@ -458,6 +510,7 @@ export function simulerProgramme(
   let deltaTauxApparent = 0
   let ageCiblePrec = 0
   let smicPrec = 0
+  let indiceChocEnergieCumul = 1
   let emploisPubPrec = 0
   let emploisChomFilieresPrec = 0
   let immigresFilieresPrec = 0
@@ -629,6 +682,13 @@ export function simulerProgramme(
     )
     const deflateur = prev.deflateur * (1 + inflation / 100)
     const pibNominal = prev.pibNominal * (1 + croissanceReelle / 100) * (1 + inflation / 100)
+    const inflationConso =
+      b.inflationConso + (inflation - b.inflation) + agg.chocPrixConsoDirectPts
+    const indicePrixConso = prev.indicePrixConso * (1 + inflationConso / 100)
+    indiceChocEnergieCumul = Math.max(
+      0.01,
+      indiceChocEnergieCumul * (1 + (piReg + agg.chocPrixEnergieDirectPts) / 100),
+    )
 
     // 3. Marché du travail : NAIRU, loi d'Okun, emplois publics et emplois directs des filières productives
     const deltaUCoutTrav =
@@ -830,7 +890,7 @@ export function simulerProgramme(
     const deficitMd = depensesTotalesMd - recettesMd
     const detteMd = prev.detteMd + deficitMd + achatsTitresMd
 
-    points.push({
+    const point: PointAnnuel = {
       annee,
       pibNominal,
       pibReel,
@@ -840,6 +900,8 @@ export function simulerProgramme(
       croissanceReelle,
       croissancePotentielle,
       inflation,
+      inflationConso,
+      indicePrixConso,
       chomageBit,
       nairu,
       recettesMd,
@@ -859,7 +921,22 @@ export function simulerProgramme(
       recettesNouvellesDirectesMd,
       fuiteExterieureActive,
       ogFiscalBrut,
-    })
+      giniNiveauVie: 0,
+      tauxPauvrete: 0,
+      niveauVieMedianReel: 0,
+      pouvoirAchatMedian: 100,
+    }
+    points.push(
+      appliquerDistributionAuPoint({
+        point,
+        base: b,
+        base2026: base[0],
+        fluxDistribution: agg.fluxDistribution,
+        smicCiblePct: smicCible,
+        indiceChocEnergieCumul,
+        options,
+      }),
+    )
 
     // Accumulation du capital productif net (uniquement la part d'ajout net de capacité productive, hors substitution)
     // et hystérèse potentielle en cas d'aggravation profonde du sous-emploi (DeLong & Summers 2012, FMI 2023).

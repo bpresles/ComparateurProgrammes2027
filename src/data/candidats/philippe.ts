@@ -63,6 +63,7 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       profil: [0.30, 0.70, 0.90, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['PHIL_PROG', 'UNEDIC', 'UNEDIC_DEGRESSIVITE_2025'],
+      ciblageDistribution: { composante: 'allocations_chomage' },
     },
     {
       id: 'phil-alloc-fam',
@@ -72,6 +73,7 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       profil: [0.25, 0.75, 1, 1, 1, 1, 1, 1, 1],
       statut: 'evaluation-externe',
       refs: ['PHIL_PROG', 'FIPECO'],
+      ciblageDistribution: { composante: 'prestations_familiales_prime_activite' },
     },
     {
       id: 'phil-regalien',
@@ -99,6 +101,7 @@ export const PROGRAMME_PHILIPPE: ProgrammeCandidat = {
       profil: [0.30, 0.75, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['PHIL_PROG', 'CAHUC_CARCILLO_2014', 'PFL_2026'],
+      ciblageDistribution: { composante: 'salaires' },
       note: 'Les évaluations empiriques de la défiscalisation des heures supplémentaires (Cahuc & Carcillo 2014) ne mettent pas en évidence d’effet significatif sur le volume total d’heures travaillées ; l’effet offre retenu ci-dessous correspond uniquement à la flexibilité des accords d’entreprise sur le temps de travail.',
     },
   ],

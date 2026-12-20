@@ -208,7 +208,7 @@ export function construireMetadataPage(
     const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
     title = `Simulateur macro-économique 2027 (2026–2035) | ${SITE_NAME}`
     description =
-      'Simulez l’impact sur 10 ans (2026–2035) des 6 programmes de la présidentielle 2027 : croissance du PIB, chômage BIT, recettes, dépenses, déficit et dette.'
+      'Simulez l’impact sur 10 ans (2026–2035) des 6 programmes de la présidentielle 2027 : croissance, chômage, finances publiques, inégalités de niveau de vie, pauvreté relative et pouvoir d’achat médian.'
     graph.push(
       {
         '@type': 'WebApplication',
@@ -229,9 +229,9 @@ export function construireMetadataPage(
       },
       {
         '@type': 'Dataset',
-        name: 'Trajectoires macroéconomiques comparées France 2026–2035',
+        name: 'Trajectoires macroéconomiques et distributionnelles comparées France 2026–2035',
         description:
-          'Six indicateurs macroéconomiques et budgétaires annuels (2026–2035) pour les 6 candidats et la trajectoire tendancielle sans réforme.',
+          'Neuf indicateurs macroéconomiques, budgétaires et distributionnels annuels (2026–2035) pour les 6 candidats et la trajectoire tendancielle sans réforme. Les trois indicateurs distributionnels sont des estimations conditionnelles d’un module simplifié, pas des prévisions officielles.',
         url: canonicalUrl,
         inLanguage: 'fr-FR',
         isAccessibleForFree: true,
@@ -245,6 +245,9 @@ export function construireMetadataPage(
           'Dépenses publiques (% PIB)',
           'Déficit public (% PIB)',
           'Dette publique (% PIB)',
+          'Indice de Gini du niveau de vie (0–1)',
+          'Pauvreté monétaire relative sous 60 % du médian (%)',
+          'Pouvoir d’achat du niveau de vie médian réel par UC (base 100 en 2026)',
         ],
       },
     )
@@ -376,7 +379,7 @@ export function construireMetadataPage(
     ogType = 'article'
     title = `Méthode, modèle macro et sources 2027 | ${SITE_NAME}`
     description =
-      'Méthodologie complète du comparateur 2027 : socle Insee fin 2026, Scénario médian vs 100 %, notation fond/forme, 39 précédents sectoriels, 11 cas H1–H11 et sources.'
+      'Méthodologie complète du comparateur 2027 : socle Insee fin 2026, scénarios, notation fond/forme, module distributionnel (Gini, pauvreté relative et pouvoir d’achat médian), précédents historiques et sources.'
     graph.push(
       {
         '@type': 'TechArticle',
@@ -536,7 +539,7 @@ export function construireLlmsTxt(
   const lignes: string[] = [
     `# ${SITE_LABEL} (${SITE_NAME})`,
     '',
-    '> Comparateur indépendant et sourcé des 6 programmes économiques de l’élection présidentielle française 2027 (10 thèmes × 15 axes, trajectoires macroéconomiques 2026–2035 et bulletins de notes).',
+    '> Comparateur indépendant et sourcé des 6 programmes économiques de l’élection présidentielle française 2027 (10 thèmes × 15 axes, trajectoires macroéconomiques et distributionnelles 2026–2035 et bulletins de notes).',
     '',
     '## Pages principales',
     `- [Comparateur de programmes — Économie (Accueil)](${urlAbsolue(siteUrl, urlAccueil())})`,

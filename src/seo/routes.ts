@@ -145,7 +145,7 @@ export interface RouteStatique {
   changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly'
 }
 
-/** Liste exacte des 35 routes canoniques indexables (hors /404). */
+/** Liste des routes canoniques indexables (hors /404). */
 export function listerRoutesStatiques(): readonly RouteStatique[] {
   const routes: RouteStatique[] = [{ path: '/', priority: '1.0', changefreq: 'weekly' }]
 

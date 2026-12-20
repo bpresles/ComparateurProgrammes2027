@@ -12,6 +12,7 @@ interface ConfigIndicateur {
   titre: string
   sousTitre: string
   unite: string
+  decimales?: number
   repere?: { valeur: number; label: string }
   ligneZero?: boolean
 }
@@ -56,6 +57,27 @@ const INDICATEURS: readonly ConfigIndicateur[] = [
     sousTitre: 'Total des emprunts publics cumulés.',
     unite: '% du PIB',
   },
+  {
+    cle: 'giniNiveauVie',
+    titre: '7. Inégalités de niveau de vie',
+    sousTitre: 'Indice de Gini du revenu disponible par unité de consommation : plus il est élevé, plus les inégalités sont fortes.',
+    unite: 'indice (0–1)',
+    decimales: 3,
+  },
+  {
+    cle: 'tauxPauvrete',
+    titre: '8. Pauvreté monétaire relative',
+    sousTitre: 'Part des personnes sous 60 % du niveau de vie médian contemporain, seuil mobile.',
+    unite: '% des personnes',
+    decimales: 1,
+  },
+  {
+    cle: 'pouvoirAchatMedian',
+    titre: '9. Pouvoir d’achat médian',
+    sousTitre: 'Niveau de vie médian réel par UC déflaté par l’IPC, et non RDB moyen par UC des comptes nationaux.',
+    unite: 'base 100 en 2026',
+    decimales: 1,
+  },
 ]
 
 interface Props {
@@ -75,8 +97,8 @@ export function GrilleIndicateurs({
   const metaScenario = SCENARIOS_META[comparaison.scenario]
 
   return (
-    <section aria-label="Trajectoires des six indicateurs économiques de 2026 à 2035" className="space-y-3">
-      <h2 className="sr-only">Trajectoires des six indicateurs économiques de 2026 à 2035</h2>
+    <section aria-label="Trajectoires des neuf indicateurs économiques de 2026 à 2035" className="space-y-3">
+      <h2 className="sr-only">Trajectoires des neuf indicateurs économiques de 2026 à 2035</h2>
       <div
         className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs shadow-2xs sm:text-sm"
         title={metaScenario.infobulle}
@@ -92,6 +114,9 @@ export function GrilleIndicateurs({
           Périmètre APU consolidé (SEC 2010 / Maastricht) · Transferts internes neutres
         </span>
       </div>
+      <p className="rounded-xl border border-line bg-surface-alt px-4 py-2.5 text-xs leading-relaxed text-ink-soft">
+        <strong className="text-ink">Indicateurs 7 à 9 — module distributionnel simplifié :</strong> nowcast 2026 recalé sur ERFS 2024, puis estimations conditionnelles 2026–2035. Ce ne sont ni des prévisions officielles ni une microsimulation EUROMOD. La pauvreté utilise un seuil relatif mobile ; une inflation uniforme ne change ni le Gini ni ce taux de pauvreté.
+      </p>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
         {INDICATEURS.map((ind) => {
           const series: SerieGraphique[] = metasActives.map((meta) => ({
@@ -110,6 +135,7 @@ export function GrilleIndicateurs({
               titre={ind.titre}
               sousTitre={ind.sousTitre}
               unite={ind.unite}
+              decimales={ind.decimales}
               annees={ANNEES}
               series={series}
               valeur2026={ptsBase[0][ind.cle]}

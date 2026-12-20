@@ -1,17 +1,25 @@
 # Comparateur de programmes — Présidentielle 2027 (2026–2035)
 
-Application web pédagogique et indépendante permettant de comparer l’impact macroéconomique et budgétaire de **6 programmes économiques de l’élection présidentielle de 2027** sur 10 ans (`2026–2035`), face à une trajectoire tendancielle « Sans réforme ».
+Application web pédagogique et indépendante permettant de comparer l’impact macroéconomique, budgétaire et distributionnel de **6 programmes économiques de l’élection présidentielle de 2027** sur 10 ans (`2026–2035`), face à une trajectoire tendancielle « Sans réforme ».
 
 ## Fonctionnalités principales
 
-- **Six indicateurs obligatoires (2026–2035)** : croissance du PIB réel (`%/an`), taux de chômage BIT (`%`), recettes publiques (`% PIB`), dépenses publiques (`% PIB`), déficit public (`% PIB`, convention positive avec repère européen à `3 %` et identité exacte `Déficit = Dépenses − Recettes`) et dette publique (`% PIB`).
+- **Neuf indicateurs (2026–2035)** : croissance du PIB réel (`%/an`), taux de chômage BIT (`%`), recettes publiques (`% PIB`), dépenses publiques (`% PIB`), déficit public (`% PIB`, convention positive avec repère européen à `3 %` et identité exacte `Déficit = Dépenses − Recettes`), dette publique (`% PIB`), indice de Gini du niveau de vie (`0–1`), pauvreté monétaire relative sous `60 %` du médian mobile (`%`) et pouvoir d’achat du niveau de vie médian réel par UC (`base 100 en 2026`). Les trois derniers sont produits par un module distributionnel simplifié documenté dans [`docs/modelisation-distribution.md`](docs/modelisation-distribution.md), et non par une microsimulation EUROMOD.
 - **Six candidats (ordre alphabétique strict)** : Raphaël Glucksmann, Marine Le Pen, David Lisnard, Jean-Luc Mélenchon, Édouard Philippe, Bruno Retailleau — plus la trajectoire de référence « Sans réforme ».
 - **Bascule en 1 clic entre trois scénarios symétriques** (grille juridique à 4 paliers A/B/C/D) :
   - **Scénario médian** *(par défaut)* : à traités européens constants, réalisme économique et comptabilité consolidée (Maastricht) — Palier A pondéré empiriquement, Palier B à 15–20 %, Palier C à 35 %, Palier D strictement à 0 %, transferts internes APU neutres (0 Md€).
   - **Rupture / Révision des traités** : leviers européens et monétaires (Paliers B/C/D) débloqués dans leurs plafonds techniques réels (amortissement naturel du stock BCE), tout en maintenant le réalisme économique sur le Palier A et la comptabilité consolidée.
   - **Programme à 100 %** : exécution intégrale des mesures annoncées sur tous les paliers, en comptabilité consolidée (Maastricht).
 - **Socle commun fin novembre 2026 (Insee 27/11/2026 / Commission européenne 17/11/2026 / PLF 2027)** : PIB 2025 `2 991,1 Md€`, récession technique fin 2026 (T3 révisé à `−0,2 %`, acquis `+0,1 %`, chômage BIT `8,2 %`, épargne `17,9 %` ; recettes `52,2 %`, dépenses `57,7 %`, déficit `5,5 %` et dette fin 2026 `119,2 %` du PIB). Sans réforme, reprise graduelle de `+0,6 %` en 2027 et `+1,4 %` en 2028 puis `1,0 %` en 2029 et `1,05 %` dès 2030 (soit `+1,03 %/an` en moyenne sur 2027–2035), déflateur ancré sur la cible officielle de la BCE (`2,0 %/an` dès 2029), déficit à `5,4 %` en 2027 et `5,7 %` en 2028, qui se creuse ensuite mécaniquement sous l’effet du refinancement progressif de la dette au taux OAT de marché (`6,5 %` en 2032, `6,9 %` en 2035 ; cohérent avec le *Debt Sustainability Monitor 2025* et le *Public Finance Lab 2026*), portant la dette tendancielle à `133,0 %` en 2032 et `141,2 %` en 2035. Stabilisateurs automatiques recalés sur ~`0,57` pt de solde par pt de PIB, multiplicateurs dépendants du cycle (`Blanchard & Leigh`, `Eyraud & Weber`, `Ramey`, `Mésange`, `Benzarti & Carloni`), canal symétrique de population active migratoire et d’appariement sectoriel (`CEPII Chojnicki-Ragot-Sokhna`, `OCDE`, `d’Albis et al.`, `Ortega & Peri`, `FMI Jaumotte et al.`, `East et al. 2023`, `Clemens et al. 2018`, `INSEE/COR`), rendement durable du capital productif `2 %/an` net (hors pure substitution, `Pisani-Ferry & Mahfouz 2023` / `DG Trésor 2025`), hystérèse en récession profonde (`DeLong & Summers`, `FMI 2023`) et paradoxe du labeur (`Eggertsson et al. 2014`).
-- **Interface épurée et accessible** : zéro jargon macroéconomique et zéro curseur sur l’écran principal ; survol synchronisé sur les 6 graphiques SVG, tableau comparatif (`2027`, `2030`, `2032`, `2035`), page dédiée **Classement** (critères `Global`, `Croissance`, `Chômage`, `Déficit public`, `Dette publique` sur `2027–2035` ou par année clé), page **Programmes** (comparatif côte à côte de 1 à 6 candidats sur 10 catégories × 15 axes sourcés avec notation objective sur 100 en 4 piliers), export CSV, fiches synthétiques par candidat, mode clair/sombre et panneau secondaire « Méthode et sources ».
+- **Interface épurée et accessible** : zéro jargon macroéconomique et zéro curseur sur l’écran principal ; survol synchronisé sur les 9 graphiques SVG, tableau comparatif (`2027`, `2030`, `2032`, `2035`), page dédiée **Classement** (critères `Global` à 7 sous-scores, `Croissance`, `Chômage`, `Déficit public`, `Dette publique`, `Gini`, `Pauvreté relative`, `Pouvoir d’achat` sur `2027–2035` ou par année clé, avec intégration dans l’Impact sur le fond Économie), page **Programmes** (comparatif côte à côte de 1 à 6 candidats sur 10 catégories × 15 axes sourcés avec notation objective sur 100 en 4 piliers), export CSV, fiches synthétiques par candidat, mode clair/sombre et panneau secondaire « Méthode et sources ».
+
+### Classement et Impact sur le fond
+
+Le score **Global** du Classement macro combine à parts égales les 7 critères (croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat). Des vues dédiées permettent de classer chaque indicateur séparément. Dans **Économie → Impact sur le fond → D1**, la structure 45 % croissance / 30 % PIB potentiel / 25 % score global est conservée et chaque critère possède une ligne de contribution détaillée. Les échelles Gini (0,45 → 0,20), pauvreté (25 % → 5 %) et pouvoir d’achat (indice 90 → 110) sont des conventions de notation affichées, pas des optima estimés.
+
+### Avertissement distributionnel
+
+Le point 2026 des indicateurs 7 à 9 est un **nowcast** : la distribution ERFS 2024 est reconduite et convertie en euros 2026 avec l’IPC 2025 (+0,9 %) et 2026 (+2,6 %), en attendant ERFS 2026. Les trajectoires sont des estimations conditionnelles à des hypothèses explicites (croissance des UC, transmission du PIB potentiel, ciblage des mesures, stabilisateurs automatiques et incidence du SMIC), pas des prévisions officielles. La pauvreté est relative à un seuil mobile : une inflation uniforme ne change ni le Gini ni ce taux, et une baisse de la pauvreté relative ne prouve pas une baisse de la pauvreté absolue.
 
 ## Commandes
 
@@ -41,12 +49,14 @@ Le workflow GitHub Actions `.github/workflows/veille-programmes.yml` s’exécut
 - `src/data/` : données sourcées et paramètres du modèle (zéro logique).
   - `sources.ts` : registre bibliographique complet (programmes, institutions, littérature empirique).
   - `baseline.ts` : socle France 2026 et trajectoire tendancielle 2026–2035.
+  - `distribution.ts` : calibration INSEE ERFS, composition par décile et paramètres distributionnels sourcés.
   - `parametresModele.ts` : multiplicateurs dynamiques, taux d’exécution et coefficients calibrés.
   - `candidats/` : paramétrage chiffré et sourcé des 6 programmes.
   - `programmesThematiques/` : 10 catégories × 15 axes × 6 candidats (`900` mesures sourcées et critères institutionnels).
   - `precedentsHistoriques.ts` : documentation des 11 cas de validation historique et théorique (H1–H11).
 - `src/model/` : moteur macroéconomique pur (zéro DOM, zéro React).
   - `moteur.ts` : résolution dynamique offre, demande, marché du travail, finances publiques, taux souverains et dette.
+  - `distribution.ts` : quantiles calibrés, Gini, FGT0 à seuil mobile, pouvoir d’achat médian réel et incidence des canaux macro/budgétaires.
   - `comparateur.ts` : calcul groupé des 6 candidats et de la trajectoire de référence.
   - `evaluationProgrammes.ts` : évaluation objective sur 100 (somme des 4 piliers sans plafonnement artificiel) par catégorie et scénario.
   - `validation.ts` : rejeu des 11 précédents H1–H11 dans le moteur exact.

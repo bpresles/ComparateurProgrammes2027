@@ -166,6 +166,7 @@ export const PROGRAMME_LEPEN: ProgrammeCandidat = {
       profil: [0.40, 0.80, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['RN_PROG', 'RN_CONTRE_BUDGET'],
+      ciblageDistribution: { composante: 'salaires', centileMax: 0.6 },
     },
     {
       id: 'rn-impots-prod',
@@ -193,6 +194,7 @@ export const PROGRAMME_LEPEN: ProgrammeCandidat = {
       profil: [0.40, 0.85, 1, 1, 1, 1, 1, 1, 1],
       statut: 'evaluation-externe',
       refs: ['RN_PROG', 'FIPECO', 'OFCE'],
+      ciblageDistribution: { composante: 'ir_patrimoine', centileMin: 0.9 },
     },
     {
       id: 'rn-fraude-tva',

@@ -58,6 +58,7 @@ export const PROGRAMME_RETAILLEAU: ProgrammeCandidat = {
       profil: [0.25, 0.50, 0.70, 0.85, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['RET_PROG', 'RET_LCP_SENAT', 'UNEDIC_DEGRESSIVITE_2025'],
+      ciblageDistribution: { composante: 'minima_sociaux_chomage' },
     },
     {
       id: 'ret-immig-prestations',
@@ -120,6 +121,7 @@ export const PROGRAMME_RETAILLEAU: ProgrammeCandidat = {
       profil: [0.20, 0.45, 0.70, 0.90, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['RET_PROG', 'RET_LCP_SENAT'],
+      ciblageDistribution: { composante: 'salaires', centileMax: 0.6 },
     },
     {
       id: 'ret-fraude-fisc',

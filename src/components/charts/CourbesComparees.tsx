@@ -56,8 +56,11 @@ export function CourbesComparees({
   const x = echelle(annees[0], annees[annees.length - 1], L, W - R)
   const y = echelle(lo, hi, H - B, T)
   const ticks = graduations(lo, hi, 5)
-  const decTicks =
+  const decTicksBase =
     ticks.length > 1 && !Number.isInteger(Math.round((ticks[1] - ticks[0]) * 1e9) / 1e9) ? 1 : 0
+  // Au-delà d'une décimale (notamment pour le Gini), conserver la précision de l'indicateur
+  // sur les graduations : un arrondi à une décimale afficherait plusieurs fois le même libellé.
+  const decTicks = decimales > 1 ? Math.max(decimales, decTicksBase) : decTicksBase
 
   const idxSurvol = anneeSurvolee !== null ? annees.indexOf(anneeSurvolee) : -1
   const survolActif = idxSurvol >= 0

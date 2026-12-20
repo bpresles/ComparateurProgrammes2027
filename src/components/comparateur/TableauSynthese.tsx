@@ -34,6 +34,9 @@ export function TableauSynthese({
       'Dépenses (% PIB)',
       'Déficit (% PIB)',
       'Dette (% PIB)',
+      'Gini du niveau de vie (0–1)',
+      'Pauvreté relative à 60 % du médian (%)',
+      'Pouvoir d’achat médian (base 100 en 2026)',
     ]
     const labelScenario = SCENARIOS_META[comparaison.scenario].label
     const lignes: string[][] = []
@@ -50,6 +53,9 @@ export function TableauSynthese({
           fmtNombre(p.depensesPct, 2),
           fmtNombre(p.deficitPct, 2),
           fmtNombre(p.dettePct, 2),
+          fmtNombre(p.giniNiveauVie, 3),
+          fmtNombre(p.tauxPauvrete, 1),
+          fmtNombre(p.pouvoirAchatMedian, 1),
         ])
       }
     }
@@ -126,8 +132,17 @@ export function TableauSynthese({
                 <th scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
                   Déficit
                 </th>
-                <th scope="col" className="pl-3 py-2 text-right font-semibold whitespace-nowrap">
+                <th scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
                   Dette
+                </th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
+                  Gini
+                </th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold whitespace-nowrap">
+                  Pauvreté
+                </th>
+                <th scope="col" className="pl-3 py-2 text-right font-semibold whitespace-nowrap">
+                  Pouvoir d’achat
                 </th>
               </tr>
             </thead>
@@ -165,8 +180,17 @@ export function TableauSynthese({
                     <td className="nombre px-3 py-2.5 text-right font-semibold whitespace-nowrap">
                       {fmtNombre(pt.deficitPct, 1)}&nbsp;%
                     </td>
-                    <td className="nombre pl-3 py-2.5 text-right font-semibold whitespace-nowrap">
+                    <td className="nombre px-3 py-2.5 text-right font-semibold whitespace-nowrap">
                       {fmtNombre(pt.dettePct, 1)}&nbsp;%
+                    </td>
+                    <td className="nombre px-3 py-2.5 text-right whitespace-nowrap">
+                      {fmtNombre(pt.giniNiveauVie, 3)}
+                    </td>
+                    <td className="nombre px-3 py-2.5 text-right whitespace-nowrap">
+                      {fmtNombre(pt.tauxPauvrete, 1)}&nbsp;%
+                    </td>
+                    <td className="nombre pl-3 py-2.5 text-right whitespace-nowrap">
+                      {fmtNombre(pt.pouvoirAchatMedian, 1)}
                     </td>
                   </tr>
                 )
@@ -174,7 +198,7 @@ export function TableauSynthese({
             </tbody>
           </table>
           <p className="mt-2 text-xs text-ink-soft">
-            Scénario actif : <strong className="text-ink">{SCENARIOS_META[comparaison.scenario].label}</strong> ({SCENARIOS_META[comparaison.scenario].legende}). Unités : croissance en %/an, chômage en % de la population active, recettes, dépenses, déficit et dette en % du PIB. Un déficit positif signifie que les dépenses dépassent les recettes.
+            Scénario actif : <strong className="text-ink">{SCENARIOS_META[comparaison.scenario].label}</strong> ({SCENARIOS_META[comparaison.scenario].legende}). Unités : croissance en %/an, chômage en % de la population active, recettes, dépenses, déficit et dette en % du PIB. Gini entre 0 et 1, pauvreté sous 60 % du médian mobile, pouvoir d’achat médian réel base 100 en 2026. Un déficit positif signifie que les dépenses dépassent les recettes.
           </p>
         </div>
       ) : (

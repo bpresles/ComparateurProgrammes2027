@@ -85,8 +85,8 @@ function extrairePoints(
   ev: EvaluationCategorie,
   mode: ModeEvaluation,
 ): { positifs: PointBulletin[]; negatifs: PointBulletin[] } {
-  const positifs: { p: PointBulletin; poids: number }[] = []
-  const negatifs: { p: PointBulletin; poids: number }[] = []
+  const positifs: { p: PointBulletin; poids: number; estMesure?: boolean }[] = []
+  const negatifs: { p: PointBulletin; poids: number; estMesure?: boolean }[] = []
 
   if (mode === 'fond') {
     for (const dim of ev.evaluationFond.dimensions) {
@@ -99,12 +99,18 @@ function extrairePoints(
           } (${dim.libelle})`,
         }
         const cible = imp.contributionPonderee > 0 ? positifs : negatifs
-        cible.push({ p: point, poids: Math.abs(imp.contributionPonderee) })
+        cible.push({
+          p: point,
+          poids: Math.abs(imp.contributionPonderee),
+          estMesure: true,
+        })
       }
       for (const m of dim.detailMacro ?? []) {
         const ratio = m.max > 0 ? m.score / m.max : 0.5
-        if (ratio >= SEUIL_HAUT) positifs.push({ p: { titre: m.libelle }, poids: ratio })
-        else if (ratio <= SEUIL_BAS) negatifs.push({ p: { titre: m.libelle }, poids: 1 - ratio })
+        if (ratio >= SEUIL_HAUT)
+          positifs.push({ p: { titre: m.libelle }, poids: ratio * m.max })
+        else if (ratio <= SEUIL_BAS)
+          negatifs.push({ p: { titre: m.libelle }, poids: (1 - ratio) * m.max })
       }
       if (dim.penaliteInactionAppliquee) {
         negatifs.push({
@@ -135,11 +141,18 @@ function extrairePoints(
     }
   }
 
-  const trier = (l: { p: PointBulletin; poids: number }[]) =>
-    l
+  const trier = (l: { p: PointBulletin; poids: number; estMesure?: boolean }[]) => {
+    const tries = [...l].sort((a, b) => b.poids - a.poids)
+    // Préserver les mesures concrètes dans le bulletin : au plus quatre places leur sont réservées,
+    // le solde allant aux signaux macro/inaction. Les nouveaux détails distributionnels ne doivent
+    // pas évincer silencieusement une mesure comme l'exit tax.
+    const mesures = tries.filter((x) => x.estMesure).slice(0, 4)
+    const autres = tries.filter((x) => !x.estMesure).slice(0, MAX_POINTS - mesures.length)
+    return [...mesures, ...autres]
       .sort((a, b) => b.poids - a.poids)
       .slice(0, MAX_POINTS)
       .map((x) => x.p)
+  }
   return { positifs: trier(positifs), negatifs: trier(negatifs) }
 }
 

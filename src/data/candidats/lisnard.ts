@@ -52,6 +52,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       profil: [0.20, 0.45, 0.65, 0.80, 0.90, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LISN_SIMUL', 'COR_RAPPORT'],
+      ciblageDistribution: { composante: 'pensions', centileMin: 0.5 },
     },
     {
       id: 'lisn-transferts',
@@ -61,6 +62,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       profil: [0.30, 0.65, 0.85, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LISN_PROG', 'LISN_SIMUL', 'UNEDIC_DEGRESSIVITE_2025'],
+      ciblageDistribution: { composante: 'minima_sociaux_chomage' },
     },
     {
       id: 'lisn-aides-ent',
@@ -123,6 +125,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       profil: [0.30, 0.70, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LISN_PROG', 'INSEE_SUCCESSIONS', 'FRANCE_STRATEGIE_2023', 'COUR_COMPTES_DUTREIL_2026', 'PFL_2026'],
+      ciblageDistribution: { composante: 'ir_patrimoine', centileMin: 0.9 },
     },
     {
       id: 'lisn-cotis',
@@ -141,6 +144,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       profil: [0.15, 0.40, 0.70, 0.90, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LISN_PROG'],
+      ciblageDistribution: { composante: 'salaires', centileMax: 0.6 },
     },
     {
       id: 'lisn-capitalisation',
