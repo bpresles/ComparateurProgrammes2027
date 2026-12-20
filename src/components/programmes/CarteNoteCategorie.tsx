@@ -68,7 +68,7 @@ export function CarteNoteCategorie({
   ).length
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-3.5 shadow-xs">
+    <div className="relative flex h-full flex-col justify-between rounded-xl border border-line bg-surface p-3.5 shadow-xs">
       <div>
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2">
