@@ -1,6 +1,7 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import { MESURES_POLONY_ECONOMIE } from './polony/economie'
 
-/** Données sourcées et chiffrées des 6 candidats pour la catégorie Économie (15 axes). */
+/** Données sourcées et chiffrées des 7 candidats pour la catégorie Économie (15 axes). */
 export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
   categorieId: 'economie',
   mesuresParCandidat: {
@@ -1298,6 +1299,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_ECONOMIE,
     retailleau: [
       {
         axeId: 'eco-1',

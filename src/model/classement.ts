@@ -1,6 +1,7 @@
-import { BASELINE_SERIE, CANDIDATS } from '../data/candidats'
+import { TOUTES_SERIES } from '../data/candidats'
 import type { ComparaisonComplete } from './comparateur'
-import type { MetadataSerie, PointAnnuel, ScenarioExecution, SerieId } from './types'
+import { creerOrdreParId, indexerParId } from './indexation'
+import type { PointAnnuel, ScenarioExecution, SerieId } from './types'
 
 export type CritereClassement =
   | 'global'
@@ -188,7 +189,7 @@ export interface LigneClassement {
   parti: string
   couleurVar: string
   estReference: boolean
-  /** Rang de 1 à 6 parmi les candidats ; null pour la trajectoire de référence « Sans réforme ». */
+  /** Rang de 1 à 7 parmi les candidats ; null pour la trajectoire de référence « Sans réforme ». */
   rang: number | null
   valeurPrincipale: number
   /** Écart vs « Sans réforme » dans l'unité du critère (points de % ou points d'indice global). */
@@ -212,25 +213,10 @@ export interface ResultatClassement {
   reference: LigneClassement
 }
 
-const METAS_PAR_ID: Record<SerieId, MetadataSerie> = {
-  baseline: BASELINE_SERIE,
-  glucksmann: CANDIDATS[0],
-  lepen: CANDIDATS[1],
-  lisnard: CANDIDATS[2],
-  melenchon: CANDIDATS[3],
-  philippe: CANDIDATS[4],
-  retailleau: CANDIDATS[5],
-}
-
-const ORDRE_ALPHA_ID: Record<SerieId, number> = {
-  glucksmann: 0,
-  lepen: 1,
-  lisnard: 2,
-  melenchon: 3,
-  philippe: 4,
-  retailleau: 5,
-  baseline: 6,
-}
+// Métadonnées et ordre alphabétique dérivés des identifiants, avec contrôle runtime d’exhaustivité.
+const IDS_SERIES = TOUTES_SERIES.map((meta) => meta.id)
+const METAS_PAR_ID = indexerParId(TOUTES_SERIES, (meta) => meta.id, IDS_SERIES)
+const ORDRE_ALPHA_ID = creerOrdreParId(IDS_SERIES)
 
 function extraireMetriques(
   points: readonly PointAnnuel[],
@@ -326,7 +312,7 @@ function scoreSurEchelleObjective(critere: CritereElementaire, valeur: number): 
 }
 
 /**
- * Calcule le classement déterministe et transparent des 6 programmes (avec positionnement
+ * Calcule le classement déterministe et transparent des 7 programmes (avec positionnement
  * de la trajectoire « Sans réforme » comme repère) pour un critère et un horizon donnés.
  */
 export function calculerClassement(
@@ -426,7 +412,7 @@ export function calculerClassement(
     return ORDRE_ALPHA_ID[a.id] - ORDRE_ALPHA_ID[b.id]
   })
 
-  // Attribution des rangs 1..5 uniquement aux candidats (gestion des ex æquo de type 1, 1, 3...)
+  // Attribution des rangs 1..7 uniquement aux candidats (gestion des ex æquo de type 1, 1, 3...)
   let rangCourant = 0
   let dernierRangAttribue = 0
   let derniereValeurCandidat: number | null = null

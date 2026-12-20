@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_EDUCATION,
+  REFERENTIEL_POLONY_EDUCATION,
+} from './polony/education'
 
-/** Données sourcées des 6 candidats pour la catégorie Éducation (15 axes + 6 critères OCDE PISA / Cour des comptes). */
+/** Données sourcées des 7 candidats pour la catégorie Éducation (15 axes + 6 critères OCDE PISA / Cour des comptes). */
 export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
   categorieId: 'education',
   mesuresParCandidat: {
@@ -1259,6 +1263,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_EDUCATION,
     retailleau: [
       {
         axeId: 'edu-1',
@@ -1559,6 +1564,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         { critereId: 'edu-c6', score: 0.5, justification: 'Climatisation/rénovation des écoles éligible au fonds de 2 Md€/an, mais sans enveloppe dédiée au bâti scolaire seul.', refs: ['PHIL_THEME_2026'] },
       ],
     },
+    polony: REFERENTIEL_POLONY_EDUCATION,
     retailleau: {
       criteres: [
         { critereId: 'edu-c1', score: 0.25, justification: 'Suppression des INSPÉ / Écoles du professorat avec engagement décennal, mais revalorisation au mérite non chiffrée.', refs: ['RET_PROG', 'RET_THEME_2026', 'OCDE_PISA'] },

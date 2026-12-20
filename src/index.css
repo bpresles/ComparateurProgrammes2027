@@ -33,6 +33,7 @@
   --color-cand-lisnard: #6d28d9;
   --color-cand-melenchon: #ff2800;
   --color-cand-philippe: #a16207;
+  --color-cand-polony: #0f766e;
   --color-cand-retailleau: #3b82f6;
 }
 
@@ -85,5 +86,6 @@ html[data-theme='dark'] {
   --color-cand-lisnard: #a78bfa;
   --color-cand-melenchon: #ff3b1f;
   --color-cand-philippe: #facc15;
+  --color-cand-polony: #2dd4bf;
   --color-cand-retailleau: #3b82f6;
 }

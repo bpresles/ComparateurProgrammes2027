@@ -25,7 +25,7 @@ export function PiedDePage({
         <div className="space-y-2">
           <p className="font-semibold text-ink">{MENTION_NEUTRALITE}</p>
           <p>
-            Toutes les trajectoires sont calculées dynamiquement dans votre navigateur sur la base de règles identiques pour les six programmes (ordre alphabétique strict). Aucune donnée personnelle n’est collectée et aucune ressource externe n’est chargée.{' '}
+            Toutes les trajectoires sont calculées dynamiquement dans votre navigateur sur la base de règles identiques pour les {CANDIDATS.length} programmes (ordre alphabétique strict). Aucune donnée personnelle n’est collectée et aucune ressource externe n’est chargée.{' '}
             <LienInterne
               href={urlMethode()}
               onNaviguer={onNaviguer}
@@ -67,7 +67,7 @@ export function PiedDePage({
           </div>
 
           <div>
-            <p className="font-bold uppercase tracking-wide text-ink">Bulletins des 6 candidats</p>
+            <p className="font-bold uppercase tracking-wide text-ink">Bulletins des {CANDIDATS.length} candidats</p>
             <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
               {CANDIDATS.map((c) => (
                 <li key={c.id}>

@@ -5,7 +5,7 @@ export type Annee = 2026 | 2027 | 2028 | 2029 | 2030 | 2031 | 2032 | 2033 | 2034
 export type ScenarioExecution = 'median' | 'rupture' | '100'
 
 /**
- * Grille juridique uniforme à 4 paliers appliquée aux 6 programmes :
+ * Grille juridique uniforme à 4 paliers appliquée aux 7 programmes :
  * - A : droit national interne (loi ordinaire / PLF / LFSS)
  * - B : droit UE existant dépendant d'une institution indépendante (BCE marché secondaire) ou de règles prudentielles (art. 63 TFUE, Bâle III)
  * - C : négociation européenne à majorité qualifiée / cofinancement UE (emprunt BEI/NGEU 2, dérogations négociables)
@@ -252,6 +252,47 @@ export type SourceId =
   | 'AGNELLO_SOUSA_2012'
   | 'PAQUIER_SICSIC_2022'
   | 'CENGIZ_ET_AL_2019'
+  | 'POLONY_PROJET'
+  | 'POLONY_MESURES'
+  | 'POLONY_VIDEO_REVENU'
+  | 'POLONY_OUTRE_MER'
+  | 'POLONY_HANDICAP'
+  | 'POLONY_ALEXANDRIE'
+  | 'POLONY_TRAIN'
+  | 'POLONY_EAU'
+  | 'POLONY_MEDECIN'
+  | 'POLONY_PAYSANS'
+  | 'POLONY_FORETS'
+  | 'POLONY_CANICULES'
+  | 'POLONY_ENTRETIEN'
+  | 'POLONY_MAIN'
+  | 'POLONY_ENFANTS'
+  | 'POLONY_ECOLIERS'
+  | 'POLONY_PRODUIRE'
+  | 'POLONY_CORSE'
+  | 'POLONY_MONNAIE'
+  | 'POLONY_CARBURANTS'
+  | 'INSEE_SALAIRES_PRIVE_2024'
+  | 'COUR_COMPTES_RH_EDUCATION_2024'
+  | 'COUR_COMPTES_PETITE_ENFANCE_2024'
+  | 'COUR_COMPTES_MEDECINE_3E_2026'
+  | 'CASTLES_RASTLE_NATION_2018'
+  | 'EHRI_NRP_2001'
+  | 'NAGIN_2013'
+  | 'NAGIN_NIJ_2013'
+  | 'PETRICH_ET_AL_2021'
+  | 'BRUGAROLAS_2026'
+  | 'FMI_SDN_2024_GENAI'
+  | 'FMI_WP_2021_187_AUTOMATION'
+  | 'UE_DIRECTIVE_2014_24_MARCHES'
+  | 'UE_CHARTE_DF'
+  | 'CEDH_HIRSI_JAMAA_2012'
+  | 'ONU_CONVENTION_REFUGIES_1951'
+  | 'UE_DIRECTIVE_RETOUR_2008_115'
+  | 'CJUE_ACHUGHBABIAN_2011'
+  | 'UE_CODE_VISAS_ART25A'
+  | 'UE_DIRECTIVE_REGROUPEMENT_2003_86'
+  | 'UE_SCHENGEN_2016_399'
 
 export interface SourceReference {
   id: SourceId
@@ -450,6 +491,7 @@ export type CandidatId =
   | 'lisnard'
   | 'melenchon'
   | 'philippe'
+  | 'polony'
   | 'retailleau'
 export type SerieId = CandidatId | 'baseline'
 

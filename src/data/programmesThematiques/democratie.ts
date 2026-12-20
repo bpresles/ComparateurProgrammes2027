@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_DEMOCRATIE,
+  REFERENTIEL_POLONY_DEMOCRATIE,
+} from './polony/democratie'
 
-/** Données sourcées des 6 candidats pour la catégorie Démocratie (15 axes + 6 critères Commission de Venise/CC). */
+/** Données sourcées des 7 candidats pour la catégorie Démocratie (15 axes + 6 critères Commission de Venise/CC). */
 export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
   categorieId: 'democratie',
   mesuresParCandidat: {
@@ -1411,6 +1415,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         ],
       },
     ],
+    polony: MESURES_POLONY_DEMOCRATIE,
     retailleau: [
       {
         axeId: 'dem-1',
@@ -1743,6 +1748,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         { critereId: 'dem-c6', score: 0.75, justification: 'Respect complet de l’État de droit constitutionnel et européen (Commission de Venise), sans plan anti-ingérences détaillé.', refs: ['PHIL_THEME_2026', 'VENISE_CC'] },
       ],
     },
+    polony: REFERENTIEL_POLONY_DEMOCRATIE,
     retailleau: {
       criteres: [
         { critereId: 'dem-c1', score: 0.5, justification: 'Révisions constitutionnelles annoncées (art. 11, droit à la sécurité), mais voie d’adoption par l’art. 11 contestée juridiquement.', refs: ['RET_THEME_2026', 'VENISE_CC'] },

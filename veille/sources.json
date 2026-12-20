@@ -128,6 +128,46 @@
       "filtreUrl": "(projet|programme|propositions|idees|priorites)"
     },
     {
+      "id": "polony-projet",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Nous sommes la France — Page du projet",
+      "type": "html",
+      "url": "https://www.npolony.fr/projet"
+    },
+    {
+      "id": "polony-mesures",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — 15 mesures et premiers financements",
+      "type": "html",
+      "url": "https://www.npolony.fr/projet/mesures"
+    },
+    {
+      "id": "polony-mesures-pdf",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — PDF des mesures",
+      "type": "pdf",
+      "url": "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+    },
+    {
+      "id": "polony-outre-mer",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — Livret Outre-mer",
+      "type": "html",
+      "url": "https://www.npolony.fr/projet/outre-mer"
+    },
+    {
+      "id": "polony-handicap",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — Livret Handicap",
+      "type": "html",
+      "url": "https://www.npolony.fr/projet/handicap"
+    },
+    {
       "id": "retailleau-sitemap",
       "candidatId": "retailleau",
       "candidatNom": "Bruno Retailleau",

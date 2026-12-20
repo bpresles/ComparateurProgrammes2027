@@ -31,6 +31,8 @@ import {
   urlMethode,
 } from './routes'
 
+const NB_CANDIDATS = CANDIDATS.length
+
 export interface FilArianeItem {
   name: string
   path: string
@@ -171,12 +173,12 @@ export function construireMetadataPage(
     canonicalPath = urlCategorieProgramme(etat.categorieProgramme)
 
     if (etat.categorieProgramme === 'economie') {
-      title = `Comparateur de programmes 2027 — 6 candidats | ${SITE_NAME}`
+      title = `Comparateur de programmes 2027 — ${NB_CANDIDATS} candidats | ${SITE_NAME}`
       description =
-        'Comparez 6 programmes de la présidentielle 2027 sur 10 thèmes et 150 axes sourcés : économie, emploi, écologie, retraite, finances et impact 2026–2035.'
+        `Comparez ${NB_CANDIDATS} programmes de la présidentielle 2027 sur 10 thèmes et 150 axes sourcés : économie, emploi, écologie, retraite, finances et impact 2026–2035.`
     } else {
-      title = `${rubrique.label} — Programmes 2027 (6 candidats) | ${SITE_NAME}`
-      description = `Comparatif sourcé des 6 programmes de la présidentielle 2027 sur le thème ${rubrique.label} (15 axes) : ${rubrique.description}`
+      title = `${rubrique.label} — Programmes 2027 (${NB_CANDIDATS} candidats) | ${SITE_NAME}`
+      description = `Comparatif sourcé des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur le thème ${rubrique.label} (15 axes) : ${rubrique.description}`
     }
 
     const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
@@ -191,8 +193,8 @@ export function construireMetadataPage(
       },
       {
         '@type': 'Dataset',
-        name: `Programmes présidentielle 2027 — ${rubrique.label} (15 axes × 6 candidats)`,
-        description: `Comparatif sourcé et notation sur 100 des 6 candidats sur les 15 axes de la rubrique ${rubrique.label}.`,
+        name: `Programmes présidentielle 2027 — ${rubrique.label} (15 axes × ${NB_CANDIDATS} candidats)`,
+        description: `Comparatif sourcé et notation sur 100 des ${NB_CANDIDATS} candidats sur les 15 axes de la rubrique ${rubrique.label}.`,
         url: canonicalUrl,
         inLanguage: 'fr-FR',
         isAccessibleForFree: true,
@@ -208,7 +210,7 @@ export function construireMetadataPage(
     const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
     title = `Simulateur macro-économique 2027 (2026–2035) | ${SITE_NAME}`
     description =
-      'Simulez l’impact sur 10 ans (2026–2035) des 6 programmes de la présidentielle 2027 : croissance, chômage, finances publiques, inégalités de niveau de vie, pauvreté relative et pouvoir d’achat médian.'
+      `Simulez l’impact sur 10 ans (2026–2035) des ${NB_CANDIDATS} programmes de la présidentielle 2027 : croissance, chômage, finances publiques, inégalités de niveau de vie, pauvreté relative et pouvoir d’achat médian.`
     graph.push(
       {
         '@type': 'WebApplication',
@@ -231,7 +233,7 @@ export function construireMetadataPage(
         '@type': 'Dataset',
         name: 'Trajectoires macroéconomiques et distributionnelles comparées France 2026–2035',
         description:
-          'Neuf indicateurs macroéconomiques, budgétaires et distributionnels annuels (2026–2035) pour les 6 candidats et la trajectoire tendancielle sans réforme. Les trois indicateurs distributionnels sont des estimations conditionnelles d’un module simplifié, pas des prévisions officielles.',
+          `Neuf indicateurs macroéconomiques, budgétaires et distributionnels annuels (2026–2035) pour les ${NB_CANDIDATS} candidats et la trajectoire tendancielle sans réforme. Les trois indicateurs distributionnels sont des estimations conditionnelles d’un module simplifié, pas des prévisions officielles.`,
         url: canonicalUrl,
         inLanguage: 'fr-FR',
         isAccessibleForFree: true,
@@ -258,7 +260,7 @@ export function construireMetadataPage(
       const res = calculerClassementGlobalDomaines(comparaison, 'fond')
       title = `Classement général des programmes 2027 | ${SITE_NAME}`
       description =
-        'Classement objectif des 6 programmes de la présidentielle 2027 sur la moyenne des 10 domaines : impact sur le fond, qualité formelle et mentions.'
+        `Classement objectif des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur la moyenne des 10 domaines : impact sur le fond, qualité formelle et mentions.`
       graph.push(
         {
           '@type': 'CollectionPage',
@@ -287,7 +289,7 @@ export function construireMetadataPage(
       const res = calculerClassement(comparaison, etat.critereClassement, '2027-2035')
       const metaCrit = res.metaCritere
       title = `Classement 2027 — ${metaCrit.label} (2027–2035) | ${SITE_NAME}`
-      description = `Classement macro-économique des 6 programmes de la présidentielle 2027 sur le critère ${metaCrit.label} (2027–2035) : ${metaCrit.description}`
+      description = `Classement macro-économique des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur le critère ${metaCrit.label} (2027–2035) : ${metaCrit.description}`
       const candidatsClasses = res.lignes.filter((l) => !l.estReference && l.rang !== null)
       graph.push(
         {
@@ -318,7 +320,7 @@ export function construireMetadataPage(
       const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
       const res = calculerClassementDomaine(comparaison, etat.domaineClassement, 'fond')
       title = `Classement ${res.rubrique.label} — Programmes 2027 | ${SITE_NAME}`
-      description = `Classement comparatif des 6 candidats de la présidentielle 2027 en ${res.rubrique.label} : notes d’impact sur le fond, qualité formelle et mentions.`
+      description = `Classement comparatif des ${NB_CANDIDATS} candidats de la présidentielle 2027 en ${res.rubrique.label} : notes d’impact sur le fond, qualité formelle et mentions.`
       graph.push(
         {
           '@type': 'CollectionPage',
@@ -539,7 +541,7 @@ export function construireLlmsTxt(
   const lignes: string[] = [
     `# ${SITE_LABEL} (${SITE_NAME})`,
     '',
-    '> Comparateur indépendant et sourcé des 6 programmes économiques de l’élection présidentielle française 2027 (10 thèmes × 15 axes, trajectoires macroéconomiques et distributionnelles 2026–2035 et bulletins de notes).',
+    `> Comparateur indépendant et sourcé des ${NB_CANDIDATS} programmes économiques de l’élection présidentielle française 2027 (10 thèmes × 15 axes, trajectoires macroéconomiques et distributionnelles 2026–2035 et bulletins de notes).`,
     '',
     '## Pages principales',
     `- [Comparateur de programmes — Économie (Accueil)](${urlAbsolue(siteUrl, urlAccueil())})`,

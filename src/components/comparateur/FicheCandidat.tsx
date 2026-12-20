@@ -25,7 +25,7 @@ export function SectionComprendreProgrammes({
         Consultez le bulletin détaillé de chaque candidat sur 10 thèmes ou ouvrez l’aperçu chiffré en langage clair.
       </p>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
         {CANDIDATS.map((c) => (
           <div
             key={c.id}

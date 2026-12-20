@@ -17,7 +17,7 @@ import type {
  * - Évaluations ex post des politiques d'offre françaises (France Stratégie oct. 2023 sur ISF/PFU/IS, Carbonnier et al. 2022 sur CICE, Bozio & Wasmer 2024, Cottet 2024, Cour des comptes nov. 2026 sur Dutreil) ;
  * - Stabilisateurs automatiques recalés sur la semi-élasticité France Commission européenne / OCDE / PFL (~0,57 pt de solde par pt de PIB) ;
  * - Paradoxe du labeur sous politique BCE restrictive (Eggertsson, Ferrero & Raffo 2014) et hystérèse en récession profonde (DeLong & Summers 2012, FMI 2023) ;
- * - Grille juridique à 4 paliers (A/B/C/D) et 3 scénarios strictement symétriques pour les 6 candidats ;
+ * - Grille juridique à 4 paliers (A/B/C/D) et 3 scénarios strictement symétriques pour les 7 candidats ;
  * - Primes de risque souveraines (spreads OAT) symétriques (Laubach 2009 ; Borgy, Laubach, Mésonnier & Renne 2011 ; H7 OBR UK 2022).
  * Zéro logique ici.
  */
@@ -120,7 +120,7 @@ export const TAUX_EXECUTION_SOUS_TYPE_MEDIAN: Partial<Record<SousTypeMesure, num
 }
 
 /**
- * Pondérations juridiques par palier et par scénario (strictement symétriques pour les 6 candidats) :
+ * Pondérations juridiques par palier et par scénario (strictement symétriques pour les 7 candidats) :
  * - Palier A (droit interne) : 100 % dans les 3 scénarios (puis taux empiriques ci-dessus en médian/rupture).
  * - Palier B (droit UE existant, institution indépendante / prudentiel) : forte décote en médian
  *   (20 % fléchage épargne compatible art. 63 TFUE/Bâle III ; 15 % soutien BCE marché secondaire hors crise systémique),

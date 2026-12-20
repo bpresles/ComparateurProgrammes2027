@@ -2,7 +2,7 @@
 
 ## 1. Statut et indicateurs
 
-Ce module est un **module statistique simplifié de quantiles**, intégré au comparateur macroéconomique. Il produit des estimations conditionnelles pour les six programmes et la trajectoire « Sans réforme ». Il ne s’agit ni de prévisions officielles, ni d’une microsimulation EUROMOD, ni d’un modèle d’équilibre général avec ménages hétérogènes.
+Ce module est un **module statistique simplifié de quantiles**, intégré au comparateur macroéconomique. Il produit des estimations conditionnelles pour les sept programmes et la trajectoire « Sans réforme ». Il ne s’agit ni de prévisions officielles, ni d’une microsimulation EUROMOD, ni d’un modèle d’équilibre général avec ménages hétérogènes. Pour Natacha Polony, les estimations portent sur un périmètre partiel et non bouclé, en attendant le programme intégralement chiffré annoncé pour janvier 2027.
 
 Trois indicateurs sont affichés chaque année :
 

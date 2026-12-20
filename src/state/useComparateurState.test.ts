@@ -8,7 +8,7 @@ import {
 } from './useComparateurState'
 
 describe('Synchronisation URL et routage propre du comparateur', () => {
-  it('retourne la vue Comparateur de programmes par défaut, le Scénario médian, les 6 candidats + référence et 2032', () => {
+  it('retourne la vue Comparateur de programmes par défaut, le Scénario médian, les 7 candidats + référence et 2032', () => {
     const etat = lireUrlComparateur('')
     expect(etat.vue).toBe('programmes')
     expect(etat.scenario).toBe('median')
@@ -20,6 +20,7 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     expect(etat.candidatsCompares).toEqual([
       'melenchon',
       'glucksmann',
+      'polony',
       'philippe',
       'lisnard',
       'retailleau',
@@ -31,6 +32,7 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
       'lisnard',
       'melenchon',
       'philippe',
+      'polony',
       'retailleau',
       'baseline',
     ])
@@ -76,6 +78,11 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     expect(candAlias.vue).toBe('appreciation')
     expect(candAlias.candidatAppreciation).toBe('melenchon')
     expect(construireUrlComparateur(candAlias)).toBe('/candidats/jean-luc-melenchon')
+
+    const polonyAlias = lireRouteComparateur('/candidats/polony', '')
+    expect(polonyAlias.vue).toBe('appreciation')
+    expect(polonyAlias.candidatAppreciation).toBe('polony')
+    expect(construireUrlComparateur(polonyAlias)).toBe('/candidats/natacha-polony')
 
     expect(lireRouteComparateur('/candidats', '').vue).toBe('classement')
     expect(lireRouteComparateur('/page-qui-nexiste-pas', '').vue).toBe('introuvable')
@@ -136,14 +143,14 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     expect(ancienMacro.critereClassement).toBe('global')
   })
 
-  it('lit et sérialise proprement la page Programmes avec catégorie et 1 à 6 candidats triés de gauche à droite', () => {
+  it('lit et sérialise proprement la page Programmes avec catégorie et 1 à 7 candidats triés de gauche à droite', () => {
     const defaut = lireUrlComparateur('?vue=programmes')
     expect(defaut.vue).toBe('programmes')
     expect(defaut.categorieProgramme).toBe('economie')
     expect(construireUrlComparateur(defaut)).toBe('/')
 
     const perso = lireUrlComparateur(
-      '?vue=programmes&categorie=ecologie&compare=philippe,retailleau,lepen,melenchon,glucksmann,lisnard&scenario=100',
+      '?vue=programmes&categorie=ecologie&compare=philippe,retailleau,lepen,melenchon,glucksmann,polony,lisnard&scenario=100',
     )
     expect(perso.vue).toBe('programmes')
     expect(perso.scenario).toBe('100')
@@ -151,12 +158,13 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     expect(perso.candidatsCompares).toEqual([
       'melenchon',
       'glucksmann',
+      'polony',
       'philippe',
       'lisnard',
       'retailleau',
       'lepen',
     ])
-    // Les 6 candidats dans l'ordre par défaut ne polluent plus la query string
+    // Les 7 candidats dans l'ordre par défaut ne polluent plus la query string
     expect(construireUrlComparateur(perso)).toBe('/programmes/ecologie?scenario=100')
   })
 
@@ -179,6 +187,7 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     expect(tousInvalides.candidatsCompares).toEqual([
       'melenchon',
       'glucksmann',
+      'polony',
       'philippe',
       'lisnard',
       'retailleau',

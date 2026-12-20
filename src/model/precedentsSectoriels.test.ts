@@ -168,7 +168,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     expect(forme.noteFinale).toBeGreaterThan(80)
     expect(fond.noteFinale).toBeLessThan(35)
 
-    // Et sur les 6 candidats réels, aucun secteur ne confond Fond et Forme
+    // Et sur les 7 candidats réels, aucun secteur ne confond Fond et Forme
     const cmp = calculerComparaison('median')
     for (const c of CATEGORIES_PROGRAMMES) {
       const classeFond = calculerClassementDomaine(cmp, c.id, 'fond')
@@ -305,22 +305,29 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     const ordreIds = CANDIDATS.map((c) => c.id)
     const rangsMacro = ordreIds.map((id) => rangMacroParId.get(id)!)
 
-    // Dans chacun des 4 secteurs macro, corrélation de rang positive avec le classement macroéconomique
+    // Corrélations recalculées à n=7, dans l’ordre alphabétique des candidats.
+    const rhoAttendus = {
+      economie: 0.6428571428571428,
+      emploi: 0.75,
+      retraite: 0.8214285714285714,
+      finances_publiques: 0.8928571428571429,
+    } as const
     for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
       const domFond = calculerClassementDomaine(cmp, catId, 'fond')
       const rangDomParId = new Map(domFond.lignes.map((l) => [l.id, l.rang]))
       const rangsDom = ordreIds.map((id) => rangDomParId.get(id)!)
       const rho = correlationSpearman(rangsMacro, rangsDom)
+      expect(rho).toBeCloseTo(rhoAttendus[catId], 12)
       expect(rho).toBeGreaterThan(0.4)
     }
 
-    // Cohérence de bas de classement : les deux programmes en bas du classement macro (Le Pen et Lisnard) restent en bas du classement Économie (fond)
+    // Les deux derniers du classement macro restent en bas du classement Économie (fond), avec les rangs recalés à sept.
     const ecoFond = calculerClassementDomaine(cmp, 'economie', 'fond')
     const rangLisnardEco = ecoFond.lignes.find((l) => l.id === 'lisnard')!.rang
     const rangLePenEco = ecoFond.lignes.find((l) => l.id === 'lepen')!.rang
-    expect(rangMacroParId.get('lisnard')).toBeGreaterThanOrEqual(5)
-    expect(rangMacroParId.get('lepen')).toBeGreaterThanOrEqual(5)
-    expect(rangLisnardEco).toBeGreaterThanOrEqual(5)
-    expect(rangLePenEco).toBeGreaterThanOrEqual(5)
+    expect(rangMacroParId.get('lisnard')).toBe(7)
+    expect(rangMacroParId.get('lepen')).toBe(6)
+    expect(rangLisnardEco).toBe(6)
+    expect(rangLePenEco).toBe(7)
   })
 })

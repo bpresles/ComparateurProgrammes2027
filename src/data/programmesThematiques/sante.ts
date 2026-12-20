@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_SANTE,
+  REFERENTIEL_POLONY_SANTE,
+} from './polony/sante'
 
-/** Données sourcées des 6 candidats pour la catégorie Santé (15 axes + 6 critères DREES/HCAAM/HAS). */
+/** Données sourcées des 7 candidats pour la catégorie Santé (15 axes + 6 critères DREES/HCAAM/HAS). */
 export const DONNEES_SANTE: DonneesCategorieProgramme = {
   categorieId: 'sante',
   mesuresParCandidat: {
@@ -1195,6 +1199,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_SANTE,
     retailleau: [
       {
         axeId: 'san-1',
@@ -1457,6 +1462,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         { critereId: 'san-c6', score: 0.0, justification: 'Aucune proposition chiffrée sur les pénuries de médicaments ou la santé numérique à fin novembre 2026.', refs: ['PHIL_PROG'] },
       ],
     },
+    polony: REFERENTIEL_POLONY_SANTE,
     retailleau: {
       criteres: [
         { critereId: 'san-c1', score: 0.0, justification: 'Aucun objectif chiffré de formation de médecins, IPA ou assistants médicaux à fin novembre 2026.', refs: ['RET_PROG', 'HCAAM_DREES'] },

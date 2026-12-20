@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_RETRAITE,
+  REFERENTIEL_POLONY_RETRAITE,
+} from './polony/retraite'
 
-/** Données sourcées et chiffrées des 6 candidats pour la catégorie Retraite (15 axes + 4 critères COR). */
+/** Données sourcées et chiffrées des 7 candidats pour la catégorie Retraite (15 axes + 4 critères COR). */
 export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
   categorieId: 'retraite',
   mesuresParCandidat: {
@@ -1195,6 +1199,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         refs: ['PHIL_THEME_2026'],
       },
     ],
+    polony: MESURES_POLONY_RETRAITE,
     retailleau: [
       {
         axeId: 'ret-1',
@@ -1569,6 +1574,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         },
       ],
     },
+    polony: REFERENTIEL_POLONY_RETRAITE,
     retailleau: {
       criteres: [
         {

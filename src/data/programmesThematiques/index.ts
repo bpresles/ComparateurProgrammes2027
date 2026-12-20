@@ -12,7 +12,7 @@ import { DONNEES_SANTE } from './sante'
 
 export { CATEGORIES_PROGRAMMES, CATEGORIES_PROGRAMMES_PAR_ID } from './categories'
 
-/** Agrégation typée des 10 catégories × 15 axes × 6 candidats (900 mesures sourcées). Zéro logique ici. */
+/** Agrégation typée des 10 catégories × 15 axes × 7 candidats (1 050 mesures sourcées). Zéro logique ici. */
 export const PROGRAMMES_THEMATIQUES: Record<CategorieProgrammeId, DonneesCategorieProgramme> = {
   economie: DONNEES_ECONOMIE,
   emploi: DONNEES_EMPLOI,

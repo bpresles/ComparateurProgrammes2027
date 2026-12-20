@@ -57,7 +57,7 @@ export function PageIntrouvable({ onNaviguer }: Props) {
       </div>
 
       <section className="mt-6 border-t border-line pt-5">
-        <h2 className="text-sm font-bold text-ink">Bulletins des 6 candidats (2027)</h2>
+        <h2 className="text-sm font-bold text-ink">Bulletins des {CANDIDATS_ECHIQUIER.length} candidats (2027)</h2>
         <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
           {CANDIDATS_ECHIQUIER.map((c) => (
             <LienInterne

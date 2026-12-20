@@ -13,6 +13,7 @@ export const SLUG_PAR_CANDIDAT: Record<CandidatId, string> = {
   lisnard: 'david-lisnard',
   melenchon: 'jean-luc-melenchon',
   philippe: 'edouard-philippe',
+  polony: 'natacha-polony',
   retailleau: 'bruno-retailleau',
 }
 
@@ -22,6 +23,7 @@ const CANDIDAT_PAR_SLUG: Record<string, CandidatId> = {
   'david-lisnard': 'lisnard',
   'jean-luc-melenchon': 'melenchon',
   'edouard-philippe': 'philippe',
+  'natacha-polony': 'polony',
   'bruno-retailleau': 'retailleau',
   // Alias courts acceptés pour rétro-compatibilité et redirections
   glucksmann: 'glucksmann',
@@ -29,6 +31,7 @@ const CANDIDAT_PAR_SLUG: Record<string, CandidatId> = {
   lisnard: 'lisnard',
   melenchon: 'melenchon',
   philippe: 'philippe',
+  polony: 'polony',
   retailleau: 'retailleau',
 }
 

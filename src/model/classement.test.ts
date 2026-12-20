@@ -9,23 +9,23 @@ import { calculerComparaison } from './comparateur'
 import { calculerEvaluationCategorie } from './evaluationProgrammes'
 
 describe('Classement des programmes économiques', () => {
-  it('classe les 6 candidats (rangs 1 à 6) et positionne la référence Sans réforme sans rang', () => {
+  it('classe les 7 candidats (rangs 1 à 7) et positionne la référence Sans réforme sans rang', () => {
     const cmp = calculerComparaison('median')
     for (const critere of CRITERES_CLASSEMENT) {
       const res = calculerClassement(cmp, critere.id, '2027-2035')
-      expect(res.lignes).toHaveLength(7)
+      expect(res.lignes).toHaveLength(8)
 
       const candidats = res.lignes.filter((l) => !l.estReference)
       const refs = res.lignes.filter((l) => l.estReference)
-      expect(candidats).toHaveLength(6)
+      expect(candidats).toHaveLength(7)
       expect(refs).toHaveLength(1)
       expect(refs[0].rang).toBeNull()
       expect(refs[0].id).toBe('baseline')
 
-      // Rangs candidats compris entre 1 et 6 et non décroissants
+      // Rangs candidats compris entre 1 et 7 et non décroissants
       for (let i = 0; i < candidats.length; i++) {
         expect(candidats[i].rang).toBeGreaterThanOrEqual(1)
-        expect(candidats[i].rang).toBeLessThanOrEqual(6)
+        expect(candidats[i].rang).toBeLessThanOrEqual(7)
         if (i > 0) {
           expect(candidats[i].rang!).toBeGreaterThanOrEqual(candidats[i - 1].rang!)
         }
@@ -110,7 +110,7 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('classe les 6 candidats par domaine thématique et sur la moyenne globale des 10 domaines (modes fond et forme)', () => {
+  it('classe les 7 candidats par domaine thématique et sur la moyenne globale des 10 domaines (modes fond et forme)', () => {
     for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
 
@@ -118,7 +118,7 @@ describe('Classement des programmes économiques', () => {
         for (const cat of CATEGORIES_PROGRAMMES) {
           const resDom = calculerClassementDomaine(cmp, cat.id, mode)
           expect(resDom.mode).toBe(mode)
-          expect(resDom.lignes).toHaveLength(6)
+          expect(resDom.lignes).toHaveLength(7)
           for (let i = 0; i < resDom.lignes.length; i++) {
             const l = resDom.lignes[i]
             expect(l.scoreExact).toBeGreaterThan(0)
@@ -126,7 +126,7 @@ describe('Classement des programmes économiques', () => {
             expect(l.scoreFondExact).toBeGreaterThan(0)
             expect(l.scoreFormeExact).toBeGreaterThan(0)
             expect(l.rang).toBeGreaterThanOrEqual(1)
-            expect(l.rang).toBeLessThanOrEqual(6)
+            expect(l.rang).toBeLessThanOrEqual(7)
             if (i > 0) {
               expect(resDom.lignes[i - 1].scoreExact).toBeGreaterThanOrEqual(l.scoreExact - 1e-6)
             }
@@ -135,7 +135,7 @@ describe('Classement des programmes économiques', () => {
 
         const resGlob = calculerClassementGlobalDomaines(cmp, mode)
         expect(resGlob.mode).toBe(mode)
-        expect(resGlob.lignes).toHaveLength(6)
+        expect(resGlob.lignes).toHaveLength(7)
         for (let i = 0; i < resGlob.lignes.length; i++) {
           const l = resGlob.lignes[i]
           const moyenneAttendue =
@@ -162,7 +162,7 @@ describe('Classement des programmes économiques', () => {
     const cmp = calculerComparaison('median')
     for (const critere of ['gini', 'pauvrete', 'pouvoirAchat'] as const) {
       const res = calculerClassement(cmp, critere, '2027-2035')
-      expect(res.lignes).toHaveLength(7)
+      expect(res.lignes).toHaveLength(8)
       expect(Number.isFinite(res.reference.metriques[critere])).toBe(true)
       expect(res.metaCritere.plusHautEstMieux).toBe(critere === 'pouvoirAchat')
     }

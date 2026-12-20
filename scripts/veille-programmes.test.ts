@@ -17,7 +17,7 @@ import {
 } from './veille-programmes'
 
 describe('Veille automatique des programmes', () => {
-  it('valide le manifeste veille/sources.json (6 candidats couverts, IDs uniques, URLs et regex valides)', () => {
+  it('valide le manifeste veille/sources.json (7 candidats couverts, IDs uniques, URLs et regex valides)', () => {
     const brut = readFileSync(resolve(process.cwd(), 'veille/sources.json'), 'utf8')
     const manifeste = JSON.parse(brut) as ManifesteSourcesVeille
 
@@ -42,6 +42,7 @@ describe('Veille automatique des programmes', () => {
       'lisnard',
       'melenchon',
       'philippe',
+      'polony',
       'retailleau',
     ])
   })

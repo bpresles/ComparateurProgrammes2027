@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_ECOLOGIE,
+  REFERENTIEL_POLONY_ECOLOGIE,
+} from './polony/ecologie'
 
-/** Données sourcées des 6 candidats pour la catégorie Écologie (15 axes + 6 critères HCC/SNBC3/RTE). */
+/** Données sourcées des 7 candidats pour la catégorie Écologie (15 axes + 6 critères HCC/SNBC3/RTE). */
 export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
   categorieId: 'ecologie',
   mesuresParCandidat: {
@@ -1323,6 +1327,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_ECOLOGIE,
     retailleau: [
       {
         axeId: 'ecol-1',
@@ -1626,6 +1631,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         { critereId: 'ecol-c6', score: 0.5, justification: 'Refus de fiscalité punitive sur les ménages et fonds d’adaptation modéré, compatible avec l’équilibre budgétaire.', refs: ['PHIL_THEME_2026'] },
       ],
     },
+    polony: REFERENTIEL_POLONY_ECOLOGIE,
     retailleau: {
       criteres: [
         { critereId: 'ecol-c1', score: 0.25, justification: 'Objectif de décarbonation par le nucléaire sans trajectoire sectorielle chiffrée compatible avec la SNBC 3.', refs: ['RET_THEME_2026', 'HCC_SNBC3'] },

@@ -4,6 +4,7 @@ import { PROGRAMME_LEPEN } from './lepen'
 import { PROGRAMME_LISNARD } from './lisnard'
 import { PROGRAMME_MELENCHON } from './melenchon'
 import { PROGRAMME_PHILIPPE } from './philippe'
+import { PROGRAMME_POLONY } from './polony'
 import { PROGRAMME_RETAILLEAU } from './retailleau'
 
 export const BASELINE_SERIE: MetadataSerie = {
@@ -17,20 +18,27 @@ export const BASELINE_SERIE: MetadataSerie = {
   pointille: true,
 }
 
-/** Ordre alphabétique strict par nom de famille : Glucksmann, Le Pen, Lisnard, Mélenchon, Philippe, Retailleau. */
+/** Ordre alphabétique strict par nom de famille : Glucksmann, Le Pen, Lisnard, Mélenchon, Philippe, Polony, Retailleau. */
 export const CANDIDATS: readonly ProgrammeCandidat[] = [
   PROGRAMME_GLUCKSMANN,
   PROGRAMME_LEPEN,
   PROGRAMME_LISNARD,
   PROGRAMME_MELENCHON,
   PROGRAMME_PHILIPPE,
+  PROGRAMME_POLONY,
   PROGRAMME_RETAILLEAU,
 ]
 
-/** Positionnement sur l'échiquier politique français de gauche à droite pour le comparateur de programmes. */
+/**
+ * Positionnement éditorial sur l'échiquier politique français de gauche à droite.
+ * Polony est placée entre Glucksmann et Philippe pour rendre visibles son interventionnisme productif et social
+ * d’une part, sa fermeté régalienne, migratoire et pénale et sa souveraineté nationale d’autre part.
+ * Ce placement transversal est une convention de visualisation, pas une auto-étiquette de la candidate.
+ */
 export const ORDRE_ECHIQUIER_GAUCHE_DROITE: readonly CandidatId[] = [
   'melenchon',
   'glucksmann',
+  'polony',
   'philippe',
   'lisnard',
   'retailleau',
@@ -40,6 +48,7 @@ export const ORDRE_ECHIQUIER_GAUCHE_DROITE: readonly CandidatId[] = [
 export const CANDIDATS_ECHIQUIER: readonly ProgrammeCandidat[] = [
   PROGRAMME_MELENCHON,
   PROGRAMME_GLUCKSMANN,
+  PROGRAMME_POLONY,
   PROGRAMME_PHILIPPE,
   PROGRAMME_LISNARD,
   PROGRAMME_RETAILLEAU,
@@ -49,10 +58,11 @@ export const CANDIDATS_ECHIQUIER: readonly ProgrammeCandidat[] = [
 const RANG_ECHIQUIER: Record<CandidatId, number> = {
   melenchon: 0,
   glucksmann: 1,
-  philippe: 2,
-  lisnard: 3,
-  retailleau: 4,
-  lepen: 5,
+  polony: 2,
+  philippe: 3,
+  lisnard: 4,
+  retailleau: 5,
+  lepen: 6,
 }
 
 export function trierCandidatsGaucheADroite(ids: readonly CandidatId[]): CandidatId[] {

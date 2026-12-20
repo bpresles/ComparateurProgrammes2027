@@ -2,14 +2,15 @@ import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from '../data/candidats'
 import { calculerComparaison } from './comparateur'
 
-describe('Comparateur — 6 candidats et cohérence des scénarios', () => {
-  it('présente exactement les 6 candidats dans l’ordre alphabétique strict par nom de famille', () => {
+describe('Comparateur — 7 candidats et cohérence des scénarios', () => {
+  it('présente exactement les 7 candidats dans l’ordre alphabétique strict par nom de famille', () => {
     expect(CANDIDATS.map((c) => c.id)).toEqual([
       'glucksmann',
       'lepen',
       'lisnard',
       'melenchon',
       'philippe',
+      'polony',
       'retailleau',
     ])
     const nomsFamille = CANDIDATS.map((c) => c.nomFamille)
@@ -17,23 +18,23 @@ describe('Comparateur — 6 candidats et cohérence des scénarios', () => {
     expect(nomsFamille).toEqual(tries)
   })
 
-  it('produit 7 trajectoires distinctes sur 2026–2035 dans les trois scénarios (median, rupture, 100)', () => {
+  it('produit 8 trajectoires distinctes sur 2026–2035 dans les trois scénarios (median, rupture, 100)', () => {
     for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
-      expect(cmp.candidats).toHaveLength(6)
+      expect(cmp.candidats).toHaveLength(7)
       expect(cmp.baseline.points).toHaveLength(10)
 
       const dettes2035 = new Set([
         cmp.baseline.points[9].dettePct.toFixed(3),
         ...cmp.candidats.map((c) => c.points[9].dettePct.toFixed(3)),
       ])
-      expect(dettes2035.size).toBe(7)
+      expect(dettes2035.size).toBe(8)
 
       const recettes2032 = new Set([
         cmp.baseline.points[6].recettesPct.toFixed(3),
         ...cmp.candidats.map((c) => c.points[6].recettesPct.toFixed(3)),
       ])
-      expect(recettes2032.size).toBe(7)
+      expect(recettes2032.size).toBe(8)
     }
   })
 

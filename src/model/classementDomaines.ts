@@ -6,6 +6,7 @@ import {
 import type { CritereClassement } from './classement'
 import type { ComparaisonComplete } from './comparateur'
 import { calculerEvaluationCategorie } from './evaluationProgrammes'
+import { creerOrdreParId } from './indexation'
 import type {
   CategorieProgrammeId,
   EvaluationCategorie,
@@ -65,14 +66,7 @@ export interface ResultatClassementGlobalDomaines {
   lignes: readonly LigneClassementGlobalDomaines[]
 }
 
-const ORDRE_ALPHA_CANDIDAT: Record<CandidatId, number> = {
-  glucksmann: 0,
-  lepen: 1,
-  lisnard: 2,
-  melenchon: 3,
-  philippe: 4,
-  retailleau: 5,
-}
+const ORDRE_ALPHA_CANDIDAT = creerOrdreParId(CANDIDATS.map((candidat) => candidat.id))
 
 function attribuerRangs<T extends { id: CandidatId; scoreExact: number }>(
   items: readonly T[],
@@ -98,7 +92,7 @@ function attribuerRangs<T extends { id: CandidatId; scoreExact: number }>(
 }
 
 /**
- * Classe les 6 candidats sur une des 10 catégories thématiques à partir de l'évaluation sur 100
+ * Classe les 7 candidats sur une des 10 catégories thématiques à partir de l'évaluation sur 100
  * selon le mode actif : 'fond' (par défaut, Impact sur le fond) ou 'forme' (Qualité formelle).
  */
 export function calculerClassementDomaine(
@@ -142,7 +136,7 @@ export function calculerClassementDomaine(
 }
 
 /**
- * Classe les 6 candidats sur la moyenne équipondérée (10 % chacun) des 10 catégories thématiques
+ * Classe les 7 candidats sur la moyenne équipondérée (10 % chacun) des 10 catégories thématiques
  * selon le mode actif ('fond' par défaut, ou 'forme').
  */
 export function calculerClassementGlobalDomaines(

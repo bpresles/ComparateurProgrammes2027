@@ -50,7 +50,7 @@ const CATEGORIES_PROGRAMMES_VALIDES = new Set<CategorieProgrammeId>(
   CATEGORIES_PROGRAMMES.map((c) => c.id),
 )
 const SERIES_PAR_DEFAUT: SerieId[] = [...CANDIDATS.map((c) => c.id), 'baseline']
-export const MAX_CANDIDATS_COMPARES = 6
+export const MAX_CANDIDATS_COMPARES = CANDIDATS.length
 export const CANDIDATS_COMPARES_DEFAUT: readonly CandidatId[] = [...ORDRE_ECHIQUIER_GAUCHE_DROITE]
 const ANNEE_TABLEAU_DEFAUT: AnneeSynthese = 2032
 const HORIZON_CLASSEMENT_DEFAUT: HorizonClassement = '2027-2035'

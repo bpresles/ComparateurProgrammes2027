@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_CULTURE,
+  REFERENTIEL_POLONY_CULTURE,
+} from './polony/culture'
 
-/** Données sourcées des 6 candidats pour la catégorie Culture (15 axes + 6 critères DEPS/Cour des comptes/ARCOM). */
+/** Données sourcées des 7 candidats pour la catégorie Culture (15 axes + 6 critères DEPS/Cour des comptes/ARCOM). */
 export const DONNEES_CULTURE: DonneesCategorieProgramme = {
   categorieId: 'culture',
   mesuresParCandidat: {
@@ -1315,6 +1319,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_CULTURE,
     retailleau: [
       {
         axeId: 'cul-1',
@@ -1576,6 +1581,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
         { critereId: 'cul-c6', score: 0.0, justification: 'Aucune mesure publiée à fin novembre 2026 sur l’exception culturelle ou les plateformes de streaming.', refs: ['PHIL_PROG'] },
       ],
     },
+    polony: REFERENTIEL_POLONY_CULTURE,
     retailleau: {
       criteres: [
         { critereId: 'cul-c1', score: 0.25, justification: 'Recherche d’économies sur les opérateurs culturels sans programmation pluriannuelle d’investissement.', refs: ['RET_LCP_SENAT', 'DEPS_CULTURE'] },

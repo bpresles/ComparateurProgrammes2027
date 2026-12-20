@@ -1,6 +1,7 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import { MESURES_POLONY_EMPLOI } from './polony/emploi'
 
-/** Données sourcées et chiffrées des 6 candidats pour la catégorie Emploi (15 axes). */
+/** Données sourcées et chiffrées des 7 candidats pour la catégorie Emploi (15 axes). */
 export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
   categorieId: 'emploi',
   mesuresParCandidat: {
@@ -1110,6 +1111,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_EMPLOI,
     retailleau: [
       {
         axeId: 'emp-1',

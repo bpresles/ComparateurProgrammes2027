@@ -1,6 +1,10 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import {
+  MESURES_POLONY_DEFENSE,
+  REFERENTIEL_POLONY_DEFENSE,
+} from './polony/defense'
 
-/** Données sourcées des 6 candidats pour la catégorie Défense (15 axes + 6 critères LPM 2024-2030/RNS). */
+/** Données sourcées des 7 candidats pour la catégorie Défense (15 axes + 6 critères LPM 2024-2030/RNS). */
 export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
   categorieId: 'defense',
   mesuresParCandidat: {
@@ -1328,6 +1332,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         refs: ['PHIL_THEME_2026'],
       },
     ],
+    polony: MESURES_POLONY_DEFENSE,
     retailleau: [
       {
         axeId: 'def-1',
@@ -1649,6 +1654,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         { critereId: 'def-c6', score: 0.0, justification: 'Aucune mesure détaillée publiée à fin novembre 2026 sur la cyberdéfense, l’espace, les drones ou l’IA.', refs: ['PHIL_PROG'] },
       ],
     },
+    polony: REFERENTIEL_POLONY_DEFENSE,
     retailleau: {
       criteres: [
         { critereId: 'def-c1', score: 0.75, justification: 'Sanctuarisation de la LPM et part des +8 Md€/an régaliens, dans un cadre de baisse globale de 197 Md€ des dépenses publiques.', refs: ['RET_PROG', 'LPM_2030'] },

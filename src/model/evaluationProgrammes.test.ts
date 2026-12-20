@@ -5,11 +5,12 @@ import { SOURCES } from '../data/sources'
 import { calculerComparaison } from './comparateur'
 import { calculerComparatifCategorie, calculerEvaluationCategorie } from './evaluationProgrammes'
 
-describe('Évaluation thématique et intégrité des 10 catégories × 15 axes × 6 candidats', () => {
-  it('contient exactement 10 catégories, 15 axes par catégorie et 6 candidats (900 entrées valides)', () => {
+describe('Évaluation thématique et intégrité des 10 catégories × 15 axes × 7 candidats', () => {
+  it('contient exactement 10 catégories, 15 axes par catégorie et 7 candidats (1 050 entrées valides)', () => {
     expect(CATEGORIES_PROGRAMMES).toHaveLength(10)
 
     let totalMesures = 0
+    let totalCriteresReferentiel = 0
     for (const cat of CATEGORIES_PROGRAMMES) {
       expect(cat.axes).toHaveLength(15)
       const idsAxes = cat.axes.map((a) => a.id)
@@ -59,6 +60,7 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
             cat.criteresReferentiel.map((c) => c.id),
           )
           for (const c of evalRef!.criteres) {
+            totalCriteresReferentiel += 1
             expect([0, 0.25, 0.5, 0.75, 1]).toContain(c.score)
             expect(c.justification.length).toBeGreaterThan(10)
             if (c.refs) {
@@ -71,7 +73,8 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
       }
     }
 
-    expect(totalMesures).toBe(900)
+    expect(totalMesures).toBe(1050)
+    expect(totalCriteresReferentiel).toBe(280)
   })
 
   it('calcule deux évaluations complètes sur 100 (Impact sur le fond et Qualité formelle) strictement comprises entre 0 et 100', () => {

@@ -1,6 +1,7 @@
 import type { DonneesCategorieProgramme } from '../../model/programmesTypes'
+import { MESURES_POLONY_FINANCES_PUBLIQUES } from './polony/financesPubliques'
 
-/** Données sourcées et chiffrées des 6 candidats pour la catégorie Finances publiques (15 axes). */
+/** Données sourcées et chiffrées des 7 candidats pour la catégorie Finances publiques (15 axes). */
 export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
   categorieId: 'finances_publiques',
   mesuresParCandidat: {
@@ -1143,6 +1144,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         refs: ['PHIL_PROG'],
       },
     ],
+    polony: MESURES_POLONY_FINANCES_PUBLIQUES,
     retailleau: [
       {
         axeId: 'fin-1',

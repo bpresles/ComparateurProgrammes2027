@@ -43,6 +43,11 @@
       "permanent": true
     },
     {
+      "source": "/candidats/polony",
+      "destination": "/candidats/natacha-polony",
+      "permanent": true
+    },
+    {
       "source": "/candidats/retailleau",
       "destination": "/candidats/bruno-retailleau",
       "permanent": true

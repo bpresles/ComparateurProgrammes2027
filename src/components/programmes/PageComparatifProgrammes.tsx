@@ -31,6 +31,7 @@ import {
 import { SOURCES } from '../../data/sources'
 import type { ComparaisonComplete } from '../../model/comparateur'
 import { calculerComparatifCategorie } from '../../model/evaluationProgrammes'
+import { indexerParId } from '../../model/indexation'
 import type {
   CategorieProgrammeId,
   IconeCategorieProgramme,
@@ -122,10 +123,11 @@ function formaterAmplitudePill(amplitude: number): string {
   return `Fond ${amplitude > 0 ? '+' : '−'}${Math.abs(amplitude)}`
 }
 
-const CANDIDATS_PAR_ID = Object.fromEntries(CANDIDATS.map((c) => [c.id, c])) as Record<
-  CandidatId,
-  (typeof CANDIDATS)[number]
->
+const CANDIDATS_PAR_ID = indexerParId(
+  CANDIDATS,
+  (c) => c.id,
+  CANDIDATS.map((c) => c.id),
+)
 
 function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
   const estVide = mesure.niveauPrecision === 'non-precise'
@@ -356,7 +358,9 @@ export function PageComparatifProgrammes({
             ? 'grid-cols-[150px_repeat(4,minmax(240px,1fr))] md:grid-cols-[190px_repeat(4,minmax(240px,1fr))]'
             : nbColonnes === 5
               ? 'grid-cols-[150px_repeat(5,minmax(240px,1fr))] md:grid-cols-[190px_repeat(5,minmax(240px,1fr))]'
-              : 'grid-cols-[150px_repeat(6,minmax(240px,1fr))] md:grid-cols-[190px_repeat(6,minmax(240px,1fr))]'
+              : nbColonnes === 6
+                ? 'grid-cols-[150px_repeat(6,minmax(240px,1fr))] md:grid-cols-[190px_repeat(6,minmax(240px,1fr))]'
+                : 'grid-cols-[150px_repeat(7,minmax(240px,1fr))] md:grid-cols-[190px_repeat(7,minmax(240px,1fr))]'
 
   const titreH1 =
     categorie === 'economie'
@@ -365,7 +369,7 @@ export function PageComparatifProgrammes({
 
   return (
     <div className="w-full max-w-full space-y-5 overflow-x-clip">
-      {/* Sélection des 10 catégories + des 1 à 6 candidats + filtres */}
+      {/* Sélection des 10 catégories + des 1 à 7 candidats + filtres */}
       <section
         aria-label="Paramètres du comparatif des programmes"
         className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
@@ -467,7 +471,7 @@ export function PageComparatifProgrammes({
           </div>
         </div>
 
-        {/* Sélecteur rapide des 1 à 6 candidats (de gauche à droite) */}
+        {/* Sélecteur rapide des 1 à 7 candidats (de gauche à droite) */}
         <div className="mt-4 space-y-2 border-t border-line/70 pt-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
@@ -601,7 +605,7 @@ export function PageComparatifProgrammes({
         </div>
       )}
 
-      {/* En-tête collant des 1 à 6 colonnes */}
+      {/* En-tête collant des 1 à 7 colonnes */}
       <section
         aria-label="Évaluation synthétique des candidats sélectionnés"
         className="w-full max-w-full min-w-0 md:sticky md:top-2 md:z-20"

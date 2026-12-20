@@ -191,7 +191,7 @@ export function PageAppreciation({
           <p className="text-xs text-ink-soft">
             Notation selon {modeEvaluation === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · classé{' '}
             {bulletin.rang}
-            {bulletin.rang === 1 ? 'er' : 'e'} sur 6
+            {bulletin.rang === 1 ? 'er' : 'e'} sur {CANDIDATS.length}
           </p>
           <div
             role="group"
