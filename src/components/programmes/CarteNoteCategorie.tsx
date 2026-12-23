@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Scale, X } from 'lucide-react'
 import { CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
@@ -178,7 +179,7 @@ export function CarteNoteCategorie({
 
         <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] font-medium text-ink-soft">
           <span>
-            {evaluation.ratios.axesDocumentes}/15 axes · {evaluation.ratios.axesChiffres} chiffrés
+            {evaluation.ratios.axesDocumentes}/{CATEGORIES_PROGRAMMES_PAR_ID[evaluation.categorieId].axes.length} axes · {evaluation.ratios.axesChiffres} chiffrés
           </span>
           {nbInactions > 0 && (
             <span
@@ -211,7 +212,7 @@ export function CarteNoteCategorie({
           onClick={() => setDetailOuvert((prev) => !prev)}
           className="flex w-full items-center justify-between text-xs font-semibold text-brand hover:underline"
         >
-          <span>Détail fond (4 dim.) &amp; forme (3 piliers)</span>
+          <span>Détail fond ({evaluation.evaluationFond.dimensions.length} dim.) &amp; forme (3 piliers)</span>
           {detailOuvert ? (
             <ChevronUp aria-hidden="true" className="h-4 w-4" />
           ) : (
@@ -224,7 +225,7 @@ export function CarteNoteCategorie({
             {/* Dimensions d'impact sur le fond */}
             <div className="space-y-2">
               <div className="flex items-baseline justify-between text-[11px] font-bold uppercase tracking-wide text-brand">
-                <span>Impact sur le fond (4 dimensions)</span>
+                <span>Impact sur le fond ({evaluation.evaluationFond.dimensions.length} dimensions)</span>
                 <span className="nombre">
                   {fmtNombre(evaluation.evaluationFond.sommeExacte, 1)} / 100
                 </span>

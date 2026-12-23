@@ -11,7 +11,7 @@ import {
 } from '../../data/distribution'
 import { PRECEDENTS_HISTORIQUES } from '../../data/precedentsHistoriques'
 import { PRECEDENTS_SECTORIELS } from '../../data/precedentsSectoriels'
-import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
+import { CATEGORIES_PROGRAMMES_PAR_ID, NB_CATEGORIES } from '../../data/programmesThematiques'
 import { CATEGORIES_SOURCES_LABELS, DATE_VERIFICATION, SOURCES } from '../../data/sources'
 import { fmtNombre, fmtPct } from '../../lib/format'
 import { medianReelNowcast2026 } from '../../model/distribution'
@@ -164,6 +164,9 @@ export function PageMethode({ onNaviguer }: Props) {
           <strong className="text-ink">Rangs proches à signaler :</strong> en scénario médian, les 5e et 6e rangs du classement macro global sont séparés d’un point (B. Retailleau 43,0 et M. Le Pen 42,0 sur 100, vérification du {DATE_VERIFICATION}). L’audit des chiffrages a inversé leur ordre : un écart de cette taille dépend des hypothèses retenues.
         </p>
         <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Huit nouveaux domaines (23/12/2026), version provisoire :</strong> Sécurité, Justice, Immigration, Famille, Société, Logement, Territoires, Affaires étrangères et diplomatie. Un barème de preuves a été fixé par type de mesure, puis appliqué à l’identique aux {CANDIDATS.length} candidats : ±1 au plus pour un effet mesuré net ; ±0,5 pour un effet faible, une recommandation officielle sans effet mesuré, une étude étrangère peu transposable ou un débat entre études ; 0 sans preuve. Les choix de société et les sujets sans preuve suffisante ne reçoivent aucun effet de fond : seule leur qualité formelle est notée. Un axe nouveau n’est retenu que si au moins trois candidats abordent le sujet. Plusieurs études n’ont été lues qu’en résumé, certains documents de campagne n’ont été lus qu’en partie, et la révision des dix domaines plus anciens avec les mesures nouvellement recensées reste à faire : ces notes peuvent encore évoluer.
+        </p>
+        <p className="mt-2 text-ink-soft">
           <strong className="text-ink">Limites documentaires :</strong> le site du Rassemblement national est protégé contre la consultation automatisée ; l’annexe 2027–2031 de son programme a été lue sur une copie hébergée par un tiers ; les programmes complets de R. Glucksmann et de N. Polony sont annoncés pour janvier 2027.
         </p>
       </section>
@@ -245,7 +248,7 @@ export function PageMethode({ onNaviguer }: Props) {
 
       <section className="mt-7 border-t border-line pt-6">
         <h2 className="text-lg font-bold text-ink">
-          Évaluation des 10 secteurs : étanchéité entre Impact sur le fond et Qualité formelle
+          Évaluation des {NB_CATEGORIES} secteurs : étanchéité entre Impact sur le fond et Qualité formelle
         </h2>
         <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-soft sm:text-sm">
           <p>
@@ -267,7 +270,7 @@ export function PageMethode({ onNaviguer }: Props) {
           Calibration sur {PRECEDENTS_SECTORIELS.length} précédents historiques sectoriels
         </h2>
         <p className="mt-1 text-xs text-ink-soft sm:text-sm">
-          Les annotations d’impact sur le fond dans les 10 domaines s’appuient sur {PRECEDENTS_SECTORIELS.length} précédents historiques et études causales documentés.
+          Les annotations d’impact sur le fond dans les {NB_CATEGORIES} domaines s’appuient sur {PRECEDENTS_SECTORIELS.length} précédents historiques et études causales documentés.
         </p>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {PRECEDENTS_SECTORIELS.map((p) => (

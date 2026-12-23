@@ -17,11 +17,24 @@ import {
   Palette,
   Scale,
   Shield,
+  Globe,
+  Map,
+  House,
+  Baby,
+  Stamp,
+  Gavel,
+  ShieldAlert,
   TrendingUp,
   Users,
   Wallet,
 } from 'lucide-react'
-import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
+import {
+  CATEGORIES_PROGRAMMES,
+  LIBELLE_AXES_PAR_RUBRIQUE,
+  LIBELLE_POIDS_DOMAINE,
+  NB_CATEGORIES,
+  CATEGORIES_PROGRAMMES_PAR_ID,
+} from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
 import { fmtNombre, fmtPts } from '../../lib/format'
 import {
@@ -77,6 +90,14 @@ const ICONES_CATEGORIES: Record<IconeCategorieProgramme, typeof Factory> = {
   Landmark,
   Palette,
   Shield,
+  Globe,
+  Map,
+  House,
+  Baby,
+  Stamp,
+  Gavel,
+  ShieldAlert,
+  Users,
 }
 
 const ICONES_CRITERES_MACRO = {
@@ -483,7 +504,7 @@ export function PageClassement({
               }`}
             >
               <Columns3 aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Note programme (15 axes)</span>
+              <span>Note programme ({LIBELLE_AXES_PAR_RUBRIQUE} axes)</span>
             </LienInterne>
 
             <span
@@ -521,8 +542,8 @@ export function PageClassement({
         {domaine === 'global-domaines' && (
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-alt px-3.5 py-2.5 text-xs text-ink-soft sm:text-sm">
             <span>
-              <strong className="text-ink">Global (10 domaines) :</strong> moyenne exacte à parts
-              égales (10&nbsp;% chacun) des notes objectives obtenues dans les 10 catégories du
+              <strong className="text-ink">Global ({NB_CATEGORIES} domaines) :</strong> moyenne exacte à parts
+              égales ({LIBELLE_POIDS_DOMAINE}&nbsp;% chacun) des notes objectives obtenues dans les {NB_CATEGORIES} catégories du
               comparateur de programmes.
             </span>
             <span className="shrink-0 font-semibold text-brand">
@@ -572,10 +593,10 @@ export function PageClassement({
         )}
       </section>
 
-      {/* Liste classée — Mode Global (moyenne des 10 domaines) */}
+      {/* Liste classée — Mode Global (moyenne des domaines) */}
       {classementGlobal && (
-        <section aria-label="Classement global sur les 10 domaines">
-          <h2 className="sr-only">Classement global sur les 10 domaines</h2>
+        <section aria-label={`Classement global sur les ${NB_CATEGORIES} domaines`}>
+          <h2 className="sr-only">Classement global sur les {NB_CATEGORIES} domaines</h2>
           <ol className="space-y-3">
             {classementGlobal.lignes.map((ligne) => (
               <li
@@ -646,7 +667,7 @@ export function PageClassement({
                   </div>
                 </div>
 
-                {/* Détail cliquable des 10 domaines */}
+                {/* Détail cliquable des domaines */}
                 <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
                   {CATEGORIES_PROGRAMMES.map((cat) => {
                     const ev = ligne.parCategorie[cat.id]
@@ -678,7 +699,7 @@ export function PageClassement({
         </section>
       )}
 
-      {/* Liste classée — Mode Domaine thématique (1 des 10 catégories) */}
+      {/* Liste classée — Mode Domaine thématique (une catégorie) */}
       {classementDomaine && (
         <section aria-label={`Classement pour le domaine ${classementDomaine.rubrique.label}`}>
           <h2 className="sr-only">
@@ -709,7 +730,7 @@ export function PageClassement({
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <Columns3 aria-hidden="true" className="h-3 w-3" />
-                          <span>Voir les 15 mesures</span>
+                          <span>Voir les {CATEGORIES_PROGRAMMES_PAR_ID[classementDomaine.domaine].axes.length} mesures</span>
                         </LienInterne>
                         <button
                           type="button"
@@ -728,7 +749,7 @@ export function PageClassement({
                         </LienInterne>
                       </div>
                       <p className="mt-0.5 text-xs text-ink-soft">
-                        {ligne.parti} · {ligne.evaluation.ratios.axesDocumentes}/15 axes documentés
+                        {ligne.parti} · {ligne.evaluation.ratios.axesDocumentes}/{CATEGORIES_PROGRAMMES_PAR_ID[ligne.evaluation.categorieId].axes.length} axes documentés
                         · {ligne.evaluation.ratios.axesChiffres} chiffrés
                       </p>
                     </div>
@@ -764,7 +785,7 @@ export function PageClassement({
                   </div>
                 </div>
 
-                {/* Détail des 4 dimensions de fond ou des 3 piliers formels */}
+                {/* Détail des dimensions de fond ou des 3 piliers formels */}
                 {modeEvaluation === 'fond' ? (
                   <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {ligne.evaluation.evaluationFond.dimensions.map((dim) => (
@@ -851,7 +872,7 @@ export function PageClassement({
               <strong className="text-ink">
                 Un classement dissociant Impact sur le fond (/100) et Qualité formelle (/100) :
               </strong>{' '}
-              l’onglet « Global » calcule la moyenne exacte à parts égales (10&nbsp;% chacun) des notes obtenues dans les 10 domaines. Par défaut, le classement reflète l’<strong className="text-ink">Impact sur le fond</strong> (cohérence macroéconomique simulée 2026–2035 pour Économie, Emploi, Retraite et Finances publiques, et bilan empirique pondéré des mesures et de l’inaction sur les 4 dimensions de chaque secteur). La bascule <strong className="text-ink">Qualité formelle</strong> permet à tout moment de reclasser les programmes selon leur degré de précision, chiffrage et faisabilité (F1/F2/F3), tout en conservant les deux notes visibles côte à côte.
+              l’onglet « Global » calcule la moyenne exacte à parts égales ({LIBELLE_POIDS_DOMAINE}&nbsp;% chacun) des notes obtenues dans les {NB_CATEGORIES} domaines. Par défaut, le classement reflète l’<strong className="text-ink">Impact sur le fond</strong> (cohérence macroéconomique simulée 2026–2035 pour Économie, Emploi, Retraite et Finances publiques, et bilan empirique pondéré des mesures et de l’inaction sur les 4 dimensions de chaque secteur). La bascule <strong className="text-ink">Qualité formelle</strong> permet à tout moment de reclasser les programmes selon leur degré de précision, chiffrage et faisabilité (F1/F2/F3), tout en conservant les deux notes visibles côte à côte.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <LienInterne

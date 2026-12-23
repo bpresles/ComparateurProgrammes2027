@@ -142,42 +142,6 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
     ],
   },
   {
-    axeId: 'emp-10',
-    titre: 'Formation nationale et immigration adaptée aux besoins',
-    resume:
-      'L’immigration étudiante et les formations doivent être adaptées aux métiers stratégiques, avec priorité à la formation nationale des médecins, ingénieurs, techniciens et professeurs. Le Grand Plan immigration durcit aussi regroupement familial et asile ; aucun quota de titres de travail n’est publié.',
-    niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'non-chiffre',
-    vecteurJuridique: 'accord-ue-ou-traite',
-    capaciteExecution: 'contrainte-majeure',
-    refs: [
-      'POLONY_MESURES',
-      'POLONY_VIDEO_REVENU',
-      'POLONY_OUTRE_MER',
-      'EAST_HINES_2023',
-      'CLEMENS_LEWIS_2018',
-    ],
-    impactsFond: [
-      {
-        dimensionId: 'emp-d4',
-        amplitude: -0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'La restriction des flux peut aggraver les pénuries dans les métiers peu substituables à court terme, tandis que la formation nationale et l’adaptation ciblée cherchent à réduire cette dépendance.',
-        attenuePar:
-          'Le plan associe ouverture de places de formation, apprentissage et adaptation sélective de l’immigration étudiante et de travail aux besoins identifiés.',
-        theses: {
-          theseFavorable:
-            'Mieux sélectionner les entrées et former davantage de nationaux peut réduire certaines dépendances et améliorer l’adéquation entre compétences et besoins.',
-          risqueOuCritique:
-            'Les travailleurs immigrants complètent souvent les emplois des natifs ; leur réduction peut provoquer pénuries, hausse des prix de services et fermetures d’activités avant que les formations produisent leurs effets.',
-        },
-        refs: ['EAST_HINES_2023', 'CLEMENS_LEWIS_2018', 'OCDE_MIGRATION_2021'],
-      },
-    ],
-  },
-  {
     axeId: 'emp-11',
     titre: 'Pacte production-salaires et nouveau pacte de Participation',
     resume: 'L’État, les entreprises et les syndicats négocieraient allègements et politique industrielle contre hausses de salaires ; un « pacte gaullien de Participation » (résultats, capital, responsabilités) serait mis en chantier. Règles et seuils non détaillés.',

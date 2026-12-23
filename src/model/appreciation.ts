@@ -1,5 +1,5 @@
 import { CANDIDATS } from '../data/candidats'
-import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques'
+import { CATEGORIES_PROGRAMMES, CATEGORIES_PROGRAMMES_PAR_ID } from '../data/programmesThematiques'
 import { fmtNombre, mentionBaccalaureat, type MentionBac, type NiveauMention } from '../lib/format'
 import { calculerClassementGlobalDomaines } from './classementDomaines'
 import type { ComparaisonComplete } from './comparateur'
@@ -145,14 +145,15 @@ function extrairePoints(
       if (ratio >= SEUIL_HAUT) positifs.push({ p: point, poids: ratio })
       else if (ratio <= SEUIL_BAS) negatifs.push({ p: point, poids: 1 - ratio })
     }
-    const manquants = 15 - ev.ratios.axesDocumentes
+    const nbAxes = CATEGORIES_PROGRAMMES_PAR_ID[ev.categorieId].axes.length
+    const manquants = nbAxes - ev.ratios.axesDocumentes
     if (manquants > 0) {
       negatifs.push({
         p: {
-          titre: `${manquants} axe${manquants > 1 ? 's' : ''} sur 15 non documenté${manquants > 1 ? 's' : ''}`,
+          titre: `${manquants} axe${manquants > 1 ? 's' : ''} sur ${nbAxes} non documenté${manquants > 1 ? 's' : ''}`,
           detail: 'Aucune proposition retrouvée dans les sources publiques.',
         },
-        poids: manquants / 15,
+        poids: manquants / nbAxes,
       })
     }
   }
@@ -209,7 +210,7 @@ function appreciationGlobale(
   return parties.join(' ')
 }
 
-/** Construit le bulletin de notes complet (note globale + 10 domaines) d'un candidat. */
+/** Construit le bulletin de notes complet (note globale + domaines) d'un candidat. */
 export function construireBulletin(
   comparaison: ComparaisonComplete,
   candidatId: CandidatId,

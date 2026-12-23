@@ -1,6 +1,13 @@
 import { SOCLE_2026 } from '../data/baseline'
 import { CANDIDATS } from '../data/candidats'
-import { CATEGORIES_PROGRAMMES, CATEGORIES_PROGRAMMES_PAR_ID } from '../data/programmesThematiques'
+import {
+  CATEGORIES_PROGRAMMES,
+  CATEGORIES_PROGRAMMES_PAR_ID,
+  LIBELLE_AXES_PAR_RUBRIQUE,
+  LIBELLE_DIMENSIONS_PAR_RUBRIQUE,
+  NB_AXES_TOTAL,
+  NB_CATEGORIES,
+} from '../data/programmesThematiques'
 import { SOURCES } from '../data/sources'
 import { fmtNombre, fmtPct } from '../lib/format'
 import { construireBulletin } from '../model/appreciation'
@@ -175,10 +182,11 @@ export function construireMetadataPage(
     if (etat.categorieProgramme === 'economie') {
       title = `Comparateur de programmes 2027 — ${NB_CANDIDATS} candidats | ${SITE_NAME}`
       description =
-        `Comparez ${NB_CANDIDATS} programmes de la présidentielle 2027 sur 10 thèmes et 150 axes sourcés : économie, emploi, écologie, retraite, finances et impact 2026–2035.`
+        `Comparez ${NB_CANDIDATS} programmes de la présidentielle 2027 sur ${NB_CATEGORIES} thèmes et ${NB_AXES_TOTAL} axes sourcés : économie, emploi, écologie, retraite, finances et impact 2026–2035.`
     } else {
-      title = `${rubrique.label} — Programmes 2027 (${NB_CANDIDATS} candidats) | ${SITE_NAME}`
-      description = `Comparatif sourcé des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur le thème ${rubrique.label} (15 axes) : ${rubrique.description}`
+      const titreLong = `${rubrique.label} — Programmes 2027 (${NB_CANDIDATS} candidats) | ${SITE_NAME}`
+      title = titreLong.length <= 75 ? titreLong : titreLong.replace(rubrique.label, rubrique.labelCourt)
+      description = `Comparatif sourcé des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur le thème ${rubrique.label} (${rubrique.axes.length} axes) : ${rubrique.description}`
     }
 
     const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
@@ -193,8 +201,8 @@ export function construireMetadataPage(
       },
       {
         '@type': 'Dataset',
-        name: `Programmes présidentielle 2027 — ${rubrique.label} (15 axes × ${NB_CANDIDATS} candidats)`,
-        description: `Comparatif sourcé et notation sur 100 des ${NB_CANDIDATS} candidats sur les 15 axes de la rubrique ${rubrique.label}.`,
+        name: `Programmes présidentielle 2027 — ${rubrique.label} (${rubrique.axes.length} axes × ${NB_CANDIDATS} candidats)`,
+        description: `Comparatif sourcé et notation sur 100 des ${NB_CANDIDATS} candidats sur les ${rubrique.axes.length} axes de la rubrique ${rubrique.label}.`,
         url: canonicalUrl,
         inLanguage: 'fr-FR',
         isAccessibleForFree: true,
@@ -260,7 +268,7 @@ export function construireMetadataPage(
       const res = calculerClassementGlobalDomaines(comparaison, 'fond')
       title = `Classement général des programmes 2027 | ${SITE_NAME}`
       description =
-        `Classement objectif des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur la moyenne des 10 domaines : impact sur le fond, qualité formelle et mentions.`
+        `Classement objectif des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur la moyenne des ${NB_CATEGORIES} domaines : impact sur le fond, qualité formelle et mentions.`
       graph.push(
         {
           '@type': 'CollectionPage',
@@ -272,7 +280,7 @@ export function construireMetadataPage(
         },
         {
           '@type': 'ItemList',
-          name: 'Classement général des programmes 2027 (moyenne des 10 domaines)',
+          name: `Classement général des programmes 2027 (moyenne des ${NB_CATEGORIES} domaines)`,
           itemListOrder: 'https://schema.org/ItemListOrderDescending',
           numberOfItems: res.lignes.length,
           itemListElement: res.lignes.map((l) => ({
@@ -319,7 +327,8 @@ export function construireMetadataPage(
       canonicalPath = urlClassementDomaine(etat.domaineClassement)
       const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
       const res = calculerClassementDomaine(comparaison, etat.domaineClassement, 'fond')
-      title = `Classement ${res.rubrique.label} — Programmes 2027 | ${SITE_NAME}`
+      const titreLong = `Classement ${res.rubrique.label} — Programmes 2027 | ${SITE_NAME}`
+      title = titreLong.length <= 75 ? titreLong : titreLong.replace(res.rubrique.label, res.rubrique.labelCourt)
       description = `Classement comparatif des ${NB_CANDIDATS} candidats de la présidentielle 2027 en ${res.rubrique.label} : notes d’impact sur le fond, qualité formelle et mentions.`
       graph.push(
         {
@@ -352,7 +361,7 @@ export function construireMetadataPage(
     ogType = 'article'
     ogImageAlt = `${cand.nom} (${cand.parti}) — Bulletin et analyse économique 2027 | ${SITE_NAME}`
     title = `${cand.nom} — Programme 2027 & note (${fmtNombre(bulletin.noteSur20, 1)}/20) | ${SITE_NAME}`
-    description = `Bulletin et chiffrage du programme de ${cand.nom} (${cand.parti}) pour 2027 : ${fmtNombre(bulletin.noteSur20, 1)}/20 (${bulletin.mention.court}), points forts/faibles sur 10 thèmes et sources.`
+    description = `Bulletin et chiffrage du programme de ${cand.nom} (${cand.parti}) pour 2027 : ${fmtNombre(bulletin.noteSur20, 1)}/20 (${bulletin.mention.court}), points forts/faibles sur ${NB_CATEGORIES} thèmes et sources.`
 
     graph.push({
       '@type': 'Article',
@@ -418,7 +427,7 @@ export function construireMetadataPage(
             name: 'Quelle est la différence entre Impact sur le fond (/100) et Qualité formelle (/100) ?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'L’Impact sur le fond évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur (alimentées par les trajectoires simulées 2026–2035 pour Économie, Emploi, Retraite et Finances publiques). La Qualité formelle mesure séparément la précision des 15 axes (40 pts), le chiffrage (30 pts) et la faisabilité juridique et matérielle (30 pts). Un volet non encore publié reste neutre sur le fond (50 %) et n’est sanctionné qu’en Qualité formelle.',
+              text: `L’Impact sur le fond évalue ce que produisent réellement les mesures sur ${LIBELLE_DIMENSIONS_PAR_RUBRIQUE} dimensions empiriques par secteur (alimentées par les trajectoires simulées 2026–2035 pour Économie, Emploi, Retraite et Finances publiques). La Qualité formelle mesure séparément la précision des ${LIBELLE_AXES_PAR_RUBRIQUE} axes (40 pts), le chiffrage (30 pts) et la faisabilité juridique et matérielle (30 pts). Un volet non encore publié reste neutre sur le fond (50 %) et n’est sanctionné qu’en Qualité formelle.`,
             },
           },
           {
@@ -541,7 +550,7 @@ export function construireLlmsTxt(
   const lignes: string[] = [
     `# ${SITE_LABEL} (${SITE_NAME})`,
     '',
-    `> Comparateur indépendant et sourcé des ${NB_CANDIDATS} programmes économiques de l’élection présidentielle française 2027 (10 thèmes × 15 axes, trajectoires macroéconomiques et distributionnelles 2026–2035 et bulletins de notes).`,
+    `> Comparateur indépendant et sourcé des ${NB_CANDIDATS} programmes économiques de l’élection présidentielle française 2027 (${NB_CATEGORIES} thèmes × ${LIBELLE_AXES_PAR_RUBRIQUE} axes, trajectoires macroéconomiques et distributionnelles 2026–2035 et bulletins de notes).`,
     '',
     '## Pages principales',
     `- [Comparateur de programmes — Économie (Accueil)](${urlAbsolue(siteUrl, urlAccueil())})`,
@@ -560,7 +569,7 @@ export function construireLlmsTxt(
     )
   }
 
-  lignes.push('', '## Thèmes du comparateur de programmes (15 axes chacun)')
+  lignes.push('', `## Thèmes du comparateur de programmes (${LIBELLE_AXES_PAR_RUBRIQUE} axes chacun)`)
   for (const cat of CATEGORIES_PROGRAMMES) {
     lignes.push(
       `- [${cat.label}](${urlAbsolue(siteUrl, urlCategorieProgramme(cat.id))}) : ${cat.description}`,

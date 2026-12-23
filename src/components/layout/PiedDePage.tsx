@@ -1,5 +1,5 @@
 import { CANDIDATS } from '../../data/candidats'
-import { CATEGORIES_PROGRAMMES } from '../../data/programmesThematiques'
+import { CATEGORIES_PROGRAMMES, NB_CATEGORIES } from '../../data/programmesThematiques'
 import {
   urlCandidat,
   urlCategorieProgramme,
@@ -50,7 +50,7 @@ export function PiedDePage({
           className="grid grid-cols-1 gap-4 border-t border-line/70 pt-4 text-xs sm:grid-cols-3"
         >
           <div>
-            <p className="font-bold uppercase tracking-wide text-ink">10 thèmes comparés</p>
+            <p className="font-bold uppercase tracking-wide text-ink">{NB_CATEGORIES} thèmes comparés</p>
             <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
               {CATEGORIES_PROGRAMMES.map((cat) => (
                 <li key={cat.id}>

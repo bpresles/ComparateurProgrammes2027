@@ -1,3 +1,4 @@
+import { PRECEDENTS_SECTORIELS } from '../../data/precedentsSectoriels'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeftRight,
@@ -17,6 +18,14 @@ import {
   Scale,
   Search,
   Shield,
+  Globe,
+  Map,
+  House,
+  Users,
+  Baby,
+  Stamp,
+  Gavel,
+  ShieldAlert,
   Trophy,
   X,
 } from 'lucide-react'
@@ -27,6 +36,9 @@ import {
   CATEGORIES_PROGRAMMES,
   CATEGORIES_PROGRAMMES_PAR_ID,
   PROGRAMMES_THEMATIQUES,
+  LIBELLE_AXES_PAR_RUBRIQUE,
+  LIBELLE_DIMENSIONS_PAR_RUBRIQUE,
+  NB_CATEGORIES,
 } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
 import type { ComparaisonComplete } from '../../model/comparateur'
@@ -80,6 +92,14 @@ const ICONES_CATEGORIES: Record<IconeCategorieProgramme, typeof Factory> = {
   Landmark,
   Palette,
   Shield,
+  Globe,
+  Map,
+  House,
+  Users,
+  Baby,
+  Stamp,
+  Gavel,
+  ShieldAlert,
 }
 
 const STATUT_BADGES: Record<
@@ -377,7 +397,7 @@ export function PageComparatifProgrammes({
 
   return (
     <div className="w-full max-w-full space-y-5 overflow-x-clip">
-      {/* Sélection des 10 catégories + des 1 à 7 candidats + filtres */}
+      {/* Sélection des catégories + des 1 à 7 candidats + filtres */}
       <section
         aria-label="Paramètres du comparatif des programmes"
         className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
@@ -386,7 +406,7 @@ export function PageComparatifProgrammes({
           <div>
             <h1 className="text-lg font-extrabold text-ink sm:text-xl">{titreH1}</h1>
             <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
-              Comparez jusqu’à {MAX_CANDIDATS_COMPARES} candidats côte à côte sur 10 rubriques et 15 axes concrets chacun, avec sources vérifiées et notation objective sur 100.
+              Comparez jusqu’à {MAX_CANDIDATS_COMPARES} candidats côte à côte sur {NB_CATEGORIES} rubriques et {LIBELLE_AXES_PAR_RUBRIQUE} axes concrets chacun, avec sources vérifiées et notation objective sur 100.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -426,7 +446,7 @@ export function PageComparatifProgrammes({
           </div>
         </div>
 
-        {/* Barre des 10 catégories */}
+        {/* Barre des catégories */}
         <nav
           aria-label="Catégories thématiques des programmes"
           className="mt-4 flex flex-wrap gap-1.5"
@@ -543,7 +563,7 @@ export function PageComparatifProgrammes({
             >
               {(
                 [
-                  { id: 'toutes', label: 'Toutes les mesures (15)' },
+                  { id: 'toutes', label: `Toutes les mesures (${rubrique.axes.length})` },
                   { id: 'chiffrees', label: 'Mesures chiffrées' },
                 ] as const
               ).map((opt) => {
@@ -632,7 +652,7 @@ export function PageComparatifProgrammes({
                 <h2 className="mt-0.5 text-base font-extrabold text-ink">{rubrique.label}</h2>
                 <p className="mt-1 text-xs text-ink-soft">
                   {lignesFiltrees.length} axe{lignesFiltrees.length > 1 ? 's' : ''} affiché
-                  {lignesFiltrees.length > 1 ? 's' : ''} sur 15
+                  {lignesFiltrees.length > 1 ? 's' : ''} sur {rubrique.axes.length}
                 </p>
               </div>
               <div
@@ -663,7 +683,7 @@ export function PageComparatifProgrammes({
         </div>
       </section>
 
-      {/* Grille comparative des 15 axes */}
+      {/* Grille comparative des axes */}
       <section
         aria-label={`Comparatif détaillé des axes — ${rubrique.label}`}
         className="w-full max-w-full min-w-0"
@@ -700,7 +720,7 @@ export function PageComparatifProgrammes({
                   {/* Colonne titre de l'axe */}
                   <div className="flex flex-col justify-center rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
                     <span className="nombre text-[11px] font-bold uppercase tracking-wide text-brand">
-                      Axe {numero} / 15
+                      Axe {numero} / {rubrique.axes.length}
                     </span>
                     <h2 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
                       {axe.libelle}
@@ -708,6 +728,11 @@ export function PageComparatifProgrammes({
                     <p className="mt-1 text-xs leading-relaxed text-ink-soft">
                       {axe.descriptionCourte}
                     </p>
+                    {rubrique.axesChoixDeSociete?.includes(axe.id) && (
+                      <p className="mt-1 text-[11px] italic text-ink-soft">
+                        Choix de société ou preuves insuffisantes : seule la qualité formelle est notée
+                      </p>
+                    )}
                   </div>
 
                   {/* Colonnes candidats */}
@@ -746,11 +771,11 @@ export function PageComparatifProgrammes({
               <strong className="text-ink">
                 Dissociation étanche entre Impact sur le fond (/100) et Qualité formelle (/100) :
               </strong>{' '}
-              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 (en Économie, le pouvoir d’achat simulé compte aussi pour la moitié de la dimension « Pouvoir d’achat ») ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle</strong> (F1 : précision sur 40 pts, F2 : chiffrage sur 30 pts, F3 : faisabilité sur 30 pts).
+              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur {LIBELLE_DIMENSIONS_PAR_RUBRIQUE} dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 (en Économie, le pouvoir d’achat simulé compte aussi pour la moitié de la dimension « Pouvoir d’achat ») ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle</strong> (F1 : précision sur 40 pts, F2 : chiffrage sur 30 pts, F3 : faisabilité sur 30 pts).
             </p>
             <p>
               <strong className="text-ink">Neutralité, précédents et controverses :</strong>{' '}
-              les impacts positifs ou négatifs sont calibrés sur des études empiriques et 39 précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement non encore publié obtient 50/100 sur le fond (neutre) et 0/100 sur la qualité formelle, tandis qu’un statu quo assumé sur des dimensions critiques obtient 40/100 sur le fond.
+              les impacts positifs ou négatifs sont calibrés sur des études empiriques et {PRECEDENTS_SECTORIELS.length} précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement non encore publié obtient 50/100 sur le fond (neutre) et 0/100 sur la qualité formelle, tandis qu’un statu quo assumé sur des dimensions critiques obtient 40/100 sur le fond.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <LienInterne

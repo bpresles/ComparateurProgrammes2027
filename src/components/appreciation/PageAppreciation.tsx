@@ -1,4 +1,5 @@
 import { ArrowLeft, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { CATEGORIES_PROGRAMMES_PAR_ID, NB_CATEGORIES } from '../../data/programmesThematiques'
 import { useMemo } from 'react'
 import { CANDIDATS, CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { fmtNombre, type MentionBac } from '../../lib/format'
@@ -118,7 +119,7 @@ function CarteDomaine({
                 onNaviguer={onNaviguer}
                 className="text-xs font-semibold text-brand hover:underline"
               >
-                Comparer les 15 axes →
+                Comparer les {CATEGORIES_PROGRAMMES_PAR_ID[domaine.id].axes.length} axes →
               </LienInterne>
             </div>
             <p
@@ -272,8 +273,8 @@ export function PageAppreciation({
         </div>
       </header>
 
-      <section aria-label="Notes par domaine sur 10 thèmes" className="space-y-4">
-        <h2 className="text-lg font-extrabold text-ink">Notes par domaine (10 thèmes)</h2>
+      <section aria-label={`Notes par domaine sur ${NB_CATEGORIES} thèmes`} className="space-y-4">
+        <h2 className="text-lg font-extrabold text-ink">Notes par domaine ({NB_CATEGORIES} thèmes)</h2>
         {bulletin.domaines.map((d) => (
           <CarteDomaine key={d.id} domaine={d} onNaviguer={onNaviguer} />
         ))}

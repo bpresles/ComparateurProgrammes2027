@@ -13,6 +13,14 @@ export type CategorieProgrammeId =
   | 'finances_publiques'
   | 'culture'
   | 'defense'
+  | 'securite'
+  | 'justice'
+  | 'immigration'
+  | 'famille'
+  | 'societe'
+  | 'logement'
+  | 'territoires'
+  | 'affaires_etrangeres'
 
 export type IconeCategorieProgramme =
   | 'Factory'
@@ -25,6 +33,14 @@ export type IconeCategorieProgramme =
   | 'Landmark'
   | 'Palette'
   | 'Shield'
+  | 'ShieldAlert'
+  | 'Gavel'
+  | 'Stamp'
+  | 'Baby'
+  | 'Users'
+  | 'House'
+  | 'Map'
+  | 'Globe'
 
 export type NiveauPrecision =
   | 'chiffre-calendrier' // Mesure concrète + cible/montant chiffré + calendrier ou mécanisme juridique
@@ -121,7 +137,7 @@ export interface DimensionFond {
   code: 'D1' | 'D2' | 'D3' | 'D4'
   libelle: string
   description: string
-  /** Pondération sur 100 (la somme des 4 dimensions d'un secteur vaut exactement 100). */
+  /** Pondération sur 100 (la somme des dimensions d'un secteur vaut exactement 100). */
   poids: number
   /** Axes de la catégorie rattachés à cette dimension (utilisé pour la pénalité d'inaction). */
   axeIds: readonly string[]
@@ -203,18 +219,20 @@ export interface RubriqueCategorie {
   /** Indique si le Pilier A s'appuie sur le moteur macroéconomique (Économie, Emploi, Retraite, Finances publiques). */
   estMacro: boolean
   referentielsInstitutionnels: readonly SourceId[]
-  /** Exactement 15 axes comparatifs standardisés. */
+  /** Axes comparatifs standardisés (de 5 à 20). */
   axes: readonly AxeComparatif[]
-  /** 6 sous-critères pour les 6 catégories sectorielles, ou 4 sous-critères COR pour Retraite. */
+  /** Sous-critères institutionnels ; vide si la rubrique n'a pas de référentiel. */
   criteresReferentiel: readonly CritereReferentiel[]
-  /** 4 dimensions objectives d'impact sur le fond (total = 100 pts). */
+  /** 2 à 4 dimensions objectives d'impact sur le fond (total = 100 pts). */
   dimensionsFond: readonly DimensionFond[]
+  /** Axes sans effet de fond noté (choix de société ou preuves insuffisantes) : seule la qualité formelle les juge. */
+  axesChoixDeSociete?: readonly string[]
 }
 
 export interface DonneesCategorieProgramme {
   categorieId: CategorieProgrammeId
   mesuresParCandidat: Record<CandidatId, readonly MesureThematique[]>
-  /** Obligatoire pour les 6 catégories sectorielles et pour Retraite (4 paramètres COR). */
+  /** Obligatoire dès que la rubrique définit des `criteresReferentiel`. */
   referentielParCandidat?: Record<CandidatId, EvaluationReferentielCandidat>
 }
 

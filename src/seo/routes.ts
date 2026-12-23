@@ -46,6 +46,14 @@ export const SLUG_PAR_CATEGORIE: Record<CategorieProgrammeId, string> = {
   finances_publiques: 'finances-publiques',
   culture: 'culture',
   defense: 'defense',
+  securite: 'securite',
+  justice: 'justice',
+  immigration: 'immigration',
+  famille: 'famille',
+  societe: 'societe',
+  logement: 'logement',
+  territoires: 'territoires',
+  affaires_etrangeres: 'affaires-etrangeres',
 }
 
 const CATEGORIE_PAR_SLUG: Record<string, CategorieProgrammeId> = {
@@ -60,6 +68,15 @@ const CATEGORIE_PAR_SLUG: Record<string, CategorieProgrammeId> = {
   finances_publiques: 'finances_publiques',
   culture: 'culture',
   defense: 'defense',
+  securite: 'securite',
+  justice: 'justice',
+  immigration: 'immigration',
+  famille: 'famille',
+  societe: 'societe',
+  logement: 'logement',
+  territoires: 'territoires',
+  'affaires-etrangeres': 'affaires_etrangeres',
+  affaires_etrangeres: 'affaires_etrangeres',
 }
 
 export function resoudreCandidatSlug(slug: string): CandidatId | null {

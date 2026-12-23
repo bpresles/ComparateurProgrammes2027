@@ -9,10 +9,10 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
   const comparaison = calculerComparaison('median')
   const routes = listerRoutesStatiques()
 
-  it('énumère exactement 39 routes canoniques uniques sans slash final (hors racine)', () => {
-    expect(routes.length).toBe(39)
+  it('énumère exactement 55 routes canoniques uniques sans slash final (hors racine)', () => {
+    expect(routes.length).toBe(55)
     const chemins = routes.map((r) => r.path)
-    expect(new Set(chemins).size).toBe(39)
+    expect(new Set(chemins).size).toBe(55)
 
     for (const p of chemins) {
       if (p !== '/') {
@@ -27,7 +27,7 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
     }
   })
 
-  it('génère des titres uniques, descriptions uniques, canonicals et JSON-LD valides sur les 39 routes', () => {
+  it('génère des titres uniques, descriptions uniques, canonicals et JSON-LD valides sur les 55 routes', () => {
     const titres = new Set<string>()
     const descriptions = new Set<string>()
     const canonicals = new Set<string>()

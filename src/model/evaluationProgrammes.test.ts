@@ -5,37 +5,45 @@ import { SOURCES } from '../data/sources'
 import { calculerComparaison } from './comparateur'
 import { calculerComparatifCategorie, calculerEvaluationCategorie } from './evaluationProgrammes'
 
-describe('Évaluation thématique et intégrité des 10 catégories × 15 axes × 7 candidats', () => {
-  it('contient exactement 10 catégories, 15 axes par catégorie et 7 candidats (1 050 entrées valides)', () => {
-    expect(CATEGORIES_PROGRAMMES).toHaveLength(10)
-
-    let totalMesures = 0
-    let totalCriteresReferentiel = 0
+describe('Évaluation thématique et intégrité des catégories × axes × candidats', () => {
+  it('découpe chaque rubrique en 2 à 4 dimensions (poids 100) qui partitionnent ses axes avec les choix de société', () => {
     for (const cat of CATEGORIES_PROGRAMMES) {
-      expect(cat.axes).toHaveLength(15)
+      expect(cat.axes.length).toBeGreaterThanOrEqual(5)
+      expect(cat.axes.length).toBeLessThanOrEqual(20)
+      expect(cat.dimensionsFond.length).toBeGreaterThanOrEqual(2)
+      expect(cat.dimensionsFond.length).toBeLessThanOrEqual(4)
+      expect(cat.dimensionsFond.reduce((s, d) => s + d.poids, 0)).toBe(100)
+
+      const societe = cat.axesChoixDeSociete ?? []
+      const rattaches = [...cat.dimensionsFond.flatMap((d) => d.axeIds), ...societe]
+      expect([...rattaches].sort()).toEqual(cat.axes.map((a) => a.id).sort())
+
+      for (const cand of CANDIDATS) {
+        for (const m of PROGRAMMES_THEMATIQUES[cat.id].mesuresParCandidat[cand.id]) {
+          if (societe.includes(m.axeId)) expect(m.impactsFond ?? []).toEqual([])
+        }
+      }
+    }
+  })
+
+  it('documente chaque axe de chaque rubrique pour chaque candidat', () => {
+    for (const cat of CATEGORIES_PROGRAMMES) {
       const idsAxes = cat.axes.map((a) => a.id)
-      expect(new Set(idsAxes).size).toBe(15)
+      expect(new Set(idsAxes).size).toBe(cat.axes.length)
 
       const donnees = PROGRAMMES_THEMATIQUES[cat.id]
       expect(donnees.categorieId).toBe(cat.id)
 
-      if (cat.estMacro) {
-        if (cat.id === 'retraite') {
-          expect(cat.criteresReferentiel).toHaveLength(4)
-        } else {
-          expect(cat.criteresReferentiel).toHaveLength(0)
-        }
-      } else {
-        expect(cat.criteresReferentiel).toHaveLength(6)
-      }
+      // Critères institutionnels : 4 pour Retraite (COR), 6 ou aucun pour les autres rubriques sectorielles.
+      if (cat.id === 'retraite') expect(cat.criteresReferentiel).toHaveLength(4)
+      else if (cat.estMacro) expect(cat.criteresReferentiel).toHaveLength(0)
+      else expect([0, 6]).toContain(cat.criteresReferentiel.length)
 
       for (const cand of CANDIDATS) {
         const mesures = donnees.mesuresParCandidat[cand.id]
-        expect(mesures).toHaveLength(15)
         expect(mesures.map((m) => m.axeId)).toEqual(idsAxes)
 
         for (const m of mesures) {
-          totalMesures += 1
           expect(m.refs.length).toBeGreaterThanOrEqual(1)
           for (const refId of m.refs) {
             expect(SOURCES[refId]).toBeDefined()
@@ -53,14 +61,13 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
           }
         }
 
-        if (!cat.estMacro || cat.id === 'retraite') {
+        if (cat.criteresReferentiel.length > 0) {
           const evalRef = donnees.referentielParCandidat?.[cand.id]
           expect(evalRef).toBeDefined()
           expect(evalRef!.criteres.map((c) => c.critereId)).toEqual(
             cat.criteresReferentiel.map((c) => c.id),
           )
           for (const c of evalRef!.criteres) {
-            totalCriteresReferentiel += 1
             expect([0, 0.25, 0.5, 0.75, 1]).toContain(c.score)
             expect(c.justification.length).toBeGreaterThan(10)
             if (c.refs) {
@@ -72,9 +79,6 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
         }
       }
     }
-
-    expect(totalMesures).toBe(1050)
-    expect(totalCriteresReferentiel).toBe(280)
   })
 
   it('calcule deux évaluations complètes sur 100 (Impact sur le fond et Qualité formelle) strictement comprises entre 0 et 100', () => {
@@ -85,9 +89,9 @@ describe('Évaluation thématique et intégrité des 10 catégories × 15 axes �
         for (const cand of CANDIDATS) {
           const evalCat = calculerEvaluationCategorie(cat.id, cand.id, comparaison)
 
-          // 1. Impact sur le fond (4 dimensions, somme max = 100)
+          // 1. Impact sur le fond (somme max = 100)
           const fond = evalCat.evaluationFond
-          expect(fond.dimensions).toHaveLength(4)
+          expect(fond.dimensions.map((d) => d.dimensionId)).toEqual(cat.dimensionsFond.map((d) => d.id))
           const sommeFond = fond.dimensions.reduce((acc, d) => acc + d.score, 0)
           const sommeMaxFond = fond.dimensions.reduce((acc, d) => acc + d.max, 0)
           expect(sommeMaxFond).toBe(100)

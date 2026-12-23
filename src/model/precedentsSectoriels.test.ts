@@ -25,7 +25,7 @@ function correlationSpearman(rangsA: readonly number[], rangsB: readonly number[
 describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () => {
   it('1. Étanchéité Fond vs Forme : livret non publié neutre (50/100 fond, 0 forme) vs inaction assumée (40/100 fond)', () => {
     const categoriesNonMacro = CATEGORIES_PROGRAMMES.filter((c) => !c.estMacro)
-    expect(categoriesNonMacro).toHaveLength(6)
+    expect(categoriesNonMacro).toHaveLength(14)
 
     for (const cat of categoriesNonMacro) {
       const mesuresNonPubliees: MesureThematique[] = cat.axes.map((axe) => ({
@@ -104,7 +104,8 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
 
       // Programme synthétique entièrement négatif (< 35) vs entièrement positif (> 55)
       const mesuresNegatives: MesureThematique[] = cat.axes.map((axe) => {
-        const dim = cat.dimensionsFond.find((d) => d.axeIds.includes(axe.id))!
+        // Les axes sans note de fond (choix de société) n’ont pas de dimension : aucun impact.
+        const dim = cat.dimensionsFond.find((d) => d.axeIds.includes(axe.id))
         return {
           axeId: axe.id,
           titre: 'Mesure synthétique documentée négative',
@@ -114,7 +115,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
           vecteurJuridique: 'loi-ordinaire-decret',
           capaciteExecution: 'directe',
           refs: ['COUR_COMPTES'],
-          impactsFond: [
+          impactsFond: !dim ? [] : [
             {
               dimensionId: dim.id,
               amplitude: -1,
@@ -289,12 +290,16 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     }
 
     for (const cat of CATEGORIES_PROGRAMMES) {
-      expect(cat.dimensionsFond).toHaveLength(4)
+      expect(cat.dimensionsFond.length).toBeGreaterThanOrEqual(2)
+      expect(cat.dimensionsFond.length).toBeLessThanOrEqual(4)
       const sommePoids = cat.dimensionsFond.reduce((s, d) => s + d.poids, 0)
       expect(sommePoids).toBe(100)
 
-      const axesCouverts = cat.dimensionsFond.flatMap((d) => d.axeIds)
-      expect(axesCouverts).toHaveLength(15)
+      const axesCouverts = [
+        ...cat.dimensionsFond.flatMap((d) => d.axeIds),
+        ...(cat.axesChoixDeSociete ?? []),
+      ]
+      expect(axesCouverts).toHaveLength(cat.axes.length)
       expect(new Set(axesCouverts)).toEqual(new Set(cat.axes.map((a) => a.id)))
 
       const dimsValides = new Set(cat.dimensionsFond.map((d) => d.id))

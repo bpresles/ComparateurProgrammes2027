@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { NB_CATEGORIES } from '../../data/programmesThematiques'
 import { ExternalLink, X } from 'lucide-react'
 import { CANDIDATS } from '../../data/candidats'
 import { SENS_CATEGORIE } from '../../data/parametresModele'
@@ -23,7 +24,7 @@ export function SectionComprendreProgrammes({
     >
       <h2 className="text-base font-bold text-ink">Comprendre chaque programme</h2>
       <p className="mt-0.5 text-sm text-ink-soft">
-        Consultez le bulletin détaillé de chaque candidat sur 10 thèmes ou ouvrez l’aperçu chiffré en langage clair.
+        Consultez le bulletin détaillé de chaque candidat sur {NB_CATEGORIES} thèmes ou ouvrez l’aperçu chiffré en langage clair.
       </p>
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7">
@@ -309,7 +310,7 @@ export function FicheCandidat({
             }}
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-on-brand transition-opacity hover:opacity-90"
           >
-            <span>Consulter le bulletin complet (10 domaines) →</span>
+            <span>Consulter le bulletin complet ({NB_CATEGORIES} domaines) →</span>
           </LienInterne>
         </div>
       </div>

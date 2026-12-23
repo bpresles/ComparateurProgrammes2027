@@ -12,8 +12,8 @@ import type {
 import type { CandidatId, ScenarioExecution } from './types'
 
 /**
- * Calcule la qualité formelle (/100) d'un jeu de 15 mesures :
- * - F1 : Précision & couverture des 15 axes (40 pts)
+ * Calcule la qualité formelle (/100) d'un jeu de mesures (une par axe) :
+ * - F1 : Précision & couverture des axes (40 pts)
  * - F2 : Rigueur du chiffrage budgétaire (30 pts)
  * - F3 : Faisabilité juridique & capacité d'exécution (30 pts)
  */
@@ -24,8 +24,8 @@ export function calculerEvaluationFormelleMesures(
   const ratios = calculerRatiosMesures(mesures, scenario)
   const f1: SousNotePilierFormel = {
     id: 'F1',
-    titre: 'Précision & couverture des 15 axes',
-    description: `${ratios.axesDocumentes} / 15 axes documentés dans les sources publiques.`,
+    titre: `Précision & couverture des ${mesures.length} axes`,
+    description: `${ratios.axesDocumentes} / ${mesures.length} axes documentés dans les sources publiques.`,
     score: 40 * ratios.precision,
     max: 40,
   }

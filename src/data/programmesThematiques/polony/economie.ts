@@ -187,34 +187,6 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
     refs: ['POLONY_DISCOURS', 'POLONY_PAYSANS', 'POLONY_OUTRE_MER'],
   },
   {
-    axeId: 'eco-10',
-    titre: 'Encadrement des loyers par points et gel de cinq ans',
-    resume: 'Un barème national inspiré des Pays-Bas plafonnerait les loyers, gelés cinq ans sauf amélioration, avec un grand plan de construction et un contrôle des locations touristiques. Le discours fixe l’objectif qu’aucun enfant ne dorme à la rue à la rentrée 2027.',
-    badgeChiffre: 'Gel de 5 ans',
-    niveauPrecision: 'chiffre-calendrier',
-    niveauChiffrage: 'chiffre-partiel',
-    vecteurJuridique: 'loi-ordinaire-decret',
-    capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'KHOLODILIN_2024'],
-    impactsFond: [
-      {
-        dimensionId: 'eco-d3',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Le plafonnement peut réduire le coût du logement, mais la littérature empirique documente aussi des risques d’offre et de mésallocation ; le volet construction et mobilisation de l’existant est donc déterminant.',
-        theses: {
-          theseFavorable:
-            'Un loyer maximal objectif et stable améliore immédiatement le pouvoir d’achat des locataires concernés et réduit l’insécurité locative.',
-          risqueOuCritique:
-            'Le contrôle des loyers peut réduire l’offre locative, l’entretien ou la mobilité s’il n’est pas accompagné d’une construction et d’une mobilisation suffisantes.',
-        },
-        refs: ['KHOLODILIN_2024', 'POLONY_MESURES'],
-      },
-    ],
-  },
-  {
     axeId: 'eco-11',
     titre: 'IA, cloud et capacité de calcul souverains',
     resume:
@@ -318,5 +290,26 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
         refs: ['POLONY_EDF_2026', 'CE_MECANISME_IBERIQUE'],
       },
     ],
+  },
+  {
+    axeId: 'eco-16',
+    titre: 'Commande pluriannuelle au BTP local outre-mer',
+    resume: 'Passer une commande publique pluriannuelle aux entreprises locales du BTP et développer une industrie des matériaux, dans le cadre du programme pour l’outre-mer.',
+    niveauPrecision: 'orientation',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'accord-ue-ou-traite',
+    capaciteExecution: 'directe',
+    refs: ['POLONY_OUTRE_MER'],
+  },
+  {
+    axeId: 'eco-17',
+    titre: 'Non précisé à ce stade',
+    resume: 'Aucune proposition retrouvée dans les documents consultés sur la gouvernance d’entreprise et le partage de la valeur entre salariés et actionnaires.',
+    niveauPrecision: 'non-precise',
+    natureAbsence: 'non-publie',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'non-applicable',
+    capaciteExecution: 'non-applicable',
+    refs: ['POLONY_MESURES'],
   },
 ]

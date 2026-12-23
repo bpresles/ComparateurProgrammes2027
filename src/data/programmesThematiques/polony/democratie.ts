@@ -67,28 +67,6 @@ export const MESURES_POLONY_DEMOCRATIE: readonly MesureThematique[] = [
     ],
   },
   {
-    axeId: 'dem-5',
-    titre: 'Autonomie fiscale et décision au niveau des communes et départements',
-    resume:
-      'La vidéo et les livrets territoriaux demandent davantage de décision et d’autonomie fiscale pour les collectivités, avec des adaptations pour la Corse et les Outre-mer. La carte finale des compétences et les compensations financières ne sont pas arrêtées.',
-    niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'non-chiffre',
-    vecteurJuridique: 'accord-social-ou-lo',
-    capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'POLONY_CORSE', 'RAPPORT_WOERTH_2024'],
-    impactsFond: [
-      {
-        dimensionId: 'dem-d3',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Une subsidiarité plus claire peut rapprocher la décision des territoires, mais les transferts sans compensation ni clarification des responsabilités peuvent accroître les inégalités.',
-        refs: ['RAPPORT_WOERTH_2024', 'POLONY_CORSE', 'POLONY_OUTRE_MER'],
-      },
-    ],
-  },
-  {
     axeId: 'dem-6',
     titre: 'Simplification administrative et guichet unique',
     resume: 'Le projet annonce une rationalisation des dépenses de fonctionnement, une simplification de l’organisation administrative et un guichet unique. Aucune suppression d’agence ni économie nette chiffrée n’est publiée.',
@@ -256,6 +234,28 @@ export const MESURES_POLONY_DEMOCRATIE: readonly MesureThematique[] = [
         refs: ['VENISE_CC', 'POLONY_MONNAIE', 'CEDH_HIRSI_JAMAA_2012'],
       },
     ],
+  },
+  {
+    axeId: 'dem-16',
+    titre: 'Non précisé à ce stade',
+    resume: 'Aucune proposition retrouvée dans les documents consultés sur le numérique et l’IA dans l’action publique.',
+    niveauPrecision: 'non-precise',
+    natureAbsence: 'non-publie',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'non-applicable',
+    capaciteExecution: 'non-applicable',
+    refs: ['POLONY_MESURES'],
+  },
+  {
+    axeId: 'dem-17',
+    titre: 'Non précisé à ce stade',
+    resume: 'Aucune proposition retrouvée dans les documents consultés sur le recrutement, le statut et l’encadrement de la fonction publique en général.',
+    niveauPrecision: 'non-precise',
+    natureAbsence: 'non-publie',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'non-applicable',
+    capaciteExecution: 'non-applicable',
+    refs: ['POLONY_MESURES'],
   },
 ]
 

@@ -50,7 +50,7 @@ export interface LigneClassementGlobalDomaines {
   parti: string
   couleurVar: string
   rang: number
-  /** Moyenne exacte des 10 domaines selon le mode actif ('fond' par défaut, ou 'forme'). */
+  /** Moyenne exacte des domaines selon le mode actif ('fond' par défaut, ou 'forme'). */
   scoreExact: number
   noteFinale: number
   scoreFondExact: number
@@ -136,7 +136,7 @@ export function calculerClassementDomaine(
 }
 
 /**
- * Classe les 7 candidats sur la moyenne équipondérée (10 % chacun) des 10 catégories thématiques
+ * Classe les 7 candidats sur la moyenne équipondérée des catégories thématiques
  * selon le mode actif ('fond' par défaut, ou 'forme').
  */
 export function calculerClassementGlobalDomaines(

@@ -333,7 +333,7 @@ function evaluerDimensionNonMacro(
 }
 
 /**
- * Évalue l'impact sur le fond d'un ensemble arbitraire de 15 mesures pour une catégorie et un scénario.
+ * Évalue l'impact sur le fond d'un ensemble arbitraire de mesures pour une catégorie et un scénario.
  * Utile pour les programmes réels comme pour les tests synthétiques d'invariants (neutre, adverse, scénario).
  */
 export function evaluerFondSurMesures(

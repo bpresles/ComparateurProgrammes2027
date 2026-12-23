@@ -267,6 +267,16 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
     capaciteExecution: 'directe',
     refs: ['POLONY_ECOLE'],
   },
+  {
+    axeId: 'edu-16',
+    titre: 'Restauration et petits-déjeuners dans les zones prioritaires',
+    resume: 'Renforcer la restauration scolaire et les petits-déjeuners dans les zones prioritaires, dans le programme pour l’outre-mer.',
+    niveauPrecision: 'orientation',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'loi-ordinaire-decret',
+    capaciteExecution: 'tensions-capacite',
+    refs: ['POLONY_OUTRE_MER'],
+  },
 ]
 
 export const REFERENTIEL_POLONY_EDUCATION: EvaluationReferentielCandidat = {
