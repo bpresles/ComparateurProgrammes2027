@@ -824,7 +824,7 @@ export function simulerProgramme(
     const effetDeficitSpread =
       COEFF_FINANCES.spreadParPtDeficit * (prev.deficitPct - bPrev.deficitPct)
 
-    // Canal 1 (symétrique dans les 3 scénarios) : choc de déficit primaire non financé (calibré sur H7 — mini-budget UK 2022)
+    // Canal 1 (symétrique dans les 3 scénarios) : choc de déficit primaire non financé (calibré sur le mini-budget britannique de 2022)
     const defPrimPrevPct = ((prev.depensesPrimairesMd - prev.recettesMd) / prev.pibNominal) * 100
     const bDefPrimPrevPct = ((bPrev.depensesPrimairesMd - bPrev.recettesMd) / bPrev.pibNominal) * 100
     const deltaDefPrimPrev = defPrimPrevPct - bDefPrimPrevPct

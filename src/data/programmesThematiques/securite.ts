@@ -403,12 +403,12 @@ export const DONNEES_SECURITE: DonneesCategorieProgramme = {
       {
         axeId: 'sec-3',
         titre: 'Récépissé de contrôle et encadrement du maintien de l’ordre',
-        resume: 'Récépissé de contrôle d’identité, autorité indépendante remplaçant IGPN et IGGN, interdiction du LBD, des tasers, de la nasse et de techniques d’immobilisation, formations antidiscriminations, police de proximité rétablie.',
+        resume: 'Récépissé de contrôle d’identité, autorité indépendante remplaçant IGPN et IGGN, interdiction du LBD, des tasers, de la nasse et de techniques d’immobilisation, formations antidiscriminations, police de proximité rétablie. Fin des contrôles d’identité abusifs et des fouilles au corps des enfants.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_ENFANCE'],
         impactsFond: [
           {
             dimensionId: 'sec-d3',

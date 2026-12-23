@@ -1,5 +1,5 @@
 import { PRECEDENTS_SECTORIELS } from '../../data/precedentsSectoriels'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
 import {
   ArrowLeftRight,
   BookOpen,
@@ -31,7 +31,6 @@ import {
 } from 'lucide-react'
 import { CANDIDATS, CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { SCENARIOS_META } from '../../data/parametresModele'
-import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
 import {
   CATEGORIES_PROGRAMMES,
   CATEGORIES_PROGRAMMES_PAR_ID,
@@ -61,8 +60,10 @@ import {
 } from '../../seo/routes'
 import { MAX_CANDIDATS_COMPARES } from '../../state/useComparateurState'
 import { LienInterne } from '../ui/LienInterne'
-import { MontantsContestes } from '../ui/MontantConteste'
+import { MontantsContestes, SignalementMesure } from '../ui/MontantConteste'
+import { MesuresRecensees } from '../registre/MesuresRecensees'
 import { CarteNoteCategorie } from './CarteNoteCategorie'
+import { BadgesPrecedents } from './BadgesPrecedents'
 
 interface Props {
   comparaison: ComparaisonComplete
@@ -153,9 +154,11 @@ const CANDIDATS_PAR_ID = indexerParId(
 function CelluleMesure({
   mesure,
   mesuresModele,
+  registre,
 }: {
   mesure: MesureThematique
   mesuresModele: readonly MesureProgramme[]
+  registre: ComponentProps<typeof MesuresRecensees>
 }) {
   const estVide = mesure.niveauPrecision === 'non-precise'
   const statut = STATUT_BADGES[mesure.niveauPrecision]
@@ -191,6 +194,8 @@ function CelluleMesure({
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-ink-soft">{mesure.resume}</p>
         <MontantsContestes mesures={mesuresModele} ids={mesure.mesuresModele} />
+        <SignalementMesure signalement={mesure.signalement} />
+        <MesuresRecensees {...registre} />
 
         {mesure.impactsFond && mesure.impactsFond.length > 0 && (
           <div className="mt-2 space-y-1.5 border-t border-line/60 pt-2">
@@ -210,18 +215,7 @@ function CelluleMesure({
                     >
                       {badge.label}
                     </span>
-                    {imp.precedentIds?.map((pId) => {
-                      const p = PRECEDENTS_SECTORIELS_PAR_ID[pId]
-                      return (
-                        <span
-                          key={pId}
-                          title={p ? `${p.titre} (${p.periode}) — ${p.enseignement}` : pId}
-                          className="nombre rounded border border-line bg-surface px-1 py-0.5 text-[10px] font-bold text-ink-soft"
-                        >
-                          {pId}
-                        </span>
-                      )
-                    })}
+                    <BadgesPrecedents ids={imp.precedentIds} className="bg-surface px-1 py-0.5" />
                   </div>
                   {imp.libelle && <p className="mt-1 font-semibold text-ink">{imp.libelle}</p>}
                   <p className="mt-1 text-ink-soft">{imp.justification}</p>
@@ -748,7 +742,17 @@ export function PageComparatifProgrammes({
                           />
                           <span className="text-xs font-bold text-ink">{cand.nom}</span>
                         </div>
-                        <CelluleMesure mesure={mesure} mesuresModele={cand.mesures} />
+                        <CelluleMesure
+                          mesure={mesure}
+                          mesuresModele={cand.mesures}
+                          registre={{
+                            candidatId: cand.id,
+                            candidatNom: cand.nom,
+                            categorieId: categorie,
+                            axeId: axe.id,
+                            axeLibelle: axe.libelle,
+                          }}
+                        />
                       </div>
                     )
                   })}

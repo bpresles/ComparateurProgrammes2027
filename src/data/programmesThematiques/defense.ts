@@ -791,12 +791,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-10',
         titre: 'Filière mer et surveillance des zones économiques exclusives (ZEE)',
-        resume: 'Moyens navals renforcés pour la souveraineté maritime, les câbles, les fonds marins et l’Outre-mer (plan Mer), construction dans les chantiers français, cartographie et plateau continental, flotte stratégique d’environ un million de tonnes.',
+        resume: 'Moyens navals renforcés pour la souveraineté maritime, les câbles, les fonds marins et l’Outre-mer (plan Mer), construction en France, cartographie et plateau continental, flotte stratégique d’environ un million de tonnes. Démantèlement en France du Charles de Gaulle et lutte contre la piraterie réservée à l’État.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_PLAN_MER', 'LFI_AEC_2027', 'LPM_2030'],
+        refs: ['LFI_PLAN_MER', 'LFI_AEC_2027', 'LPM_2030', 'LFI_PLAN_OUTREMER'],
         impactsFond: [
           {
             dimensionId: 'def-d4',

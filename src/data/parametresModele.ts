@@ -18,7 +18,7 @@ import type {
  * - Stabilisateurs automatiques recalés sur la semi-élasticité France Commission européenne / OCDE / PFL (~0,57 pt de solde par pt de PIB) ;
  * - Paradoxe du labeur sous politique BCE restrictive (Eggertsson, Ferrero & Raffo 2014) et hystérèse en récession profonde (DeLong & Summers 2012, FMI 2023) ;
  * - Grille juridique à 4 paliers (A/B/C/D) et 3 scénarios strictement symétriques pour les 7 candidats ;
- * - Primes de risque souveraines (spreads OAT) symétriques (Laubach 2009 ; Borgy, Laubach, Mésonnier & Renne 2011 ; H7 OBR UK 2022).
+ * - Primes de risque souveraines (spreads OAT) symétriques (Laubach 2009 ; Borgy, Laubach, Mésonnier & Renne 2011 ; OBR UK 2022).
  * Zéro logique ici.
  */
 

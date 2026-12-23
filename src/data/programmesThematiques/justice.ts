@@ -429,13 +429,13 @@ export const DONNEES_JUSTICE: DonneesCategorieProgramme = {
       {
         axeId: 'jus-8',
         titre: 'Majorité pénale à 16 ans et excuse de minorité inversée',
-        resume: 'Abaisser la majorité pénale à 16 ans, inverser l’excuse de minorité dès 13 ans et limiter l’atténuation de peine à 20 %, étendre la comparution immédiate dès 13 ans, créer un délit d’instrumentalisation de mineur et des établissements disciplinaires.',
+        resume: 'Abaisser la majorité pénale à 16 ans, inverser l’excuse de minorité dès 13 ans et limiter l’atténuation de peine à 20 %, étendre la comparution immédiate dès 13 ans, créer un délit d’instrumentalisation de mineur et des établissements disciplinaires. Excuse de minorité levée pour tous les crimes.',
         badgeChiffre: '16 ans',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_SECURITE', 'LISN_FIGMAG_SECU'],
+        refs: ['LISN_SECURITE', 'LISN_FIGMAG_SECU', 'LISN_QUESTION_NARCOTRAFIC'],
         impactsFond: [
           {
             dimensionId: 'jus-d1',
@@ -463,24 +463,24 @@ export const DONNEES_JUSTICE: DonneesCategorieProgramme = {
       {
         axeId: 'jus-10',
         titre: 'Responsabilité financière des auteurs et des parents',
-        resume: 'Rendre les auteurs de dégradations directement responsables financièrement et faire payer les parents pour les actes de leurs enfants mineurs, avec prélèvement sur les aides sociales en cas d’insolvabilité.',
+        resume: 'Rendre les auteurs de dégradations directement responsables financièrement et faire payer les parents pour les actes de leurs enfants mineurs, avec prélèvement sur les aides sociales en cas d’insolvabilité. Retrait du logement social et des aides sociales aux délinquants et aux familles qui les hébergent.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_CNEWS', 'LISN_FIGMAG_OCT'],
+        refs: ['LISN_CNEWS', 'LISN_FIGMAG_OCT', 'LISN_QUESTION_QUEL_CANDIDAT_NARCOTRAFIC'],
       },
     ],
     melenchon: [
       {
         axeId: 'jus-1',
         titre: 'Recruter magistrats et greffiers, réformer les tribunaux de commerce',
-        resume: 'Planifier les moyens de la justice, recruter magistrats, greffiers et agents de la protection judiciaire de la jeunesse, moderniser les tribunaux, développer l’accès au droit et mieux représenter les salariés dans les tribunaux de commerce.',
+        resume: 'Planifier les moyens de la justice, recruter magistrats, greffiers et agents de la protection judiciaire de la jeunesse, moderniser les tribunaux, développer l’accès au droit, mieux représenter les salariés aux tribunaux de commerce. Créer un pôle judiciaire antidiscriminations pouvant faire du testing.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_ECOLO_2026'],
+        refs: ['LFI_AEC_2027', 'LFI_ECOLO_2026', 'LFI_PLAN_FEMINISME'],
         impactsFond: [
           {
             dimensionId: 'jus-d2',

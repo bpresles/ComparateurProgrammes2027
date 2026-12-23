@@ -346,7 +346,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
       economie: 0.8928571428571429,
       emploi: 0.5357142857142857,
       retraite: 0.6428571428571428,
-      finances_publiques: 0.8392857142857143,
+      finances_publiques: 0.8035714285714286,
     } as const
     for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
       const domFond = calculerClassementDomaine(cmp, catId, 'fond')

@@ -22,13 +22,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ecol-2',
-        titre: 'Parc nucléaire prolongé, nouveaux réacteurs non arbitrés',
-        resume: 'Le livret du candidat prévoit de prolonger et sécuriser les réacteurs existants et de retirer la filière des partenariats avec Rosatom, sans trancher la construction de nouvelles unités.',
+        titre: 'Parc prolongé et nouveaux réacteurs, sans volume publié',
+        resume: 'Prolonger et sécuriser les réacteurs existants, retirer la filière des partenariats avec Rosatom et investir dans de nouveaux réacteurs, sans nombre, calendrier ni financement publiés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_PLAN_ECO'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_GRANDCONTINENT', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -36,7 +36,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-ECO-CLIM-2'],
-            justification: 'La prolongation du parc sécurise l’approvisionnement à court et moyen terme, mais le renouvellement après 2040 n’est pas arbitré.',
+            justification: 'La prolongation du parc sécurise l’approvisionnement à court et moyen terme ; de nouveaux réacteurs sont souhaités, sans volume ni calendrier.',
             refs: ['RTE_2050'],
           },
         ],
@@ -1031,7 +1031,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-11',
         titre: '10 % des mers en protection stricte (2030), 30 % AMP, ZAN et ONF/OFB',
-        resume: '30 % de l’espace maritime protégé en 2030 dont un tiers strictement, 25 % au moins de forêt en libre évolution, 750 000 ha adaptés d’ici 2032, coupes rases encadrées, renforts à l’ONF et à l’OFB, moratoire sur les forages en mer profonde et ZAN. Plan nature : 0,43 Md€ par an de l’État (milieux, forêts) et 0,1 Md€ (mer), plus d’autres acteurs.',
+        resume: '30 % de la mer protégée en 2030 dont un tiers strictement, 25 % au moins de forêt en libre évolution, 750 000 ha adaptés d’ici 2032, coupes rases limitées, moratoire sur les forages profonds, ZAN, chalut de fond interdit. Plan nature : 0,43 Md€ par an de l’État (milieux, forêts) et 0,1 Md€ (mer), hors autres acteurs.',
         badgeChiffre: '750 000 ha · 30 % des mers',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1118,7 +1118,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-15',
         titre: 'Fin de l’obsolescence programmée, consigne et réemploi textile',
-        resume: 'Garanties allongées, indice de durabilité, service public du réemploi, plastiques à usage unique réellement interdits, publicité restreinte, moratoire sur les incinérateurs, consigne sur le verre et, dans le textile, 70 000 t réemployées et 25 % de réemploi dans la commande publique en 2032.',
+        resume: 'Garanties allongées, indice de durabilité, service public du réemploi, plastiques à usage unique réellement interdits, publicité restreinte, incinérateurs sous moratoire, consigne sur le verre et, dans le textile, 70 000 t réemployées et 25 % de réemploi dans la commande publique en 2032. Recyclage des textiles.',
         badgeChiffre: '70 000 t réemployées (2032)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1476,7 +1476,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-3',
         titre: 'Fin des soutiens aux nouveaux projets éoliens et solaires, +4 GW hydrauliques',
-        resume: 'Abrogation du volet électricité de la programmation, fin des aides et avantages fiscaux aux nouveaux éolien et solaire, report de projets en cas de surcapacité et investissements de réseau réduits ; 4 GW hydrauliques en plus, concessions remplacées par des autorisations, géothermie et stockage par pompage.',
+        resume: 'Abrogation du volet électricité de la programmation, fin des aides et avantages fiscaux aux nouveaux éolien et solaire, projets reportés si surcapacité, réseau moins financé ; 4 GW hydrauliques en plus, concessions remplacées par des autorisations, géothermie, pompage. Raccordement éolien en mer payé par le producteur.',
         badgeChiffre: '+4 GW hydro',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -1499,7 +1499,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-4',
         titre: 'Contrat pour différence et électricité sortie des certificats d’énergie',
-        resume: 'Contrat pour différence sur le nucléaire et contrats longs pour l’industrie ; baisse de facture de 5 % immédiate puis de 5 à 10 % dès 2030 selon le candidat, tarif d’acheminement réduit de 5 à 10 % et heures creuses élargies.',
+        resume: 'Contrat pour différence sur le nucléaire et contrats longs pour l’industrie ; baisse de facture de 5 % immédiate puis de 5 à 10 % dès 2030 selon le candidat, tarif d’acheminement réduit de 5 à 10 %, heures creuses élargies. RTE habilité à limiter les importations pour éviter des arrêts de réacteurs.',
         badgeChiffre: '−5 % immédiat',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -1641,7 +1641,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-12',
         titre: 'Pesticides : fin de l’objectif −50 % et reconnaissance des autorisations',
-        resume: 'Abandon de l’objectif de réduction de 50 % d’Ecophyto, reconnaissance des autorisations européennes, retour de certains néonicotinoïdes (dont l’acétamipride), nouvelles techniques génomiques et soutien à la diversification et à la conservation des sols.',
+        resume: 'Abandon de l’objectif de réduction de 50 % d’Ecophyto, reconnaissance des autorisations européennes, retour de certains néonicotinoïdes (dont l’acétamipride), nouvelles techniques génomiques, diversification et conservation des sols. Soutien au paquet européen « Omnibus », dont l’accès aux biopesticides.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1725,8 +1725,8 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         {
           critereId: 'ecol-c2',
           score: 0.5,
-          justification: 'Renouvelables au moins doublées et parc prolongé, mais construction de nouveaux réacteurs non arbitrée pour l’après-2040.',
-          refs: ['GLUCK_PLAN_ECO', 'RTE_2050'],
+          justification: 'Renouvelables au moins doublées, parc prolongé et nouveaux réacteurs envisagés, sans volume ni calendrier.',
+          refs: ['GLUCK_PLAN_ECO', 'RTE_2050', 'GLUCK_GRANDCONTINENT'],
         },
         {
           critereId: 'ecol-c3',

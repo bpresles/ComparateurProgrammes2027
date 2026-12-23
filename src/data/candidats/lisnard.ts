@@ -104,7 +104,17 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       profil: [1 / 3, 2 / 3, 1, 1, 1, 1, 1, 1, 1],
       statut: 'hypothese-modelisation',
       refs: ['LISN_AMBITION', 'LISN_LYON', 'SENAT_LPM_2026'],
-      note: 'Calcul du comparateur : défense à 3 % du PIB en trois ans contre 2,5 % en 2030 dans la programmation actualisée, soit 0,5 point de PIB 2026 (environ 15 Md€). Sécurité et justice ne sont pas chiffrées en plus.',
+      note: 'Calcul du comparateur : défense à 3 % du PIB en trois ans contre 2,5 % en 2030 dans la programmation actualisée, soit 0,5 point de PIB 2026 (environ 15 Md€). Les 20 000 places de prison sont chiffrées sur une ligne distincte ; le reste de la sécurité et de la justice n’est pas chiffré en plus.',
+    },
+    {
+      id: 'lisn-prisons',
+      libelle: '20 000 places de prison (coût estimé)',
+      categorie: 'conso_publique_hausse',
+      montantAnneePleine: 0.7,
+      profil: [0.2727, 0.4545, 0.6364, 0.8182, 1, 1, 1, 1, 1],
+      statut: 'hypothese-modelisation',
+      refs: ['LISN_AMBITION', 'LISN_LYON', 'CDC_PLAN_PRISONS'],
+      note: 'Borne basse, estimée par le comparateur : investissement étalé sur dix ans à 200 000 € par place (objectif de la Cour des comptes) et fonctionnement. La délégation de service public étale la dépense sans la supprimer.',
     },
     {
       id: 'lisn-impots-prod',

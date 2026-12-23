@@ -39,6 +39,7 @@ bun run lint         # Vérification ESLint
 bun test             # Suite de tests (invariants, comparateur, 11 précédents H1–H11, veille, format)
 bun run build        # Compilation production (dist/)
 bun run preview      # Prévisualisation du build de production
+bun run registre:export <dossier-données> # Republier le registre des mesures (public/registre/)
 bun run veille       # Vérifier si les sites / PDFs des 7 candidats ont évolué
 bun run veille:update # Mettre à jour veille/snapshots.json après intégration des nouveautés
 ```
@@ -52,6 +53,14 @@ Le workflow GitHub Actions `.github/workflows/veille-programmes.yml` s’exécut
 - `scripts/veille-programmes.ts` compare chaque source à l’empreinte versionnée dans `veille/snapshots.json` (en filtrant le bruit dynamique HTML).
 - Dès qu’un vrai changement est détecté (nouvelle page, PDF modifié, texte mis à jour ou source devenue inaccessible), le workflow ouvre (ou met à jour sans doublon) une **GitHub Issue** labellisée `veille-programmes` contenant les diffs détaillés et la checklist d’intégration.
 - Une fois les mesures vérifiées et intégrées dans `src/data/`, exécutez `bun run veille:update` pour rafraîchir `veille/snapshots.json`.
+
+## Registre des mesures
+
+Depuis chaque fiche thématique, les mesures recensées sont consultables avec leur citation et leur source. Les données sont des fichiers JSON publiés dans `public/registre/` et chargés à la demande.
+
+Pour les republier après complément du recensement : `bun run registre:export <dossier>` (ou variable `REGISTRE_DIR`). Le dossier contient `registre/<candidat>.json` et `axes/affectation-finale.json` ; chaque mesure doit y être affectée à un axe existant ou écartée avec motif (`hors:…`).
+
+**Taux de couverture** : part des fiches décrivant une proposition (hors « Non précisé ») qui sont accompagnées d’au moins une mesure recensée. Le recensement n’est pas exhaustif et le nombre de mesures n’est pas comparable d’un candidat à l’autre.
 
 ## Architecture
 

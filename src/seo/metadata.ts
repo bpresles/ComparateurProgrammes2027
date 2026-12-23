@@ -435,7 +435,7 @@ export function construireMetadataPage(
             name: 'Comment le moteur est-il calibré et validé ?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Le moteur macroéconomique est testé automatiquement sur 11 épisodes historiques et propriétés empiriques documentées (H1–H11), et les annotations d’impact sectoriel s’appuient sur des précédents historiques sectoriels et études causales référencés.',
+              text: 'Le moteur macroéconomique est testé automatiquement sur 11 épisodes historiques et propriétés empiriques documentées, et les annotations d’impact sectoriel s’appuient sur des précédents historiques sectoriels et études causales référencés.',
             },
           },
         ],

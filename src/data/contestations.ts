@@ -95,7 +95,7 @@ export const CONTESTATIONS = {
     central: 8,
     haut: 20,
     confiance: 'basse',
-    explication: 'Barème non publié : aucune évaluation ne soutient un tel rendement net.',
+    explication: 'Barème d’impôt déposé par amendement, mais sans CSG chiffrée ni évaluation publiée : aucune étude ne soutient un tel rendement net.',
     refs: ['MONTAIGNE_IR14_2022'],
   },
   'lfi-conso-ap': {
@@ -251,6 +251,17 @@ export const CONTESTATIONS = {
     explication: 'Aucun mécanisme ne relie un prix national de l’électricité à une baisse de dépense publique ; sans effet en Médian (traités), retenu en Rupture.',
     refs: ['RN_EVAL_IDEP_2026'],
     montantCredible: 0,
+  },
+  'rn-aah': {
+    verdict: 'hors-fourchette',
+    bas: 3.1,
+    central: 5.2,
+    haut: 6.5,
+    confiance: 'moyenne',
+    montantCredible: 5.2,
+    explication:
+      'Ces montants sont des estimations, et non une évaluation officielle. Porter l’AAH (1 041,59 € par mois) au seuil de pauvreté retenu par l’Insee, soit 60 % du niveau de vie médian (1 337 € par mois en 2024), coûterait environ 5,2 Md€ par an pour 1,48 million de bénéficiaires. Le programme ne publie ni mécanisme ni seuil ; avec un seuil à 50 %, l’écart ne serait plus significatif.',
+    refs: ['SENAT_SOLIDARITE_PLF2027', 'MPH_MONTANT_AAH', 'DREES_AAH_FICHE26', 'INSEE_ERFS_2024'],
   },
   'rn-retraites': {
     verdict: 'conteste',

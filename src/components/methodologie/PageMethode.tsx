@@ -280,7 +280,7 @@ export function PageMethode({ onNaviguer }: Props) {
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-bold text-ink">
-                  {p.id} — {p.titre}
+                  {p.titre}
                 </h3>
                 <span className="shrink-0 text-[10px] font-semibold text-brand">
                   {CATEGORIES_PROGRAMMES_PAR_ID[p.categorieId].labelCourt} · {p.periode}
@@ -314,7 +314,7 @@ export function PageMethode({ onNaviguer }: Props) {
             >
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-bold text-ink">
-                  {p.id} — {p.titre}
+                  {p.titre}
                 </h3>
                 <span className="nombre shrink-0 text-ink-soft">{p.periode}</span>
               </div>

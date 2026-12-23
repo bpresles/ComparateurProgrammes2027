@@ -1317,7 +1317,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-2',
         titre: 'Concours dès la licence et Écoles du professorat',
-        resume: 'Suppression des INSPÉ, concours après la licence et régionalisés (hors agrégation), seconde voie sur dossier, au moins cinq jours de formation continue obligatoire et gestion des carrières par académie. Agrégés réservés aux lycées et au supérieur ; ENS recentrées sur leur formation.',
+        resume: 'Suppression des INSPÉ, concours après la licence et régionalisés (hors agrégation), seconde voie sur dossier, au moins cinq jours de formation continue obligatoire et gestion des carrières par académie. Agrégés réservés aux lycées et au supérieur. Formation des maîtres concentrée dans peu d’universités.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1425,7 +1425,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-7',
         titre: 'Professeurs dépositaires de l’autorité publique et internats disciplinaires',
-        resume: 'Peines aggravées contre les agresseurs d’enseignants, protection juridique dans les rectorats, exclusion facilitée, internat disciplinaire par académie, contrat signé par les familles, uniforme au collège, neutralité des sorties scolaires et poursuites contre antisémitisme et prosélytisme.',
+        resume: 'Peines aggravées contre les agresseurs d’enseignants, protection juridique dans les rectorats, exclusion facilitée, internat disciplinaire par académie, contrat signé par les familles, uniforme au collège, sorties scolaires neutres, poursuites pour antisémitisme ou prosélytisme. Harceleur déplacé, non le harcelé.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1491,7 +1491,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-11',
         titre: 'Voie professionnelle confiée aux régions, apprentissage dès la 4e',
-        resume: 'Transfert de la voie professionnelle aux régions, convergence des lycées professionnels vers le modèle des centres d’apprentis d’ici 2032 et référentiels confiés aux branches, adaptables localement jusqu’à 25 %.',
+        resume: 'Transfert de la voie professionnelle aux régions, convergence des lycées professionnels vers le modèle des centres d’apprentis d’ici 2032 et référentiels confiés aux branches, adaptables localement jusqu’à 25 %. Lycées professionnels rapprochés des centres d’apprentis jusqu’à leur fusion.',
         badgeChiffre: '2032',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',

@@ -704,9 +704,14 @@ export const DONNEES_FAMILLE: DonneesCategorieProgramme = {
         resume: 'Fusionner douze dispositifs en un revenu de 240 € par enfant et par mois, doublé au 3e, sans condition de ressources mais réservé aux résidents réguliers ayant cinq ans d’activité ; suspension possible par le juge et sursis pour les parents étrangers d’enfants absentéistes.',
         badgeChiffre: '240 €/enfant/mois',
         niveauPrecision: 'chiffre-calendrier',
-        niveauChiffrage: 'chiffre-finance',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
+        signalement: {
+          texte:
+            'La bonification du troisième enfant coûterait environ 3 milliards d’euros par an, et non 1,5 (calcul d’après l’Insee ; le document du candidat donne les deux chiffres). L’équilibre de l’ensemble n’est pas démontré : il dépend de la condition d’activité et de la liste des aides supprimées, non publiées.',
+          refs: ['INSEE_FAMILLES_2023', 'INSEE_PORTRAIT_SOCIAL_2020', 'RET_L_FAMILLE'],
+        },
         refs: ['RET_VERSER_240_EUROS_PAR_MOIS', 'RET_DOUBLER_LE_REVENU_FAMILIAL_POUR', 'RET_LES_ALLOCATIONS_FAMILIALES_ET_L', 'RET_L_ENFANTS', 'RET_LR_REPRENDRE_20LE_20CONTRO_CC', 'RET_L_ECOLE'],
         impactsFond: [
           {
@@ -745,7 +750,7 @@ export const DONNEES_FAMILLE: DonneesCategorieProgramme = {
         resume: 'Supprimer le quotient familial, avec les allocations familiales et le complément familial, pour financer le Revenu familial par enfant (ensemble de 41 Md€) ; une autre proposition annonce préserver la demi-part familiale.',
         badgeChiffre: '41 Md€ redéployés',
         niveauPrecision: 'chiffre-calendrier',
-        niveauChiffrage: 'chiffre-finance',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['RET_VERSER_240_EUROS_PAR_MOIS', 'RET_L_UNIV'],

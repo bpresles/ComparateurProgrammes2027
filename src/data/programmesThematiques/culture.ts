@@ -720,7 +720,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-5',
         titre: 'Budget patrimoine doublé et fin des avantages fiscaux du mécénat',
-        resume: 'Doublement du budget public des monuments (0,4 Md€/an de plus) pour doubler le nombre de ceux dont l’état s’améliore, abolition des privilèges fiscaux du mécénat culturel, ouverture des archives de la décolonisation, débat sur les restitutions et préservation des archives ultramarines.',
+        resume: 'Doublement du budget public des monuments (0,4 Md€/an de plus) pour doubler le nombre de ceux dont l’état s’améliore, abolition des privilèges fiscaux du mécénat culturel, ouverture des archives de la décolonisation, débat sur les restitutions et préservation des archives ultramarines. Chartes architecturales créoles.',
         badgeChiffre: '+0,4 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',

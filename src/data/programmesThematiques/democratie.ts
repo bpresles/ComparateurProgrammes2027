@@ -306,7 +306,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
             justification: 'Corrige la distorsion majoritaire (Lijphart, 2012), avec une prime majoritaire éventuelle modérant la proportionnalité pure et sans suppression du 49.3.',
             theses: {
               theseFavorable: 'Améliore la représentativité parlementaire des courants politiques et le sentiment de prise en compte des électeurs.',
-              risqueOuCritique: 'Sans culture de coalition ni réforme du 49.3, l’équilibre entre représentativité et gouvernabilité dépend du seuil de la prime majoritaire (P-DEM-1).',
+              risqueOuCritique: 'Sans culture de coalition ni réforme du 49.3, l’équilibre entre représentativité et gouvernabilité dépend du seuil de la prime majoritaire.',
             },
             refs: ['LIJPHART_2012'],
           },
@@ -666,7 +666,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-6',
         mesuresModele: ['lisn-etat'],
         titre: 'La moitié des agences supprimées et 450 000 postes publics en moins',
-        resume: 'Moitié des 1 200 agences et opérateurs supprimée (dont ARS et DREAL), 450 000 postes en moins, gouvernement resserré et délégation au privé. Choc de simplification : gel de normes récentes, silence valant accord, veto sur les textes contradictoires, droits renforcés des usagers. Au moins 45 Md€ d’économies attribuées aux agences.',
+        resume: 'Moitié des 1 200 agences et opérateurs supprimée (dont ARS et DREAL), au moins 45 Md€ d’économies attribuées aux agences, 450 000 postes en moins, gouvernement resserré, délégation au privé. Simplification : gel de normes récentes, silence valant accord, droits des usagers accrus. Contrôleurs devenus conseillers.',
         badgeChiffre: '−50 % d’agences',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -873,12 +873,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-17',
         titre: 'Haute fonction publique ouverte et évaluée sur objectifs',
-        resume: 'Supprimer l’INSP au profit de voies d’accès diversifiées, recruter les directeurs d’administration sur contrats d’objectifs révocables, faire entrer des profils d’entreprise et nommer un DRH de l’État.',
+        resume: 'Supprimer l’INSP au profit de voies d’accès diversifiées, recruter les directeurs d’administration sur contrats d’objectifs révocables, faire entrer des profils d’entreprise et nommer un DRH de l’État. Ramener la part des tâches administratives de 33 % à 25 % dans la fonction publique.',
         niveauPrecision: 'mesure-concrete',
-        niveauChiffrage: 'non-chiffre',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_LEGEND', 'LISN_JDNEWS', 'LISN_LIVRE_NOIR'],
+        refs: ['LISN_LEGEND', 'LISN_JDNEWS', 'LISN_LIVRE_NOIR', 'LISN_DESTIN'],
       },
     ],
     melenchon: [
@@ -905,7 +905,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
               theseFavorable:
                 'Les démocraties parlementaires consensuelles produisent une meilleure représentation et davantage de satisfaction démocratique (Lijphart, 2012).',
               risqueOuCritique:
-                'Une Assemblée constituante suivie d’une proportionnelle intégrale sans mécanisme de censure constructive peut générer une instabilité gouvernementale prolongée (P-DEM-1).',
+                'Une Assemblée constituante suivie d’une proportionnelle intégrale sans mécanisme de censure constructive peut générer une instabilité gouvernementale prolongée.',
             },
             refs: ['LIJPHART_2012', 'VENISE_CC'],
           },
@@ -1777,12 +1777,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-15',
         titre: 'Constitution et clause de sauvegarde face aux juges européens',
-        resume: 'Droit de l’Union placé sous la Constitution, loi française pouvant primer sur une interprétation de traité, contrôle par le Conseil constitutionnel des limites des compétences européennes ; texte additionnel à la CEDH demandé, dénonciation envisagée en cas d’échec.',
+        resume: 'Droit de l’Union placé sous la Constitution, loi pouvant primer sur une interprétation de traité, contrôle des limites des compétences de l’Union par le Conseil constitutionnel ; texte additionnel à la CEDH demandé, dénonciation envisagée si échec. CJUE saisie des excès de la Commission en énergie.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RET_MANIFESTE', 'RET_CONSTIT', 'RET_INVESTIR_TOUTES_LES_AUTORITES_PUBLIQUES', 'RET_LR_REPRENDRE_20LE_20CONTRO_CC'],
+        refs: ['RET_MANIFESTE', 'RET_CONSTIT', 'RET_INVESTIR_TOUTES_LES_AUTORITES_PUBLIQUES', 'RET_LR_REPRENDRE_20LE_20CONTRO_CC', 'RET_L_ELEC'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
@@ -1812,7 +1812,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-16',
         titre: 'Assistant IA pour les agents et pour les usagers',
-        resume: 'Doter chaque agent d’un assistant IA, créer un assistant administratif gratuit, Marianne, appliquant le « dites-le-nous une fois », et un ministère de plein exercice chargé de l’IA.',
+        resume: 'Doter chaque agent d’un assistant IA, créer un assistant administratif gratuit, Marianne, appliquant le « dites-le-nous une fois », et un ministère de plein exercice chargé de l’IA. Budget numérique centralisé, directions informatiques ministérielles rationalisées et gains de l’IA publiés chaque année.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',

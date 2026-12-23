@@ -450,7 +450,7 @@ export const DONNEES_LOGEMENT: DonneesCategorieProgramme = {
       {
         axeId: 'log-2',
         titre: 'Simplifier permis, avis des ABF et contentieux',
-        resume: 'Avis simple des architectes des Bâtiments de France (hors éléments majeurs), seuil d\'architecte à 250 m², déclaration simplifiée pour les modifications mineures, contentieux d\'urbanisme plafonnés à deux ans.',
+        resume: 'Avis simple des architectes des Bâtiments de France (hors éléments majeurs), seuil d\'architecte à 250 m², déclaration simplifiée pour les modifications mineures, contentieux d\'urbanisme plafonnés à deux ans. L’ABF ne pourrait s’opposer à une isolation si des solutions adaptées au bâti ancien existent.',
         badgeChiffre: 'Contentieux ≤ 2 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -1253,7 +1253,7 @@ export const DONNEES_LOGEMENT: DonneesCategorieProgramme = {
       {
         axeId: 'log-1',
         titre: 'TVA aux communes et foncier public',
-        resume: 'Verser à la commune 9 000 € de TVA par logement neuf ; confier du foncier public aux organismes de foncier solidaire et faciliter leur développement.',
+        resume: 'Verser à la commune 9 000 € de TVA par logement neuf ; confier du foncier public aux organismes de foncier solidaire et faciliter leur développement. Objectif d’un million de logements supplémentaires en cinq ans.',
         badgeChiffre: '9 000 € par logement neuf',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1308,7 +1308,7 @@ export const DONNEES_LOGEMENT: DonneesCategorieProgramme = {
       {
         axeId: 'log-4',
         titre: 'Redéployer l\'avantage fiscal vers les bâtisseurs',
-        resume: 'Supprimer en cinq ans l\'exonération d\'impôt sur les sociétés des bailleurs sociaux pour la redistribuer à ceux qui construisent ; interdire la vente à perte en opérations mixtes ; autoriser des cessions à des foncières.',
+        resume: 'Supprimer en cinq ans l\'exonération d\'impôt sur les sociétés des bailleurs sociaux pour la redistribuer à ceux qui construisent ; interdire la vente à perte en opérations mixtes ; autoriser des cessions à des foncières. Conventionnement à durée fixe, au terme de laquelle le bailleur peut déconventionner et vendre.',
         badgeChiffre: '350 M€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1319,7 +1319,7 @@ export const DONNEES_LOGEMENT: DonneesCategorieProgramme = {
       {
         axeId: 'log-5',
         titre: 'Remplacer les quotas SRU par des contrats locaux',
-        resume: 'Objectifs contractuels locaux à la place des quotas, aucun en zone non tendue ; HLM prioritaire aux travailleurs, limité aux ménages sous le revenu médian, réexamen tous les cinq ans ; DALO restreint.',
+        resume: 'Objectifs contractuels locaux à la place des quotas, aucun en zone non tendue ; HLM prioritaire aux travailleurs, limité aux ménages sous le revenu médian, réexamen tous les cinq ans ; DALO restreint. Supplément de loyer dès le premier euro de dépassement.',
         badgeChiffre: 'Ménages sous le 5e décile',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -1411,13 +1411,13 @@ export const DONNEES_LOGEMENT: DonneesCategorieProgramme = {
       {
         axeId: 'log-9',
         titre: 'Statut du bailleur privé et amortissement',
-        resume: 'Créer un statut du bailleur privé avec amortissement de 4 % par an et cadre stable dix ans ; ouvrir sur option le prélèvement forfaitaire de 30 % aux patrimoines amortis.',
+        resume: 'Créer un statut du bailleur privé avec amortissement de 4 % par an et cadre stable dix ans ; ouvrir sur option le prélèvement forfaitaire de 30 % aux patrimoines amortis. Amortissement bonifié pour les loyers modérés.',
         badgeChiffre: 'Amortissement 4 %/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_ALLEGER_L_IMPOT_SUR_LES'],
+        refs: ['RET_ALLEGER_L_IMPOT_SUR_LES', 'RET_L_LOGEMENT'],
       },
       {
         axeId: 'log-10',
@@ -1468,12 +1468,12 @@ export const DONNEES_LOGEMENT: DonneesCategorieProgramme = {
       {
         axeId: 'log-12',
         titre: 'Hébergement d\'urgence fermé aux personnes sous OQTF',
-        resume: 'Fermer l\'hébergement d\'urgence aux personnes visées par une obligation de quitter le territoire (OQTF).',
+        resume: 'Fermer l\'hébergement d\'urgence aux personnes visées par une obligation de quitter le territoire (OQTF). Hébergement d’urgence limité à dix-huit mois.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_PROG'],
+        refs: ['RET_PROG', 'RET_L_LOGEMENT'],
       },
     ],
   },

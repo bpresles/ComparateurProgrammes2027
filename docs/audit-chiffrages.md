@@ -38,6 +38,16 @@ Base commune : 20 % × 61 Md€ (Cour des comptes, LFI 2024, charges incluses) =
 - B. Retailleau : rien d’ajouté. 852 800 enseignants (DEPP) × 135 à 300 € nets × 12 = 1,4 à 3,1 Md€ nets, soit 2,6 à 5,8 Md€ charges comprises (rapport 12,2 / 6,4) ; le gage publié (plus de 3 Md€) est dans cet intervalle, la répartition des hausses n’étant pas publiée.
 - R. Glucksmann (6 Md€ inclus dans les services), J.-L. Mélenchon (point d’indice compté) et M. Le Pen (aucun taux) : inchangés.
 
+## Contre-expertise des montants ajoutés (23/12/2026)
+
+Les montants sont des calculs : aucune évaluation officielle du coût de l’AAH au seuil de pauvreté ou au SMIC n’a été trouvée. Seuil de référence : 60 % du niveau de vie médian (Insee), 1 337 € par mois en 2024.
+
+- **AAH (M. Le Pen)** : la composante AAH (0,95 Md€ annoncés) est isolée ; le reste des prestations passe de 14,85 à 13,9 Md€. Montant crédible de 5,2 (3,1 / 5,2 / 6,5, confiance moyenne) en Médian et Révision des traités : 1,48 M × (1 337 − 1 041,59) € × 12. Le « Programme à 100 % » garde 0,95. Avec un seuil à 50 %, l’écart ne serait plus significatif.
+- **AAH au SMIC (J.-L. Mélenchon)** : oubli du comparateur, ajouté dans les trois scénarios, 1,48 M × (1 700 − 1 041,59) € × 12 = 11,7 Md€ de 2027 (11,5 de 2026), départ en 2028, à revoir avec le chiffrage complet attendu au 1er trimestre 2027. Pensions d’invalidité non chiffrées.
+- La différence de traitement entre ces deux mesures suit la règle : montant annoncé contredit (deux scénarios) contre oubli du comparateur (trois scénarios).
+- **20 000 places de prison (D. Lisnard)** : 0,7 Md€ (borne basse : investissement sur dix ans à 200 000 € par place et fonctionnement), trois scénarios. M. Le Pen (1 Md€ déjà compté) et É. Philippe (inclus dans 3 Md€) : inchangés.
+- **Revenu familial (B. Retailleau)** : aucun effet sur la simulation ni sur les notes, signalement seul. La bonification du 3e enfant vaut environ 3 Md€ et non 1,5 (Insee, recensement 2023 : 1,26 M de familles × 2 880 €, puis exclusion de 17,8 % sans parent en emploi). Le coût net de l’ensemble reste indéterminable, signe compris.
+
 ## Rangs proches
 
 En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent les 5e et 6e rangs du classement macro global. L’audit a inversé leur ordre.

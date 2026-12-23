@@ -142,6 +142,10 @@ Règles principales :
 - TVA : transmission consommateurs long terme de 13,6 % (Benzarti–Carloni), et non 50 % ; autres taxes de consommation : répercussion comptable de 100 % par défaut, hypothèse à documenter ;
 - investissement, aides aux entreprises, impôts de production, services publics de fonctionnement et cotisations patronales : **pas de transfert monétaire direct inventé**. Leurs canaux macro restent actifs, mais leur incidence ménage directe n’est pas modélisée faute de ventilation sourcée.
 
+### Barèmes détaillés affichés
+
+La fiche d’un candidat qui a publié un barème détaillé (aujourd’hui Mélenchon : impôt sur le revenu à 14 tranches de l’amendement n° 141 au PLF 2027 du 10/12/2026, et CSG à 14 tranches du simulateur « Nouveau Front Populaire » de 2024, faute de CSG chiffrée plus récente) l’affiche à titre d’information (`src/data/baremes.ts`). Ce barème n’entre ni dans les montants retenus, ni dans le ciblage distributif, ni dans les notes. Le même affichage s’applique à tout candidat qui publierait le sien.
+
 ## 4. Intégration au Classement et à l’Impact sur le fond
 
 Le Classement macro compte désormais **sept critères à parts égales** : croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat. Les sens sont :

@@ -63,6 +63,8 @@ export type CategorieSource =
 
 export type SourceId =
   | 'LFI_REVOLUTION_FISCALE'
+  | 'LFI_SIMU_NFP_2024'
+  | 'LFI_AMDT_IR14_141_2026'
   | 'GLUCK_PROG'
   | 'GLUCK_ACTE1'
   | 'GLUCK_PLAN_ECO'
@@ -222,6 +224,13 @@ export type SourceId =
   | 'RET_FAQ'
   | 'RET_L_ECOLE'
   | 'RET_L_UNIV'
+  | 'SENAT_SOLIDARITE_PLF2027'
+  | 'MPH_MONTANT_AAH'
+  | 'DREES_AAH_FICHE26'
+  | 'CDC_PLAN_PRISONS'
+  | 'INSEE_FAMILLES_2023'
+  | 'INSEE_PORTRAIT_SOCIAL_2020'
+  | 'RET_L_FAMILLE'
   | 'RET_L_IMMIG'
   | 'RET_L_ENFANTS'
   | 'RET_L_ELEC'
@@ -528,6 +537,7 @@ export type SourceId =
   | 'LISN_QUEL_CANDIDAT_PROPOSE_DE_CONSTRUIRE'
   | 'LISN_QUEL_CANDIDAT_PROPOSE_DE_RETABLIR'
   | 'LISN_QUESTION_NARCOTRAFIC'
+  | 'LISN_QUESTION_QUEL_CANDIDAT_NARCOTRAFIC'
   | 'LISN_QUE_PROPOSE_DAVID_LISNARD_SUR'
   | 'LISN_SECURITE'
   | 'LOCHMANN_2019'
@@ -790,9 +800,16 @@ export interface ContestationMontant {
   profilCredible?: readonly number[]
 }
 
+/** Précision affichée sous une mesure, avec ses sources, sans effet sur la simulation. */
+export interface Signalement {
+  texte: string
+  refs: readonly SourceId[]
+}
+
 export interface MesureProgramme {
   id: string
   contestation?: ContestationMontant
+  signalement?: Signalement
   libelle: string
   categorie: CategorieInstrument
   sousType?: SousTypeMesure

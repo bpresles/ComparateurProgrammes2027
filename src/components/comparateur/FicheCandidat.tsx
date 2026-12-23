@@ -9,6 +9,8 @@ import type { CandidatId, ProgrammeCandidat } from '../../model/types'
 import { urlCandidat } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
 import { MontantConteste } from '../ui/MontantConteste'
+import { TauxCouverture } from '../registre/TauxCouverture'
+import { BaremeImpot } from './BaremeImpot'
 
 export function SectionComprendreProgrammes({
   onOuvrirFiche,
@@ -210,6 +212,10 @@ export function DetailsChiffrageCandidat({
           </ul>
         </div>
       )}
+
+      <BaremeImpot candidatId={candidat.id} niveauTitre={niveauTitre} />
+
+      <TauxCouverture candidatId={candidat.id} />
 
       <div className="border-t border-line pt-3">
         <Titre className="text-sm font-bold text-ink">Sources consultées</Titre>

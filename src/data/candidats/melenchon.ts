@@ -101,6 +101,21 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       note: 'Montant estimé par le comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026).',
     },
     {
+      id: 'lfi-aah-smic',
+      libelle: 'AAH au niveau du SMIC (coût estimé)',
+      categorie: 'transferts_menages',
+      montantAnneePleine: 11.7 * E27,
+      profil: ZERO_VERS_AP,
+      statut: 'hypothese-modelisation',
+      refs: ['LFI_AEC_2027', 'LFI_PLAN_HANDICAP', 'SENAT_SOLIDARITE_PLF2027', 'MPH_MONTANT_AAH'],
+      note: 'Absente du budget 2027 publié : départ supposé en 2028, à revoir avec le chiffrage complet attendu au 1er trimestre 2027.',
+      signalement: {
+        texte:
+          'Montant estimé par le comparateur, aucun coût n’étant publié. Porter l’AAH (1 041,59 € par mois) au SMIC revalorisé de 1 700 € net, au-delà du seuil de pauvreté retenu par l’Insee (60 % du niveau de vie médian, 1 337 € en 2024), coûterait environ 11,7 Md€ de 2027 par an, soit 11,5 Md€ de 2026, pour 1,48 million de bénéficiaires (fourchette de 7 à 14,6 Md€ de 2027, confiance moyenne). Les pensions d’invalidité ne sont pas chiffrées. Départ supposé en 2028.',
+        refs: ['SENAT_SOLIDARITE_PLF2027', 'MPH_MONTANT_AAH', 'DREES_AAH_FICHE26', 'INSEE_ERFS_2024', 'LFI_PLAN_HANDICAP'],
+      },
+    },
+    {
       id: 'lfi-ret-an1',
       libelle: 'Abrogation de la réforme des retraites 2023 (64 → 62 ans dès 2027)',
       categorie: 'retraites_pensions',

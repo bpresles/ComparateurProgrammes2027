@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'bun:test'
+import { BAREMES } from './baremes'
 import { CANDIDATS } from './candidats'
 import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from './programmesThematiques'
 import { SOURCES } from './sources'
@@ -41,6 +42,7 @@ describe('Textes affichés sur le front', () => {
     collecterTextes(CATEGORIES_PROGRAMMES, 'categories', textes)
     collecterTextes(SOURCES, 'sources', textes)
     collecterTextes(CANDIDATS, 'candidats', textes)
+    collecterTextes(BAREMES, 'baremes', textes)
     expect(textes.length).toBeGreaterThan(1000)
     const fautifs = textes.filter(([, t]) => REFERENCE_INTERNE.test(t)).map(([c, t]) => `${c} : ${t}`)
     expect(fautifs).toEqual([])

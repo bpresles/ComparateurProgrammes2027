@@ -503,7 +503,7 @@ export const DONNEES_TERRITOIRES: DonneesCategorieProgramme = {
       {
         axeId: 'ter-2',
         titre: 'Statut pour la Corse et indépendance de la Kanaky-Nouvelle-Calédonie',
-        resume: 'Statut constitutionnel pour la Corse, indépendance de la Kanaky-Nouvelle-Calédonie au 1er janvier 2028 via référendum, avec accord d\'association et annulation de dette, et discussions sur le statut de chaque territoire d\'outre-mer.',
+        resume: 'Statut constitutionnel pour la Corse, indépendance de la Kanaky-Nouvelle-Calédonie au 1er janvier 2028 via référendum, avec accord d\'association et annulation de dette, et discussions sur le statut de chaque territoire d\'outre-mer. Actualiser les accords de Guyane de 2017.',
         badgeChiffre: 'Indépendance au 01/01/2028',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -652,9 +652,9 @@ export const DONNEES_TERRITOIRES: DonneesCategorieProgramme = {
       {
         axeId: 'ter-9',
         titre: 'Continuité territoriale, production locale et infrastructures',
-        resume: 'Continuité territoriale à tarifs réglementés, contrôle du prix des billets d\'avion, bouclier douanier, autosuffisance alimentaire, au moins 50 % de recrutements publics locaux et investissements dans les transports.',
+        resume: 'Continuité territoriale à tarifs réglementés, contrôle du prix des billets d\'avion, bouclier douanier, autosuffisance alimentaire, au moins 50 % de recrutements publics locaux et transports. Plan outre-mer pluriannuel de 2 Md€ par an (10 Md€ sur le quinquennat), commun à plusieurs politiques, et POSEI revalorisé.',
         niveauPrecision: 'mesure-concrete',
-        niveauChiffrage: 'non-chiffre',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_AEC_2027', 'LFI_PLAN_OUTREMER'],

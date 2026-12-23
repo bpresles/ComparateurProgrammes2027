@@ -907,7 +907,7 @@ export const DONNEES_IMMIGRATION: DonneesCategorieProgramme = {
       {
         axeId: 'imm-1',
         titre: 'Quotas fixés par la loi et réforme du cadre européen',
-        resume: 'Fixer par la loi des quotas de visas et de titres, voter une loi triennale de maîtrise, publier des indicateurs, durcir le pacte asile et créer un mécanisme européen de suspension des demandes en cas d\'afflux instrumentalisé.',
+        resume: 'Fixer par la loi des quotas de visas et de titres, voter une loi triennale de maîtrise, publier des indicateurs, durcir le pacte asile et créer un mécanisme européen de suspension des demandes en cas d\'afflux instrumentalisé. Rétablir les 35 dispositions censurées de la loi de 2024, viser des exemptions européennes.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -962,7 +962,7 @@ export const DONNEES_IMMIGRATION: DonneesCategorieProgramme = {
       {
         axeId: 'imm-5',
         titre: 'Asile accéléré, examiné à la frontière ou en pays tiers',
-        resume: 'Retenir les demandeurs aux frontières, juger plus vite, limiter les réexamens, transférer des demandes vers des pays tiers sûrs, supprimer le visa asile et faire de la protection temporaire le régime par défaut.',
+        resume: 'Retenir les demandeurs aux frontières, juger plus vite, limiter les réexamens, transférer des demandes vers des pays tiers sûrs, supprimer le visa asile et faire de la protection temporaire le régime par défaut. Demande d’asile sous quinze jours, réponse en un mois, jugement en trois.',
         badgeChiffre: '0,9 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -973,7 +973,7 @@ export const DONNEES_IMMIGRATION: DonneesCategorieProgramme = {
       {
         axeId: 'imm-6',
         titre: 'Frontières contrôlées sans limite et lutte contre les passeurs',
-        resume: 'Rétablir sans limite de durée les contrôles aux frontières intérieures, renforcer la Force frontière, ne plus ouvrir de droit d\'entrée après sauvetage en mer, alourdir les peines des passeurs et démanteler les campements.',
+        resume: 'Rétablir sans limite de durée les contrôles aux frontières intérieures, renforcer la Force frontière, ne plus ouvrir de droit d\'entrée après sauvetage en mer, alourdir les peines des passeurs et démanteler les campements. Migrants secourus par des navires français ramenés au premier port sûr ; renvoi collectif assumé.',
         badgeChiffre: 'Passeurs : 15 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',

@@ -437,7 +437,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-13',
         mesuresModele: ['rn-fraude-soc'],
         titre: 'Dépenses indues, travail dissimulé, ALD et délivrance à l’unité',
-        resume: 'Dépenses indues (2,2 Md€ en 2027, 9,5 Md€ en 2031), carte Vitale biométrique (3 Md€) et désactivation des cartes inactives, travail dissimulé (2 Md€), ALD (3 Md€), médicaments à l’unité (0,85 Md€), moindres dépenses de biologie et d’imagerie.',
+        resume: 'Dépenses indues (2,2 Md€ en 2027, 9,5 Md€ en 2031), carte Vitale biométrique (3 Md€) et désactivation des cartes inactives, travail dissimulé (2 Md€), ALD (3 Md€), médicaments à l’unité (0,85 Md€), moindres dépenses de biologie et d’imagerie ; réduction du coût des produits de santé, notamment via les pertes de brevet.',
         badgeChiffre: '9,5 Md€ (indus, 2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -530,12 +530,12 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-3',
         titre: 'Accès direct aux infirmiers, kinés et pharmaciens',
         resume:
-          'Généralisation de la pratique avancée infirmière et accès direct avec remboursement plein aux professionnels compétents, avec prescription et suivi autonomes encadrés.',
+          'Généralisation de la pratique avancée infirmière et accès direct avec remboursement plein aux professionnels compétents, avec prescription et suivi autonomes encadrés, et accès direct aux médecins spécialistes.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_SANTE'],
+        refs: ['LISN_SANTE', 'LISN_LYON'],
         impactsFond: [
           {
             dimensionId: 'san-d1',
@@ -764,7 +764,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-1',
         titre: 'Régulation de l’installation, MSP et centres de santé publics',
-        resume: 'Régulation de l’installation des médecins en zones sur-dotées, maillage de centres de santé publics salariés et de maisons de santé au financement intégral si participatives, pharmacies publiques et communautaires, assises territoriales de la médecine de proximité.',
+        resume: 'Régulation de l’installation des médecins en zones sur-dotées, centres de santé publics salariés et maisons de santé (financement intégral si participatives), pharmacies publiques et communautaires, assises de la médecine de proximité. Permanences tournantes en désert médical, avec quota horaire mensuel.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1297,7 +1297,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-13',
         titre: 'Carence uniforme et Assurance maladie ramenée à l’équilibre',
-        resume: 'Trois jours de carence, contrôles des arrêts, arrêts courts davantage à la charge des entreprises et longs à celle de l’Assurance maladie, dépenses progressant comme le PIB et recettes d’autres branches réaffectées ; aucun nouvel impôt.',
+        resume: 'Trois jours de carence, contrôles des arrêts, arrêts courts davantage à la charge des entreprises et longs à celle de l’Assurance maladie, dépenses progressant comme le PIB et recettes d’autres branches réaffectées ; aucun nouvel impôt. Remboursement selon l’apport réel aux patients, anciens médicaments réévalués.',
         badgeChiffre: '3 jours de carence',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',

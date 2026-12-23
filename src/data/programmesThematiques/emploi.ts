@@ -570,7 +570,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         axeId: 'emp-14',
         titre: 'Indépendants : cotisations sur les revenus réels et première année exonérée',
         resume:
-          'Exonération totale la première année, puis cotisations calculées sur les revenus perçus sans assiette forfaitaire minimale avant la troisième année.',
+          'Exonération totale la première année, puis cotisations calculées sur les revenus perçus sans assiette forfaitaire minimale avant la troisième année. La première année serait exonérée pour toute entreprise nouvelle.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -699,7 +699,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       {
         axeId: 'emp-6',
         titre: 'Formation aux filières et lycée professionnel public',
-        resume: 'Lycée professionnel sous statut scolaire et formations aux filières (250 000 salariés à la rénovation d’ici 2030). Droit à 36 h de formation par an, droits transférables, revenu maintenu en reconversion, apprentis mieux payés. Formation recentrée sur le public : Greta, CFA encadrés, taxe d’apprentissage réservée, Qualiopi remplacé.',
+        resume: 'Lycée professionnel sous statut scolaire et formations aux filières (250 000 salariés à la rénovation d’ici 2030). 36 h de formation par an, revenu maintenu en reconversion, apprentis mieux payés. Greta, CFA encadrés, taxe d’apprentissage réservée. Dans l’automobile, plans par bassin d’emploi cofinancés.',
         badgeChiffre: '250 000 formés (2030)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1159,12 +1159,12 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       {
         axeId: 'emp-6',
         titre: 'Apprentissage recentré et lycées professionnels confiés aux régions',
-        resume: 'Aides centrées sur l’industrie et le CAP à Bac+2 (6 000 € en TPE-PME), financement selon l’insertion, coûts plafonnés et publiés, carte régionale des besoins et voie professionnelle aux régions et branches d’ici 2032. Formation de millions d’actifs à l’IA, CPF cofinancé à 20 % par l’employeur, dépense de formation réduite.',
+        resume: 'Aides centrées sur l’industrie et le CAP à Bac+2 (6 000 € en TPE-PME), financement selon l’insertion, coûts plafonnés, voie professionnelle aux régions et branches d’ici 2032. Millions d’actifs formés à l’IA, CPF cofinancé à 20 % par l’employeur, moindre dépense. Effort de transition triplé sur le quinquennat.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE', 'RET_DONNER_PRIORITE_A_L_APPRENTISSAGE', 'RET_FINANCER_L_APPRENTISSAGE_SUR_SES', 'RET_FORMER_DES_MILLIONS_D_ACTIFS', 'RET_PROG'],
+        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE', 'RET_DONNER_PRIORITE_A_L_APPRENTISSAGE', 'RET_FINANCER_L_APPRENTISSAGE_SUR_SES', 'RET_FORMER_DES_MILLIONS_D_ACTIFS', 'RET_PROG', 'RET_L_IA'],
       },
       {
         axeId: 'emp-7',
@@ -1192,7 +1192,7 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         axeId: 'emp-9',
         titre: 'Revenu d’incitation à l’activité et aides plafonnées à 70 % du SMIC',
         resume:
-          'RSA, prime d’activité et ASS fusionnés avec quinze heures d’activité contrôlées, et total des aides non contributives plafonné à 70 % du SMIC net par adulte. Économies affichées : 2 Md€ (revenu d’incitation) et 10 Md€ (compte social unique).',
+          'RSA, prime d’activité et ASS fusionnés avec quinze heures d’activité contrôlées, aides non contributives plafonnées à 70 % du SMIC net par adulte. Économies affichées : 2 Md€ (revenu d’incitation) et 10 Md€ (compte social unique). Revenu socle annoncé à 300 € par mois, plus 250 € pour quinze heures hebdomadaires.',
         badgeChiffre: 'plafond 70 % du SMIC',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',

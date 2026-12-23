@@ -877,7 +877,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-3',
         titre: 'Suppression de 22 Md€ de niches et fin d’exonérations au-delà de 2 SMIC',
-        resume: 'Suppression dès 2027 de 22 Md€ de niches et fin des exonérations de cotisations au-dessus de 2 SMIC (rendement non chiffré). Les aides sont publiées, évaluées et conditionnées aux objectifs du Plan, avec remboursement en cas de non-respect (automobile, ruralité, navires).',
+        resume: 'Suppression dès 2027 de 22 Md€ de niches et fin des exonérations de cotisations au-dessus de 2 SMIC (rendement non chiffré). Aides publiées, évaluées et conditionnées aux objectifs du Plan et, dans l’automobile, à des transferts de technologies, avec remboursement en cas de non-respect.',
         badgeChiffre: '22 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -902,7 +902,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-4',
         titre: 'Pôle public bancaire (CDC, Bpifrance, Banque postale, SFIL)',
-        resume: 'Pôle public bancaire (objectif de 200 Md€ injectés par an), livret A à 30 000 €, rémunéré au moins à l’inflation, et livret B. Séparation des banques d’affaires et de détail, banques de détail socialisées, contrôle des capitaux, pénalisation des actifs polluants, plafonnement des frais et euro numérique public.',
+        resume: 'Pôle public bancaire (objectif de 200 Md€ injectés par an), livret A à 30 000 € rémunéré au moins à l’inflation, livret B. Séparation des banques d’affaires et de détail, banques de détail socialisées, contrôle des capitaux, dérivés toxiques interdits, rendements limités, frais plafonnés et euro numérique public.',
         badgeChiffre: '+100 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1032,12 +1032,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Protectionnisme écologique et solidaire, fin libre-échange et traités fossiles',
-        resume: 'Refus des traités nuisibles au climat (dont le Mercosur), sortie coordonnée des traités protégeant les fossiles, renégociation de l’OMC et protectionnisme écologique et social : antidumping, normes imposées aux importations, contenu européen et français, contrôle renforcé des investissements étrangers.',
+        resume: 'Refus des traités nuisibles au climat (dont le Mercosur), sortie coordonnée des traités protégeant les fossiles, renégociation de l’OMC et protectionnisme écologique et social : antidumping, normes imposées aux importations, contenu européen et français, investissements étrangers filtrés. Pavillon français prioritaire.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S6', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_MER', 'LFI_S3'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S6', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_MER', 'LFI_S3', 'LFI_PLAN_TEXTILE'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -1439,7 +1439,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-1',
         titre: 'Fonds France Production, friches et baisse des impôts de production',
-        resume: 'Fonds France Production de 600 M€ par an, suramortissement (dont IA et robotique), réhabilitation de 15 000 ha de friches et foncières publiques, programme européen de batteries, filière industrielle favorisée par les appels d’offres publics et sept priorités de recherche.',
+        resume: 'Fonds France Production de 600 M€ par an, suramortissement (dont IA et robotique), réhabilitation de 15 000 ha de friches et foncières publiques, programme européen de batteries, industrie favorisée par les appels d’offres publics et sept priorités de recherche. Extension des sites industriels facilitée.',
         badgeChiffre: '600 M€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1451,7 +1451,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-2',
         titre: 'Suppression de 15 Md€ d’impôts de production',
         resume:
-          'Suppression de la C3S et de la CVAE, refonte du forfait social et exonération de la part industrielle de la CFE, financées par des économies.',
+          'Suppression de la C3S et de la CVAE, refonte du forfait social et exonération de la part industrielle de la CFE, financées par des économies. Objectif annoncé : réduire de 40 Md€ le « handicap fiscal » des entreprises dès le début du quinquennat, puis stabilité pendant au moins cinq ans.',
         badgeChiffre: '−15 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1569,7 +1569,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Clauses de réciprocité et contrôles ciblés sur les importations',
-        resume: 'Réciprocité systématique dans les accords commerciaux, au moins la moitié des contrôles portés sur les produits importés, extension de l’ajustement carbone aux frontières et commande publique mobilisée comme levier industriel.',
+        resume: 'Réciprocité systématique dans les accords commerciaux, au moins la moitié des contrôles portés sur les produits importés, extension de l’ajustement carbone aux frontières et commande publique mobilisée comme levier industriel. Accès au marché européen davantage conditionné à une production sur place.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -1579,7 +1579,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-9',
         titre: 'Agriculture : fin des sur-transpositions, stockage d’eau et modernisation',
-        resume: 'Fin des sur-transpositions, stockage d’eau d’intérêt général majeur, jusqu’à 700 M€ réorientés vers l’investissement dès 2028, contrôles ciblés, portage foncier, PAC (enveloppes sur sept ans, petites fermes), encadrement des centrales d’achat, étiquetage d’origine et assurance climatique renforcée.',
+        resume: 'Fin des sur-transpositions, stockage d’eau d’intérêt général majeur, jusqu’à 700 M€ réorientés vers l’investissement dès 2028, contrôles ciblés, portage foncier, PAC (sur sept ans, petites fermes), centrales d’achat encadrées, chantage au déréférencement sanctionné, étiquetage d’origine et assurance climatique.',
         badgeChiffre: 'jusqu’à 700 M€ (2028)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1618,7 +1618,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-12',
         titre: 'Cent règles supprimées et « un euro de norme pour un euro »',
-        resume: 'Cent règles supprimées par ordonnances, seuil de 50 salariés porté à 100, « un pour un » et autorité indépendante dotée d’un veto ; seuils alignés sur l’Europe, veille à Bruxelles, erreur non intentionnelle régularisée et charge de la preuve sur l’administration.',
+        resume: 'Cent règles supprimées par ordonnances, seuil de 50 salariés porté à 100, « un pour un » et autorité indépendante dotée d’un veto ; seuils alignés sur l’Europe, veille à Bruxelles, erreur non intentionnelle régularisée et charge de la preuve sur l’administration. Revue des règles inutiles dans chaque département.',
         badgeChiffre: '100 règles',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -1676,7 +1676,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-16',
         titre: 'Commande publique orientée vers l’offre française et européenne',
-        resume: 'Utiliser la commande publique comme levier industriel et agricole, avec priorité à l’offre française et européenne (« Buy European First » pour l’IA, préférences européennes en défense et énergie) et réciprocité sur les importations.',
+        resume: 'Utiliser la commande publique comme levier industriel et agricole, avec priorité à l’offre française et européenne (« Buy European First » pour l’IA, préférences en défense et énergie) et réciprocité sur les importations. Revenir sur la loi Sapin 2 pour que le prix ne soit plus systématiquement déterminant.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',

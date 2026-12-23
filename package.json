@@ -11,6 +11,7 @@
     "test": "bun test",
     "lint": "bun --bun eslint .",
     "typecheck": "bun --bun tsc -b --noEmit",
+    "registre:export": "bun scripts/exporte-registre.ts",
     "veille": "bun scripts/veille-programmes.ts",
     "veille:update": "bun scripts/veille-programmes.ts --update-snapshots"
   },

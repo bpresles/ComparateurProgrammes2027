@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Scale, X } from 'lucide-react'
 import { CANDIDATS_ECHIQUIER } from '../../data/candidats'
-import { PRECEDENTS_SECTORIELS_PAR_ID } from '../../data/precedentsSectoriels'
 import { SOURCES } from '../../data/sources'
 import { fmtNombre } from '../../lib/format'
 import type {
@@ -13,6 +12,7 @@ import type {
 import type { CandidatId } from '../../model/types'
 import { urlCandidat } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
+import { BadgesPrecedents } from './BadgesPrecedents'
 
 interface Props {
   evaluation: EvaluationCategorie
@@ -302,18 +302,7 @@ export function CarteNoteCategorie({
                               >
                                 {badge.label}
                               </span>
-                              {imp.precedentIds?.map((pId) => {
-                                const p = PRECEDENTS_SECTORIELS_PAR_ID[pId]
-                                return (
-                                  <span
-                                    key={pId}
-                                    title={p ? `${p.titre} (${p.periode}) — ${p.enseignement}` : pId}
-                                    className="nombre inline-flex items-center rounded border border-line bg-surface-alt px-1.5 py-0.5 text-[10px] font-bold text-ink-soft"
-                                  >
-                                    {pId}
-                                  </span>
-                                )
-                              })}
+                              <BadgesPrecedents ids={imp.precedentIds} className="bg-surface-alt px-1.5 py-0.5" />
                             </div>
                             {imp.libelle && <p className="mt-1 font-semibold text-ink">{imp.libelle}</p>}
                             <p className="mt-1 text-ink-soft">{imp.justification}</p>

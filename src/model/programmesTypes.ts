@@ -1,4 +1,4 @@
-import type { CandidatId, ScenarioExecution, SourceId } from './types'
+import type { CandidatId, ScenarioExecution, Signalement, SourceId } from './types'
 
 /** Types purs du comparatif thématique des programmes (zéro dépendance DOM/React). */
 
@@ -191,6 +191,8 @@ export interface MesureThematique {
    * leur contestation éventuelle (audit) est affichée sur la mesure.
    */
   mesuresModele?: readonly string[]
+  /** Précision affichée sur la mesure, sans effet sur la simulation ni sur les notes. */
+  signalement?: Signalement
   /** Impacts documentés sur les dimensions de fond du secteur. */
   impactsFond?: readonly ImpactMesureFond[]
 }
