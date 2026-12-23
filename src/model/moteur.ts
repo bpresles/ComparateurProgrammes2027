@@ -516,6 +516,9 @@ export function simulerProgramme(
   let ageCiblePrec = 0
   let smicPrec = 0
   let indiceChocEnergieCumul = 1
+  // Le choc d’une taxe est un niveau de prix : seule sa variation d’une année à l’autre est de l’inflation.
+  let chocPrixConsoPrec = 0
+  let chocPrixEnergiePrec = 0
   let emploisPubPrec = 0
   let emploisChomFilieresPrec = 0
   let immigresFilieresPrec = 0
@@ -688,12 +691,14 @@ export function simulerProgramme(
     const deflateur = prev.deflateur * (1 + inflation / 100)
     const pibNominal = prev.pibNominal * (1 + croissanceReelle / 100) * (1 + inflation / 100)
     const inflationConso =
-      b.inflationConso + (inflation - b.inflation) + agg.chocPrixConsoDirectPts
+      b.inflationConso + (inflation - b.inflation) + (agg.chocPrixConsoDirectPts - chocPrixConsoPrec)
     const indicePrixConso = prev.indicePrixConso * (1 + inflationConso / 100)
     indiceChocEnergieCumul = Math.max(
       0.01,
-      indiceChocEnergieCumul * (1 + (piReg + agg.chocPrixEnergieDirectPts) / 100),
+      indiceChocEnergieCumul * (1 + (piReg + agg.chocPrixEnergieDirectPts - chocPrixEnergiePrec) / 100),
     )
+    chocPrixConsoPrec = agg.chocPrixConsoDirectPts
+    chocPrixEnergiePrec = agg.chocPrixEnergieDirectPts
 
     // 3. Marché du travail : NAIRU, loi d'Okun, emplois publics et emplois directs des filières productives
     const deltaUCoutTrav =

@@ -10,7 +10,9 @@ import {
   PARAMETRES_DISTRIBUTION_CENTRAUX,
   PART_ESPECES_ECONOMIES_IMMIGRATION,
   SEUILS_DECILES_2024,
-  TRANSMISSION_TVA_LONG_TERME,
+  TRANSMISSION_TAXE_BAISSE,
+  TRANSMISSION_TAXE_ENERGIE,
+  TRANSMISSION_TAXE_HAUSSE,
 } from '../data/distribution'
 import type {
   CiblageDistribution,
@@ -441,6 +443,33 @@ interface RegleFluxRevenu extends CiblageDistribution {
   partRevenuDisponible: number
 }
 
+const SOUS_TYPES_HORS_PRIX = new Set(['fraude', 'ttf', 'mutuelles', 'regularisation', 'contribution_ue'])
+
+/** Selon le produit, puis le sens du montant (jamais selon une étiquette). */
+function transmissionParDefaut(mesure: MesureProgramme): number {
+  if (mesure.taxeEnergie) return TRANSMISSION_TAXE_ENERGIE
+  return mesure.montantAnneePleine < 0 ? TRANSMISSION_TAXE_BAISSE : TRANSMISSION_TAXE_HAUSSE
+}
+
+/** Choc de prix d’une mesure : part répercutée et incidence propre à l’énergie. */
+function reglePrixMesure(
+  mesure: MesureProgramme,
+): Pick<RegleDistributionMesure, 'transmissionPrixConso' | 'chocPrixEnergie'> {
+  const taxeConso =
+    mesure.categorie === 'recettes_conso_ecolo_fraude' &&
+    !SOUS_TYPES_HORS_PRIX.has(mesure.sousType ?? '')
+  if (!taxeConso) {
+    return {
+      transmissionPrixConso: mesure.transmissionPrixConso ?? 0,
+      chocPrixEnergie: mesure.chocPrixEnergie ?? false,
+    }
+  }
+  return {
+    transmissionPrixConso: mesure.transmissionPrixConso ?? transmissionParDefaut(mesure),
+    chocPrixEnergie: mesure.chocPrixEnergie ?? mesure.taxeEnergie ?? false,
+  }
+}
+
 export interface RegleDistributionMesure {
   fluxRevenu: RegleFluxRevenu | null
   transmissionPrixConso: number
@@ -518,18 +547,7 @@ export function regleDistributionMesure(mesure: MesureProgramme): RegleDistribut
     }
   }
 
-  let transmissionPrixConso = mesure.transmissionPrixConso ?? 0
-  let chocPrixEnergie = mesure.chocPrixEnergie ?? false
-  const horsPrix = new Set(['fraude', 'ttf', 'mutuelles', 'regularisation', 'contribution_ue'])
-  if (
-    mesure.categorie === 'recettes_conso_ecolo_fraude' &&
-    !horsPrix.has(mesure.sousType ?? '')
-  ) {
-    transmissionPrixConso =
-      mesure.transmissionPrixConso ??
-      (mesure.sousType === 'tva_baisse' ? TRANSMISSION_TVA_LONG_TERME : 1)
-    chocPrixEnergie = mesure.chocPrixEnergie ?? mesure.sousType === 'tva_baisse'
-  }
+  const { transmissionPrixConso, chocPrixEnergie } = reglePrixMesure(mesure)
 
   if (transmissionPrixConso < 0 || transmissionPrixConso > 1) {
     throw new Error(`Transmission prix invalide pour la mesure ${mesure.id}`)

@@ -116,6 +116,9 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       libelle: 'Suppression de niches anti-écologiques domestiques (vols intérieurs, fiscalité ostentatoire et fossiles)',
       categorie: 'recettes_conso_ecolo_fraude',
       palierJuridique: 'A',
+      // Énergie pour le taux de répercussion, sans incidence différenciée par décile (ni chauffage ni essence).
+      taxeEnergie: true,
+      chocPrixEnergie: false,
       montantAnneePleine: 3.5,
       profil: [0.40, 0.85, 1, 1, 1, 1, 1, 1, 1],
       statut: 'evaluation-externe',
@@ -126,6 +129,9 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       libelle: 'Taxation du kérosène sur les vols internationaux (négociation européenne / Convention de Chicago)',
       categorie: 'recettes_conso_ecolo_fraude',
       palierJuridique: 'C',
+      // Énergie pour le taux de répercussion, sans incidence différenciée par décile (ni chauffage ni essence).
+      taxeEnergie: true,
+      chocPrixEnergie: false,
       montantAnneePleine: 2.5,
       profil: [0.40, 0.85, 1, 1, 1, 1, 1, 1, 1],
       statut: 'evaluation-externe',

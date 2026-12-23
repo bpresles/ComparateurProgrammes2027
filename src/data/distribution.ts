@@ -70,6 +70,21 @@ export const TRANSMISSION_TVA_IMMEDIATE = 0.097
 export const TRANSMISSION_TVA_LONG_TERME = 0.136
 
 /**
+ * Part d’une taxe à la consommation répercutée sur les prix : HYPOTHÈSES du comparateur, choisies
+ * selon le produit puis le sens du montant, à l’identique pour tous les programmes.
+ * - Énergie, hausse comme baisse : études sur les remises sur les carburants de 2022, lues en résumé ;
+ *   l’extension à l’électricité et aux hausses n’est pas établie.
+ * - Autres taxes, hausse : 80 % (Insee Analyses n° 43, 2019).
+ * - Autres taxes, baisse : 80 % ÷ 2 (Benzarti, Carloni, Harju & Kosonen, JPE 2020), calcul du comparateur.
+ * La part non répercutée est conservée par les entreprises : elle n’entre dans aucun revenu des ménages.
+ */
+export const TRANSMISSION_TAXE_ENERGIE = 0.9
+export const TRANSMISSION_TAXE_HAUSSE = 0.8
+export const TRANSMISSION_TAXE_BAISSE = 0.4
+/** Fourchette publiée à la baisse (hors énergie) : de la réforme française de la restauration à 100 %. */
+export const FOURCHETTE_TRANSMISSION_BAISSE = { bas: TRANSMISSION_TVA_LONG_TERME, haut: 1 } as const
+
+/**
  * Faute de ventilation officielle espèces/nature des économies liées à l'immigration,
  * la moitié est traitée comme revenu monétaire dans le scénario central (sensibilité 0–100 %).
  */

@@ -175,6 +175,7 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       libelle: 'Suppression de la part de l’État dans l’accise sur l’électricité',
       categorie: 'recettes_conso_ecolo_fraude',
       sousType: 'tva_baisse',
+      taxeEnergie: true,
       montantAnneePleine: -5.0,
       profil: [0.75, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',

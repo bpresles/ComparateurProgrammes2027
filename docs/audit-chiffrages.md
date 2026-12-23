@@ -62,7 +62,7 @@ Calculs statiques du comparateur, en Md€ par an ; les effectifs publics, le re
 
 ## Rangs proches
 
-En scénario médian, moins d’un point sépare N. Polony (47,5 sur 100) et R. Glucksmann (47,0), 2e et 3e du classement macro global, comme É. Philippe (43,6) et B. Retailleau (43,2), 4e et 5e. L’audit a inversé l’ordre des deux premiers cités.
+En scénario médian, moins d’un point sépare R. Glucksmann (48,1 sur 100) et N. Polony (47,5), 2e et 3e du classement macro global, comme É. Philippe (43,6) et B. Retailleau (43,2), 4e et 5e.
 
 ## Limites
 

@@ -340,13 +340,21 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     }
     const ordreIds = CANDIDATS.map((c) => c.id)
     const rangsMacro = ordreIds.map((id) => rangMacroParId.get(id)!)
+    // Finances publiques : comparées aux seuls critères macro de déficit et de dette, et non au rang global,
+    // que les effets sur la pauvreté et le pouvoir d’achat peuvent orienter en sens inverse (accord du 23/12/2026).
+    const rangsDeficitDette = rangsDecroissants(
+      ordreIds.map((id) => {
+        const { deficit, dette } = macroGlobal.lignes.find((l) => l.id === id)!.sousScores
+        return deficit + dette
+      }),
+    )
 
     // Corrélations recalculées à n=7, dans l’ordre alphabétique des candidats.
     const rhoAttendus = {
       economie: 0.8928571428571429,
       emploi: 0.5357142857142857,
       retraite: 0.6428571428571428,
-      finances_publiques: 0.8035714285714286,
+      finances_publiques: 1,
     } as const
     for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
       const domFond = calculerClassementDomaine(cmp, catId, 'fond')
@@ -366,7 +374,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
             }),
           )
         : ordreIds.map((id) => rangDomParId.get(id)!)
-      const rho = correlationSpearman(rangsMacro, rangsDom)
+      const rho = correlationSpearman(catId === 'finances_publiques' ? rangsDeficitDette : rangsMacro, rangsDom)
       expect(rho).toBeCloseTo(rhoAttendus[catId], 12)
       expect(rho).toBeGreaterThan(0.4)
     }

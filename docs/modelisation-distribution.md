@@ -77,7 +77,7 @@ Le médian nowcast est d’environ **27 682 €**. Il sera rebasé lors de la pu
 
 ## 3. Canaux annuels contre la baseline
 
-Les mesures sont des **niveaux annuels contrefactuels** en Md€ constants 2026. Elles ne sont pas cumulées une seconde fois d’une année sur l’autre.
+Les mesures sont des **niveaux annuels contrefactuels** en Md€ constants 2026. Elles ne sont pas cumulées une seconde fois d’une année sur l’autre. Cela vaut pour les prix : le choc d’une taxe à la consommation est un niveau, et seule sa variation par rapport à l’année précédente s’ajoute à l’inflation et à l’indice énergie (correction du 23/12/2026 : il était auparavant recompté chaque année).
 
 ### 3.1 Facteur commun
 
@@ -139,7 +139,7 @@ Règles principales :
 - impôts sur le travail : salaires pour les baisses ciblées bas/moyens salaires et heures supplémentaires ; prélèvement global pour les autres mesures, limite documentée ;
 - capital : IR/patrimoine ou revenus du patrimoine, avec top 10 % ou top 1 % selon successions, IFF/ISF, CEPIC, dividendes et rachats financiers ;
 - économies immigration : prestations sociales, part monétaire centrale de 50 % faute de ventilation espèces/nature, avec sensibilité possible de 0 à 100 % ;
-- TVA : transmission consommateurs long terme de 13,6 % (Benzarti–Carloni), et non 50 % ; autres taxes de consommation : répercussion comptable de 100 % par défaut, hypothèse à documenter ;
+- taxes à la consommation : répercussion sur les prix selon le produit puis le **sens** du montant (jamais l’étiquette de la mesure), **hypothèses** du comparateur : énergie 90 % à la hausse comme à la baisse ; autres taxes 80 % à la hausse et 40 % à la baisse (80 % ÷ 2). Fourchette à la baisse hors énergie : 13,6 % à 100 %. La part non répercutée est gardée par les entreprises : elle n’entre dans aucun revenu (et la part d’une hausse non répercutée ne pèse sur personne), faute de ventilation sourcée. Les mesures sur le kérosène et les niches fossiles sont traitées comme énergie pour le taux, sans incidence différenciée par décile ;
 - investissement, aides aux entreprises, impôts de production, services publics de fonctionnement et cotisations patronales : **pas de transfert monétaire direct inventé**. Leurs canaux macro restent actifs, mais leur incidence ménage directe n’est pas modélisée faute de ventilation sourcée.
 
 ### Barèmes détaillés affichés
@@ -180,7 +180,13 @@ Depuis le 23/12/2026, le **pouvoir d’achat médian** est noté dans la dimensi
 - **Énergie France 2022** : [Insee, France portrait social 2023](https://www.insee.fr/fr/statistiques/7666911) mesure un choc de dépenses liées à l’inflation plus de deux fois plus grand pour les 10 % modestes que pour les 10 % aisés, avec une absorption partielle par le système socio-fiscal.
 - **Covid 2020** : [Insee Analyses n° 77](https://www.insee.fr/fr/statistiques/6542073) documente le rôle des soutiens et les difficultés de mesure pendant la crise. Il ne fournit pas une élasticité universelle.
 - **SMIC** : Dube, *AEJ: Applied Economics* 11(4), 268–304 (2019), DOI `10.1257/app.20170085` ; Cengiz, Dube, Lindner & Zipperer, *QJE* 134(3), 1405–1454 (2019), DOI `10.1093/qje/qjz014` (138 hausses, étude événementielle et non méta-analyse).
-- **TVA** : Benzarti–Carloni, *AEJ: Economic Policy* 11(1), 38–63 (2019), DOI `10.1257/pol.20170504` : transmission immédiate de 9,7 % et consommateurs long terme de 13,6 % dans la réforme française étudiée.
+- **Répercussion des taxes à la consommation** (niveaux de vérification au 23/12/2026) :
+  - Benzarti–Carloni, *AEJ: Economic Policy* 11(1), 38–63 (2019), DOI `10.1257/pol.20170504` : 13,6 % pour les consommateurs à long terme dans la restauration ; borne basse de la fourchette (non revérifié).
+  - [Benzarti, Carloni, Harju & Kosonen, JPE 128(12), 2020](https://econpapers.repec.org/RePEc:ucp:jpolec:doi:10.1086/710558) : prix deux fois plus sensibles aux hausses qu’aux baisses de TVA (résumé de l’article lu).
+  - [Insee Analyses n° 43, 2019](https://www.insee.fr/fr/statistiques/3713290) : 80 % retenus pour une hausse, sensibilité 50–80 % (lu).
+  - [Benedek et al., FMI WP 15/214](https://www.imf.org/en/publications/wp/issues/2016/12/31/estimating-vat-pass-through-43322/index.md) : presque 0 pour les reclassements de taux, argument contraire (résumé).
+  - Carburants, remises de 2022 : [Drolsbach et al.](https://archiv.ub.uni-marburg.de/ubfind/Record/urn:nbn:de:hebis:04-es2024-0746), complète ou davantage (résumé) ; [Leuphana](https://pubdata.leuphana.de/bitstreams/10618bbb-2749-4c10-a04b-60055d3efde0/download), 87–91 % (résumé, lien avec ce fichier à confirmer).
+  - Non trouvé : estimation française d’une hausse de TICPE, estimation pour l’accise sur l’électricité.
 - **Méthodes** : Lerman–Yitzhaki (1985) pour la décomposition du Gini par source, Foster–Greer–Thorbecke (1984) pour FGT, et la [documentation EUROMOD](https://euromod-web.jrc.ec.europa.eu/resources/model-documentation) comme référence de microsimulation à ne pas confondre avec ce module.
 
 Limites principales : pas de barèmes individuels ni de comportements de travail ; pas de composition fine des ménages ou des migrants ; ratio UC/personne constant entre classes ; mélange des parts de composition 2021 et des moyennes 2024 ; parts INSEE arrondies dont la somme varie de 99,8 à 100,8 % ; revenu commun fondé sur le potentiel plutôt que sur toute la demande ; incidence directe non modélisée pour plusieurs dépenses publiques et cotisations patronales ; plancher des revenus à zéro en cas de choc extrême, qui peut tronquer un flux ; pauvreté relative mobile qui peut baisser alors que la pauvreté absolue augmente. Les résultats doivent donc être lus comme des **ordres de grandeur conditionnels**, pas comme des mesures réalisées.

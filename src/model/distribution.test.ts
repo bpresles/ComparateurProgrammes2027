@@ -288,3 +288,33 @@ describe('Module distributionnel — calibration et invariants', () => {
     expect(retailleau.tauxPauvrete).toBeGreaterThan(base.tauxPauvrete)
   })
 })
+
+describe('Répercussion d’une taxe à la consommation sur les prix', () => {
+  const taxe = (ajout: Partial<MesureProgramme>): MesureProgramme => ({
+    id: 'test-taxe',
+    libelle: 'Taxe de test',
+    categorie: 'recettes_conso_ecolo_fraude',
+    montantAnneePleine: 10,
+    profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    statut: 'hypothese-modelisation',
+    refs: [],
+    ...ajout,
+  })
+
+  it.each([
+    ['énergie en hausse', { taxeEnergie: true }, 0.9, true],
+    ['énergie en baisse', { taxeEnergie: true, montantAnneePleine: -10 }, 0.9, true],
+    ['énergie sans incidence par décile', { taxeEnergie: true, chocPrixEnergie: false }, 0.9, false],
+    ['autre taxe en hausse', {}, 0.8, false],
+    ['autre taxe en baisse', { montantAnneePleine: -10 }, 0.4, false],
+    ['hausse étiquetée baisse de TVA', { sousType: 'tva_baisse' as const }, 0.8, false],
+    ['taux imposé par la mesure', { transmissionPrixConso: 0 }, 0, false],
+    ['hors prix (fraude)', { sousType: 'fraude' as const }, 0, false],
+  ])('%s : taux et incidence %#', (_, ajout, taux, energie) => {
+    expect(regleDistributionMesure(taxe(ajout))).toEqual({
+      fluxRevenu: null,
+      transmissionPrixConso: taux,
+      chocPrixEnergie: energie,
+    })
+  })
+})

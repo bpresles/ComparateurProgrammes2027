@@ -383,6 +383,11 @@ export type SourceId =
   | 'IPP_RETRAITES_2026'
   | 'CAPELLE_BLANCARD_2024'
   | 'BENZARTI_CARLONI_2019'
+  | 'BENZARTI_ASYMETRIE_2020'
+  | 'INSEE_ANALYSES_43_2019'
+  | 'FMI_TVA_2015'
+  | 'DROLSBACH_CARBURANTS_2022'
+  | 'LEUPHANA_CARBURANTS_2022'
   | 'COTTET_2024'
   | 'UNEDIC_DEGRESSIVITE_2025'
   | 'CEPII_CHOJNICKI_RAGOT_2022'
@@ -842,6 +847,8 @@ export interface MesureProgramme {
   transmissionPrixConso?: number
   /** Distingue un choc de prix énergie d'un choc de prix commun pour son incidence distributive. */
   chocPrixEnergie?: boolean
+  /** Taxe portant sur l’énergie : répercussion sur les prix propre à ce produit. */
+  taxeEnergie?: boolean
   note?: string
 }
 

@@ -191,7 +191,7 @@ export type CleIrf =
  * En sous-emploi fin 2026 (output gap ≈ −2 %, kappa ≈ 1,16), une coupe de dépenses publiques (conso_publique_baisse, transferts)
  * atteint un multiplicateur effectif CT de 0,90 à 1,20, cohérent avec Blanchard & Leigh (2013), Ramey (2019), Guajardo et al. (2014) et Mésange (G2017/04).
  * Les profils IR/CSG/TH et taxes sur la consommation (hausses) reflètent une persistance intermédiaire vers Mésange (Tableau A.1, PFL 2026),
- * tandis que `tva_baisse` intègre la transmission asymétrique aux prix (~50 % capté par les marges, Benzarti & Carloni 2019),
+ * tandis que le profil d’activité `tva_baisse` intègre la transmission asymétrique aux prix (~50 % capté par les marges, Benzarti & Carloni 2019),
  * et `fraude_fiscale` / `ttf` sont dissociés des taxes sur la consommation (Capelle-Blancard & Havrylchyk 2016).
  * L'IRF de `investissement_hors_apu` intègre le contenu en importations plus élevé de la FBCF équipements (32,3 % Insee vs 22–24,6 % demande finale).
  */
