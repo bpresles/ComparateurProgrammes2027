@@ -85,6 +85,27 @@ export function tauxExecutionMesure(
   return rhoEco * rhoJuridique
 }
 
+/**
+ * Montant effectif d'une mesure en année pleine dans un scénario : montant crédible issu de l'audit
+ * (Médian et Rupture), sinon montant annoncé pondéré par le taux d'exécution.
+ */
+export function montantEffectifMesure(m: MesureProgramme, scenario: ScenarioExecution): number {
+  if (m.transfertInterneApu) return 0
+  const credible = scenario === '100' ? undefined : m.contestation?.montantCredible
+  if (credible !== undefined) {
+    return credible * TAUX_PALIER_JURIDIQUE[scenario][m.palierJuridique ?? 'A']
+  }
+  return (
+    m.montantAnneePleine *
+    tauxExecutionMesure(m.categorie, m.sousType, scenario, m.montantAnneePleine, m.palierJuridique)
+  )
+}
+
+/** Profil de montée en charge applicable au montant effectif. */
+export function profilMesure(m: MesureProgramme, scenario: ScenarioExecution): readonly number[] {
+  return (scenario === '100' ? undefined : m.contestation?.profilCredible) ?? m.profil
+}
+
 export function tauxExecutionLevierMonetaire(
   ligne: LevierMonetaireLigne,
   scenario: ScenarioExecution,
@@ -157,16 +178,8 @@ function ratioRealisationPlanInvestissement(
 
   for (const m of mesures) {
     if (m.categorie === 'inv_public' && m.montantAnneePleine > 0 && !m.transfertInterneApu) {
-      const rho = tauxExecutionMesure(
-        m.categorie,
-        m.sousType,
-        scenario,
-        m.montantAnneePleine,
-        m.palierJuridique,
-        m.transfertInterneApu,
-      )
       totalAnnonce += m.montantAnneePleine
-      totalRealise += m.montantAnneePleine * rho
+      totalRealise += montantEffectifMesure(m, scenario)
     }
   }
 
@@ -366,16 +379,8 @@ function agregerMesuresAnnee(
     // Transfert interne APU (ex. CADES -> Sécurité sociale) : strictement 0 Md€ consolidé dans tous les scénarios.
     if (m.transfertInterneApu) continue
 
-    const coefProfil = m.profil[indexAnneeReforme] ?? 1
-    const rho = tauxExecutionMesure(
-      m.categorie,
-      m.sousType,
-      scenario,
-      m.montantAnneePleine,
-      m.palierJuridique,
-      m.transfertInterneApu,
-    )
-    const montantEff = m.montantAnneePleine * coefProfil * rho
+    const coefProfil = profilMesure(m, scenario)[indexAnneeReforme] ?? 1
+    const montantEff = montantEffectifMesure(m, scenario) * coefProfil
 
     const regleDistribution = regleDistributionMesure(m)
     if (regleDistribution.fluxRevenu && Math.abs(montantEff) > 1e-12) {

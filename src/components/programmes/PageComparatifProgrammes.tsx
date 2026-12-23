@@ -40,7 +40,7 @@ import type {
   NiveauPreuveFond,
   NiveauPrecision,
 } from '../../model/programmesTypes'
-import type { CandidatId } from '../../model/types'
+import type { CandidatId, MesureProgramme } from '../../model/types'
 import {
   urlCategorieProgramme,
   urlClassement,
@@ -49,6 +49,7 @@ import {
 } from '../../seo/routes'
 import { MAX_CANDIDATS_COMPARES } from '../../state/useComparateurState'
 import { LienInterne } from '../ui/LienInterne'
+import { MontantsContestes } from '../ui/MontantConteste'
 import { CarteNoteCategorie } from './CarteNoteCategorie'
 
 interface Props {
@@ -129,7 +130,13 @@ const CANDIDATS_PAR_ID = indexerParId(
   CANDIDATS.map((c) => c.id),
 )
 
-function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
+function CelluleMesure({
+  mesure,
+  mesuresModele,
+}: {
+  mesure: MesureThematique
+  mesuresModele: readonly MesureProgramme[]
+}) {
   const estVide = mesure.niveauPrecision === 'non-precise'
   const statut = STATUT_BADGES[mesure.niveauPrecision]
 
@@ -163,6 +170,7 @@ function CelluleMesure({ mesure }: { mesure: MesureThematique }) {
           {mesure.titre}
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-ink-soft">{mesure.resume}</p>
+        <MontantsContestes mesures={mesuresModele} ids={mesure.mesuresModele} />
 
         {mesure.impactsFond && mesure.impactsFond.length > 0 && (
           <div className="mt-2 space-y-1.5 border-t border-line/60 pt-2">
@@ -715,7 +723,7 @@ export function PageComparatifProgrammes({
                           />
                           <span className="text-xs font-bold text-ink">{cand.nom}</span>
                         </div>
-                        <CelluleMesure mesure={mesure} />
+                        <CelluleMesure mesure={mesure} mesuresModele={cand.mesures} />
                       </div>
                     )
                   })}
@@ -738,7 +746,7 @@ export function PageComparatifProgrammes({
               <strong className="text-ink">
                 Dissociation étanche entre Impact sur le fond (/100) et Qualité formelle (/100) :
               </strong>{' '}
-              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle</strong> (F1 : précision sur 40 pts, F2 : chiffrage sur 30 pts, F3 : faisabilité sur 30 pts).
+              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur 4 dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 (en Économie, le pouvoir d’achat simulé compte aussi pour la moitié de la dimension « Pouvoir d’achat ») ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle</strong> (F1 : précision sur 40 pts, F2 : chiffrage sur 30 pts, F3 : faisabilité sur 30 pts).
             </p>
             <p>
               <strong className="text-ink">Neutralité, précédents et controverses :</strong>{' '}

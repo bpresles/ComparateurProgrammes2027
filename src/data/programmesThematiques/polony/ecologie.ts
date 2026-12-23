@@ -13,14 +13,13 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   ),
   {
     axeId: 'ecol-2',
-    titre: 'Accélérer les EPR et relancer le cycle du combustible',
-    resume:
-      'La vidéo demande d’accélérer les nouveaux réacteurs et de rouvrir la réflexion sur Astrid et la fermeture du cycle. Le calendrier, le nombre de réacteurs et le financement supplémentaire ne sont pas précisés dans les sources disponibles.',
+    titre: 'Relancer le nucléaire et la recherche sur la 4e génération',
+    resume: 'Le programme nucléaire serait relancé, avec des recherches sur les réacteurs de quatrième génération, ASTRID, le thorium et la fusion, et l’accélération des EPR. Nombre de réacteurs, calendrier et financement non précisés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'RTE_2050', 'COUR_COMPTES_EPR2_2025'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'RTE_2050', 'COUR_COMPTES_EPR2_2025'],
     impactsFond: [
       {
         dimensionId: 'ecol-d2',
@@ -65,23 +64,6 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_CARBURANTS', 'POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'CE_MECANISME_IBERIQUE'],
-    impactsFond: [
-      {
-        dimensionId: 'ecol-d2',
-        amplitude: 0.5,
-        horizon: 'court-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Des contrats longs peuvent sécuriser l’approvisionnement, tandis qu’une fiscalité flottante peut amortir les chocs sans garantir la trajectoire de décarbonation ni la compatibilité du mécanisme européen.',
-        theses: {
-          theseFavorable:
-            'Lisser temporairement le prix des carburants protège les ménages et les activités très exposés aux chocs importés.',
-          risqueOuCritique:
-            'Un prix trop bas ou une sortie unilatérale du mécanisme européen peut retarder les investissements de sobriété et créer un conflit juridique.',
-        },
-        refs: ['CE_MECANISME_IBERIQUE', 'RTE_2050'],
-      },
-    ],
   },
   {
     axeId: 'ecol-5',
@@ -130,14 +112,13 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   {
     axeId: 'ecol-7',
     titre: 'Fret ferroviaire de 9 % à 25 % et service minimal par bassin',
-    resume:
-      'Le plan ferroviaire vise une part modale du fret de 25 %, contre 9 % actuellement, avec un service minimal par bassin et au moins 2 Md€ mobilisés. La périodicité de cette enveloppe et le calendrier détaillé des infrastructures ne sont pas publiés.',
+    resume: 'La part du fret ferroviaire passerait de 9 % à 25 %, avec au moins 2 Md€ d’infrastructures sans périodicité et un service minimal par bassin. Le discours ajoute une programmation de long terme, des trains de nuit et un réexamen des concessions autoroutières.',
     badgeChiffre: 'Fret rail : 9 % → 25 %',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_TRAIN', 'POLONY_VIDEO_REVENU', 'ADEME_TRANSITION', 'PISANI_FERRY_MAHFOUZ_2023'],
+    refs: ['POLONY_DISCOURS', 'POLONY_TRAIN', 'POLONY_VIDEO_REVENU', 'ADEME_TRANSITION', 'PISANI_FERRY_MAHFOUZ_2023'],
     impactsFond: [
       {
         dimensionId: 'ecol-d1',
@@ -152,33 +133,13 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   },
   {
     axeId: 'ecol-8',
-    titre: 'Fiscalité carbone sans trajectoire de hausse annoncée',
-    resume:
-      'La TICPE flottante et la revue des niches fiscales priment sur une trajectoire carbone pluriannuelle, qui n’est pas publiée. Le dispositif est présenté comme temporaire et articulé au rail et à l’électrification, sans taux de taxe carbone cible.',
-    niveauPrecision: 'orientation',
+    titre: 'Taxe carbone aux frontières, sans trajectoire intérieure',
+    resume: 'Une taxe carbone frapperait les importations extra-européennes des filières vitales, produits finis compris. À l’intérieur, les carburants relèveraient d’une TICPE flottante et aucune trajectoire de prix du carbone n’est publiée.',
+    niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
-    vecteurJuridique: 'loi-ordinaire-decret',
+    vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'directe',
-    refs: ['POLONY_CARBURANTS', 'POLONY_MESURES', 'TAXE_CARBONE_SUEDE_GJ'],
-    impactsFond: [
-      {
-        dimensionId: 'ecol-d4',
-        amplitude: -0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'L’absence de signal-prix croissant peut limiter les émissions évitées, même si le caractère temporaire et les alternatives de transport atténuent le coût social d’une hausse brutale.',
-        attenuePar:
-          'La TICPE est présentée comme flottante et temporaire, avec des investissements dans le rail, l’électrification et les filières productives.',
-        theses: {
-          theseFavorable:
-            'Éviter une hausse brutale de la fiscalité protège le pouvoir d’achat et l’acceptabilité des investissements de transition.',
-          risqueOuCritique:
-            'Sans trajectoire croissante et crédible, le prix du carbone reste insuffisamment incitatif et peut verrouiller des usages fossiles.',
-        },
-        refs: ['TAXE_CARBONE_SUEDE_GJ', 'HCC_SNBC3'],
-      },
-    ],
+    refs: ['POLONY_DISCOURS', 'POLONY_CARBURANTS', 'POLONY_MESURES', 'TAXE_CARBONE_SUEDE_GJ'],
   },
   {
     axeId: 'ecol-9',
@@ -223,7 +184,7 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
     impactsFond: [
       {
         dimensionId: 'ecol-d3',
-        amplitude: 1,
+        amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
         justification:
@@ -264,25 +225,6 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'POLONY_PAYSANS', 'POLONY_OUTRE_MER', 'HCC_SNBC3'],
-    impactsFond: [
-      {
-        dimensionId: 'ecol-d1',
-        amplitude: -0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'La défense de la production nationale peut ralentir la transformation agroécologique si elle privilégie le statu quo, tandis que la réciprocité des normes et la protection de l’eau en limitent les effets.',
-        attenuePar:
-          'Les normes françaises, la préservation des nappes et la restauration collective sont maintenues comme exigences du projet.',
-        theses: {
-          theseFavorable:
-            'Des normes équivalentes à l’importation peuvent éviter les fuites de carbone et soutenir des filières agricoles plus vertueuses.',
-          risqueOuCritique:
-            'Le protectionnisme et le maintien de modes de production existants peuvent retarder la baisse des intrants et des émissions agricoles.',
-        },
-        refs: ['HCC_SNBC3', 'ADEME_TRANSITION'],
-      },
-    ],
   },
   {
     axeId: 'ecol-13',
@@ -294,17 +236,6 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'RTE_2050', 'ADEME_TRANSITION'],
-    impactsFond: [
-      {
-        dimensionId: 'ecol-d1',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Une électricité décarbonée et des procédés électrifiés peuvent réduire fortement les émissions industrielles, sous réserve de capacités suffisantes et d’un calendrier industriel crédible.',
-        refs: ['RTE_2050', 'ADEME_TRANSITION', 'JUHASZ_LANE_RODRIK_2024'],
-      },
-    ],
   },
   {
     axeId: 'ecol-14',
@@ -319,7 +250,7 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
     impactsFond: [
       {
         dimensionId: 'ecol-d3',
-        amplitude: 1,
+        amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
         justification:
@@ -330,25 +261,14 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   },
   {
     axeId: 'ecol-15',
-    titre: 'Réparation, continuité d’usage et conservation numérique',
+    titre: 'Réparation et continuité d’usage',
     resume:
-      'Le programme Alexandrie et les propositions sur l’eau défendent la réparation, la continuité d’usage et la conservation des données et des contenus. L’ambition de recyclage évoquée en vidéo n’est pas transformée en cible chiffrée nationale.',
+      'Le programme Alexandrie et les propositions sur l’eau défendent la réparation et la continuité d’usage. L’ambition de recyclage évoquée en vidéo n’est pas transformée en cible chiffrée nationale.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
     refs: ['POLONY_ALEXANDRIE', 'POLONY_VIDEO_REVENU', 'POLONY_EAU', 'ADEME_TRANSITION'],
-    impactsFond: [
-      {
-        dimensionId: 'ecol-d3',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Allonger la durée d’usage et préserver les ressources limite les extractions de ressources et les déchets, mais les dispositifs opérationnels de réemploi restent peu chiffrés.',
-        refs: ['ADEME_TRANSITION', 'POLONY_ALEXANDRIE'],
-      },
-    ],
   },
 ]
 

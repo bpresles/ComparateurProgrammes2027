@@ -7,8 +7,14 @@ import { calculerClassement } from './classement'
 import { calculerClassementDomaine } from './classementDomaines'
 import { calculerComparaison } from './comparateur'
 import { evaluerFondSurMesures } from './evaluationFond'
+import { coefficientRealisationFond } from './evaluationMesures'
 import { calculerEvaluationFormelleMesures } from './evaluationProgrammes'
 import type { MesureThematique } from './programmesTypes'
+
+/** Rangs sportifs (ex æquo au même rang) pour des scores classés du plus haut au plus bas. */
+function rangsDecroissants(scores: readonly number[]): number[] {
+  return scores.map((s) => 1 + scores.filter((autre) => autre > s + 1e-9).length)
+}
 
 function correlationSpearman(rangsA: readonly number[], rangsB: readonly number[]): number {
   const n = rangsA.length
@@ -235,6 +241,9 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
             const imp100 = d100.impactsAppliques[j]
             if (impMed.amplitude > 0) {
               expect(imp100.coeffRealisation).toBeGreaterThanOrEqual(impMed.coeffRealisation - 1e-9)
+            } else if (impMed.amplitude < 0 && impMed.risqueJuridiqueUe) {
+              expect(imp100.coeffRealisation).toBeCloseTo(0.45, 10)
+              expect(impMed.coeffRealisation).toBe(1)
             } else {
               expect(imp100.coeffRealisation).toBe(1)
               expect(impMed.coeffRealisation).toBe(1)
@@ -242,6 +251,28 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
           }
         }
       }
+    }
+  })
+
+  it('3 bis. Conflit avec le droit de l’Union : tort réduit seulement si les verrous européens sont levés', () => {
+    const mesure: MesureThematique = {
+      axeId: 'eco-7',
+      titre: 'Mesure synthétique',
+      resume: 'Mesure exposée à un contentieux européen.',
+      niveauPrecision: 'mesure-concrete',
+      niveauChiffrage: 'non-chiffre',
+      vecteurJuridique: 'accord-ue-ou-traite',
+      capaciteExecution: 'directe',
+      refs: ['COUR_COMPTES'],
+    }
+    const coeff = (scenario: 'median' | 'rupture' | '100', marque?: true) =>
+      coefficientRealisationFond(mesure, -1, scenario, marque)
+
+    expect(coeff('median', true)).toBe(1)
+    expect(coeff('rupture', true)).toBeCloseTo(0.15, 10)
+    expect(coeff('100', true)).toBeCloseTo(0.45, 10)
+    for (const scenario of ['median', 'rupture', '100'] as const) {
+      expect(coeff(scenario)).toBe(1)
     }
   })
 
@@ -307,27 +338,36 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
 
     // Corrélations recalculées à n=7, dans l’ordre alphabétique des candidats.
     const rhoAttendus = {
-      economie: 0.6428571428571428,
-      emploi: 0.75,
-      retraite: 0.8214285714285714,
-      finances_publiques: 0.8928571428571429,
+      economie: 0.8928571428571429,
+      emploi: 0.6785714285714286,
+      retraite: 0.6428571428571428,
+      finances_publiques: 0.7857142857142857,
     } as const
     for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
       const domFond = calculerClassementDomaine(cmp, catId, 'fond')
+      // Économie : seule la dimension simulée D1 est comparable au classement macro ; la note entière
+      // évalue aussi la compétitivité, le logement et le capital, que ce classement ne mesure pas.
+      // Finances publiques : de même, seules les dimensions simulées (déficit D1 et dette D2) sont comparées.
       const rangDomParId = new Map(domFond.lignes.map((l) => [l.id, l.rang]))
-      const rangsDom = ordreIds.map((id) => rangDomParId.get(id)!)
+      const dimsSimulees: readonly string[] | undefined =
+        catId === 'economie' ? ['eco-d1'] : catId === 'finances_publiques' ? ['fin-d1', 'fin-d2'] : undefined
+      const rangsDom = dimsSimulees
+        ? rangsDecroissants(
+            ordreIds.map((id) => {
+              const ligne = domFond.lignes.find((l) => l.id === id)!
+              return ligne.evaluation.evaluationFond.dimensions
+                .filter((d) => dimsSimulees.includes(d.dimensionId))
+                .reduce((somme, d) => somme + d.score, 0)
+            }),
+          )
+        : ordreIds.map((id) => rangDomParId.get(id)!)
       const rho = correlationSpearman(rangsMacro, rangsDom)
       expect(rho).toBeCloseTo(rhoAttendus[catId], 12)
       expect(rho).toBeGreaterThan(0.4)
     }
 
-    // Les deux derniers du classement macro restent en bas du classement Économie (fond), avec les rangs recalés à sept.
-    const ecoFond = calculerClassementDomaine(cmp, 'economie', 'fond')
-    const rangLisnardEco = ecoFond.lignes.find((l) => l.id === 'lisnard')!.rang
-    const rangLePenEco = ecoFond.lignes.find((l) => l.id === 'lepen')!.rang
+    // Bas du classement macro. Les rangs en fond Économie (note entière) ne sont plus figés ici.
     expect(rangMacroParId.get('lisnard')).toBe(7)
     expect(rangMacroParId.get('lepen')).toBe(6)
-    expect(rangLisnardEco).toBe(6)
-    expect(rangLePenEco).toBe(7)
   })
 })

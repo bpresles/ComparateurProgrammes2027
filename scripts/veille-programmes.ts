@@ -498,11 +498,62 @@ export function genererRapportMarkdown(resultat: ResultatVeille): string {
   return lignes.join('\n')
 }
 
+export type Recuperation =
+  | { ok: true; snapshot: SnapshotSource }
+  | { ok: false; codeHttp?: number; raison: string }
+
+export const PAUSE_MEME_HOTE_MS = 60_000
+
+function cleHote(url: string): string {
+  return new URL(url).hostname.replace(/^www\./, '')
+}
+
+/**
+ * Récupère les sources d’un même hôte l’une après l’autre, avec une pause entre deux requêtes ;
+ * les hôtes différents restent traités en parallèle. Dès un 403 ou un 429, plus aucune requête
+ * n’est envoyée à l’hôte concerné. Les résultats suivent l’ordre des sources.
+ */
+export async function recupererParHote(
+  sources: readonly SourceVeille[],
+  recuperer: (source: SourceVeille) => Promise<Recuperation>,
+  attendre: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
+  pauseMs = PAUSE_MEME_HOTE_MS,
+): Promise<Recuperation[]> {
+  const parHote = new Map<string, number[]>()
+  sources.forEach((source, index) => {
+    const hote = cleHote(source.url)
+    const indices = parHote.get(hote)
+    if (indices) indices.push(index)
+    else parHote.set(hote, [index])
+  })
+
+  const resultats: Recuperation[] = new Array(sources.length)
+  await Promise.all(
+    Array.from(parHote, async ([hote, indices]) => {
+      let blocage: number | undefined
+      for (const [rang, index] of indices.entries()) {
+        if (blocage !== undefined) {
+          resultats[index] = {
+            ok: false,
+            raison: `Non interrogée : HTTP ${blocage} reçu sur ${hote}`,
+          }
+          continue
+        }
+        if (rang > 0) await attendre(pauseMs)
+        const res = await recuperer(sources[index])
+        resultats[index] = res
+        if (!res.ok && (res.codeHttp === 403 || res.codeHttp === 429)) blocage = res.codeHttp
+      }
+    }),
+  )
+  return resultats
+}
+
 async function recupererSource(
   source: SourceVeille,
   dateIso: string,
   timeoutMs: number,
-): Promise<{ ok: true; snapshot: SnapshotSource } | { ok: false; codeHttp?: number; raison: string }> {
+): Promise<Recuperation> {
   const controleur = new AbortController()
   const minuteur = setTimeout(() => controleur.abort(), timeoutMs)
 
@@ -694,20 +745,21 @@ async function executerVeille(): Promise<void> {
     ? manifeste.sources.filter((s) => s.candidatId === opts.candidatFiltre)
     : manifeste.sources
 
-  const resultats: ResultatSourceVeille[] = await Promise.all(
-    sourcesCibles.map(async (source) => {
-      const res = await recupererSource(source, dateIso, opts.timeoutMs)
-      if (!res.ok) {
-        return {
-          source,
-          statut: 'inaccessible' as const,
-          codeHttp: res.codeHttp,
-          raisonInaccessible: res.raison,
-        }
-      }
-      return comparerAvecSnapshot(source, fichierSnapshots.snapshots[source.id], res.snapshot)
-    }),
+  const recuperations = await recupererParHote(sourcesCibles, (source) =>
+    recupererSource(source, dateIso, opts.timeoutMs),
   )
+  const resultats: ResultatSourceVeille[] = sourcesCibles.map((source, index) => {
+    const res = recuperations[index]
+    if (!res.ok) {
+      return {
+        source,
+        statut: 'inaccessible' as const,
+        codeHttp: res.codeHttp,
+        raisonInaccessible: res.raison,
+      }
+    }
+    return comparerAvecSnapshot(source, fichierSnapshots.snapshots[source.id], res.snapshot)
+  })
 
   const modifies = resultats.filter((r) => r.statut === 'modifie')
   const nouveaux = resultats.filter((r) => r.statut === 'nouveau')

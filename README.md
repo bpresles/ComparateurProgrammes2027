@@ -5,7 +5,7 @@ Application web pédagogique et indépendante permettant de comparer l’impact 
 ## Fonctionnalités principales
 
 - **Neuf indicateurs (2026–2035)** : croissance du PIB réel (`%/an`), taux de chômage BIT (`%`), recettes publiques (`% PIB`), dépenses publiques (`% PIB`), déficit public (`% PIB`, convention positive avec repère européen à `3 %` et identité exacte `Déficit = Dépenses − Recettes`), dette publique (`% PIB`), indice de Gini du niveau de vie (`0–1`), pauvreté monétaire relative sous `60 %` du médian mobile (`%`) et pouvoir d’achat du niveau de vie médian réel par UC (`base 100 en 2026`). Les trois derniers sont produits par un module distributionnel simplifié documenté dans [`docs/modelisation-distribution.md`](docs/modelisation-distribution.md), et non par une microsimulation EUROMOD.
-- **Sept candidats (ordre alphabétique strict)** : Raphaël Glucksmann, Marine Le Pen, David Lisnard, Jean-Luc Mélenchon, Édouard Philippe, Natacha Polony, Bruno Retailleau — plus la trajectoire de référence « Sans réforme ». La simulation de Natacha Polony est explicitement partielle : son programme intégralement chiffré est annoncé pour janvier 2027.
+- **Sept candidats (ordre alphabétique strict)** : Raphaël Glucksmann, Marine Le Pen, David Lisnard, Jean-Luc Mélenchon, Édouard Philippe, Natacha Polony, Bruno Retailleau — plus la trajectoire de référence « Sans réforme ». Les programmes ont été vérifiés au 23/12/2026. La simulation de Natacha Polony est explicitement partielle : son programme intégralement chiffré est annoncé pour janvier 2027, comme le programme complet de Raphaël Glucksmann.
 - **Bascule en 1 clic entre trois scénarios symétriques** (grille juridique à 4 paliers A/B/C/D) :
   - **Scénario médian** *(par défaut)* : à traités européens constants, réalisme économique et comptabilité consolidée (Maastricht) — Palier A pondéré empiriquement, Palier B à 15–20 %, Palier C à 35 %, Palier D strictement à 0 %, transferts internes APU neutres (0 Md€).
   - **Rupture / Révision des traités** : leviers européens et monétaires (Paliers B/C/D) débloqués dans leurs plafonds techniques réels (amortissement naturel du stock BCE), tout en maintenant le réalisme économique sur le Palier A et la comptabilité consolidée.
@@ -15,7 +15,15 @@ Application web pédagogique et indépendante permettant de comparer l’impact 
 
 ### Classement et Impact sur le fond
 
-Le score **Global** du Classement macro combine à parts égales les 7 critères (croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat). Des vues dédiées permettent de classer chaque indicateur séparément. Dans **Économie → Impact sur le fond → D1**, la structure 45 % croissance / 30 % PIB potentiel / 25 % score global est conservée et chaque critère possède une ligne de contribution détaillée. Les échelles Gini (0,45 → 0,20), pauvreté (25 % → 5 %) et pouvoir d’achat (indice 90 → 110) sont des conventions de notation affichées, pas des optima estimés.
+Le score **Global** du Classement macro combine à parts égales les 7 critères (croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat). Des vues dédiées permettent de classer chaque indicateur séparément. Dans **Économie → Impact sur le fond → D1** (35 points), la structure 45 % croissance / 30 % PIB potentiel / 25 % autres critères est conservée ; ces 25 % se répartissent à parts égales entre six critères (sans le pouvoir d’achat), chacun avec sa ligne de contribution. La dimension **D3 « Pouvoir d’achat & résilience prix/logement »** (20 points) réserve 10 points au pouvoir d’achat médian simulé et 10 points aux mesures. Ce changement du 23/12/2026 supprime un double compte et aligne la note sur son intitulé ; il s’applique à l’identique aux sept candidats, sans modifier le comparateur macro ni le classement à 7 critères. Les échelles Gini (0,45 → 0,20), pauvreté (25 % → 5 %) et pouvoir d’achat (indice 90 → 110) sont des conventions de notation affichées, pas des optima estimés.
+
+### Règles communes de codage
+
+Seuls les montants à périmètre délimité sont simulés ; un solde global ou un effet indirect est écarté. Une position introuvable dans une source précise et datée (au besoin par sa date de consultation) est classée « Non précisée » pour tous. Le statu quo ne crée pas d’impact, une simple orientation est limitée à ±0,5 et tout impact sur le fond exige une source externe au programme. Une même mesure reçoit les mêmes effets chez tous les candidats, et un montant non publié par un candidat n’est jamais présenté comme le sien. Détail et limites documentaires : page « Méthode et sources ».
+
+### Audit de crédibilité des chiffrages
+
+Montants vérifiés le 23/12/2026, avec la même règle pour les sept candidats : dans la fourchette plausible, inchangé (signalé s’il est contesté) ; hors fourchette, estimation centrale (confiance haute ou moyenne) ou borne la plus proche (confiance basse). L’annonce reste affichée et sert au « Programme à 100 % » ; le montant crédible s’applique en Médian et en Révision des traités. Une part des fourchettes relève du jugement ; les recettes d’énergie de M. Le Pen sont contestées sans être corrigées. En scénario médian, les rangs 5 (B. Retailleau, 43,0 sur 100) et 6 (M. Le Pen, 42,0) ne sont séparés que d’un point. Tableau complet, sources et contre-expertise : [`docs/audit-chiffrages.md`](docs/audit-chiffrages.md).
 
 ### Avertissement distributionnel
 
@@ -39,7 +47,8 @@ bun run veille:update # Mettre à jour veille/snapshots.json après intégration
 
 Le workflow GitHub Actions `.github/workflows/veille-programmes.yml` s’exécute automatiquement deux fois par semaine (lundi et jeudi à 07h00 UTC, et à la demande via *Run workflow*) :
 
-- `veille/sources.json` recense les sitemaps, pages programmes et PDFs officiels des 7 candidats.
+- `veille/sources.json` recense les sitemaps, pages programmes et PDFs des 7 candidats (officiels, ou signalés « non officiel » dans leur libellé).
+- Les sources d’un même site sont consultées l’une après l’autre, avec 60 secondes de pause (environ 20 minutes par passage) ; après une réponse 403 ou 429, les suivantes de ce site ne sont pas interrogées.
 - `scripts/veille-programmes.ts` compare chaque source à l’empreinte versionnée dans `veille/snapshots.json` (en filtrant le bruit dynamique HTML).
 - Dès qu’un vrai changement est détecté (nouvelle page, PDF modifié, texte mis à jour ou source devenue inaccessible), le workflow ouvre (ou met à jour sans doublon) une **GitHub Issue** labellisée `veille-programmes` contenant les diffs détaillés et la checklist d’intégration.
 - Une fois les mesures vérifiées et intégrées dans `src/data/`, exécutez `bun run veille:update` pour rafraîchir `veille/snapshots.json`.

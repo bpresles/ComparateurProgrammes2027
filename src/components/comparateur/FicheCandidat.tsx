@@ -7,6 +7,7 @@ import { fmtMd } from '../../lib/format'
 import type { CandidatId, ProgrammeCandidat } from '../../model/types'
 import { urlCandidat } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
+import { MontantConteste } from '../ui/MontantConteste'
 
 export function SectionComprendreProgrammes({
   onOuvrirFiche,
@@ -109,6 +110,7 @@ export function DetailsChiffrageCandidat({
                       Palier {m.palierJuridique}
                     </span>
                   )}
+                  <MontantConteste mesure={m} />
                 </span>
                 <span className="nombre shrink-0 font-semibold text-ink">
                   {fmtMd(m.montantAnneePleine, { signe: true })}
@@ -133,6 +135,7 @@ export function DetailsChiffrageCandidat({
                       Palier {m.palierJuridique}
                     </span>
                   )}
+                  <MontantConteste mesure={m} />
                 </span>
                 <span className="nombre shrink-0 font-semibold text-ink">
                   {fmtMd(m.montantAnneePleine, { signe: true })}

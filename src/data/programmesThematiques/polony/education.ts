@@ -2,44 +2,41 @@ import type {
   EvaluationReferentielCandidat,
   MesureThematique,
 } from '../../../model/programmesTypes'
-import { critere, nonPublie } from './shared'
+import { critere } from './shared'
 
 /** Natacha Polony — Éducation, 15 axes ; les preuves sur la lecture ne sont pas étendues à toutes les méthodes. */
 export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-1',
-    titre: 'Rémunération des professeurs augmentée d’au moins 20 %',
-    resume:
-      'Le projet annonce au moins 20 % de hausse de la rémunération des professeurs, avec une attention aux débuts de carrière et aux territoires en difficulté. Le calendrier précis et le financement net ne sont pas publiés ; le moteur retient une estimation externe de coût employeur.',
-    badgeChiffre: '+20 % minimum',
+    titre: 'Salaires des professeurs : +20 à 30 % sur le quinquennat',
+    resume: 'Le discours du 12/12/2026 annonce une revalorisation de 20 à 30 % pendant le quinquennat ; le livre École du 21/12 retient au moins 20 %, surtout en milieu de carrière, avec l’objectif à terme de rejoindre la moyenne OCDE. Coût et financement non publiés.',
+    badgeChiffre: '+20 à 30 % sur le quinquennat',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'DOLTON_MARCENARO_2011'],
+    refs: ['POLONY_DISCOURS', 'POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_ECOLIERS', 'DOLTON_MARCENARO_2011'],
     impactsFond: [
       {
         dimensionId: 'edu-d2',
-        amplitude: 1,
+        amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Une revalorisation importante peut améliorer l’attractivité et la rétention des enseignants, sous réserve de recrutements et d’affectations dans les territoires où les besoins sont les plus forts.',
+        justification: 'Une revalorisation salariale améliore la position relative des enseignants, facteur d’attractivité ; aucune source du registre ne fixe de seuil permettant de graduer.',
         refs: ['DOLTON_MARCENARO_2011', 'DEPP_RERS', 'POLONY_MESURES'],
       },
     ],
   },
   {
     axeId: 'edu-2',
-    titre: 'Écoles normales 2.0 et 100 heures de formation par an',
-    resume:
-      'Des écoles normales 2.0 doivent renforcer la formation initiale et continue, avec 100 heures de formation annuelle pour les professeurs et une place accrue donnée aux pairs experts. Les modalités de certification et le coût ne sont pas détaillés.',
+    titre: 'Écoles normales dès le bac et 100 heures de formation par an',
+    resume: 'Des Écoles normales accueilleraient les futurs professeurs dès le baccalauréat, avec études rémunérées, et une formation continue de 100 heures par an intégrée au service et rémunérée. Certification pour la lecture en CP et labels de manuels ; volumes et coût non publiés.',
     badgeChiffre: '100 h de formation/an',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'HATTIE_2009'],
+    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'HATTIE_2009'],
     impactsFond: [
       {
         dimensionId: 'edu-d2',
@@ -54,14 +51,13 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   },
   {
     axeId: 'edu-3',
-    titre: 'Lecture syllabique systématique et certifications des savoirs',
-    resume:
-      'Le projet met en avant l’enseignement explicite, la méthode syllabique et des certifications de français et de mathématiques. L’effet fort documenté concerne spécifiquement le phonics systématique en lecture ; il ne valide pas automatiquement toutes les autres modalités d’enseignement explicite.',
+    titre: 'Fondamentaux : méthodes probantes et lecture syllabique',
+    resume: 'Les programmes seraient recentrés sur lire, écrire, compter, raisonner et parler une langue vivante, avec diffusion des méthodes probantes et lecture syllabique. L’effet documenté concerne le phonics systématique en lecture, pas toutes les modalités d’enseignement.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_ECOLIERS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018'],
+    refs: ['POLONY_ECOLE', 'POLONY_ECOLIERS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018'],
     impactsFond: [
       {
         dimensionId: 'edu-d1',
@@ -76,14 +72,13 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   },
   {
     axeId: 'edu-4',
-    titre: 'Groupes de compétence et tutorat, sans plafond de classe',
-    resume:
-      'Des groupes de besoin et du tutorat doivent permettre de traiter les difficultés sans annoncer de plafond général du nombre d’élèves par classe. L’organisation, les moyens et les critères de constitution des groupes ne sont pas détaillés.',
+    titre: 'Priorité au primaire, effectifs réduits et groupes de compétences',
+    resume: 'Le livre École veut inverser les financements au profit du primaire, d’abord la maternelle, pour réduire le nombre d’élèves par classe, avec groupes de compétences jusqu’à la fin du lycée et tutorat. Un moratoire suspendrait les fermetures d’écoles rurales, avec une carte scolaire pensée sur trois ans. Aucun seuil ni montant.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'PROJECT_STAR'],
+    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'PROJECT_STAR'],
     impactsFond: [
       {
         dimensionId: 'edu-d1',
@@ -91,7 +86,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
         horizon: 'court-terme',
         niveauPreuve: 'debat-academique',
         justification:
-          'Le tutorat ciblé peut produire des gains importants, tandis que les effets des groupes de compétence et de la taille des classes varient selon la mise en œuvre et les moyens.',
+          'Des effectifs réduits au primaire et un soutien ciblé peuvent aider les élèves fragiles, mais les effets varient selon l’ampleur de la réduction, non chiffrée, et l’organisation des groupes.',
         theses: {
           theseFavorable:
             'Un tutorat intensif et des groupes temporaires ciblés peuvent corriger rapidement les lacunes sans attendre une réduction générale des effectifs.',
@@ -104,69 +99,63 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   },
   {
     axeId: 'edu-5',
-    titre: 'Encadrement pédagogique et professeurs pairs-experts',
+    titre: 'Autonomie des établissements, statut des directeurs et évaluation',
     resume:
-      'La vidéo valorise l’encadrement pédagogique, l’expertise des pairs et la transmission des gestes professionnels. Aucune autonomie budgétaire ou de recrutement des établissements n’est déduite de ces orientations.',
-    niveauPrecision: 'orientation',
-    niveauChiffrage: 'sans-objet',
-    vecteurJuridique: 'loi-ordinaire-decret',
-    capaciteExecution: 'directe',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_MESURES', 'HATTIE_2009'],
-  },
-  {
-    axeId: 'edu-6',
-    titre: 'Moratoire sur les fermetures d’écoles rurales',
-    resume:
-      'Les fermetures d’écoles rurales doivent être suspendues et les écoles maintenues comme services de proximité. Le sort des écoles privées sous contrat et les critères de réouverture ne sont pas documentés.',
+      'Les établissements recevraient des marges d’heures et d’organisation pédagogique, les directeurs d’école un statut comparable à celui des chefs d’établissement, et un organisme indépendant publierait des évaluations. Moyens non chiffrés ; aucune autonomie de recrutement.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
-    capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_ECOLIERS', 'POLONY_VIDEO_REVENU', 'STEENBERGEN_HU_2016'],
+    capaciteExecution: 'directe',
+    refs: ['POLONY_ECOLE'],
     impactsFond: [
       {
-        dimensionId: 'edu-d3',
+        dimensionId: 'edu-d4',
         amplitude: 0.5,
         horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
+        niveauPreuve: 'debat-academique',
         justification:
-          'Le maintien d’une école de proximité peut réduire les inégalités territoriales et les temps de trajet, sous réserve de démographie et de qualité pédagogique.',
-        refs: ['STEENBERGEN_HU_2016', 'POLONY_ECOLIERS'],
+          'Un pilotage par objectifs avec marges locales et évaluation peut adapter l’organisation aux besoins, mais son effet sur les résultats et la mixité dépend de l’accompagnement.',
+        theses: {
+          theseFavorable:
+            'Des marges d’organisation et des résultats évalués responsabilisent les équipes et facilitent des réponses locales.',
+          risqueOuCritique:
+            'Sans moyens ni accompagnement, l’autonomie et la publication des évaluations peuvent accroître les écarts entre établissements.',
+        },
+        refs: ['OCDE_PISA_2025', 'POLONY_ECOLE'],
       },
     ],
   },
   {
+    axeId: 'edu-6',
+    titre: 'Non précisé à ce stade',
+    resume: 'Aucune mesure sur l’affectation des élèves, la mixité sociale ou le privé sous contrat trouvée au 23/12/2026 ; le livre École constate une ségrégation entre établissements sans proposer de dispositif.',
+    niveauPrecision: 'non-precise',
+    natureAbsence: 'non-publie',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'non-applicable',
+    capaciteExecution: 'non-applicable',
+    refs: ['POLONY_ECOLE'],
+  },
+  {
     axeId: 'edu-7',
-    titre: 'Gestion de classe et principes républicains',
+    titre: 'Autorité des professeurs et compétences psychosociales',
     resume:
-      'La vidéo insiste sur l’autorité enseignante, la gestion de classe, le respect et les principes républicains. Aucun port de l’uniforme ou dispositif national spécifique n’est annoncé dans les sources disponibles.',
+      'Le discours veut restaurer l’autorité des professeurs et les protéger contre les violences ; le livre École mise sur les compétences psychosociales et la responsabilisation des élèves. Aucun régime de sanctions, tenue ou dispositif national précis n’est publié.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'OCDE_PISA_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'edu-d1',
-        amplitude: 0.5,
-        horizon: 'court-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Un climat de classe structuré favorise le temps d’apprentissage, mais l’effet dépend de la formation et des pratiques effectives plutôt que d’une règle affichée seule.',
-        refs: ['OCDE_PISA_2025', 'HATTIE_2009'],
-      },
-    ],
+    refs: ['POLONY_DISCOURS', 'POLONY_ECOLE', 'POLONY_ECOLIERS'],
   },
   {
     axeId: 'edu-8',
     titre: 'AESH fonctionnaires, ULIS, IME et école nationale de formation',
-    resume:
-      'Le plan handicap prévoit la titularisation des AESH, le renforcement des ULIS et des IME ainsi qu’une école nationale de formation aux métiers de l’accompagnement. Les effectifs, les délais et le financement ne sont pas consolidés.',
+    resume: 'Le plan handicap prévoit des AESH fonctionnaires, plus de classes ULIS et de places en IME et une école nationale de formation ; le livre École propose un statut d’assistant pédagogique à temps complet réunissant AED et AESH. Effectifs, délais et coût non publiés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_HANDICAP', 'OCDE_PISA_2025'],
+    refs: ['POLONY_ECOLE', 'POLONY_HANDICAP', 'OCDE_PISA_2025'],
     impactsFond: [
       {
         dimensionId: 'edu-d3',
@@ -182,8 +171,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-9',
     titre: 'Écoles prioritaires dans le plan canicules et la maintenance',
-    resume:
-      'Les écoles sont identifiées comme bâtiments prioritaires pour les vitrages à contrôle solaire, les protections extérieures, la végétalisation, les pompes à chaleur réversibles et la maintenance. Le calendrier et les enveloppes par académie ne sont pas publiés.',
+    resume: 'Les écoles sont prioritaires dans le plan canicules (protections solaires, végétalisation, pompes à chaleur) et la maintenance des infrastructures. Aucune enveloppe ni calendrier ; le livre École ne traite pas du bâti scolaire.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -192,93 +180,47 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
     impactsFond: [
       {
         dimensionId: 'edu-d4',
-        amplitude: 1,
+        amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
         justification:
-          'Des locaux sûrs, tempérés et entretenus améliorent les conditions d’apprentissage et réduisent les interruptions liées aux risques climatiques.',
+          'Des locaux tempérés et entretenus améliorent les conditions d’apprentissage, mais aucune enveloppe ni nombre d’écoles n’est publié.',
         refs: ['HCC_SNBC3', 'COUR_COMPTES', 'POLONY_CANICULES'],
       },
     ],
   },
   {
     axeId: 'edu-10',
-    titre: 'Certifications anonymes de la sixième à la terminale',
+    titre: 'Certifications nationales à la place du brevet et du baccalauréat',
     resume:
-      'Des certifications anonymes doivent régulièrement mesurer les acquis en français et en mathématiques de la sixième à la terminale. Leur usage pour l’orientation et les risques d’enseignement aux tests font débat ; le calendrier précis n’est pas publié.',
-    niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'sans-objet',
-    vecteurJuridique: 'loi-ordinaire-decret',
-    capaciteExecution: 'directe',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'POLONY_MAIN', 'HATTIE_2009'],
-    impactsFond: [
-      {
-        dimensionId: 'edu-d1',
-        amplitude: 0.5,
-        horizon: 'court-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Des évaluations régulières peuvent rendre les acquis visibles et cibler le soutien, mais leur effet dépend de leur usage et peut encourager un enseignement restreint aux tests.',
-        theses: {
-          theseFavorable:
-            'Des repères anonymes et réguliers permettent de détecter les difficultés et de vérifier que chaque élève maîtrise les savoirs fondamentaux.',
-          risqueOuCritique:
-            'La multiplication des certifications peut déplacer l’enseignement vers la préparation aux épreuves et accroître les inégalités si les remédiations ne suivent pas.',
-        },
-        refs: ['HATTIE_2009', 'OCDE_PISA_2025'],
-      },
-    ],
-  },
-  {
-    axeId: 'edu-11',
-    titre: 'Filières professionnelles, voies technologiques du bac et apprentissage scolaire',
-    resume:
-      'Les filières professionnelles doivent être pilotées par l’insertion et les besoins productifs, avec développement de l’apprentissage sous statut scolaire. Les voies technologiques du bac doivent être supprimées au profit de l’accès de tous à leurs disciplines, et une loi de programmation de 15 ans doit adapter les places du supérieur aux métiers nécessaires. Les financements par filière ne sont pas détaillés.',
-    badgeChiffre: 'Loi formation 15 ans',
+      'Le brevet et le baccalauréat seraient remplacés par des certifications anonymes à niveaux gradués, repassables, conçues par un organisme public. Le livre prévoit aussi 100 à 200 heures de classe en moins par an dans le second degré ; il estime le coût actuel du bac à 1,5 Md€.',
+    badgeChiffre: 'Fin du bac et du brevet',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_MAIN', 'POLONY_ECOLIERS', 'DEPP_RERS'],
-    impactsFond: [
-      {
-        dimensionId: 'edu-d4',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'L’adaptation aux débouchés et l’alternance peuvent améliorer l’insertion, à condition de préserver une formation générale et des passerelles vers le supérieur.',
-        refs: ['DEPP_RERS', 'POLONY_MESURES'],
-      },
-    ],
+    refs: ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_ECOLIERS'],
+  },
+  {
+    axeId: 'edu-11',
+    titre: 'Filières professionnelles, voies technologiques du bac et apprentissage scolaire',
+    resume: 'Les lycées professionnels ne garderaient que les formations insérant réellement et développeraient l’apprentissage sous statut scolaire ; les voies technologiques du bac seraient supprimées, leurs disciplines ouvertes à tous. Le livre prévoit une loi de 15 ans ; le discours évoque une planification à dix ans.',
+    badgeChiffre: 'Fin des voies technologiques',
+    niveauPrecision: 'mesure-concrete',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'loi-ordinaire-decret',
+    capaciteExecution: 'tensions-capacite',
+    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_MAIN', 'POLONY_ECOLIERS', 'DEPP_RERS'],
   },
   {
     axeId: 'edu-12',
-    titre: 'Certifications comme repères pour l’accès au supérieur',
-    resume:
-      'Les certifications doivent servir de repères objectifs pour l’accès aux formations supérieures. Le sort de Parcoursup, les coefficients et les modalités de sélection ne sont pas détaillés dans les sources disponibles.',
+    titre: 'Niveaux certifiés et places ouvertes selon les besoins',
+    resume: 'Les formations du supérieur pourraient exiger des niveaux certifiés, et les places seraient ouvertes en priorité dans les métiers dont le pays a besoin. Le livre critique l’opacité de Parcoursup sans dire s’il est maintenu, réformé ou supprimé.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'STEENBERGEN_HU_2016'],
-    impactsFond: [
-      {
-        dimensionId: 'edu-d4',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Des critères explicites peuvent améliorer la lisibilité de l’orientation, mais leur effet sur l’équité dépend des écarts de préparation et des moyens de remédiation.',
-        theses: {
-          theseFavorable:
-            'Des certifications communes peuvent rendre les attendus plus transparents et limiter une partie des inégalités d’information entre familles.',
-          risqueOuCritique:
-            'Utiliser ces résultats pour sélectionner peut renforcer les écarts sociaux si les élèves défavorisés ne bénéficient pas des mêmes préparations.',
-        },
-        refs: ['STEENBERGEN_HU_2016', 'OCDE_PISA_2025'],
-      },
-    ],
+    refs: ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'STEENBERGEN_HU_2016'],
   },
   {
     axeId: 'edu-13',
@@ -289,7 +231,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_MESURES', 'POLONY_OUTRE_MER', 'STEENBERGEN_HU_2016'],
+    refs: ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_OUTRE_MER', 'STEENBERGEN_HU_2016'],
     impactsFond: [
       {
         dimensionId: 'edu-d3',
@@ -298,52 +240,42 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
         niveauPreuve: 'evaluation-institutionnelle',
         justification:
           'Le soutien financier et le logement peuvent réduire l’abandon pour raisons matérielles, sans montant ni nombre de bénéficiaires publiés.',
-        refs: ['STEENBERGEN_HU_2016', 'POLONY_OUTRE_MER'],
+        refs: ['DEPP_RERS', 'POLONY_OUTRE_MER'],
       },
     ],
   },
   {
     axeId: 'edu-14',
-    titre: 'Recherche orientée vers les filières productives et CIR industriel',
+    titre: 'Recherche et développement portés à 3 % du PIB au quinquennat',
     resume:
-      'La recherche doit être davantage reliée aux filières industrielles et le crédit d’impôt recherche réservé aux activités reliant R&D et production. L’effort public en pourcentage du PIB et les critères précis ne sont pas publiés.',
+      'Le discours annonce un effort national de recherche et développement porté à 3 % du PIB au cours du quinquennat, et l’entretien vidéo un crédit d’impôt recherche réservé aux activités liant R&D et production. Financement et part publique non publiés.',
+    badgeChiffre: 'R&D à 3 % du PIB',
+    niveauPrecision: 'chiffre-calendrier',
+    niveauChiffrage: 'chiffre-partiel',
+    vecteurJuridique: 'loi-ordinaire-decret',
+    capaciteExecution: 'contrainte-majeure',
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE'],
+  },
+  {
+    axeId: 'edu-15',
+    titre: 'IA pour concevoir et corriger les évaluations',
+    resume:
+      'Le livre École envisage l’usage de l’IA pour concevoir et corriger les certifications et pour aider à la correction des copies. Il ne dit rien sur les smartphones, le temps d’écran ou la formation des élèves à l’IA.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
-    capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'JUHASZ_LANE_RODRIK_2024'],
-    impactsFond: [
-      {
-        dimensionId: 'edu-d4',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Le rapprochement recherche-production peut diffuser l’innovation, mais un ciblage trop étroit peut négliger la recherche fondamentale et les externalités non industrielles.',
-        theses: {
-          theseFavorable:
-            'Des liens plus forts entre laboratoires et filières peuvent accélérer le transfert de technologies et la montée en compétence productive.',
-          risqueOuCritique:
-            'Conditionner le soutien à des débouchés industriels immédiats peut réduire la recherche exploratoire et favoriser des dépenses de R&D déjà prévues.',
-        },
-        refs: ['JUHASZ_LANE_RODRIK_2024', 'SENAT_AIDES_2025'],
-      },
-    ],
+    capaciteExecution: 'directe',
+    refs: ['POLONY_ECOLE'],
   },
-  nonPublie(
-    'edu-15',
-    'Aucune position publiée ne précise l’usage des smartphones, des écrans ou des outils d’IA à l’école ; le programme Alexandrie sur la conservation numérique ne suffit pas à documenter cette politique éducative.',
-    ['POLONY_PROJET', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU'],
-  ),
 ]
 
 export const REFERENTIEL_POLONY_EDUCATION: EvaluationReferentielCandidat = {
   criteres: [
-    critere('edu-c1', 0.75, 'La hausse d’au moins 20 % et les écoles normales 2.0 donnent une cible claire, mais le calendrier et le financement net restent partiels.', ['POLONY_MESURES', 'POLONY_ECOLIERS', 'DEPP_RERS']),
+    critere('edu-c1', 0.75, 'La hausse de 20 à 30 % sur le quinquennat, les Écoles normales et 100 heures de formation sont annoncées ; le financement n’est pas publié.', ['POLONY_DISCOURS', 'POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_ECOLIERS', 'DEPP_RERS']),
     critere('edu-c2', 0.75, 'La lecture syllabique et les savoirs fondamentaux sont prioritairement ciblés, avec des preuves fortes limitées au phonics systématique.', ['POLONY_ECOLIERS', 'EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018']),
-    critere('edu-c3', 0.75, 'AESH, ULIS, IME et écoles rurales traitent les inégalités de parcours et les territoires, sans chiffrage consolidé.', ['POLONY_HANDICAP', 'POLONY_ECOLIERS']),
-    critere('edu-c4', 0.5, 'Groupes de besoin et tutorat sont proposés sans plafond de classe ni moyens détaillés pour généraliser les dispositifs.', ['POLONY_MESURES', 'PROJECT_STAR']),
-    critere('edu-c5', 0.75, 'Filières professionnelles, certifications, orientation et recherche sont articulées, mais Parcoursup et les financements par filière restent à préciser.', ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DEPP_RERS']),
-    critere('edu-c6', 0.5, 'Le bâti scolaire est prioritaire dans le plan canicules et la maintenance, sans enveloppe pluriannuelle chiffrée.', ['POLONY_CANICULES', 'POLONY_ENTRETIEN', 'COUR_COMPTES']),
+    critere('edu-c3', 0.75, 'AESH, ULIS, IME et moratoire rural visent les publics fragiles et les territoires ; aucune mesure de mixité sociale ni chiffrage.', ['POLONY_ECOLE', 'POLONY_HANDICAP', 'POLONY_ECOLIERS']),
+    critere('edu-c4', 0.75, 'Autonomie des établissements, statut des directeurs, évaluation indépendante et priorité au primaire sont précisés, sans seuil d’effectifs ni moyens chiffrés.', ['POLONY_ECOLE', 'POLONY_MESURES', 'PROJECT_STAR']),
+    critere('edu-c5', 0.75, 'Filières professionnelles, certifications, places dans le supérieur et recherche sont articulées, mais le sort de Parcoursup et les financements restent à préciser.', ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DEPP_RERS']),
+    critere('edu-c6', 0.5, 'Une loi de programmation de l’école sur 10 ans est annoncée et le bâti scolaire figure dans le plan canicules, sans enveloppe chiffrée.', ['POLONY_ECOLE', 'POLONY_CANICULES', 'POLONY_ENTRETIEN', 'COUR_COMPTES']),
   ],
 }

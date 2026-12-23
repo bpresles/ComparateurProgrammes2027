@@ -255,7 +255,11 @@ export function CarteNoteCategorie({
                   )}
                   {!dim.penaliteInactionAppliquee && dim.statutCouverture === 'non-publie' && (
                     <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-neutre-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
-                      <span>Volet non encore publié — neutre sur le fond (50 %), sanctionné en Qualité formelle</span>
+                      <span>
+                        {dim.detailMacro
+                          ? 'Aucune mesure publiée : la part des mesures est neutre (50 %), sanctionnée en Qualité formelle'
+                          : 'Volet non encore publié — neutre sur le fond (50 %), sanctionné en Qualité formelle'}
+                      </span>
                     </div>
                   )}
 

@@ -1,12 +1,15 @@
 import type { ProgrammeCandidat } from '../../model/types'
+import { CONTESTATIONS } from '../contestations'
 
 /**
- * Programme Jean-Luc Mélenchon (La France insoumise · Les Écologistes — accord de coalition du 30/11/2026 « Union populaire pour la 6e République »).
- * Montants sourcés en euros constants 2026 (1 €2027 ≈ 1 / 1,015 €2026) :
+ * Programme Jean-Luc Mélenchon (L’Avenir en commun ; coalition « Union populaire pour la 6e République » : accord La France insoumise – Les Écologistes du 30/11/2026, approuvé par les adhérents écologistes le 13/12/2026,
+ * et projet de protocole puis déclaration conjointe La France insoumise – Génération·s, page des accords mise à jour le 18/12/2026).
+ * Montants en euros constants 2026 (1 €2027 ≈ 1 / 1,015 €2026) :
  * - Cadrage An 1 : 81,7 Md€ de dépenses, 106,4 Md€ de recettes ;
- * - Année pleine (2030) : +85 Md€ dépenses sociales, +84 Md€ recettes sociales/fiscales ;
+ * - Au-delà de 2027 (+85 Md€ dépenses, +84 Md€ recettes en 2030) : estimations du comparateur, aucun montant publié ;
  * - Réaffectation CADES (+19 Md€/an) : transfert interne ASSO -> Sécurité sociale (SEC 2010), strictement neutre (0 Md€) sur le déficit consolidé APU dans les 3 scénarios ;
- * - 10 filières productives (119,7 Md€/an = 18,7 Md€ État dont 10 Md€ en An 1 + 101,0 Md€ Pôle public bancaire),
+ * - Investissement : 100 Md€/an du pôle public bancaire (officiel) et dépenses de l’État, dont 5,17 Md€ au-delà des 10 du budget 2027 (les 4 plans publiés
+ *   BTP, auto, textile et nature totalisent 60,9 Md€/an, dont 15,2 pour l’État, et ne sont pas ajoutés),
  *   montée en charge linéaire sur 10 ans dès 2028, taux d'emprunt réaliste (60 % en Médian/Rupture) et 45 % d'ajout net de capacité productive (Pisani-Ferry & Mahfouz 2023 / DG Trésor 2025) ;
  * - Leviers monétaires/Trésor classés par paliers juridiques (Palier B : fléchage épargne 20 % / BCE secondaire 15 % ; Palier D : 0 % strict en Médian, débloqués en Rupture/100 % avec amortissement naturel du stock BCE de 597 Md€ à ~60 Md€/an) ;
  * - Rachat d'Engie (47,9 Md€ en dette en 2028, hors déficit SEC 2010 mais porté en charge d'intérêts au taux marginal OAT).
@@ -28,13 +31,13 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
   couleurClair: '#ff2800',
   couleurSombre: '#ff3b1f',
   resumePoints: [
-    'Coalition « Union populaire pour la 6e République » (LFI & Les Écologistes, accord du 30/11/2026) : plan de relance des services publics, prestations et bifurcation écologique (81,7 Md€ dès 2027, 166,7 Md€/an en 2030).',
-    'Investissement dans 10 filières productives (119,7 Md€/an au P50 avec le pôle public bancaire CDC/BPI/Banque Postale, prêts 0 % décarbonation PME/ETI), montant en charge sur 10 ans dès 2028.',
-    'Financement par 106,4 Md€ de nouvelles recettes dès 2027 puis +84 Md€/an en 2030 (ISF climatique, impôt plancher et taxe > 100 M€, héritage maximal, IR/IS progressifs, niches, bascule mutuelles).',
+    'Coalition « Union populaire pour la 6e République » (accord LFI–Les Écologistes ; projet de protocole et déclaration conjointe LFI–Génération·s) : plan de relance des services publics, prestations et bifurcation écologique (81,7 Md€ dès 2027 ; les montants ultérieurs sont des estimations du comparateur).',
+    'Investissement dans des filières stratégiques : pôle public bancaire CDC/Bpifrance/Banque postale (100 Md€/an de plus annoncés) et dépenses de l’État, avec montée en charge modélisée sur 10 ans dès 2028.',
+    'Financement par 106,4 Md€ de nouvelles recettes dès 2027 puis, au-delà de 2027, des recettes estimées par le comparateur (ISF climatique, impôt plancher et taxe > 100 M€, héritage maximal, IR/IS progressifs, niches, bascule mutuelles).',
     'SMIC porté à 1 700 € net (+16 % réel), garantie d’autonomie à 1 337 €/mois (dès 18 ans, 16 ans lycée pro), blocage des prix énergie/carburant/essentiels et retraite à 60 ans (40 annuités).',
     'Écorégions à autonomie fiscale, budget UE visé à 2 % du PIB en 2035, sortie graduelle et conditionnée de l’OTAN (vote Parlement), coopérations de défense UE et soutien financier/armé à l’Ukraine ; CADES neutre APU, Palier D BCE et rachat d’Engie maintenus.',
   ],
-  refsPrincipales: ['LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_S5', 'LFI_S6', 'LFI_ECOLO_2026', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
+  refsPrincipales: ['LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_S5', 'LFI_AEC_2027', 'LFI_ECOLO_2026', 'LFI_GENERATIONS_2026', 'BDF_DETENTION', 'BCE_PSPP', 'BCE_PEPP'],
   mesures: [
     // --- Dépenses cadrage An 1 (81,7 Md€2027 constants dès 2027) ---
     {
@@ -48,15 +51,15 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
     },
     {
       id: 'lfi-inv-filieres-etat',
-      libelle: 'Dotation État additionnelle des 10 filières productives (montée sur 10 ans dès 2028)',
+      libelle: 'Dotation État additionnelle des filières productives (montée sur 10 ans dès 2028)',
       categorie: 'inv_public',
       palierJuridique: 'A',
       partAjoutCapaciteProductive: 0.45,
-      montantAnneePleine: 8.68 * E27,
+      montantAnneePleine: 5.17 * E27,
       profil: INV_10_ANS,
-      statut: 'officiel-programme',
-      refs: ['LFI_S2', 'LFI_S3', 'LFI_PLANS', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
-      note: '45 % d’ajout net de capacité productive (rail, industrie, numérique, spatial, santé) et 55 % de substitution d’actifs (rénovation thermique BTP, renouvellement auto/EnR) selon Pisani-Ferry & Mahfouz (2023) / DG Trésor (2025).',
+      statut: 'hypothese-modelisation',
+      refs: ['LFI_S2', 'LFI_S3', 'LFI_PLAN_TEXTILE', 'LFI_PLAN_NATURE', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
+      note: 'Part de l’État ramenée aux plans publiés au 22/12/2026 : 15,17 Md€/an (BTP/logement 12,06 ; nature 1,5 ; automobile 1,37 ; textile 0,24), soit 5,17 Md€ au-delà des 10 du budget 2027. 45 % d’ajout net de capacité productive (rail, industrie, numérique, spatial, santé) et 55 % de substitution d’actifs (rénovation thermique BTP, renouvellement auto/EnR) selon Pisani-Ferry & Mahfouz (2023) / DG Trésor (2025).',
     },
     {
       id: 'lfi-conso-an1',
@@ -73,8 +76,10 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       categorie: 'conso_publique_hausse',
       montantAnneePleine: 16.0 * E27,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
+      statut: 'hypothese-modelisation',
       refs: ['LFI_S5', 'LFI_S6'],
+      note: 'Montant estimé par le comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026).',
+      contestation: CONTESTATIONS['lfi-conso-ap'],
     },
     {
       id: 'lfi-transf-an1',
@@ -91,8 +96,9 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       categorie: 'transferts_menages',
       montantAnneePleine: 27.0 * E27,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
+      statut: 'hypothese-modelisation',
       refs: ['LFI_S5', 'LFI_S6'],
+      note: 'Montant estimé par le comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026).',
     },
     {
       id: 'lfi-ret-an1',
@@ -109,8 +115,9 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       categorie: 'retraites_pensions',
       montantAnneePleine: 42.0 * E27,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
+      statut: 'hypothese-modelisation',
       refs: ['LFI_S6', 'COR_RAPPORT'],
+      note: 'Montant estimé par le comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026).',
     },
     {
       id: 'lfi-habitants',
@@ -120,6 +127,16 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: [0, 0, 0.01, 0.09, 0.23, 0.40, 0.60, 0.80, 1.0],
       statut: 'hypothese-modelisation',
       refs: ['INSEE_COMPTES', 'INSEE_EMPLOI', 'CEPII_CHOJNICKI_RAGOT_2022', 'OCDE_MIGRATION_2021'],
+    },
+    {
+      id: 'lfi-outre-mer',
+      libelle: 'Plan pluriannuel Outre-mer (2 Md€ par an)',
+      categorie: 'conso_publique_hausse',
+      montantAnneePleine: 2.0 * E27,
+      profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+      statut: 'officiel-programme',
+      refs: ['LFI_PLAN_OUTREMER'],
+      note: '2 Md€ par an, soit 10 Md€ sur le quinquennat (investissement et services publics) ; non détaillé dans le cadrage 2027.',
     },
 
     // --- Recettes cadrage An 1 (106,4 Md€2027 dès 2027) ---
@@ -132,6 +149,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       statut: 'officiel-programme',
       refs: ['LFI_S1', 'LFI_S6', 'LFI_ECOLO_2026', 'IPP_PFU_2025', 'FRANCE_STRATEGIE_2023'],
       ciblageDistribution: { composante: 'ir_patrimoine', centileMin: 0.9 },
+      contestation: CONTESTATIONS['lfi-an1-capital'],
     },
     {
       id: 'lfi-an1-holdings-succ',
@@ -142,6 +160,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1', 'LFI_ECOLO_2026', 'IPP_FISCALITE', 'CPO_2026', 'COUR_COMPTES_DUTREIL_2026', 'SSB_NORVEGE', 'PFL_2026'],
+      contestation: CONTESTATIONS['lfi-an1-holdings-succ'],
     },
     {
       id: 'lfi-an1-niches',
@@ -171,6 +190,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1', 'LFI_S6'],
+      contestation: CONTESTATIONS['lfi-an1-multinat'],
     },
     {
       id: 'lfi-an1-ttf',
@@ -182,16 +202,28 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       statut: 'officiel-programme',
       refs: ['LFI_S1', 'CAPELLE_BLANCARD_2024', 'PFL_2026'],
       note: 'Montant affiché de 5 Md€ en Programme à 100 % ; pondéré à 50 % en Médian/Rupture au regard du rendement empirique documenté (~2 Md€/an à 0,6 % avec transactions intrajournalières, Capelle-Blancard 2024).',
+      contestation: CONTESTATIONS['lfi-an1-ttf'],
     },
     {
-      id: 'lfi-an1-rachats-crypto',
-      libelle: 'Taxe sur les rachats d’actions (2,5 Md€) et fiscalité des crypto-actifs (1 Md€)',
+      id: 'lfi-an1-crypto',
+      libelle: 'Fiscalité des crypto-actifs',
       categorie: 'impots_capital_patrimoine',
-      montantAnneePleine: 3.5 * E27,
+      montantAnneePleine: 1.0 * E27,
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1'],
       ciblageDistribution: { composante: 'revenus_patrimoine', centileMin: 0.9 },
+    },
+    {
+      id: 'lfi-an1-rachats',
+      libelle: 'Taxe sur les rachats d’actions',
+      categorie: 'impots_production_is',
+      sousType: 'multinationales',
+      montantAnneePleine: 2.5 * E27,
+      profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+      statut: 'officiel-programme',
+      refs: ['LFI_S1'],
+      note: 'Classement corrigé par l’audit du 23/12/2026 : taxe due par les entreprises, codée comme celle de M. Le Pen.',
     },
     {
       id: 'lfi-an1-fraude',
@@ -202,6 +234,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       profil: [1, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LFI_S1', 'COUR_COMPTES', 'DGFIP_CONTROLE_2025'],
+      contestation: CONTESTATIONS['lfi-an1-fraude'],
     },
 
     // --- Recettes année pleine (84 Md€2027, montée 2028–2030) + régularisation + CADES ---
@@ -209,21 +242,24 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       id: 'lfi-ap-dividendes',
       libelle: 'Cotisations sociales sur les dividendes (année pleine)',
       categorie: 'impots_capital_patrimoine',
-      montantAnneePleine: 19.0 * E27,
+      montantAnneePleine: 10.0,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
+      statut: 'hypothese-modelisation',
       refs: ['LFI_S6'],
       ciblageDistribution: { composante: 'revenus_patrimoine', centileMin: 0.7 },
+      note: 'Hypothèse du comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026). Correction de l’audit du 23/12/2026 : 10 Md€, haut de la fourchette crédible (confiance basse), au lieu de 19, dans les trois scénarios.',
+      contestation: CONTESTATIONS['lfi-ap-dividendes'],
     },
     {
       id: 'lfi-ap-exo-hautes',
-      libelle: 'Cotisations patronales et révision des exonérations au-delà de 1,6 SMIC',
+      libelle: 'Cotisations patronales : fin des exonérations au-delà de 2 SMIC',
       categorie: 'cotisations_cout_travail',
       sousType: 'exonerations_hautes',
-      montantAnneePleine: 20.0 * E27,
+      montantAnneePleine: 6.0,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
-      refs: ['LFI_S6', 'BOZIO_WASMER_2024', 'COTTET_2024', 'PFL_2026'],
+      statut: 'hypothese-modelisation',
+      refs: ['LFI_AMDT_1240_2026', 'CDC_RALFSS_2025', 'LFI_S1', 'BOZIO_WASMER_2024', 'COTTET_2024', 'PFL_2026'],
+      note: 'Correction de l’audit du 23/12/2026 : 6 Md€ (chiffrage propre du groupe LFI, amendement n° 1240 au PLFSS 2027 du 16/10/2026, cohérent avec la Cour des comptes, RALFSS 2025), au lieu de 20 Md€ d’estimation du comparateur antérieure à la réduction générale unique. Fourchette 4,5–7, exprimée en Md€ 2026 (sans conversion depuis 2027).',
     },
     {
       id: 'lfi-ap-ir-csg',
@@ -231,9 +267,11 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       categorie: 'impots_menages_travail',
       montantAnneePleine: 22.0 * E27,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
+      statut: 'hypothese-modelisation',
       refs: ['LFI_S6'],
       ciblageDistribution: { composante: 'prelevements_menages', centileMin: 0.5 },
+      note: 'Montant estimé par le comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026).',
+      contestation: CONTESTATIONS['lfi-ap-ir-csg'],
     },
     {
       id: 'lfi-ap-mutuelles',
@@ -242,8 +280,9 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       sousType: 'mutuelles',
       montantAnneePleine: 23.0 * E27,
       profil: ZERO_VERS_AP,
-      statut: 'evaluation-externe',
+      statut: 'hypothese-modelisation',
       refs: ['LFI_S5', 'LFI_S6'],
+      note: 'Montant estimé par le comparateur : aucun montant postérieur à 2027 n’est publié (livre, plans, budget et accord lus au 22/12/2026).',
     },
     {
       id: 'lfi-regul',
@@ -269,16 +308,26 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
       refs: ['LFI_S6', 'INSEE_COMPTES'],
       note: 'Identité comptable SEC 2010 : la CRDS figure déjà dans les 52,2 % de recettes publiques de base. Impact strictement nul (0 Md€) sur le déficit public consolidé (APU) et la dette Maastricht dans tous les scénarios ; réallocation interne uniquement sur le périmètre Sécurité sociale / Retraites.',
     },
+    {
+      id: 'lfi-conscription',
+      libelle: 'Conscription citoyenne de neuf mois rémunérée au SMIC',
+      categorie: 'conso_publique_hausse',
+      montantAnneePleine: 11.0,
+      profil: [0, 0.35, 0.7, 1, 1, 1, 1, 1, 1],
+      statut: 'evaluation-externe',
+      refs: ['LFI_AEC_2027', 'MONTAIGNE_CONSCRIPTION_2022', 'COUR_COMPTES_SNU_2024'],
+      note: 'Ajout de l’audit du 23/12/2026 : borne basse de 11 Md€ (coût brut annoncé par la campagne de 2022, repris par l’Institut Montaigne ; estimation centrale de l’audit : 18 Md€, confiance basse). Montant en Md€ 2026, sans conversion. Aucun calendrier publié : montée en charge hypothétique 2028–2030.',
+    },
   ],
   leviers: {
     investissementHorsApu: {
-      montantAnneePleine: 111.0 * E27,
+      montantAnneePleine: 100.0 * E27,
       profil: INV_10_ANS,
       palierJuridique: 'A',
       typeEnveloppe: 'pole_bancaire_national',
       partAjoutCapaciteProductive: 0.45,
-      description: 'Prêts des 10 filières productives via le Pôle public bancaire (111 Md€/an annoncés sur 10 ans dès 2028 ; taux de tirage réaliste de 60 % en Médian/Rupture, 45 % ajout capacitaire net)',
-      refs: ['LFI_S2', 'LFI_S3', 'LFI_S4', 'LFI_PLANS', 'FUNCAS_NGEU', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
+      description: 'Investissements des filières via le pôle public bancaire (100 Md€/an de plus annoncés ; montée modélisée sur 10 ans dès 2028 ; taux de tirage réaliste de 60 % en Médian/Rupture, 45 % ajout capacitaire net)',
+      refs: ['LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_S4', 'FUNCAS_NGEU', 'PISANI_FERRY_MAHFOUZ_2023', 'DG_TRESOR_2025'],
     },
     coutsEvitesBudgetaires: {
       montantAnneePleine: 4.525 * E27,
@@ -324,7 +373,7 @@ export const PROGRAMME_MELENCHON: ProgrammeCandidat = {
         },
         {
           id: 'tresor-planchers-obligatoires',
-          libelle: 'Planchers obligatoires de bons du Trésor (contraires à la libre circulation des capitaux, art. 63 TFUE)',
+          libelle: 'Circuit du Trésor, modélisé par des planchers de bons du Trésor (contraires à la libre circulation des capitaux, art. 63 TFUE)',
           palierJuridique: 'D',
           montantMaxAnneePleine: 5.0 * E27,
           profil: DEMI_VERS_AP,

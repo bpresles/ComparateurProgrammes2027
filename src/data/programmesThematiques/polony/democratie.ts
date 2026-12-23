@@ -44,15 +44,25 @@ export const MESURES_POLONY_DEMOCRATIE: readonly MesureThematique[] = [
         amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'debat-academique',
-        justification:
-          'Le RIC peut renforcer la participation, mais Feld et Matsusaka portent sur des référendums budgétaires cantonaux et Lijphart n’étudie pas ce RIC ; les effets du dispositif national proposé restent donc débattus.',
+        justification: 'Élargir l’initiative citoyenne ou le champ du référendum accroît la participation directe, avec des effets qui dépendent des seuils et du cadre.',
         theses: {
-          theseFavorable:
-            'Des seuils et délais explicites peuvent donner aux citoyens une voie directe pour proposer ou abroger des textes, hors lois budgétaires.',
-          risqueOuCritique:
-            'Une initiative permanente peut simplifier des questions complexes, affaiblir la délibération parlementaire ou produire des votes mal informés ; les preuves suisses et cantonales ne se transposent pas automatiquement.',
+          theseFavorable: 'La participation directe peut renforcer la légitimité des décisions.',
+          risqueOuCritique: 'Sans seuils ni garde-fous, les consultations peuvent polariser ou court-circuiter le Parlement.',
         },
         refs: ['FELD_MATSUSAKA_2003', 'LIJPHART_2012', 'VENISE_CC'],
+      },
+      {
+        dimensionId: 'dem-d2',
+        amplitude: -0.5,
+        horizon: 'long-terme',
+        niveauPreuve: 'debat-academique',
+        precedentIds: ['P-DEM-2'],
+        justification: 'Un RIC pouvant réviser la Constitution passe hors de la procédure de l’article 89.',
+        theses: {
+          theseFavorable: 'Le peuple souverain doit pouvoir trancher en dernier ressort.',
+          risqueOuCritique: 'Réviser la Constitution hors de l’article 89, passer outre une censure ou voter sans contrôle préalable affaiblit les garanties.',
+        },
+        refs: ['VENISE_CC'],
       },
     ],
   },
@@ -80,9 +90,8 @@ export const MESURES_POLONY_DEMOCRATIE: readonly MesureThematique[] = [
   },
   {
     axeId: 'dem-6',
-    titre: 'Réforme de l’État, agences et guichet unique',
-    resume:
-      'Le projet annonce une rationalisation des dépenses de fonctionnement, une simplification administrative et un guichet unique, avec une revue des agences et des normes. Aucune économie nette chiffrée ni liste d’agences supprimées n’est publiée.',
+    titre: 'Simplification administrative et guichet unique',
+    resume: 'Le projet annonce une rationalisation des dépenses de fonctionnement, une simplification de l’organisation administrative et un guichet unique. Aucune suppression d’agence ni économie nette chiffrée n’est publiée.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -94,51 +103,38 @@ export const MESURES_POLONY_DEMOCRATIE: readonly MesureThematique[] = [
         amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'La simplification et la coordination des guichets peuvent réduire les délais et doublons, mais les gains dépendent d’une revue précise des processus et des moyens conservés.',
+        justification: 'La simplification et le guichet unique, sans suppression de structures annoncée, peuvent réduire les délais ; les gains dépendent des moyens conservés.',
         refs: ['COUR_COMPTES', 'RAPPORT_WOERTH_2024'],
       },
     ],
   },
   {
     axeId: 'dem-7',
-    titre: 'Refus d’une règle d’or constitutionnelle et objectif de déficit sous 3 % en 2032',
+    titre: 'Refus d’une règle d’or constitutionnelle',
     resume:
-      'La candidate refuse d’inscrire une règle d’or budgétaire dans la Constitution et privilégie des lois de programmation avec un objectif de déficit public sous 3 % du PIB d’ici 2032. Ce refus ne vaut pas absence de contrainte budgétaire.',
-    badgeChiffre: 'Déficit < 3 % en 2032',
+      'La candidate refuse d’inscrire une règle d’or budgétaire dans la Constitution et privilégie des lois de programmation. Ce refus ne vaut pas absence de contrainte budgétaire.',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'chiffre-partiel',
+    niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'HCFP', 'VENISE_CC'],
-    impactsFond: [
-      {
-        dimensionId: 'dem-d2',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Un objectif législatif peut préserver la flexibilité démocratique, mais la littérature sur les règles budgétaires ne permet pas de conclure sans trajectoire annuelle et mécanismes de correction.',
-        theses: {
-          theseFavorable:
-            'Éviter un verrou constitutionnel laisse au législateur la possibilité d’arbitrer entre investissement, crise et équilibre des comptes.',
-          risqueOuCritique:
-            'Sans règle crédible ni trajectoire contraignante, l’objectif de déficit peut rester déclaratif et laisser dériver la dette.',
-        },
-        refs: ['VENISE_CC', 'HCFP', 'EYRAUD_WEBER_2013'],
-      },
-    ],
   },
   nonPublie(
     'dem-8',
     'Le RIC abrogatif ne documente pas une révocation des élus ; aucune règle sur le cumul des mandats, le nombre de parlementaires ou le statut des élus n’est publiée.',
     ['POLONY_MESURES', 'POLONY_VIDEO_REVENU'],
   ),
-  nonPublie(
-    'dem-9',
-    'Aucune règle publiée ne précise les moyens de la HATVP, l’encadrement du lobbying, les cabinets de conseil ou les conflits d’intérêts ; le discours anti-lobbies ne suffit pas.',
-    ['POLONY_PROJET', 'POLONY_VIDEO_REVENU'],
-  ),
+  {
+    axeId: 'dem-9',
+    titre: 'Pantouflage encadré et lanceurs d’alerte protégés',
+    resume:
+      'La candidate annonce la lutte contre la corruption et les conflits d’intérêts, un encadrement strict des passages entre fonctions publiques et intérêts privés et la protection des lanceurs d’alerte. Aucun dispositif précis sur la HATVP ou le lobbying.',
+    niveauPrecision: 'orientation',
+    niveauChiffrage: 'sans-objet',
+    vecteurJuridique: 'loi-ordinaire-decret',
+    capaciteExecution: 'directe',
+    refs: ['POLONY_DISCOURS', 'POLONY_VISION'],
+  },
   {
     axeId: 'dem-10',
     titre: 'Justice : peines planchers, parquet spécialisé et bloc de constitutionnalité',
@@ -212,14 +208,13 @@ export const MESURES_POLONY_DEMOCRATIE: readonly MesureThematique[] = [
   },
   {
     axeId: 'dem-14',
-    titre: 'Pacte production-salaires avec les syndicats',
-    resume:
-      'L’État, les entreprises et les syndicats doivent négocier un pacte reliant allègements, simplification et politique industrielle à des hausses de salaires et à l’organisation du travail. Le rôle du CESE et les conventions citoyennes ne sont pas publiés.',
+    titre: 'Pacte production-salaires et Participation',
+    resume: 'L’État, les entreprises et les syndicats négocieraient un pacte reliant politique industrielle, salaires et organisation du travail, et un nouveau pacte de Participation associerait les salariés aux décisions. Rôle du CESE et conventions citoyennes non précisés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'LIJPHART_2012'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'LIJPHART_2012'],
     impactsFond: [
       {
         dimensionId: 'dem-d1',
@@ -270,7 +265,7 @@ export const REFERENTIEL_POLONY_DEMOCRATIE: EvaluationReferentielCandidat = {
     critere('dem-c2', 0.25, 'Aucune position publiée ne précise le 49.3, les droits du Parlement ou le mode de scrutin.', ['POLONY_PROJET', 'POLONY_VIDEO_REVENU']),
     critere('dem-c3', 0.75, 'Les trois volets du RIC sont chiffrés et datés, avec exclusion expresse des lois budgétaires.', ['POLONY_MESURES']),
     critere('dem-c4', 0.75, 'Autonomie locale, Corse et Outre-mer sont explicitement traités, sans carte définitive des compétences.', ['POLONY_CORSE', 'POLONY_OUTRE_MER', 'RAPPORT_WOERTH_2024']),
-    critere('dem-c5', 0.25, 'Les règles de probité, de lobbying et de statut des élus ne sont pas publiées, malgré des orientations sur la justice.', ['POLONY_PROJET', 'POLONY_VIDEO_REVENU']),
+    critere('dem-c5', 0.5, 'La lutte contre la corruption, le pantouflage et la protection des lanceurs d’alerte sont annoncés, sans dispositif sur la HATVP, le lobbying ou le pluralisme.', ['POLONY_DISCOURS', 'POLONY_VISION', 'POLONY_PROJET', 'POLONY_VIDEO_REVENU']),
     critere('dem-c6', 0.25, 'Les bras de fer avec les juridictions européennes et les peines incompressibles créent un risque pour l’État de droit, atténué par le maintien affiché des traités.', ['POLONY_VIDEO_REVENU', 'VENISE_CC', 'NAGIN_2013']),
   ],
 }

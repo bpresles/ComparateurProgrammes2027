@@ -11,6 +11,8 @@ import {
   extraireEntreesSitemap,
   genererRapportMarkdown,
   normaliserContenuHtml,
+  PAUSE_MEME_HOTE_MS,
+  recupererParHote,
   type ManifesteSourcesVeille,
   type ResultatVeille,
   type SourceVeille,
@@ -186,5 +188,66 @@ describe('Veille automatique des programmes', () => {
     expect(rapport).toContain('Raphaël Glucksmann')
     expect(rapport).toContain('1000 → 1500 octets')
     expect(rapport).toContain(`<!-- veille-empreinte:${empreinte} -->`)
+  })
+
+  const source = (id: string, url: string): SourceVeille => ({
+    id,
+    candidatId: 'x',
+    candidatNom: 'X',
+    libelle: id,
+    type: 'html',
+    url,
+  })
+
+  it('espace les requêtes d’un même hôte et garde les hôtes différents en parallèle', async () => {
+    const journal: string[] = []
+    let enCoursA = 0
+    const resultats = await recupererParHote(
+      [
+        source('a1', 'https://a.fr/1'),
+        source('b1', 'https://b.fr/1'),
+        source('a2', 'https://www.a.fr/2'),
+      ],
+      async (s) => {
+        journal.push(`debut:${s.id}`)
+        if (s.id.startsWith('a')) expect(++enCoursA).toBe(1)
+        await Promise.resolve()
+        if (s.id.startsWith('a')) enCoursA--
+        return { ok: false, raison: s.id }
+      },
+      async (ms) => {
+        journal.push(`pause:${ms}`)
+      },
+    )
+
+    expect(journal).toEqual(['debut:a1', 'debut:b1', `pause:${PAUSE_MEME_HOTE_MS}`, 'debut:a2'])
+    expect(resultats.map((r) => (r.ok ? '' : r.raison))).toEqual(['a1', 'b1', 'a2'])
+  })
+
+  it('n’interroge plus un hôte après un 403 ou un 429', async () => {
+    for (const codeHttp of [403, 429]) {
+      const appels: string[] = []
+      const resultats = await recupererParHote(
+        [
+          source('a1', 'https://a.fr/1'),
+          source('a2', 'https://a.fr/2'),
+          source('a3', 'https://a.fr/3'),
+          source('b1', 'https://b.fr/1'),
+        ],
+        async (s) => {
+          appels.push(s.id)
+          return s.id === 'a1'
+            ? { ok: false, codeHttp, raison: `HTTP ${codeHttp}` }
+            : { ok: false, raison: 'autre' }
+        },
+        async () => {},
+      )
+
+      expect(appels).toEqual(['a1', 'b1'])
+      expect(resultats[2]).toEqual({
+        ok: false,
+        raison: `Non interrogée : HTTP ${codeHttp} reçu sur a.fr`,
+      })
+    }
   })
 })

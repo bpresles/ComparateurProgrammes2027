@@ -1,6 +1,6 @@
 import { CANDIDATS } from '../data/candidats'
 import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques'
-import { mentionBaccalaureat, type MentionBac, type NiveauMention } from '../lib/format'
+import { fmtNombre, mentionBaccalaureat, type MentionBac, type NiveauMention } from '../lib/format'
 import { calculerClassementGlobalDomaines } from './classementDomaines'
 import type { ComparaisonComplete } from './comparateur'
 import type {
@@ -85,8 +85,9 @@ function extrairePoints(
   ev: EvaluationCategorie,
   mode: ModeEvaluation,
 ): { positifs: PointBulletin[]; negatifs: PointBulletin[] } {
-  const positifs: { p: PointBulletin; poids: number; estMesure?: boolean }[] = []
-  const negatifs: { p: PointBulletin; poids: number; estMesure?: boolean }[] = []
+  type Entree = { p: PointBulletin; poids: number; estMesure?: boolean; toujoursAffiche?: boolean }
+  const positifs: Entree[] = []
+  const negatifs: Entree[] = []
 
   if (mode === 'fond') {
     for (const dim of ev.evaluationFond.dimensions) {
@@ -105,7 +106,22 @@ function extrairePoints(
           estMesure: true,
         })
       }
+      // Dimension mixte (ni entièrement simulée, ni entièrement fondée sur les mesures) : la ligne simulée
+      // figure toujours au bulletin, à côté des mesures, du côté où la place sa note.
+      const mixte = !dim.estMacro && dim.detailMacro !== undefined
       for (const m of dim.detailMacro ?? []) {
+        if (mixte) {
+          const cible = m.score >= m.max / 2 ? positifs : negatifs
+          cible.push({
+            p: {
+              titre: m.libelle,
+              detail: `${fmtNombre(m.score, 1)}/${m.max} points. ${m.detail} (${dim.libelle})`,
+            },
+            poids: Math.max(m.score, m.max - m.score),
+            toujoursAffiche: true,
+          })
+          continue
+        }
         const ratio = m.max > 0 ? m.score / m.max : 0.5
         if (ratio >= SEUIL_HAUT)
           positifs.push({ p: { titre: m.libelle }, poids: ratio * m.max })
@@ -141,13 +157,16 @@ function extrairePoints(
     }
   }
 
-  const trier = (l: { p: PointBulletin; poids: number; estMesure?: boolean }[]) => {
+  const trier = (l: Entree[]) => {
     const tries = [...l].sort((a, b) => b.poids - a.poids)
     // Préserver les mesures concrètes dans le bulletin : au plus quatre places leur sont réservées,
     // le solde allant aux signaux macro/inaction. Les nouveaux détails distributionnels ne doivent
     // pas évincer silencieusement une mesure comme l'exit tax.
     const mesures = tries.filter((x) => x.estMesure).slice(0, 4)
-    const autres = tries.filter((x) => !x.estMesure).slice(0, MAX_POINTS - mesures.length)
+    const autres = tries
+      .filter((x) => !x.estMesure)
+      .sort((a, b) => Number(b.toujoursAffiche ?? false) - Number(a.toujoursAffiche ?? false))
+      .slice(0, MAX_POINTS - mesures.length)
     return [...mesures, ...autres]
       .sort((a, b) => b.poids - a.poids)
       .slice(0, MAX_POINTS)

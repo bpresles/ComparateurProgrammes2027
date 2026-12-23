@@ -42,10 +42,17 @@ export type NiveauPrecision =
  */
 export type NatureAbsenceMesure = 'non-publie' | 'inaction-assumee'
 
+/**
+ * Règle unique pour tous les candidats (23/12/2026). Un montant estimé par le comparateur ne compte jamais.
+ * Un montant contredit par l’audit (verdict `hors-fourchette` sur l’objet principal) ne peut être
+ * `chiffre-finance` : il est au mieux `chiffre-partiel`.
+ */
 export type NiveauChiffrage =
-  | 'chiffre-finance' // Coût/gain chiffré ET financement ou évaluation indépendante identifié
-  | 'chiffre-partiel' // Montant ou cible volumétrique chiffré sans bouclage complet
-  | 'non-chiffre' // Absence de chiffrage
+  // Montant en euros propre à l’objet principal (candidat ou évaluation indépendante citée) ET financement indiqué,
+  // recette ou économie au rendement publié, ou ligne d’un budget/plan publié qui la finance.
+  | 'chiffre-finance'
+  | 'chiffre-partiel' // Montant ou cible chiffrée sans ces conditions (première étape ou volet accessoire compris)
+  | 'non-chiffre' // Ni montant ni cible chiffrée
   | 'sans-objet' // Mesure purement institutionnelle/normative sans incidence budgétaire directe
 
 export type VecteurJuridique =
@@ -97,6 +104,13 @@ export interface ImpactMesureFond {
    * programme qui répondent à cet effet (ils doivent aussi figurer, avec leur propre impact favorable, sur la mesure concernée).
    */
   attenuePar?: string
+  /**
+   * Pour un impact négatif dont le tort décrit est le conflit avec le droit de l'Union européenne (contentieux,
+   * procédure d'infraction) : ce tort est atténué dans les scénarios qui lèvent les verrous européens.
+   * Ne couvre ni la Constitution, ni la CEDH et les conventions hors UE, ni les effets économiques, techniques
+   * ou sociaux (représailles commerciales comprises). Sans effet sur un impact positif.
+   */
+  risqueJuridiqueUe?: true
   /** Requis lorsque niveauPreuve === 'debat-academique' : expose les deux thèses sourcées. */
   theses?: ThesesControverse
   refs: readonly SourceId[]
@@ -115,6 +129,11 @@ export interface DimensionFond {
   critiqueSiInaction: boolean
   /** Indique si cette dimension s'appuie directement sur les trajectoires du moteur macroéconomique. */
   estDimensionMacro?: boolean
+  /**
+   * Dimension mixte : nombre de points (sur `poids`) notés par le pouvoir d’achat médian simulé, le reste
+   * venant des mesures. Sans comparaison simulée (tests de mesures), la dimension est notée par les seules mesures.
+   */
+  pointsSimules?: number
   ancrageEmpirique: string
 }
 
@@ -151,6 +170,11 @@ export interface MesureThematique {
   vecteurJuridique: VecteurJuridique
   capaciteExecution: CapaciteExecution
   refs: readonly SourceId[]
+  /**
+   * Mesures chiffrées du modèle (`MesureProgramme.id` du même candidat) dont ce texte cite le montant :
+   * leur contestation éventuelle (audit) est affichée sur la mesure.
+   */
+  mesuresModele?: readonly string[]
   /** Impacts documentés sur les dimensions de fond du secteur. */
   impactsFond?: readonly ImpactMesureFond[]
 }

@@ -6,14 +6,13 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   {
     axeId: 'emp-1',
     titre: '+250 € net par mois pour les bas et moyens salaires',
-    resume:
-      'Le gain concerne les salaires jusqu’à 4 500 € brut et passe par une refonte des cotisations, sans hausse distincte du SMIC horaire annoncée. L’estimation externe de 45,3 Md€/an couvre uniquement le transfert net du secteur privé en EQTP.',
+    resume: 'Le gain concerne les salaires jusqu’à 4 500 € brut, financé selon le discours par les niches fiscales, les aides non conditionnées aux entreprises et une refonte du financement social. L’estimation externe de 45,3 Md€/an ne couvre que le net du privé.',
     badgeChiffre: '+250 € net/mois',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_MESURES', 'INSEE_SALAIRES_PRIVE_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'INSEE_SALAIRES_PRIVE_2024'],
     impactsFond: [
       {
         dimensionId: 'emp-d3',
@@ -70,23 +69,6 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'CREPON_2005_35H', 'CAHUC_CARCILLO_2014'],
-    impactsFond: [
-      {
-        dimensionId: 'emp-d2',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Un pacte négocié peut augmenter l’offre de travail, mais les effets des 35 heures et des heures supplémentaires sont hétérogènes et aucun volume d’heures n’est chiffré.',
-        theses: {
-          theseFavorable:
-            'Des contreparties salariales et une négociation collective peuvent augmenter la production et offrir davantage de choix de temps de travail.',
-          risqueOuCritique:
-            'Allonger le travail sans gains de productivité peut dégrader la santé et la conciliation entre vie familiale et professionnelle, avec des effets d’emploi ambigus selon les accords et les secteurs.',
-        },
-        refs: ['CREPON_2005_35H', 'CAHUC_CARCILLO_2014'],
-      },
-    ],
   },
   nonPublie(
     'emp-4',
@@ -99,7 +81,7 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
     resume:
       'Les engagements prévoient 20 000 médecins en service territorial, 200 000 places de garde, des AESH fonctionnaires et des moyens pour l’ONF, la justice et les territoires. Ils ne sont pas additionnés en une cible nette d’emplois publics, et la réforme de l’État prévoit des redéploiements sans volume publié.',
     niveauPrecision: 'orientation',
-    niveauChiffrage: 'non-chiffre',
+    niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_MESURES', 'POLONY_HANDICAP', 'POLONY_OUTRE_MER', 'POLONY_VIDEO_REVENU'],
@@ -107,25 +89,13 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   {
     axeId: 'emp-6',
     titre: 'Apprentissage sous statut scolaire et loi formation de 15 ans',
-    resume:
-      'Les places doivent être adaptées aux besoins de la Nation, avec développement de l’apprentissage sous statut scolaire, filières courtes et formations aux métiers de l’eau, de la santé, de l’industrie et du bâtiment. La loi de programmation court sur 15 ans, sans enveloppe publiée.',
+    resume: 'Les places seraient adaptées aux besoins de la Nation, avec apprentissage sous statut scolaire et reconstruction de l’enseignement professionnel. Les 15 mesures prévoient une loi de programmation de 15 ans ; le discours évoque une planification à dix ans. Aucune enveloppe.',
     badgeChiffre: 'Loi formation 15 ans',
-    niveauPrecision: 'chiffre-calendrier',
-    niveauChiffrage: 'chiffre-partiel',
+    niveauPrecision: 'mesure-concrete',
+    niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'DEPP_RERS'],
-    impactsFond: [
-      {
-        dimensionId: 'emp-d4',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'L’alternance et l’adaptation des places aux besoins peuvent améliorer l’insertion, sous réserve de places d’accueil, de tuteurs et de débouchés réellement disponibles.',
-        refs: ['DEPP_RERS', 'POLONY_MESURES'],
-      },
-    ],
+    refs: ['POLONY_DISCOURS', 'POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'DEPP_RERS'],
   },
   {
     axeId: 'emp-7',
@@ -137,17 +107,6 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
     refs: ['POLONY_VIDEO_REVENU', 'POLONY_MESURES', 'POLONY_OUTRE_MER', 'DEPP_RERS'],
-    impactsFond: [
-      {
-        dimensionId: 'emp-d3',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Une entrée plus précoce peut réduire la période sans emploi, mais elle ne doit pas se faire au détriment des qualifications ni sans encadrement des stages et de l’alternance.',
-        refs: ['DEPP_RERS', 'POLONY_OUTRE_MER'],
-      },
-    ],
   },
   {
     axeId: 'emp-8',
@@ -159,17 +118,6 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025', 'OCDE_PENSIONS_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'emp-d4',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Des incitations et aménagements de fin de carrière peuvent allonger la vie active, à condition de traiter les sorties prématurées par chômage, maladie et pénibilité.',
-        refs: ['DREES_EVSI_2025', 'OCDE_PENSIONS_2025'],
-      },
-    ],
   },
   {
     axeId: 'emp-9',
@@ -231,31 +179,28 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   },
   {
     axeId: 'emp-11',
-    titre: 'Pacte social pour la production et les salaires',
-    resume:
-      'L’État, les entreprises et les syndicats seraient réunis pour échanger allègements, simplification et politique industrielle contre des hausses de salaires et des aménagements du temps de travail. Les règles de hiérarchie des normes et de représentation du personnel ne sont pas détaillées.',
+    titre: 'Pacte production-salaires et nouveau pacte de Participation',
+    resume: 'L’État, les entreprises et les syndicats négocieraient allègements et politique industrielle contre hausses de salaires ; un « pacte gaullien de Participation » (résultats, capital, responsabilités) serait mis en chantier. Règles et seuils non détaillés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU'],
   },
   {
     axeId: 'emp-12',
-    titre: 'Protection des travailleurs et prise en compte de la pénibilité',
-    resume:
-      'La vidéo présente la protection des travailleurs comme indispensable et prévoit un travail sur la pénibilité dans la réforme des retraites. Elle exprime aussi des réserves sur certaines normes psychosociales, sans programme chiffré de prévention des accidents du travail.',
-    niveauPrecision: 'orientation',
+    titre: 'Sous-traitance : droits alignés et donneurs d’ordres responsables',
+    resume: 'Les salariés de la sous-traitance auraient les mêmes droits que ceux des donneurs d’ordres, les contrats devraient couvrir les coûts réels et les donneurs d’ordres répondre des pertes imposées. La pénibilité et les accidents du travail sont évoqués sans programme chiffré.',
+    niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'DREES_EVSI_2025'],
   },
   {
     axeId: 'emp-13',
     titre: 'Droit à une garde dès 6 mois et 200 000 places',
-    resume:
-      'Un droit national opposable à une solution de garde dès six mois doit être rendu effectif par 200 000 places supplémentaires d’ici 2032, avec priorité aux familles monoparentales. Le plan handicap ajoute un congé rémunéré de 16 semaines ouvert aux deux parents et aux proches aidants.',
+    resume: 'Un droit national opposable à une solution de garde dès six mois doit être rendu effectif par 200 000 places supplémentaires d’ici 2032, avec priorité aux familles monoparentales. Le plan handicap ajoute un congé handicap rémunéré de 16 semaines pour les parents et proches aidants.',
     badgeChiffre: '200 000 places d’ici 2032',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
@@ -280,11 +225,17 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
       },
     ],
   },
-  nonPublie(
-    'emp-14',
-    'Aucune proposition publiée ne précise le statut social des indépendants, la requalification des travailleurs de plateformes ou leurs droits collectifs.',
-    ['POLONY_PROJET', 'POLONY_VIDEO_REVENU'],
-  ),
+  {
+    axeId: 'emp-14',
+    titre: 'Présomption de salariat pour les travailleurs des plateformes',
+    resume:
+      'La présomption de salariat protégerait les travailleurs des plateformes lorsqu’existe un lien de subordination. Les autres volets du statut des indépendants ne sont pas précisés.',
+    niveauPrecision: 'mesure-concrete',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'loi-ordinaire-decret',
+    capaciteExecution: 'directe',
+    refs: ['POLONY_DISCOURS'],
+  },
   nonPublie(
     'emp-15',
     'Le guichet unique général ne documente pas une réforme de France Travail : aucune organisation, moyen ou règle de contrôle et d’accompagnement des demandeurs d’emploi n’est publié.',

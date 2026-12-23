@@ -1,4 +1,5 @@
 import type { ProgrammeCandidat } from '../../model/types'
+import { CONTESTATIONS } from '../contestations'
 
 /**
  * Programme Natacha Polony (Nous sommes la France). Montants en Md€ constants 2026.
@@ -35,13 +36,15 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
   resumePoints: [
     '+250 € net/mois jusqu’à 4 500 € brut et bascule progressive de cotisations vers une CSG élargie ; estimation externe du seul volet net du privé : 45,3 Md€/an, financement non chiffré exclu.',
     'Fonds souverain d’au moins 400 Md€, 27 Md€/an pendant 15 ans, sept filières et priorité à la production française puis européenne dans la commande publique.',
-    'École : +20 % de rémunération des professeurs, 100 h de formation/an et certifications anonymes ; 200 000 places de garde d’ici 2032 et 20 000 médecins par un service territorial de 3 ans.',
+    'École : +20 à 30 % de rémunération des professeurs sur le quinquennat, 100 h de formation/an et certifications remplaçant brevet et bac ; 200 000 places de garde d’ici 2032 et 20 000 médecins par un service territorial de 3 ans.',
     'RIC à seuils précis, peines de prison immédiates dès la première condamnation pour violences ou narcotrafic, Grand Plan immigration et retraite par points sans âge pivot avec capitalisation progressive sur 15–20 ans dans la vidéo.',
     'Objectif de déficit sous 3 % du PIB en 2032. Simulation partielle non bouclée : recettes CSG/IA/État et coûts non documentés exclus ; programme complet attendu en janvier 2027.',
   ],
   refsPrincipales: [
     'POLONY_MESURES',
     'POLONY_PROJET',
+    'POLONY_ECOLE',
+    'POLONY_DISCOURS',
     'POLONY_VIDEO_REVENU',
     'POLONY_OUTRE_MER',
     'POLONY_HANDICAP',
@@ -60,7 +63,8 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
       profil: PLEIN,
       statut: 'hypothese-modelisation',
       refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'CPO_2026', 'COUR_COMPTES'],
-      note: 'Montant officiel de 30 Md€ d’économies. Sa conversion en recette annuelle à plein régime est une hypothèse de modélisation en attendant la trajectoire de janvier 2027 ; liste des niches et calendrier non publiés.',
+      note: 'Montant officiel de 30 Md€ d’économies. Sa conversion en recette annuelle à plein régime est une hypothèse de modélisation en attendant la trajectoire de janvier 2027 ; liste des niches et calendrier non publiés. Les nouvelles tranches d’impôt sur le revenu et les économies sur les aides aux entreprises évoquées dans le discours du 12/12/2026 ne sont pas chiffrées et ne sont pas simulées.',
+      contestation: CONTESTATIONS['polony-niches'],
     },
     {
       id: 'polony-patrimoine',
@@ -92,8 +96,8 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
       montantAnneePleine: 12.2,
       profil: PROGRESSIF,
       statut: 'evaluation-externe',
-      refs: ['POLONY_MESURES', 'COUR_COMPTES_RH_EDUCATION_2024', 'DEPP_RERS', 'DOLTON_MARCENARO_2011'],
-      note: '20 % × 61 Md€ de salaires enseignants avec remplaçants (Cour des comptes, LFI 2024, titre 2 charges incluses) = 12,2 Md€/an ; fourchette 11,5–12,3. Variante bottom-up DEPP : +7,9 Md€ de brut hors charges patronales ou +6,4 Md€ net. Hors supérieur, non-enseignants et privé hors contrat ; proportionnalité des charges et profil de montée en charge hypothétiques ; remplacement des 100 h de formation non chiffré.',
+      refs: ['POLONY_MESURES', 'POLONY_ECOLE', 'POLONY_DISCOURS', 'COUR_COMPTES_RH_EDUCATION_2024', 'DEPP_RERS', 'DOLTON_MARCENARO_2011'],
+      note: '20 % × 61 Md€ de salaires enseignants avec remplaçants (Cour des comptes, LFI 2024, titre 2 charges incluses) = 12,2 Md€/an ; fourchette 11,5–12,3. Variante bottom-up DEPP : +7,9 Md€ de brut hors charges patronales ou +6,4 Md€ net. Hors supérieur, non-enseignants et privé hors contrat ; proportionnalité des charges et profil de montée en charge hypothétiques ; remplacement des 100 h de formation non chiffré. Le discours du 12/12/2026 annonce 20 à 30 % sur le quinquennat : seul le plancher de 20 %, repris par le livre École, est retenu.',
     },
     {
       id: 'polony-creches-fonctionnement',
@@ -127,6 +131,16 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
       note: 'Estimation externe : un peu plus de 39 000 internes (p. 18 de la Cour des comptes) × 500 € × 12 ≈ 234 M€/an de net versé. Le tableau 12 élargit le périmètre aux docteurs juniors (39 100) et n’est pas utilisé ici. Hors charges employeur et effet des 4 000 places supplémentaires annuelles, dont le coût marginal par cohorte n’est pas publié.',
     },
     {
+      id: 'polony-outre-mer',
+      libelle: 'Outre-mer — mesures nouvelles annuelles (repère du programme dédié)',
+      categorie: 'conso_publique_hausse',
+      montantAnneePleine: 0.495,
+      profil: PLEIN,
+      statut: 'officiel-programme',
+      refs: ['POLONY_OUTRE_MER'],
+      note: 'Environ 495 M€ par an. Les dépenses ponctuelles (dette calédonienne, indemnisations nucléaires) et le fonds de 5 Md€ à expertiser ne sont pas comptés.',
+    },
+    {
       id: 'polony-rail',
       libelle: 'Infrastructures et terminaux du fret ferroviaire — enveloppe totale étalée',
       categorie: 'inv_public',
@@ -146,9 +160,10 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
       typeEnveloppe: 'pole_bancaire_national',
       partAjoutCapaciteProductive: 0.45,
       description:
-        'Fonds souverain industriel alimenté par l’épargne avec incitations fiscales et à gestion publique : 27 Md€/an pendant 15 ans, hors APU. Capacité de fonds ≥400 Md€ non comptée comme dépense. Exécution médiane de 60 % du pôle bancaire national et 45 % d’ajout capacitaire net ; objectif d’1 million d’emplois en 2040 non converti en embauches annuelles.',
+        'Fonds souverain industriel alimenté par l’épargne avec incitations fiscales et à gestion publique : 27 Md€/an pendant 15 ans, hors APU. Capacité de fonds ≥400 Md€ non comptée comme dépense. Exécution médiane de 60 % du pôle bancaire national et 45 % d’ajout capacitaire net ; objectif d’1 million d’emplois en 2040 non converti en embauches annuelles. Le discours du 12/12/2026 évoque 40 Md€/an pendant dix ans et 2037 : la version écrite des 15 mesures est conservée.',
       refs: [
         'POLONY_MESURES',
+        'POLONY_DISCOURS',
         'PISANI_FERRY_MAHFOUZ_2023',
         'DG_TRESOR_2025',
         'FUNCAS_NGEU',

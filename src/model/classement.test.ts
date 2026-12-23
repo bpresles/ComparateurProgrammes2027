@@ -158,7 +158,7 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('intègre Gini, pauvreté et pouvoir d’achat au global et au détail macro Économie', () => {
+  it('intègre Gini, pauvreté et pouvoir d’achat au global et au détail Économie', () => {
     const cmp = calculerComparaison('median')
     for (const critere of ['gini', 'pauvrete', 'pouvoirAchat'] as const) {
       const res = calculerClassement(cmp, critere, '2027-2035')
@@ -178,12 +178,39 @@ describe('Classement des programmes économiques', () => {
       'eco-f-m5',
       'eco-f-m6',
       'eco-f-m7',
-      'eco-f-m8',
     ])
     expect(details.reduce((s, d) => s + d.score, 0)).toBeCloseTo(dimension.score, 8)
     expect(details.reduce((s, d) => s + d.max, 0)).toBeCloseTo(dimension.max, 8)
-    expect(details.slice(-3).map((d) => d.libelle).join(' ')).toContain('Gini')
-    expect(details.slice(-3).map((d) => d.libelle).join(' ')).toContain('Pauvreté')
-    expect(details.slice(-3).map((d) => d.libelle).join(' ')).toContain('Pouvoir d’achat')
+    expect(details.slice(-2).map((d) => d.libelle).join(' ')).toContain('Gini')
+    expect(details.slice(-2).map((d) => d.libelle).join(' ')).toContain('Pauvreté')
+  })
+
+  it('note le pouvoir d’achat simulé dans eco-d3 (10 points) et plus dans eco-d1, poids inchangés', () => {
+    const cmp = calculerComparaison('median')
+    const dims = (comparaison: typeof cmp) =>
+      calculerEvaluationCategorie('economie', 'melenchon', comparaison).evaluationFond.dimensions
+    const [d1, , d3] = dims(cmp)
+
+    expect(dims(cmp).map((d) => d.max)).toEqual([35, 25, 20, 20])
+    expect((d1.detailMacro ?? []).some((c) => c.libelle.includes('Pouvoir d’achat'))).toBe(false)
+    expect(d3.detailMacro).toHaveLength(1)
+    expect(d3.detailMacro![0].max).toBe(10)
+    expect(d3.detailMacro![0].libelle).toContain('Pouvoir d’achat')
+    expect(d3.impactsAppliques.length).toBeGreaterThan(0)
+
+    // Monotonie : seul l’indice final de pouvoir d’achat du candidat est relevé.
+    const points = cmp.candidats.find((c) => c.id === 'melenchon')!.points
+    const dernier = points[points.length - 1]
+    const avec = (indice: number) =>
+      dims({
+        ...cmp,
+        candidats: cmp.candidats.map((c) =>
+          c.id === 'melenchon'
+            ? { ...c, points: [...points.slice(0, -1), { ...dernier, pouvoirAchatMedian: indice }] }
+            : c,
+        ),
+      })[2].score
+    expect(avec(105)).toBeGreaterThan(avec(95))
+    expect(avec(105) - avec(95)).toBeCloseTo(5, 8)
   })
 })

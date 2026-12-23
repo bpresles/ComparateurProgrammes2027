@@ -1,5 +1,4 @@
 import type { MesureThematique } from '../../../model/programmesTypes'
-import { nonPublie } from './shared'
 
 /** Natacha Polony — Finances publiques, 15 axes ; les montants officiels ne sont pas convertis en bouclage net. */
 export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
@@ -13,7 +12,7 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'HCFP'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'HCFP'],
   },
   {
     axeId: 'fin-2',
@@ -28,6 +27,7 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
   },
   {
     axeId: 'fin-3',
+    mesuresModele: ['polony-niches'],
     titre: '30 Md€ de niches et 5 Md€ de patrimoines, sans bouclage net',
     resume:
       'Les montants de 30 Md€ d’économies sur les niches fiscales et 5 Md€ de recettes sur les très hauts patrimoines et méga-héritages sont officiellement affichés. Leur périodicité, leur conversion en flux annuel et leurs interactions ne sont pas publiées.',
@@ -40,31 +40,13 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
   },
   {
     axeId: 'fin-4',
-    titre: 'Déplacer les prélèvements du travail vers la richesse',
-    resume:
-      'La refonte doit réduire les prélèvements sur le travail et la production tout en faisant davantage contribuer les revenus du capital et les très hauts patrimoines. Les taux et l’assiette de la CSG ne sont pas publiés.',
-    niveauPrecision: 'orientation',
+    titre: 'Plus de progressivité et prélèvements déplacés vers la richesse',
+    resume: 'La refonte doit alléger le travail et la production, faire davantage contribuer le capital et les très hauts patrimoines, et ajouter des tranches à l’impôt sur le revenu. Taux, seuils et assiette de la CSG ne sont pas publiés.',
+    niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'KLEVEN_2020', 'CAE', 'IPP_FISCALITE'],
-    impactsFond: [
-      {
-        dimensionId: 'fin-d3',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'Le déplacement vers la richesse peut rendre le système plus progressif, mais la mobilité des assiettes et l’incidence de la CSG rendent le bouclage incertain.',
-        theses: {
-          theseFavorable:
-            'Mieux taxer les revenus du capital et alléger le travail peut améliorer à la fois l’équité et le coût du travail.',
-          risqueOuCritique:
-            'Les revenus mobiles peuvent être déplacés ou optimisés, et une CSG mal calibrée peut peser sur l’épargne ou l’activité.',
-        },
-        refs: ['KLEVEN_2020', 'CAE', 'IPP_FISCALITE'],
-      },
-    ],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'KLEVEN_2020', 'CAE', 'IPP_FISCALITE'],
   },
   {
     axeId: 'fin-5',
@@ -77,17 +59,6 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
     refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024', 'IPP_FISCALITE'],
-    impactsFond: [
-      {
-        dimensionId: 'fin-d4',
-        amplitude: 0.5,
-        horizon: 'court-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Le gain de net est identifiable pour les salariés concernés, mais la qualité fiscale dépend de la progressivité et du financement de la CSG non publiés.',
-        refs: ['IPP_FISCALITE', 'INSEE_SALAIRES_PRIVE_2024', 'DOLLS_FUEST_PEICHL_2012'],
-      },
-    ],
   },
   {
     axeId: 'fin-6',
@@ -151,35 +122,40 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
         attenuePar:
           'Le dispositif est présenté comme flottant et temporaire, avec réaugmentation possible et accompagnement par les alternatives de transport.',
         theses: {
-          theseFavorable:
-            'Amortir les hausses de carburant peut éviter un choc brutal sur les ménages contraints d’utiliser leur véhicule.',
-          risqueOuCritique:
-            'Une fiscalité trop basse ou durablement gelée réduit les recettes et retarde les investissements de sobriété et de report modal.',
-        },
+              theseFavorable: 'La TICPE flottante protège temporairement le pouvoir d’achat.',
+              risqueOuCritique: 'Elle réduit les recettes et le signal environnemental.',
+            },
         refs: ['TAXE_CARBONE_SUEDE_GJ', 'BENZARTI_CARLONI_2019'],
       },
     ],
   },
-  nonPublie(
-    'fin-9',
-    'Le renforcement de la DGCCRF et de la concurrence outre-mer ne documente pas un plan national chiffré de lutte contre la fraude fiscale et sociale.',
-    ['POLONY_OUTRE_MER', 'POLONY_MESURES', 'COUR_COMPTES_FRAUDE_2025', 'DGFIP_CONTROLE_2025'],
-  ),
+  {
+    axeId: 'fin-9',
+    titre: 'Lutte contre la fraude et l’optimisation abusive',
+    resume:
+      'Le discours place la lutte contre la fraude et les abus de l’optimisation fiscale parmi les conditions de la justice fiscale. Aucun objectif de recettes, moyen de contrôle ou mécanisme n’est publié.',
+    niveauPrecision: 'orientation',
+    niveauChiffrage: 'non-chiffre',
+    vecteurJuridique: 'loi-ordinaire-decret',
+    capaciteExecution: 'directe',
+    refs: ['POLONY_DISCOURS'],
+  },
   {
     axeId: 'fin-10',
+    mesuresModele: ['polony-niches'],
     titre: '30 Md€ d’économies sur les niches fiscales',
     resume:
       'Les dispositifs inefficaces doivent être supprimés et les autres recentrés sur leur utilité économique et sociale, pour un montant affiché de 30 Md€. La liste des niches, le calendrier et les effets redistributifs ne sont pas publiés.',
     badgeChiffre: '30 Md€ de niches',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'chiffre-partiel',
+    niveauChiffrage: 'chiffre-finance',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'CPO_2026', 'COUR_COMPTES'],
     impactsFond: [
       {
         dimensionId: 'fin-d4',
-        amplitude: 1,
+        amplitude: 0.5,
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
         justification:
@@ -242,25 +218,14 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
   },
   {
     axeId: 'fin-13',
-    titre: 'Déficit sous 3 % et négociation européenne, sans emprunt commun publié',
-    resume:
-      'L’objectif de déficit sous 3 % en 2032 s’accompagne d’une volonté de négocier les règles et politiques européennes. Aucun emprunt commun, budget fédéral ou mutualisation nouvelle n’est publié dans les sources disponibles.',
-    niveauPrecision: 'orientation',
+    titre: 'Non précisé à ce stade',
+    resume: 'Aucune position sur le Pacte de stabilité ou un emprunt commun européen trouvée au 23/12/2026 ; la demande sur les droits de douane est traitée dans la catégorie Économie.',
+    niveauPrecision: 'non-precise',
+    natureAbsence: 'non-publie',
     niveauChiffrage: 'non-chiffre',
-    vecteurJuridique: 'accord-ue-ou-traite',
-    capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_MONNAIE', 'POLONY_VIDEO_REVENU', 'HCFP', 'CE_DSM_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'fin-d3',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Une négociation européenne peut améliorer la coordination, mais l’absence de mécanisme commun chiffré limite la portée budgétaire de l’orientation.',
-        refs: ['HCFP', 'CE_DSM_2025', 'EYRAUD_WEBER_2013'],
-      },
-    ],
+    vecteurJuridique: 'non-applicable',
+    capaciteExecution: 'non-applicable',
+    refs: ['POLONY_MESURES'],
   },
   {
     axeId: 'fin-14',
@@ -271,18 +236,7 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'POLONY_HANDICAP', 'POLONY_ENTRETIEN'],
-    impactsFond: [
-      {
-        dimensionId: 'fin-d4',
-        amplitude: 1,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'La programmation pluriannuelle peut protéger l’investissement et rendre les priorités lisibles, sans garantie d’exécution sans enveloppes annuelles.',
-        refs: ['EYRAUD_WEBER_2013', 'BLANCHARD_LEIGH_2013', 'SCHULDENBREMSE_2025'],
-      },
-    ],
+    refs: ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'POLONY_HANDICAP', 'POLONY_ENTRETIEN'],
   },
   {
     axeId: 'fin-15',
@@ -293,6 +247,6 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'RTE_2050'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'RTE_2050'],
   },
 ]

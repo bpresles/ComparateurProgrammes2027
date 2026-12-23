@@ -5,14 +5,13 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-1',
     titre: 'Fonds souverain et loi de programmation industrielle',
-    resume:
-      'Un fonds d’au moins 400 Md€ doit injecter 27 Md€/an pendant 15 ans dans sept filières stratégiques, avec une loi de programmation et un objectif d’un million d’emplois industriels directs d’ici 2040.',
+    resume: 'Les 15 mesures prévoient un fonds d’au moins 400 Md€ injectant 27 Md€/an pendant 15 ans dans sept filières (1 million d’emplois d’ici 2040) ; le discours du 12/12 évoque 40 Md€/an pendant dix ans et 2037. Il annonce aussi un Commissariat au Plan renforcé.',
     badgeChiffre: '27 Md€/an pendant 15 ans',
     niveauPrecision: 'chiffre-calendrier',
-    niveauChiffrage: 'chiffre-partiel',
+    niveauChiffrage: 'chiffre-finance',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'JUHASZ_LANE_RODRIK_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'JUHASZ_LANE_RODRIK_2024'],
   },
   {
     axeId: 'eco-2',
@@ -40,24 +39,27 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
         dimensionId: 'eco-d2',
         amplitude: 0.5,
         horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
+        niveauPreuve: 'debat-academique',
         justification:
           'La conditionnalité productive et le ciblage des aides répondent aux saupoudrages documentés, sans garantie chiffrée sur les emplois ou la valeur ajoutée réellement créés.',
-        refs: ['SENAT_AIDES_2025', 'JUHASZ_LANE_RODRIK_2024'],
+        theses: {
+              theseFavorable: 'Cibler ou retirer des aides peu évaluées améliore l’efficacité de la dépense en faveur des entreprises.',
+              risqueOuCritique: 'Le retrait peut peser brutalement sur les filières aidées si aucune liste ni transition n’est publiée.',
+            },
+            refs: ['SENAT_AIDES_2025', 'JUHASZ_LANE_RODRIK_2024'],
       },
     ],
   },
   {
     axeId: 'eco-4',
     titre: 'Épargne fléchée vers un fonds à gestion publique',
-    resume:
-      'La collecte serait privée et la gestion publique, avec des incitations fiscales et assurantielles pour orienter l’épargne vers les fonds propres des entreprises. Le montant de 400 Md€ est une capacité de fonds, non une dépense publique annuelle.',
+    resume: 'L’épargne des Français serait orientée vers le fonds souverain par des incitations fiscales et une banque publique sans frais de gestion ; les banques de dépôt seraient séparées des banques d’investissement. Les 400 Md€ sont une capacité de fonds, non une dépense publique.',
     badgeChiffre: 'Fonds ≥ 400 Md€',
     niveauPrecision: 'chiffre-calendrier',
-    niveauChiffrage: 'chiffre-partiel',
+    niveauChiffrage: 'chiffre-finance',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DG_TRESOR_2025', 'FUNCAS_NGEU'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DG_TRESOR_2025', 'FUNCAS_NGEU'],
     impactsFond: [
       {
         dimensionId: 'eco-d2',
@@ -86,7 +88,7 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024'],
     impactsFond: [
       {
         dimensionId: 'eco-d3',
@@ -108,14 +110,13 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-6',
     titre: 'Fiscalité des très hauts patrimoines et des méga-héritages',
-    resume:
-      'Une réforme doit rapporter 5 Md€ en taxant les très hauts patrimoines et les héritages de plusieurs millions d’euros, tout en préservant les actifs industriels et productifs. Les seuils, taux et règles anti-abus ne sont pas publiés.',
+    resume: 'Une réforme des très hauts patrimoines et des héritages de plusieurs millions d’euros doit rapporter 5 Md€ en préservant les actifs productifs ; le discours ajoute de nouvelles tranches d’impôt sur le revenu. Seuils, taux et rendement de ces tranches non publiés.',
     badgeChiffre: '5 Md€ de recettes affichées',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'chiffre-partiel',
+    niveauChiffrage: 'chiffre-finance',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'INSEE_SUCCESSIONS', 'CPO_2026', 'KLEVEN_2020'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'INSEE_SUCCESSIONS', 'CPO_2026', 'KLEVEN_2020'],
     impactsFond: [
       {
         dimensionId: 'eco-d4',
@@ -150,18 +151,12 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-8',
     titre: 'Priorité à la production française puis européenne',
-    resume:
-      'La commande publique et la restauration collective doivent privilégier la production française, puis européenne, avec une réciprocité commerciale. La préférence strictement française entre opérateurs de l’UE se heurte à la non-discrimination ; le volet européen pour certains pays tiers est encadré différemment.',
+    resume: 'La commande publique doit privilégier la production française puis européenne ; le discours ajoute la réciprocité commerciale et une taxe carbone sur les importations extra-européennes des filières vitales. La préférence française se heurte à la non-discrimination dans l’UE.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: [
-      'POLONY_MESURES',
-      'POLONY_PRODUIRE',
-      'POLONY_PAYSANS',
-      'UE_DIRECTIVE_2014_24_MARCHES',
-    ],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_PRODUIRE', 'POLONY_PAYSANS', 'UE_DIRECTIVE_2014_24_MARCHES'],
     impactsFond: [
       {
         dimensionId: 'eco-d4',
@@ -173,11 +168,9 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
         attenuePar:
           'La priorité est ensuite européenne et présentée comme négociée, avec une réciprocité plutôt qu’une fermeture générale des échanges.',
         theses: {
-          theseFavorable:
-            'Des débouchés publics réservés peuvent reconstruire des carnets de commandes et des capacités productives nationales ou européennes.',
-          risqueOuCritique:
-            'La discrimination entre fournisseurs peut renchérir les achats publics, réduire la concurrence et provoquer des mesures de rétorsion sur les exportations.',
-        },
+              theseFavorable: 'La préférence soutient des débouchés industriels.',
+              risqueOuCritique: 'Elle expose aux représailles et à des conflits avec les règles européennes.',
+            },
         refs: ['UE_DIRECTIVE_2014_24_MARCHES', 'BREXIT_PORTES_OBR', 'JUHASZ_LANE_RODRIK_2024'],
       },
     ],
@@ -185,26 +178,24 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-9',
     titre: 'Revenu agricole minimal et choc de simplification',
-    resume:
-      'Un agriculteur à temps plein ne devrait pas gagner moins que le SMIC, avec un complément ciblé pouvant être financé par une réorientation de la PAC. Le temps administratif doit être divisé par deux en cinq ans et la restauration publique acheter français lorsque c’est possible.',
+    resume: 'Aucun agriculteur à temps plein ne devrait gagner moins que le SMIC et le temps administratif serait divisé par deux en cinq ans. Le discours annonce un plan décennal de souveraineté agricole, la réciprocité des normes et l’aide à la transmission et à l’installation.',
     badgeChiffre: 'Temps admin. ÷ 2 en 5 ans',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_PAYSANS', 'POLONY_OUTRE_MER'],
+    refs: ['POLONY_DISCOURS', 'POLONY_PAYSANS', 'POLONY_OUTRE_MER'],
   },
   {
     axeId: 'eco-10',
     titre: 'Encadrement des loyers par points et gel de cinq ans',
-    resume:
-      'Un barème national inspiré des Pays-Bas fixerait le loyer maximal selon les caractéristiques du logement ; les loyers nouvellement plafonnés seraient gelés cinq ans sauf amélioration. Le plan associe construction, contrôle des locations touristiques, bureaux vides et taxation des multipropriétaires en zone tendue.',
+    resume: 'Un barème national inspiré des Pays-Bas plafonnerait les loyers, gelés cinq ans sauf amélioration, avec un grand plan de construction et un contrôle des locations touristiques. Le discours fixe l’objectif qu’aucun enfant ne dorme à la rue à la rentrée 2027.',
     badgeChiffre: 'Gel de 5 ans',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'KHOLODILIN_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'KHOLODILIN_2024'],
     impactsFond: [
       {
         dimensionId: 'eco-d3',
@@ -263,7 +254,7 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
     resume:
       'Le projet propose un guichet unique, une règle « une norme créée, deux supprimées » dans l’agriculture et une révision des procédures qui freinent les implantations. La vidéo distingue les normes inutiles des protections environnementales et des droits des travailleurs, sans liste arrêtée.',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'non-chiffre',
+    niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
     refs: ['POLONY_VIDEO_REVENU', 'POLONY_PAYSANS', 'POLONY_ENTRETIEN'],
@@ -276,11 +267,9 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
         justification:
           'La simplification peut réduire délais et coûts fixes, surtout pour les PME, mais une suppression indifférenciée dégraderait des protections sociales et environnementales.',
         theses: {
-          theseFavorable:
-            'Un guichet unique et des procédures coordonnés réduisent les doublons et le temps administratif des entreprises et des usagers.',
-          risqueOuCritique:
-            'Une logique comptable de suppression de normes peut affaiblir la protection des salariés, des consommateurs ou des écosystèmes si les évaluations ne sont pas au cas par cas.',
-        },
+              theseFavorable: 'Réduire les normes et les délais abaisse les coûts fixes des entreprises.',
+              risqueOuCritique: 'Une suppression indifférenciée peut affaiblir des protections sociales ou environnementales.',
+            },
         refs: ['SENAT_AIDES_2025', 'JUHASZ_LANE_RODRIK_2024'],
       },
     ],
@@ -295,38 +284,39 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
     refs: ['POLONY_VIDEO_REVENU', 'POLONY_OUTRE_MER', 'POLONY_PRODUIRE', 'SENAT_AIDES_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'eco-d2',
-        amplitude: 0.5,
-        horizon: 'moyen-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Le recentrage vers les PME et ETI répond à la concentration documentée des aides sur les grands groupes, sans garantie sur la trésorerie ou la survie des entreprises bénéficiaires.',
-        refs: ['SENAT_AIDES_2025', 'POLONY_VIDEO_REVENU'],
-      },
-    ],
   },
   {
     axeId: 'eco-14',
     titre: 'Politique industrielle européenne sans sortie de l’euro',
     resume:
-      'La candidate veut construire des majorités européennes pour les aides d’État, la défense commerciale et la politique industrielle, et demande à la Banque de France de porter une vision française à la BCE dans le respect des traités. Aucun emprunt commun ou budget fédéral n’est proposé dans les sources disponibles.',
+      'La candidate veut construire des majorités européennes pour les aides d’État, la défense commerciale et la politique industrielle, et demande à la Banque de France de porter une vision française à la BCE dans le respect des traités. Elle demande aussi que 90 % de la part nationale des droits de douane revienne au pays de destination. Aucun emprunt commun ou budget fédéral n’est proposé dans les sources disponibles.',
     niveauPrecision: 'orientation',
-    niveauChiffrage: 'non-chiffre',
+    niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MONNAIE', 'POLONY_VIDEO_REVENU', 'POLONY_MESURES'],
+    refs: ['POLONY_MONNAIE', 'POLONY_VIDEO_REVENU', 'POLONY_MESURES', 'POLONY_DISCOURS'],
   },
   {
     axeId: 'eco-15',
     titre: 'EDF public et participations stratégiques de l’État',
-    resume:
-      'La vidéo demande de faire d’EDF un véritable monopole d’État et prévoit que l’État puisse prendre des participations, nationaliser temporairement ou préempter des actifs immatériels stratégiques. Le coût de ces opérations et leur articulation avec le marché européen ne sont pas chiffrés.',
+    resume: 'EDF retrouverait un statut de service public national monopolistique et l’État pourrait prendre des participations, nationaliser temporairement ou préempter des actifs stratégiques. Coût et articulation avec le marché européen non chiffrés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'RTE_2050'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'POLONY_EDF_2026', 'RTE_2050'],
+    impactsFond: [
+      {
+        dimensionId: 'eco-d4',
+        amplitude: -0.5,
+        horizon: 'moyen-terme',
+        niveauPreuve: 'evaluation-institutionnelle',
+        libelle: 'Monopole public d’EDF hors des règles européennes de concurrence',
+        justification:
+          'Rétablir un monopole public d’EDF, en rompant avec la mise en concurrence européenne et sans modalités publiées, expose à des contentieux européens.',
+        risqueJuridiqueUe: true,
+        refs: ['POLONY_EDF_2026', 'CE_MECANISME_IBERIQUE'],
+      },
+    ],
   },
 ]

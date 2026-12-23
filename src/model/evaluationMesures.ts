@@ -120,13 +120,20 @@ export function calculerRatiosMesures(
  *   (accord-ue-ou-traite relevé), mais les contraintes capacitaires et domestiques restent identiques au médian.
  * - En « Scénario médian », un effet positif dépendant d'un accord UE/traité ou d'une contrainte majeure
  *   est pondéré à la baisse (facteur ∈ [0,56 ; 1,0]).
- * - Les amplitudes négatives (effets pervers documentés) restent à 1,0 dans les trois scénarios.
+ * - Les amplitudes négatives (effets pervers documentés) restent à 1,0 dans les trois scénarios, sauf
+ *   lorsque le tort est un conflit avec le droit de l'Union (`risqueJuridiqueUe`) : 1,0 à traités constants,
+ *   puis le complément à 1 du score juridique « accord UE ou traité » du scénario (ce verrou levé réduit
+ *   d'autant le risque de contentieux).
  */
 export function coefficientRealisationFond(
   mesure: MesureThematique,
   amplitude: number,
   scenario: ScenarioExecution,
+  risqueJuridiqueUe?: boolean,
 ): number {
+  if (amplitude < 0 && risqueJuridiqueUe && scenario !== 'median') {
+    return 1 - SCORE_JURIDIQUE[scenario]['accord-ue-ou-traite']
+  }
   if (amplitude <= 0 || scenario === '100') return 1.0
   const j = SCORE_JURIDIQUE[scenario][mesure.vecteurJuridique]
   const k = SCORE_CAPACITE[scenario][mesure.capaciteExecution]

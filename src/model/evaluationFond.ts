@@ -43,11 +43,11 @@ function calculerScoreDimensionMacro(
     const gainPibPotentielPct = (p2035.pibPotentiel / base2035.pibPotentiel - 1) * 100
     const scoreCroiss = ligne.sousScores.croissance
     const scorePotentiel = clamp01((gainPibPotentielPct - -3.0) / (4.0 - -3.0)) * 100
-    // La structure historique est conservée : 45 % croissance + 30 % potentiel + 25 % score global.
-    // Le score global compte désormais 7 critères ; on décompose ses 25 % pour rendre chaque
-    // contribution visible, y compris les trois indicateurs distributionnels.
+    // La structure historique est conservée : 45 % croissance + 30 % potentiel + 25 % autres critères.
+    // Ces 25 % se répartissent à parts égales entre 6 des 7 critères du score global : le pouvoir
+    // d’achat médian n’y figure pas, il est noté dans la dimension qui porte son intitulé (eco-d3).
     const poidsGlobal = 0.25
-    const poidsCritereGlobal = poidsGlobal / 7
+    const poidsCritereGlobal = poidsGlobal / 6
     const poidsCroissance = 0.45 + poidsCritereGlobal
     const poidsPotentiel = 0.3
     const pct =
@@ -58,8 +58,7 @@ function calculerScoreDimensionMacro(
           ligne.sousScores.deficit +
           ligne.sousScores.dette +
           ligne.sousScores.gini +
-          ligne.sousScores.pauvrete +
-          ligne.sousScores.pouvoirAchat)
+          ligne.sousScores.pauvrete)
     const score = (pct / 100) * dim.poids
     const detail = (
       id: string,
@@ -83,7 +82,7 @@ function calculerScoreDimensionMacro(
           `Croissance réelle moy. 2027–2035 (${fmtNombre(ligne.metriques.croissance, 2, true)}\u00A0%/an)`,
           scoreCroiss,
           poidsCroissance,
-          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.croissance.labelReference} ; poids direct 45 % + part du score global.`,
+          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.croissance.labelReference} ; poids direct 45 % + part des autres critères.`,
         ),
         detail(
           'eco-f-m2',
@@ -126,13 +125,6 @@ function calculerScoreDimensionMacro(
           ligne.sousScores.pauvrete,
           poidsCritereGlobal,
           `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pauvrete.labelReference} ; seuil mobile, plus bas est meilleur.`,
-        ),
-        detail(
-          'eco-f-m8',
-          `Pouvoir d’achat médian réel (${fmtNombre(ligne.metriques.pouvoirAchat, 1)} base 100 en 2026)`,
-          ligne.sousScores.pouvoirAchat,
-          poidsCritereGlobal,
-          `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pouvoirAchat.labelReference} ; plus haut est meilleur.`,
         ),
       ],
     }
@@ -223,6 +215,44 @@ function calculerScoreDimensionMacro(
   }
 }
 
+/**
+ * Dimension mixte : une part fixe des points vient du pouvoir d’achat médian simulé (même sous-score
+ * et même échelle que le classement), le reste des mesures, évaluées comme une dimension non simulée.
+ */
+function evaluerDimensionMixte(
+  dim: DimensionFond,
+  pointsSimules: number,
+  mesures: readonly MesureThematique[],
+  scenario: ScenarioExecution,
+  candidatId: CandidatId,
+  comparaison: ComparaisonComplete,
+): SousNoteDimensionFond {
+  const ligne = calculerClassement(comparaison, 'global', '2027-2035').lignes.find(
+    (l) => l.id === candidatId,
+  )!
+  const scoreSimule = (ligne.sousScores.pouvoirAchat / 100) * pointsSimules
+  const partMesures = evaluerDimensionNonMacro(
+    { ...dim, poids: dim.poids - pointsSimules },
+    mesures,
+    scenario,
+  )
+
+  return {
+    ...partMesures,
+    score: scoreSimule + partMesures.score,
+    max: dim.poids,
+    detailMacro: [
+      {
+        id: 'eco-f-pa',
+        libelle: `Pouvoir d’achat médian simulé en 2035 (${fmtNombre(ligne.metriques.pouvoirAchat, 1)} base 100 en 2026)`,
+        score: scoreSimule,
+        max: pointsSimules,
+        detail: `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pouvoirAchat.labelReference} ; plus haut est meilleur. Les ${fmtNombre(partMesures.max, 0)} autres points évaluent les mesures : ${fmtNombre(partMesures.score, 1)}/${fmtNombre(partMesures.max, 0)}.`,
+      },
+    ],
+  }
+}
+
 function evaluerDimensionNonMacro(
   dim: DimensionFond,
   mesures: readonly MesureThematique[],
@@ -261,7 +291,7 @@ function evaluerDimensionNonMacro(
     if (!m.impactsFond || m.niveauPrecision === 'non-precise') continue
     for (const imp of m.impactsFond) {
       if (imp.dimensionId !== dim.id) continue
-      const coeffRealisation = coefficientRealisationFond(m, imp.amplitude, scenario)
+      const coeffRealisation = coefficientRealisationFond(m, imp.amplitude, scenario, imp.risqueJuridiqueUe)
       const contributionPonderee = imp.amplitude * coeffRealisation
       deltaBrut += contributionPonderee
       impactsAppliques.push({
@@ -329,7 +359,7 @@ export function evaluerFondSurMesures(
         if (!m.impactsFond || m.niveauPrecision === 'non-precise') continue
         for (const imp of m.impactsFond) {
           if (imp.dimensionId !== dim.id) continue
-          const coeffRealisation = coefficientRealisationFond(m, imp.amplitude, scenario)
+          const coeffRealisation = coefficientRealisationFond(m, imp.amplitude, scenario, imp.risqueJuridiqueUe)
           impactsAppliques.push({
             ...imp,
             axeId: m.axeId,
@@ -360,7 +390,17 @@ export function evaluerFondSurMesures(
       }
     }
 
-    const resDim = evaluerDimensionNonMacro(dim, mesures, scenario)
+    const resDim =
+      dim.pointsSimules && options?.comparaison && options?.candidatId
+        ? evaluerDimensionMixte(
+            dim,
+            dim.pointsSimules,
+            mesures,
+            scenario,
+            options.candidatId,
+            options.comparaison,
+          )
+        : evaluerDimensionNonMacro(dim, mesures, scenario)
     for (const pId of resDim.precedentsIds) precedentsMobilisesSet.add(pId)
     return resDim
   })

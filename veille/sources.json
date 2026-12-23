@@ -1,5 +1,5 @@
 {
-  "description": "Liste des sources officielles surveillées automatiquement pour détecter les mises à jour des programmes de la présidentielle 2027.",
+  "description": "Liste des sources officielles (ou signalées « non officiel » dans leur libellé) surveillées automatiquement pour détecter les mises à jour des programmes de la présidentielle 2027.",
   "sources": [
     {
       "id": "gluck-pp-sitemap",
@@ -22,7 +22,7 @@
       "id": "gluck-wiki-sitemap",
       "candidatId": "glucksmann",
       "candidatNom": "Raphaël Glucksmann",
-      "libelle": "WikiGlucksmann — Sitemap (pages et PDF programme)",
+      "libelle": "WikiGlucksmann (non officiel) — Sitemap (pages et PDF programme)",
       "type": "sitemap",
       "url": "https://www.wikiglucksmann.fr/sitemap.xml",
       "filtreUrl": "(programme|\\.pdf$)"
@@ -31,7 +31,7 @@
       "id": "gluck-wiki-programme",
       "candidatId": "glucksmann",
       "candidatNom": "Raphaël Glucksmann",
-      "libelle": "WikiGlucksmann — Synthèse du programme 2027",
+      "libelle": "WikiGlucksmann (non officiel) — Synthèse du programme 2027",
       "type": "html",
       "url": "https://www.wikiglucksmann.fr/programme.html"
     },
@@ -39,9 +39,49 @@
       "id": "gluck-wiki-pdf",
       "candidatId": "glucksmann",
       "candidatNom": "Raphaël Glucksmann",
-      "libelle": "WikiGlucksmann — PDF du programme 2027",
+      "libelle": "WikiGlucksmann (non officiel) — PDF du programme 2027",
       "type": "pdf",
       "url": "https://www.wikiglucksmann.fr/programme-raphael-glucksmann-2027.pdf"
+    },
+    {
+      "id": "gluck-campagne-sitemap",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Campagne officielle — Sitemap glucks2027.fr",
+      "type": "sitemap",
+      "url": "https://glucks2027.fr/wp-sitemap-posts-page-1.xml"
+    },
+    {
+      "id": "gluck-campagne-ecologie",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Campagne officielle — Révolution écologique",
+      "type": "html",
+      "url": "https://glucks2027.fr/revolution-ecologique/"
+    },
+    {
+      "id": "gluck-livret-ecologie",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Campagne officielle — Livret Révolution écologique (PDF)",
+      "type": "pdf",
+      "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+    },
+    {
+      "id": "gluck-simulateur",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Campagne officielle — Simulateur de salaire",
+      "type": "html",
+      "url": "https://monsalaire.glucks2027.fr/"
+    },
+    {
+      "id": "gluck-pp-acte1",
+      "candidatId": "glucksmann",
+      "candidatNom": "Raphaël Glucksmann",
+      "libelle": "Place Publique — Acte I (PDF)",
+      "type": "pdf",
+      "url": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
     },
     {
       "id": "rn-site-officiel",
@@ -51,6 +91,30 @@
       "type": "html",
       "url": "https://rassemblementnational.fr/",
       "inaccessibleAttendu": true
+    },
+    {
+      "id": "rn-campagne-sitemap",
+      "candidatId": "lepen",
+      "candidatNom": "Marine Le Pen",
+      "libelle": "Marine Le Pen — Site officiel de campagne (sitemap)",
+      "type": "sitemap",
+      "url": "https://marinelepen.com/sitemap.xml"
+    },
+    {
+      "id": "rn-contre-budget-2027",
+      "candidatId": "lepen",
+      "candidatNom": "Marine Le Pen",
+      "libelle": "RN — Contre-budget 2027 (PDF officiel)",
+      "type": "pdf",
+      "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+    },
+    {
+      "id": "rn-deputes",
+      "candidatId": "lepen",
+      "candidatNom": "Marine Le Pen",
+      "libelle": "Groupe RN à l’Assemblée nationale — page d’accueil et livrets",
+      "type": "html",
+      "url": "https://deputes-rn.fr/"
     },
     {
       "id": "lisnard-ne-sitemap",
@@ -65,9 +129,49 @@
       "id": "lisnard-simulateur",
       "candidatId": "lisnard",
       "candidatNom": "David Lisnard",
-      "libelle": "Équipe David Lisnard 2027 — Simulateur budgétaire officiel",
+      "libelle": "Simulateur Lisnard 2027 — initiative de soutiens (non officiel, à titre d’index)",
       "type": "html",
       "url": "https://simulateur-lisnard2027.fr/"
+    },
+    {
+      "id": "lisnard-posts-sitemap",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "Nouvelle Énergie — Sitemap des actualités et entretiens",
+      "type": "sitemap",
+      "url": "https://www.unenouvelleenergie.fr/posts-sitemap.xml"
+    },
+    {
+      "id": "lisnard-site-candidat",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "David Lisnard 2027 — Site officiel du candidat",
+      "type": "html",
+      "url": "https://www.lisnard2027.fr/"
+    },
+    {
+      "id": "lisnard-livret-sante",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "Nouvelle Énergie — Carnet Santé (PDF)",
+      "type": "pdf",
+      "url": "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/05/Livret-Sante-Nouvelle-Energie.pdf"
+    },
+    {
+      "id": "lisnard-livret-agriculture",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "Nouvelle Énergie — Carnet Agriculture (PDF)",
+      "type": "pdf",
+      "url": "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/AGRICULTURE.pdf"
+    },
+    {
+      "id": "lisnard-livre-noir",
+      "candidatId": "lisnard",
+      "candidatNom": "David Lisnard",
+      "libelle": "Nouvelle Énergie — Livre noir de la bureaucratie (PDF)",
+      "type": "pdf",
+      "url": "https://www.unenouvelleenergie.fr/api/media/file/Nouvelle_energie_Livre_noir_pages_20_24_inversees.pdf"
     },
     {
       "id": "lfi-programme-sitemap",
@@ -102,6 +206,142 @@
       "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/plan_SANTE_lowres.pdf"
     },
     {
+      "id": "lfi-pdf-textile",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan d’investissement productif textile",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/Plan_investisssement_TEXTILE.pdf"
+    },
+    {
+      "id": "lfi-pdf-nature",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan d’investissement productif Nature",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-INVESTISSEMENT-NATURE-version-web.pdf"
+    },
+    {
+      "id": "lfi-pdf-ruralite",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique Ruralités",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/plan_RURALITE_web.pdf"
+    },
+    {
+      "id": "lfi-pdf-esr",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique enseignement supérieur, recherche et formation continue",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/plan_ESR_lowres.pdf"
+    },
+    {
+      "id": "lfi-pdf-pauvrete",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique « Abolir la pauvreté »",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ABOLIR-LA-PAUVRETE.pdf"
+    },
+    {
+      "id": "lfi-pdf-enfance",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique droits des enfants",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-ENFANCE_ST.pdf"
+    },
+    {
+      "id": "lfi-pdf-feminisme",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique pour une société féministe et émancipatrice",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-CONSTRUIRE-UNE-SOCIETE-FEMINISTE-ET-EMANCIPATRICE.pdf"
+    },
+    {
+      "id": "lfi-pdf-mer",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique Mer",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/PLAN-MER_ST.pdf"
+    },
+    {
+      "id": "lfi-pdf-eau",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique « Faire de l’eau un bien commun »",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/plan_EAU_web.pdf"
+    },
+    {
+      "id": "lfi-pdf-handicap",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique handicap",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-HANDICAP_ST.pdf"
+    },
+    {
+      "id": "lfi-pdf-laicite",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique laïcité",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN_THEMATIQUE_LAICITE_Version-Web.pdf"
+    },
+    {
+      "id": "lfi-pdf-animaux",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique condition animale",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-CONDITION-ANIMAL_version-web.pdf"
+    },
+    {
+      "id": "lfi-pdf-outremer",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique Outre-mer",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf"
+    },
+    {
+      "id": "lfi-pdf-sport",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan thématique « Défendre un sport populaire »",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-THEMATIQUE-SPORT_WEB-1.pdf"
+    },
+    {
+      "id": "lfi-pdf-pole-bancaire",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Pôle public bancaire",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/DP-POLE-PUBLIC-BANCAIRE_ST.pdf"
+    },
+    {
+      "id": "lfi-pdf-btp",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan BTP/logement",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/09/M-27-PLAN-BTP-LOGEMENT.pdf"
+    },
+    {
+      "id": "lfi-pdf-auto",
+      "candidatId": "melenchon",
+      "candidatNom": "Jean-Luc Mélenchon",
+      "libelle": "La France insoumise — PDF Plan automobile",
+      "type": "pdf",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/PLAN-AUTO_Vf_ST.pdf"
+    },
+    {
       "id": "philippe-sitemap",
       "candidatId": "philippe",
       "candidatNom": "Édouard Philippe",
@@ -117,6 +357,54 @@
       "libelle": "Édouard Philippe — Page Programme",
       "type": "html",
       "url": "https://www.edouardphilippe.fr/programme"
+    },
+    {
+      "id": "philippe-comptes",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Programme Finances publiques",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+    },
+    {
+      "id": "philippe-retraites",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Programme Retraites",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/programme/retraites"
+    },
+    {
+      "id": "philippe-sante",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Programme Santé",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/programme/sante"
+    },
+    {
+      "id": "philippe-qr-ecole",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Questions-réponses École",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/questions-reponses/ecoles"
+    },
+    {
+      "id": "philippe-qr-sante",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Questions-réponses Santé",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/questions-reponses/sante"
+    },
+    {
+      "id": "philippe-actualites",
+      "candidatId": "philippe",
+      "candidatNom": "Édouard Philippe",
+      "libelle": "Édouard Philippe — Actualités",
+      "type": "html",
+      "url": "https://www.edouardphilippe.fr/actualites"
     },
     {
       "id": "horizons-pages-sitemap",
@@ -168,6 +456,30 @@
       "url": "https://www.npolony.fr/projet/handicap"
     },
     {
+      "id": "polony-ecole",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — Livre École",
+      "type": "html",
+      "url": "https://www.npolony.fr/projet/ecole"
+    },
+    {
+      "id": "polony-ecole-pdf",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — PDF du livre École",
+      "type": "pdf",
+      "url": "https://www.npolony.fr/projet/ecole/programme-ecole.pdf"
+    },
+    {
+      "id": "polony-discours",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — Discours officiels",
+      "type": "html",
+      "url": "https://www.npolony.fr/discours/premier-meeting"
+    },
+    {
       "id": "retailleau-sitemap",
       "candidatId": "retailleau",
       "candidatNom": "Bruno Retailleau",
@@ -192,6 +504,55 @@
       "type": "sitemap",
       "url": "https://republicains.fr/page-sitemap.xml",
       "filtreUrl": "(projet|programme|propositions|plan|econom|retraite|sante|ecole)"
+    },
+    {
+      "id": "retailleau-faq",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Avec Retailleau — FAQ",
+      "type": "html",
+      "url": "https://www.avecretailleau.fr/projet/faq"
+    },
+    {
+      "id": "retailleau-comptes-publics-pdf",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Retailleau — Fiches comptes publics",
+      "type": "pdf",
+      "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+    },
+    {
+      "id": "retailleau-immigration-pdf",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Retailleau — Livret Immigration",
+      "type": "pdf",
+      "url": "https://www.avecretailleau.fr/api/media/file/LR_Reprendre%20le%20contro%CC%82le%20de%20l'immigration%20v111126-3.pdf"
+    },
+    {
+      "id": "retailleau-universite-pdf",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Retailleau — Livret Université",
+      "type": "pdf",
+      "url": "https://www.avecretailleau.fr/api/media/file/LR_Rendre%20%C3%A0%20luniversit%C3%A9%20sa%20grandeur.pdf"
+    },
+    {
+      "id": "retailleau-enfants-pdf",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Retailleau — Dossier Protéger nos enfants",
+      "type": "pdf",
+      "url": "https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf"
+    },
+    {
+      "id": "lr-posts-sitemap",
+      "candidatId": "retailleau",
+      "candidatNom": "Bruno Retailleau",
+      "libelle": "Les Républicains — Sitemap des actualités (tribunes et entretiens)",
+      "type": "sitemap",
+      "url": "https://republicains.fr/post-sitemap.xml",
+      "filtreUrl": "/actualites/2026/"
     }
   ]
 }

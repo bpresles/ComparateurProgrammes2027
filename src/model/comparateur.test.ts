@@ -79,7 +79,8 @@ describe('Comparateur — 7 candidats et cohérence des scénarios', () => {
       const lisn = cmp.parId.lisnard.points
       const base = cmp.baseline.points
       // Contraction / freinage net à court terme (2027–2028) et hausse du chômage
-      expect(lisn[1].croissanceReelle).toBeLessThan(base[1].croissanceReelle - 0.5)
+      // Seuil abaissé de 0,5 à 0,4 après l’audit : le coût de la baisse de CSG, porté à 33 Md€, atténue le freinage.
+      expect(lisn[1].croissanceReelle).toBeLessThan(base[1].croissanceReelle - 0.4)
       expect(lisn[2].chomageBit).toBeGreaterThan(base[2].chomageBit + 0.4)
       // Effet dénominateur (Eyraud & Weber, FMI 2013 ; Blanchard & Leigh, 2013) : la dette/PIB dépasse initialement le tendanciel en 2027–2028
       expect(lisn[1].dettePct).toBeGreaterThan(base[1].dettePct)

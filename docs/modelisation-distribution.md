@@ -153,15 +153,17 @@ Sur l’horizon 2027–2035, la croissance est annualisée, le chômage, le déf
 
 Les échelles absolues de notation sont affichées dans le code et dans le détail : croissance −1 à +2,5 %/an ; chômage 11,5 à 4,5 % ; déficit 8 à 0 % du PIB ; dette 160 à 60 % du PIB ; Gini 0,45 à 0,20 ; pauvreté 25 à 5 % ; pouvoir d’achat indice 90 à 110. Les trois dernières sont des **conventions de notation**, pas des seuils optimaux estimés.
 
-Dans la section **Économie → Impact sur le fond → D1**, la structure historique est conservée :
+Dans la section **Économie → Impact sur le fond → D1** (35 points), la structure historique est conservée :
 
 \[
 45\%\times score_{croissance}
 +30\%\times score_{PIB\ potentiel}
-+25\%\times score_{global\ 7\ critères}.
++25\%\times score_{6\ autres\ critères}.
 \]
 
-Le détail décompose les 25 % du score global entre les sept critères. Chacun des trois nouveaux indicateurs possède donc une ligne propre, avec sa valeur, son score et son poids, et la somme des lignes est exactement égale à la note D1. La moyenne globale des dix domaines, héritée de cette dimension D1, intègre mécaniquement ces effets.
+Les 25 % se répartissent à parts égales entre croissance, chômage, déficit, dette, Gini et pauvreté relative. Chacun possède une ligne propre, avec sa valeur, son score et son poids, et la somme des lignes est exactement égale à la note D1.
+
+Depuis le 23/12/2026, le **pouvoir d’achat médian** est noté dans la dimension **D3 « Pouvoir d’achat & résilience prix/logement »** (20 points) et non plus dans D1 : 10 points viennent de son sous-score (échelle 90 → 110, la même que le classement) et 10 points des mesures documentées (socle 50 %, saturation, pénalité d’inaction, coefficients de réalisation). Le changement supprime un double compte et aligne la note sur son intitulé ; il s’applique à l’identique aux sept candidats. Les graphiques, tableaux, indicateurs et le classement macro à sept critères sont inchangés.
 
 ## 5. Preuves, précédents et limites de interprétation
 

@@ -127,6 +127,75 @@ export function PageMethode({ onNaviguer }: Props) {
       </section>
 
       <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
+        <h2 className="text-lg font-bold">Règles communes de codage des programmes</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
+          <li>
+            <strong className="text-ink">Périmètre délimité :</strong> une économie, une recette, une baisse ou une dépense n’est comptée que si le candidat désigne sur quoi porte l’effort (budget, dispositif, catégorie d’organismes, de bénéficiaires ou de prélèvements). Un solde global, une sphère entière ou un effet indirect sont écartés. Montants écartés, par an : M. Le Pen, 17 Md€ d’économies et environ 12 Md€ de dépenses (mesures sectorielles au-delà des 3 Md€ inscrits pour 2027) ; D. Lisnard, 15 Md€ d’économies et environ 70 Md€ de restitutions ; É. Philippe, 67 Md€ d’économies ; aucun pour les quatre autres candidats.
+          </li>
+          <li>
+            <strong className="text-ink">Source exigée :</strong> pour tous les candidats, une position introuvable dans une source précise (datée, ou consultée à une date connue) est classée « Non précisée ».
+          </li>
+          <li>
+            <strong className="text-ink">Statu quo :</strong> conserver l’existant ne crée ni bonus ni malus au titre d’une mesure ; seule l’inaction assumée face à un problème structurel documenté applique la pénalité décrite plus bas.
+          </li>
+          <li>
+            <strong className="text-ink">Impact sur le fond :</strong> il exige une source institutionnelle ou académique, le programme ne prouvant que l’existence de la mesure ; une simple orientation est limitée à ±0,5.
+          </li>
+          <li>
+            <strong className="text-ink">Symétrie :</strong> une même mesure reçoit les mêmes effets, dans les deux sens, quel que soit le candidat (âge de départ, assurance chômage, arrêts maladie, référendums).
+          </li>
+          <li>
+            <strong className="text-ink">Conflit avec le droit de l’Union (règle du 23/12/2026) :</strong> lorsque le tort retenu est un conflit avec le droit de l’Union européenne (contentieux, procédure d’infraction), cet effet négatif compte en entier en scénario médian, à 15 % en scénario de révision des traités et à 45 % en scénario « Programme à 100 % », car les verrous levés y réduisent d’autant le risque. Cela ne vaut ni pour la Constitution, ni pour la Convention européenne des droits de l’homme et les conventions hors Union, ni pour les effets économiques, techniques ou sociaux, représailles commerciales comprises. Un effet mêlant les deux natures est scindé en deux parts ; s’il est trop faible pour l’être, son caractère dominant l’emporte.
+          </li>
+          <li>
+            <strong className="text-ink">Impôts de production (règle du 23/12/2026) :</strong> une réforme d’ensemble touchant plusieurs de ces impôts compte pour ±1, une mesure visant un seul d’entre eux pour ±0,5, quel que soit le montant.
+          </li>
+          <li>
+            <strong className="text-ink">Pouvoir d’achat, changement du 23/12/2026 :</strong> il est passé de la dimension macroéconomique à la dimension « Pouvoir d’achat &amp; résilience prix/logement » de l’Économie, pour supprimer un double compte et aligner cette note sur son intitulé. La règle s’applique à l’identique aux sept candidats ; le comparateur macroéconomique, ses graphiques et le classement à sept critères ne changent pas.
+          </li>
+          <li>
+            <strong className="text-ink">Statut du chiffrage (règle du 23/12/2026) :</strong> une mesure est « chiffrée et financée » si un montant en euros propre à son objet principal est publié par le candidat (ou par une évaluation indépendante citée sur la fiche) et si son financement est indiqué, si elle est elle-même une recette ou une économie au rendement publié, ou si elle figure avec son montant dans un budget ou un plan publié ligne par ligne qui la finance. Un total de déficit, de dette ou d’économies sans détail ne suffit pas. Elle est « partiellement chiffrée » s’il existe un montant ou une cible chiffrée (volume, taux, durée, seuil), y compris quand seule la première étape ou un volet accessoire est chiffré, et « non chiffrée » sinon. Un montant estimé par le comparateur ne compte jamais. Un montant contredit par l’audit (hors fourchette) ne peut pas être « chiffré et financé ». Ce statut ne pèse que sur la Qualité formelle.
+          </li>
+          <li>
+            <strong className="text-ink">Montants non publiés par un candidat :</strong> ils proviennent d’une évaluation extérieure identifiée ou constituent des hypothèses du comparateur, jamais présentées comme des chiffres du candidat.
+          </li>
+        </ul>
+        <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Rangs proches à signaler :</strong> en scénario médian, les 5e et 6e rangs du classement macro global sont séparés d’un point (B. Retailleau 43,0 et M. Le Pen 42,0 sur 100, vérification du {DATE_VERIFICATION}). L’audit des chiffrages a inversé leur ordre : un écart de cette taille dépend des hypothèses retenues.
+        </p>
+        <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Limites documentaires :</strong> le « volume 1 » du livret d’É. Philippe n’a pas été consulté (accès par formulaire nominatif) ; le site du Rassemblement national est protégé contre la consultation automatisée ; l’annexe 2027–2031 de son programme a été lue sur une copie hébergée par un tiers ; les programmes complets de R. Glucksmann et de N. Polony sont annoncés pour janvier 2027.
+        </p>
+      </section>
+
+      <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
+        <h2 className="text-lg font-bold">Audit de crédibilité des chiffrages (23/12/2026)</h2>
+        <p className="mt-2 text-ink-soft">
+          Les montants des candidats et du comparateur ont été confrontés à des statistiques, des évaluations et des précédents. La même règle vaut pour les {CANDIDATS.length} candidats :
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
+          <li><strong className="text-ink">Dans la fourchette :</strong> montant inchangé, signalé « contesté » si l’annonce s’écarte de plus de 25 % et de 1 Md€ de l’estimation centrale et qu’une évaluation vérifiée le discute.</li>
+          <li><strong className="text-ink">Hors fourchette, confiance haute ou moyenne :</strong> estimation centrale.</li>
+          <li><strong className="text-ink">Hors fourchette, confiance basse :</strong> borne la plus proche.</li>
+        </ul>
+        <p className="mt-2 text-ink-soft">
+          Le montant annoncé reste affiché et sert au « Programme à 100 % ». Le montant crédible le remplace en scénario Médian et en Révision des traités, à la place du taux d’exécution habituel (sans double décote), le palier juridique continuant de s’appliquer.
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
+          <li><strong className="text-ink">J.-L. Mélenchon :</strong> exonérations au-delà de 2 SMIC 6 Md€ (au lieu de 20) ; ISF et fin du prélèvement forfaitaire 10,5 ; cotisations sur les dividendes 10 (au lieu de 19) ; fraude fiscale 2 sans décote ; conscription ajoutée (11).</li>
+          <li><strong className="text-ink">M. Le Pen :</strong> fraude sociale 4 ; TVA à la source 3 ; agences 2,2 ; rachats d’actions de 2027 environ 1 ; contribution à l’UE 9,5 au plus ; impôt sur la fortune financière 3,5 ; IS sur le chiffre d’affaires 4,6 ; marchés publics 2 ; prix national de l’électricité 0 en Révision des traités ; vente de logements HLM 0 dans les trois scénarios ; mesures sectorielles ajoutées (3). Les recettes d’énergie sont signalées sans être corrigées.</li>
+          <li><strong className="text-ink">D. Lisnard :</strong> baisse de la CSG 33 Md€ (au lieu de 15) ; successions 9 (au lieu de 18).</li>
+          <li><strong className="text-ink">R. Glucksmann :</strong> retour à 62 ans 9 Md€ (au lieu de 14) ; service universel ajouté (3,5).</li>
+          <li><strong className="text-ink">É. Philippe :</strong> service national ajouté (2,6 Md€).</li>
+          <li><strong className="text-ink">B. Retailleau :</strong> agences et contrats des opérateurs 4,9 Md€.</li>
+          <li><strong className="text-ink">N. Polony :</strong> aucun montant corrigé ; niches fiscales signalées.</li>
+        </ul>
+        <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Limites :</strong> une part importante des fourchettes repose sur le jugement ou le calcul de l’auditeur, surtout quand la confiance est basse. Les évaluations de la taxation des très hauts patrimoines divergent fortement (CAE et OFCE notamment). Des économies non démontrées comme irréalistes ne sont pas pour autant garanties. Les recettes d’énergie de M. Le Pen (13,1 Md€) sont contestées mais inchangées, les évaluations de l’audit ne s’accordant pas sur le maximum crédible (11 ou 13). Aucun plafond global sur les prélèvements qui se cumulent n’est appliqué : le plafond envisagé n’a pas été confirmé par la contre-expertise. Détail : docs/audit-chiffrages.md.
+        </p>
+      </section>
+
+      <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
         <h2 className="text-lg font-bold">Module distributionnel — indicateurs 7 à 9</h2>
         <p className="mt-2 text-ink-soft">
           <strong className="text-ink">Définitions.</strong> Le niveau de vie est le revenu disponible du ménage divisé par ses unités de consommation (UC, échelle OCDE modifiée). Le <strong className="text-ink">Gini</strong> vaut 0 en cas d’égalité parfaite et 1 lorsqu’une personne détient tout le revenu. La <strong className="text-ink">pauvreté monétaire relative</strong> est l’indicateur FGT0 : part des personnes dont le niveau de vie est inférieur à 60 % du médian <em>contemporain</em>. Le <strong className="text-ink">pouvoir d’achat médian</strong> est l’indice du niveau de vie médian réel par UC déflaté par l’IPC, base 100 en 2026 ; il ne doit pas être confondu avec le RDB moyen par UC des comptes nationaux.
@@ -149,7 +218,7 @@ export function PageMethode({ onNaviguer }: Props) {
           Les paramètres centraux sont gUC = {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.croissanceUc * 100, 1)} %/an (prolongation de la tendance INSEE 2010–2024, pas une projection officielle), α = 1 et β = {fmtNombre(PARAMETRES_DISTRIBUTION_CENTRAUX.indexationDeviationPrix, 1)} (les revenus suivent la baseline, pas les écarts d’inflation de politique). Le choc de chômage utilise la moyenne UE de Dolls–Fuest–Peichl (2012), pas une élasticité française estimée. La courbe SMIC utilise les élasticités de <em>revenu familial par quantile</em> de Dube (2019) ; son élasticité de pauvreté américaine à seuil absolu n’est pas transposée. Pour la TVA, la transmission retenue est celle des consommateurs à long terme de Benzarti–Carloni (13,6 %), et non 50 %.
         </p>
         <p className="text-ink-soft">
-          <strong className="text-ink">Classement et Impact sur le fond.</strong> Le score Global du Classement combine désormais sept critères à parts égales : croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat. Gini et pauvreté sont triés du plus bas au plus haut, le pouvoir d’achat du plus haut au plus bas. Dans la section Économie, la dimension D1 conserve sa structure (45 % croissance, 30 % PIB potentiel, 25 % score global) et affiche une ligne de contribution pour chacun des sept critères ; la moyenne globale des dix domaines en hérite.
+          <strong className="text-ink">Classement et Impact sur le fond.</strong> Le score Global du Classement combine désormais sept critères à parts égales : croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat. Gini et pauvreté sont triés du plus bas au plus haut, le pouvoir d’achat du plus haut au plus bas. Dans la section Économie, la dimension D1 (35 points) garde sa structure (45 % croissance, 30 % PIB potentiel, 25 % autres critères) ; ces 25 % se répartissent à parts égales entre six critères (croissance, chômage, déficit, dette, Gini, pauvreté relative), avec une ligne de contribution chacun. Le pouvoir d’achat médian simulé est noté dans la dimension « Pouvoir d’achat & résilience prix/logement » (20 points) : 10 points pour l’indicateur, sur l’échelle du classement (indice 90 à 110), et 10 points pour les mesures. La moyenne globale des dix domaines en hérite.
         </p>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <article className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs">
@@ -185,10 +254,10 @@ export function PageMethode({ onNaviguer }: Props) {
             <strong>Qualité formelle (/100)</strong> (indicateur secondaire toujours visible : précision F1 sur 40 pts, chiffrage F2 sur 30 pts et faisabilité F3 sur 30 pts, toujours évaluée à programme 100 %).
           </p>
           <p>
-            <strong>2. Cohérence macroéconomique, socle tendanciel et pénalité d’inaction :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035. Pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>. Afin de garantir une étanchéité complète entre fond et forme : un <strong>livret thématique ou chiffrage non encore publié</strong> reste strictement neutre sur le fond (socle conservé à <strong>50 %</strong>) et n’est sanctionné que dans la <strong>Qualité formelle (F1 / F2)</strong> ; seule une <strong>inaction ou un statu quo assumé</strong> face à un problème structurel documenté déclenche la pénalité de −10 % (socle ramené à <strong>40 %</strong>) sur l’Impact sur le fond. Propriété mécanique à garder à l’esprit : dans une grille centrée sur un socle neutre à 50 %, un programme disposant déjà de nombreux livrets détaillés peut mécaniquement s’éloigner plus nettement de 50 % (à la hausse comme à la baisse) qu’un programme encore parcellaire, dont les dimensions non publiées demeurent ancrées à 50 % sur le fond et sont distinguées dans la Qualité formelle.
+            <strong>2. Cohérence macroéconomique, socle tendanciel et pénalité d’inaction :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035 ; en Économie, la moitié de la dimension « Pouvoir d’achat &amp; résilience prix/logement » l’est aussi. Pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>. Afin de garantir une étanchéité complète entre fond et forme : un <strong>livret thématique ou chiffrage non encore publié</strong> reste strictement neutre sur le fond (socle conservé à <strong>50 %</strong>) et n’est sanctionné que dans la <strong>Qualité formelle (F1 / F2)</strong> ; seule une <strong>inaction ou un statu quo assumé</strong> face à un problème structurel documenté déclenche la pénalité de −10 % (socle ramené à <strong>40 %</strong>) sur l’Impact sur le fond. Propriété mécanique à garder à l’esprit : dans une grille centrée sur un socle neutre à 50 %, un programme disposant déjà de nombreux livrets détaillés peut mécaniquement s’éloigner plus nettement de 50 % (à la hausse comme à la baisse) qu’un programme encore parcellaire, dont les dimensions non publiées demeurent ancrées à 50 % sur le fond et sont distinguées dans la Qualité formelle.
           </p>
           <p>
-            <strong>3. Réalisation et controverses académiques :</strong> en scénario médian, les effets positifs sont pondérés par la faisabilité juridique et capacitaire tandis que les effets négatifs ou d’inertie conservent leur plein poids ; en scénario « Rupture / Révision des traités », les verrous juridiques européens sont levés tout en maintenant les contraintes capacitaires. Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
+            <strong>3. Réalisation et controverses académiques :</strong> en scénario médian, les effets positifs sont pondérés par la faisabilité juridique et capacitaire tandis que les effets négatifs ou d’inertie conservent leur plein poids (hors conflit avec le droit de l’Union, réduit quand les traités sont révisés) ; en scénario « Rupture / Révision des traités », les verrous juridiques européens sont levés tout en maintenant les contraintes capacitaires. Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
           </p>
         </div>
       </section>

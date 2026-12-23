@@ -783,7 +783,7 @@ export function PageClassement({
                         <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">
                           {dim.penaliteInactionAppliquee
                             ? 'Pénalité d’inaction (−10 %) : statu quo assumé.'
-                            : dim.statutCouverture === 'non-publie'
+                            : dim.statutCouverture === 'non-publie' && !dim.detailMacro
                               ? 'Volet non encore publié : neutre sur le fond (50 %), sanctionné en Qualité formelle.'
                               : dim.ancrageEmpirique}
                         </p>

@@ -16,17 +16,6 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'COR_RAPPORT', 'DREES_EVSI_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'ret-d4',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'La souplesse de départ peut mieux tenir compte des carrières et de la santé, mais son effet dépend des incitations financières et des possibilités réelles de maintien en emploi.',
-        refs: ['COR_RAPPORT', 'DREES_EVSI_2025'],
-      },
-    ],
   },
   {
     axeId: 'ret-2',
@@ -46,7 +35,7 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
       'La vidéo envisage une retraite par répartition complétée par une capitalisation étalée sur 15 à 20 ans. Elle refuse une double cotisation immédiate, mais le taux, le financement de transition et le rendement cible ne sont pas chiffrés.',
     badgeChiffre: 'Transition 15–20 ans',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'non-chiffre',
+    niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'BARR_DIAMOND_2009', 'OCDE_PENSIONS_2025'],
@@ -82,7 +71,7 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
       'Le projet propose de ne pas indexer les pensions supérieures à 2 500 € par mois, tout en protégeant les pensions modestes. Le traitement exact du seuil, des pensions proches et de l’abattement fiscal n’est pas détaillé.',
     badgeChiffre: 'Seuil de 2 500 €/mois',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'non-chiffre',
+    niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
     refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'IPP_RETRAITES_2023'],
@@ -116,39 +105,18 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025', 'COR_RAPPORT'],
-    impactsFond: [
-      {
-        dimensionId: 'ret-d4',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Prendre en compte la pénibilité peut éviter des départs prématurés subis et des inégalités d’espérance de vie en bonne santé, sans critères opérationnels publiés.',
-        refs: ['DREES_EVSI_2025', 'COR_RAPPORT'],
-      },
-    ],
   },
   {
     axeId: 'ret-7',
-    titre: 'Carrières et maintien en emploi après 60 ans',
+    titre: 'Non précisé à ce stade',
     resume:
-      'La vidéo demande une politique des carrières et du maintien en emploi après 60 ans pour rendre l’arbitrage de départ réellement possible. Aucune cible chiffrée d’emploi des seniors ou de carrière longue n’est publiée.',
-    niveauPrecision: 'orientation',
+      'Aucune règle sur les départs pour carrière longue ou la prise en compte des interruptions trouvée au 23/12/2026 ; le maintien en emploi après 60 ans est traité dans la catégorie Emploi.',
+    niveauPrecision: 'non-precise',
+    natureAbsence: 'non-publie',
     niveauChiffrage: 'non-chiffre',
-    vecteurJuridique: 'accord-social-ou-lo',
-    capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025', 'OCDE_PENSIONS_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'ret-d4',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Le maintien en emploi est une condition essentielle de la souplesse de départ, mais les sorties par chômage, maladie ou pénibilité peuvent limiter son effet.',
-        refs: ['DREES_EVSI_2025', 'OCDE_PENSIONS_2025'],
-      },
-    ],
+    vecteurJuridique: 'non-applicable',
+    capaciteExecution: 'non-applicable',
+    refs: ['POLONY_VIDEO_REVENU'],
   },
   {
     axeId: 'ret-8',
@@ -160,23 +128,6 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'BARR_DIAMOND_2009', 'COR_RAPPORT'],
-    impactsFond: [
-      {
-        dimensionId: 'ret-d2',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'debat-academique',
-        justification:
-          'L’universalisation peut clarifier les droits et la portabilité, mais la convergence des régimes peut générer des coûts de transition et des conflits sociaux.',
-        theses: {
-          theseFavorable:
-            'Des règles communes par points peuvent améliorer la lisibilité des droits et faciliter les mobilités entre statuts et carrières.',
-          risqueOuCritique:
-            'La convergence de régimes aux règles très différentes peut créer des perdants, des contentieux et un coût de transition non chiffré.',
-        },
-        refs: ['BARR_DIAMOND_2009', 'COR_RAPPORT'],
-      },
-    ],
   },
   {
     axeId: 'ret-9',
@@ -212,7 +163,7 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
     resume:
       'La mesure de participation des retraités aisés reprend le seuil de 2 500 € par mois. Aucune suppression ou réforme de l’abattement fiscal de 10 % n’est publiée ; aucun impact supplémentaire n’est compté pour éviter un doublon avec la mesure de désindexation ci-dessus.',
     niveauPrecision: 'mesure-concrete',
-    niveauChiffrage: 'non-chiffre',
+    niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
     refs: ['POLONY_MESURES', 'IPP_RETRAITES_2023'],
@@ -232,17 +183,6 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'OCDE_PENSIONS_2025', 'DREES_EVSI_2025'],
-    impactsFond: [
-      {
-        dimensionId: 'ret-d4',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Des choix de transition plus souples peuvent améliorer l’adéquation entre santé, emploi et pension, sous réserve d’une information et d’incitations lisibles.',
-        refs: ['OCDE_PENSIONS_2025', 'DREES_EVSI_2025'],
-      },
-    ],
   },
   nonPublie(
     'ret-13',
@@ -264,17 +204,6 @@ export const MESURES_POLONY_RETRAITE: readonly MesureThematique[] = [
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'COR_RAPPORT', 'BARR_DIAMOND_2009'],
-    impactsFond: [
-      {
-        dimensionId: 'ret-d2',
-        amplitude: 0.5,
-        horizon: 'long-terme',
-        niveauPreuve: 'evaluation-institutionnelle',
-        justification:
-          'Une protection juridique de la valeur du point peut renforcer la confiance et la prévisibilité des droits, sans garantir à elle seule l’équilibre financier.',
-        refs: ['COR_RAPPORT', 'BARR_DIAMOND_2009'],
-      },
-    ],
   },
 ]
 
@@ -282,7 +211,7 @@ export const REFERENTIEL_POLONY_RETRAITE: EvaluationReferentielCandidat = {
   criteres: [
     critere('ret-c1', 0.25, 'Les principes de financement sont affirmés, mais aucun solde des régimes à 2030–2040 ni trajectoire de cotisations n’est chiffré.', ['POLONY_VIDEO_REVENU', 'COR_RAPPORT']),
     critere('ret-c2', 0.5, 'La protection des pensions modestes est affichée et les plus hautes pensions sont ciblées, sans minimum de pension ni barème publié.', ['POLONY_MESURES', 'IPP_RETRAITES_2023']),
-    critere('ret-c3', 0.5, 'Pénibilité, carrières et maintien après 60 ans sont explicitement à travailler, sans critères ni droits opérationnels arrêtés.', ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025']),
+    critere('ret-c3', 0.25, 'Pénibilité, carrières et maintien après 60 ans sont explicitement à travailler, sans critères ni droits opérationnels arrêtés.', ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025']),
     critere('ret-c4', 0.25, 'La capitalisation est étalée sur 15 à 20 ans, mais le coût de transition et le besoin de double financement ne sont pas chiffrés.', ['POLONY_VIDEO_REVENU', 'BARR_DIAMOND_2009']),
   ],
 }
