@@ -62,7 +62,7 @@ Calculs statiques du comparateur, en Md€ par an ; les effectifs publics, le re
 
 ## Rangs proches
 
-En scénario médian, É. Philippe (43,6 sur 100), B. Retailleau (43,2) et M. Le Pen (42,5) occupent les 4e, 5e et 6e rangs du classement macro global. L’audit a inversé l’ordre des deux derniers.
+En scénario médian, moins d’un point sépare N. Polony (47,5 sur 100) et R. Glucksmann (47,0), 2e et 3e du classement macro global, comme É. Philippe (43,6) et B. Retailleau (43,2), 4e et 5e. L’audit a inversé l’ordre des deux premiers cités.
 
 ## Limites
 

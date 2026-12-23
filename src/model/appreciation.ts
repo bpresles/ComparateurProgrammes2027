@@ -7,6 +7,7 @@ import type {
   CategorieProgrammeId,
   EvaluationCategorie,
   ModeEvaluation,
+  SousNoteDimensionFond,
 } from './programmesTypes'
 import type { CandidatId } from './types'
 
@@ -56,6 +57,9 @@ const OUVERTURE: Record<NiveauMention, string> = {
   insuffisant: 'Programme insuffisant : trop de lacunes pour valider le niveau attendu.',
   'tres-insuffisant': 'Programme très insuffisant : le sujet n’est quasiment pas traité.',
 }
+
+const OUVERTURE_CHIFFRES_SIMULES =
+  'Programme très insuffisant : le résultat simulé est très loin du niveau attendu.'
 
 const CONSEIL: Record<NiveauMention, string> = {
   felicitations: 'Peu de marges de progression, à condition de tenir ces engagements dans la durée.',
@@ -176,12 +180,32 @@ function extrairePoints(
   return { positifs: trier(positifs), negatifs: trier(negatifs) }
 }
 
+/**
+ * Vrai si la note vient des chiffres simulés : hors dimensions calculées sur la trajectoire (en tout
+ * ou partie), les mesures évaluées ne sont pas elles-mêmes « très insuffisantes ».
+ */
+export function estBasseParChiffresSimules(dimensions: readonly SousNoteDimensionFond[]): boolean {
+  const mesures = dimensions.filter((d) => d.detailMacro === undefined)
+  if (mesures.length === dimensions.length) return false
+  const max = mesures.reduce((a, d) => a + d.max, 0)
+  if (max === 0) return true
+  const note = (mesures.reduce((a, d) => a + d.score, 0) / max) * 100
+  return mentionBaccalaureat(note).niveau !== 'tres-insuffisant'
+}
+
+function ouvertureDomaine(mention: MentionBac, simulee: boolean): string {
+  return mention.niveau === 'tres-insuffisant' && simulee
+    ? OUVERTURE_CHIFFRES_SIMULES
+    : OUVERTURE[mention.niveau]
+}
+
 function appreciationDomaine(
+  ouverture: string,
   mention: MentionBac,
   positifs: readonly PointBulletin[],
   negatifs: readonly PointBulletin[],
 ): string {
-  const parties = [OUVERTURE[mention.niveau]]
+  const parties = [ouverture]
   if (positifs.length > 0) {
     parties.push(`Point fort : ${minuscule(positifs[0].titre).replace(/\.$/, '')}.`)
   }
@@ -226,6 +250,7 @@ export function construireBulletin(
       mode === 'fond' ? ev.evaluationFond.sommeExacte : ev.evaluationFormelle.sommeExacte
     const mention = mentionBaccalaureat(noteSur100)
     const { positifs, negatifs } = extrairePoints(ev, mode)
+    const simulee = mode === 'fond' && estBasseParChiffresSimules(ev.evaluationFond.dimensions)
     return {
       id: cat.id,
       label: cat.label,
@@ -234,7 +259,7 @@ export function construireBulletin(
       mention,
       positifs,
       negatifs,
-      appreciation: appreciationDomaine(mention, positifs, negatifs),
+      appreciation: appreciationDomaine(ouvertureDomaine(mention, simulee), mention, positifs, negatifs),
     }
   })
 

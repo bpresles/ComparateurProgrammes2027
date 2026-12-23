@@ -81,7 +81,7 @@ describe('Évaluation thématique et intégrité des catégories × axes × cand
     }
   })
 
-  it('calcule deux évaluations complètes sur 100 (Impact sur le fond et Qualité formelle) strictement comprises entre 0 et 100', () => {
+  it('calcule deux évaluations complètes sur 100 (Impact sur le fond et Qualité formelle), notes de domaine des programmes réels entre 0 et 100', () => {
     for (const sc of ['median', 'rupture', '100'] as const) {
       const comparaison = calculerComparaison(sc)
 
@@ -102,9 +102,11 @@ describe('Évaluation thématique et intégrité des catégories × axes × cand
           expect(fond.sommeExacte).toBeGreaterThan(0)
           expect(fond.sommeExacte).toBeLessThan(100)
 
+          // Les dimensions simulées suivent des échelles non bornées : elles peuvent être négatives.
           for (const d of fond.dimensions) {
-            expect(d.score).toBeGreaterThanOrEqual(0)
+            expect(Number.isFinite(d.score)).toBe(true)
             expect(d.score).toBeLessThanOrEqual(d.max)
+            if (d.detailMacro === undefined) expect(d.score).toBeGreaterThanOrEqual(0)
           }
 
           // Rétrocompatibilité des champs principaux : pointent vers evaluationFond

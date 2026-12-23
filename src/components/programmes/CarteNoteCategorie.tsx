@@ -3,7 +3,7 @@ import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Scale, X } from 'lucide-react'
 import { CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre } from '../../lib/format'
+import { fmtNombre, largeurBarreNote } from '../../lib/format'
 import type {
   EvaluationCategorie,
   ModeEvaluation,
@@ -12,6 +12,7 @@ import type {
 import type { CandidatId } from '../../model/types'
 import { urlCandidat } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
+import { MentionHorsRepere } from '../ui/MentionHorsRepere'
 import { BadgesPrecedents } from './BadgesPrecedents'
 
 interface Props {
@@ -63,7 +64,7 @@ export function CarteNoteCategorie({
   const scoreActifExact = estModeFond
     ? evaluation.evaluationFond.sommeExacte
     : evaluation.evaluationFormelle.sommeExacte
-  const largeurBarre = Math.max(4, Math.min(100, scoreActifExact))
+  const largeurBarre = largeurBarreNote(scoreActifExact)
   const nbInactions = evaluation.evaluationFond.dimensions.filter(
     (d) => d.penaliteInactionAppliquee,
   ).length
@@ -244,6 +245,7 @@ export function CarteNoteCategorie({
                       {fmtNombre(dim.score, 1)} / {dim.max}
                     </span>
                   </div>
+                  <MentionHorsRepere note={dim.score} max={dim.max} />
                   <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
                     {dim.ancrageEmpirique}
                   </p>
@@ -274,6 +276,7 @@ export function CarteNoteCategorie({
                               {fmtNombre(crit.score, 2)}/{crit.max}
                             </span>
                           </div>
+                          <MentionHorsRepere note={crit.score} max={crit.max} />
                           <p className="text-ink-soft">{crit.detail}</p>
                         </li>
                       ))}

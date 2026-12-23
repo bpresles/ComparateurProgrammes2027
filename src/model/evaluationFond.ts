@@ -1,8 +1,9 @@
 import { CATEGORIES_PROGRAMMES_PAR_ID, PROGRAMMES_THEMATIQUES } from '../data/programmesThematiques'
 import { fmtNombre, fmtPct, fmtPts } from '../lib/format'
-import { calculerClassement, ECHELLES_OBJECTIVES_CLASSEMENT } from './classement'
+import { calculerClassement, ECHELLES_OBJECTIVES_CLASSEMENT, type LigneClassement } from './classement'
 import type { ComparaisonComplete } from './comparateur'
-import { clamp01, coefficientRealisationFond } from './evaluationMesures'
+import { ECHELLE_EVOLUTION_CHOMAGE, ECHELLE_PIB_POTENTIEL, noterSurEchelle } from './echelleNotation'
+import { coefficientRealisationFond } from './evaluationMesures'
 import type {
   CategorieProgrammeId,
   DimensionFond,
@@ -25,170 +26,176 @@ interface OptionsEvaluationFond {
   candidatId?: CandidatId
 }
 
-function calculerScoreDimensionMacro(
-  categorieId: CategorieProgrammeId,
-  dim: DimensionFond,
-  candidatId: CandidatId,
-  comparaison: ComparaisonComplete,
-): { score: number; detailMacro: readonly SousNoteCritere[] } {
-  const classement = calculerClassement(comparaison, 'global', '2027-2035')
-  const ligne = classement.lignes.find((l) => l.id === candidatId)!
+interface ContexteDimensionMacro {
+  dim: DimensionFond
+  candidatId: CandidatId
+  comparaison: ComparaisonComplete
+  ligne: LigneClassement
+}
+
+interface ScoreDimensionMacro {
+  score: number
+  detailMacro: readonly SousNoteCritere[]
+}
+
+function noterEconomie({ dim, candidatId, comparaison, ligne }: ContexteDimensionMacro): ScoreDimensionMacro {
   const ptsCand = comparaison.parId[candidatId].points
   const ptsBase = comparaison.baseline.points
-  const p2026 = ptsCand[0]
   const p2035 = ptsCand[ptsCand.length - 1]
   const base2035 = ptsBase[ptsBase.length - 1]
+  const gainPibPotentielPct = (p2035.pibPotentiel / base2035.pibPotentiel - 1) * 100
+  const scoreCroiss = ligne.sousScores.croissance
+  const scorePotentiel = noterSurEchelle(gainPibPotentielPct, ECHELLE_PIB_POTENTIEL)
+  // La structure historique est conservée : 45 % croissance + 30 % potentiel + 25 % autres critères.
+  // Ces 25 % se répartissent à parts égales entre 6 des 7 critères du score global : le pouvoir
+  // d’achat médian n’y figure pas, il est noté dans la dimension qui porte son intitulé (eco-d3).
+  const poidsGlobal = 0.25
+  const poidsCritereGlobal = poidsGlobal / 6
+  const poidsCroissance = 0.45 + poidsCritereGlobal
+  const poidsPotentiel = 0.3
+  const pct =
+    poidsCroissance * scoreCroiss +
+    poidsPotentiel * scorePotentiel +
+    poidsCritereGlobal *
+      (ligne.sousScores.chomage +
+        ligne.sousScores.deficit +
+        ligne.sousScores.dette +
+        ligne.sousScores.gini +
+        ligne.sousScores.pauvrete)
+  const score = (pct / 100) * dim.poids
+  const detail = (
+    id: string,
+    libelle: string,
+    scoreSur100: number,
+    poids: number,
+    precision: string,
+  ): SousNoteCritere => ({
+    id,
+    libelle,
+    score: (scoreSur100 / 100) * dim.poids * poids,
+    max: dim.poids * poids,
+    detail: precision,
+  })
 
-  if (categorieId === 'economie' && dim.id === 'eco-d1') {
-    const gainPibPotentielPct = (p2035.pibPotentiel / base2035.pibPotentiel - 1) * 100
-    const scoreCroiss = ligne.sousScores.croissance
-    const scorePotentiel = clamp01((gainPibPotentielPct - -3.0) / (4.0 - -3.0)) * 100
-    // La structure historique est conservée : 45 % croissance + 30 % potentiel + 25 % autres critères.
-    // Ces 25 % se répartissent à parts égales entre 6 des 7 critères du score global : le pouvoir
-    // d’achat médian n’y figure pas, il est noté dans la dimension qui porte son intitulé (eco-d3).
-    const poidsGlobal = 0.25
-    const poidsCritereGlobal = poidsGlobal / 6
-    const poidsCroissance = 0.45 + poidsCritereGlobal
-    const poidsPotentiel = 0.3
-    const pct =
-      poidsCroissance * scoreCroiss +
-      poidsPotentiel * scorePotentiel +
-      poidsCritereGlobal *
-        (ligne.sousScores.chomage +
-          ligne.sousScores.deficit +
-          ligne.sousScores.dette +
-          ligne.sousScores.gini +
-          ligne.sousScores.pauvrete)
-    const score = (pct / 100) * dim.poids
-    const detail = (
-      id: string,
-      libelle: string,
-      scoreSur100: number,
-      poids: number,
-      precision: string,
-    ): SousNoteCritere => ({
-      id,
-      libelle,
-      score: (scoreSur100 / 100) * dim.poids * poids,
-      max: dim.poids * poids,
-      detail: precision,
-    })
-
-    return {
-      score,
-      detailMacro: [
-        detail(
-          'eco-f-m1',
-          `Croissance réelle moy. 2027–2035 (${fmtNombre(ligne.metriques.croissance, 2, true)}\u00A0%/an)`,
-          scoreCroiss,
-          poidsCroissance,
-          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.croissance.labelReference} ; poids direct 45 % + part des autres critères.`,
-        ),
-        detail(
-          'eco-f-m2',
-          `Capacité de production (PIB potentiel) en 2035 : ${fmtPct(gainPibPotentielPct, 2, true)} vs tendance sans réforme`,
-          scorePotentiel,
-          poidsPotentiel,
-          'Repère absolu de −3,0 % à +4,0 % de PIB potentiel cumulé en 2035.',
-        ),
-        detail(
-          'eco-f-m3',
-          `Chômage BIT moy. 2027–2035 (${fmtPct(ligne.metriques.chomage, 1)})`,
-          ligne.sousScores.chomage,
-          poidsCritereGlobal,
-          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.chomage.labelReference}.`,
-        ),
-        detail(
-          'eco-f-m4',
-          `Déficit public moy. 2027–2035 (${fmtPct(ligne.metriques.deficit, 1)})`,
-          ligne.sousScores.deficit,
-          poidsCritereGlobal,
-          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.deficit.labelReference}.`,
-        ),
-        detail(
-          'eco-f-m5',
-          `Dette publique en 2035 (${fmtPct(ligne.metriques.dette, 1)})`,
-          ligne.sousScores.dette,
-          poidsCritereGlobal,
-          `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.dette.labelReference}.`,
-        ),
-        detail(
-          'eco-f-m6',
-          `Gini du niveau de vie (${fmtNombre(ligne.metriques.gini, 3)})`,
-          ligne.sousScores.gini,
-          poidsCritereGlobal,
-          `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.gini.labelReference} ; plus bas est meilleur.`,
-        ),
-        detail(
-          'eco-f-m7',
-          `Pauvreté relative sous 60 % du médian (${fmtPct(ligne.metriques.pauvrete, 1)})`,
-          ligne.sousScores.pauvrete,
-          poidsCritereGlobal,
-          `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pauvrete.labelReference} ; seuil mobile, plus bas est meilleur.`,
-        ),
-      ],
-    }
+  return {
+    score,
+    detailMacro: [
+      detail(
+        'eco-f-m1',
+        `Croissance réelle moy. 2027–2035 (${fmtNombre(ligne.metriques.croissance, 2, true)}\u00A0%/an)`,
+        scoreCroiss,
+        poidsCroissance,
+        `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.croissance.labelReference} ; poids direct 45 % + part des autres critères.`,
+      ),
+      detail(
+        'eco-f-m2',
+        `Capacité de production (PIB potentiel) en 2035 : ${fmtPct(gainPibPotentielPct, 2, true)} vs tendance sans réforme`,
+        scorePotentiel,
+        poidsPotentiel,
+        `Repère absolu ${ECHELLE_PIB_POTENTIEL.labelReference}.`,
+      ),
+      detail(
+        'eco-f-m3',
+        `Chômage BIT moy. 2027–2035 (${fmtPct(ligne.metriques.chomage, 1)})`,
+        ligne.sousScores.chomage,
+        poidsCritereGlobal,
+        `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.chomage.labelReference}.`,
+      ),
+      detail(
+        'eco-f-m4',
+        `Déficit public moy. 2027–2035 (${fmtPct(ligne.metriques.deficit, 1)})`,
+        ligne.sousScores.deficit,
+        poidsCritereGlobal,
+        `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.deficit.labelReference}.`,
+      ),
+      detail(
+        'eco-f-m5',
+        `Dette publique en 2035 (${fmtPct(ligne.metriques.dette, 1)})`,
+        ligne.sousScores.dette,
+        poidsCritereGlobal,
+        `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.dette.labelReference}.`,
+      ),
+      detail(
+        'eco-f-m6',
+        `Gini du niveau de vie (${fmtNombre(ligne.metriques.gini, 3)})`,
+        ligne.sousScores.gini,
+        poidsCritereGlobal,
+        `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.gini.labelReference} ; plus bas est meilleur.`,
+      ),
+      detail(
+        'eco-f-m7',
+        `Pauvreté relative sous 60 % du médian (${fmtPct(ligne.metriques.pauvrete, 1)})`,
+        ligne.sousScores.pauvrete,
+        poidsCritereGlobal,
+        `Repère de notation ${ECHELLES_OBJECTIVES_CLASSEMENT.pauvrete.labelReference} ; seuil mobile, plus bas est meilleur.`,
+      ),
+    ],
   }
+}
 
-  if (categorieId === 'finances_publiques' && dim.id === 'fin-d1') {
-    const score = (ligne.sousScores.deficit / 100) * dim.poids
-    return {
-      score,
-      detailMacro: [
-        {
-          id: 'fin-f-m1',
-          libelle: `Déficit public moy. 2027–2035 (${fmtPct(ligne.metriques.deficit, 1)})`,
-          score,
-          max: dim.poids,
-          detail: `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.deficit.labelReference}.`,
-        },
-      ],
-    }
+/** Finances publiques : une dimension entière par sous-note (déficit, puis dette). */
+function noterSousScoreSeul(
+  id: string,
+  libelle: string,
+  critere: 'deficit' | 'dette',
+  { dim, ligne }: ContexteDimensionMacro,
+): ScoreDimensionMacro {
+  const score = (ligne.sousScores[critere] / 100) * dim.poids
+  return {
+    score,
+    detailMacro: [
+      {
+        id,
+        libelle,
+        score,
+        max: dim.poids,
+        detail: `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT[critere].labelReference}.`,
+      },
+    ],
   }
+}
 
-  if (categorieId === 'finances_publiques' && dim.id === 'fin-d2') {
-    const score = (ligne.sousScores.dette / 100) * dim.poids
-    return {
-      score,
-      detailMacro: [
-        {
-          id: 'fin-f-m2',
-          libelle: `Dette publique en 2035 (${fmtPct(ligne.metriques.dette, 1)})`,
-          score,
-          max: dim.poids,
-          detail: `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.dette.labelReference}.`,
-        },
-      ],
-    }
+function noterDeficit(contexte: ContexteDimensionMacro): ScoreDimensionMacro {
+  const libelle = `Déficit public moy. 2027–2035 (${fmtPct(contexte.ligne.metriques.deficit, 1)})`
+  return noterSousScoreSeul('fin-f-m1', libelle, 'deficit', contexte)
+}
+
+function noterDette(contexte: ContexteDimensionMacro): ScoreDimensionMacro {
+  const libelle = `Dette publique en 2035 (${fmtPct(contexte.ligne.metriques.dette, 1)})`
+  return noterSousScoreSeul('fin-f-m2', libelle, 'dette', contexte)
+}
+
+function noterEmploi({ candidatId, comparaison, ligne }: ContexteDimensionMacro): ScoreDimensionMacro {
+  const ptsCand = comparaison.parId[candidatId].points
+  const p2026 = ptsCand[0]
+  const p2035 = ptsCand[ptsCand.length - 1]
+  const scoreChom = ligne.sousScores.chomage * 0.2
+  const deltaChomage = p2035.chomageBit - p2026.chomageBit
+  const scoreBaisse = (noterSurEchelle(deltaChomage, ECHELLE_EVOLUTION_CHOMAGE) / 100) * 15
+  const score = scoreChom + scoreBaisse
+  return {
+    score,
+    detailMacro: [
+      {
+        id: 'emp-f-m1',
+        libelle: `Chômage BIT moy. 2027–2035 (${fmtPct(ligne.metriques.chomage, 1)})`,
+        score: scoreChom,
+        max: 20,
+        detail: `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.chomage.labelReference}.`,
+      },
+      {
+        id: 'emp-f-m2',
+        libelle: `Évolution du chômage en 2035 vs 2026 (${fmtPts(deltaChomage, 1, true)})`,
+        score: scoreBaisse,
+        max: 15,
+        detail: 'Repère absolu de +1,5 pt (0) à −2,5 pts (15) par rapport au socle 2026 (8,2 %).',
+      },
+    ],
   }
+}
 
-  if (categorieId === 'emploi' && dim.id === 'emp-d1') {
-    const scoreChom = ligne.sousScores.chomage * 0.2
-    const deltaChomage = p2035.chomageBit - p2026.chomageBit
-    const scoreBaisse = clamp01((1.5 - deltaChomage) / 4.0) * 15
-    const score = scoreChom + scoreBaisse
-    return {
-      score,
-      detailMacro: [
-        {
-          id: 'emp-f-m1',
-          libelle: `Chômage BIT moy. 2027–2035 (${fmtPct(ligne.metriques.chomage, 1)})`,
-          score: scoreChom,
-          max: 20,
-          detail: `Repère absolu ${ECHELLES_OBJECTIVES_CLASSEMENT.chomage.labelReference}.`,
-        },
-        {
-          id: 'emp-f-m2',
-          libelle: `Évolution du chômage en 2035 vs 2026 (${fmtPts(deltaChomage, 1, true)})`,
-          score: scoreBaisse,
-          max: 15,
-          detail: 'Repère absolu de +1,5 pt (0) à −2,5 pts (15) par rapport au socle 2026 (8,2 %).',
-        },
-      ],
-    }
-  }
-
-  // retraite ret-d1 (30 pts : 15 pts macro + 15 pts couverture COR ret-c1)
+/** Retraite ret-d1 (30 pts : 15 pts macro + 15 pts couverture COR ret-c1). */
+function noterRetraite({ candidatId, ligne }: ContexteDimensionMacro): ScoreDimensionMacro {
   const scoreSout = ((ligne.sousScores.deficit + ligne.sousScores.dette) / 2) * 0.15
   const evalRef = PROGRAMMES_THEMATIQUES.retraite.referentielParCandidat?.[candidatId]
   const corC1 = evalRef?.criteres.find((c) => c.critereId === 'ret-c1')
@@ -213,6 +220,26 @@ function calculerScoreDimensionMacro(
       },
     ],
   }
+}
+
+const NOTATIONS_MACRO: Partial<
+  Record<string, (contexte: ContexteDimensionMacro) => ScoreDimensionMacro>
+> = {
+  'eco-d1': noterEconomie,
+  'fin-d1': noterDeficit,
+  'fin-d2': noterDette,
+  'emp-d1': noterEmploi,
+}
+
+function calculerScoreDimensionMacro(
+  dim: DimensionFond,
+  candidatId: CandidatId,
+  comparaison: ComparaisonComplete,
+): ScoreDimensionMacro {
+  const classement = calculerClassement(comparaison, 'global', '2027-2035')
+  const ligne = classement.lignes.find((l) => l.id === candidatId)!
+  const noter = NOTATIONS_MACRO[dim.id] ?? noterRetraite
+  return noter({ dim, candidatId, comparaison, ligne })
 }
 
 /**
@@ -348,7 +375,6 @@ export function evaluerFondSurMesures(
   const dimensions: SousNoteDimensionFond[] = rubrique.dimensionsFond.map((dim) => {
     if (dim.estDimensionMacro && options?.comparaison && options?.candidatId) {
       const macro = calculerScoreDimensionMacro(
-        categorieId,
         dim,
         options.candidatId,
         options.comparaison,

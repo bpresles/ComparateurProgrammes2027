@@ -65,10 +65,6 @@ export const SCORE_CAPACITE: Record<ScenarioExecution, Record<CapaciteExecution,
   },
 }
 
-export function clamp01(valeur: number): number {
-  return Math.max(0, Math.min(1, valeur))
-}
-
 export function calculerRatiosMesures(
   mesures: readonly MesureThematique[],
   scenario: ScenarioExecution,

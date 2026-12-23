@@ -1,5 +1,6 @@
 import { TOUTES_SERIES } from '../data/candidats'
 import type { ComparaisonComplete } from './comparateur'
+import { ECHELLES_OBJECTIVES_CLASSEMENT, noterSurEchelle, type CritereElementaire } from './echelleNotation'
 import { creerOrdreParId, indexerParId } from './indexation'
 import type { PointAnnuel, ScenarioExecution, SerieId } from './types'
 
@@ -12,7 +13,7 @@ export type CritereClassement =
   | 'gini'
   | 'pauvrete'
   | 'pouvoirAchat'
-export type CritereElementaire = Exclude<CritereClassement, 'global'>
+export { ECHELLES_OBJECTIVES_CLASSEMENT, type CritereElementaire }
 export type HorizonClassement = '2027-2035' | 2030 | 2032 | 2035
 
 export interface MetaCritereClassement {
@@ -196,7 +197,7 @@ export interface LigneClassement {
   ecartBaseline: number
   /** Indique si la ligne fait mieux que « Sans réforme » sur le critère sélectionné (null pour la référence). */
   meilleurQueBaseline: boolean | null
-  /** Pourcentage 0..100 utilisé pour la barre visuelle comparative sur le critère actif. */
+  /** Sous-note du critère actif pour la barre visuelle ; peut sortir de 0..100 (la barre seule est bornée). */
   scoreVisuel: number
   metriques: MetriquesSerieClassement
   ecartsBaseline: MetriquesSerieClassement
@@ -252,63 +253,19 @@ function extraireMetriques(
   }
 }
 
-/**
- * Échelles objectives et absolues (indépendantes de l'échantillon des candidats) :
- * - Croissance : −1,0 %/an (0) à +2,5 %/an (100, forte expansion soutenue)
- * - Chômage BIT : 11,5 % (0, chômage de masse) à 4,5 % (100, plein emploi frictionnel OCDE)
- * - Déficit public : 8,0 % PIB (0, dérive critique) à 0,0 % PIB (100, équilibre budgétaire ; 3 % Maastricht = 62,5)
- * - Dette publique : 160 % PIB (0, tension critique) à 60 % PIB (100, critère de Maastricht)
- * - Gini : 0,45 (0, inégalités très élevées) à 0,20 (100, inégalités faibles)
- * - Pauvreté relative : 25 % (0) à 5 % (100)
- * - Pouvoir d’achat médian : indice 90 (0) à 110 (100), base 100 en 2026
- * Les trois derniers repères sont des conventions de notation explicites, pas des seuils optimaux estimés.
- * Aucun programme ne peut ainsi obtenir artificiellement 100/100 ou 0/100 par simple comparaison relative.
- */
-export const ECHELLES_OBJECTIVES_CLASSEMENT: Record<
-  CritereElementaire,
-  { plancherZero: number; plafondCent: number; labelReference: string }
-> = {
-  croissance: {
-    plancherZero: -1.0,
-    plafondCent: 2.5,
-    labelReference: 'de −1,0 %/an à +2,5 %/an',
-  },
-  chomage: {
-    plancherZero: 11.5,
-    plafondCent: 4.5,
-    labelReference: 'de 11,5 % à 4,5 % (plein emploi)',
-  },
-  deficit: {
-    plancherZero: 8.0,
-    plafondCent: 0.0,
-    labelReference: 'de 8,0 % à 0,0 % du PIB (équilibre)',
-  },
-  dette: {
-    plancherZero: 160.0,
-    plafondCent: 60.0,
-    labelReference: 'de 160 % à 60 % du PIB (Maastricht)',
-  },
-  gini: {
-    plancherZero: 0.45,
-    plafondCent: 0.2,
-    labelReference: 'de 0,45 à 0,20 (convention de notation, pas un optimum estimé)',
-  },
-  pauvrete: {
-    plancherZero: 25.0,
-    plafondCent: 5.0,
-    labelReference: 'de 25 % à 5 % de pauvreté relative (convention de notation)',
-  },
-  pouvoirAchat: {
-    plancherZero: 90.0,
-    plafondCent: 110.0,
-    labelReference: 'd’un indice 90 à 110, base 100 en 2026 (convention de notation)',
-  },
-} as const
-
-function scoreSurEchelleObjective(critere: CritereElementaire, valeur: number): number {
-  const { plancherZero, plafondCent } = ECHELLES_OBJECTIVES_CLASSEMENT[critere]
-  const brut = ((valeur - plancherZero) / (plafondCent - plancherZero)) * 100
-  return Math.max(0, Math.min(100, brut))
+/** Sous-notes sur les échelles objectives (non bornées) et leur moyenne à parts égales. */
+export function calculerSousScores(m: MetriquesSerieClassement): SousScoresClassement {
+  const noter = (critere: CritereElementaire) =>
+    noterSurEchelle(m[critere], ECHELLES_OBJECTIVES_CLASSEMENT[critere])
+  const croissance = noter('croissance')
+  const chomage = noter('chomage')
+  const deficit = noter('deficit')
+  const dette = noter('dette')
+  const gini = noter('gini')
+  const pauvrete = noter('pauvrete')
+  const pouvoirAchat = noter('pouvoirAchat')
+  const global = (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7
+  return { croissance, chomage, deficit, dette, gini, pauvrete, pouvoirAchat, global }
 }
 
 /**
@@ -335,25 +292,7 @@ export function calculerClassement(
 
   const sousScoresParId = new Map<SerieId, SousScoresClassement>()
   for (const [id, m] of metriquesParId.entries()) {
-    const croissance = scoreSurEchelleObjective('croissance', m.croissance)
-    const chomage = scoreSurEchelleObjective('chomage', m.chomage)
-    const deficit = scoreSurEchelleObjective('deficit', m.deficit)
-    const dette = scoreSurEchelleObjective('dette', m.dette)
-    const gini = scoreSurEchelleObjective('gini', m.gini)
-    const pauvrete = scoreSurEchelleObjective('pauvrete', m.pauvrete)
-    const pouvoirAchat = scoreSurEchelleObjective('pouvoirAchat', m.pouvoirAchat)
-    const global =
-      (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7
-    sousScoresParId.set(id, {
-      croissance,
-      chomage,
-      deficit,
-      dette,
-      gini,
-      pauvrete,
-      pouvoirAchat,
-      global,
-    })
+    sousScoresParId.set(id, calculerSousScores(m))
   }
 
   const baseScores = sousScoresParId.get('baseline')!

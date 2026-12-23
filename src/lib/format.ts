@@ -86,3 +86,14 @@ export function resultatExamen(noteSur100: number): ResultatExamen {
   if (NIVEAUX_AVEC_MENTION.has(niveau)) return 'admis-mention'
   return niveau === 'passable' ? 'admis' : 'recale'
 }
+
+/** Libellé d’une note sortie de sa graduation (les repères 0 et 100 ne sont pas des bornes). */
+export function libelleHorsRepere(note: number, max = 100): string | null {
+  if (note < 0) return 'au-delà du repère 0'
+  return note > max ? 'au-delà du repère 100' : null
+}
+
+/** Largeur (%) d’une barre de note : seul l’affichage est borné, jamais la note. */
+export function largeurBarreNote(note: number): number {
+  return Math.max(4, Math.min(100, note))
+}

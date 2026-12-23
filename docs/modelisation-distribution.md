@@ -157,6 +157,10 @@ Sur l’horizon 2027–2035, la croissance est annualisée, le chômage, le déf
 
 Les échelles absolues de notation sont affichées dans le code et dans le détail : croissance −1 à +2,5 %/an ; chômage 11,5 à 4,5 % ; déficit 8 à 0 % du PIB ; dette 160 à 60 % du PIB ; Gini 0,45 à 0,20 ; pauvreté 25 à 5 % ; pouvoir d’achat indice 90 à 110. Les trois dernières sont des **conventions de notation**, pas des seuils optimaux estimés.
 
+**Échelles non bornées (changement du 23/12/2026).** Les repères donnent la pente, ils ne bornent rien : la note est l’interpolation linéaire entre les deux, et peut être négative ou dépasser 100. Il en va de même du PIB potentiel et de l’évolution du chômage dans l’Impact sur le fond. Motif : avec des notes bornées, tout déficit au-delà de 8 % (ou toute dette au-delà de 160 % du PIB) était gratuit, alors que les autres critères continuaient de monter. Seul l’affichage des barres est borné.
+
+Limites : un transfert ciblé sur les ménages modestes, financé par la dette, peut encore relever la note, car la pauvreté, le Gini et le pouvoir d’achat réagissent au même euro contre deux critères de finances publiques ; la version financée par l’impôt sur le revenu ou la CSG reste mieux notée, et les poids égaux sont conservés. Un investissement qui réduit la dette est aussi récompensé. À l’horizon 2030, le coût de la dette est encore peu visible.
+
 Dans la section **Économie → Impact sur le fond → D1** (35 points), la structure historique est conservée :
 
 \[

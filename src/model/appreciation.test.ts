@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from '../data/candidats'
 import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from '../data/programmesThematiques'
-import { construireBulletin } from './appreciation'
+import { construireBulletin, estBasseParChiffresSimules } from './appreciation'
 import { calculerClassementGlobalDomaines } from './classementDomaines'
 import { calculerComparaison } from './comparateur'
+import type { SousNoteDimensionFond } from './programmesTypes'
 
 describe('Bulletin de notes par candidat', () => {
   const cmp = calculerComparaison('median')
@@ -81,5 +82,29 @@ describe('Bulletin de notes par candidat', () => {
         }
       }
     }
+  })
+})
+
+describe('Ouverture d’un domaine très insuffisant', () => {
+  const dim = (score: number, max: number, simulee = false) =>
+    ({ score, max, detailMacro: simulee ? [] : undefined }) as unknown as SousNoteDimensionFond
+
+  it.each([
+    ['aucune dimension simulée', [dim(5, 50), dim(5, 50)], false],
+    ['mesures à 25/100 (limite) et simulation basse', [dim(-10, 50, true), dim(12.5, 50)], true],
+    ['mesures sous 25/100', [dim(-10, 50, true), dim(12, 50)], false],
+    ['domaine entièrement simulé', [dim(-10, 100, true)], true],
+  ] as const)('%s : %#', (_, dimensions, attendu) => {
+    expect(estBasseParChiffresSimules(dimensions)).toBe(attendu)
+  })
+
+  it('attribue la note de finances publiques de D. Lisnard aux chiffres simulés', () => {
+    const cmp = calculerComparaison('median')
+    const domaine = construireBulletin(cmp, 'lisnard').domaines.find((d) => d.id === 'finances_publiques')!
+    expect(domaine.mention.niveau).toBe('tres-insuffisant')
+    expect(domaine.appreciation).toStartWith(
+      'Programme très insuffisant : le résultat simulé est très loin du niveau attendu.',
+    )
+    expect(domaine.appreciation).not.toContain('quasiment pas traité')
   })
 })

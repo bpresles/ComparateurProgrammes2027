@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques'
-import { calculerClassement, CRITERES_CLASSEMENT, HORIZONS_CLASSEMENT } from './classement'
+import {
+  calculerClassement,
+  calculerSousScores,
+  CRITERES_CLASSEMENT,
+  HORIZONS_CLASSEMENT,
+  type MetriquesSerieClassement,
+} from './classement'
 import {
   calculerClassementDomaine,
   calculerClassementGlobalDomaines,
@@ -53,7 +59,7 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('calcule un indice Global objectif (moyenne à parts égales des 7 sous-scores sur repères fixes, sans 0 ni 100 artificiel)', () => {
+  it('calcule un indice Global objectif (moyenne à parts égales des 7 sous-scores sur repères fixes, non bornés)', () => {
     for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = calculerComparaison(sc)
       for (const horizon of HORIZONS_CLASSEMENT) {
@@ -79,8 +85,7 @@ describe('Classement des programmes économiques', () => {
             pouvoirAchat,
             global,
           ]) {
-            expect(s).toBeGreaterThanOrEqual(0)
-            expect(s).toBeLessThanOrEqual(100)
+            expect(Number.isFinite(s)).toBe(true)
           }
           expect(global).toBeCloseTo(
             (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7,
@@ -213,4 +218,53 @@ describe('Classement des programmes économiques', () => {
     expect(avec(105)).toBeGreaterThan(avec(95))
     expect(avec(105) - avec(95)).toBeCloseTo(5, 8)
   })
+})
+
+describe('Sous-notes sur échelles non bornées', () => {
+  const METRIQUES: MetriquesSerieClassement = {
+    croissance: 0.75,
+    chomage: 8,
+    deficit: 4,
+    dette: 110,
+    gini: 0.325,
+    pauvrete: 15,
+    pouvoirAchat: 100,
+  }
+
+  it('note 50 au milieu de chaque échelle', () => {
+    expect(calculerSousScores(METRIQUES)).toEqual({
+      croissance: 50,
+      chomage: 50,
+      deficit: 50,
+      dette: 50,
+      gini: 50,
+      pauvrete: 50,
+      pouvoirAchat: 50,
+      global: 50,
+    })
+  })
+
+  it('donne des notes négatives au-delà du repère 0, reprises dans la moyenne', () => {
+    const notes = calculerSousScores({ ...METRIQUES, deficit: 12, dette: 200 })
+    expect(notes.deficit).toBe(-50)
+    expect(notes.dette).toBe(-40)
+    expect(notes.global).toBeCloseTo((5 * 50 - 50 - 40) / 7, 10)
+  })
+
+  it.each([
+    ['deficit', 4, 1, -12.5],
+    ['deficit', 7.5, 1, -12.5],
+    ['deficit', 12, 1, -12.5],
+    ['dette', 110, 10, -10],
+    ['dette', 155, 10, -10],
+    ['dette', 200, 10, -10],
+  ] as const)(
+    'à tout autre chose égale, creuser %s depuis %p de %p baisse la sous-note de %p',
+    (critere, depart, hausse, effet) => {
+      const avant = calculerSousScores({ ...METRIQUES, [critere]: depart })
+      const apres = calculerSousScores({ ...METRIQUES, [critere]: depart + hausse })
+      expect(apres[critere] - avant[critere]).toBeCloseTo(effet, 10)
+      expect(apres.global - avant.global).toBeCloseTo(effet / 7, 10)
+    },
+  )
 })

@@ -127,6 +127,19 @@ export function PageMethode({ onNaviguer }: Props) {
       </section>
 
       <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
+        <h2 className="text-lg font-bold">Échelles de notation : des repères, pas des limites</h2>
+        <p className="mt-2 text-ink-soft">
+          Les notes 0 et 100 sont des repères, pas des limites. Un déficit moyen de 8 % du PIB donne 0 ; au-delà, la note devient négative. De même pour la dette : 160 % du PIB donne 0, et 60 % (critère de Maastricht) donne 100. Chaque point de déficit ou de dette supplémentaire coûte donc toujours autant, quel que soit le programme. La règle vaut pour les sept critères, les {CANDIDATS.length} programmes, les trois scénarios et tous les horizons. Hors équilibre budgétaire et critère de Maastricht, ces repères sont des conventions de notation du comparateur.
+        </p>
+        <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Changement du 23/12/2026 :</strong> les notes étaient auparavant bornées entre 0 et 100. Au-delà d’un déficit moyen de 8 % ou d’une dette de 160 % du PIB, creuser encore le déficit ne coûtait plus rien, alors que les autres critères continuaient de monter. À montants identiques, sur 2027–2035, en scénario médian : note macro globale de D. Lisnard 34,6 au lieu de 39,9 et de M. Le Pen 41,2 au lieu de 42,5 ; note Finances publiques de D. Lisnard 14,0 au lieu de 25,1 et de M. Le Pen 8,8 au lieu de 11,6 (sur 100). D. Lisnard baisse aussi en révision des traités (34,6 au lieu de 39,9, où il passe derrière M. Le Pen en Finances publiques) et en « Programme à 100 % » (37,3 au lieu de 39,0). Les notes Économie et Retraite de ces programmes baissent par le même calcul. Les rangs du classement macro global 2027–2035 ne changent pas ; quelques rangs changent aux horizons 2032 et 2035. Calculs du comparateur.
+        </p>
+        <p className="mt-2 text-ink-soft">
+          <strong className="text-ink">Limites :</strong> une aide ciblée sur les ménages modestes peut relever la note même si elle est financée par la dette, car elle réduit la pauvreté simulée, et trois critères sociaux réagissent au même euro contre deux critères de finances publiques. La même aide financée par l’impôt sur le revenu ou la CSG est mieux notée. Les sept critères gardent le même poids. Un investissement qui réduit la dette par l’activité qu’il crée est aussi récompensé. À l’horizon 2030, le coût de la dette est encore peu visible : la période 2027–2035 est la plus fiable. Constats tirés de simulations du comparateur.
+        </p>
+      </section>
+
+      <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
         <h2 className="text-lg font-bold">Règles communes de codage des programmes</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
           <li>
@@ -161,7 +174,7 @@ export function PageMethode({ onNaviguer }: Props) {
           </li>
         </ul>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Rangs proches à signaler :</strong> en scénario médian, les 4e, 5e et 6e rangs du classement macro global tiennent en environ un point (É. Philippe 43,6, B. Retailleau 43,2 et M. Le Pen 42,5 sur 100, vérification du {DATE_VERIFICATION}). L’audit des chiffrages a inversé l’ordre des deux derniers : un écart de cette taille dépend des hypothèses retenues.
+          <strong className="text-ink">Rangs proches à signaler :</strong> en scénario médian, au classement macro global, moins d’un point sépare les 2e et 3e (N. Polony 47,5 et R. Glucksmann 47,0 sur 100), comme les 4e et 5e (É. Philippe 43,6 et B. Retailleau 43,2), vérification du {DATE_VERIFICATION}. L’audit des chiffrages a inversé l’ordre des deux premiers cités : un écart de cette taille dépend des hypothèses retenues.
         </p>
         <p className="mt-2 text-ink-soft">
           <strong className="text-ink">Huit nouveaux domaines (23/12/2026), version provisoire :</strong> Sécurité, Justice, Immigration, Famille, Société, Logement, Territoires, Affaires étrangères et diplomatie. Un barème de preuves a été fixé par type de mesure, puis appliqué à l’identique aux {CANDIDATS.length} candidats : ±1 au plus pour un effet mesuré net ; ±0,5 pour un effet faible, une recommandation officielle sans effet mesuré, une étude étrangère peu transposable ou un débat entre études ; 0 sans preuve. Les choix de société et les sujets sans preuve suffisante ne reçoivent aucun effet de fond : seule leur qualité formelle est notée. Un axe nouveau n’est retenu que si au moins trois candidats abordent le sujet. Plusieurs études n’ont été lues qu’en résumé et certains documents de campagne n’ont été lus qu’en partie : ces notes peuvent encore évoluer. Les fiches des dix domaines plus anciens ont été complétées avec les mesures nouvellement recensées ; un effet n’y a été ajouté que si la même mesure, ou son contraire, en recevait déjà un chez un autre candidat.

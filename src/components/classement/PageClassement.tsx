@@ -36,7 +36,7 @@ import {
   CATEGORIES_PROGRAMMES_PAR_ID,
 } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
-import { fmtNombre, fmtPts } from '../../lib/format'
+import { fmtNombre, fmtPts, largeurBarreNote } from '../../lib/format'
 import {
   calculerClassement,
   CRITERES_CLASSEMENT,
@@ -65,6 +65,7 @@ import {
   urlMethode,
 } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
+import { MentionHorsRepere } from '../ui/MentionHorsRepere'
 import { MentionPastille, TamponMention } from './TamponMention'
 
 interface Props {
@@ -176,6 +177,38 @@ function BadgeRang({ rang }: { rang: number }) {
   )
 }
 
+/** Valeur d’un critère et, au classement global, sa sous-note. */
+function TuileCritere({
+  libelle,
+  valeur,
+  sousScore,
+  actif,
+}: {
+  libelle: string
+  valeur: string
+  sousScore: number | null
+  actif: boolean
+}) {
+  return (
+    <div
+      className={`rounded-lg border px-2.5 py-2 ${
+        actif ? 'border-brand bg-brand-soft/60' : 'border-line/70 bg-surface-alt/60'
+      }`}
+    >
+      <div className="text-[11px] font-semibold text-ink-soft">{libelle}</div>
+      <div className="mt-0.5 flex items-baseline justify-between gap-1">
+        <span className="nombre text-sm font-bold text-ink">{valeur}</span>
+        {sousScore !== null && (
+          <span className="nombre text-[11px] font-semibold text-ink-soft">
+            {fmtNombre(sousScore, 0)}/100
+          </span>
+        )}
+      </div>
+      {sousScore !== null && <MentionHorsRepere note={sousScore} />}
+    </div>
+  )
+}
+
 function CarteLigneMacro({
   ligne,
   critere,
@@ -190,7 +223,7 @@ function CarteLigneMacro({
   onNaviguer: (href: string) => void
 }) {
   const estRef = ligne.estReference
-  const largeurBarre = Math.max(4, Math.min(100, ligne.scoreVisuel))
+  const largeurBarre = largeurBarreNote(ligne.scoreVisuel)
 
   return (
     <li
@@ -295,31 +328,15 @@ function CarteLigneMacro({
       </div>
 
       <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-7">
-        {CRITERES_MACRO_DETAIL.map((item) => {
-          const actif = critere === item.id
-          const valeur = ligne.metriques[item.id]
-          const sousScore = ligne.sousScores[item.id]
-          return (
-            <div
-              key={item.id}
-              className={`rounded-lg border px-2.5 py-2 ${
-                actif ? 'border-brand bg-brand-soft/60' : 'border-line/70 bg-surface-alt/60'
-              }`}
-            >
-              <div className="text-[11px] font-semibold text-ink-soft">
-                {detailMetriques[item.id]}
-              </div>
-              <div className="mt-0.5 flex items-baseline justify-between gap-1">
-                <span className="nombre text-sm font-bold text-ink">{item.format(valeur)}</span>
-                {critere === 'global' && (
-                  <span className="nombre text-[11px] font-semibold text-ink-soft">
-                    {fmtNombre(sousScore, 0)}/100
-                  </span>
-                )}
-              </div>
-            </div>
-          )
-        })}
+        {CRITERES_MACRO_DETAIL.map((item) => (
+          <TuileCritere
+            key={item.id}
+            libelle={detailMetriques[item.id]}
+            valeur={item.format(ligne.metriques[item.id])}
+            sousScore={critere === 'global' ? ligne.sousScores[item.id] : null}
+            actif={critere === item.id}
+          />
+        ))}
       </div>
     </li>
   )
@@ -385,6 +402,15 @@ export function PageClassement({
         {domaine === 'economie' && (
           <p className="mt-2 rounded-lg bg-surface-alt px-3 py-2 text-xs leading-relaxed text-ink-soft">
             Gini, pauvreté relative et pouvoir d’achat médian sont des estimations conditionnelles du module distributionnel simplifié (nowcast ERFS 2024 pour 2026), pas des mesures officielles. Leurs échelles de notation sont des conventions affichées dans le détail.
+          </p>
+        )}
+
+        {estVueMacro && (
+          <p className="mt-2 rounded-lg bg-surface-alt px-3 py-2 text-xs leading-relaxed text-ink-soft">
+            Les notes 0 et 100 sont des repères, pas des limites : au-delà, une note peut être négative. Une aide ciblée sur les ménages modestes peut relever la note globale même financée par la dette.{' '}
+            <LienInterne href={urlMethode()} onNaviguer={onNaviguer} className="font-semibold text-brand underline">
+              Voir la méthode
+            </LienInterne>
           </p>
         )}
 
@@ -660,7 +686,7 @@ export function PageClassement({
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{
-                        width: `${Math.max(4, Math.min(100, ligne.scoreExact))}%`,
+                        width: `${largeurBarreNote(ligne.scoreExact)}%`,
                         backgroundColor: ligne.couleurVar,
                       }}
                     />
@@ -778,7 +804,7 @@ export function PageClassement({
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{
-                        width: `${Math.max(4, Math.min(100, ligne.scoreExact))}%`,
+                        width: `${largeurBarreNote(ligne.scoreExact)}%`,
                         backgroundColor: ligne.couleurVar,
                       }}
                     />
@@ -801,6 +827,7 @@ export function PageClassement({
                             {fmtNombre(dim.score, 1)}/{dim.max}
                           </span>
                         </div>
+                        <MentionHorsRepere note={dim.score} max={dim.max} />
                         <p className="mt-0.5 line-clamp-2 text-[11px] text-ink-soft">
                           {dim.penaliteInactionAppliquee
                             ? 'Pénalité d’inaction (−10 %) : statu quo assumé.'

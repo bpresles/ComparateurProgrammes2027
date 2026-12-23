@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'bun:test'
 import { versCsv } from './csv'
-import { fmtMd, fmtNombre, fmtPct, fmtPts, mentionBaccalaureat, resultatExamen } from './format'
+import {
+  fmtMd,
+  fmtNombre,
+  fmtPct,
+  fmtPts,
+  largeurBarreNote,
+  libelleHorsRepere,
+  mentionBaccalaureat,
+  resultatExamen,
+} from './format'
 
 describe('format et export CSV', () => {
   it('utilise la virgule décimale, l’espace insécable et évite -0,0', () => {
@@ -49,4 +58,32 @@ describe('format et export CSV', () => {
     expect(resultatExamen(95)).toBe('admis-felicitations')
     expect(resultatExamen(0)).toBe('recale')
   })
+})
+
+describe('libelleHorsRepere', () => {
+  it.each([
+    [-24, 100, 'au-delà du repère 0'],
+    [-0.01, 100, 'au-delà du repère 0'],
+    [0, 100, null],
+    [100, 100, null],
+    [100.01, 100, 'au-delà du repère 100'],
+    [-1, 15, 'au-delà du repère 0'],
+    [15, 15, null],
+    [16, 15, 'au-delà du repère 100'],
+  ])('note %p sur %p : %p', (note, max, attendu) => {
+    expect(libelleHorsRepere(note, max)).toBe(attendu)
+  })
+
+  it('prend 100 pour maximum par défaut', () => {
+    expect(libelleHorsRepere(101)).toBe('au-delà du repère 100')
+  })
+})
+
+describe('largeurBarreNote', () => {
+  it.each([[-24, 4], [0, 4], [4, 4], [50, 50], [100, 100], [130, 100]])(
+    'note %p : largeur %p %%',
+    (note, largeur) => {
+      expect(largeurBarreNote(note)).toBe(largeur)
+    },
+  )
 })
