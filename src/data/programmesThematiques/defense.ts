@@ -1071,13 +1071,13 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
         axeId: 'def-10',
         titre: 'Marine renforcée : Antilles doublées et 18 frégates',
         resume:
-          'Doublement des navires aux Antilles, au moins 18 frégates et seconde base navale à Mayotte avec deux fois plus de patrouilleurs.',
+          'Doublement des navires aux Antilles, puis dans le Pacifique et l’océan Indien ; au moins 18 frégates et seconde base navale à Mayotte avec deux fois plus de patrouilleurs.',
         badgeChiffre: '≥ 18 frégates',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_DEFENSE', 'PHIL_ACTU_EURONAVAL', 'PHIL_ACTU_MAYOTTE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_DEFENSE', 'PHIL_ACTU_EURONAVAL', 'PHIL_ACTU_MAYOTTE'],
         impactsFond: [
           {
             dimensionId: 'def-d4',

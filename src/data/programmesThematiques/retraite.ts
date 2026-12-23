@@ -34,13 +34,14 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-2',
         titre: 'Non précisé à ce stade',
-        resume: 'Aucune proposition sur la durée de cotisation requise n’a été trouvée dans les sources publiques consultées au 22/12/2026.',
+        resume:
+          'Aucune déclaration du candidat sur la durée de cotisation requise n’a été trouvée au 23/12/2026 ; il annonce l’abrogation de la réforme de 2023. Conséquence juridique, distincte d’une position : si l’abrogation rétablissait le droit antérieur, 172 trimestres (43 ans) ne seraient exigés qu’à partir de la génération 1973 (loi de 2014), contre 1966 en droit actuel.',
         niveauPrecision: 'non-precise',
         natureAbsence: 'non-publie',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'non-applicable',
         capaciteExecution: 'non-applicable',
-        refs: ['GLUCK_ACTE1', 'GLUCK_DEBAT_RETRAITES'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_DEBAT_RETRAITES', 'CNAV_DUREE_2026'],
       },
       {
         axeId: 'ret-3',
@@ -610,9 +611,9 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ret-11',
-        titre: 'Coût de transition d’environ un point de PIB par an',
+        titre: 'Solde : âge relevé, coût de transition d’environ un point de PIB par an',
         resume:
-          'Le candidat reconnaît qu’il manque environ 30 Md€ dans le système et prévoit d’affecter un point de PIB par an à la capitalisation ; le bilan détaillé n’est pas publié.',
+          'Le candidat reconnaît qu’il manque environ 30 Md€ dans le système, compte sur le recul à 65 ans et 43,5 années et prévoit d’affecter un point de PIB par an à la capitalisation ; le bilan détaillé n’est pas publié.',
         badgeChiffre: '≈ 1 point de PIB/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -626,7 +627,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
             precedentIds: ['P-RET-3'],
-            justification: 'Le recul à 65 ans et 43,5 années réduit le besoin de financement des régimes ; le coût de la capitalisation est compté à part et le solde n’est pas publié.',
+            justification: 'Pour le solde de la réforme, le recul à 65 ans et 43,5 années réduit le besoin de financement des régimes ; le coût de transition vers la capitalisation est compté à part (retraite mixte) et le bilan net n’est pas publié.',
             refs: ['COR_RAPPORT', 'IPP_RETRAITES_2023'],
           },
         ],
@@ -961,13 +962,13 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         axeId: 'ret-3',
         titre: 'Répartition maintenue et capitalisation collective généralisée',
         resume:
-          'La capitalisation collective est étendue à tous les salariés en complément de la répartition, avec un plan d’épargne retraite pour chacun et 500 € au premier emploi ; financement non publié.',
+          'La capitalisation collective est étendue au privé sans alourdir les cotisations, avec un plan d’épargne retraite pour chacun abondé de 500 € par l’État au premier emploi ; coût non publié.',
         badgeChiffre: '500 € au 1er emploi',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['PHIL_RETRAITES'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_RETRAITES'],
         impactsFond: [
           {
             dimensionId: 'ret-d2',
@@ -1126,12 +1127,26 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
         axeId: 'ret-15',
         titre: 'Gestion confiée aux partenaires sociaux une fois l’équilibre atteint',
         resume:
-          'La gestion du système passe aux partenaires sociaux après retour à l’équilibre, sous la trajectoire encadrée par la règle d’or.',
+          'Après retour à l’équilibre, les partenaires sociaux pilotent le système sous une règle d’or d’équilibre et une règle démographique.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['PHIL_RETRAITES', 'PHIL_COMPTES'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_RETRAITES', 'PHIL_COMPTES'],
+        impactsFond: [
+          {
+            dimensionId: 'ret-d2',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Une règle démographique assortie d’une règle d’or ajuste automatiquement le système au vieillissement ; ses paramètres ne sont pas publiés.',
+            theses: {
+              theseFavorable: 'Un ajustement automatique des paramètres réduit le risque de dérive financière (OCDE, 2025).',
+              risqueOuCritique: 'L’ajustement peut peser sur les âges ou les pensions et reste exposé à des suspensions politiques.',
+            },
+            refs: ['OCDE_PENSIONS_2025', 'BARR_DIAMOND_2009'],
+          },
+        ],
       },
     ],
     polony: MESURES_POLONY_RETRAITE,

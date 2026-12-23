@@ -47,7 +47,9 @@ describe('Intégration documentaire de Natacha Polony', () => {
 
   it('retient les cibles officielles sans les transformer en coûts acquis', () => {
     const san3 = MESURES_POLONY_SANTE.find((m) => m.axeId === 'san-3')!
-    expect(san3.titre).toContain('500 maisons de santé')
+    const san1 = MESURES_POLONY_SANTE.find((m) => m.axeId === 'san-1')!
+    expect(san1.resume).toContain('500 maisons de santé')
+    expect(san3.titre).toContain('pratique avancée')
     expect(san3.resume).toContain('sous six mois')
     expect(san3.niveauPrecision).toBe('mesure-concrete')
     expect(san3.niveauChiffrage).toBe('chiffre-partiel')

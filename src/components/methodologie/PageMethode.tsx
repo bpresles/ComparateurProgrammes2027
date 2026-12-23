@@ -164,7 +164,7 @@ export function PageMethode({ onNaviguer }: Props) {
           <strong className="text-ink">Rangs proches à signaler :</strong> en scénario médian, les 5e et 6e rangs du classement macro global sont séparés d’un point (B. Retailleau 43,0 et M. Le Pen 42,0 sur 100, vérification du {DATE_VERIFICATION}). L’audit des chiffrages a inversé leur ordre : un écart de cette taille dépend des hypothèses retenues.
         </p>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Limites documentaires :</strong> le « volume 1 » du livret d’É. Philippe n’a pas été consulté (accès par formulaire nominatif) ; le site du Rassemblement national est protégé contre la consultation automatisée ; l’annexe 2027–2031 de son programme a été lue sur une copie hébergée par un tiers ; les programmes complets de R. Glucksmann et de N. Polony sont annoncés pour janvier 2027.
+          <strong className="text-ink">Limites documentaires :</strong> le site du Rassemblement national est protégé contre la consultation automatisée ; l’annexe 2027–2031 de son programme a été lue sur une copie hébergée par un tiers ; les programmes complets de R. Glucksmann et de N. Polony sont annoncés pour janvier 2027.
         </p>
       </section>
 
@@ -184,9 +184,9 @@ export function PageMethode({ onNaviguer }: Props) {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
           <li><strong className="text-ink">J.-L. Mélenchon :</strong> exonérations au-delà de 2 SMIC 6 Md€ (au lieu de 20) ; ISF et fin du prélèvement forfaitaire 10,5 ; cotisations sur les dividendes 10 (au lieu de 19) ; fraude fiscale 2 sans décote ; conscription ajoutée (11).</li>
           <li><strong className="text-ink">M. Le Pen :</strong> fraude sociale 4 ; TVA à la source 3 ; agences 2,2 ; rachats d’actions de 2027 environ 1 ; contribution à l’UE 9,5 au plus ; impôt sur la fortune financière 3,5 ; IS sur le chiffre d’affaires 4,6 ; marchés publics 2 ; prix national de l’électricité 0 en Révision des traités ; vente de logements HLM 0 dans les trois scénarios ; mesures sectorielles ajoutées (3). Les recettes d’énergie sont signalées sans être corrigées.</li>
-          <li><strong className="text-ink">D. Lisnard :</strong> baisse de la CSG 33 Md€ (au lieu de 15) ; successions 9 (au lieu de 18).</li>
+          <li><strong className="text-ink">D. Lisnard :</strong> baisse de la CSG 33 Md€ (au lieu de 15) ; successions 9 (au lieu de 18) ; hausse de 20 % des salaires des enseignants ajoutée (10,2 nets des 2 Md€ affectés).</li>
           <li><strong className="text-ink">R. Glucksmann :</strong> retour à 62 ans 9 Md€ (au lieu de 14) ; service universel ajouté (3,5).</li>
-          <li><strong className="text-ink">É. Philippe :</strong> service national ajouté (2,6 Md€).</li>
+          <li><strong className="text-ink">É. Philippe :</strong> service national ajouté (2,6 Md€) ; hausse de 20 % des salaires des enseignants ajoutée (12,2 Md€, aucun montant de financement démographique publié).</li>
           <li><strong className="text-ink">B. Retailleau :</strong> agences et contrats des opérateurs 4,9 Md€.</li>
           <li><strong className="text-ink">N. Polony :</strong> aucun montant corrigé ; niches fiscales signalées.</li>
         </ul>

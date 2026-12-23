@@ -180,6 +180,16 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       refs: ['LISN_CNEWS', 'PFL_2026'],
       note: 'Impôt résidentiel annoncé sans rendement ; montant modélisé. Le candidat affiche par ailleurs une baisse globale des prélèvements.',
     },
+    {
+      id: 'lisn-enseignants',
+      libelle: 'Rémunérations des enseignants : +20 % en cinq ans — coût employeur net du financement affecté',
+      categorie: 'conso_publique_hausse',
+      montantAnneePleine: 10.2,
+      profil: [0.2, 0.4, 0.6, 0.8, 1, 1, 1, 1, 1],
+      statut: 'evaluation-externe',
+      refs: ['LISN_EDUC', 'COUR_COMPTES_RH_EDUCATION_2024'],
+      note: '20 % × 61 Md€ de salaires enseignants avec remplaçants (Cour des comptes, LFI 2024, charges incluses) = 12,2 Md€, moins les 2 Md€ (« au moins ») que le candidat affecte depuis le reflux démographique : 10,2 Md€. Montée linéaire sur cinq ans hypothétique.',
+    },
   ],
   leviers: {
     retraitesDeltaAge: {

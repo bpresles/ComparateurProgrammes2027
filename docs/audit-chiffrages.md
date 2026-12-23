@@ -21,6 +21,23 @@ Md€ constants 2026 par an, sauf mention contraire. La colonne « retenu » est
 - **Taxe sur les transferts d’argent (M. Le Pen)** : en Révision des traités, 1,65 retenus pour un haut de 1,2 (confiance moyenne). Cet écart n’a pas été arbitré et n’est ni corrigé ni signalé.
 - **Retraites (B. Retailleau)** : 20,6 retenus pour un haut de 20, écart jugé non établi par l’audit.
 
+## Catégories du modèle (M. Le Pen, montants inchangés)
+
+- `rn-autoroutes` : d’impôt de production à revenu du capital repris par l’État (aucun effet sur les coûts des entreprises ni sur le revenu des ménages ; taux d’exécution 0,78 au lieu de 0,86).
+- `rn-ue-tabac` : n’est plus codée en contrôle fiscal (taux 0,82 au lieu de 0,45 en Révision des traités), sans effet sur les prix en France.
+- `rn-hlm` (0 Md€, sans effet), `rn-prix-electricite` (aide aux producteurs, faute de mécanisme publié) et `rn-recettes-diverses` (panier de prélèvements sans nature dominante) sont inchangées : aucune catégorie existante ne les décrit mieux.
+- L’IS à cinq tranches annoncé le 25/11/2026 n’est pas chiffré et n’entre pas dans la simulation.
+
+## Salaires des enseignants : oubli du comparateur (trois scénarios)
+
+Base commune : 20 % × 61 Md€ (Cour des comptes, LFI 2024, charges incluses) = 12,2 Md€, montée sur cinq ans, `evaluation-externe`. Seul un financement démographique chiffré par le candidat est déduit.
+
+- N. Polony : 12,2 Md€ (déjà compté).
+- É. Philippe (`phil-enseignants`) : 12,2 Md€, aucun montant de financement publié.
+- D. Lisnard (`lisn-enseignants`) : 10,2 Md€, soit 12,2 moins les 2 Md€ affectés.
+- B. Retailleau : rien d’ajouté. 852 800 enseignants (DEPP) × 135 à 300 € nets × 12 = 1,4 à 3,1 Md€ nets, soit 2,6 à 5,8 Md€ charges comprises (rapport 12,2 / 6,4) ; le gage publié (plus de 3 Md€) est dans cet intervalle, la répartition des hausses n’étant pas publiée.
+- R. Glucksmann (6 Md€ inclus dans les services), J.-L. Mélenchon (point d’indice compté) et M. Le Pen (aucun taux) : inchangés.
+
 ## Rangs proches
 
 En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent les 5e et 6e rangs du classement macro global. L’audit a inversé leur ordre.
@@ -90,7 +107,7 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `rn-agences-etat` | M. Le Pen | 29,07 Md€ (2031) | 14,5 | 7 / 13,7 / 19,9 | surestimé sur la seule ligne agences | moyenne | montant crédible en Médian et traités | [Sénat, commission d’enquête n°807](https://www.senat.fr/rap/r24-807-1/r24-807-122.html) ; [Institut de l’Entreprise](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) |
 | `rn-aides-entreprises` | M. Le Pen | 2,68 Md€ | 2 | 1,8 / 2,3 / 2,7 | cohérent | basse | inchangé | [RN contre-budget](https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf) |
 | `rn-aides-logement` | M. Le Pen | 1 Md€ | 0,8 | 0,3 / 0,6 / 1 | invérifiable | basse | inchangé | aucune source ouverte |
-| `rn-autoroutes` | M. Le Pen | 4,4 Md€ dès 2028 | 3,8 | 0 / 1,5 / 4 | surestimé | basse | inchangé | [ART](https://www.autorite-transports.fr/actualites/aeroports-et-autoroutes-en-2025-les-trafics-et-les-chiffres-daffaires-progressent-les-resultats-nets-reculent/) |
+| `rn-autoroutes` | M. Le Pen | 4,4 Md€ dès 2028 | 3,4 | 0 / 1,5 / 4 | surestimé | basse | inchangé | [ART](https://www.autorite-transports.fr/actualites/aeroports-et-autoroutes-en-2025-les-trafics-et-les-chiffres-daffaires-progressent-les-resultats-nets-reculent/) |
 | `rn-capitalisation` | M. Le Pen | 12 | 10,8 | n.d. | inverifiable | basse | inchangé | [RN, Euronews](https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite) |
 | `rn-cartels` | M. Le Pen | 5,8 Md€ | 2 | 0 / 0,5 / 2 | invérifiable | basse | montant crédible en Médian et traités | [Institut de l’Entreprise](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) ; [contribution française OCDE (non ouverte)](https://one.oecd.org/document/DAF/COMP/WD%282026%2974/fr/pdf) |
 | `rn-chomage` | M. Le Pen | 1,05 Md€ | 0,9 | 0,3 / 0,8 / 1,2 | cohérent | basse | inchangé | [Unédic](https://www.unedic.org/publications/etude-dimpact-de-la-reduction-de-la-duree-de-droit-post-rupture-conventionnelle) |
@@ -120,7 +137,7 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `rn-tva-energie` | M. Le Pen | 12.2 | 12,2 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `rn-tva-pnc` | M. Le Pen | 3.5 | 3,5 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `rn-ue-douanes` | M. Le Pen | 2,2 Md€ | 0 (traités : 2,2) | n.d. | invérifiable | basse | inchangé | [Institut de l'Entreprise (think tank d'entreprises)](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) |
-| `rn-ue-tabac` | M. Le Pen | 3 Md€ | 0 (traités : 1,4) | n.d. | invérifiable | basse | inchangé | aucune source ouverte |
+| `rn-ue-tabac` | M. Le Pen | 3 Md€ | 0 (traités : 2,5) | n.d. | invérifiable | basse | inchangé | aucune source ouverte |
 | `polony-creches-fonctionnement` | N. Polony | 3.36 | 3,4 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `polony-enseignants` | N. Polony | 12.2 | 12,2 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `polony-niches` | N. Polony | 30 Md€ | 24,6 | 7 / 18 / 32 | surestimé | basse | signalé, contesté | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Comité Guillaume (IGF), rapport 2011](https://www.vie-publique.fr/files/rapport/pdf/114000528.pdf) ; [FIPECO, liste PLF 2027 (think tank)](https://fipeco.fr/pdf/Niches2026.pdf) |

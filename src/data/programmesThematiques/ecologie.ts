@@ -980,7 +980,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
             niveauPreuve: 'consensus-empirique',
             precedentIds: ['P-ECO-CLIM-3'],
             justification:
-              'Supprime les subventions fossiles et corrige les effets régressifs par l’accompagnement social et les alternatives de transport (Douenne & Fabre, 2022).',
+              'La fin des niches sur le kérosène et des subventions fossiles rétablit un signal-prix sur les émissions (Pisani-Ferry & Mahfouz, 2023 ; précédent suédois) ; le rendement n’est pas chiffré et l’accompagnement des ménages ou des secteurs touchés n’est pas détaillé par cette mesure.',
             refs: ['TAXE_CARBONE_SUEDE_GJ', 'PISANI_FERRY_MAHFOUZ_2023'],
           },
         ],
@@ -1144,12 +1144,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         axeId: 'ecol-1',
         titre: 'Une « écologie à impact » par l’électrification',
         resume:
-          'Priorité aux mesures qui réduisent le plus les émissions (industrie lourde, fret, rénovation) : électrification par le nucléaire et les renouvelables et capture du carbone.',
+          'Priorité aux mesures qui réduisent le plus les émissions (industrie lourde, fret, rénovation) : électrification pour sortir du pétrole et du gaz, par le nucléaire et les renouvelables, et capture du carbone.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ENERGIE', 'HCC_SNBC3'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ENERGIE', 'HCC_SNBC3'],
       },
       {
         axeId: 'ecol-2',
@@ -1179,12 +1179,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         axeId: 'ecol-3',
         titre: 'Renouvelables là où efficaces et plan géothermie-biométhane',
         resume:
-          'Développement des renouvelables en complément du nucléaire et « plan Messmer des énergies de la Terre » (géothermie, biométhane) avec collectivités et agriculteurs.',
+          'Soutien plus exigeant aux renouvelables (stockage obligatoire pour les projets photovoltaïques), en complément du nucléaire, et « plan Messmer des énergies de la Terre » (géothermie, biométhane).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_ENERGIE', 'RTE_2050'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ENERGIE', 'RTE_2050'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -1219,13 +1219,23 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         axeId: 'ecol-5',
         titre: 'Moratoire sur la RE2020 et l’interdiction de louer les passoires',
         resume:
-          'Moratoire pendant le quinquennat sur l’interdiction de louer les passoires thermiques et sur les paliers de la RE2020 ; les aides à la rénovation sont confiées aux maires.',
+          'Suspension pendant le quinquennat de l’interdiction de louer les passoires thermiques et des paliers 2028 et 2031 de la RE2020 ; aides confiées aux maires et MaPrimeRénov’ concentrée sur le changement de chauffage.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_LOGEMENT', 'PHIL_ENERGIE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_LOGEMENT', 'PHIL_ENERGIE'],
         impactsFond: [
+          {
+            dimensionId: 'ecol-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            libelle: 'MaPrimeRénov’ concentrée sur le changement de chauffage',
+            justification:
+              'Orienter l’aide vers le remplacement des chauffages répond au retard du bâtiment dans la SNBC 3 ; aucun volume ni budget publié.',
+            refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+          },
           {
             dimensionId: 'ecol-d1',
             amplitude: -1,
@@ -1299,13 +1309,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         axeId: 'ecol-9',
         titre: 'Fonds d’adaptation de 2 Md€ par an réunissant Barnier et Fonds vert',
         resume:
-          'Fonds unique de 2 Md€ par an, issu de la réunion du fonds Barnier et du Fonds vert (pas entièrement additionnel), et appel à la Banque européenne d’investissement pour le nucléaire.',
+          'Fonds de 2 Md€ par an réunissant fonds Barnier et Fonds vert (pas entièrement additionnel), quatre agences fusionnées en un opérateur unique ; Banque européenne d’investissement sollicitée pour le nucléaire.',
         badgeChiffre: '2 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_CLIMAT', 'PHIL_ENERGIE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_CLIMAT', 'PHIL_ENERGIE'],
       },
       {
         axeId: 'ecol-10',
@@ -1333,12 +1343,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
         axeId: 'ecol-11',
         titre: 'Arbres en ville et sortie de l’industrie du ZAN',
         resume:
-          'Plantations d’arbres en ville, missions forestières dans le service national, protection des mangroves et coraux, et sortie de l’industrie du « zéro artificialisation nette ».',
+          'Arbres en ville, missions forestières dans le service national et protection des mangroves et coraux ; « zéro artificialisation nette » levé pour l’industrie et dans une vingtaine de zones d’accélération du logement.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_CLIMAT', 'PHIL_OUTREMER', 'PHIL_ACTU_INDUSTRIE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_CLIMAT', 'PHIL_OUTREMER', 'PHIL_ACTU_INDUSTRIE'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',

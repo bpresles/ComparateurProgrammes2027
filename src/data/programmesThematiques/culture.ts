@@ -1309,12 +1309,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-15',
-        titre: 'Subventions retirées aux associations agissant dans l’illégalité',
+        titre: '3 Md€ d’économies sur les financements publics aux associations',
         resume:
-          'Retrait et remboursement des subventions aux associations qui contestent la loi dans l’illégalité ou entravent des chantiers autorisés ; rien sur le sport.',
-        badgeChiffre: '3 Md€',
+          'Trois leviers de 1 Md€ chacun à l’horizon 2032 (revue IGF-IGÉSR, mai 2025) : subventions de l’État et de ses opérateurs, dépenses fiscales, financements des collectivités hors compétence. Appliqués en priorité aux associations qui contestent la loi dans l’illégalité ou entravent des chantiers autorisés ; rien sur le sport.',
+        badgeChiffre: '3 Md€ (2032)',
         niveauPrecision: 'mesure-concrete',
-        niveauChiffrage: 'chiffre-partiel',
+        niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['RET_PROG'],

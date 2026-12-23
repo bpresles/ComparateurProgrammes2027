@@ -1005,24 +1005,24 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         mesuresModele: ['phil-fonc'],
         titre: 'Non-remplacement d’1 départ sur 3 dans les fonctions de bureau',
         resume:
-          'Suppression de 250 000 postes sur le quinquennat par non-remplacement d’un départ sur trois dans les fonctions de bureau, grâce à l’IA et sans licenciement.',
+          '250 000 postes en moins (un départ sur trois non remplacé dans les fonctions de bureau, grâce à l’IA) ; recrutement en droit privé hors fonctions essentielles de l’État, en option pour les collectivités.',
         badgeChiffre: '−250 000 postes',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_COMPTES', 'PHIL_ACTU_FRANCEINFO'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_COMPTES', 'PHIL_ACTU_FRANCEINFO'],
       },
       {
         axeId: 'emp-6',
         titre: 'Droit à la reconversion face à l’IA et apprentissage développé',
         resume:
-          'Droit à la reconversion pour les métiers menacés par l’IA et développement de l’apprentissage, sans volume ni budget publiés.',
+          'Droit à la reconversion pour les métiers menacés par l’IA et prépas apprentissage rétablies, centrées sur les métiers de production ; ni volume ni budget publiés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_IA', 'PHIL_TRAVAIL'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_IA', 'PHIL_TRAVAIL'],
       },
       {
         axeId: 'emp-7',
@@ -1051,25 +1051,25 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         axeId: 'emp-9',
         titre: 'RSA : 30 % d’allocataires en moins et suivi renforcé',
         resume:
-          'Objectif de réduire de 30 % le nombre d’allocataires du RSA par un suivi individuel, l’insertion dans les métiers en tension et la lutte contre les abus ; RSA suspendu pour les condamnés, sauf décision du maire.',
+          '30 % d’allocataires du RSA en moins (suivi, métiers en tension, abus) ; RSA suspendu pour les condamnés sauf décision du maire et aides aux étrangers alignées sur la moyenne européenne.',
         badgeChiffre: '−30 % d’allocataires',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_COMPTES', 'PHIL_SECURITE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_COMPTES', 'PHIL_SECURITE'],
       },
       {
         axeId: 'emp-10',
         titre: 'Immigration légale divisée par deux et quotas de travail',
         resume:
-          'Objectif de diviser l’immigration légale par deux, avec des quotas pour choisir l’immigration de travail selon les besoins.',
+          'Objectif de diviser l’immigration légale par deux, avec des quotas de travail selon les besoins et le regroupement familial suspendu pendant le quinquennat.',
         badgeChiffre: 'Immigration ÷ 2',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_IMMIGRATION'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_IMMIGRATION'],
         impactsFond: [
           {
             dimensionId: 'emp-d4',
@@ -1108,15 +1108,30 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
       },
       {
         axeId: 'emp-13',
-        titre: 'Temps partiel parental : 80 % travaillés, payés 100 %',
+        titre: 'Temps partiel parental et plan de garde d’enfants',
         resume:
-          'Après un congé parental, travail à 80 % payé 100 % pendant deux mois.',
+          'Après un congé parental, travail à 80 % payé 100 % pendant deux mois ; « plan Marshall » pour une solution de garde accessible à chaque famille, sans places ni budget publiés.',
         badgeChiffre: '2 mois',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_FAMILLE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_FAMILLE'],
+        impactsFond: [
+          {
+            dimensionId: 'emp-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            libelle: 'Plan de garde d’enfants',
+            justification: 'Un meilleur accès à la garde peut lever un frein à l’emploi des mères, mais les gains ne sont pas généralisables et la pénurie de professionnels limite le déploiement.',
+            theses: {
+              theseFavorable: 'L’accès à un mode de garde lève une contrainte pour les mères déjà attachées à l’emploi.',
+              risqueOuCritique: 'Sans places, budget ni recrutements publiés, l’effet reste incertain.',
+            },
+            refs: ['BRUGAROLAS_2026', 'COUR_COMPTES_PETITE_ENFANCE_2024'],
+          },
+        ],
       },
       {
         axeId: 'emp-14',
@@ -1180,10 +1195,10 @@ export const DONNEES_EMPLOI: DonneesCategorieProgramme = {
         impactsFond: [
           {
             dimensionId: 'emp-d2',
-            amplitude: 1,
+            amplitude: 0.5,
             horizon: 'moyen-terme',
             niveauPreuve: 'evaluation-institutionnelle',
-            justification: 'La baisse générale des cotisations patronales réduit durablement le coût du travail ; son effet sur l’emploi est plus faible au-dessus des bas salaires (Bozio & Wasmer, 2024).',
+            justification: 'La baisse des cotisations patronales réduit le coût du travail, mais elle porte sur toute l’échelle des salaires sans ciblage : son effet sur l’emploi est faible au-dessus des bas salaires (Bozio & Wasmer, 2024), d’où la moitié du poids d’un allègement ciblé.',
             refs: ['BOZIO_WASMER_2024'],
           },
         ],

@@ -339,9 +339,9 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     // Corrélations recalculées à n=7, dans l’ordre alphabétique des candidats.
     const rhoAttendus = {
       economie: 0.8928571428571429,
-      emploi: 0.6785714285714286,
+      emploi: 0.75,
       retraite: 0.6428571428571428,
-      finances_publiques: 0.7857142857142857,
+      finances_publiques: 0.8392857142857143,
     } as const
     for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
       const domFond = calculerClassementDomaine(cmp, catId, 'fond')

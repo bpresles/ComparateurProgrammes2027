@@ -971,13 +971,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-5',
         titre: 'Impôt sur le revenu supprimé 3 ans pour les jeunes parents',
         resume:
-          'Exonération pour les ménages payant moins de 3 000 € d’impôt, réduction de 3 000 € au-delà (3 Md€ par an) et heures au-delà de 35 h exonérées.',
+          'Exonération sous 3 000 € d’impôt et réduction de 3 000 € au-delà (3 Md€ par an), heures au-delà de 35 h exonérées et « flat tax » sur les revenus locatifs.',
         badgeChiffre: '3 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ACTU_HEURE_VERITE', 'PHIL_FAMILLE', 'PHIL_TRAVAIL'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ACTU_HEURE_VERITE', 'PHIL_FAMILLE', 'PHIL_TRAVAIL'],
       },
       {
         axeId: 'fin-6',
@@ -1017,12 +1017,12 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-9',
         titre: 'Contrôle des arrêts maladie et saisie des avoirs criminels',
         resume:
-          'Contrôle systématique des arrêts signalés, lutte contre les abus au RSA et saisie des biens des trafiquants ; aucun rendement publié.',
+          'Contrôle des arrêts maladie, lutte contre les abus au RSA, recouvrement automatique des amendes et saisie des biens des trafiquants ; aucun rendement publié.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_SANTE', 'PHIL_COMPTES', 'PHIL_SECURITE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_SANTE', 'PHIL_COMPTES', 'PHIL_SECURITE'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -1251,7 +1251,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         mesuresModele: ['ret-fraude-fisc', 'ret-fraude-soc'],
         titre: 'Fraude fiscale et aides publiques (5 Md€), fraude sociale (4 Md€)',
         resume:
-          'Gel administratif des avoirs, IA et croisement des fichiers, liste noire des fraudeurs et recouvrement renforcé ; 3 Md€ supplémentaires sur les subventions aux associations.',
+          'Gel administratif des avoirs, IA et croisement des fichiers, liste noire des fraudeurs et recouvrement renforcé ; 3 Md€ supplémentaires sur les financements publics aux associations (subventions et dépenses fiscales).',
         badgeChiffre: '5 + 4 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',

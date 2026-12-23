@@ -1302,12 +1302,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-5',
         titre: 'Plus de pouvoirs et de ressources aux maires et collectivités',
         resume:
-          'Aux maires : sanction des incivilités, attribution des logements sociaux, aides à la pierre et TVA des logements neufs ; adaptation climatique décentralisée.',
+          'Aux maires : sanction des incivilités, police municipale renforcée, logements sociaux, aides à la pierre et part de la TVA du neuf ; préfet chef de toutes les administrations du département.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_LOGEMENT', 'PHIL_JUSTICE', 'PHIL_ACTU_CLIMAT'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_LOGEMENT', 'PHIL_JUSTICE', 'PHIL_ACTU_CLIMAT'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -1325,13 +1325,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         mesuresModele: ['phil-fonc'],
         titre: 'Trente agences fusionnées ou privatisées et 12 ministères',
         resume:
-          'Fusion, suppression ou privatisation d’une trentaine d’agences, gouvernement resserré autour d’une douzaine de ministères et 250 000 postes en moins.',
+          'Une trentaine d’agences fusionnées, supprimées ou privatisées, douze ministères environ et 250 000 postes en moins ; décisions courantes rendues par IA avec recours humain et démarches à domicile.',
         badgeChiffre: '−250 000 postes',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_COMPTES', 'PHIL_ACTU_FRANCEINFO'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_COMPTES', 'PHIL_ACTU_FRANCEINFO'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -1390,14 +1390,27 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-10',
         titre: 'Parquet sous autorité du ministre et syndicats de magistrats interdits',
         resume:
-          'Instructions individuelles écrites du garde des Sceaux aux procureurs, interdiction syndicale pour les magistrats, suppression du juge d’application des peines et 30 000 places de prison.',
+          'Instructions individuelles écrites aux procureurs (loi de 2013 abrogée), syndicats de magistrats interdits, juge d’application des peines supprimé, peines planchers, saisine du CSM facilitée et 30 000 places de prison.',
         badgeChiffre: '30 000 places',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['PHIL_JUSTICE', 'PHIL_DISCOURS_ADIDAS'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_JUSTICE', 'PHIL_DISCOURS_ADIDAS'],
         impactsFond: [
+          {
+            dimensionId: 'dem-d2',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            libelle: 'Peines planchers',
+            justification: 'Des peines minimales obligatoires réduisent l’individualisation par le juge, pour un effet dissuasif débattu.',
+            theses: {
+              theseFavorable: 'La certitude d’une peine minimale peut renforcer la sanction.',
+              risqueOuCritique: 'Les évaluations de l’effet dissuasif sont mitigées et l’office du juge est restreint.',
+            },
+            refs: ['NAGIN_2013', 'VENISE_CC'],
+          },
           {
             dimensionId: 'dem-d2',
             amplitude: -1,

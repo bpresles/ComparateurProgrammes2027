@@ -9,7 +9,7 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
   {
     axeId: 'san-1',
     titre: '20 000 médecins par un service territorial obligatoire de trois ans',
-    resume: 'Le projet annonce 20 000 médecins supplémentaires en zones sous-dotées par un service territorial obligatoire de trois ans (10 000 généralistes, 10 000 spécialistes), et des centres publics de santé à exercice salarié. L’effet durable d’une telle obligation reste incertain.',
+    resume: 'Le projet annonce 20 000 médecins supplémentaires en zones sous-dotées par un service territorial obligatoire de trois ans (10 000 généralistes, 10 000 spécialistes), et des centres publics de santé à exercice salarié ; 500 maisons de santé seraient aussi créées ou labellisées. L’effet durable d’une telle obligation reste incertain.',
     badgeChiffre: '20 000 médecins / 3 ans',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
@@ -59,9 +59,9 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
   },
   {
     axeId: 'san-3',
-    titre: 'Équipe traitante sous six mois et 500 maisons de santé',
-    resume: 'Les patients les plus fragiles auraient un médecin ou une équipe traitante sous six mois ; 500 maisons de santé seraient créées ou labellisées et les infirmières en pratique avancée déployées sur tout le territoire. Aucune cible chiffrée d’IPA ou d’assistants médicaux.',
-    badgeChiffre: '500 maisons de santé',
+    titre: 'Équipe traitante sous six mois et pratique avancée infirmière',
+    resume: 'Les patients les plus fragiles auraient un médecin ou une équipe traitante sous six mois et les infirmières en pratique avancée seraient déployées sur tout le territoire. Aucune cible chiffrée d’IPA ou d’assistants médicaux.',
+    badgeChiffre: 'Sous 6 mois',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -74,7 +74,7 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
         horizon: 'moyen-terme',
         niveauPreuve: 'evaluation-institutionnelle',
         justification:
-          'Le partage des tâches et les maisons de santé peuvent améliorer l’accès et le temps disponible pour les patients, sous réserve de formations, de responsabilités et de rémunérations adaptées.',
+          'Le partage des tâches peut améliorer l’accès et le temps disponible pour les patients, sous réserve de formations, de responsabilités et de rémunérations adaptées.',
         refs: ['LAURANT_COCHRANE_2018', 'HCAAM_DREES'],
       },
     ],

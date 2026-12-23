@@ -272,14 +272,15 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-2',
-        titre: 'Suppression de la CFE, de la CVAE et de la C3S',
-        resume: 'Suppression totale de la CFE (8,1 Md€), de la C3S (5,3 Md€) et de la CVAE (3,7 Md€), soit 17,1 Md€ par an dès le budget 2027.',
+        titre: 'Suppression de la CFE, de la CVAE et de la C3S ; IS à cinq tranches',
+        resume:
+          'Suppression totale de la CFE (8,1 Md€), de la C3S (5,3 Md€) et de la CVAE (3,7 Md€), soit 17,1 Md€ par an dès le budget 2027. Le 25/11/2026, la candidate a aussi annoncé un impôt sur les sociétés progressif à cinq tranches, présenté comme à recettes constantes : taux et seuils non publiés, aucun chiffrage officiel ou indépendant, non compté dans la simulation. Son articulation avec l’IS assis sur le chiffre d’affaires du contre-budget n’est pas décrite.',
         badgeChiffre: '−17,1 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_CONTRE_BUDGET', 'REXECODE'],
+        refs: ['RN_CONTRE_BUDGET', 'REXECODE', 'RN_IS_TRANCHES_LEGIFISCAL', 'RN_IS_TRANCHES_PRESSE'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -1265,13 +1266,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-5',
         titre: 'Heures au-delà de 35 h nettes et impôt sur le revenu nul pour jeunes parents',
         resume:
-          'Heures au-delà de 35 h exonérées d’impôt et de cotisations salariales, impôt sur le revenu supprimé trois ans après une naissance pour les classes moyennes (3 Md€ par an) et allocation unique jusqu’à 350 € à coût constant.',
+          'Heures au-delà de 35 h exonérées d’impôt et de cotisations salariales, impôt sur le revenu supprimé trois ans après une naissance pour les classes moyennes (3 Md€ par an) et allocation unique dès le premier enfant, jusqu’à 350 € par mois, à coût constant.',
         badgeChiffre: 'IR jeunes parents : 3 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_TRAVAIL', 'PHIL_FAMILLE', 'PHIL_ACTU_HEURE_VERITE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_TRAVAIL', 'PHIL_FAMILLE', 'PHIL_ACTU_HEURE_VERITE'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -1295,12 +1296,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-6',
         titre: 'Donations facilitées, IFI levé sur la location longue et Dutreil maintenu',
         resume:
-          'Doublement des plafonds de donation aux enfants et petits-enfants pendant trois ans, suppression de l’IFI sur les logements loués en longue durée, maintien du pacte Dutreil et aucun nouvel impôt.',
+          'Plafonds de donation doublés trois ans, « flat tax » sur les revenus locatifs et IFI supprimé pour les logements loués en longue durée, pacte Dutreil maintenu et aucun nouvel impôt.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ENTREPRISES', 'PHIL_LOGEMENT', 'PHIL_COMPTES'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ENTREPRISES', 'PHIL_LOGEMENT', 'PHIL_COMPTES'],
       },
       {
         axeId: 'eco-7',
@@ -1339,13 +1340,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-10',
         titre: '4 millions de logements en dix ans et normes gelées cinq ans',
         resume:
-          'Objectif de 400 000 logements par an, moratoire de cinq ans sur les normes de construction, droits de mutation supprimés au premier achat des moins de 35 ans, prêt à taux zéro à chaque naissance et TVA du neuf affectée aux maires.',
+          '400 000 logements par an, normes gelées cinq ans, frais de mutation supprimés au premier achat avant 35 ans et prêt à taux zéro par naissance ; loyers au choix du maire, surloyers, vente HLM facilitée.',
         badgeChiffre: '4 M logements / 10 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['PHIL_LOGEMENT'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_LOGEMENT'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',

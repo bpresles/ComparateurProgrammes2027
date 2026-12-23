@@ -127,7 +127,8 @@ export const PROGRAMME_LEPEN: ProgrammeCandidat = {
       id: 'rn-ue-tabac',
       libelle: 'Harmonisation européenne de la fiscalité du tabac et de l’alcool',
       categorie: 'recettes_conso_ecolo_fraude',
-      sousType: 'fraude',
+      // Recette attendue d’un relèvement de taxes chez les voisins : ni contrôle fiscal, ni hausse des prix en France.
+      transmissionPrixConso: 0,
       palierJuridique: 'D',
       montantAnneePleine: 3,
       profil: [0, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -320,7 +321,9 @@ export const PROGRAMME_LEPEN: ProgrammeCandidat = {
     {
       id: 'rn-autoroutes',
       libelle: 'Autoroutes nationalisées : part des recettes de péage',
-      categorie: 'impots_production_is',
+      // Revenu du capital des concessionnaires repris par l’État : ni impôt de production, ni prélèvement sur les ménages.
+      categorie: 'impots_capital_patrimoine',
+      ciblageDistribution: { composante: 'ir_patrimoine', partRevenuDisponible: 0 },
       montantAnneePleine: 4.4,
       profil: [0, 1, 1, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',

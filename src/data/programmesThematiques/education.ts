@@ -982,7 +982,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_ECOLE', 'PHIL_QR_ECOLE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ECOLE', 'PHIL_QR_ECOLE'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -1019,12 +1019,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         axeId: 'edu-3',
         titre: 'Lire dès la maternelle et primaire recentré sur les fondamentaux',
         resume:
-          'Lecture dès la maternelle avec objectif de 2 500 mots au CP, tests de décodage, devoirs sur table et primaire concentré sur lire, écrire, compter.',
+          'Lecture dès la maternelle (2 500 mots au CP), tests de décodage, devoirs sur table et primaire concentré sur lire, écrire, compter ; soutien scolaire universel avec volontaires et assistant IA.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ECOLE', 'PHIL_QR_ECOLE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ECOLE', 'PHIL_QR_ECOLE'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -1063,12 +1063,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         axeId: 'edu-5',
         titre: 'Statut d’école publique autonome pour les volontaires',
         resume:
-          'Les établissements volontaires adaptent horaires, méthodes, classes, uniforme, discipline et participent au recrutement ; résultats publiés.',
+          'Les établissements volontaires adaptent horaires, méthodes, classes, uniforme, discipline, recrutement et peuvent avancer la rentrée d’une à deux semaines ; résultats publiés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ECOLE', 'PHIL_QR_ECOLE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ECOLE', 'PHIL_QR_ECOLE'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -1103,12 +1103,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         axeId: 'edu-7',
         titre: 'Amende de responsabilisation des parents et discipline locale',
         resume:
-          'Amende prononcée par le maire contre les parents d’élèves harceleurs, perturbateurs, absentéistes ou violents ; règles de discipline fixées par les établissements.',
+          'Amende prononcée par le maire contre les parents d’élèves harceleurs, perturbateurs, absentéistes ou violents ; moyens du 3018 consolidés contre le harcèlement et discipline fixée par les établissements.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ECOLE', 'PHIL_QR_ECOLE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_ECOLE', 'PHIL_QR_ECOLE'],
       },
       {
         axeId: 'edu-8',
@@ -1136,13 +1136,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         axeId: 'edu-9',
         titre: 'Rénovation des écoles via le fonds d’adaptation climatique',
         resume:
-          'La rénovation des écoles figure parmi les chantiers du fonds d’adaptation de 2 Md€ par an, sans part réservée ; horaires adaptables en cas de canicule.',
+          'Rénovation des écoles parmi les chantiers du fonds d’adaptation de 2 Md€ par an, sans part réservée ; climatisation par extension du fonds chaleur aux réseaux de froid et horaires adaptables en canicule.',
         badgeChiffre: 'Fonds de 2 Md€/an (partagé)',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_QR_ECOLE', 'PHIL_CLIMAT'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_QR_ECOLE', 'PHIL_CLIMAT'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -1170,12 +1170,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
         axeId: 'edu-11',
         titre: 'Voie professionnelle : apprentissage et orientation renforcés',
         resume:
-          'Valorisation des métiers manuels par l’orientation et généralisation de l’alternance à l’université.',
+          'Prépas apprentissage rétablies et effort concentré sur les métiers de production ; métiers manuels valorisés par l’orientation et alternance généralisée à l’université.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_QR_ECOLE', 'PHIL_TRAVAIL'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_QR_ECOLE', 'PHIL_TRAVAIL'],
       },
       {
         axeId: 'edu-12',

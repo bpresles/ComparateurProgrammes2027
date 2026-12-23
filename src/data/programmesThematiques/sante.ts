@@ -812,7 +812,18 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5'],
+        refs: ['LFI_S5', 'LAURANT_COCHRANE_2018'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d1',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification:
+              'La pratique avancée et le transfert d’actes dégagent du temps médical avec une qualité comparable selon la revue Cochrane (Laurant et al., 2018) ; aucun effectif n’est publié.',
+            refs: ['LAURANT_COCHRANE_2018', 'LFI_S5'],
+          },
+        ],
       },
       {
         axeId: 'san-4',
@@ -1119,12 +1130,12 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-4',
         titre: 'Plan d’investissement et liberté accrue pour l’hôpital',
         resume:
-          'Plan d’investissement (bâtiments, équipements, cybersécurité, conditions de travail), recrutement direct des médecins et rémunération au mérite ; montant non publié.',
+          'Plan d’investissement hospitalier, recrutement direct des médecins et rémunération au mérite ; deuxième hôpital de plein exercice à Mayotte (Combani). Montant non publié.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_SANTE', 'PHIL_QR_SANTE'],
+        refs: ['PHIL_LIVRET_V1', 'PHIL_SANTE', 'PHIL_QR_SANTE'],
         impactsFond: [
           {
             dimensionId: 'san-d2',
