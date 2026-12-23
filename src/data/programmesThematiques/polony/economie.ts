@@ -5,13 +5,13 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-1',
     titre: 'Fonds souverain et loi de programmation industrielle',
-    resume: 'Les 15 mesures prévoient un fonds d’au moins 400 Md€ injectant 27 Md€/an pendant 15 ans dans sept filières (1 million d’emplois d’ici 2040) ; le discours du 12/12 évoque 40 Md€/an pendant dix ans et 2037. Il annonce aussi un Commissariat au Plan renforcé.',
+    resume: 'Fonds d’au moins 400 Md€ (27 Md€/an sur 15 ans, sept filières, 1 million d’emplois d’ici 2040 ; 40 Md€/an sur dix ans selon le discours du 12/12), Commissariat au Plan renforcé, navires marchands nucléaires et contrats productifs outre-mer (nickel, port, spatial).',
     badgeChiffre: '27 Md€/an pendant 15 ans',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-finance',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'JUHASZ_LANE_RODRIK_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'JUHASZ_LANE_RODRIK_2024', 'POLONY_OUTRE_MER'],
   },
   {
     axeId: 'eco-2',
@@ -53,13 +53,13 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-4',
     titre: 'Épargne fléchée vers un fonds à gestion publique',
-    resume: 'L’épargne des Français serait orientée vers le fonds souverain par des incitations fiscales et une banque publique sans frais de gestion ; les banques de dépôt seraient séparées des banques d’investissement. Les 400 Md€ sont une capacité de fonds, non une dépense publique.',
+    resume: 'Épargne orientée vers le fonds souverain par incitations fiscales et une banque publique sans frais de gestion ; séparation des banques de dépôt et d’investissement ; fonds souverain outre-mer de 5 Md€ sur dix ans. Les 400 Md€ sont une capacité de fonds, non une dépense publique.',
     badgeChiffre: 'Fonds ≥ 400 Md€',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-finance',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DG_TRESOR_2025', 'FUNCAS_NGEU'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DG_TRESOR_2025', 'FUNCAS_NGEU', 'POLONY_OUTRE_MER'],
     impactsFond: [
       {
         dimensionId: 'eco-d2',
@@ -151,12 +151,12 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-8',
     titre: 'Priorité à la production française puis européenne',
-    resume: 'La commande publique doit privilégier la production française puis européenne ; le discours ajoute la réciprocité commerciale et une taxe carbone sur les importations extra-européennes des filières vitales. La préférence française se heurte à la non-discrimination dans l’UE.',
+    resume: 'Commande publique privilégiant la production française puis européenne, réciprocité commerciale, taxe carbone sur les importations des filières vitales, contreparties exigées des investisseurs étrangers et balance commerciale à l’équilibre en 2035. La préférence française se heurte au droit de l’UE.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_PRODUIRE', 'POLONY_PAYSANS', 'UE_DIRECTIVE_2014_24_MARCHES'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_PRODUIRE', 'POLONY_PAYSANS', 'UE_DIRECTIVE_2014_24_MARCHES', 'POLONY_CANICULES'],
     impactsFond: [
       {
         dimensionId: 'eco-d4',
@@ -178,7 +178,7 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-9',
     titre: 'Revenu agricole minimal et choc de simplification',
-    resume: 'Aucun agriculteur à temps plein ne devrait gagner moins que le SMIC et le temps administratif serait divisé par deux en cinq ans. Le discours annonce un plan décennal de souveraineté agricole, la réciprocité des normes et l’aide à la transmission et à l’installation.',
+    resume: 'Aucun agriculteur à temps plein sous le SMIC, temps administratif divisé par deux en cinq ans, plan décennal de souveraineté, réciprocité des normes, aides PAC en partie réorientées vers les petites fermes, rapports avec la distribution rééquilibrés, transformation locale, foncier et pêche outre-mer.',
     badgeChiffre: 'Temps admin. ÷ 2 en 5 ans',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
@@ -189,19 +189,12 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-11',
     titre: 'IA, cloud et capacité de calcul souverains',
-    resume:
-      'Le projet veut reconstruire semi-conducteurs, terres rares, data centers, cloud et IA avec la commande publique et l’épargne fléchée, tout en instaurant une contribution sociale sur les gains d’automatisation versés en dividendes. Le taux et le rendement de cette contribution ne sont pas publiés.',
+    resume: 'Reconstruction des semi-conducteurs, terres rares, data centers, cloud et IA par la commande publique et l’épargne fléchée, pôle de biotechnologies amazoniennes et contribution sociale sur les gains d’automatisation versée en dividendes, au taux et rendement non publiés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: [
-      'POLONY_MESURES',
-      'POLONY_VIDEO_REVENU',
-      'POLONY_ALEXANDRIE',
-      'FMI_SDN_2024_GENAI',
-      'FMI_WP_2021_187_AUTOMATION',
-    ],
+    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ALEXANDRIE', 'FMI_SDN_2024_GENAI', 'FMI_WP_2021_187_AUTOMATION', 'POLONY_OUTRE_MER'],
     impactsFond: [
       {
         dimensionId: 'eco-d2',
@@ -271,12 +264,12 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
   {
     axeId: 'eco-15',
     titre: 'EDF public et participations stratégiques de l’État',
-    resume: 'EDF retrouverait un statut de service public national monopolistique et l’État pourrait prendre des participations, nationaliser temporairement ou préempter des actifs stratégiques. Coût et articulation avec le marché européen non chiffrés.',
+    resume: 'EDF redevient un service public national en monopole, sans obligation de rémunérer des fournisseurs intermédiaires ; l’État pourrait prendre des participations, nationaliser temporairement ou préempter des actifs stratégiques. Coût et compatibilité européenne non chiffrés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'POLONY_EDF_2026', 'RTE_2050'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_PRODUIRE', 'POLONY_MESURES', 'POLONY_EDF_2026', 'RTE_2050', 'POLONY_COMMUNIQUES'],
     impactsFond: [
       {
         dimensionId: 'eco-d4',

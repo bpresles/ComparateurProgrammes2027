@@ -33,12 +33,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-2',
         titre: 'Suppressions de postes annulées pour 2027',
-        resume: 'Annulation des suppressions de postes d’enseignants prévues pour 2027 et ouverture de nouveaux postes, en particulier dans le supérieur.',
+        resume: 'Annulation des suppressions de postes d’enseignants prévues pour 2027, ouverture de nouveaux postes, en particulier dans le supérieur, et temps alloué à la formation continue des personnels d’éducation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_WIKI', 'GLUCK_FINFO_ECOLE'],
+        refs: ['GLUCK_WIKI', 'GLUCK_FINFO_ECOLE', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -53,22 +53,22 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-3',
         titre: 'Lire, écrire, compter et esprit critique',
-        resume: 'Plan de sauvetage de l’école visant les savoirs fondamentaux, la pensée libre et la coopération entre élèves.',
+        resume: 'Plan de sauvetage de l’école visant les savoirs fondamentaux, la pensée libre et la coopération : compétences sociales et débat, arts, langues, philosophie et sport renforcés, classes coopératives et enseignement du fonctionnement de l’Union européenne plus tôt.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_SAUVONS_EUROPE'],
       },
       {
         axeId: 'edu-4',
         titre: 'Moins d’élèves par enseignant et tutorat',
-        resume: 'Réduction du nombre d’élèves par enseignant en primaire, expérimentation dans le secondaire et tutorat sur temps scolaire, sans cible chiffrée.',
+        resume: 'Moins d’élèves par enseignant au primaire, en profitant de la baisse démographique, expérimentation dans le secondaire et tutorat sur temps scolaire, sans cible chiffrée. Freiner les fermetures d’écoles rurales et de classes.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1', 'GLUCK_FINFO_ECOLE'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_FINFO_ECOLE', 'GLUCK_FINFO_ENSEIGNANTS'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -139,13 +139,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-9',
         titre: 'Rénovation de 4 000 écoles primaires par an',
-        resume: 'Rénovation annuelle de 4 000 écoles primaires et plus de 2 800 collèges et lycées, en commençant par ceux fermés pendant les canicules.',
+        resume: 'Rénovation annuelle de 4 000 écoles primaires et plus de 2 800 collèges et lycées, en commençant par ceux fermés pendant les canicules, et rénovation des bâtiments et campus universitaires.',
         badgeChiffre: '4 000 écoles/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -170,22 +170,22 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-11',
         titre: 'Comité de suivi de la réforme des lycées professionnels',
-        resume: 'Comité académique chargé d’analyser les effets de la réforme de la voie professionnelle sur les élèves et les personnels.',
+        resume: 'Comité académique chargé d’analyser les effets de la réforme de la voie professionnelle sur les élèves et les personnels ; Erasmus ouvert aux apprentis et lycéens professionnels.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
       },
       {
         axeId: 'edu-12',
         titre: 'Suppression et remplacement de Parcoursup',
-        resume: 'Parcoursup serait supprimé et remplacé après des états généraux de l’orientation ; le dispositif de remplacement n’est pas détaillé.',
+        resume: 'Parcoursup serait supprimé et remplacé après des états généraux de l’orientation, sans dispositif détaillé. Bilan de l’autonomie et financement durable des universités, encadrement du supérieur privé lucratif et campus international de l’IA.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_FINFO_ECOLE', 'GLUCK_WIKI'],
+        refs: ['GLUCK_FINFO_ECOLE', 'GLUCK_WIKI', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -204,12 +204,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-13',
         titre: 'Bourses repensées et aide pour compenser l’éloignement',
-        resume: 'Aide nationale pour les frais liés à l’éloignement, formations délocalisées et refonte des bourses autour d’un droit à la formation.',
+        resume: 'Revalorisation des bourses, refondues autour d’un droit à la formation, aide nationale pour les frais liés à l’éloignement et formations délocalisées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -224,7 +224,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-14',
         titre: 'Budget du CNRS maintenu et crédit d’impôt recherche recentré',
-        resume: 'Maintien du budget des organismes de recherche, crédits supplémentaires aux laboratoires, crédit d’impôt recherche recentré sur les PME et doublement d’Horizon Europe.',
+        resume: 'Budget des organismes maintenu et retard européen rattrapé en cinq ans, chercheurs mieux payés, moins d’appels à projets, crédit d’impôt recherche recentré sur les PME, doublement d’Horizon Europe et accueil des chercheurs menacés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -361,14 +361,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       },
       {
         axeId: 'edu-9',
-        titre: 'Non précisé à ce stade',
-        resume: 'Le programme public consulté au 22/12/2026 ne détaille pas de plan pluriannuel dédié à la rénovation thermique du bâti scolaire.',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Climatisation de toutes les écoles',
+        resume: 'Engagement de climatiser toutes les écoles, sans coût, financement ni calendrier publiés ; aucun plan pluriannuel de rénovation thermique du bâti scolaire n’est détaillé.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'tensions-capacite',
+        refs: ['RN_PROG', 'RN_PERMIS_GRATUIT_APL_CLIMATISATION_DES'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Des locaux tempérés et entretenus améliorent les conditions d’apprentissage, mais aucune enveloppe ni nombre d’écoles n’est publié.',
+            libelle: 'Climatisation de toutes les écoles',
+            refs: ['HCC_SNBC3', 'COUR_COMPTES', 'POLONY_CANICULES'],
+          },
+        ],
       },
       {
         axeId: 'edu-10',
@@ -393,7 +403,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-12',
         titre: 'Suppression de Parcoursup : accès au supérieur par le seul baccalauréat',
-        resume: 'Suppression de Parcoursup, accès à l’université sur la base du baccalauréat et hausse des frais des étudiants étrangers hors conventions (1,1 Md€).',
+        resume: 'Suppression de Parcoursup et accès à l’université sur la base du baccalauréat, refus de droits d’inscription en prépas et BTS, et hausse des frais des étudiants étrangers hors conventions (1,1 Md€).',
         badgeChiffre: '1,1 Md€ (frais étrangers)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -450,12 +460,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-15',
         titre: 'Interdiction du téléphone portable dans les établissements',
-        resume: 'Application de l’interdiction des téléphones portables dans les établissements scolaires, « zones de sobriété numérique ».',
+        resume: 'Application de l’interdiction des téléphones portables dans les établissements et « zones de sobriété numérique » ; enseignement du numérique et de l’IA dès le primaire, au lycée et dans tout le supérieur.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_BARDELLA_ORLEANS_2026'],
+        refs: ['RN_BARDELLA_ORLEANS_2026', 'RN_LIVRET_IA_2025'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -505,13 +515,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-2',
         titre: 'Recrutement par les chefs d’établissement et statut au choix',
-        resume:
-          'Les chefs d’établissement recrutent leurs équipes, les enseignants choisissent entre statut et contrat mieux payé ; deux années de formation en alternance avec tuteur.',
+        resume: 'Les chefs d’établissement recrutent leurs équipes et les enseignants peuvent postuler auprès d’eux ; choix entre statut et contrat mieux payé, deux années de formation en alternance avec tuteur et passerelles avec le monde professionnel.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_VALEURS', 'LISN_EDUC', 'LISN_CIVIQUE'],
+        refs: ['LISN_VALEURS', 'LISN_EDUC', 'LISN_CIVIQUE', 'LISN_PODCAST'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -532,14 +541,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-3',
         titre: 'Fondamentaux le matin et évaluations nationales en CM2, 6e et 3e',
-        resume:
-          'Matinées consacrées au français et aux mathématiques, notes chiffrées, examen d’entrée en 6e ; objectif de rejoindre les dix premiers pays européens en cinq ans et les trois premiers en dix ans.',
+        resume: 'Matinées de français et mathématiques, notes chiffrées, évaluations nationales publiées, certificat de fin de primaire pour entrer en 6e ; humanités, langues anciennes et éducation à la santé renforcées. Objectif : les dix premiers pays européens en cinq ans, les trois premiers en dix ans.',
         badgeChiffre: 'Top 10 européen en 5 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_VALEURS', 'LISN_PODCAST', 'LISN_EDUC'],
+        refs: ['LISN_VALEURS', 'LISN_PODCAST', 'LISN_EDUC', 'LISN_CIVIQUE', 'LISN_SANTE'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -555,25 +563,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-4',
         titre: 'Écoles de proximité par ancien canton et rythmes revus',
-        resume:
-          'Un établissement public d’excellence par ancien canton, des classes à plusieurs niveaux en zone rurale et un débat sur le calendrier et les journées.',
+        resume: 'Un établissement public d’excellence par ancien canton, classes à plusieurs niveaux en zone rurale et débat sur le calendrier et les journées. Éducation nationale recentrée sur les 6-16 ans, l’éveil des 1-6 ans étant confié aux communes.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_VALEURS', 'LISN_PODCAST'],
+        refs: ['LISN_VALEURS', 'LISN_PODCAST', 'LISN_EDUC'],
       },
       {
         axeId: 'edu-5',
         titre: 'Autonomie des établissements sur le recrutement, le budget et les méthodes',
-        resume:
-          'Autonomie pédagogique, budgétaire et de recrutement des chefs d’établissement, contrepartie d’évaluations publiques des résultats.',
+        resume: 'Autonomie pédagogique, budgétaire et de recrutement des établissements, avec tronc commun minimal et projet d’école, évaluations publiées (résultats, gestion, climat) et décentralisation envisagée de l’Éducation nationale.',
         badgeChiffre: 'Autonomie des établissements',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_EDUC', 'LISN_CIVIQUE', 'LISN_VALEURS'],
+        refs: ['LISN_EDUC', 'LISN_CIVIQUE', 'LISN_VALEURS', 'LISN_PODCAST'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -593,14 +599,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-6',
         titre: 'Fin de la carte scolaire en ville et financement qui suit l’élève',
-        resume:
-          'Suppression de la sectorisation urbaine en trois ans et crédit scolarité pour le public ou le privé sous contrat, majoré selon la pauvreté et le handicap ; admission par critères puis tirage au sort.',
+        resume: 'Fin de la sectorisation urbaine en trois ans et crédit scolarité majoré selon pauvreté et handicap, dans le public ou le privé agréé ; admission par critères puis tirage au sort. Internats d’excellence, contrôle du hors contrat et financement confessionnel conditionné à la laïcité et à la mixité.',
         badgeChiffre: 'Suppression en 3 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_VALEURS', 'LISN_LIVRE_NOIR', 'LISN_HEURE_VERITE'],
+        refs: ['LISN_VALEURS', 'LISN_LIVRE_NOIR', 'LISN_HEURE_VERITE', 'LISN_CIVIQUE', 'LISN_SECURITE'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -621,13 +626,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-7',
         titre: 'Autorité des chefs d’établissement et internats disciplinaires',
-        resume:
-          'Exclusion des élèves perturbateurs récidivistes vers des établissements disciplinaires avec internat, après sanctions graduées, avec droit au recours.',
+        resume: 'Sanctions graduées puis exclusion des perturbateurs récidivistes vers des établissements disciplinaires avec internat, avec droit au recours, et sanctions pénales contre les parents exerçant des pressions religieuses ou politiques sur les enseignants.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_VALEURS', 'LISN_FIGMAG_SECU', 'LISN_JDNEWS'],
+        refs: ['LISN_VALEURS', 'LISN_FIGMAG_SECU', 'LISN_JDNEWS', 'LISN_QUEL_CANDIDAT_DEFEND_LA_LAICITE'],
       },
       {
         axeId: 'edu-8',
@@ -655,25 +659,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-9',
         titre: 'Bâti scolaire laissé aux communes et futures provinces',
-        resume:
-          'Gestion et adaptation des bâtiments confiées aux collectivités dans le cadre de la décentralisation ; aucune enveloppe de rénovation publiée.',
+        resume: 'Gestion et adaptation des bâtiments confiées aux collectivités dans le cadre de la décentralisation, avec regroupement d’infrastructures scolaires urbaines et maintien des écoles rurales ; aucune enveloppe de rénovation publiée.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_CIVIQUE'],
+        refs: ['LISN_CIVIQUE', 'LISN_VALEURS'],
       },
       {
         axeId: 'edu-10',
         titre: 'Fin du collège unique : trois filières dès la 4e avec passerelles',
-        resume:
-          'Examen d’entrée en 6e puis, en 4e, filières générale, professionnelle et technologique avec tronc commun et passerelles sur examen national jusqu’à la terminale.',
+        resume: 'Examen d’entrée en 6e puis, en 4e, filières générale, professionnelle et technologique avec tronc commun et passerelles sur examen national jusqu’à la terminale ; classes d’excellence en mathématiques et sciences dans chaque académie.',
         badgeChiffre: 'Filières dès la 4e',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_VALEURS'],
+        refs: ['LISN_VALEURS', 'LISN_EDUC'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -703,13 +705,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-12',
         titre: 'Parcoursup remplacé par une affectation selon les résultats',
-        resume:
-          'Suppression de Parcoursup au profit d’une affectation fondée sur les résultats scolaires et libre accès à l’université pour les filières non contingentées.',
+        resume: 'Suppression de Parcoursup au profit d’une affectation fondée sur les résultats scolaires, libre accès à l’université pour les filières non contingentées et davantage d’ingénieurs formés, avec apprentissage.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_LIVRE_NOIR', 'LISN_EDUC'],
+        refs: ['LISN_LIVRE_NOIR', 'LISN_EDUC', 'LISN_INDUSTRIE'],
       },
       {
         axeId: 'edu-13',
@@ -725,13 +726,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-14',
         titre: 'Clusters recherche-industrie et programmation de la recherche en santé',
-        resume:
-          'Filières associant recherche, université et industrie, programmation pluriannuelle de la recherche en santé et grand ministère du Savoir.',
+        resume: 'Filières associant recherche, université et industrie, réinvestissement dans la recherche publique en santé avec programmation pluriannuelle, clusters de biotechnologie et grand ministère du Savoir.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_AMBITION', 'LISN_SANTE', 'LISN_CNEWS'],
+        refs: ['LISN_AMBITION', 'LISN_SANTE', 'LISN_CNEWS', 'LISN_SANTE_B', 'LISN_IA'],
       },
       {
         axeId: 'edu-15',
@@ -760,8 +760,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-1',
         titre: 'Revalorisation immédiate du point d’indice de 10 %',
-        resume:
-          'Hausse de 10 % du point d’indice des fonctionnaires dès le cadrage An 1 (17 Md€/an tous corps confondus) bénéficiant directement aux enseignants.',
+        resume: 'Hausse de 10 % du point d’indice des fonctionnaires dès le cadrage An 1 (17 Md€/an tous corps confondus), bénéficiant aux enseignants, avec rattrapage du gel, renégociation des grilles et fin du « pacte enseignant ».',
         badgeChiffre: '+10 % point d’indice',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -782,13 +781,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-2',
         titre: '10 000 postes d’enseignants en 2027 et pré-recrutement',
-        resume: '10 000 postes ouverts dès 2027 (500 M€) et plan pluriannuel de recrutement avec dispositif de pré-recrutement au métier d’enseignant.',
+        resume: '10 000 postes dès 2027 (500 M€), plan pluriannuel avec pré-recrutement, titularisation des contractuels, viviers de remplaçants, filière des métiers de l’éducation du CAP à bac+5 et écoles universitaires dédiées, avec formation à l’approche de genre.',
         badgeChiffre: '10 000 postes (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_AEC_2027', 'DEPP_RERS'],
+        refs: ['LFI_S1', 'LFI_AEC_2027', 'DEPP_RERS', 'LFI_PLAN_FEMINISME'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -804,24 +803,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-3',
         titre: 'Programmes : écologie, égalité, vie affective et liberté pédagogique',
-        resume:
-          'Enjeu écologique intégré aux programmes de la maternelle au lycée avec de nouveaux enseignements pratiques, éducation à l’égalité dans les programmes, trois séances annuelles d’éducation à la vie affective, relationnelle et à la sexualité au collège et au lycée, et liberté pédagogique réaffirmée. Aucune méthode propre à la lecture, à l’écriture ou au calcul au primaire.',
+        resume: 'Écologie, égalité et vie affective et sexuelle aux programmes, liberté pédagogique, accès égal aux options, aide aux devoirs gratuite, heure de nutrition et classes de mer. Lutte contre l’illettrisme avec un objectif d’éradication en 2032. Aucune méthode propre à la lecture ou au calcul au primaire.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_NATURE', 'LFI_PLAN_ANIMAUX'],
       },
       {
         axeId: 'edu-4',
         titre: 'Effectifs par classe sous 19 élèves et service public petite enfance',
-        resume: 'Réduire les effectifs par classe vers la moyenne européenne de 19 élèves, en priorité en maternelle et éducation prioritaire, et ouvrir 500 000 places d’accueil du jeune enfant dans un service public.',
+        resume: 'Effectifs par classe ramenés vers la moyenne européenne de 19 élèves, d’abord en maternelle et éducation prioritaire, et 500 000 places d’accueil du jeune enfant. École de proximité : maintien des classes uniques, fin des conventions ruralité fermant des écoles, transport limité à 15 minutes.',
         badgeChiffre: '19 élèves · 500 000 places',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_S1', 'LFI_PLAN_ENFANCE'],
+        refs: ['LFI_AEC_2027', 'LFI_S1', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_RURALITE'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -838,18 +836,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-5',
         titre: 'Fin du « nouveau management public » à l’école',
-        resume:
-          'Fin des indicateurs, contrôles et évaluations permanentes issus du nouveau management public ; aucune mesure sur le recrutement local, le budget propre ou le projet d’établissement.',
+        resume: 'Fin des indicateurs et évaluations permanentes issus du nouveau management public ; poids accru des élèves et parents délégués dans la vie des établissements. Aucune mesure sur le recrutement local ou le budget propre.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_ENFANCE'],
       },
       {
         axeId: 'edu-6',
         titre: 'Carte scolaire rénovée, contrôle du privé et abrogation de la loi Carle',
-        resume: 'Nouvelle carte scolaire, contrôle renforcé du privé sous contrat, malus financier aux établissements contribuant à la ségrégation, fin des subventions facultatives d’investissement et abrogation de la loi Carle.',
+        resume: 'Nouvelle carte scolaire et éducation prioritaire refondée selon les besoins, contrôle renforcé du privé sous contrat, malus aux établissements contribuant à la ségrégation, fin des subventions facultatives d’investissement et abrogation de la loi Carle.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -873,24 +870,23 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-7',
         titre: 'Laïcité, vie scolaire renforcée et lutte contre le harcèlement',
-        resume:
-          'Application de la loi de 1905, effectifs renforcés de la vie scolaire (dont CPE) et des personnels sociaux et de santé contre le harcèlement, formation des personnels à la prévention des violences et lutte contre les discriminations.',
+        resume: 'Application de la loi de 1905, renfort de la vie scolaire et des personnels sociaux et de santé, entretien annuel de dépistage des violences, attestation d’honorabilité, lutte contre les discriminations, fin de l’expérimentation de l’uniforme et intérêts privés écartés de l’école.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_FEMINISME', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_ESR'],
       },
       {
         axeId: 'edu-8',
         titre: 'Création d’un véritable statut de fonctionnaire pour les AESH',
-        resume: 'Corps de fonctionnaires de catégorie B pour les AESH (24 h valant temps plein), titularisation, fin de la mutualisation et dix élèves au maximum par classe ULIS.',
+        resume: 'AESH fonctionnaires de catégorie B (24 h valant temps plein), fin de la mutualisation, ULIS limitées à dix élèves. Enseignants spécialisés et RASED reconstitués, supports adaptés, accessibilité des locaux et transports, liens avec le médico-social et accompagnement des étudiants handicapés.',
         badgeChiffre: '10 élèves max en ULIS',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_PLAN_HANDICAP'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_HANDICAP', 'LFI_PLAN_ESR'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -906,13 +902,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-9',
         titre: 'Écoles « refuges climatiques » : rénovation, rafraîchissement et végétalisation',
-        resume:
-          'Transformation des écoles, crèches et établissements éducatifs en refuges climatiques (rénovation thermique dans le plan BTP, rafraîchissement et végétalisation financés via le PNACC et le fonds de 10 Md€/an).',
+        resume: 'Écoles, crèches et établissements éducatifs transformés en refuges climatiques (rénovation thermique dans le plan BTP, rafraîchissement et végétalisation via le PNACC et le fonds de 10 Md€/an), et grand plan immobilier universitaire.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_S1'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'LFI_S1', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -928,40 +923,50 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-10',
         titre: 'Scolarité jusqu’à 18 ans, bac national et fin du « choc des savoirs »',
-        resume: 'Scolarité obligatoire étendue à 18 ans, abrogation des réformes du lycée et du collège, dont le « choc des savoirs », et rétablissement du diplôme national du baccalauréat.',
+        resume: 'Scolarité obligatoire jusqu’à 18 ans, abrogation des réformes du collège et du lycée (dont le « choc des savoirs »), bac national rétabli, service public de l’orientation, droit à la seconde chance, stages sans suivi supprimés et options diversifiées, notamment en lycée rural.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_FEMINISME', 'LFI_PLAN_RURALITE'],
       },
       {
         axeId: 'edu-11',
         titre: 'Davantage de classes et de lycées professionnels publics',
-        resume:
-          'Davantage de classes et de lycées professionnels et agricoles publics, priorité au statut scolaire pour les métiers de la conversion écologique et abrogation de la réforme de la voie professionnelle. Aucun volume ni coût publié.',
+        resume: 'Davantage de classes et lycées professionnels et agricoles publics, dont des lycées maritimes, bac pro en quatre ans, abrogation des réformes de la voie professionnelle, fin des diplômes professionnels privés, filières écologiques et internats gratuits pour les élèves éloignés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_RURALITE', 'LFI_PLAN_MER'],
       },
       {
         axeId: 'edu-12',
         titre: 'Fin de Parcoursup, 250 000 places et gratuité de l’université',
-        resume: 'Abrogation de Parcoursup et Mon Master, 250 000 places dans le supérieur public (3,5 Md€ au budget 2027), gratuité jusqu’au doctorat.',
+        resume: 'Abrogation de Parcoursup et Mon Master, 250 000 places dans le supérieur public (3,5 Md€ au budget 2027), gratuité jusqu’au doctorat, abrogation des lois LRU et Fioraso, financements pérennes, fin de la lucrativité du privé et universités plus collégiales et mieux réparties sur le territoire.',
         badgeChiffre: '250 000 places · 3,5 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_PLAN_ESR', 'LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_S1', 'LFI_PLAN_ESR', 'LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_MER'],
+        impactsFond: [
+          {
+            dimensionId: 'edu-d4',
+            amplitude: -0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'Supprimer l’affectation nationale en ouvrant l’accès sans sélection expose les filières en tension à la saturation ; les 250 000 places prévues peuvent en limiter l’ampleur.',
+            libelle: 'Abrogation de Parcoursup et accès sans sélection',
+            theses: { theseFavorable: 'Supprimer la plateforme réduit l’anxiété et l’opacité de l’affectation.', risqueOuCritique: 'Sans procédure de remplacement, les filières en tension risquent la désorganisation.' },
+            refs: ['DEPP_RERS', 'COUR_COMPTES'],
+          },
+        ],
       },
       {
         axeId: 'edu-13',
         titre: 'Garantie d’autonomie à 1 337 €/mois (dès 18 ans) et repas CROUS à 1 €',
-        resume:
-          'Garantie d’autonomie fixée au seuil de pauvreté (1 337 €/mois) dès 18 ans pour tous les jeunes (et dès 16 ans en lycée professionnel, incluse dans le cadrage An 1) et généralisation du repas CROUS à 1 €. La garantie d’autonomie est inscrite pour 9,5 Md€ au budget 2027.',
+        resume: 'Garantie d’autonomie au seuil de pauvreté (1 337 €/mois) dès 18 ans (16 ans en lycée professionnel), inscrite pour 9,5 Md€ au budget 2027, repas CROUS à 1 €, fin de la CVEC, accès égal aux aides au logement et internat gratuit sous conditions pour les mineurs.',
         badgeChiffre: '1 337 €/mois + Repas 1 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -983,28 +988,28 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-14',
         titre: 'Recherche : 3 % du PIB et 40 000 recrutements',
-        resume: 'Effort de recherche d’au moins 3 % du PIB (1,5 % public) en 2032, au moins 40 000 personnels statutaires en cinq ans, 8 000 contrats doctoraux de plus par an et suppression du crédit d’impôt recherche au profit de dotations récurrentes.',
+        resume: '3 % du PIB en 2032 (1,5 % public), 40 000 personnels statutaires en cinq ans, 8 000 contrats doctoraux de plus par an, crédit d’impôt recherche et ANR remplacés par des dotations, Hcéres supprimé, précarité plafonnée, services d’enseignement allégés et programmes marins, spatiaux et environnementaux.',
         badgeChiffre: '3 % du PIB en 2032',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_PLAN_ESR', 'LFI_AEC_2027', 'LFI_ECOLO_2026'],
+        refs: ['LFI_PLAN_ESR', 'LFI_AEC_2027', 'LFI_ECOLO_2026', 'LFI_PLAN_NATURE', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_EAU', 'LFI_PLAN_MER', 'LFI_PLAN_OUTREMER'],
       },
       {
         axeId: 'edu-15',
         titre: 'Usage raisonné du numérique et logiciels libres à l’école',
-        resume: 'Sortie du « tout numérique », droit à la déconnexion des élèves et des personnels et généralisation des logiciels libres dans l’Éducation nationale.',
+        resume: 'Sortie du « tout numérique », droit à la déconnexion, éducation au numérique, logiciels libres dans l’Éducation nationale et à l’université, et IA générative encadrée dans le supérieur sans être imposée.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_ESR'],
       },
       {
         axeId: 'edu-16',
         titre: 'Cantine, transport et périscolaire gratuits',
-        resume: 'Rendre réellement gratuite l’école publique (cantine, transport, périscolaire, fournitures), créer un service public périscolaire et des séjours gratuits, interdire l’exclusion de la cantine pour impayés et développer l’offre végétale.',
+        resume: 'École publique réellement gratuite (cantine, transport, périscolaire, fournitures), service public périscolaire, loisirs et séjours publics gratuits, pas d’exclusion de la cantine pour impayés, offre végétale développée et fin de l’obligation de produit laitier.',
         badgeChiffre: 'Cantine : 3,6 Md€',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -1060,8 +1065,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-3',
         titre: 'Lire dès la maternelle et primaire recentré sur les fondamentaux',
-        resume:
-          'Lecture dès la maternelle (2 500 mots au CP), tests de décodage, devoirs sur table et primaire concentré sur lire, écrire, compter ; soutien scolaire universel avec volontaires et assistant IA.',
+        resume: 'Lecture dès la maternelle (2 500 mots au CP), tests de décodage, devoirs sur table et primaire concentré sur lire, écrire, compter ; soutien scolaire universel avec volontaires et assistant IA. Langues et histoire européennes renforcées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1081,8 +1085,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-4',
         titre: 'Classes moins chargées en maternelle et au primaire',
-        resume:
-          'Réduction des effectifs en maternelle et primaire (petits effectifs généralisés en maternelle, CP et CE1) grâce à la baisse démographique.',
+        resume: 'Petits effectifs en maternelle, CP et CE1 grâce à la baisse démographique, groupes de besoins de 5 à 6 élèves en plus des cours, et possibilité de journées allégées contre quelques jours de vacances en moins.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1200,8 +1203,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-10',
         titre: 'Bac conservé, devoirs sur table et service public de l’orientation',
-        resume:
-          'Maintien du baccalauréat actuel avec davantage de devoirs sur table et création d’un service public de l’orientation dès le collège.',
+        resume: 'Maintien du baccalauréat avec davantage de devoirs sur table, collège commun conservé avec pédagogie et rythmes adaptables, service public de l’orientation dès le collège et démocratie lycéenne renforcée.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1293,14 +1295,13 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-1',
         titre: 'Professeurs : +135 € nets en début de carrière, jusqu’à +300 €',
-        resume:
-          'Revalorisation sur le traitement, financée par la baisse du nombre d’élèves (plus de 3 Md€ par an en fin de quinquennat), et contrats de mission mieux rémunérés.',
+        resume: 'Revalorisation du traitement, financée par la baisse du nombre d’élèves (plus de 3 Md€ par an en fin de quinquennat) : primes revues, missions mieux rémunérées, indemnité pour disciplines rares et postes difficiles, en contrepartie d’une présence accrue dans l’établissement.',
         badgeChiffre: '+135 à +300 €/mois',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_CONCENTRER_LE_PRIMAIRE_ET_LE'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -1316,13 +1317,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-2',
         titre: 'Concours dès la licence et Écoles du professorat',
-        resume:
-          'Suppression des INSPÉ, concours disciplinaire dès la licence, seconde voie de recrutement sur dossier et formation continue obligatoire d’au moins cinq jours.',
+        resume: 'Suppression des INSPÉ, concours après la licence et régionalisés (hors agrégation), seconde voie sur dossier, au moins cinq jours de formation continue obligatoire et gestion des carrières par académie. Agrégés réservés aux lycées et au supérieur ; ENS recentrées sur leur formation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_L_UNIV'],
         impactsFond: [
           {
             dimensionId: 'edu-d2',
@@ -1337,13 +1337,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-3',
         titre: 'Primaire recentré sur lire, écrire, compter',
-        resume:
-          'Programmes recentrés sur les fondamentaux et l’histoire-géographie et quinze minutes de lecture par jour.',
+        resume: 'Moitié du temps du primaire au français et aux mathématiques, fondamentaux et histoire-géographie, quinze minutes de lecture par jour, anglais prioritaire, méthodes prouvées. Programmes limités à de grandes orientations (suppression du Conseil supérieur des programmes), manuels encadrés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_RECONSTRUIRE_LA_FORMATION_ET_LE', 'RET_LIBERER_LES_ETABLISSEMENTS_ET_RENDRE', 'RET_CREER_UNE_RESERVE_NATIONALE_DES', 'RET_FAQ_Q5'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',
@@ -1359,19 +1358,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-4',
         titre: 'Écoles primaires autonomes, classes rurales et vacances raccourcies',
-        resume:
-          'Directeur d’école doté d’une autorité réelle, écoles du socle autour du collège, vacances réduites de seize à quatorze semaines et aucune fermeture de classe rurale sans consultation du conseil municipal ; pas de cible d’effectifs par classe.',
+        resume: 'Directeurs d’école dotés d’une autorité réelle, écoles du socle autour du collège, vacances réduites de seize à quatorze semaines, carte des écoles pluriannuelle négociée avec les communes, pas de fermeture de classe rurale sans consultation et binôme d’adultes en maternelle.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_INSTAURER_UNE_VERITABLE_GESTION_DES', 'RET_METTRE_L_INTELLIGENCE_ARTIFICIELLE_AU', 'RET_AUTOUR_DE_L_ECOLE_100'],
       },
       {
         axeId: 'edu-5',
         titre: '1 000 établissements publics innovants d’ici 2032 et évaluation externe',
-        resume:
-          'Liberté de recrutement et de pédagogie pour 1 000 établissements évalués tous les trois ans, et instance publique d’évaluation inspirée de l’Ofsted britannique.',
+        resume: 'Liberté de recrutement et de pédagogie pour 1 000 établissements évalués tous les trois ans, instance publique d’évaluation inspirée de l’Ofsted, certification de la gestion par des organismes indépendants et autorité académique régionale associant les collectivités.',
         badgeChiffre: '1 000 établissements',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -1400,13 +1397,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-6',
         titre: 'Fin de la carte scolaire et de la répartition 80-20 avec le privé',
-        resume:
-          'Suppression de la carte scolaire, fin de la règle répartissant les postes entre public et privé sous contrat et instruction en famille possible jusqu’à six ans.',
+        resume: 'Suppression de la carte scolaire et de la règle de répartition des postes entre public et privé, instruction en famille jusqu’à six ans. Éducation prioritaire étendue au rural, Cités éducatives, contrats territoriaux sur cinq ans, bourses au mérite et internats d’excellence.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_CONCENTRER_LE_PRIMAIRE_ET_LE'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -1429,19 +1425,17 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-7',
         titre: 'Professeurs dépositaires de l’autorité publique et internats disciplinaires',
-        resume:
-          'Peines aggravées contre les agresseurs d’enseignants, au moins un internat disciplinaire par académie, contrat d’engagement signé par les familles et neutralité étendue aux sorties scolaires.',
+        resume: 'Peines aggravées contre les agresseurs d’enseignants, protection juridique dans les rectorats, exclusion facilitée, internat disciplinaire par académie, contrat signé par les familles, uniforme au collège, neutralité des sorties scolaires et poursuites contre antisémitisme et prosélytisme.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_REFONDER_L_EDUCATION_PRIORITAIRE_ET', 'RET_FAQ_Q5', 'RET_L_UNIV'],
       },
       {
         axeId: 'edu-8',
         titre: 'AESH à temps complet avec l’État comme employeur unique',
-        resume:
-          'Contrat unique couvrant temps scolaire et périscolaire, notifications valables un cycle et places en établissements spécialisés.',
+        resume: 'AESH à temps complet avec l’État comme employeur unique (scolaire et périscolaire), notifications valables un cycle, places spécialisées, classes adaptées aux troubles dys et autistiques, retour du médico-social à l’école et formation des futurs professeurs au repérage.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1473,13 +1467,12 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-10',
         titre: 'Examen d’entrée en sixième, groupes de niveau et notes chiffrées',
-        resume:
-          'Fin du collège unique avec examen d’entrée en sixième et groupes de niveau, retour des notes, brevet conditionnant l’entrée au lycée et bac relevé.',
+        resume: 'Fin du collège unique : examen d’entrée en 6e, groupes de niveau, notes, redoublement décidé par le conseil de classe, brevet conditionnant le lycée et bac relevé. Au lycée, deux niveaux de maths, économie dès la seconde ; orientation érigée en grande cause avec stages dès la 6e.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_REFAIRE_UN_LYCEE_DE_L', 'RET_EVALUER_ET_CERTIFIER_CHAQUE_ETABLISSEMENT'],
         impactsFond: [
           {
             dimensionId: 'edu-d3',
@@ -1498,26 +1491,24 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-11',
         titre: 'Voie professionnelle confiée aux régions, apprentissage dès la 4e',
-        resume:
-          'Transfert aux régions de la voie professionnelle, convergence des lycées professionnels vers le modèle des centres d’apprentis d’ici 2032 et référentiels écrits avec les branches.',
+        resume: 'Transfert de la voie professionnelle aux régions, convergence des lycées professionnels vers le modèle des centres d’apprentis d’ici 2032 et référentiels confiés aux branches, adaptables localement jusqu’à 25 %.',
         badgeChiffre: '2032',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_ECOLE', 'RET_THEME_2026'],
+        refs: ['RET_L_ECOLE', 'RET_THEME_2026', 'RET_CONFIER_LA_VOIE_PROFESSIONNELLE_AUX'],
       },
       {
         axeId: 'edu-12',
         titre: 'Sélection à l’université, Parcoursup transformé et droits à 1 000 / 2 500 €',
-        resume:
-          'Orientation sélective selon une stratégie nationale, année de réflexion avant la licence, recteur substitué au président en cas de blocage, droits d’environ 1 000 € en licence et 2 500 € en master et 200 000 étudiants étrangers au plus.',
+        resume: 'Sélection selon une stratégie nationale fixant les places, Parcoursup transformé, droits d’environ 1 000 € en licence et 2 500 € en master, 200 000 étudiants étrangers au plus. Présidents d’université renforcés, contrats avec l’État et la région, Universités des métiers, essor des ingénieurs IA.',
         badgeChiffre: '1 000 / 2 500 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_UNIV', 'RET_THEME_2026'],
+        refs: ['RET_L_UNIV', 'RET_THEME_2026', 'RET_REFAIRE_UN_LYCEE_DE_L', 'RET_FACILITER_LA_REPRISE_DES_EXPLOITATIONS', 'RET_ORIENTER_CHAQUE_JEUNE_VERS_LA', 'RET_REEQUILIBRER_L_OFFRE_DE_FORMATION', 'RET_DONNER_A_L_UNIVERSITE_LES', 'RET_SANCTIONNER_LES_MARCHANDS_DE_DIPLOMES', 'RET_GOUVERNER_L_UNIVERSITE_UN_PRESIDENT', 'RET_L_ECOLE', 'RET_L_IA'],
         impactsFond: [
           {
             dimensionId: 'edu-d4',
@@ -1539,8 +1530,7 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-13',
         titre: 'Bourses relevées, les plus modestes au niveau du RSA',
-        resume:
-          'Hausse des bourses aux trois niveaux, indexation sur l’inflation et assiduité exigée, financées par la suppression des micro-bourses et la lutte contre les fraudes.',
+        resume: 'Hausse des bourses aux trois niveaux, indexation sur l’inflation et assiduité exigée, financées par la suppression des micro-bourses et la lutte contre les fraudes ; bourses des étudiants étrangers contingentées et CVEC contrôlée par le recteur.',
         badgeChiffre: 'niveau du RSA',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1568,24 +1558,22 @@ export const DONNEES_EDUCATION: DonneesCategorieProgramme = {
       {
         axeId: 'edu-14',
         titre: 'ANR renforcée, sciences humaines du CNRS rattachées aux universités',
-        resume:
-          'Suppression de l’institut des sciences humaines du CNRS et du CNESER, ANR en agence de moyens, priorités industrielles de recherche.',
+        resume: 'Suppression de l’institut des sciences humaines du CNRS et du CNESER, ANR en agence de moyens, financement conditionné aux débouchés industriels, jusqu’à 2 000 emplois redéployés vers les sciences et technologies, chaires et thèses en entreprise, CNU recentré.',
         niveauPrecision: 'mesure-concrete',
-        niveauChiffrage: 'non-chiffre',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_UNIV', 'RET_THEME_2026'],
+        refs: ['RET_L_UNIV', 'RET_THEME_2026', 'RET_NE_PLUS_FINANCER_UNE_RECHERCHE', 'RET_REBATIR_UNE_RECHERCHE_PUISSANTE_ET'],
       },
       {
         axeId: 'edu-15',
         titre: 'Zéro écran en primaire et téléphone interdit jusqu’à la fin du lycée',
-        resume:
-          'Pas d’écran à l’école primaire, téléphones interdits dans les établissements jusqu’au lycée et pas d’exposition directe à l’IA avant le lycée.',
+        resume: 'Pas d’écran en primaire, téléphones interdits jusqu’au lycée et pas d’exposition directe à l’IA avant le lycée ; IA pour alléger les tâches des professeurs, plan « Numérique éducatif » et règle d’usage de l’IA dans chaque établissement du supérieur.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_ECOLE'],
+        refs: ['RET_L_ECOLE', 'RET_L_UNIV'],
         impactsFond: [
           {
             dimensionId: 'edu-d1',

@@ -62,7 +62,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-5',
         titre: 'Fin de la tarification à l’acte à l’hôpital',
-        resume: 'Remplacement de la tarification à l’acte par un financement global, territorial et pluriannuel.',
+        resume: 'Remplacement de la tarification à l’acte par un financement global, territorial et pluriannuel, avec la volonté de contrer la financiarisation de la santé.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -137,7 +137,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-9',
         titre: 'Plan de prévention hors ONDAM annuel',
-        resume: 'Plan de prévention pluriannuel sorti de l’objectif annuel de dépenses et fonds territorial de prévention.',
+        resume: 'Plan de prévention pluriannuel hors objectif annuel de dépenses et fonds territorial ; priorité aux cancers, maladies cardiovasculaires et diabète, contraception gratuite, protections périodiques remboursées, recherche sur l’endométriose et congé menstruel.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-social-ou-lo',
@@ -157,7 +157,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-10',
         titre: 'Pesticides, PFAS et Nutri-Score obligatoire',
-        resume: 'Interdiction des substances les plus nocives, zones sans pesticides autour des captages et des écoles, Nutri-Score obligatoire et boissons sucrées davantage taxées.',
+        resume: 'Interdiction des substances les plus nocives, zones sans pesticides autour des captages et des écoles, Nutri-Score obligatoire, boissons sucrées davantage taxées et règlements européens sur la qualité de l’air et de l’eau.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -167,7 +167,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-11',
         titre: 'Statut des proches aidants et EHPAD recentrés',
-        resume: 'Droits, répit et indemnité envisagée pour les aidants, EHPAD recentrés sur la grande dépendance et résidences autonomie développées.',
+        resume: 'Droits, répit et indemnité envisagée pour les aidants, repérage des personnes fragiles et aide à domicile coordonnée, EHPAD recentrés sur la grande dépendance et résidences autonomie développées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -289,13 +289,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-4',
         mesuresModele: ['rn-sante-efficience'],
         titre: 'Moins de postes administratifs et coûts hospitaliers réduits',
-        resume: 'Réduction de 10 % des postes administratifs hospitaliers sur cinq ans et baisse des coûts hospitaliers (achats mutualisés, hospitalisations évitables : 3,2 Md€).',
+        resume: 'Réduction de 10 % des postes administratifs hospitaliers sur cinq ans et baisse des coûts hospitaliers (3,2 Md€). À Mayotte, second pôle hospitalier et hôpital pédiatrique ; carrières des soignants locaux revalorisées outre-mer ; parkings hospitaliers gratuits.',
         badgeChiffre: '3,2 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_CONTRE_BUDGET'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_OUTREMER_2027', 'RN_BOUENI_2026', 'RN_PRESSE_ARS_2026', 'RN_RENDRE_GRATUIT_LES_PARKINGS_DHOPITAUX'],
       },
       {
         axeId: 'san-5',
@@ -309,14 +309,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-6',
-        titre: 'Non précisé à ce stade',
-        resume: 'Aucune proposition sur l’organisation des urgences et de la permanence des soins trouvée au 22/12/2026 dans les sources accessibles (site du parti protégé).',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Des urgences gériatriques dans l’Hexagone',
+        resume: 'Création d’urgences gériatriques dans l’Hexagone. Aucune organisation générale des urgences ou de la permanence des soins de ville n’a été trouvée dans les sources accessibles.',
+        niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'tensions-capacite',
+        refs: ['RN_PROG', 'RN_PRESSE_ARS_2026'],
       },
       {
         axeId: 'san-7',
@@ -345,14 +344,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-8',
-        titre: 'Non précisé à ce stade',
-        resume: 'Le programme public consulté au 22/12/2026 ne comporte pas de plan pluriannuel chiffré consacré spécifiquement à la psychiatrie ou à la santé mentale.',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Infirmières scolaires formées au repérage psychologique',
+        resume: 'Formation des infirmières scolaires aux difficultés psychologiques et au repérage des violences sexuelles. Aucun plan pluriannuel chiffré pour la psychiatrie ou la santé mentale dans les sources consultées.',
+        niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['RN_PROG', 'RN_PERMIS_GRATUIT_APL_CLIMATISATION_DES'],
       },
       {
         axeId: 'san-9',
@@ -376,14 +374,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-10',
-        titre: 'Non précisé à ce stade',
-        resume: 'Le programme public consulté au 22/12/2026 ne présente pas de dispositif réglementaire nouveau sur la santé environnementale ou les polluants.',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Pas de taxe sucre nouvelle et indemnisation du chlordécone',
+        resume: 'Rejet des nouvelles taxes sur les produits sucrés transformés prévues au PLFSS 2027 et indemnisation des victimes du chlordécone en priorité du quinquennat. Aucun dispositif nouveau sur les PFAS ou les autres polluants.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['RN_PROG', 'RN_CONTRE_BUDGET', 'RN_OUTREMER_2027'],
       },
       {
         axeId: 'san-11',
@@ -440,7 +437,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-13',
         mesuresModele: ['rn-fraude-soc'],
         titre: 'Dépenses indues, travail dissimulé, ALD et délivrance à l’unité',
-        resume: 'Dépenses indues (2,2 Md€ en 2027, 9,5 Md€ en 2031), carte Vitale biométrique (3 Md€), travail dissimulé (2 Md€), ALD (3 Md€) et délivrance des médicaments à l’unité (0,85 Md€).',
+        resume: 'Dépenses indues (2,2 Md€ en 2027, 9,5 Md€ en 2031), carte Vitale biométrique (3 Md€) et désactivation des cartes inactives, travail dissimulé (2 Md€), ALD (3 Md€), médicaments à l’unité (0,85 Md€), moindres dépenses de biologie et d’imagerie.',
         badgeChiffre: '9,5 Md€ (indus, 2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -500,8 +497,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-1',
         titre: 'Liberté d’installation, conventionnement différencié et maisons de santé',
-        resume:
-          'Actes mieux remboursés en zones sous-dotées qu’en zones saturées, exonération de CFE pour les médecins installés en zone sous-dense et maisons de santé par ancien canton.',
+        resume: 'Actes mieux remboursés en zones sous-dotées qu’en zones saturées ; en zone sous-dense, exonérations de CFE et de plus-values de cession de patientèle, prélèvements allégés cinq ans ; maisons de santé par ancien canton.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -511,14 +507,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-2',
         titre: 'Doublement du nombre d’étudiants en médecine d’ici 2030',
-        resume:
-          'Deux fois plus d’étudiants formés d’ici 2030, concours adapté aux besoins, exercice supervisé dès la 5e année et stages hors CHU.',
+        resume: 'Deux fois plus d’étudiants formés d’ici 2030, fin de Parcoursup et accès aux études simplifié, exercice supervisé dès la 5e année, stages hors CHU, campus et centres de formation en villes moyennes et zones rurales, formation continue effective.',
         badgeChiffre: '×2 étudiants (2030)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LISN_SANTE'],
+        refs: ['LISN_SANTE', 'LISN_SANTE_B', 'LISN_COMMENT_DAVID_LISNARD_COMPTE_T'],
         impactsFond: [
           {
             dimensionId: 'san-d1',
@@ -555,20 +550,29 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'san-4',
-        titre: 'Réduction des personnels administratifs hospitaliers',
-        resume:
-          'Diminution de la part des personnels non soignants à l’hôpital pour réallouer les moyens vers les équipes soignantes.',
+        titre: 'Moins d’administratif à l’hôpital et soignants revalorisés',
+        resume: 'Moins de personnels non soignants au profit des équipes soignantes ; revalorisation selon les responsabilités avec un objectif à cinq ans, contrats plus souples avec passerelles public-privé et heures supplémentaires des soignants défiscalisées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_SANTE', 'LISN_AMBITION'],
+        refs: ['LISN_SANTE', 'LISN_AMBITION', 'LISN_SANTE_B'],
+        impactsFond: [
+          {
+            dimensionId: 'san-d2',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'Revaloriser les carrières hospitalières peut aider à fidéliser les soignants, sans montant publié.',
+            libelle: 'Revalorisation des soignants et heures supplémentaires défiscalisées',
+            refs: ['HCAAM_DREES', 'HAS_SANTE'],
+          },
+        ],
       },
       {
         axeId: 'san-5',
         titre: 'Suppression des ARS, maires à la tête des hôpitaux et T2A simplifiée',
-        resume:
-          'Missions des ARS confiées aux préfets avec les élus, présidence des conseils d’administration d’hôpitaux aux maires, convergence public-privé et loi pluriannuelle de santé.',
+        resume: 'Missions des ARS confiées aux préfets avec les élus, maires présidents des conseils d’hôpitaux, convergence public-privé, loi pluriannuelle de santé, contrats locaux plus souples et forte réduction de la charge administrative des soignants.',
         badgeChiffre: 'Suppression des ARS',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -600,8 +604,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-7',
         titre: 'Guichet unique au choix : Assurance maladie ou assureur non lucratif',
-        resume:
-          'Fin de la double gestion Assurance maladie et complémentaires (surcoût estimé par le candidat à près de 18 Md€) : panier garanti, contribution selon les moyens et accueil sans sélection.',
+        resume: 'Fin de la double gestion Assurance maladie et complémentaires (surcoût estimé par le candidat à près de 18 Md€) : panier public garanti sans franchise, choix de l’assureur, contribution selon les moyens, protection des maladies graves et des plus fragiles maintenue.',
         badgeChiffre: '≈ 18 Md€ de gestion',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -634,13 +637,12 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-9',
         titre: 'Bilans de santé à des âges clés et infirmiers scolaires',
-        resume:
-          'Bilans obligatoires à des âges clés, recrutement d’infirmiers scolaires, vaccination et dépistages de proximité, avec financement conditionné aux résultats.',
+        resume: 'Bilans obligatoires à des âges clés, infirmiers scolaires, vaccination et dépistages de proximité, suivi coordonné des malades chroniques et politique nationale de prévention évaluée par indicateurs, avec financement conditionné aux résultats.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_SANTE'],
+        refs: ['LISN_SANTE', 'LISN_AMBITION'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -727,13 +729,12 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-14',
         titre: 'Dossier médical partagé obligatoire et données de santé souveraines',
-        resume:
-          'Alimentation obligatoire du dossier médical partagé, prescription électronique, flux numérisés contrôlés par l’IA et hébergement souverain des données.',
+        resume: 'Dossier médical partagé obligatoire, prescription électronique, certificats numérisés, flux contrôlés par l’IA et hébergement souverain ; cadre agile pour la télésurveillance et l’IA diagnostique et statut de cabinet de télémédecine sans salle d’attente.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_SANTE'],
+        refs: ['LISN_SANTE', 'LISN_SANTE_B', 'LISN_LIVRE_NOIR'],
       },
       {
         axeId: 'san-15',
@@ -763,8 +764,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-1',
         titre: 'Régulation de l’installation, MSP et centres de santé publics',
-        resume:
-          'Régulation de l’installation des médecins en zones sur-dotées, maillage de centres de santé publics en exercice salarié et de maisons de santé pluriprofessionnelles (MSP).',
+        resume: 'Régulation de l’installation des médecins en zones sur-dotées, maillage de centres de santé publics salariés et de maisons de santé au financement intégral si participatives, pharmacies publiques et communautaires, assises territoriales de la médecine de proximité.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -785,13 +785,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-2',
         titre: 'Hausse des places en médecine et généralisation des contrats d’études',
-        resume: 'Plan pluriannuel de formation de médecins et soignants, plus de places en médecine, fin de Parcoursup en santé et 10 000 contrats d’engagement de service public visés en fin de quinquennat.',
+        resume: 'Plan pluriannuel de formation de médecins et soignants, dont pédiatres et pédopsychiatres, fin de Parcoursup en santé, 10 000 contrats d’engagement de service public visés, statut rémunéré d’infirmier junior et exercice durable des praticiens diplômés hors UE.',
         badgeChiffre: '10 000 contrats (CESP)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_AEC_2027', 'LFI_S5'],
+        refs: ['LFI_AEC_2027', 'LFI_S5', 'LFI_PLAN_ENFANCE'],
         impactsFond: [
           {
             dimensionId: 'san-d1',
@@ -828,13 +828,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-4',
         titre: 'Recrutements à l’hôpital et arrêt des fermetures de lits',
-        resume: '+3 Md€ pour l’hôpital et au moins 10 000 postes soignants dès 2027, puis 100 000 soignants et médecins de plus à l’hôpital, suspension des fermetures de lits budgétaires et objectif de 20 % de lits disponibles.',
+        resume: '+3 Md€ et 10 000 postes soignants dès 2027, puis 100 000 soignants et médecins de plus, fin des fermetures de lits, 20 % de lits disponibles, salaires revalorisés, contractuels titularisés, ratios de soignants par patient, matériel et maternités relancés.',
         badgeChiffre: '+100 000 à l’hôpital',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S1', 'LFI_S5', 'LFI_ECOLO_2026'],
+        refs: ['LFI_S1', 'LFI_S5', 'LFI_ECOLO_2026', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'san-d2',
@@ -849,7 +849,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-5',
         titre: 'Sortie du tout-T2A et gestion démocratique de l’hôpital',
-        resume: 'La T2A est réservée aux actes techniques, standardisés et programmés ; les autres activités sont financées par dotations (forfaitaire, populationnelle, prix de journée), avec une gouvernance collégiale.',
+        resume: 'T2A réservée aux actes techniques et programmés, autres activités financées par dotations, gouvernance collégiale, fonds d’investissement exclus de la santé, dispositif anti-concentration et réforme des ordres professionnels.',
         badgeChiffre: 'Sortie du tout-T2A',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
@@ -860,8 +860,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-6',
         titre: 'Permanence des soins obligatoire par département et réouverture d’urgences',
-        resume:
-          'Participation obligatoire de l’ensemble des médecins à la permanence des soins dans chaque département, réouverture des urgences et maternités publiques grâce aux recrutements et aux centres de santé/MSP.',
+        resume: 'Participation obligatoire de tous les médecins à la permanence des soins dans chaque département, réouverture d’urgences et de maternités publiques grâce aux recrutements et aux centres de santé, désengorgement du 15 et suppression de 10 millions de certificats par an.',
         badgeChiffre: 'Permanence soins oblig./dép.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -883,13 +882,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-7',
         mesuresModele: ['lfi-conso-ap'],
         titre: '« 100 % Sécu » : intégration des complémentaires santé',
-        resume: 'Suppression des franchises et participations forfaitaires, intégration des complémentaires à la Sécurité sociale et remboursement à 100 % des soins prescrits (près de 10 Md€ de frais de gestion économisés selon le programme), puis fin des dépassements d’honoraires.',
+        resume: 'Fin des franchises, complémentaires intégrées à la Sécu et soins prescrits remboursés à 100 % (près de 10 Md€ de gestion économisés selon le programme), dont dispositifs médicaux et soins de transition ; panier solidaire, puis fin des dépassements d’honoraires.',
         badgeChiffre: '≈10 Md€ de gestion',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027', 'LFI_PLAN_ENFANCE'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -908,13 +907,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-8',
         titre: 'Psychiatrie publique : postes, lits et psychologues remboursés',
-        resume: '2 500 postes de psychologues en centres médico-psychologiques, au moins 360 lits de pédopsychiatrie dès le début du mandat et remboursement à 100 % des consultations de psychologues.',
+        resume: '2 500 postes de psychologues en CMP, au moins 360 lits de pédopsychiatrie, consultations de psychologues remboursées à 100 %, soins ambulatoires et équipes mobiles, plan contre les troubles alimentaires et abandon à terme de la contention et de l’isolement.',
         badgeChiffre: '2 500 postes · 360 lits',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_S5', 'LFI_AEC_2027'],
+        refs: ['LFI_S5', 'LFI_AEC_2027', 'LFI_PLAN_FEMINISME', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_RURALITE'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -929,12 +928,12 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-9',
         titre: 'Prévention, médecine scolaire/PMI et politique de santé reproductive',
-        resume: 'Prévention périnatale, médecine scolaire et PMI, dépistages, santé reproductive et activité physique prescrite remboursée pour les affections de longue durée.',
+        resume: 'Prévention périnatale, médecine scolaire et PMI, dépistages, santé des femmes (IVG, contraception remboursée, ménopause, endométriose), cancers et VIH, protections périodiques gratuites et activité physique prescrite remboursée en affection de longue durée.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_PLAN_SPORT', 'LFI_PLAN_ENFANCE'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_PLAN_SPORT', 'LFI_PLAN_ENFANCE', 'LFI_AEC_2027', 'LFI_PLAN_FEMINISME', 'LFI_PLAN_HANDICAP', 'LFI_PLAN_RURALITE'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -949,23 +948,23 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-10',
         titre: 'Interdiction des PFAS et perturbateurs, Nutri-Score et cantines bio',
-        resume: 'Interdiction des PFAS et perturbateurs endocriniens, taux maximaux de sel, sucre et graisses, publicité alimentaire visant les enfants interdite, Nutri-Score obligatoire et cantines bio.',
+        resume: 'Interdiction des PFAS, perturbateurs et additifs dangereux, limites de sel, sucre et graisses, publicité visant les enfants interdite, Nutri-Score obligatoire, cantines bio, dépollution des métaux lourds, évaluation santé-environnement des lois et victimes du chlordécone indemnisées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027', 'LFI_PLAN_TEXTILE', 'LFI_PLAN_NATURE', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_EAU', 'LFI_PLAN_ENFANCE'],
       },
       {
         axeId: 'san-11',
         titre: 'Service public du grand âge, EHPAD végétalisés et ratio soignants',
-        resume: 'Service public de l’autonomie, 10 000 places par an en EHPAD publics pendant cinq ans, collectivisation des EHPAD privés lucratifs, ratios d’encadrement et 300 000 recrutements.',
+        resume: 'Service public de l’autonomie, 10 000 places par an en EHPAD publics pendant cinq ans, fin des EHPAD privés lucratifs, ratios, 300 000 recrutements, métiers revalorisés, soins à domicile pris en charge par la Sécu, villages Alzheimer et lutte contre l’isolement rural.',
         badgeChiffre: '10 000 places/an (5 ans)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_S5'],
+        refs: ['LFI_AEC_2027', 'LFI_S5', 'LFI_PLAN_RURALITE'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -980,7 +979,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-12',
         titre: 'Pôle public du médicament pour produire les molécules essentielles',
-        resume: 'Pôle public du médicament et relocalisation en cinq ans de 80 principes actifs stratégiques contre les pénuries.',
+        resume: 'Pôle public du médicament, relocalisation en cinq ans de 80 principes actifs, réserve stratégique, nationalisation de filiales critiques, licences d’office, contrôle des prix, plan pandémies, vente à l’unité et publicité des médicaments interdite.',
         badgeChiffre: '80 principes actifs (5 ans)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1001,7 +1000,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-13',
         titre: 'Fin des jours de carence et objectif de besoins à la place de l’ONDAM',
-        resume: 'Suppression des jours de carence, arrêt maladie indemnisé à 100 %, auto-déclaration des arrêts courts et remplacement de l’ONDAM par un objectif national des besoins d’assurance maladie.',
+        resume: 'Fin des jours de carence, arrêts indemnisés à 100 % et adaptés aux maladies chroniques, auto-déclaration des arrêts courts, fin de la répression des médecins prescripteurs, ressources propres pour l’Assurance maladie et objectif de besoins à la place de l’ONDAM.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1026,8 +1025,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-14',
         titre: 'Hébergement public des données de santé, téléconsultation encadrée',
-        resume:
-          'Service public d’hébergement des données de santé, données des services publics stockées sur des serveurs publics situés en France et encadrement des téléconsultations.',
+        resume: 'Service public d’hébergement des données de santé sur serveurs publics en France, téléconsultation encadrée et interdite comme activité exclusive d’entreprises, rendez-vous dans Mon espace santé et IA en santé aux algorithmes transparents.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1037,13 +1035,12 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-15',
         titre: 'Maintien de l’AME, intégration droit commun et abrogation lois asile',
-        resume:
-          'Garantie d’accès à l’Aide médicale d’État (intégration dans l’Assurance maladie universelle) et abrogation des lois asile/immigration et de la circulaire Retailleau afin d’éviter les renoncements aux soins.',
+        resume: 'Accès à l’AME garanti par son intégration dans l’Assurance maladie universelle, abrogation des lois asile/immigration et de la circulaire Retailleau, permanences d’accès aux soins renforcées, interprétariat public et lutte contre les discriminations et refus de soins.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_S5'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S5', 'LFI_AEC_2027', 'LFI_PLAN_HANDICAP'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -1061,8 +1058,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-1',
         titre: 'Semaine de solidarité puis régulation de l’installation si échec',
-        resume:
-          'Une semaine par an de chaque médecin en zone sous-dotée, puis un an de négociation ; à défaut, installation en zone bien dotée conditionnée à un départ.',
+        resume: 'Une semaine par an de chaque médecin en zone sous-dotée, puis un an de négociation ; à défaut, installation en zone bien dotée conditionnée à un départ. L’initiative Médecins Solidaires serait généralisée.',
         badgeChiffre: '1 semaine/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -1084,8 +1080,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-2',
         titre: '14 000 médecins formés par an',
-        resume:
-          'Formation de 14 000 médecins par an pendant le quinquennat, avec priorité aux généralistes, psychiatres et pédiatres.',
+        resume: 'Formation de 14 000 médecins par an pendant le quinquennat, avec priorité aux généralistes, psychiatres et pédiatres, et poursuite de l’universitarisation des hôpitaux non CHU.',
         badgeChiffre: '14 000 médecins/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1227,8 +1222,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-9',
         titre: 'Prévention : vaccins obligatoires et génération sans tabac',
-        resume:
-          'Vaccination obligatoire contre les papillomavirus (et la grippe pour soignants et résidents d’Ehpad), dépistage de l’hypertension en pharmacie et moins d’un jeune fumeur sur vingt en 2032.',
+        resume: 'Vaccin obligatoire contre les papillomavirus (grippe pour soignants et Ehpad), dépistages et bilans pour les femmes, périnatalité, santé scolaire rattachée à la Santé, budget quinquennal de prévention et moins d’un jeune fumeur sur vingt en 2032.',
         badgeChiffre: 'Sans tabac 2032',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1261,14 +1255,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-11',
         titre: 'Équipe de soins, répit des aidants et Ehpad climatisés',
-        resume:
-          'Équipe de soins traitante pour chaque personne âgée, 15 jours de répit par an pour les aidants les plus mobilisés, vaccination et climatisation en Ehpad.',
+        resume: 'Équipe de soins traitante pour chaque personne âgée, 15 jours de répit par an pour les aidants les plus mobilisés, vaccination et climatisation en Ehpad, rénovation et adaptation des établissements.',
         badgeChiffre: '15 jours de répit',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_SANTE', 'PHIL_HANDICAP', 'PHIL_CLIMAT'],
+        refs: ['PHIL_SANTE', 'PHIL_HANDICAP', 'PHIL_CLIMAT', 'PHIL_QR_SANTE'],
         impactsFond: [
           {
             dimensionId: 'san-d3',
@@ -1304,8 +1297,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-13',
         titre: 'Carence uniforme et Assurance maladie ramenée à l’équilibre',
-        resume:
-          'Trois jours de carence, contrôles des arrêts, dépenses de l’Assurance maladie progressant comme le PIB et recettes d’autres branches réaffectées ; aucun nouvel impôt.',
+        resume: 'Trois jours de carence, contrôles des arrêts, arrêts courts davantage à la charge des entreprises et longs à celle de l’Assurance maladie, dépenses progressant comme le PIB et recettes d’autres branches réaffectées ; aucun nouvel impôt.',
         badgeChiffre: '3 jours de carence',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1330,8 +1322,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-14',
         titre: 'Assistant médical IA gratuit et dossier automatisé en un an',
-        resume:
-          'Assistant médical personnel fondé sur l’IA, souverain et hébergé en France, versement automatique des résultats dans Mon espace santé sous un an et télé-expertise facilitée.',
+        resume: 'Assistant médical personnel par IA, souverain et hébergé en France, résultats versés dans Mon espace santé sous un an, télé-expertise facilitée et outils d’IA évalués pour les soignants, sous contrôle humain.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1542,8 +1533,7 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
       {
         axeId: 'san-14',
         titre: 'IA à l’hôpital et protection cyber des établissements',
-        resume:
-          'Assistants d’IA pour les comptes rendus et courriers hospitaliers, et plan de cybersécurité de 2,3 Md€ sur le quinquennat couvrant État et hôpitaux.',
+        resume: 'Assistants d’IA pour les comptes rendus et courriers hospitaliers, IA médicales françaises entraînées sur les données de santé nationales et plan de cybersécurité de 2,3 Md€ sur le quinquennat couvrant État et hôpitaux.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1554,14 +1544,13 @@ export const DONNEES_SANTE: DonneesCategorieProgramme = {
         axeId: 'san-15',
         mesuresModele: ['ret-immig-prestations'],
         titre: 'Suppression de l’AME, urgences et enfants pris en charge',
-        resume:
-          'Suppression de l’aide médicale de l’État avec maintien d’une prise en charge des urgences, des épidémies et des enfants.',
+        resume: 'Suppression de l’aide médicale de l’État avec maintien d’une prise en charge des urgences, des épidémies et des enfants ; arrêt de la protection maladie dès le rejet de la demande d’asile et maintien des droits limité à six mois.',
         badgeChiffre: '0,7 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_IMMIG', 'RET_PROG'],
+        refs: ['RET_L_IMMIG', 'RET_PROG', 'RET_LR_REPRENDRE_20LE_20CONTRO_CC'],
         impactsFond: [
           {
             dimensionId: 'san-d3',

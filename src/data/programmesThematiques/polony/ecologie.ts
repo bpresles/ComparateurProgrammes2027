@@ -35,13 +35,12 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   {
     axeId: 'ecol-3',
     titre: 'Solaire, géothermie et stockage, notamment outre-mer',
-    resume:
-      'Le volet outre-mer privilégie le solaire, la géothermie et le stockage pour réduire la dépendance aux combustibles importés. La vidéo soutient aussi les énergies pilotables ; aucune cible nationale chiffrée pour l’éolien ou le solaire n’est publiée.',
+    resume: 'Outre-mer : priorité au solaire, à la géothermie et au stockage pour réduire les importations de combustibles ; production d’énergie à développer en Corse. La vidéo soutient aussi les énergies pilotables ; aucune cible nationale chiffrée pour l’éolien ou le solaire n’est publiée.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_OUTRE_MER', 'POLONY_VIDEO_REVENU', 'RTE_2050'],
+    refs: ['POLONY_OUTRE_MER', 'POLONY_VIDEO_REVENU', 'RTE_2050', 'POLONY_CORSE'],
     impactsFond: [
       {
         dimensionId: 'ecol-d2',
@@ -173,8 +172,7 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   {
     axeId: 'ecol-10',
     titre: 'Réutilisation de l’eau multipliée par dix d’ici 2030',
-    resume:
-      'Le plan eau vise à multiplier par dix la réutilisation des eaux usées d’ici 2030 et à garantir l’eau potable outre-mer d’ici 2032, avec réseaux, stockage et assainissement. Les volumes, le coût et le financement annuel ne sont pas publiés.',
+    resume: 'Politique par bassin versant, réutilisation des eaux usées multipliée par dix d’ici 2030, eau potable garantie outre-mer d’ici 2032, réseaux, assainissement, récupération des eaux de pluie et stockage. Les volumes, le coût et le financement annuel ne sont pas publiés.',
     badgeChiffre: 'Réutilisation eau ×10 d’ici 2030',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
@@ -218,13 +216,12 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   {
     axeId: 'ecol-12',
     titre: 'Réciprocité des normes et souveraineté alimentaire',
-    resume:
-      'Les importations doivent respecter des normes équivalentes et la production agricole française doit être protégée par la commande publique. Le projet défend aussi la maîtrise de l’eau et des nappes ; aucun calendrier de sortie des pesticides n’est publié.',
+    resume: 'Les importations doivent respecter des normes équivalentes et la production française être protégée par la commande publique. Le projet défend la maîtrise de l’eau et la recherche agronomique pour préserver sols et biodiversité ; aucun calendrier de sortie des pesticides n’est publié.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-ue-ou-traite',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'POLONY_PAYSANS', 'POLONY_OUTRE_MER', 'HCC_SNBC3'],
+    refs: ['POLONY_VIDEO_REVENU', 'POLONY_PAYSANS', 'POLONY_OUTRE_MER', 'HCC_SNBC3', 'POLONY_DISCOURS'],
   },
   {
     axeId: 'ecol-13',
@@ -240,8 +237,7 @@ export const MESURES_POLONY_ECOLOGIE: readonly MesureThematique[] = [
   {
     axeId: 'ecol-14',
     titre: 'Grand plan d’adaptation, canicules et maintenance décennale',
-    resume:
-      'Le plan canicules prévoit écoles, bâtiments publics, réseaux et territoires ultramarins, avec une maintenance décennale et des moyens de prévention. Les enveloppes annuelles et la liste des projets ne sont pas chiffrées.',
+    resume: 'Le plan canicules équipe d’abord écoles, crèches, hôpitaux, Ehpad et logements sociaux, puis bâtiments publics, réseaux et territoires ultramarins, avec maintenance décennale et prévention. Les enveloppes annuelles et la liste des projets ne sont pas chiffrées.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',

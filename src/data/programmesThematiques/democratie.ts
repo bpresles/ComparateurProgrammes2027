@@ -12,12 +12,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-1',
         titre: 'Convention citoyenne préparant une assemblée constituante',
-        resume: 'Suppression de l’article 16 et de l’article 40, réforme du Conseil constitutionnel et convention citoyenne jetant les bases d’une constituante.',
+        resume: 'Suppression des articles 16 et 40, réforme du Conseil constitutionnel et convention citoyenne jetant les bases d’une constituante, l’élection présidentielle au suffrage universel étant maintenue.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_COMMENT_RAPHAEL_GLUCKSMANN_VEUT_PRESIDER'],
       },
       {
         axeId: 'dem-2',
@@ -43,7 +43,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-3',
         titre: 'Vote de confiance, censure constructive et fin du 49.3',
-        resume: 'Investiture obligatoire du Premier ministre, motion de censure constructive exigeant un successeur, puis suppression du 49.3.',
+        resume: 'Investiture obligatoire du Premier ministre, motion de censure constructive exigeant un successeur, suppression du 49.3 et contrôle parlementaire renforcé (décrets d’application, évaluation du budget, droit d’enquête).',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
@@ -87,12 +87,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-6',
         titre: 'Moins de cabinets de conseil et services publics de proximité',
-        resume: 'Externalisation strictement encadrée, fin des logiques de concurrence entre administrations et accès aux services essentiels près de chez soi.',
+        resume: 'Externalisation strictement encadrée, fin des logiques de concurrence entre administrations, accès aux services essentiels près de chez soi et simplification distinguant services publics et bureaucratie.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_COMMENT_RAPHAEL_GLUCKSMANN_VEUT_PRESIDER'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -129,7 +129,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-9',
         titre: 'Observatoire de l’intégrité publique et lutte contre le pantouflage',
-        resume: 'Lutte renforcée contre le pantouflage et la corruption, moyens accrus des organismes de contrôle et observatoire de l’intégrité publique.',
+        resume: 'Lutte renforcée contre le pantouflage et la corruption, moyens accrus des organismes de contrôle, observatoire de l’intégrité publique et part du financement public des partis fléchée par chaque citoyen.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -149,12 +149,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-10',
         titre: 'Conseil constitutionnel réformé et justice de proximité',
-        resume: 'Réforme du Conseil constitutionnel pour renforcer son impartialité et ses moyens, doublement des maisons de justice et effectifs judiciaires accrus.',
+        resume: 'Réforme du Conseil constitutionnel (président élu par ses pairs, nominations de juristes approuvées par le Parlement, moyens), doublement des maisons de justice et effectifs judiciaires accrus.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_COMMENT_RAPHAEL_GLUCKSMANN_VEUT_PRESIDER'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
@@ -207,7 +207,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-13',
         titre: 'Délit de désinformation organisée et sanctions des plateformes',
-        resume: 'Délit inscrit dans la loi de 1881, sanctions jusqu’à 6 % du chiffre d’affaires et interdiction de la publicité microciblée.',
+        resume: 'Délit de désinformation organisée inscrit dans la loi de 1881, sanctions jusqu’à 6 % du chiffre d’affaires, interdiction de la publicité microciblée et bannissement de TikTok.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -227,7 +227,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-14',
         titre: 'Conseil des Territoires et réformes co-construites',
-        resume: 'Instance associant les élus locaux aux décisions et réformes sociales préparées avec les partenaires sociaux.',
+        resume: 'Instance associant les élus locaux aux décisions, réformes sociales préparées avec les partenaires sociaux, assemblée de citoyens tirés au sort sur l’environnement, conventions régionales et budgets participatifs verts.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -247,12 +247,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-15',
         titre: 'Fin de l’unanimité dans l’Union, d’abord par les clauses passerelles',
-        resume: 'Majorité qualifiée sur les sanctions sans attendre une révision des traités, coopérations renforcées et droit d’initiative législative au Parlement européen.',
-        niveauPrecision: 'mesure-concrete',
+        resume: 'Grand traité d’ici 2030 (majorité qualifiée, notamment en politique étrangère et fiscalité, initiative législative du Parlement européen, initiatives citoyennes facilitées) ; sans attendre, clauses passerelles sur les sanctions et coopérations renforcées.',
+        niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['GLUCK_SAUVONS_EUROPE', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_SAUVONS_EUROPE', 'GLUCK_ACTE1', 'GLUCK_GRANDCONTINENT'],
       },
       {
         axeId: 'dem-16',
@@ -279,12 +279,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-1',
         titre: 'Maintien de la Ve République avec primauté du référendum populaire',
-        resume: 'Maintien de la Ve République, « restaurée » dans son esprit et sa pratique, avec un recours au référendum.',
+        resume: 'Maintien de la Ve République, « restaurée » dans son esprit et sa pratique, avec un recours au référendum. Un retour au septennat, unique ou non, est à l’étude, sans décision.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_ORLEANS_2026'],
+        refs: ['RN_ORLEANS_2026', 'RN_COMMENT_MARINE_LE_PEN_VEUT'],
       },
       {
         axeId: 'dem-2',
@@ -314,24 +314,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-3',
-        titre: 'Non précisé à ce stade',
-        resume: 'Le programme public consulté au 22/12/2026 ne prévoit pas la suppression formelle de l’article 49.3.',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
-        niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        titre: 'Contrôle budgétaire et procédure parlementaire, sans réforme du 49.3',
+        resume: 'Temps programmé appliqué au budget, droit de tirage annuel des groupes sur la Cour des comptes, suppression de la motion de rejet dans les niches, vote requis pour toute hausse de la masse salariale publique au-delà de l’inflation et collectif budgétaire obligatoire en cas de dérapage. Pas de suppression formelle du 49.3.',
+        niveauPrecision: 'mesure-concrete',
+        niveauChiffrage: 'sans-objet',
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['RN_PROG', 'RN_COMMENT_MARINE_LE_PEN_VEUT', 'RN_DERAPAGE_BUDGETAIRE_INEDIT_LE_RASSEMBLEMENT'],
       },
       {
         axeId: 'dem-4',
         titre: 'Référendums fréquents (immigration, règle d’or) et RIC encadré',
-        resume: 'Référendum sur l’immigration après l’élection, règle d’or adoptée par référendum et rétablissement du droit d’expression référendaire.',
+        resume: 'Référendum sur l’immigration après l’élection, règle d’or par référendum et initiative populaire à partir de 2 millions de signatures, limitée au domaine législatif. La Constitution ne serait plus révisée que par référendum de l’article 11.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_BOUENI_2026', 'RN_PLAN_BUDGET_2027', 'RN_ORLEANS_2026'],
+        refs: ['RN_BOUENI_2026', 'RN_PLAN_BUDGET_2027', 'RN_ORLEANS_2026', 'RN_COMMENT_MARINE_LE_PEN_VEUT'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -364,7 +363,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-6',
         mesuresModele: ['rn-agences-operateurs'],
         titre: 'Suppression des agences publiques redondantes et des ARS',
-        resume: 'Suppression de la plus grande partie des agences (dont les ARS) et simplification du millefeuille territorial (économies d’agences : 3,4 Md€ en 2027, 10,1 Md€ en 2031).',
+        resume: 'Suppression de la plupart des agences (dont les ARS), simplification du millefeuille territorial (économies d’agences : 3,4 Md€ en 2027, 10,1 Md€ en 2031) et train de vie de l’Élysée, des assemblées et des CESE et CESER réduit (0,54 Md€).',
         badgeChiffre: '10,1 Md€ (2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -389,12 +388,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-7',
         titre: 'Règle d’or et priorité nationale inscrites dans la Constitution',
-        resume: 'Règle d’or par référendum (déficit sous le niveau stabilisant la dette, dérogation aux trois cinquièmes), priorité nationale et refus du communautarisme inscrits dans la Constitution.',
+        resume: 'Règle d’or par référendum (déficit sous le niveau stabilisant la dette, hypothèses validées par le HCFP, contrôle d’un budget insincère), priorité nationale, interdiction du communautarisme et Président garant de l’identité et de la souveraineté inscrits dans la Constitution.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_PLAN_BUDGET_2027', 'RN_ORLEANS_2026', 'VENISE_CC'],
+        refs: ['RN_PLAN_BUDGET_2027', 'RN_ORLEANS_2026', 'VENISE_CC', 'RN_TRAJECTOIRE_2027', 'RN_COMMENT_MARINE_LE_PEN_VEUT'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
@@ -515,24 +514,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-14',
-        titre: 'Non précisé à ce stade',
-        resume: 'Le programme public consulté au 22/12/2026 ne propose pas de réforme institutionnelle dédiée au CESE ou aux corps intermédiaires.',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
-        niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        titre: 'Pas de conventions citoyennes tirées au sort',
+        resume: 'Pas de recours à des conventions citoyennes tirées au sort. Aucune réforme dédiée au CESE ou aux corps intermédiaires n’est proposée.',
+        niveauPrecision: 'orientation',
+        niveauChiffrage: 'sans-objet',
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['RN_PROG', 'RN_COMMENT_MARINE_LE_PEN_VEUT'],
       },
       {
         axeId: 'dem-15',
         titre: 'Europe des nations souveraines et remise en cause de la primauté UE',
-        resume: 'Europe des nations avec réorientation portée par une alliance avec l’Italie et l’Espagne ; primauté de la Constitution et opposition à toute extension de la majorité qualifiée.',
+        resume: 'Maintien dans une Europe des nations réorientée avec l’appui de l’Italie et de l’Espagne ; primauté de la Constitution, opposition à toute extension de la majorité qualifiée et retraits ciblés de politiques européennes envisagés si l’intérêt national l’exige.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_ROME_2026', 'RN_ORLEANS_2026', 'RN_CONTRE_BUDGET'],
+        refs: ['RN_ROME_2026', 'RN_ORLEANS_2026', 'RN_CONTRE_BUDGET', 'RN_COMMENT_MARINE_LE_PEN_VEUT'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
@@ -630,13 +628,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-4',
         titre: 'Article 11 ouvert à tous les sujets et référendum d’initiative populaire',
-        resume:
-          'Tout sujet pourrait être soumis au référendum, dont l’immigration ; initiative populaire à seuil atteignable avec vote garanti, et révision constitutionnelle directe à terme.',
+        resume: 'Tout sujet pourrait être soumis au référendum ; initiative populaire à seuil atteignable avec vote garanti, et révision constitutionnelle directe à terme. Référendum sur l’organisation des pouvoirs publics et le pouvoir local ; politique migratoire par révision de l’article 89 suivie d’un référendum.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_BAYEUX', 'LISN_FIGMAG_SECU', 'LISN_LEGEND'],
+        refs: ['LISN_BAYEUX', 'LISN_FIGMAG_SECU', 'LISN_LEGEND', 'LISN_TOURISME', 'LISN_HEURE_VERITE'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -669,14 +666,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-6',
         mesuresModele: ['lisn-etat'],
         titre: 'La moitié des agences supprimées et 450 000 postes publics en moins',
-        resume:
-          'Ordonnances supprimant la moitié des 1 200 agences et opérateurs, dont les ARS et DREAL, revue fonctionnelle ministère par ministère et 450 000 postes en moins sur cinq ans. Le candidat attribue au moins 45 Md€ d’économies aux agences.',
+        resume: 'Moitié des 1 200 agences et opérateurs supprimée (dont ARS et DREAL), 450 000 postes en moins, gouvernement resserré et délégation au privé. Choc de simplification : gel de normes récentes, silence valant accord, veto sur les textes contradictoires, droits renforcés des usagers. Au moins 45 Md€ d’économies attribuées aux agences.',
         badgeChiffre: '−50 % d’agences',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_LIVRE_NOIR', 'LISN_LYON', 'LISN_VALEURS'],
+        refs: ['LISN_LIVRE_NOIR', 'LISN_LYON', 'LISN_VALEURS', 'LISN_DESTIN', 'LISN_JDNEWS', 'LISN_BFM'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -742,8 +738,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-10',
         titre: 'Juge constitutionnel encadré et budget de la justice relevé',
-        resume:
-          'Contrôle limité à la lettre des articles, référendum pour passer outre une censure, et rattrapage de la moyenne européenne pour la justice avec doublement des procureurs.',
+        resume: 'Contrôle limité à la lettre des articles, préambule de 1946 et Charte de l’environnement retirés des normes de contrôle, référendum pour passer outre une censure ; justice rattrapant la moyenne européenne, avec doublement des procureurs.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'revision-constitution',
@@ -832,14 +827,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-15',
         titre: 'Révision de l’article 55 et dérogation européenne sur l’asile',
-        resume:
-          'La loi primerait sur l’interprétation de la Convention européenne des droits de l’homme, et la France viserait, comme le Danemark, une dispense des règles communes d’asile et d’immigration.',
+        resume: 'Loi primant sur l’interprétation de la CEDH et dispense visée sur l’asile ; nouveau traité renforçant Conseil européen et Parlement, Commission encadrée, subsidiarité portée avec au moins quinze États, arbitrage référendaire sur la souveraineté et fonds de cohésion conditionnés.',
         badgeChiffre: 'Article 55 révisé',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LISN_BAYEUX', 'LISN_EXPRESS'],
+        refs: ['LISN_BAYEUX', 'LISN_EXPRESS', 'LISN_DESTIN'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',
@@ -942,13 +936,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-3',
         titre: 'Fin du 49.3 et des votes bloqués, Parlement renforcé',
-        resume: 'Abolition, dans le cadre de la Constituante, des votes forcés comme le 49.3 et renforcement du contrôle du gouvernement par le Parlement.',
+        resume: 'Abolition, dans le cadre de la Constituante, des votes forcés comme le 49.3 et contrôle parlementaire renforcé, notamment sur la politique étrangère et de défense, l’état d’urgence sociale et les visites inopinées d’abattoirs et laboratoires.',
         badgeChiffre: 'Abrogation 49.3',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_PAUVRETE', 'LFI_PLAN_ANIMAUX', 'LFI_GENERATIONS_2026'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -963,8 +957,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-4',
         titre: 'Instauration du Référendum d’initiative citoyenne (RIC)',
-        resume:
-          'Création du RIC en toutes matières (législative, abrogatoire, constituante et révocatoire) déclenchable par seuil de signatures citoyennes.',
+        resume: 'RIC en toutes matières (législative, abrogatoire, constituante, révocatoire) par seuil de signatures, débat obligatoire sur les pétitions de plus de 500 000 signatures et référendum obligatoire pour réviser la Constitution ou ratifier un traité européen.',
         badgeChiffre: 'RIC 4 volets',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
@@ -1024,7 +1017,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-7',
         titre: 'Règle verte, biens communs et droits nouveaux dans la Constitution',
-        resume: 'Inscription dans la Constitution de la règle verte, de la liste des biens communs, du droit de disposer de soi et du droit de mourir dans la dignité, avec accès garanti aux soins palliatifs.',
+        resume: 'Inscription dans la Constitution de la règle verte, des biens communs (dont l’eau), avec un Défenseur et leur primauté sur la propriété, de la non-régression écologique et sociale, du droit de disposer de soi et de mourir dans la dignité, avec accès garanti aux soins palliatifs.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
@@ -1034,24 +1027,23 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-8',
         titre: 'Référendum révocatoire et non-cumul strict des mandats',
-        resume:
-          'Possibilité de révoquer un élu en cours de mandat par pétition et vote citoyen, interdiction totale du cumul et limitation des mandats dans le temps.',
+        resume: 'Révocation d’un élu en cours de mandat par pétition et vote, interdiction totale du cumul et mandats limités dans le temps. Statut de l’élu (droits sociaux, formation, indemnités revalorisées, accès des personnes handicapées) et parité dans les exécutifs locaux.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_HANDICAP', 'LFI_PLAN_RURALITE'],
       },
       {
         axeId: 'dem-9',
         titre: 'Lobbys, pantouflage et cabinets de conseil encadrés',
-        resume: 'Interdiction de la sous-traitance des politiques publiques aux cabinets de conseil, agendas transparents, lobbyistes exclus du Parlement, interdiction d’activité privée portée à dix ans et plan national anticorruption.',
+        resume: 'Fin de la sous-traitance aux cabinets de conseil, agendas transparents, lobbyistes exclus du Parlement, activité privée interdite dix ans, plan anticorruption, dons aux partis abaissés, données locales publiées, autorité éthique européenne et lobbies fossiles et numériques encadrés.',
         badgeChiffre: 'Pantouflage : interdiction portée à 10 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_ECOLO_2026'],
         impactsFond: [
           {
             dimensionId: 'dem-d4',
@@ -1066,7 +1058,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-10',
         titre: 'Justice indépendante et moyens renforcés',
-        resume: 'Fin des remontées d’information individuelles (sauf ordre public) et moyens et recrutements supplémentaires, dont 235 juges des enfants et 235 greffiers.',
+        resume: 'Indépendance du parquet garantie vis-à-vis de l’exécutif, fin des remontées d’information individuelles (sauf ordre public) et recrutements supplémentaires, dont 235 juges des enfants et 235 greffiers.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'revision-constitution',
@@ -1094,18 +1086,18 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-11',
         titre: 'Droit de vote à 16 ans, reconnaissance du vote blanc et locaux étrangers',
-        resume: 'Vote à 16 ans, vote blanc reconnu, vote obligatoire avec seuil de validité et droit de vote des résidents étrangers aux élections locales.',
+        resume: 'Vote à 16 ans, vote blanc reconnu, vote obligatoire avec seuil de validité, vote des étrangers aux locales ; inscription automatique, parrainages citoyens à la présidentielle, sondages et propagande encadrés, accessibilité pour les personnes handicapées.',
         badgeChiffre: 'Vote 16 ans · vote obligatoire',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_HANDICAP'],
       },
       {
         axeId: 'dem-12',
         titre: 'Loi anticoncentration des médias et industries culturelles',
-        resume: 'Loi contre la concentration des médias et des industries culturelles, droit d’agrément et d’opposition des rédactions, élection par le Parlement des présidents de France Télévisions et Radio France.',
+        resume: 'Loi anticoncentration (infrastructures séparées des contenus), agrément des rédactions, présidents de l’audiovisuel public élus par le Parlement, Arcom revue, conseil de déontologie citoyen, médias locaux soutenus et journalistes protégés (procédures bâillons, manifestations).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1125,8 +1117,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-13',
         titre: 'Régulation des plateformes Big Tech contre les ingérences et libertés numériques',
-        resume:
-          'Régulation des plateformes numériques américaines et chinoises contre les ingérences étrangères (notamment russes et israéliennes) et manipulations d’opinion, et loi sur les libertés numériques.',
+        resume: 'Régulation des plateformes américaines et chinoises contre les ingérences (notamment russes et israéliennes) et manipulations d’opinion, refus du contrôle discrétionnaire des contenus par les grandes plateformes et loi sur les libertés numériques.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1145,13 +1136,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-14',
-        titre: 'Conférence sociale sur les salaires et droits des représentants',
-        resume: 'Conférence sociale d’urgence puis nationale sur les salaires et les conditions de travail, déclinée par branche, et protection renforcée des représentants du personnel.',
-        niveauPrecision: 'orientation',
+        titre: 'Conférence sociale et participation citoyenne',
+        resume: 'Conférence sociale sur les salaires, représentants du personnel mieux protégés, propositions des conventions citoyennes présentées au bureau de l’Assemblée, assemblées citoyennes régionales et consultation accrue des associations, scientifiques et personnes handicapées.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_HANDICAP', 'LFI_PLAN_RURALITE'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -1166,8 +1157,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-15',
         titre: 'Révision des traités UE, budget à 2 % du PIB et dérogations sous État de droit',
-        resume:
-          'Coalitions pour réviser les traités (Parlement européen renforcé, fin unanimité fiscale, budget UE à 2 % du PIB en 2035) ; refus du pacte budgétaire et de la concurrence sur les services publics via clauses de sauvegarde, négociations avec la Commission et décisions temporairement dérogatoires uniquement si nécessaire et dans le respect de l’État de droit (accord) ; le livre-programme parle de désobéissance aux règles bloquantes.',
+        resume: 'Réviser les traités (Parlement européen renforcé, fin de l’unanimité fiscale, budget à 2 % du PIB en 2035, souveraineté budgétaire nationale) ; refus du pacte budgétaire, dérogations temporaires seulement si nécessaire et dans l’État de droit (accord) ; le livre-programme parle de désobéissance.',
         badgeChiffre: 'Budget UE 2 % PIB (2035)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -1363,8 +1353,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-10',
         titre: 'Parquet sous autorité du ministre et syndicats de magistrats interdits',
-        resume:
-          'Instructions individuelles écrites aux procureurs (loi de 2013 abrogée), syndicats de magistrats interdits, juge d’application des peines supprimé, peines planchers, saisine du CSM facilitée et 30 000 places de prison.',
+        resume: 'Instructions individuelles écrites aux procureurs (loi de 2013 abrogée), syndicats de magistrats interdits, juge d’application des peines supprimé, peines planchers, saisine du CSM facilitée avec des moyens étendus contre les conflits d’intérêts, et 30 000 places de prison.',
         badgeChiffre: '30 000 places',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -1487,13 +1476,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-15',
         titre: 'Europe : engagements tenus, pas de droit à la carte',
-        resume:
-          'Respect des engagements budgétaires et refus d’une application à la carte du droit européen.',
+        resume: 'Respect des engagements budgétaires et refus d’une application à la carte du droit européen ; action sur l’immigration sans modifier la Constitution ni sortir de la Convention européenne des droits de l’homme ou des traités.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ACTU_BARCELONE'],
+        refs: ['PHIL_ACTU_BARCELONE', 'PHIL_DISCOURS_ADIDAS'],
       },
       {
         axeId: 'dem-16',
@@ -1546,12 +1534,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-3',
         titre: 'Loi recentrée sur les principes et contrôle préalable des normes',
-        resume: 'La loi se limiterait aux principes essentiels, avec une autorité indépendante dotée d’un veto sur les règles économiques nouvelles ; une loi d’habilitation dès l’été 2027 supprimerait cent règles par ordonnances.',
+        resume: 'La loi se limiterait aux principes essentiels, avec une autorité indépendante dotée d’un veto sur les règles économiques nouvelles ; une loi d’habilitation dès l’été 2027 supprimerait cent règles par ordonnances. Débat parlementaire chaque automne sur les compétences et la compétitivité.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_THEME_2026', 'RET_M_100_REGLES'],
+        refs: ['RET_THEME_2026', 'RET_M_100_REGLES', 'RET_FINANCER_L_APPRENTISSAGE_SUR_SES'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -1582,14 +1570,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-4',
         titre: 'Référendum sur toute loi et initiative partagée à 2,5 millions de signatures',
-        resume:
-          'Article 11 ouvert à toute matière législative, loi référendaire protégée des juges et seuil citoyen du référendum d’initiative partagée divisé par deux.',
+        resume: 'Article 11 ouvert à toute matière législative, loi référendaire protégée des juges et seuil citoyen du référendum d’initiative partagée divisé par deux. Révision constitutionnelle soumise dès la rentrée 2027, puis référendum sur l’immigration à l’été 2028.',
         badgeChiffre: '2,5 M de signatures',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_THEME_2026', 'RET_MANIFESTE'],
+        refs: ['RET_THEME_2026', 'RET_MANIFESTE', 'RET_FAQ_00_Q1'],
         impactsFond: [
           {
             dimensionId: 'dem-d1',
@@ -1622,14 +1609,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
         axeId: 'dem-6',
         mesuresModele: ['ret-etat-col', 'ret-etat-agences'],
         titre: '400 000 postes non remplacés et 1 153 agences supprimées ou rapatriées',
-        resume:
-          '56 Md€ sur le fonctionnement de l’État : départs non remplacés, agences et opérateurs supprimés ou rapatriés, budgets « base zéro ».',
+        resume: '56 Md€ sur le fonctionnement de l’État : départs non remplacés, agences supprimées ou rapatriées, budgets « base zéro », doublons avec les collectivités supprimés. Loi annuelle de simplification et dérogations au droit commun, notamment en urbanisme et commande publique.',
         badgeChiffre: '−400 000 postes / 56 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_PROG'],
+        refs: ['RET_PROG', 'RET_L_IA', 'RET_L_INDUSTRIE'],
         impactsFond: [
           {
             dimensionId: 'dem-d3',
@@ -1645,13 +1631,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-7',
         titre: 'Droit à la sécurité, laïcité et règle d’or dans la Constitution',
-        resume:
-          'Droit à la sécurité à égalité avec les libertés, laïcité précisée et racines judéo-chrétiennes reconnues ; reprise du projet de règle d’or de 2011.',
+        resume: 'Droit à la sécurité à égalité avec les libertés, laïcité précisée, racines judéo-chrétiennes reconnues, Charte de l’ordre républicain et intérêts supérieurs de la Nation (dont l’agriculture) inscrits ; reprise du projet de règle d’or de 2011.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_MANIFESTE', 'RET_CONSTIT', 'RET_PROG'],
+        refs: ['RET_MANIFESTE', 'RET_CONSTIT', 'RET_PROG', 'RET_PROTEGER_L_AGRICULTURE_DANS_LA', 'RET_LR_REPRENDRE_20LE_20CONTRO_CC'],
       },
       {
         axeId: 'dem-8',
@@ -1667,15 +1652,13 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'dem-9',
-        titre: 'Non précisé à ce stade',
-        resume:
-          'Le programme public consulté au 22/12/2026 ne comporte pas de réforme chiffrée nouvelle de la HATVP ou du lobbying.',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Financement des associations publié, favoritisme restreint',
+        resume: 'Publication de l’origine des financements des associations, notamment étrangers ; délit de favoritisme retenu seulement en cas de fraude intentionnelle ; compte rendu trimestriel de chaque ministre sur l’application des mesures. Pas de réforme de la HATVP ou du lobbying.',
+        niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RET_THEME_2026'],
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['RET_THEME_2026', 'RET_RACCOURCIR_LES_RECOURS_ET_RENFORCER', 'RET_OUVRIR_LES_MARCHES_PUBLICS_AUX', 'RET_FAQ_Q12'],
       },
       {
         axeId: 'dem-10',
@@ -1752,8 +1735,7 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-13',
         titre: 'VIGINUM renforcé et riposte aux ingérences',
-        resume:
-          'Détection continue des ingérences et riposte fondée sur des faits.',
+        resume: 'Détection continue des ingérences et riposte fondée sur des faits ; VIGINUM doté d’équipes de réaction et d’un mandat européen, avec exigence de retrait des manipulations.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1795,13 +1777,12 @@ export const DONNEES_DEMOCRATIE: DonneesCategorieProgramme = {
       {
         axeId: 'dem-15',
         titre: 'Constitution et clause de sauvegarde face aux juges européens',
-        resume:
-          'Droit de l’Union placé sous la Constitution et loi française pouvant primer sur une interprétation de traité, par référendum ou loi organique.',
+        resume: 'Droit de l’Union placé sous la Constitution, loi française pouvant primer sur une interprétation de traité, contrôle par le Conseil constitutionnel des limites des compétences européennes ; texte additionnel à la CEDH demandé, dénonciation envisagée en cas d’échec.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RET_MANIFESTE', 'RET_CONSTIT'],
+        refs: ['RET_MANIFESTE', 'RET_CONSTIT', 'RET_INVESTIR_TOUTES_LES_AUTORITES_PUBLIQUES', 'RET_LR_REPRENDRE_20LE_20CONTRO_CC'],
         impactsFond: [
           {
             dimensionId: 'dem-d2',

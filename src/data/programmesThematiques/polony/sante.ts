@@ -60,7 +60,7 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
   {
     axeId: 'san-3',
     titre: 'Équipe traitante sous six mois et pratique avancée infirmière',
-    resume: 'Les patients les plus fragiles auraient un médecin ou une équipe traitante sous six mois et les infirmières en pratique avancée seraient déployées sur tout le territoire. Aucune cible chiffrée d’IPA ou d’assistants médicaux.',
+    resume: 'Les patients les plus fragiles auraient un médecin ou une équipe traitante sous six mois ; infirmières en pratique avancée déployées partout, infirmiers et pharmaciens davantage associés au parcours de soins. Aucune cible chiffrée d’IPA ou d’assistants médicaux.',
     badgeChiffre: 'Sous 6 mois',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'chiffre-partiel',
@@ -82,7 +82,7 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
   {
     axeId: 'san-4',
     titre: 'Hôpital public : reconstruire les capacités',
-    resume: 'Le discours annonce la reconstruction des capacités hospitalières et du temps rendu aux soignants ; le livret médecin vise à fidéliser les personnels. Aucune cible nationale de lits, de postes, de salaires ou de financement n’est publiée.',
+    resume: 'Reconstruction annoncée des capacités hospitalières et du temps rendu aux soignants, fidélisation des personnels et construction d’un CHU en Corse. Aucune cible nationale de lits, de postes, de salaires ou de financement n’est publiée.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -140,8 +140,7 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
   {
     axeId: 'san-8',
     titre: 'Plan psychiatrie et transition coordonnée de 16 à 25 ans',
-    resume:
-      'Le programme prévoit un plan de psychiatrie et une transition coordonnée entre pédopsychiatrie et psychiatrie adulte de 16 à 25 ans, avec des moyens renforcés outre-mer. Les effectifs et le calendrier ne sont pas consolidés.',
+    resume: 'Plan de psychiatrie et transition coordonnée de 16 à 25 ans, moyens renforcés outre-mer, soins psychotraumatiques gratuits pour les enfants victimes et pairs-aidants formés et rémunérés. Effectifs et calendrier non consolidés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -172,8 +171,7 @@ export const MESURES_POLONY_SANTE: readonly MesureThematique[] = [
   {
     axeId: 'san-10',
     titre: 'Chlordécone, sargasses, diabète, obésité et restauration',
-    resume:
-      'Le volet outre-mer et paysan associe lutte contre la chlordécone et les sargasses, prévention du diabète et de l’obésité et amélioration de la restauration. Aucune position nationale publiée sur le Nutri-Score ou les PFAS n’est retenue.',
+    resume: 'Lutte contre la chlordécone et les sargasses, prévention du diabète et de l’obésité, amélioration de la restauration et limitation drastique de la restauration rapide outre-mer. Aucune position nationale publiée sur le Nutri-Score ou les PFAS.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',

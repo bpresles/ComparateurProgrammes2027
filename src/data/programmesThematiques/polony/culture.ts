@@ -29,8 +29,7 @@ export const MESURES_POLONY_CULTURE: readonly MesureThematique[] = [
   {
     axeId: 'cul-5',
     titre: 'Programme Alexandrie, BnF et patrimoine numérique',
-    resume:
-      'Le programme Alexandrie vise à conserver et rendre accessibles le patrimoine numérique et documentaire, avec un renforcement de la BnF et des institutions patrimoniales. Aucun budget de restauration des monuments historiques n’est publié.',
+    resume: 'Le programme Alexandrie vise à conserver et rendre accessibles le patrimoine numérique et documentaire, avec un droit adapté et un renforcement de la BnF et des institutions patrimoniales. Aucun budget de restauration des monuments historiques n’est publié.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -110,8 +109,7 @@ export const MESURES_POLONY_CULTURE: readonly MesureThematique[] = [
   {
     axeId: 'cul-13',
     titre: 'Maîtrise du français et valorisation des langues locales',
-    resume:
-      'La vidéo fait de la maîtrise du français un socle commun et les livrets territoriaux valorisent les langues et cultures locales. La francophonie internationale et les moyens d’enseignement associés ne sont pas détaillés.',
+    resume: 'La maîtrise du français est un socle commun et les langues et cultures locales sont valorisées, avec des professeurs formés au contexte créolophone. La francophonie internationale n’est pas détaillée.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -132,8 +130,7 @@ export const MESURES_POLONY_CULTURE: readonly MesureThematique[] = [
   {
     axeId: 'cul-15',
     titre: 'Sport adapté et héritage des JOP dans le plan handicap',
-    resume:
-      'Le plan handicap prévoit le sport adapté et la prise en compte de l’héritage des Jeux olympiques et paralympiques. Une politique sportive générale, des équipements et des financements ne sont pas publiés.',
+    resume: 'Le plan handicap prévoit le sport adapté, avec des écoles équipées, des professeurs d’EPS formés et des partenariats handisport, et l’héritage des Jeux. Une politique sportive générale et des financements ne sont pas publiés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',

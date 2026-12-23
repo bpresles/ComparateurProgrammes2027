@@ -222,13 +222,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-1',
         titre: 'Déficit sous 3 % en 2030, excédent primaire début 2029',
-        resume: 'Trajectoire annoncée : équilibre primaire en 18 mois, excédent primaire début 2029 et déficit sous 3 % en 2030, contestée par les évaluations indépendantes.',
+        resume: 'Trajectoire annoncée : équilibre primaire en 18 mois, excédent primaire début 2029, déficit sous 3 % en 2030, avec des plafonds de 5 % dès 2027 et de 3 % au plus tard en 2032. Trajectoire contestée par les évaluations indépendantes.',
         badgeChiffre: '< 3 % visé en 2030',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_PLAN_BUDGET_2027', 'RN_EVAL_IDEP_2026'],
+        refs: ['RN_PLAN_BUDGET_2027', 'RN_EVAL_IDEP_2026', 'RN_TRAJECTOIRE_2027'],
       },
       {
         axeId: 'fin-2',
@@ -315,13 +315,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-8',
         titre: 'TVA énergie 5,5 %, TICPE et TVA 0 % sur 100 produits',
-        resume: 'TVA sur l’énergie à 5,5 % (12,2 Md€), retour de la TICPE à son niveau de 2017 (3,9 Md€) et TVA nulle sur 100 produits (3,5 Md€), qui suppose une évolution du droit européen.',
+        resume: 'TVA sur l’énergie à 5,5 % (12,2 Md€), TICPE ramenée à son niveau de 2017 (3,9 Md€), TVA nulle sur 100 produits (3,5 Md€), qui suppose une évolution du droit européen, et annulation de la hausse de TVA sur la télévision payante prévue en 2027.',
         badgeChiffre: '19,6 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_CONTRE_BUDGET', 'OFCE'],
+        refs: ['RN_CONTRE_BUDGET', 'OFCE', 'RN_PRESSE_CULTURE_2026'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -341,13 +341,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-9',
         mesuresModele: ['rn-fraude-tva', 'rn-cartels'],
         titre: 'TVA prélevée à la source et lutte contre les fraudes',
-        resume: 'Paiement de la TVA à la source sur le modèle belge, réforme des marchés publics et allocation sociale unique ; l’Institut de l’Entreprise juge le rendement annoncé (18 Md€ de TVA en 2031) peu crédible.',
+        resume: 'TVA payée à la source sur le modèle belge, réforme des marchés publics, allocation sociale unique, régularisation d’avoirs étrangers, douanes et DGCCRF renforcées. L’Institut de l’Entreprise juge peu crédible le rendement annoncé (18 Md€ de TVA en 2031).',
         badgeChiffre: '18 Md€ visés (2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_PLAN_BUDGET_2027', 'RN_CONTRE_BUDGET', 'RN_EVAL_IDEP_2026'],
+        refs: ['RN_PLAN_BUDGET_2027', 'RN_CONTRE_BUDGET', 'RN_EVAL_IDEP_2026', 'RN_DEMANDE_DUNE_COMMISSION_DENQUETE_SUR'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -362,25 +362,25 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-10',
         titre: 'Suppression ciblée de quelques niches et exonérations',
-        resume: 'Le contre-budget 2027 supprime la niche des journalistes et des conseillers régionaux (0,1 Md€) et l’exonération de taxe foncière de l’éolien, avec une taxe sur l’éolien en mer relevée (0,2 Md€ pour les deux). Aucune revue d’ensemble des niches.',
+        resume: 'Le contre-budget 2027 supprime la niche des journalistes et conseillers régionaux (0,1 Md€) et l’exonération foncière de l’éolien (0,2 Md€ avec la taxe en mer relevée), remplace la réduction d’impôt mécénat par une déduction et conserve les réformes de l’apport-cession et des indemnités de rupture. Aucune revue d’ensemble.',
         badgeChiffre: '≈ 0,3 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_CONTRE_BUDGET'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_TRAJECTOIRE_2027'],
       },
       {
         axeId: 'fin-11',
         mesuresModele: ['rn-collectivites-fonct'],
         titre: 'Effort demandé aux collectivités (18,4 Md€ en 2031)',
-        resume: 'Économies de dépenses locales (11,4 Md€ en 2031) et transferts au profit de l’État ou des caisses (7 Md€ : TVA écrêtée, cotisation employeur, FCTVA), neutres pour le solde public.',
+        resume: 'Économies de dépenses locales (11,4 Md€ en 2031), dont subventions à des associations jugées hors intérêt général, et transferts vers l’État ou les caisses (7 Md€ : TVA recentralisée, cotisation employeur, FCTVA), neutres pour le solde public.',
         badgeChiffre: '18,4 Md€ (2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_CONTRE_BUDGET'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -407,13 +407,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-13',
         mesuresModele: ['rn-contrib-ue'],
         titre: 'Contribution à l’UE réduite de 13,1 Md€ en 2031',
-        resume: 'Contribution nette plafonnée à 5 Md€ par an : baisse de 8,9 Md€ en 2027 et 13,1 Md€ en 2031, relevant de l’unanimité des 27.',
+        resume: 'Contribution nette plafonnée à 5 Md€ par an : baisse de 8,9 Md€ en 2027 et 13,1 Md€ en 2031, relevant de l’unanimité des 27, et remise en cause au Conseil européen du cadre financier pluriannuel jugé défavorable.',
         badgeChiffre: '−13,1 Md€ (2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027', 'RN_EVAL_IDEP_2026'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027', 'RN_EVAL_IDEP_2026', 'RN_BOUENI_2026'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -429,12 +429,12 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-14',
         titre: 'Règle d’or constitutionnelle par référendum',
-        resume: 'Règle d’or adoptée par référendum : déficit sous le niveau stabilisant la dette, dérogation d’un an aux trois cinquièmes, puis référendum si la crise persiste.',
+        resume: 'Règle d’or par référendum : déficit sous le niveau stabilisant la dette, dérogation d’un an aux trois cinquièmes, puis référendum si la crise persiste. Ajustement annuel d’au moins 0,5 point en cas d’écart, annualité conservée et auditions des directeurs du Budget et du Trésor.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_PLAN_BUDGET_2027'],
+        refs: ['RN_PLAN_BUDGET_2027', 'RN_TRAJECTOIRE_2027', 'RN_COMMENT_MARINE_LE_PEN_VEUT', 'RN_DERAPAGE_BUDGETAIRE_INEDIT_LE_RASSEMBLEMENT'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -454,7 +454,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-15',
         titre: 'Privatisation de l’audiovisuel public et reprise des autoroutes',
-        resume: 'Privatisation de l’audiovisuel public (3,5 Md€ par an à partir de 2028) et nationalisation des autoroutes (4,4 Md€ de recettes affichées), sans coût de reprise chiffré.',
+        resume: 'Privatisation de l’audiovisuel public (3,5 Md€ par an à partir de 2028), nationalisation des autoroutes (4,4 Md€ de recettes affichées), sans coût de reprise chiffré, et meilleure gestion du parc immobilier de l’État (1 Md€).',
         badgeChiffre: '7,9 Md€ (2028)',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -491,20 +491,18 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-3',
         mesuresModele: ['lisn-etat', 'lisn-aides-ent', 'lisn-transferts', 'lisn-fraude'],
         titre: '200 Md€ d’économies par an à terme, dont 80 Md€ dès 2028',
-        resume:
-          'Baisse annoncée de 200 Md€ par an à la fin du quinquennat, avec un objectif de 300 Md€ ; la ventilation complète par poste n’est pas publiée. Le comparateur écarte, faute de périmètre délimité, un solde de 15 Md€ d’économies et environ 70 des 120 Md€ de salaire net.',
+        resume: 'Baisse annoncée de 200 Md€ par an en fin de quinquennat (objectif 300 Md€) : non-indexation, fonctionnement et doublons réduits, subventions supprimées, dépenses sociales réexaminées ; ventilation complète non publiée. Le comparateur écarte, faute de périmètre, un solde de 15 Md€ et environ 70 des 120 Md€ de salaire net.',
         badgeChiffre: '200 Md€/an à terme',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_VALEURS', 'LISN_LYON', 'LISN_Q_ECONOMIES'],
+        refs: ['LISN_VALEURS', 'LISN_LYON', 'LISN_Q_ECONOMIES', 'LISN_RETRAITES', 'LISN_MODELE', 'LISN_CNEWS'],
       },
       {
         axeId: 'fin-4',
         titre: '60 % des économies annoncées rendus en salaire net',
-        resume:
-          'Des 200 Md€ annoncés, 120 Md€ iraient aux actifs en salaire net, 40 Md€ aux impôts de production et 40 Md€ à la dette ou à la modernisation de l’État.',
+        resume: 'Des 200 Md€ annoncés, 120 Md€ iraient aux actifs en salaire net, 40 Md€ aux impôts de production et 40 Md€ à la dette ou à la modernisation de l’État. Stabilité fiscale garantie cinq ans, sauf circonstances exceptionnelles.',
         badgeChiffre: '60 / 20 / 20',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -538,14 +536,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-7',
         titre: 'Suppression des droits de succession en ligne directe',
-        resume:
-          'Suppression des droits en ligne directe et des droits sur la transmission d’entreprise, avec liberté accrue de transmettre du vivant ; coût non publié.',
+        resume: 'Suppression des droits en ligne directe et sur la transmission d’entreprise ; transmission du vivant plus libre et libre attribution des biens, y compris à des fondations. Coût non publié.',
         badgeChiffre: 'Ligne directe supprimée',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_Q_SUCCESSIONS', 'LISN_AMBITION', 'INSEE_SUCCESSIONS'],
+        refs: ['LISN_Q_SUCCESSIONS', 'LISN_AMBITION', 'INSEE_SUCCESSIONS', 'LISN_HEURE_VERITE'],
       },
       {
         axeId: 'fin-8',
@@ -609,13 +606,12 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-11',
         titre: 'Impôt résidentiel universel et partage d’impôts nationaux',
-        resume:
-          'Rétablissement d’un impôt résidentiel pour tous les habitants, taxe foncière sur valeur vénale plafonnée et partage de recettes nationales avec les collectivités.',
+        resume: 'Impôt résidentiel pour tous les habitants, taxe foncière sur valeur vénale plafonnée et partage de recettes nationales ; taxe de séjour maintenue localement et intérêt financier à accueillir des activités industrielles.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_CNEWS', 'LISN_CIVIQUE'],
+        refs: ['LISN_CNEWS', 'LISN_CIVIQUE', 'LISN_TOURISME', 'LISN_INDUSTRIE'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -666,8 +662,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-14',
         titre: 'Règle d’or : pas de dette pour le fonctionnement',
-        resume:
-          'Règle institutionnelle applicable aux dépenses de fonctionnement et non à l’investissement, comme pour les collectivités ; le candidat la juge conditionnée à la réforme de l’État.',
+        resume: 'Règle institutionnelle interdisant la dette pour le fonctionnement, pas pour l’investissement, comme pour les collectivités, conditionnée selon le candidat à la réforme de l’État ; évaluation des politiques publiques confiée à des experts indépendants de l’administration.',
         badgeChiffre: 'Fonctionnement seulement',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
@@ -712,7 +707,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-3',
         titre: 'Budget 2027 : 81,7 Md€ de dépenses, 106,4 Md€ de recettes',
-        resume: 'Hausse des dépenses sociales, de services publics et d’adaptation climatique financée par de nouvelles recettes en 2027 ; les montants au-delà ne sont pas chiffrés par le programme.',
+        resume: 'Hausse des dépenses sociales, de services publics et d’adaptation climatique financée par de nouvelles recettes en 2027, dont l’annulation de 7 Md€ de coupes subies depuis 2026 ; les montants au-delà ne sont pas chiffrés par le programme.',
         badgeChiffre: '81,7 / 106,4 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -735,13 +730,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-5',
         mesuresModele: ['lfi-ap-ir-csg'],
         titre: 'IR à 14 tranches, fin du quotient conjugal, crédit d’impôt par enfant',
-        resume: 'Barème à 14 tranches, CSG progressive, fin du quotient conjugal et crédit d’impôt par enfant ; effet budgétaire non chiffré par le programme.',
+        resume: 'Barème à 14 tranches, fin du quotient conjugal et crédit d’impôt par enfant ; cotisation sociale universelle fusionnant cotisations et CSG avec une part progressive ; pensions alimentaires défiscalisées jusqu’aux 25 ans de l’enfant étudiant. Effet budgétaire non chiffré par le programme.',
         badgeChiffre: '14 tranches',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S1'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S1', 'LFI_PLAN_ENFANCE'],
       },
       {
         axeId: 'fin-6',
@@ -785,26 +780,25 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-8',
         mesuresModele: ['lfi-an1-ttf'],
         titre: 'TVA « grand luxe » et taxe sur les transactions financières',
-        resume: 'TVA « grand luxe » sur les consommations ostentatoires et taxe sur les transactions financières (5 Md€).',
+        resume: 'TVA « grand luxe » sur les consommations ostentatoires et taxe sur les transactions financières (5 Md€), complétées par des prélèvements sectoriels : sport (droits télévisés, équipements, paris) et TVA à 20 % pour les établissements lucratifs de captivité animale.',
         badgeChiffre: 'TTF : 5 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_AEC_2027'],
+        refs: ['LFI_S1', 'LFI_AEC_2027', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_SPORT'],
       },
       {
         axeId: 'fin-9',
         mesuresModele: ['lfi-an1-fraude'],
         titre: 'Plan antifraude fiscale (+2 Md€ An 1), exit tax renforcée et impôt universel',
-        resume:
-          'Renforcement des moyens humains et services de contrôle contre l’évasion fiscale (+2 Md€ dès 2027 en cadrage An 1), rétablissement d’une exit tax renforcée et impôt universel (entreprises selon l’activité réalisée en France, et particuliers).',
+        resume: '+2 Md€ de moyens de contrôle dès 2027, exit tax renforcée et impôt universel (entreprises et particuliers), poursuites accrues : fin de la convention judiciaire en matière fiscale et du monopole de Bercy, lutte contre l’arbitrage de dividendes et les remontées abusives vers les holdings.',
         badgeChiffre: '+2 Md€ (An 1)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_REVOLUTION_FISCALE', 'COUR_COMPTES'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_REVOLUTION_FISCALE', 'COUR_COMPTES', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'fin-d3',
@@ -824,13 +818,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-10',
         titre: 'Suppression de 22 Md€ de niches injustes/nuisibles dès 2027',
-        resume: 'Suppression de 22 Md€ de niches fiscales et sociales dès 2027 et fin des exonérations de cotisations au-dessus de 2 SMIC, au rendement non chiffré.',
+        resume: 'Suppression de 22 Md€ de niches fiscales et sociales dès 2027, conversion d’autres en crédits d’impôt et fin des exonérations au-dessus de 2 SMIC (rendement non chiffré). Sont notamment visés l’épargne investie à l’étranger, la taxe au tonnage, les avantages aux cultes et les exonérations d’événements sportifs.',
         badgeChiffre: '22 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6', 'CPO_2026'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S6', 'CPO_2026', 'LFI_AEC_2027', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_LAICITE', 'LFI_PLAN_SPORT'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -845,13 +839,12 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-11',
         titre: 'Fiscalité locale progressive, écorégions et dotations indexées',
-        resume:
-          'Taxe d’habitation rétablie avec barème progressif (80 % des ménages exonérés), taxe foncière progressive, dotation de fonctionnement indexée sur l’inflation et ressources propres des écorégions avec péréquation.',
+        resume: 'Taxe d’habitation rétablie avec barème progressif (80 % des ménages exonérés), taxe foncière progressive, dotations indexées sur l’inflation et renforcées selon les inégalités et pour le rural, ressources propres des écorégions avec péréquation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_RURALITE'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -867,7 +860,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-12',
         titre: 'Dette BCE, circuit du Trésor et réforme de la CADES',
-        resume: 'Annulation ou conversion en dette perpétuelle des titres détenus par la BCE (l’accord de coalition parle d’un gel), circuit du Trésor, fin des obligations d’État indexées sur l’inflation et réforme de la CADES (transfert interne).',
+        resume: 'Titres détenus par la BCE annulés ou rendus perpétuels (gel dans l’accord de coalition), circuit du Trésor, fin des obligations indexées, réforme de la CADES. Traité et statut de la BCE revus pour financer les États, reprendre les rachats sans revente et servir bifurcation et emploi.',
         badgeChiffre: 'CADES : 19 Md€ (interne)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -890,7 +883,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-13',
         titre: 'Fin du cadre austéritaire européen, désobéissance si nécessaire',
-        resume: 'Fin des mécanismes austéritaires du Semestre européen et désobéissance aux règles bloquantes si nécessaire ; l’accord de coalition vise un budget européen de 2 % du PIB en 2035.',
+        resume: 'Fin des mécanismes austéritaires du Semestre européen, suspension pour tous de la règle des 3 % et désobéissance aux règles bloquantes si nécessaire ; l’accord de coalition vise un budget européen de 2 % du PIB en 2035.',
         badgeChiffre: 'Budget UE 2 % PIB (2035)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
@@ -901,7 +894,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-14',
         titre: 'Inscription d’une « règle verte » plutôt qu’une règle d’or budgétaire',
-        resume: 'Inscription de la « règle verte » dans la Constitution ; aucune règle d’or budgétaire n’est proposée.',
+        resume: '« Règle verte » inscrite dans la Constitution, sans règle d’or budgétaire ; moratoire et audit des partenariats public-privé, abrogation de leur cadre légal, nouveaux indicateurs de progrès humain et budgétisation sensible au genre.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
@@ -993,13 +986,12 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-7',
         titre: 'Plafonds de donation doublés pendant trois ans',
-        resume:
-          'Doublement temporaire des plafonds de donation aux enfants et petits-enfants, donations pour un premier achat défiscalisées et « super Dutreil agricole ».',
+        resume: 'Plafonds de donation aux enfants et petits-enfants doublés pendant trois ans, donations pour un premier achat défiscalisées (à pérenniser), vente en nue-propriété encouragée et « super Dutreil agricole ».',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ENTREPRISES', 'PHIL_LOGEMENT'],
+        refs: ['PHIL_ENTREPRISES', 'PHIL_LOGEMENT', 'PHIL_PROG'],
       },
       {
         axeId: 'fin-8',
@@ -1042,14 +1034,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-10',
         mesuresModele: ['phil-aides-ent'],
         titre: 'Suppression de 50 Md€ d’aides aux entreprises',
-        resume:
-          'Retrait de 50 Md€ d’aides aux entreprises jugées improductives pour financer la baisse des impôts de production ; liste non publiée.',
+        resume: 'Retrait de 50 Md€ d’aides aux entreprises jugées improductives pour financer la baisse des impôts de production ; liste non publiée. Des niches fiscales seraient supprimées avant d’envisager toute hausse des impôts sur le travail.',
         badgeChiffre: '−50 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_ENTREPRISES'],
+        refs: ['PHIL_ENTREPRISES', 'PHIL_DISCOURS_ADIDAS'],
         impactsFond: [
           {
             dimensionId: 'fin-d4',
@@ -1068,13 +1059,12 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
       {
         axeId: 'fin-11',
         titre: 'TVA des logements neufs aux maires et effort des collectivités',
-        resume:
-          'La TVA sur les logements neufs revient aux communes ; l’État et les collectivités portent un quart de l’effort de redressement.',
+        resume: 'La TVA sur les logements neufs revient aux communes ; l’État et les collectivités portent un quart de l’effort de redressement. Outre-mer, des ressources stables sur trois ans compenseraient une réforme de l’octroi de mer.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_LOGEMENT', 'PHIL_COMPTES'],
+        refs: ['PHIL_LOGEMENT', 'PHIL_COMPTES', 'PHIL_OUTRE_MER_EDOUARD_PHILIPPE_REUNIT'],
       },
       {
         axeId: 'fin-12',
@@ -1178,14 +1168,13 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-3',
         mesuresModele: ['ret-etat-col', 'ret-etat-agences', 'ret-retraites', 'ret-chom-solid'],
         titre: '197 Md€ d’économies en 2032 : État 96, sphère sociale 91, collectivités 10',
-        resume:
-          '197 Md€ d’économies, dont 146 Md€ pour le déficit et 51 Md€ rendus ; aucune dépense nouvelle n’est inscrite dans la trajectoire.',
+        resume: '197 Md€ d’économies, dont 146 Md€ pour le déficit et 51 Md€ rendus, avec missions confiées au privé, trois politiques passées au tamis et dispositifs supprimés ; aucune dépense nouvelle n’est inscrite dans la trajectoire.',
         badgeChiffre: '197 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_PROG', 'RET_LCP_SENAT', 'FIPECO'],
+        refs: ['RET_PROG', 'RET_LCP_SENAT', 'FIPECO', 'RET_FAIRE_MOINS_PERIMETRE_REVU_POLITIQUES'],
       },
       {
         axeId: 'fin-4',
@@ -1250,8 +1239,7 @@ export const DONNEES_FINANCES_PUBLIQUES: DonneesCategorieProgramme = {
         axeId: 'fin-9',
         mesuresModele: ['ret-fraude-fisc', 'ret-fraude-soc'],
         titre: 'Fraude fiscale et aides publiques (5 Md€), fraude sociale (4 Md€)',
-        resume:
-          'Gel administratif des avoirs, IA et croisement des fichiers, liste noire des fraudeurs et recouvrement renforcé ; 3 Md€ supplémentaires sur les financements publics aux associations (subventions et dépenses fiscales).',
+        resume: 'Gel administratif des avoirs, IA et croisement des fichiers, liste noire, flagrance sociale contre le travail dissimulé, recouvrement renforcé et mesure annuelle de l’écart fiscal et social ; 3 Md€ supplémentaires sur les financements publics aux associations.',
         badgeChiffre: '5 + 4 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',

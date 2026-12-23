@@ -34,13 +34,12 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   {
     axeId: 'emp-2',
     titre: 'Bascule progressive des cotisations vers une CSG élargie',
-    resume:
-      'Une part des cotisations salariales et patronales doit financer la protection sociale par une CSG portant davantage sur l’ensemble des revenus, notamment du capital. Les taux, l’assiette et la répartition de l’allègement ne sont pas publiés.',
+    resume: 'Une part des cotisations salariales et patronales doit financer la protection sociale par une CSG portant davantage sur l’ensemble des revenus, notamment du capital ; taux, assiette et répartition ne sont pas publiés. Les allègements outre-mer (LODEOM) seraient maintenus et clarifiés.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'BOZIO_WASMER_2024', 'COTTET_2024'],
+    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'BOZIO_WASMER_2024', 'COTTET_2024', 'POLONY_OUTRE_MER'],
     impactsFond: [
       {
         dimensionId: 'emp-d2',
@@ -62,13 +61,12 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   {
     axeId: 'emp-3',
     titre: 'Pacte production-salaires et travail tout au long de la vie',
-    resume:
-      'La vidéo critique les 35 heures et propose une négociation entre État, entreprises et syndicats : allègements et simplification contre hausses de salaires et éventuelle augmentation du travail. La priorité affichée est de travailler plus longtemps dans la vie et de faire entrer les jeunes plus tôt, sans durée hebdomadaire cible.',
+    resume: 'La vidéo critique les 35 heures et propose une négociation État, entreprises, syndicats : allègements et simplification contre hausses de salaires et éventuel travail accru. Priorité : travailler plus longtemps dans la vie, sans durée hebdomadaire cible. Outre-mer, heures supplémentaires au-delà d’un quota exonérées avec compensation.',
     niveauPrecision: 'orientation',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-social-ou-lo',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_VIDEO_REVENU', 'CREPON_2005_35H', 'CAHUC_CARCILLO_2014'],
+    refs: ['POLONY_VIDEO_REVENU', 'CREPON_2005_35H', 'CAHUC_CARCILLO_2014', 'POLONY_OUTRE_MER'],
   },
   nonPublie(
     'emp-4',
@@ -89,7 +87,7 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   {
     axeId: 'emp-6',
     titre: 'Apprentissage sous statut scolaire et loi formation de 15 ans',
-    resume: 'Les places seraient adaptées aux besoins de la Nation, avec apprentissage sous statut scolaire et reconstruction de l’enseignement professionnel. Les 15 mesures prévoient une loi de programmation de 15 ans ; le discours évoque une planification à dix ans. Aucune enveloppe.',
+    resume: 'Places adaptées aux besoins de la Nation, apprentissage sous statut scolaire, enseignement professionnel reconstruit et financement de la reconversion des salariés touchés par l’automatisation. Loi de programmation de 15 ans (le discours évoque dix ans) ; aucune enveloppe.',
     badgeChiffre: 'Loi formation 15 ans',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',

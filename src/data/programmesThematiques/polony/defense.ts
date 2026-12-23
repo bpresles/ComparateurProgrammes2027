@@ -101,8 +101,7 @@ export const MESURES_POLONY_DEFENSE: readonly MesureThematique[] = [
   {
     axeId: 'def-10',
     titre: 'Loi de programmation maritime 2027–2037',
-    resume:
-      'Le livret outre-mer annonce une loi de programmation 2027–2037 pour la souveraineté maritime, avec des moyens navals et aériens présents dans chaque bassin. Le financement annuel et les équipements précis ne sont pas publiés.',
+    resume: 'Loi de programmation 2027–2037 pour la souveraineté maritime, moyens navals et aériens dans chaque bassin, forces de souveraineté assumées, partenariats (Brésil) et aucune cession des îles Éparses. Financement annuel et équipements précis non publiés.',
     badgeChiffre: 'Loi de programmation 2027–2037',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',

@@ -9,7 +9,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-1',
     titre: 'Salaires des professeurs : +20 à 30 % sur le quinquennat',
-    resume: 'Le discours du 12/12/2026 annonce une revalorisation de 20 à 30 % pendant le quinquennat ; le livre École du 21/12 retient au moins 20 %, surtout en milieu de carrière, avec l’objectif à terme de rejoindre la moyenne OCDE. Coût et financement non publiés.',
+    resume: 'Revalorisation de 20 à 30 % pendant le quinquennat (discours du 12/12/2026), au moins 20 % selon le livre École, surtout en milieu de carrière, vers la moyenne OCDE. Professeurs « pairs experts » mieux payés ou déchargés et concertation reconnue dans le service. Coût et financement non publiés.',
     badgeChiffre: '+20 à 30 % sur le quinquennat',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
@@ -30,7 +30,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-2',
     titre: 'Écoles normales dès le bac et 100 heures de formation par an',
-    resume: 'Des Écoles normales accueilleraient les futurs professeurs dès le baccalauréat, avec études rémunérées, et une formation continue de 100 heures par an intégrée au service et rémunérée. Certification pour la lecture en CP et labels de manuels ; volumes et coût non publiés.',
+    resume: 'Écoles normales dès le bac avec études rémunérées et 100 heures de formation continue par an, intégrées au service et payées. Loi de programmation sur dix ans, affectation sur poste précis à la place du mouvement déconcentré et fin de la double mobilité des débutants. Volumes et coût non publiés.',
     badgeChiffre: '100 h de formation/an',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
@@ -52,12 +52,12 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-3',
     titre: 'Fondamentaux : méthodes probantes et lecture syllabique',
-    resume: 'Les programmes seraient recentrés sur lire, écrire, compter, raisonner et parler une langue vivante, avec diffusion des méthodes probantes et lecture syllabique. L’effet documenté concerne le phonics systématique en lecture, pas toutes les modalités d’enseignement.',
+    resume: 'Programmes recentrés sur lire, écrire, compter, raisonner et une langue vivante ; méthodes probantes évaluées en partenariat avec la recherche, lecture syllabique, plus d’activités manuelles, artistiques et techniques, soutien intensif outre-mer.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_ECOLE', 'POLONY_ECOLIERS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018'],
+    refs: ['POLONY_ECOLE', 'POLONY_ECOLIERS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018', 'POLONY_OUTRE_MER'],
     impactsFond: [
       {
         dimensionId: 'edu-d1',
@@ -150,7 +150,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-8',
     titre: 'AESH fonctionnaires, ULIS, IME et école nationale de formation',
-    resume: 'Le plan handicap prévoit des AESH fonctionnaires, plus de classes ULIS et de places en IME et une école nationale de formation ; le livre École propose un statut d’assistant pédagogique à temps complet réunissant AED et AESH. Effectifs, délais et coût non publiés.',
+    resume: 'AESH fonctionnaires et accompagnants plus nombreux, plus de classes ULIS et de places en IME, établissements adaptés et école nationale de formation ; statut d’assistant pédagogique à temps complet réunissant AED et AESH. Effectifs, délais et coût non publiés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -192,8 +192,7 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-10',
     titre: 'Certifications nationales à la place du brevet et du baccalauréat',
-    resume:
-      'Le brevet et le baccalauréat seraient remplacés par des certifications anonymes à niveaux gradués, repassables, conçues par un organisme public. Le livre prévoit aussi 100 à 200 heures de classe en moins par an dans le second degré ; il estime le coût actuel du bac à 1,5 Md€.',
+    resume: 'Brevet et bac remplacés par des certifications anonymes à niveaux gradués et repassables ; 100 à 200 heures de classe en moins par an dans le second degré, secondaire plus souple et une journée hebdomadaire au lycée pour l’engagement et les stages. Coût actuel du bac estimé à 1,5 Md€.',
     badgeChiffre: 'Fin du bac et du brevet',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'chiffre-partiel',
@@ -204,18 +203,18 @@ export const MESURES_POLONY_EDUCATION: readonly MesureThematique[] = [
   {
     axeId: 'edu-11',
     titre: 'Filières professionnelles, voies technologiques du bac et apprentissage scolaire',
-    resume: 'Les lycées professionnels ne garderaient que les formations insérant réellement et développeraient l’apprentissage sous statut scolaire ; les voies technologiques du bac seraient supprimées, leurs disciplines ouvertes à tous. Le livre prévoit une loi de 15 ans ; le discours évoque une planification à dix ans.',
+    resume: 'Lycées professionnels limités aux formations insérant réellement, liées aux métiers locaux, avec apprentissage sous statut scolaire et secondaire sans enfermement précoce ; voies technologiques du bac supprimées, leurs disciplines ouvertes à tous. Loi de 15 ans (planification à dix ans selon le discours).',
     badgeChiffre: 'Fin des voies technologiques',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'tensions-capacite',
-    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_MAIN', 'POLONY_ECOLIERS', 'DEPP_RERS'],
+    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_MAIN', 'POLONY_ECOLIERS', 'DEPP_RERS', 'POLONY_OUTRE_MER'],
   },
   {
     axeId: 'edu-12',
     titre: 'Niveaux certifiés et places ouvertes selon les besoins',
-    resume: 'Les formations du supérieur pourraient exiger des niveaux certifiés, et les places seraient ouvertes en priorité dans les métiers dont le pays a besoin. Le livre critique l’opacité de Parcoursup sans dire s’il est maintenu, réformé ou supprimé.',
+    resume: 'Les formations du supérieur pourraient exiger des niveaux certifiés, avec des places ouvertes en priorité dans les métiers dont le pays a besoin et un pilotage renforcé par l’État. Le livre critique l’opacité de Parcoursup sans trancher sur son avenir.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'sans-objet',
     vecteurJuridique: 'loi-ordinaire-decret',

@@ -74,7 +74,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-6',
         titre: 'Bouclier aérien pour l’Ukraine et avoirs russes saisis',
-        resume: 'Protection de l’ouest de l’Ukraine contre missiles et drones et saisie des avoirs publics russes gelés, évalués à 210 Md€.',
+        resume: 'Aide militaire accrue à l’Ukraine, protection de son ouest contre missiles et drones, saisie des avoirs publics russes gelés (évalués à 210 Md€) et soutien à la Moldavie et à l’Arménie.',
         badgeChiffre: '210 Md€ d’avoirs',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -116,12 +116,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-8',
         titre: 'Réserve opérationnelle fortement augmentée',
-        resume: 'La réserve opérationnelle serait placée au cœur de la défense nationale, sans effectif cible.',
+        resume: 'La réserve opérationnelle serait placée au cœur de la défense nationale, avec une réserve civile et militaire ouverte à tous les volontaires, sans effectif cible.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
         impactsFond: [
           {
             dimensionId: 'def-d3',
@@ -290,13 +290,13 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'def-6',
-        titre: 'Ukraine : pas de troupes et recherche d’une issue diplomatique',
-        resume: 'Refus d’envoyer des jeunes dans des guerres extérieures ; niveau du soutien financier à l’Ukraine ouvert au débat et recherche d’une issue diplomatique.',
+        titre: 'Ukraine : fin de l’aide financière directe, aide matérielle maintenue',
+        resume: 'Pas d’envoi de troupes et recherche d’une issue diplomatique ; selon sa déclaration de novembre 2026, fin de l’aide financière directe en raison de l’état des finances publiques, avec maintien de l’aide matérielle, humanitaire et diplomatique.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_ORLEANS_2026', 'RN_COMMUNIQUE_SECURITE_2026'],
+        refs: ['RN_ORLEANS_2026', 'RN_COMMUNIQUE_SECURITE_2026', 'RN_LE_PEN_SWINGS_TO_THE'],
       },
       {
         axeId: 'def-7',
@@ -442,13 +442,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-2',
         titre: 'Priorité aux missions régaliennes et aux capacités militaires',
-        resume:
-          'Rééquilibrage de la dépense vers le régalien et modernisation des capacités, sans nouvelle loi de programmation annoncée.',
+        resume: 'Rééquilibrage de la dépense vers le régalien et modernisation des capacités, avec l’objectif de soutenir un conflit intensif au-delà de trois semaines, sans nouvelle loi de programmation annoncée.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_DESTIN', 'LISN_LYON'],
+        refs: ['LISN_DESTIN', 'LISN_LYON', 'LISN_QUEL_CANDIDAT_VEUT_RENFORCER_L'],
       },
       {
         axeId: 'def-3',
@@ -570,13 +569,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-11',
         titre: 'Défense aérienne et antimissile multicouches en priorité',
-        resume:
-          'Défense aérienne et antimissile multicouches adaptée à la France et à l’Europe, présentée comme priorité absolue, et rattrapage sur les drones.',
+        resume: 'Défense aérienne et antimissile multicouches adaptée à la France et à l’Europe, présentée comme priorité absolue, rattrapage sur les drones et développement d’un système de combat aérien souverain.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_EXPRESS'],
+        refs: ['LISN_EXPRESS', 'LISN_QUEL_CANDIDAT_VEUT_RENFORCER_L'],
       },
       {
         axeId: 'def-12',
@@ -604,13 +602,12 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-14',
         titre: 'Robotique et IA militaires à intégrer à la doctrine',
-        resume:
-          'Tirer les leçons de l’Ukraine : décentralisation du commandement, initiative des unités et robotisation ; rien sur le renseignement.',
+        resume: 'Tirer les leçons de l’Ukraine : décentralisation du commandement, initiative des unités et robotisation, en réservant à l’humain la décision de donner la mort ; rien sur le renseignement.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_EXPRESS'],
+        refs: ['LISN_EXPRESS', 'LISN_IA'],
       },
       {
         axeId: 'def-15',
@@ -640,7 +637,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-2',
         titre: 'Format des armées recentré sur les capacités stratégiques',
-        resume: 'Redéfinir le format des armées en priorisant les moyens de renseignement, de communication et de logistique, sans trajectoire de programmation chiffrée.',
+        resume: 'Redéfinir le format des armées en priorisant renseignement, communication et logistique et adapter les matériels au climat, sans trajectoire de programmation chiffrée.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -683,8 +680,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-5',
         titre: 'Coopérations renforcées UE, partenariats industriels et préférence européenne',
-        resume:
-          'Proposition de coopérations renforcées aux États européens volontaires, partenariats industriels militaires sur les encapacitants stratégiques et obligation stricte d’achat de matériel souverain sous licence UE dans tout programme européen, sans course vers l’économie d’armement.',
+        resume: 'Coopérations renforcées entre États volontaires, partenariats sur les encapacitants, achat souverain sous licence UE, clause de défense mutuelle précisée, garanties étendues au Groenland et suspension de l’Europe de la défense pensée comme pilier de l’OTAN.',
         badgeChiffre: 'Préférence UE armement',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
@@ -713,7 +709,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-6',
         titre: 'Condamnation de la Russie, aide financière, livraisons d’armes et sanctions',
-        resume: 'L’accord de coalition prévoit sanctions contre la Russie, aide financière et livraisons d’armes à l’Ukraine et défend ses frontières reconnues ; le livre-programme met en avant cessez-le-feu et retrait russe et admet des modifications de frontières validées par les populations.',
+        resume: 'Sanctions contre la Russie, aide et armes à l’Ukraine, frontières reconnues défendues (accord de coalition) ; le programme vise cessez-le-feu, retrait russe, conférence de paix, casques bleus sur les sites nucléaires et admet des frontières validées par les populations.',
         badgeChiffre: 'Armes, aide fin. & sanctions',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
@@ -752,7 +748,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-8',
         titre: 'Garde nationale et régionale sous commandement civil',
-        resume: 'Garde nationale et régionale réunissant les réserves de sécurité nationale, civile et citoyenne et les volontaires issus du service citoyen.',
+        resume: 'Garde nationale et régionale sous commandement civil réunissant les réserves et les volontaires du service citoyen ; moyens pour la condition militaire, le service de santé et les blessés, lutte contre les violences sexuelles et discriminations dans les armées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -772,13 +768,13 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-9',
         titre: 'Conscription citoyenne de 9 mois avec formation militaire initiale',
-        resume: 'Conscription citoyenne obligatoire de neuf mois avant 25 ans, rémunérée au SMIC, tournée vers l’écologie et la sécurité civile, avec formation militaire initiale et droit d’objection ; le service militaire volontaire serait abrogé.',
+        resume: 'Conscription citoyenne obligatoire de neuf mois avant 25 ans, au SMIC, tournée vers l’écologie et la sécurité civile (dont réserve de l’eau), avec formation militaire initiale, objection, bilan de santé et permis gratuit ; service militaire volontaire abrogé.',
         badgeChiffre: '9 mois · avant 25 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'COUR_COMPTES_SNU_2024', 'KELLER_2009_DRAFT'],
+        refs: ['LFI_AEC_2027', 'COUR_COMPTES_SNU_2024', 'KELLER_2009_DRAFT', 'LFI_PLAN_EAU'],
         impactsFond: [
           {
             dimensionId: 'def-d3',
@@ -795,8 +791,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-10',
         titre: 'Filière mer et surveillance des zones économiques exclusives (ZEE)',
-        resume:
-          'Renforcement des moyens navals dédiés à la souveraineté maritime, aux câbles sous-marins et à l’Outre-mer dans le cadre du plan Mer.',
+        resume: 'Moyens navals renforcés pour la souveraineté maritime, les câbles, les fonds marins et l’Outre-mer (plan Mer), construction dans les chantiers français, cartographie et plateau continental, flotte stratégique d’environ un million de tonnes.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -828,8 +823,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-12',
         titre: 'Sortie des dépendances logicielles américaines et cyberdéfense',
-        resume:
-          'Plan de sortie des dépendances logicielles américaines (risque Kill switch, open source et libre, infrastructures décentralisées) et soutien aux outils de pointe en cybersécurité.',
+        resume: 'Sortie des dépendances logicielles américaines (risque de coupure), logiciels libres et infrastructures décentralisées, soutien à la cybersécurité, cryptographie post-quantique en urgence et volontaires cyber versés dans la défense.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -850,7 +844,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-13',
         titre: 'Pôle public spatial (ArianeGroup) et indépendance lanceurs',
-        resume: 'Nationalisation d’ArianeGroup, investissements publics dans la filière spatiale pour un accès autonome à l’espace et fermeture du Centre spatial de l’OTAN à Toulouse.',
+        resume: 'Nationalisation d’ArianeGroup, CNES renforcé, financement centré sur Ariane 6 et MaiaSpace, avion spatial, usage de Galileo, neutralisation des actions hostiles, alternative à Starlink pour les partenaires et fermeture du Centre spatial de l’OTAN à Toulouse.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -891,8 +885,7 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-15',
         titre: 'Contrôle parlementaire des ventes d’armes, embargo Israël et droit international',
-        resume:
-          'Embargo strict sur les livraisons d’armes et biens à double usage à Israël, suspension de l’accord UE-Israël, appui aux décisions CIJ/CPI (Palestine et Ukraine), contrôle parlementaire des licences et fin des ventes contre des civils.',
+        resume: 'Embargo sur les armes et biens à double usage vers Israël, suspension de l’accord UE-Israël, appui aux décisions CIJ/CPI (Palestine, Ukraine), contrôle parlementaire des licences, fin des ventes contre des civils et aucun soutien aux guerres illégales.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -1046,14 +1039,13 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-9',
         titre: 'Service national obligatoire, civil ou militaire',
-        resume:
-          'Service national obligatoire et universel, avec option militaire ou civile, pour environ 600 000 jeunes par an.',
+        resume: 'Service national obligatoire et universel, avec option militaire ou civile, pour environ 600 000 jeunes par an, incluant des missions d’entretien forestier, de débroussaillage et de sensibilisation.',
         badgeChiffre: '600 000 jeunes/an',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['PHIL_DEFENSE'],
+        refs: ['PHIL_DEFENSE', 'PHIL_CLIMAT'],
         impactsFond: [
           {
             dimensionId: 'def-d3',
@@ -1349,14 +1341,13 @@ export const DONNEES_DEFENSE: DonneesCategorieProgramme = {
       {
         axeId: 'def-12',
         titre: 'Plan « Vauban numérique » et cyberdéfense',
-        resume:
-          '2,3 Md€ sur le quinquennat pour l’ANSSI et les hébergements sensibles, et priorité cyber dans l’IA de défense.',
+        resume: '2,3 Md€ sur le quinquennat pour l’ANSSI et les hébergements sensibles, priorité cyber dans l’IA de défense, inspection générale du numérique, coupure des réseaux compromis, retrait d’équipements chinois à risque, NIS 2 accélérée et recrutements.',
         badgeChiffre: '2,3 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_IA', 'RET_THEME_2026'],
+        refs: ['RET_L_IA', 'RET_THEME_2026', 'RET_PROTEGER_LES_SERVICES_PUBLICS_ET', 'RET_L_ELEC'],
         impactsFond: [
           {
             dimensionId: 'def-d4',

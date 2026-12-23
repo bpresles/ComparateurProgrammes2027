@@ -42,7 +42,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-3',
         titre: 'Refuser que la culture soit la variable d’ajustement',
-        resume: 'Place publique s’oppose aux coupes et annonce des propositions pour refonder la politique culturelle ; les moyens ne sont pas chiffrés.',
+        resume: 'Place publique s’oppose aux coupes, entend redistribuer les profits du secteur culturel privé et freiner le dumping social et l’externalisation ; d’autres propositions sont annoncées et les moyens ne sont pas chiffrés.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -73,12 +73,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-6',
         titre: 'Budget de l’audiovisuel public garanti sur cinq ans',
-        resume: 'Budget de l’audiovisuel public pérennisé sur cinq ans pour lui donner un cadre lisible.',
+        resume: 'Budget de l’audiovisuel public pérennisé sur cinq ans pour lui donner un cadre lisible, et soutien aux médias transnationaux comme Arte.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_WIKI', 'GLUCK_LCP_PRESSE', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_WIKI', 'GLUCK_LCP_PRESSE', 'GLUCK_ACTE1', 'GLUCK_SAUVONS_EUROPE'],
         impactsFond: [
           {
             dimensionId: 'cul-d4',
@@ -135,7 +135,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-9',
         titre: 'Arts au primaire, part individuelle du pass Culture supprimée',
-        resume: 'Enseignement artistique régulier avec les conservatoires, financé en partie par la suppression de la part individuelle du pass Culture.',
+        resume: 'Enseignement artistique régulier avec les conservatoires, financé en partie par la suppression de la part individuelle du pass Culture, et renforcement des écoles supérieures d’art et d’architecture.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -238,7 +238,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-15',
         titre: '« Sport pour tous », Pass’Sport Santé et vie associative',
-        resume: 'Plan d’accès à la pratique sportive, Pass’Sport Santé à tous les âges et fonds pluriannuel pour l’éducation populaire et les associations.',
+        resume: 'Plan d’accès au sport, Pass’Sport Santé à tous les âges, fonds pluriannuel pour l’éducation populaire et les associations, contribution solidaire sur les gros transferts et fédérations mieux régulées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -305,12 +305,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-5',
         titre: 'Préserver le patrimoine matériel et immatériel',
-        resume: 'Préservation du patrimoine national et transmission du patrimoine matériel et immatériel ; aucun financement de restauration publié.',
+        resume: 'Préservation et transmission du patrimoine matériel et immatériel, dont l’inscription des cafés et bistrots à l’UNESCO ; aucun financement de restauration publié.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_ORLEANS_2026'],
+        refs: ['RN_ORLEANS_2026', 'RN_JULIEN_ODOUL_DEPOSE_UNE_PROPOSITION'],
       },
       {
         axeId: 'cul-6',
@@ -379,14 +379,13 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'cul-10',
-        titre: 'Non précisé à ce stade',
-        resume: 'Aucune proposition sur le patrimoine et la culture des territoires ruraux trouvée au 22/12/2026 dans les sources accessibles (site du parti protégé).',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Soutien aux fêtes de village et aux événements festifs',
+        resume: 'Défense et soutien des fêtes de village, comices, foires, carnavals et événements festifs ; aucune mesure publiée sur les équipements ou l’offre culturelle dans les territoires.',
+        niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        vecteurJuridique: 'loi-ordinaire-decret',
+        capaciteExecution: 'directe',
+        refs: ['RN_PROG', 'RN_DISCOURS_DE_COLMAR_BANQUET_DE'],
       },
       {
         axeId: 'cul-11',
@@ -629,13 +628,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-15',
         titre: 'Sport à l’école et politique de la jeunesse',
-        resume:
-          'Après-midis scolaires ouverts au sport et aux humanités, et politique de la jeunesse par le sport ; rien sur les associations ni les équipements.',
+        resume: 'Après-midis scolaires ouverts au sport et aux humanités, politique de la jeunesse par le sport et fin du certificat médical pour les loisirs sans risque ; rien sur les associations ni les équipements.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_VALEURS', 'LISN_JDNEWS'],
+        refs: ['LISN_VALEURS', 'LISN_JDNEWS', 'LISN_LIVRE_NOIR'],
       },
     ],
     melenchon: [
@@ -678,13 +676,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-3',
         titre: 'Liberté de création, de diffusion et financements pérennes',
-        resume:
-          'Garantie de la liberté de création, de diffusion et de programmation artistique, et retour à des financements pérennes pour les structures, associations et artistes, sans montant publié.',
+        resume: 'Liberté de création, de diffusion et de programmation, financements pérennes sans montant publié, redevance sur l’usage commercial du domaine public, aides conditionnées à la diversité, lutte contre les violences, résidences d’artistes et filière publique du jeu vidéo.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_FEMINISME', 'LFI_PLAN_MER'],
         impactsFond: [
           {
             dimensionId: 'cul-d2',
@@ -723,13 +720,13 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-5',
         titre: 'Budget patrimoine doublé et fin des avantages fiscaux du mécénat',
-        resume: 'Doublement du budget public des monuments (0,4 Md€/an de plus) pour doubler le nombre de monuments dont l’état s’améliore, et abolition des privilèges fiscaux du mécénat culturel.',
+        resume: 'Doublement du budget public des monuments (0,4 Md€/an de plus) pour doubler le nombre de ceux dont l’état s’améliore, abolition des privilèges fiscaux du mécénat culturel, ouverture des archives de la décolonisation, débat sur les restitutions et préservation des archives ultramarines.',
         badgeChiffre: '+0,4 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S2', 'LFI_AEC_2027', 'COUR_COMPTES_PATRIMOINE_2026', 'DEPS_CULTURE'],
+        refs: ['LFI_S2', 'LFI_AEC_2027', 'COUR_COMPTES_PATRIMOINE_2026', 'DEPS_CULTURE', 'LFI_PLAN_OUTREMER'],
         impactsFond: [
           {
             dimensionId: 'cul-d1',
@@ -756,13 +753,13 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-6',
         titre: 'Contribution audiovisuelle progressive et gouvernance citoyenne',
-        resume: 'Contribution audiovisuelle dédiée, universelle et progressive, droits de gouvernance pour les usagers et élection par le Parlement des présidents de France Télévisions et Radio France.',
+        resume: 'Contribution audiovisuelle dédiée, universelle et progressive, droits de gouvernance pour les usagers, présidents de France Télévisions et Radio France élus par le Parlement, moins de publicité et plus de programmes accessibles.',
         badgeChiffre: 'Redevance progressive',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_HANDICAP'],
         impactsFond: [
           {
             dimensionId: 'cul-d4',
@@ -819,7 +816,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-9',
         titre: 'Réorientation du Pass Culture vers des projets collectifs à l’école',
-        resume: 'Réorientation des moyens du pass Culture vers des projets collectifs à l’école.',
+        resume: 'Réorientation des moyens du pass Culture vers des projets collectifs à l’école, moyens aux écoles supérieures d’art et fin des fermetures.',
         badgeChiffre: 'Pass Culture → collectif',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
@@ -841,12 +838,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-10',
         titre: 'Grands travaux culturels et itinérance dans les territoires',
-        resume: 'Grands travaux culturels contre les inégalités territoriales, implantation et itinérance d’artistes, médiathèques et bibliobus itinérants et fonds pour le petit patrimoine rural.',
+        resume: 'Grands travaux culturels contre les inégalités territoriales, itinérance d’artistes, médiathèques et bibliobus, fonds pour le petit patrimoine rural, fêtes populaires, création et patrimoine ultramarins et métiers de l’accessibilité culturelle.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027', 'LFI_PLAN_RURALITE', 'DEPS_CULTURE'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_RURALITE', 'DEPS_CULTURE', 'LFI_PLAN_HANDICAP', 'LFI_PLAN_OUTREMER'],
         impactsFond: [
           {
             dimensionId: 'cul-d3',
@@ -894,23 +891,22 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-13',
         titre: 'Académie francophone, francophonie des peuples et langues régionales',
-        resume:
-          'Création d’une académie francophone pour une francophonie des peuples, associée à l’enseignement et à la promotion culturelle des langues régionales et minoritaires.',
+        resume: 'Académie francophone et francophonie des peuples : français défendu dans les institutions internationales, Erasmus et diplômes francophones, médias, revues, Instituts français et Alliances renforcés ; enseignement des langues régionales et d’outre-mer.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_ESR', 'LFI_PLAN_OUTREMER'],
       },
       {
         axeId: 'cul-14',
         titre: 'Gratuité des musées et des bibliothèques',
-        resume: 'Gratuité de tous les musées et bibliothèques et tarification abordable dans les institutions publiques.',
+        resume: 'Gratuité de tous les musées et bibliothèques, tarification abordable dans les institutions publiques, accessibilité des bibliothèques et développement des centres de culture scientifique.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_PLAN_ESR', 'LFI_PLAN_HANDICAP'],
         impactsFond: [
           {
             dimensionId: 'cul-d3',
@@ -929,7 +925,7 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-15',
         titre: 'Sport populaire : pass Sport à 200 €, 4 h d’EPS, équipements',
-        resume: 'Pass Sport porté à 200 € et étendu, 4 h d’EPS par semaine, plan de rénovation des équipements, chaîne publique des sports sur la TNT et interdiction de la multipropriété.',
+        resume: 'Pass Sport à 200 € et étendu, 4 h d’EPS par semaine, natation, rénovation des équipements, sport amateur financé par les droits télé et transferts, chaîne publique des sports, fédérations démocratisées, lutte contre violences et dopage, parité et encadrement des grands événements.',
         badgeChiffre: 'Pass Sport 200 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1109,13 +1105,12 @@ export const DONNEES_CULTURE: DonneesCategorieProgramme = {
       {
         axeId: 'cul-15',
         titre: 'Plan baignade, piscines rénovées et natation dès la maternelle',
-        resume:
-          'Rivières rendues baignables, rénovation des piscines, apprentissage de la natation dès la maternelle et sport dès l’école.',
+        resume: 'Rivières rendues baignables, rénovation des piscines, apprentissage de la natation dès la maternelle et sport favorisé dès l’école et tout au long de la vie.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['PHIL_CLIMAT', 'PHIL_ECOLE'],
+        refs: ['PHIL_CLIMAT', 'PHIL_ECOLE', 'PHIL_QR_SANTE'],
       },
     ],
     polony: MESURES_POLONY_CULTURE,

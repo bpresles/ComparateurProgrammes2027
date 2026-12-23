@@ -9,13 +9,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-1',
         titre: 'Plan écologique de 200 Md€ et « Acheter européen »',
-        resume: 'Investissement public de 200 Md€ sur le quinquennat, plan industriel pour les batteries, les pompes à chaleur et la mobilité électrique adossé à la commande publique, préférence européenne dans les marchés publics.',
+        resume: 'Plan écologique public de 200 Md€ sur le quinquennat, industrie portée de 10 % à 12 % du PIB, filières batteries, pompes à chaleur et mobilité électrique, métaux critiques sous normes strictes, commande publique avec préférence européenne.',
         badgeChiffre: '200 Md€ / 5 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF', 'GLUCK_RAPHAEL_GLUCKSMANN_FLORANGE_ARCELORMITTAL'],
       },
       {
         axeId: 'eco-2',
@@ -30,12 +30,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-3',
         titre: 'Aides aux entreprises conditionnées et niches inefficaces supprimées',
-        resume: 'Suppression des avantages fiscaux inefficaces, notamment ceux qui profitent aux grandes entreprises, et crédit d’impôt recherche plafonné pour les grands groupes. Aucun montant n’est publié.',
+        resume: 'Suppression des avantages fiscaux inefficaces, notamment ceux des grandes entreprises, crédit d’impôt recherche plafonné pour les grands groupes et remboursement des aides en cas d’engagements non tenus. Aucun montant n’est publié.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_RAPHAEL_GLUCKSMANN_FLORANGE_ARCELORMITTAL'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -55,13 +55,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-4',
         titre: 'Livret A et LDDS fusionnés, plafond doublé, label d’épargne',
-        resume: 'Livret de souveraineté écologique et sociale rémunéré à 2,5 % pour prêter aux collectivités, label européen orientant l’épargne vers des projets en Europe.',
+        resume: 'Livret de souveraineté écologique et sociale à 2,5 % pour prêter aux collectivités, label européen orientant l’épargne vers des projets en Europe et euro numérique pour réduire la dépendance à Visa et Mastercard.',
         badgeChiffre: '2,5 %',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1', 'GLUCK_SAUVONS_EUROPE'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -103,13 +103,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-6',
         mesuresModele: ['gluck-cepic', 'gluck-heritages'],
         titre: 'Contribution unique de 50 Md€ et successions au-delà de 2 M€',
-        resume: 'Prélèvement de 5 % une seule année sur les patrimoines de plus de 100 M€ (50 Md€) et réforme des successions au-delà de 2 M€ (15 Md€/an). La taxe européenne sur les hauts patrimoines défendue dans son livre n’est ni chiffrée ni reliée à ces mesures.',
+        resume: 'Prélèvement de 5 % une seule année sur les patrimoines de plus de 100 M€ (50 Md€) et réforme des successions au-delà de 2 M€ (15 Md€/an). Une taxe européenne de 2 % sur les patrimoines de plus de 100 M€ est aussi défendue, sans rendement publié.',
         badgeChiffre: '50 Md€ + 15 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_CEPIC', 'GLUCK_PLAN_ECO', 'GLUCK_FINFO_HERITAGES', 'GLUCK_SIMULATEUR', 'GLUCK_WIKI'],
+        refs: ['GLUCK_CEPIC', 'GLUCK_PLAN_ECO', 'GLUCK_FINFO_HERITAGES', 'GLUCK_SIMULATEUR', 'GLUCK_WIKI', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -129,13 +129,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-7',
         titre: 'Chèques énergie de 500 ou 200 € et électricité sous l’inflation',
-        resume: 'Chèque de 500 € pour 6 millions de foyers et de 200 € pour 10 millions, moratoire sur les taxes sur l’électricité et prix n’augmentant pas plus vite que l’inflation.',
+        resume: 'Chèque de 500 € pour 6 millions de foyers et de 200 € pour 10 millions, moratoire sur les taxes sur l’électricité, prix n’augmentant pas plus vite que l’inflation et encadrement des marges pour baisser le prix à la pompe.',
         badgeChiffre: '200 à 500 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO', 'GLUCK_WIKI'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_WIKI', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -151,32 +151,32 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Mesures miroirs, taxe carbone aux frontières, refus du Mercosur',
-        resume: 'Sortie des logiques de libre-échange, mesures miroirs, mécanisme d’ajustement carbone et devoir de vigilance renforcés, opposition au Mercosur.',
+        resume: 'Sortie des logiques de libre-échange, opposition au Mercosur, mesures miroirs, taxe carbone aux frontières, devoir de vigilance, clauses de protection, antidumping, contrôle des investissements étrangers et instrument européen de quotas et droits de douane contre les surcapacités.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1', 'GLUCK_GRANDCONTINENT'],
       },
       {
         axeId: 'eco-9',
         titre: 'PAC réformée, prix planchers et stocks stratégiques',
-        resume: 'Prix planchers rémunérateurs, fin des contournements d’Egalim, plafonnement des aides de la PAC et autorité européenne de contrôle des prix alimentaires.',
+        resume: 'Prix planchers, fin des contournements d’Egalim, transparence des prix, plafonnement des aides PAC, autorité européenne de contrôle, rémunération des services écologiques, accès au foncier et installation, quotas favorisant la pêche artisanale.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1', 'GLUCK_WIKI'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_WIKI', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
       },
       {
         axeId: 'eco-11',
         titre: 'Laboratoire d’IA, fonds souverain et cloud européens',
-        resume: 'Laboratoire européen de pointe, fonds souverain et socle de calcul et de cloud, complétés par une agence du numérique financée en partie par une taxe GAFAM relevée.',
+        resume: 'Laboratoire européen de pointe, fonds souverain, socle de calcul et de cloud, agence du numérique financée en partie par une taxe GAFAM relevée, accélérateur d’innovations de rupture, réseau social européen et traité sur les usages risqués de l’IA.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_GRANDCONTINENT', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_GRANDCONTINENT', 'GLUCK_ACTE1', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -205,7 +205,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-13',
         titre: 'Commerce de proximité financé par une « taxe Amazon »',
-        resume: 'Soutien ciblé aux TPE, PME et commerces ruraux, financé par une taxe sur les grandes plateformes de commerce en ligne.',
+        resume: 'Soutien aux TPE, PME et commerces ruraux financé par une taxe sur les grandes plateformes en ligne, interdiction des nouvelles méga-surfaces, agence de financement de l’économie sociale et solidaire et coopératives d’intérêt collectif.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -215,13 +215,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-14',
         titre: 'Emprunts, ressources propres et « Acheter européen »',
-        resume: 'Grand emprunt écologique, fonds de défense de 500 Md€, ressources propres de l’Union fortement augmentées (dont une taxe sur les hauts patrimoines et les multinationales) et préférence européenne.',
+        resume: 'Grand emprunt écologique, fonds de défense de 500 Md€, ressources propres de l’Union fortement accrues (hauts patrimoines, multinationales), union de l’épargne et de l’investissement, préférence européenne et révision de la concurrence pour créer des champions européens.',
         badgeChiffre: '500 Md€ (défense, UE)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1', 'GLUCK_GRANDCONTINENT', 'GLUCK_WIKI'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1', 'GLUCK_GRANDCONTINENT', 'GLUCK_WIKI', 'GLUCK_SAUVONS_EUROPE'],
       },
       {
         axeId: 'eco-15',
@@ -269,14 +269,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-2',
         titre: 'Suppression de la CFE, de la CVAE et de la C3S ; IS à cinq tranches',
-        resume:
-          'Suppression totale de la CFE (8,1 Md€), de la C3S (5,3 Md€) et de la CVAE (3,7 Md€), soit 17,1 Md€ par an dès le budget 2027. Le 25/11/2026, la candidate a aussi annoncé un impôt sur les sociétés progressif à cinq tranches, présenté comme à recettes constantes : taux et seuils non publiés, aucun chiffrage officiel ou indépendant, non compté dans la simulation. Son articulation avec l’IS assis sur le chiffre d’affaires du contre-budget n’est pas décrite.',
+        resume: 'Suppression de la CFE, de la C3S et de la CVAE (17,1 Md€ par an dès 2027). IS progressif à cinq tranches annoncé à recettes constantes, sans taux publiés ; le contre-budget prévoit un IS assis sur le chiffre d’affaires en France, rejette la contribution sur les grandes entreprises et conserve la taxe sur les infrastructures de transport.',
         badgeChiffre: '−17,1 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_CONTRE_BUDGET', 'REXECODE', 'RN_IS_TRANCHES_LEGIFISCAL', 'RN_IS_TRANCHES_PRESSE'],
+        refs: ['RN_CONTRE_BUDGET', 'REXECODE', 'RN_IS_TRANCHES_LEGIFISCAL', 'RN_IS_TRANCHES_PRESSE', 'RN_TRAJECTOIRE_2027'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -317,12 +316,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-4',
         titre: 'Fonds souverain orientant l’épargne française vers l’industrie',
-        resume: 'Création d’un fonds souverain au service des entreprises françaises et modulation de l’impôt sur la fortune financière pour orienter l’épargne vers les secteurs stratégiques.',
+        resume: 'Création d’un fonds souverain au service des entreprises françaises, modulation de l’impôt sur la fortune financière pour orienter l’épargne vers les secteurs stratégiques et transfert aux banques du financement de l’accessibilité bancaire.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RN_ORLEANS_2026', 'RN_LIVRET_IA_2025'],
+        refs: ['RN_ORLEANS_2026', 'RN_LIVRET_IA_2025', 'RN_CONTRE_BUDGET'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -367,13 +366,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-6',
         mesuresModele: ['rn-iff'],
         titre: 'IFI remplacé par un impôt sur la fortune financière ; PFU à 30 %',
-        resume: 'Remplacement de l’IFI par un impôt sur la fortune financière épargnant l’immobilier et les biens professionnels (+5 Md€) et retour du prélèvement forfaitaire unique à 30 % (−1,5 Md€).',
+        resume: 'Remplacement de l’IFI par un impôt sur la fortune financière épargnant immobilier et biens professionnels (+5 Md€), PFU ramené à 30 % (−1,5 Md€), taxation des rachats d’actions et des superdividendes et opposition à la hausse de CSG sur les revenus du capital.',
         badgeChiffre: '+5 Md€ (IFF, 2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027', 'FIPECO'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027', 'FIPECO', 'RN_PARTIE_RECETTE_DU_PLFSS_2026'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -427,12 +426,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Agriculture hors du libre-échange et clauses miroirs',
-        resume: 'Exception agricole sortant l’agriculture des accords de libre-échange et clauses miroirs contre les produits ne respectant pas les normes françaises.',
+        resume: 'Exception agricole sortant l’agriculture des accords de libre-échange, clauses miroirs contre les produits ne respectant pas les normes françaises et blocage par l’État des investissements ou rachats étrangers menaçant un intérêt stratégique.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_OUTREMER_2027', 'OFCE'],
+        refs: ['RN_OUTREMER_2027', 'OFCE', 'RN_LIVRET_IA_2025'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -451,22 +450,22 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-9',
         titre: 'Exception agricole, baisse des charges et arrêt des surtranspositions',
-        resume: 'Exception agricole hors accords de libre-échange, clauses miroirs, priorité aux produits locaux dans les cantines et suramortissement de la robotisation pour les agriculteurs.',
+        resume: 'Exception agricole hors accords de libre-échange, clauses miroirs, priorité aux produits locaux dans les cantines, origine obligatoirement indiquée sur les aliments sous peine de sanction pénale et suramortissement de la robotisation agricole.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_OUTREMER_2027', 'RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027'],
+        refs: ['RN_OUTREMER_2027', 'RN_CONTRE_BUDGET', 'RN_PLAN_BUDGET_2027', 'RN_RENDRE_SYSTEMATIQUE_LINFORMATION_DE_PROVENANC'],
       },
       {
         axeId: 'eco-11',
         titre: 'Souveraineté numérique et IA : pôles régionaux, assouplissement des règles',
-        resume: 'Pôles régionaux d’excellence en IA, zones franches technologiques, fonds souverain, abrogation partielle de l’IA Act et contribution des géants du numérique aux réseaux (0,3 Md€).',
+        resume: 'Pôles régionaux d’excellence en IA, zones franches technologiques, fonds souverain, semi-conducteurs en coopération européenne, IA Act en partie abrogé et dérogation au RGPD, incitations pour équiper les PME et contribution des géants du numérique aux réseaux (0,3 Md€).',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_LIVRET_IA_2025', 'RN_CONTRE_BUDGET'],
+        refs: ['RN_LIVRET_IA_2025', 'RN_CONTRE_BUDGET', 'RN_MARINE_LE_PEN_LCP_PUCES'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -565,14 +564,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-1',
         titre: 'Choc d’offre : moins de dépense publique et réindustrialisation',
-        resume:
-          'Compétitivité-coût, baisse des prélèvements et recentrage de l’État pour ramener la dépense sous 50 % du PIB ; objectif d’une industrie à 15-16 % du PIB d’ici cinq à dix ans.',
+        resume: 'Compétitivité-coût, baisse des prélèvements et recentrage de l’État (dépense sous 50 % du PIB) ; industrie à 15-16 % du PIB en cinq à dix ans, exploitation du sous-sol via le code minier et stratégie touristique visant 100 Md€ de recettes en trois ans.',
         badgeChiffre: 'Industrie : 15-16 % du PIB',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_DESTIN', 'LISN_INDUSTRIE', 'LISN_LYON'],
+        refs: ['LISN_DESTIN', 'LISN_INDUSTRIE', 'LISN_LYON', 'LISN_EXPRESS', 'LISN_TOURISME'],
       },
       {
         axeId: 'eco-2',
@@ -625,13 +623,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-4',
         titre: 'Capitalisation obligatoire, PEA élargi et union des marchés de capitaux',
-        resume:
-          'Orienter l’épargne vers les fonds propres des entreprises : étage de retraite par capitalisation, assouplissement du PEA et marché européen des capitaux.',
+        resume: 'Orienter l’épargne vers les fonds propres des entreprises, notamment d’IA et de robotique : étage de retraite par capitalisation, assouplissement du PEA et marché européen des capitaux.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_AFER', 'LISN_INDUSTRIE', 'LISN_BFM'],
+        refs: ['LISN_AFER', 'LISN_INDUSTRIE', 'LISN_BFM', 'LISN_AMBITION', 'LISN_CNEWS'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -672,14 +669,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-6',
         titre: 'Suppression des droits de succession en ligne directe et de l’IFI',
-        resume:
-          'Suppression annoncée des droits de succession en ligne directe, des droits de mutation et de l’IFI, et libération des transmissions du vivant ; aucun coût n’est publié.',
+        resume: 'Suppression annoncée des droits de succession en ligne directe, des droits de mutation et de l’IFI, libération des transmissions du vivant, rapprochement de la fiscalité des actions et des créances sur l’État et relèvement du seuil de déclaration des revenus mobiliers. Aucun coût publié.',
         badgeChiffre: 'Ligne directe supprimée',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_Q_SUCCESSIONS', 'LISN_HEURE_VERITE', 'INSEE_SUCCESSIONS'],
+        refs: ['LISN_Q_SUCCESSIONS', 'LISN_HEURE_VERITE', 'INSEE_SUCCESSIONS', 'LISN_AFER', 'LISN_LIVRE_NOIR'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -720,35 +716,32 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Préférence européenne, accords sectoriels et clauses miroirs',
-        resume:
-          'Libre-échange assorti d’un équivalent européen du « Buy American Act », d’accords plus sectoriels et de clauses miroirs ; accord Mercosur jugé acceptable s’il protégeait l’élevage.',
+        resume: 'Libre-échange avec équivalent européen du « Buy American Act », accords sectoriels, clauses miroirs et de sauvegarde unilatérales, diplomatie agricole, transferts de technologie exigés des fournisseurs d’IA ; Mercosur jugé acceptable s’il protégeait l’élevage.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_INDUSTRIE', 'LISN_EXPRESS', 'LISN_AGRI'],
+        refs: ['LISN_INDUSTRIE', 'LISN_EXPRESS', 'LISN_AGRI', 'LISN_IA'],
       },
       {
         axeId: 'eco-9',
         titre: 'Impôts de production agricoles supprimés et liberté de produire',
-        resume:
-          'Suppression des impôts de production agricoles, transfert de charges vers la valeur ajoutée, compte épargne aléas, statut d’entreprise agricole et accord tacite sous six mois pour les retenues d’eau.',
+        resume: 'Impôts de production agricoles supprimés, charges transférées vers la TVA, compte aléas, statut d’entreprise agricole, eau facilitée, normes allégées, PAC recentrée sur la production, préférence européenne, robotisation, engrais français et aide à la transmission ; objectif de 10 000 installations par an.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_AGRI', 'LISN_CHALONS', 'LISN_AMBITION'],
+        refs: ['LISN_AGRI', 'LISN_CHALONS', 'LISN_AMBITION', 'LISN_AGRICULTURE', 'LISN_LIVRE_NOIR'],
       },
       {
         axeId: 'eco-11',
         titre: 'Robotique et IA : amortissement accéléré et commande publique',
-        resume:
-          'Amortissement accéléré voire immédiat des investissements robotiques, mobilisation de la commande publique et maîtrise de l’aiguillage des modèles d’IA.',
+        resume: 'Amortissement accéléré voire immédiat des investissements robotiques, commande publique, clusters d’avenir, capacité française et européenne en IA et robots, agence inspirée de la DARPA et régulation par la transparence des algorithmes.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_INDUSTRIE', 'LISN_FIGMAG_OCT'],
+        refs: ['LISN_INDUSTRIE', 'LISN_FIGMAG_OCT', 'LISN_AMBITION', 'LISN_CNEWS', 'LISN_IA'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -767,14 +760,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-12',
         titre: 'Moratoire normatif et règle « une norme créée, deux supprimées »',
-        resume:
-          'Moratoire dès le premier jour, fin des surtranspositions, rescrit préfectoral, autorisations industrielles en moins d’un an et contrôle a posteriori.',
+        resume: 'Moratoire dès le premier jour, contraintes administratives divisées par deux, fin des surtranspositions, rescrit préfectoral, autorisations industrielles en moins d’un an, contrôle a posteriori, obligations allégées pour les petites structures et facturation électronique suspendue.',
         badgeChiffre: '1 créée / 2 supprimées',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_LIVRE_NOIR', 'LISN_INDUSTRIE'],
+        refs: ['LISN_LIVRE_NOIR', 'LISN_INDUSTRIE', 'LISN_AGRI', 'LISN_DESTIN', 'LISN_QUEL_CANDIDAT_DEFEND_LES_COMMERCANTS', 'LISN_QUEL_CANDIDAT_DEFEND_LES_ENTREPRISES'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -794,20 +786,18 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-13',
         titre: 'Créateurs exonérés douze mois de CFE et de cotisations',
-        resume:
-          'Exonération de CFE et de cotisations la première année, cotisations assises sur les revenus réellement perçus et abrogation de l’information préalable des salariés avant cession.',
+        resume: 'Exonération de CFE et de cotisations la première année, cotisations sur les revenus réellement perçus, taxe sur les livraisons du e-commerce pour alléger la fiscalité locale des commerces et abrogation de l’information préalable des salariés avant cession.',
         badgeChiffre: '12 mois exonérés',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_LIVRE_NOIR', 'LISN_LYON'],
+        refs: ['LISN_LIVRE_NOIR', 'LISN_LYON', 'LISN_QUEL_CANDIDAT_DEFEND_LES_COMMERCANTS'],
       },
       {
         axeId: 'eco-14',
         titre: 'Europe des nations : marché unique, sans nouvel endettement commun',
-        resume:
-          'Priorité à la subsidiarité, à l’achèvement du marché unique et à l’union des marchés de capitaux, avec une réserve explicite envers un nouvel endettement européen.',
+        resume: 'Priorité à la subsidiarité et aux coopérations d’États volontaires, achèvement du marché unique et union des marchés de capitaux, coopération européenne sur le quantique et les matériaux critiques, réserve envers un nouvel endettement commun.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -851,13 +841,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-1',
         titre: 'Plans d’investissement par filière et relocalisations',
-        resume: 'Planification de filières stratégiques financée par l’État et par un pôle public bancaire (100 Md€/an annoncés en plus), avec des plans publiés pour le BTP/logement, l’automobile, le textile et la restauration de la nature.',
+        resume: 'Planification par filières (automobile, batteries, textile, bois, mer, spatial, composants) votée chaque année, financée par l’État et un pôle public bancaire (100 Md€/an annoncés en plus) : commande publique conditionnée, réserve d’acier, moratoire sur les fermetures de sites automobiles.',
         badgeChiffre: '+100 Md€/an (pôle public)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_PLAN_TEXTILE', 'LFI_PLAN_NATURE'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S2', 'LFI_S3', 'LFI_PLAN_TEXTILE', 'LFI_PLAN_NATURE', 'LFI_AEC_2027', 'LFI_PLAN_MER', 'LFI_PLAN_RURALITE'],
       },
       {
         axeId: 'eco-2',
@@ -887,13 +877,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-3',
         titre: 'Suppression de 22 Md€ de niches et fin d’exonérations au-delà de 2 SMIC',
-        resume: 'Suppression dès 2027 de 22 Md€ de niches jugées inefficaces ou anti-écologiques et fin des exonérations de cotisations au-dessus de 2 SMIC, dont le rendement n’est pas chiffré.',
+        resume: 'Suppression dès 2027 de 22 Md€ de niches et fin des exonérations de cotisations au-dessus de 2 SMIC (rendement non chiffré). Les aides sont publiées, évaluées et conditionnées aux objectifs du Plan, avec remboursement en cas de non-respect (automobile, ruralité, navires).',
         badgeChiffre: '22 Md€ (2027)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_S1', 'LFI_S6', 'BOZIO_WASMER_2024'],
+        refs: ['LFI_S1', 'LFI_S6', 'BOZIO_WASMER_2024', 'LFI_AEC_2027', 'LFI_PLAN_MER', 'LFI_PLAN_RURALITE', 'LFI_S3'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -912,13 +902,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-4',
         titre: 'Pôle public bancaire (CDC, Bpifrance, Banque postale, SFIL)',
-        resume: 'Plafond du livret A porté à 30 000 €, centralisation de l’épargne réglementée de 60 à 80 % et nouveau livret B, sans contrainte pour les épargnants ; objectif de 200 Md€ injectés par an contre 100 aujourd’hui.',
+        resume: 'Pôle public bancaire (objectif de 200 Md€ injectés par an), livret A à 30 000 €, rémunéré au moins à l’inflation, et livret B. Séparation des banques d’affaires et de détail, banques de détail socialisées, contrôle des capitaux, pénalisation des actifs polluants, plafonnement des frais et euro numérique public.',
         badgeChiffre: '+100 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S4'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_S4', 'LFI_AEC_2027', 'LFI_PLAN_PAUVRETE'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -996,13 +986,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-7',
         titre: 'Blocage des prix de l’énergie, du carburant et d’un panier essentiel',
-        resume: 'Blocage des prix de l’énergie, du carburant (1,70 €/L à la pompe par décret) et d’un panier de produits essentiels, tarifs réglementés et première tranche gratuite d’électricité, de chaleur, d’eau et de gaz. L’Avenir en commun met aussi fin à la libéralisation de l’électricité.',
+        resume: 'Blocage des prix de l’énergie, du carburant (1,70 €/L par décret) et d’un panier essentiel, marges encadrées (alimentaire, raffineurs), tarifs réglementés y compris pour les entreprises et première tranche gratuite d’électricité, chaleur, eau et gaz. Fin de la libéralisation de l’électricité.',
         badgeChiffre: '1,70 €/L à la pompe',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027', 'CODE_COMMERCE_L410_2', 'CE_MECANISME_IBERIQUE'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027', 'CODE_COMMERCE_L410_2', 'CE_MECANISME_IBERIQUE', 'LFI_PLAN_PAUVRETE', 'LFI_PLAN_TEXTILE'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -1042,13 +1032,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Protectionnisme écologique et solidaire, fin libre-échange et traités fossiles',
-        resume:
-          'Refus de ratification des traités de libre-échange nuisibles au climat ou à la biodiversité (dont le Mercosur), retrait coordonné des traités protégeant les énergies fossiles, clause de l’Européenne la plus favorisée et protectionnisme écologique/solidaire aux frontières UE.',
+        resume: 'Refus des traités nuisibles au climat (dont le Mercosur), sortie coordonnée des traités protégeant les fossiles, renégociation de l’OMC et protectionnisme écologique et social : antidumping, normes imposées aux importations, contenu européen et français, contrôle renforcé des investissements étrangers.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_S6', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_ENFANCE', 'LFI_PLAN_MER', 'LFI_S3'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -1067,34 +1056,44 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-9',
         titre: 'Revenu plancher agricole, réforme PAC, cantines bio et SSA',
-        resume: 'Agriculture relocalisée et écologique avec un objectif de 500 000 emplois agricoles, prix planchers, réforme de la PAC, caisse de défaisance pour les conversions au bio et Sécurité sociale de l’alimentation.',
+        resume: 'Agriculture relocalisée et écologique (500 000 emplois visés) : prix planchers, réforme de la PAC, foncier préempté, circuits courts, stocks tampons, contrats de transition, conversion au bio, Sécurité sociale de l’alimentation et soutien à la pêche artisanale (flotte, revenus, quotas).',
         badgeChiffre: '500 000 emplois agricoles',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027'],
+        refs: ['LFI_ECOLO_2026', 'LFI_AEC_2027', 'LFI_PLAN_ANIMAUX', 'LFI_PLAN_MER', 'LFI_PLAN_RURALITE', 'LFI_PLAN_TEXTILE'],
       },
       {
         axeId: 'eco-11',
         mesuresModele: ['lfi-an1-multinat'],
         titre: 'Taxe GAFAM, sortie dépendances US (open source) et moratoire datacenters',
-        resume:
-          'Taxation des géants numériques (+3,9 Md€/an), loi sur les libertés numériques, plan de sortie des dépendances US via l’open source, le libre et des infrastructures décentralisées, et moratoire sur les centres de données non-souverains.',
+        resume: 'Taxe sur les géants du numérique (+3,9 Md€/an), sortie des dépendances américaines par le logiciel libre, cloud public, services numériques publics, relocalisation des infrastructures, filières quantique et robotique, autorité de l’IA autorisant les systèmes à haut risque et moratoire sur les centres de données non souverains.',
         badgeChiffre: '+3,9 Md€ / Moratoire datacenters',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
         refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027'],
+        impactsFond: [
+          {
+            dimensionId: 'eco-d2',
+            amplitude: 0.5,
+            horizon: 'long-terme',
+            niveauPreuve: 'debat-academique',
+            justification: 'La constitution de briques numériques souveraines peut renforcer la productivité, mais les documents du FMI analysent plusieurs leviers fiscaux sans valider un taux ou un rendement précis sur les dividendes.',
+            libelle: 'Cloud public et capacités numériques souveraines',
+            theses: { theseFavorable: 'Investir dans le calcul et partager les gains d’automatisation peut diffuser la productivité tout en finançant retraites et reconversion.', risqueOuCritique: 'Une taxe mal définie peut pénaliser l’investissement ou déplacer les activités, tandis que la construction de champions souverains exige des capacités industrielles et financières longues.' },
+            refs: ['FMI_SDN_2024_GENAI', 'FMI_WP_2021_187_AUTOMATION', 'JUHASZ_LANE_RODRIK_2024'],
+          },
+        ],
       },
       {
         axeId: 'eco-12',
         titre: 'Renforcement des contrôles administratifs et encadrement normatif',
-        resume:
-          'Priorité au renforcement des inspections du travail, fiscales et environnementales (règle verte) plutôt qu’à la déréglementation.',
-        niveauPrecision: 'orientation',
-        niveauChiffrage: 'non-chiffre',
+        resume: 'Priorité aux contrôles (travail, fiscalité, environnement, règle verte) plutôt qu’à la déréglementation : police de l’eau et inspecteurs de l’environnement au moins triplés, moyens de sanction renforcés et refus des paquets européens « omnibus » de dérégulation.',
+        niveauPrecision: 'mesure-concrete',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LFI_AEC_2027'],
@@ -1102,18 +1101,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-13',
         titre: 'Prêts à taux réduit, trésorerie et sous-traitance encadrée',
-        resume:
-          'Prêts à taux réduit ou nul et guichet unique via le pôle public bancaire, caisse de péréquation interentreprises, sanction des retards de paiement et sous-traitance limitée à un niveau.',
+        resume: 'Prêts à taux réduit ou nul et escompte à taux zéro via le pôle public bancaire, retards de paiement sanctionnés, sous-traitance limitée à un niveau, affacturage garanti, loyers commerciaux encadrés, commerces de village aidés et économie sociale et solidaire généralisée.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_S4', 'LFI_S6'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S4', 'LFI_S6', 'LFI_AEC_2027', 'LFI_PLAN_RURALITE', 'LFI_PLAN_TEXTILE'],
       },
       {
         axeId: 'eco-14',
         titre: 'Révision traités UE, budget à 2 % du PIB (2035), gel BCE et dérogations',
-        resume: 'Révision des traités et désobéissance aux règles bloquantes si nécessaire ; sur la dette détenue par la BCE, le livre vise l’annulation ou la dette perpétuelle, l’accord un gel. L’accord vise un budget européen de 2 % du PIB en 2035.',
+        resume: 'Révision des traités et désobéissance si nécessaire, dette détenue par la BCE annulée ou gelée, budget européen à 2 % du PIB en 2035, harmonisation par le haut, protections douanières, fin de la concurrence libre comme norme, liberté d’aides et de monopoles publics, refus du 28e régime.',
         badgeChiffre: 'Budget UE 2 % PIB (2035) · Gel BCE',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1124,12 +1122,12 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-15',
         titre: 'Renationalisations et ArcelorMittal (Engie, SNCF, autoroutes)',
-        resume: 'Renationalisation d’Engie, de la SNCF, des autoroutes et des aéroports stratégiques et nationalisation d’ArcelorMittal France ; coûts non chiffrés.',
+        resume: 'Renationalisation d’Engie, de la SNCF, des autoroutes et aéroports, nationalisation d’ArcelorMittal France, pôles publics, réquisition ou reprise de sites stratégiques, veto de l’État étendu au numérique et maintien public des Chantiers de l’Atlantique. Coûts non chiffrés.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027', 'LFI_ECOLO_2026'],
+        refs: ['LFI_AEC_2027', 'LFI_ECOLO_2026', 'LFI_PLAN_MER'],
         impactsFond: [
           {
             dimensionId: 'eco-d4',
@@ -1233,14 +1231,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-4',
         titre: 'Livret Capital France et capitalisation au service des entreprises',
-        resume:
-          'Création d’un « livret capital France », capitalisation retraite généralisée et union européenne des marchés de capitaux pour financer entreprises et champions technologiques.',
+        resume: '« Livret capital France », capitalisation retraite généralisée et union européenne des marchés de capitaux pour financer entreprises et champions technologiques, dont une épargne mobilisée pour construire des centres de calcul.',
         badgeChiffre: 'PER : 500 € au 1er emploi',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ENTREPRISES', 'PHIL_RETRAITES', 'PHIL_IA'],
+        refs: ['PHIL_ENTREPRISES', 'PHIL_RETRAITES', 'PHIL_IA', 'PHIL_PROG'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -1322,19 +1319,17 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-9',
         titre: 'Zéro surtransposition et « super Dutreil agricole »',
-        resume:
-          'Aucune norme française au-delà des règles européennes, transmissions agricoles défiscalisées, 100 territoires de souveraineté alimentaire, stockage de l’eau et développement agricole inscrit dans la Charte de l’environnement.',
+        resume: 'Aucune norme française au-delà des règles européennes, plan de transmission (« super Dutreil agricole », installation des jeunes, robotisation), 100 territoires de souveraineté alimentaire, stockage de l’eau et développement agricole inscrit dans la Charte de l’environnement.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_ENTREPRISES', 'PHIL_CLIMAT'],
+        refs: ['PHIL_ENTREPRISES', 'PHIL_CLIMAT', 'PHIL_PROG'],
       },
       {
         axeId: 'eco-11',
         titre: 'IA : achat européen, puissance de calcul et plan Horizon 2050',
-        resume:
-          '« Buy European Tech Act », zones d’accélération des centres de calcul avec accès préférentiel à l’électricité décarbonée, bouclier cyber et 100 000 ingénieurs formés par an.',
+        resume: '« Buy European Tech Act », zones d’accélération des centres de calcul avec accès préférentiel à l’électricité décarbonée, bouclier cyber, 100 000 ingénieurs formés par an et droit européen de l’IA simplifié en conservant la protection des enfants.',
         badgeChiffre: '100 000 ingénieurs/an',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -1444,14 +1439,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-1',
         titre: 'Fonds France Production, friches et baisse des impôts de production',
-        resume:
-          'Fonds France Production de 600 M€ par an (État, régions, fonds européens), suramortissement, réhabilitation de 15 000 ha de friches et sept priorités de recherche industrielle.',
+        resume: 'Fonds France Production de 600 M€ par an, suramortissement (dont IA et robotique), réhabilitation de 15 000 ha de friches et foncières publiques, programme européen de batteries, filière industrielle favorisée par les appels d’offres publics et sept priorités de recherche.',
         badgeChiffre: '600 M€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_INDUSTRIE', 'RET_THEME_2026'],
+        refs: ['RET_L_INDUSTRIE', 'RET_THEME_2026', 'RET_EQUIPER_LES_ENTREPRISES_FRANCAISES_EN', 'RET_L_ELEC', 'RET_RECONQUERIR_LES_FRICHES_INDUSTRIELLES', 'RET_SECURISER_L_URANIUM_LES_BATTERIES'],
       },
       {
         axeId: 'eco-2',
@@ -1531,14 +1525,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-5',
         titre: '21 Md€ rendus aux ménages, dont 15 Md€ de cotisations salariales',
-        resume:
-          '15 Md€ de cotisations salariales en moins, 3 Md€ pour les familles et la transmission d’entreprises, 3 Md€ pour un relais de MaPrimeRénov’ et la TVA sur les certificats d’économies d’énergie.',
+        resume: '15 Md€ de cotisations salariales en moins, 3 Md€ pour les familles et la transmission d’entreprises, 3 Md€ pour un relais de MaPrimeRénov’ et la TVA sur les certificats d’économies d’énergie, et réévaluation du barème kilométrique.',
         badgeChiffre: '−21 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_PROG'],
+        refs: ['RET_PROG', 'RET_LES_PRESSIONS_NE_MARCHENT_PAS'],
         impactsFond: [
           {
             dimensionId: 'eco-d3',
@@ -1553,14 +1546,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-6',
         titre: 'Droits différés sur l’outil productif et dons exonérés pendant trois ans',
-        resume:
-          'Droits de mutation exigibles seulement à la cession tant que l’entreprise produit, et dons familiaux exonérés jusqu’à 150 000 € par donateur pendant trois ans.',
+        resume: 'Droits de mutation exigibles seulement à la cession tant que l’entreprise produit (différé étendu aux exploitations agricoles, à taux forfaitaire) et dons familiaux exonérés jusqu’à 150 000 € par donateur pendant trois ans.',
         badgeChiffre: '150 000 €',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_THEME_2026', 'RET_SUCCESSION'],
+        refs: ['RET_THEME_2026', 'RET_SUCCESSION', 'RET_FACILITER_LA_REPRISE_DES_EXPLOITATIONS'],
       },
       {
         axeId: 'eco-7',
@@ -1577,37 +1569,34 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-8',
         titre: 'Clauses de réciprocité et contrôles ciblés sur les importations',
-        resume:
-          'Réciprocité systématique dans les accords commerciaux, au moins la moitié des contrôles sur les produits importés et extension de l’ajustement carbone aux frontières.',
+        resume: 'Réciprocité systématique dans les accords commerciaux, au moins la moitié des contrôles portés sur les produits importés, extension de l’ajustement carbone aux frontières et commande publique mobilisée comme levier industriel.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE'],
+        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE', 'RET_CONTROLER_DAVANTAGE_LES_IMPORTATIONS_ET'],
       },
       {
         axeId: 'eco-9',
         titre: 'Agriculture : fin des sur-transpositions, stockage d’eau et modernisation',
-        resume:
-          'Loi organique contre les sur-transpositions, stockage d’eau reconnu d’intérêt général majeur, commande publique ouverte aux producteurs et jusqu’à 700 M€ réorientés vers l’investissement dès 2028.',
+        resume: 'Fin des sur-transpositions, stockage d’eau d’intérêt général majeur, jusqu’à 700 M€ réorientés vers l’investissement dès 2028, contrôles ciblés, portage foncier, PAC (enveloppes sur sept ans, petites fermes), encadrement des centrales d’achat, étiquetage d’origine et assurance climatique renforcée.',
         badgeChiffre: 'jusqu’à 700 M€ (2028)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'directe',
-        refs: ['RET_L_AGRI', 'RET_THEME_2026'],
+        refs: ['RET_L_AGRI', 'RET_THEME_2026', 'RET_ALIGNER_LES_REGLES_AGRICOLES_SUR', 'RET_ENCADRER_LES_NEGOCIATIONS_ET_CONTROLER', 'RET_FACILITER_LA_REPRISE_DES_EXPLOITATIONS', 'RET_FINANCER_LA_MODERNISATION_DES_FERMES', 'RET_GARANTIR_LE_BUDGET_AGRICOLE_EUROPEEN', 'RET_LIMITER_LE_COUT_DES_NOUVELLES', 'RET_SUPPRIMER_L_OFB_ET_ACCELERER'],
       },
       {
         axeId: 'eco-11',
         titre: 'Puissance de calcul souveraine et préférence européenne pour l’IA',
-        resume:
-          'Environ 1 GW de capacité de calcul souveraine d’ici 2030 (10 à 15 Md€, surtout privés), achat public « européen d’abord » et dérogation expérimentale au RGPD et au règlement sur l’IA.',
+        resume: 'Environ 1 GW de calcul souverain d’ici 2030 (10 à 15 Md€, surtout privés), achat « européen d’abord », dérogation au RGPD et au règlement IA, raccordement des data centers en 18 mois, IA dans les PME, données souveraines, retour des talents exonéré d’impôt et crédit d’impôt recherche sanctuarisé.',
         badgeChiffre: '1 GW (2030)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_IA', 'RET_THEME_2026'],
+        refs: ['RET_L_IA', 'RET_THEME_2026', 'RET_ACHETER_EUROPEEN_POUR_LES_BESOINS', 'RET_CONSTRUIRE_NOS_DATA_CENTERS_SOUVERAINS', 'RET_EQUIPER_LES_ENTREPRISES_FRANCAISES_EN', 'RET_FAIRE_REVENIR_LES_TALENTS_FRANCAIS', 'RET_LEVER_LES_FREINS_REGLEMENTAIRES_A', 'RET_PROTEGER_LES_DONNEES_SENSIBLES_SOUS', 'RET_REDUIRE_DE_60_LE_HANDICAP'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -1629,14 +1618,13 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-12',
         titre: 'Cent règles supprimées et « un euro de norme pour un euro »',
-        resume:
-          'Cent règles supprimées dès l’élection par ordonnances, seuil de 50 salariés porté à 100, règle du « un pour un » et autorité indépendante dotée d’un veto.',
+        resume: 'Cent règles supprimées par ordonnances, seuil de 50 salariés porté à 100, « un pour un » et autorité indépendante dotée d’un veto ; seuils alignés sur l’Europe, veille à Bruxelles, erreur non intentionnelle régularisée et charge de la preuve sur l’administration.',
         badgeChiffre: '100 règles',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE'],
+        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE', 'RET_LIMITER_LE_COUT_DES_NOUVELLES', 'RET_M_100_REGLES', 'RET_PASSER_D_UN_ETAT_DE'],
         impactsFond: [
           {
             dimensionId: 'eco-d2',
@@ -1655,24 +1643,22 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       {
         axeId: 'eco-13',
         titre: 'Allègements généraux, seuils relevés et transmission différée',
-        resume:
-          'Baisse des cotisations sur toute l’échelle des salaires, seuil des obligations porté de 50 à 100 salariés et droits de transmission différés tant que l’entreprise est exploitée. Baisse des cotisations patronales chiffrée à 15 Md€ par an, financée par des économies.',
+        resume: 'Baisse des cotisations patronales sur toute l’échelle des salaires (15 Md€ par an, financée par des économies), seuil des obligations porté de 50 à 100 salariés, transmission à droits différés et respect des délais de paiement entre entreprises.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE'],
+        refs: ['RET_THEME_2026', 'RET_L_INDUSTRIE', 'RET_FAQ_Q11'],
       },
       {
         axeId: 'eco-14',
         titre: 'Constitution au-dessus du droit européen hors compétences',
-        resume:
-          'Ne pas appliquer les actes européens contraires à la Constitution ou excédant les compétences de l’Union, et s’opposer au paquet européen sur les réseaux électriques.',
+        resume: 'Ne pas appliquer les actes européens contraires à la Constitution ou excédant les compétences de l’Union, s’opposer au paquet sur les réseaux électriques et demander des exceptions au droit de la concurrence pour le cloud et le calcul.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RET_THEME_2026', 'RET_MANIFESTE'],
+        refs: ['RET_THEME_2026', 'RET_MANIFESTE', 'RET_FINANCER_LA_CROISSANCE_DES_ENTREPRISES'],
       },
       {
         axeId: 'eco-15',

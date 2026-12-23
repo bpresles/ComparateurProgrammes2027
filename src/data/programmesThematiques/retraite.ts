@@ -250,7 +250,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-2',
         titre: 'Au moins 160 trimestres requis, décote de 2,5 % par trimestre manquant',
-        resume: 'Au moins 160 trimestres pour liquider sa retraite, décote de 2,5 % par trimestre manquant et validation d’un trimestre par mi-temps.',
+        resume: 'Au moins 160 trimestres pour liquider sa retraite, décote de 2,5 % par trimestre manquant, validation d’un trimestre par mi-temps et trimestres de chômage validables plafonnés (quatre, avec compléments après 55 ans).',
         badgeChiffre: '160 trimestres minimum',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -261,7 +261,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-3',
         titre: 'Répartition plus pilier de capitalisation obligatoire',
-        resume: 'Répartition conservée et ajout d’une capitalisation obligatoire gérée par la Caisse des dépôts, alimentée par au moins 12 Md€ par an de cotisations réorientées et le Fonds de réserve pour les retraites.',
+        resume: 'Répartition conservée et capitalisation obligatoire gérée par la Caisse des dépôts, alimentée par au moins 12 Md€ par an de cotisations réorientées et le Fonds de réserve ; le capital pourrait garantir un prêt immobilier ou financer une formation.',
         badgeChiffre: '12 Md€/an capitalisés',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -484,14 +484,13 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-3',
         titre: 'Retraite mixte : 3 points de cotisation en capitalisation obligatoire',
-        resume:
-          'Étage obligatoire et individuel par capitalisation (3 points sur 27 à 28), complétant la répartition ; part visée à terme de 25 à 30 %, contre environ 40 % dans la page programme. Une part de l’épargne capitalisée serait débloquable pour acheter sa résidence principale.',
+        resume: 'Capitalisation obligatoire individuelle (3 points de cotisation sur 27 à 28) complétant la répartition, part visée de 25 à 30 % (environ 40 % en page programme), droits transmissibles, fonds souverain optionnel et déblocage possible pour la résidence principale.',
         badgeChiffre: '3 points capitalisés',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LISN_BFM', 'LISN_ETAT_FORT', 'LISN_AMBITION'],
+        refs: ['LISN_BFM', 'LISN_ETAT_FORT', 'LISN_AMBITION', 'LISN_LYON', 'LISN_IA'],
         impactsFond: [
           {
             dimensionId: 'ret-d2',
@@ -741,7 +740,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-4',
         titre: 'Pension minimum portée au niveau du SMIC pour une carrière complète',
-        resume: 'Pension pour une carrière complète portée au moins au niveau du SMIC et minimum vieillesse au seuil de pauvreté ; coût non chiffré par le programme.',
+        resume: 'Pension pour une carrière complète portée au moins au SMIC, minimum vieillesse au seuil de pauvreté et réforme de la protection sociale agricole pour une retraite digne ; coût non chiffré par le programme.',
         badgeChiffre: 'Min. = SMIC',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -913,7 +912,7 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-15',
         titre: 'Élection des conseils de la Sécurité sociale',
-        resume: 'Élection directe des conseils d’administration de la Sécurité sociale.',
+        resume: 'Élection directe des conseils d’administration de la Sécurité sociale et interdiction au Fonds de réserve pour les retraites d’investir dans des actifs polluants.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'accord-social-ou-lo',
@@ -1189,14 +1188,13 @@ export const DONNEES_RETRAITE: DonneesCategorieProgramme = {
       {
         axeId: 'ret-3',
         titre: 'Cotisation de 1 % sur un compte retraite individuel',
-        resume:
-          'Cotisation de 1 % partagée entre salarié et employeur sur un compte individuel bloqué (6 Md€ en 2032), retraite additionnelle doublée dans le public, répartition conservée.',
+        resume: 'Cotisation de 1 % partagée sur un compte individuel bloqué (6 Md€ en 2032), protégé par la Constitution ; répartition conservée, retraite additionnelle doublée dans le public, épargne retraite volontaire encouragée, participation et intéressement versés par défaut.',
         badgeChiffre: '1 % du salaire',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-social-ou-lo',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_PROG', 'RET_THEME_2026'],
+        refs: ['RET_PROG', 'RET_THEME_2026', 'RET_FINANCER_LES_ENTREPRISES_AVEC_L', 'RET_DONNER_A_CHAQUE_FRANCAIS_UN', 'RET_PRESERVER_ET_RENFORCER_L_EPARGNE'],
         impactsFond: [
           {
             dimensionId: 'ret-d2',

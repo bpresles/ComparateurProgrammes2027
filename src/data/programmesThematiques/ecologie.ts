@@ -12,10 +12,10 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-1',
         titre: '« République écologique » dans la Constitution et loi de programmation',
-        resume: 'Inscription à l’article 1er de la Constitution dès les 100 premiers jours, loi de programmation écologique et neutralité carbone en 2050.',
+        resume: 'Inscription à l’article 1er de la Constitution dès les 100 premiers jours, loi de programmation écologique, baisse de 90 % des émissions en 2040 et neutralité carbone en 2050.',
         badgeChiffre: 'Neutralité 2050',
         niveauPrecision: 'chiffre-calendrier',
-        niveauChiffrage: 'sans-objet',
+        niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
         refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
@@ -44,13 +44,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-3',
         titre: 'Capacités renouvelables au moins doublées d’ici 2035',
-        resume: 'Contrats entre l’État et chaque région pour au moins doubler la production d’énergie renouvelable d’ici 2035, principalement sur financements privés, et autoconsommation.',
+        resume: 'Contrats entre l’État et chaque région pour au moins doubler la production d’énergie renouvelable d’ici 2035, principalement sur financements privés, autoconsommation et investissement dans des réseaux et un stockage protégés des attaques.',
         badgeChiffre: '× 2 d’ici 2035',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -66,7 +66,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-4',
         titre: 'Moratoire sur les taxes et prix de l’électricité sous l’inflation',
-        resume: 'Pas de hausse des taxes sur l’électricité, prix n’augmentant pas plus vite que l’inflation, davantage d’heures creuses en journée et factures adossées au coût de production.',
+        resume: 'Pas de hausse des taxes sur l’électricité, prix n’augmentant pas plus vite que l’inflation, davantage d’heures creuses en journée, factures adossées au coût de production et interdiction immédiate des importations de gaz russe.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -76,13 +76,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-5',
         titre: 'Un million de pompes à chaleur à 1 € par jour',
-        resume: 'Un million de pompes à chaleur, en priorité pour les logements chauffés au fioul ou au gaz, avec rénovation des écoles et aides à la rénovation stabilisées.',
+        resume: 'Un million de pompes à chaleur, en priorité pour les logements chauffés au fioul ou au gaz, rénovation accélérée des passoires avec normes simplifiées et matériaux biosourcés, écoles rénovées et aides stabilisées.',
         badgeChiffre: '1 M pompes à chaleur',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -98,13 +98,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-6',
         titre: 'Leasing social : un million de voitures électriques à 100 €/mois',
-        resume: 'Un million de véhicules en cinq ans sans apport, pour les actifs modestes roulant beaucoup, dont 100 000 d’abord pour les soignants et aides à domicile en zone rurale.',
+        resume: 'Un million de véhicules électriques en cinq ans sans apport pour les actifs modestes roulant beaucoup, dont 100 000 d’abord pour les soignants et aides à domicile ruraux ; flottes 100 % électriques des grandes entreprises et collectivités, et plus de bornes.',
         badgeChiffre: '1 M / 5 ans',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO', 'GLUCK_CEPIC'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_CEPIC', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -119,7 +119,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-7',
         titre: 'Pass jeunes à 1 € par jour, covoiturage et Plan Rail',
-        resume: 'Pass mobilité à 1 € par jour pour les moins de 25 ans, 5 000 lignes de covoiturage d’ici 2035, Plan Rail national, trains de nuit et fret ferroviaire.',
+        resume: 'Pass à 1 € par jour pour les moins de 25 ans, 5 000 lignes de covoiturage d’ici 2035, Plan Rail, trains de nuit, fret, RER métropolitains, tramways et bus, vélo doublé en dix ans et moratoire sur les grands projets routiers.',
         badgeChiffre: '1 €/jour',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -140,7 +140,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-8',
         titre: 'Fin des exonérations sur les vols intérieurs, jets et yachts ciblés',
-        resume: 'Suppression des exonérations sur le carburant des vols intérieurs et hausse de la taxe sur les billets dès les 100 premiers jours, ciblage des jets et yachts, ajustement carbone aux frontières renforcé.',
+        resume: 'Fin des exonérations sur le kérosène des vols intérieurs et hausse de la taxe sur les billets dès les 100 premiers jours, taxation des jets, yachts et SUV, ajustement carbone aux frontières renforcé.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -202,7 +202,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-11',
         titre: 'Plan forêts, ZAN défendu et protection des océans',
-        resume: 'Plan de résilience des forêts, fin progressive des coupes rases, défense du zéro artificialisation nette et « Pacte Bleu » pour les océans.',
+        resume: 'Plan de résilience des forêts, fin progressive des coupes rases, réforme de la gestion des forêts privées, filière bois territoriale, défense du zéro artificialisation nette et « Pacte Bleu » pour les océans.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -242,12 +242,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-13',
         titre: 'Filières industrielles bas-carbone et batteries',
-        resume: 'Soutien à la production de batteries et plan industriel avec les constructeurs, adossé à la commande publique, pour les pompes à chaleur, la mobilité électrique et la décarbonation.',
+        resume: 'Relocalisation des batteries avec soutiens et barrières douanières face à la concurrence chinoise, et plan industriel avec les constructeurs, adossé à la commande publique, pour les pompes à chaleur, la mobilité électrique et la décarbonation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -262,13 +262,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-14',
         titre: 'Droit à la fraîcheur, écoles rénovées et 1 Md€ de sécurité civile',
-        resume: 'Plan de fraîcheur avec les collectivités, rénovation de 4 000 écoles primaires par an, 1 Md€ pour la sécurité civile dès juin 2027 et fonds d’indemnisation des sinistrés.',
+        resume: 'Plan de fraîcheur avec les collectivités, rénovation de 4 000 écoles primaires par an, 1 Md€ pour la sécurité civile dès juin 2027, fonds d’indemnisation des sinistrés et garantie universelle d’assurance climatique financée par les assureurs.',
         badgeChiffre: '1 Md€ sécurité civile',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_PLAN_ECO'],
+        refs: ['GLUCK_PLAN_ECO', 'GLUCK_ACTE1'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -283,12 +283,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-15',
         titre: 'Droit à la réparabilité et fin du plastique à usage unique en 2030',
-        resume: 'Droit à la réparation, filières de réparation locales, loi contre la fast fashion, score carbone obligatoire et fin des plastiques à usage unique d’ici 2030.',
+        resume: 'Droit à la réparation et filières locales, loi contre la fast fashion, score carbone obligatoire, fin des plastiques à usage unique d’ici 2030, politique de sobriété, produits écoresponsables à prix plafonnés et encadrement des centres de données.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['GLUCK_ACTE1'],
+        refs: ['GLUCK_ACTE1', 'GLUCK_PLAN_ECO'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -315,12 +315,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-2',
         titre: 'Relancer le nucléaire au-delà des six EPR2 de la PPE3',
-        resume: 'Le RN juge la programmation de l’énergie (six réacteurs lancés) insuffisante et demande un plan de relance du nucléaire et de l’hydroélectricité, sans volume publié.',
+        resume: 'Le RN juge la programmation de l’énergie (six réacteurs lancés) insuffisante et demande de nouveaux réacteurs, une puissance accrue du parc existant et une relance de l’hydroélectricité, sans volume publié.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_PPE3_2026', 'RTE_2050'],
+        refs: ['RN_PPE3_2026', 'RTE_2050', 'RN_LOI_ENERGIE_CLIMAT_LA_VICTOIRE'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -335,12 +335,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-3',
         titre: 'Opposition à l’essor de l’éolien, priorité à l’hydraulique',
-        resume: 'Opposition au développement massif de l’éolien et du photovoltaïque prévu par la PPE3, fin des tarifs préférentiels, taxation accrue de l’éolien et relance de l’hydroélectricité.',
+        resume: 'Opposition au développement massif de l’éolien et du photovoltaïque prévu par la PPE3, fin des tarifs préférentiels et taxation accrue de l’éolien ; relance de l’hydroélectricité, renfort de la géothermie, de la biomasse et de l’hydrogène, certificats biogaz rebudgétisés.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_PPE3_2026', 'RN_CONTRE_BUDGET', 'RTE_2050'],
+        refs: ['RN_PPE3_2026', 'RN_CONTRE_BUDGET', 'RTE_2050', 'RN_LOI_ENERGIE_CLIMAT_LA_VICTOIRE'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -355,13 +355,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-4',
         titre: 'Prix national de l’électricité, TVA à 5,5 % et TICPE de 2017',
-        resume: 'Prix français de l’électricité fondé sur le nucléaire et l’hydraulique, TVA sur toutes les énergies à 5,5 % et retour de la TICPE au niveau de 2017.',
+        resume: 'Prix français de l’électricité fondé sur le nucléaire et l’hydraulique, TVA à 5,5 % sur toutes les énergies et TICPE de 2017 ; redevance d’accès au marché, économies sur les réseaux, gains à l’export via les dividendes d’EDF et vente des stocks pétroliers en crise.',
         badgeChiffre: 'TVA 5,5 % (12,2 Md€)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RN_CONTRE_BUDGET', 'RN_TRACT_ENERGIE_2027', 'OFCE'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_TRACT_ENERGIE_2027', 'OFCE', 'RN_202603_DOSSIER_PRESSE_GRN_CRISE'],
       },
       {
         axeId: 'ecol-5',
@@ -419,13 +419,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-8',
         titre: 'Refus des taxes carbone nationales et baisse de la fiscalité carburants',
-        resume: 'Refus de toute hausse de fiscalité sur les carburants, TVA à 5,5 % et retour de la TICPE au niveau de 2017. TVA sur l’énergie : 12,2 Md€ ; TICPE : 3,9 Md€.',
+        resume: 'Refus de toute hausse de fiscalité sur les carburants, TVA à 5,5 % et retour de la TICPE au niveau de 2017 ; en crise, baisse temporaire de 16 centimes par litre. TVA sur l’énergie : 12,2 Md€ ; TICPE : 3,9 Md€.',
         badgeChiffre: 'TVA 5,5 % · TICPE 2017',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'directe',
-        refs: ['RN_CONTRE_BUDGET', 'RN_TRACT_ENERGIE_2027', 'OFCE'],
+        refs: ['RN_CONTRE_BUDGET', 'RN_TRACT_ENERGIE_2027', 'OFCE', 'RN_202603_DOSSIER_PRESSE_GRN_CRISE'],
         impactsFond: [
           {
             dimensionId: 'ecol-d4',
@@ -542,13 +542,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-14',
         titre: 'Fonds de prévention des catastrophes et renforcement des SDIS',
-        resume: 'Fonds vert transformé en fonds de prévention des catastrophes ; moyens des SDIS augmentés de 400 M€ la première année puis de 200 M€ par an, jusqu’à 1,2 Md€ en 2031, et renforcement de la flotte aérienne.',
+        resume: 'Fonds vert transformé en fonds de prévention des catastrophes ; SDIS renforcés de 400 M€ la première année puis de 200 M€ par an, jusqu’à 1,2 Md€ en 2031, flotte aérienne accrue, « Plan 100 % Clim’ » et climatisation des Ehpad et hôpitaux.',
         badgeChiffre: 'SDIS : jusqu’à 1,2 Md€ (2031)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RN_POMPIERS_2026', 'RN_PLAN_BUDGET_2027', 'RN_CONTRE_BUDGET'],
+        refs: ['RN_POMPIERS_2026', 'RN_PLAN_BUDGET_2027', 'RN_CONTRE_BUDGET', 'RN_PERMIS_GRATUIT_APL_CLIMATISATION_DES'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -562,22 +562,20 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'ecol-15',
-        titre: 'Non précisé à ce stade',
-        resume: 'Aucune proposition sur la sobriété, le recyclage ou l’économie circulaire trouvée au 22/12/2026 dans les sources accessibles (site du parti protégé).',
-        niveauPrecision: 'non-precise',
-        natureAbsence: 'non-publie',
+        titre: 'Traitement des déchets à renforcer à Mayotte',
+        resume: 'Renforcement des capacités de traitement des déchets à Mayotte, avec des adaptations des normes européennes ; aucune mesure nationale sur la sobriété, le réemploi ou l’économie circulaire n’est recensée.',
+        niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
-        vecteurJuridique: 'non-applicable',
-        capaciteExecution: 'non-applicable',
-        refs: ['RN_PROG'],
+        vecteurJuridique: 'accord-ue-ou-traite',
+        capaciteExecution: 'tensions-capacite',
+        refs: ['RN_PROG', 'RN_BOUENI_2026'],
       },
     ],
     lisnard: [
       {
         axeId: 'ecol-1',
         titre: 'Neutralité carbone 2050 et principe de responsabilité',
-        resume:
-          'Objectif de neutralité carbone en 2050 dans un cadre international, remplacement du principe constitutionnel de précaution par un principe de responsabilité.',
+        resume: 'Neutralité carbone en 2050 dans un cadre international, avec l’ambition d’être le leader bas carbone du G20 et un programme mondial de fixation du carbone (sols, forêts, océans) ; remplacement du principe constitutionnel de précaution par un principe de responsabilité.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
@@ -587,8 +585,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-2',
         titre: 'Nucléaire prioritaire : réacteurs prolongés jusqu’à 60 ans et EPR',
-        resume:
-          'Prolongation du parc jusqu’à 60 ans sous contrôle de l’autorité de sûreté, nouveaux EPR, petits réacteurs et développement de l’hydroélectricité.',
+        resume: 'Prolongation du parc jusqu’à 60 ans sous contrôle de l’autorité de sûreté, nouveaux EPR, petits réacteurs, hydroélectricité et recherche sur le traitement des déchets par laser.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -609,13 +606,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-3',
         titre: 'Fin des soutiens dérogatoires aux renouvelables, sommes réaffectées',
-        resume:
-          'Retour des projets renouvelables au droit commun et réinvestissement des sommes économisées dans le nucléaire ; solaire en autoconsommation maintenu.',
+        resume: 'Retour des projets renouvelables au droit commun et réinvestissement des sommes économisées dans le nucléaire ; solaire en autoconsommation maintenu, géothermie et thalassothermie davantage exploitées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_CIVIQUE', 'LISN_ENERGIE', 'LISN_INDUSTRIE'],
+        refs: ['LISN_CIVIQUE', 'LISN_ENERGIE', 'LISN_INDUSTRIE', 'LISN_RTL'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -731,13 +727,23 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-10',
         titre: 'Retenues d’eau : accord tacite au bout de six mois',
-        resume:
-          'Pour les retenues collectives respectant les seuils du bassin, le silence de l’administration vaudrait autorisation après six mois ; loi sur l’eau réformée et aides liées à l’efficacité de l’irrigation.',
+        resume: 'Loi sur l’eau réformée pour permettre stockage hivernal et irrigation estivale, retenues collectives conformes autorisées par silence de l’administration après six mois, ouvrages hydrauliques existants présumés utiles et aides liées à l’efficacité de l’irrigation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
         refs: ['LISN_CHALONS', 'LISN_AGRI', 'LISN_LIVRE_NOIR'],
+        impactsFond: [
+          {
+            dimensionId: 'ecol-d3',
+            amplitude: 0.5,
+            horizon: 'moyen-terme',
+            niveauPreuve: 'evaluation-institutionnelle',
+            justification: 'La réutilisation des eaux usées et le stockage renforcent la disponibilité de l’eau.',
+            libelle: 'Stockage hivernal et retenues agricoles facilitées',
+            refs: ['HCC_SNBC3'],
+          },
+        ],
       },
       {
         axeId: 'ecol-11',
@@ -764,13 +770,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-12',
         titre: 'Nouvelles techniques génomiques et fin des surtranspositions',
-        resume:
-          'Autorisation des nouvelles techniques génomiques, zones de non-traitement alignées sur les standards européens et mêmes exigences pour les produits importés.',
+        resume: 'Nouvelles techniques génomiques et cépages résistants autorisés, phytosanitaires sur base scientifique, zones de non-traitement alignées sur l’Europe, mêmes exigences pour les importations, moins d’aides sous conditions et rémunération des services environnementaux et du carbone des sols.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_AGRI', 'LISN_LIVRE_NOIR'],
+        refs: ['LISN_AGRI', 'LISN_LIVRE_NOIR', 'LISN_AGRICULTURE'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -796,13 +801,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-14',
         titre: 'Prévention locale des incendies et des crues, réserves d’eau',
-        resume:
-          'Entretien forestier, pare-feu, débroussaillement et réserves d’eau facilités, en simplifiant les autorisations à l’échelle locale.',
+        resume: 'Entretien forestier, pare-feu, débroussaillement et réserves d’eau facilités par des autorisations locales simplifiées ; plans de prévention des inondations soumis à évaluation contradictoire et révisés tous les dix ans.',
         niveauPrecision: 'orientation',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LISN_MODELE', 'LISN_AGRI'],
+        refs: ['LISN_MODELE', 'LISN_AGRI', 'LISN_LIVRE_NOIR'],
       },
       {
         axeId: 'ecol-15',
@@ -820,8 +824,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-1',
         titre: 'État d’urgence écologique, « règle verte » constitutionnelle et Pacte vert UE',
-        resume:
-          'Règle verte constitutionnelle, baisse de 65 % des émissions de gaz à effet de serre d’ici 2033 avec bilan annuel incluant les importations, et sortie des énergies fossiles avant 2050.',
+        resume: 'Règle verte constitutionnelle, baisse de 65 % des émissions d’ici 2033 avec bilan annuel incluant les importations, sortie des fossiles avant 2050 ; conseil à la planification, comptabilité carbone des entreprises, traité de non-prolifération des fossiles et retour sur les reculs environnementaux.',
         badgeChiffre: '-65 % GES (2033)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -832,8 +835,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-2',
         titre: 'Sortie du nucléaire (100 % EnR 2060), fin EPR-2/SMR et moratoire CIGEO',
-        resume:
-          'Fin des EPR2 (et des petits réacteurs selon l’accord), aucun réacteur prolongé au-delà de 60 ans et 100 % renouvelables au plus tard en 2060 ; le livre met fin à Cigéo, l’accord prévoit un moratoire.',
+        resume: 'Fin des EPR2 (et des petits réacteurs selon l’accord), aucun réacteur prolongé au-delà de 60 ans et 100 % renouvelables au plus tard en 2060 ; abrogation de la fusion ASN-IRSN ; le livre met fin à Cigéo, l’accord prévoit un moratoire.',
         badgeChiffre: '100 % EnR (2060)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -857,7 +859,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-3',
         titre: 'Déploiement massif des énergies renouvelables, marines et coopératives',
-        resume: 'Plan de montée des renouvelables vers 100 % en 2060, avec au moins 45 GW d’éolien en mer et 5 GW d’hydrolien en 2050, coopératives locales et refus de la privatisation des barrages.',
+        resume: 'Renouvelables vers 100 % en 2060, dont au moins 45 GW d’éolien en mer et 5 GW d’hydrolien en 2050, avec réseaux, ports, stockage et recherche marine ; coopératives locales, barrages non privatisés et refus des projets solaires ou éoliens exigeant des coupes rases.',
         badgeChiffre: '45 GW en mer (2050)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -885,7 +887,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-4',
         titre: 'Pôle public de l’énergie, Engie renationalisé, barrages publics',
-        resume: 'Refus de la mise en concurrence des barrages, fin de la libéralisation de l’électricité et du gaz, renationalisation d’Engie, pôle public de l’énergie et tarifs réglementés ; coût du rachat non chiffré par le programme.',
+        resume: 'Refus de la mise en concurrence des barrages, fin de la libéralisation de l’électricité et du gaz et sortie coordonnée du marché européen de l’énergie, renationalisation d’Engie, pôle public et tarifs réglementés ; coût du rachat non chiffré par le programme.',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
@@ -895,14 +897,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-5',
         titre: 'Objectif 700 000 rénovations/an et hausse du Fonds chaleur collectif',
-        resume:
-          'Rénovation thermique complète portée à 700 000 logements/an (plan BTP/logement, formation de 250 000 salariés d’ici 2030) et renforcement du Fonds chaleur pour le logement collectif. Plan BTP/logement : isolation des logements, 5,3 Md€ par an de l’État et 5,3 Md€ d’autres acteurs.',
+        resume: '700 000 rénovations complètes par an, service public de la rénovation, location des passoires réellement interdite, aide à 100 % pour les plus modestes et remplacement annuel de 750 000 chaudières fioul ou gaz. Plan BTP/logement : 5,3 Md€ par an de l’État et 5,3 Md€ d’autres acteurs pour l’isolation.',
         badgeChiffre: '700 000 rénov./an + Fonds chaleur',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S2', 'CAE_I4CE_RENOVATION', 'HCC_SNBC3', 'LFI_AEC_2027'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -919,7 +920,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-6',
         titre: 'Service public de location de véhicules électriques et plan auto',
-        resume: 'Production de 2 millions de véhicules électriques par an et parc public loué de 1,4 million en 2032 (l’accord de coalition évoque un million), limitation de la taille des SUV et moratoire sur les zones à faibles émissions dans leur forme actuelle. Plan automobile : location abordable, 0,3 Md€ par an de l’État et 0,7 Md€ d’autres acteurs.',
+        resume: '2 millions de véhicules électriques produits par an, parc public loué de 1,4 million en 2032 (un million selon l’accord), véhicule léger à 10 000 €, quota de 90 % pour les grandes flottes, bornes, SUV limités et moratoire sur les ZFE actuelles. Location : 0,3 Md€ par an de l’État et 0,7 Md€ d’autres acteurs.',
         badgeChiffre: '1,4 million loués (2032)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -941,8 +942,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-7',
         titre: 'Monopole public ferroviaire, Fret SNCF et abandon Lyon-Turin / autoroutes',
-        resume:
-          'Entreprise ferroviaire publique en monopole, petites lignes et fret relancés, billets moins chers, suppression des vols intérieurs remplaçables en moins de quatre heures de train et moratoire sur les projets autoroutiers.',
+        resume: 'Entreprise ferroviaire publique en monopole, petites lignes, fret et ferroutage relancés, billets moins chers, plan vélo, report maritime et fluvial, vols intérieurs remplaçables en moins de quatre heures de train supprimés, vols de nuit interdits et moratoire autoroutier.',
         badgeChiffre: 'Monopole SNCF / Moratoire autoroutes',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
@@ -964,14 +964,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-8',
         titre: 'Fin des niches fossiles et taxe kilométrique aux frontières',
-        resume:
-          'Fin des niches fiscales sur le kérosène et des subventions aux énergies fossiles, et taxe kilométrique aux frontières pour dissuader les importations lointaines ; rendement non chiffré.',
+        resume: 'Fin des niches sur le kérosène, des subventions aux fossiles et des avantages aux véhicules de fonction thermiques, arrêt du financement pétrolier et gazier, interdiction des hydrocarbures en mer et taxe kilométrique aux frontières ; rendement non chiffré.',
         badgeChiffre: 'Kérosène · taxe kilométrique',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'accord-ue-ou-traite',
         capaciteExecution: 'tensions-capacite',
-        refs: ['LFI_AEC_2027'],
+        refs: ['LFI_AEC_2027', 'LFI_ECOLO_2026', 'LFI_S3', 'LFI_PLAN_MER'],
         impactsFond: [
           {
             dimensionId: 'ecol-d4',
@@ -1010,7 +1009,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-10',
         titre: 'Règle bleue, eau 100 % publique et restauration des zones humides',
-        resume: 'Gestion 100 % publique de l’eau, premiers m³ gratuits, moratoire sur les mégabassines, fonds de dépollution payé par les pollueurs et, d’ici 2032, 100 000 ha de zones humides restaurés en plus et 5 000 km de rivières par an. Plan nature : 0,61 Md€ par an de l’État pour dépolluer eau et sols et 0,18 Md€ pour les zones humides, complétés par d’autres acteurs.',
+        resume: 'Eau 100 % publique, premiers m³ gratuits, réseaux rénovés, captages protégés, pollueurs taxés (dont PFAS), moratoire sur les mégabassines, 100 000 ha de zones humides restaurés d’ici 2032 et 5 000 km de rivières par an. Plan nature : 0,61 Md€ par an de l’État pour l’eau et les sols, 0,18 Md€ pour les zones humides, plus d’autres acteurs.',
         badgeChiffre: '100 000 ha (2032)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1032,7 +1031,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-11',
         titre: '10 % des mers en protection stricte (2030), 30 % AMP, ZAN et ONF/OFB',
-        resume: '30 % de l’espace maritime protégé en 2030 dont un tiers strictement, au moins 25 % de la forêt en libre évolution, coupes rases interdites sauf impasse sanitaire, renforts à l’ONF et zéro artificialisation nette. Plan nature : 0,43 Md€ par an de l’État pour les milieux naturels et forêts et 0,1 Md€ pour la mer, complétés par d’autres acteurs.',
+        resume: '30 % de l’espace maritime protégé en 2030 dont un tiers strictement, 25 % au moins de forêt en libre évolution, 750 000 ha adaptés d’ici 2032, coupes rases encadrées, renforts à l’ONF et à l’OFB, moratoire sur les forages en mer profonde et ZAN. Plan nature : 0,43 Md€ par an de l’État (milieux, forêts) et 0,1 Md€ (mer), plus d’autres acteurs.',
         badgeChiffre: '750 000 ha · 30 % des mers',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
@@ -1054,7 +1053,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-12',
         titre: 'Sortie des pesticides, zéro cadmium en 2032, fin des fermes-usines',
-        resume: 'Interdiction des pesticides les plus dangereux, zéro cadmium dans les engrais en 2032, fin des fermes-usines et de l’élevage en cage, prix planchers et réduction de moitié de la consommation moyenne de protéines animales, sans échéance.',
+        resume: 'Interdiction des pesticides les plus dangereux et de leur export, zones tampons, refus des OGM et nouvelles techniques génomiques, zéro cadmium en 2032, fin des fermes-usines et de l’élevage en cage, prix planchers, 50 % de menus végétariens en restauration collective en 2032 et protéines animales réduites de moitié, sans échéance.',
         badgeChiffre: '0 cadmium (2032)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1097,14 +1096,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-14',
         titre: 'Fonds adaptation 10 Md€/an, PNACC et socialisation des risques climatiques',
-        resume:
-          'Financement du Plan national d’adaptation au changement climatique (10 Md€/an dès 2027), socialisation des nouveaux risques (retrait-gonflement d’argile), feux de forêt, inondations et végétalisation des hôpitaux, EHPAD, crèches et écoles.',
+        resume: '10 Md€ par an dès 2027 pour le plan d’adaptation, socialisation des nouveaux risques (argiles), prévention des feux et inondations, droit opposable contre les fortes chaleurs, hôpitaux, Ehpad, crèches et écoles végétalisés, désimperméabilisation et fonds contre l’érosion côtière.',
         badgeChiffre: '10 Md€/an + PNACC + RGA',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['LFI_ECOLO_2026', 'LFI_S1'],
+        refs: ['LFI_ECOLO_2026', 'LFI_S1', 'LFI_AEC_2027', 'LFI_PLAN_MER'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -1120,7 +1118,7 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-15',
         titre: 'Fin de l’obsolescence programmée, consigne et réemploi textile',
-        resume: 'Allongement des garanties légales, consigne sur le verre et, dans le textile, 70 000 t réemployées et 25 % de textiles réemployés dans la commande publique en 2032.',
+        resume: 'Garanties allongées, indice de durabilité, service public du réemploi, plastiques à usage unique réellement interdits, publicité restreinte, moratoire sur les incinérateurs, consigne sur le verre et, dans le textile, 70 000 t réemployées et 25 % de réemploi dans la commande publique en 2032.',
         badgeChiffre: '70 000 t réemployées (2032)',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-partiel',
@@ -1409,14 +1407,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-14',
         titre: 'Adaptation : 2 Md€ par an, climatisation et sécurité civile',
-        resume:
-          'Fonds de 2 Md€ par an, climatisation des lieux accueillant des personnes fragiles, réseaux de froid, « Canadairs » français, 250 000 sapeurs-pompiers volontaires et réforme de l’assurance sécheresse.',
+        resume: 'Fonds de 2 Md€ par an, climatisation des lieux accueillant des personnes fragiles, réseaux de froid, règles d’urbanisme assouplies pour l’adaptation, « Canadairs » français, 250 000 sapeurs-pompiers volontaires et assurance revue (sécheresse, érosion).',
         badgeChiffre: '2 Md€/an',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['PHIL_CLIMAT', 'PHIL_ACTU_ANNEMASSE'],
+        refs: ['PHIL_CLIMAT', 'PHIL_ACTU_ANNEMASSE', 'PHIL_PROG'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -1447,25 +1444,23 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-1',
         titre: 'Écologie d’adaptation et suppression du principe de précaution',
-        resume:
-          'Priorité à l’adaptation, au nucléaire et à l’innovation, et remplacement du principe de précaution par un principe de responsabilité et d’innovation par référendum.',
+        resume: 'Priorité à l’adaptation, au nucléaire et à l’innovation, suppression du principe de non-régression environnementale et remplacement, par référendum, du principe de précaution par un principe de responsabilité et d’innovation.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'revision-constitution',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_THEME_2026', 'RET_ADAPT_LR'],
+        refs: ['RET_THEME_2026', 'RET_ADAPT_LR', 'RET_L_INDUSTRIE'],
       },
       {
         axeId: 'ecol-2',
         titre: 'Nucléaire à 80 ans, 6 EPR2 puis 8 autres et quatrième génération',
-        resume:
-          'Horizon de 80 ans pour le parc, six EPR2 (environ 84 Md€, prêt de l’État pour 60 %), huit supplémentaires si le chantier avance, et réacteur de 4e génération en 2045.',
+        resume: 'Parc porté à 80 ans et vers 400 TWh, six EPR2 (environ 84 Md€, prêt de l’État pour 60 %) puis huit si le chantier avance, petits réacteurs, 4e génération en 2045, cycle fermé, cinq ans de stocks d’uranium et interdiction d’arrêter un réacteur faute de demande.',
         badgeChiffre: '6 + 8 EPR2',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'contrainte-majeure',
-        refs: ['RET_L_ELEC', 'RET_THEME_2026', 'RTE_2050'],
+        refs: ['RET_L_ELEC', 'RET_THEME_2026', 'RTE_2050', 'RET_STABILISER_ET_REDUIRE_LE_PRIX', 'RET_EVITER_LES_ARRETS_NUCLEAIRES_DUS', 'RET_SECURISER_L_URANIUM_LES_BATTERIES', 'RET_FAQ_Q10'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -1481,14 +1476,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-3',
         titre: 'Fin des soutiens aux nouveaux projets éoliens et solaires, +4 GW hydrauliques',
-        resume:
-          'Abrogation du volet électricité de la programmation énergétique, plus d’aides aux nouvelles installations éoliennes et solaires, et 4 GW hydrauliques supplémentaires visés.',
+        resume: 'Abrogation du volet électricité de la programmation, fin des aides et avantages fiscaux aux nouveaux éolien et solaire, report de projets en cas de surcapacité et investissements de réseau réduits ; 4 GW hydrauliques en plus, concessions remplacées par des autorisations, géothermie et stockage par pompage.',
         badgeChiffre: '+4 GW hydro',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_ELEC', 'RET_THEME_2026'],
+        refs: ['RET_L_ELEC', 'RET_THEME_2026', 'RET_STABILISER_ET_REDUIRE_LE_PRIX', 'RET_PRODUIRE_ET_STOCKER_PLUS_D', 'RET_CESSER_DE_SUBVENTIONNER_CE_QUI', 'RET_ADAPT_LR'],
         impactsFond: [
           {
             dimensionId: 'ecol-d2',
@@ -1505,14 +1499,13 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-4',
         titre: 'Contrat pour différence et électricité sortie des certificats d’énergie',
-        resume:
-          'Contrat pour différence sur le nucléaire et contrats longs pour l’industrie ; baisse de facture de 5 % immédiate puis de 5 à 10 % à partir de 2030 selon le candidat.',
+        resume: 'Contrat pour différence sur le nucléaire et contrats longs pour l’industrie ; baisse de facture de 5 % immédiate puis de 5 à 10 % dès 2030 selon le candidat, tarif d’acheminement réduit de 5 à 10 % et heures creuses élargies.',
         badgeChiffre: '−5 % immédiat',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'chiffre-partiel',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'tensions-capacite',
-        refs: ['RET_L_ELEC', 'RET_THEME_2026'],
+        refs: ['RET_L_ELEC', 'RET_THEME_2026', 'RET_STABILISER_ET_REDUIRE_LE_PRIX', 'RET_EVITER_LES_ARRETS_NUCLEAIRES_DUS'],
       },
       {
         axeId: 'ecol-5',
@@ -1540,13 +1533,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-6',
         titre: 'Suppression des zones à faibles émissions',
-        resume:
-          'Les Républicains défendent la suppression des zones à faibles émissions, jugées pénalisantes pour les ménages modestes.',
+        resume: 'Les Républicains défendent la suppression des zones à faibles émissions, jugées pénalisantes pour les ménages modestes, et un assouplissement du plafond européen d’incorporation des biocarburants.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_ZFE_LR'],
+        refs: ['RET_ZFE_LR', 'RET_FINANCER_LA_MODERNISATION_DES_FERMES'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -1608,13 +1600,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-10',
         titre: 'Stockage d’eau d’intérêt général et réutilisation des eaux usées',
-        resume:
-          'Retenues agricoles reconnues d’intérêt général majeur, planification par bassin avec délais opposables et réutilisation des eaux usées.',
+        resume: 'Retenues agricoles reconnues d’intérêt général majeur, planification par bassin avec délais opposables, loi sur l’eau réécrite, représentation des usagers rééquilibrée dans les agences de l’eau et réutilisation des eaux usées.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'non-chiffre',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_L_AGRI', 'RET_ADAPT_LR'],
+        refs: ['RET_L_AGRI', 'RET_ADAPT_LR', 'RET_PERMETTRE_AUX_AGRICULTEURS_DE_STOCKER'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -1629,13 +1620,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-11',
         titre: 'Abrogation du ZAN et suppression de l’Office de la biodiversité',
-        resume:
-          'Abrogation du « zéro artificialisation nette » au profit de contrats territoriaux et suppression de l’Office français de la biodiversité.',
+        resume: 'Abrogation du « zéro artificialisation nette » au profit de contrats territoriaux, suppression de l’Office français de la biodiversité, protection des zones humides limitée à la cartographie actuelle, malus sur les friches laissées en l’état et crédit d’impôt de dépollution.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_THEME_2026', 'RET_L_LOGEMENT'],
+        refs: ['RET_THEME_2026', 'RET_L_LOGEMENT', 'RET_RECONQUERIR_LES_FRICHES_INDUSTRIELLES', 'RET_L_AGRI'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',
@@ -1651,13 +1641,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-12',
         titre: 'Pesticides : fin de l’objectif −50 % et reconnaissance des autorisations',
-        resume:
-          'Abandon de l’objectif de réduction de 50 % d’Ecophyto, reconnaissance des autorisations européennes et retour de certains néonicotinoïdes, dont l’acétamipride.',
+        resume: 'Abandon de l’objectif de réduction de 50 % d’Ecophyto, reconnaissance des autorisations européennes, retour de certains néonicotinoïdes (dont l’acétamipride), nouvelles techniques génomiques et soutien à la diversification et à la conservation des sols.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_THEME_2026', 'RET_L_AGRI'],
+        refs: ['RET_THEME_2026', 'RET_L_AGRI', 'RET_PROTEGER_L_AGRICULTURE_DANS_LA'],
         impactsFond: [
           {
             dimensionId: 'ecol-d1',
@@ -1705,12 +1694,12 @@ export const DONNEES_ECOLOGIE: DonneesCategorieProgramme = {
       {
         axeId: 'ecol-15',
         titre: 'Moratoire sur les interdictions anti-gaspillage au-delà du droit européen',
-        resume: 'Moratoire sur les interdictions de la loi AGEC qui vont au-delà du droit européen.',
+        resume: 'Moratoire sur les interdictions de la loi AGEC qui vont au-delà du droit européen ; récupération de chaleur systématisée pour les centres de données au-delà d’un seuil.',
         niveauPrecision: 'mesure-concrete',
         niveauChiffrage: 'sans-objet',
         vecteurJuridique: 'loi-ordinaire-decret',
         capaciteExecution: 'directe',
-        refs: ['RET_THEME_2026'],
+        refs: ['RET_THEME_2026', 'RET_L_IA'],
         impactsFond: [
           {
             dimensionId: 'ecol-d3',

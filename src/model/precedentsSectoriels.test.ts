@@ -344,7 +344,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     // Corrélations recalculées à n=7, dans l’ordre alphabétique des candidats.
     const rhoAttendus = {
       economie: 0.8928571428571429,
-      emploi: 0.75,
+      emploi: 0.5357142857142857,
       retraite: 0.6428571428571428,
       finances_publiques: 0.8392857142857143,
     } as const

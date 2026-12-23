@@ -29,19 +29,18 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
     axeId: 'fin-3',
     mesuresModele: ['polony-niches'],
     titre: '30 Md€ de niches et 5 Md€ de patrimoines, sans bouclage net',
-    resume:
-      'Les montants de 30 Md€ d’économies sur les niches fiscales et 5 Md€ de recettes sur les très hauts patrimoines et méga-héritages sont officiellement affichés. Leur périodicité, leur conversion en flux annuel et leurs interactions ne sont pas publiées.',
+    resume: '30 Md€ d’économies sur les niches fiscales et 5 Md€ de recettes sur les très hauts patrimoines et méga-héritages sont affichés, avec environ 495 M€ par an de mesures nouvelles outre-mer. Périodicité, conversion en flux annuel et interactions ne sont pas publiées.',
     badgeChiffre: '30 Md€ + 5 Md€ affichés',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'CPO_2026'],
+    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'CPO_2026', 'POLONY_OUTRE_MER'],
   },
   {
     axeId: 'fin-4',
     titre: 'Plus de progressivité et prélèvements déplacés vers la richesse',
-    resume: 'La refonte doit alléger le travail et la production, faire davantage contribuer le capital et les très hauts patrimoines, et ajouter des tranches à l’impôt sur le revenu. Taux, seuils et assiette de la CSG ne sont pas publiés.',
+    resume: 'La refonte doit alléger travail et production, faire davantage contribuer capital et très hauts patrimoines, ajouter des tranches d’impôt sur le revenu et, à terme, financer toute la protection sociale par la CSG. Taux, seuils et assiette ne sont pas publiés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'loi-ordinaire-decret',
@@ -167,8 +166,7 @@ export const MESURES_POLONY_FINANCES_PUBLIQUES: readonly MesureThematique[] = [
   {
     axeId: 'fin-11',
     titre: 'Autonomie fiscale locale et compensation outre-mer',
-    resume:
-      'Les collectivités doivent disposer de davantage d’autonomie fiscale et les Outre-mer de compensations adaptées à leurs contraintes. Les dotations, les taux et les mécanismes de péréquation ne sont pas chiffrés.',
+    resume: 'Davantage d’autonomie fiscale locale et compensations outre-mer : octroi de mer protecteur maintenu mais supprimé sur les produits sans équivalent local, communes compensées, conversion en dotation de la dette sociale calédonienne à l’étude. Dotations, taux et péréquation ne sont pas chiffrés.',
     niveauPrecision: 'mesure-concrete',
     niveauChiffrage: 'non-chiffre',
     vecteurJuridique: 'accord-social-ou-lo',
