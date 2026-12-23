@@ -17,7 +17,8 @@ Md€ constants 2026 par an, sauf mention contraire. La colonne « retenu » est
 ## Cas particuliers
 
 - **Recettes d’énergie (M. Le Pen)** : le premier audit fixe le maximum crédible à 11 Md€, la contre-expertise à 13. Le montant n’est pas corrigé (13,1 retenus) ; il est signalé comme contesté avec la fourchette 0,5 à 13.
-- **Cotisations sur les dividendes (J.-L. Mélenchon)** : hypothèse du comparateur, ramenée à 10 dans les trois scénarios.
+- **Cotisations sur les dividendes (J.-L. Mélenchon)** : hypothèse du comparateur, ramenée à 5 (estimation centrale et non borne haute) dans les trois scénarios, la même base étant taxée par la fin du prélèvement forfaitaire (confiance basse). Le taux d’exécution habituel s’applique ensuite (3,9 retenus en Médian).
+- **Impôt sur le revenu à 14 tranches (J.-L. Mélenchon)** : les 22 Md€ du comparateur ne correspondaient pas au barème. LFI annonçait 5,2 Md€ (amendement I-1648, version d’octobre 2025, mêmes taux). Deux lignes : baisses -6,6 (centiles 40 à 90) et hausses +11,8 (à partir du 91e), calées sur ce solde par calcul de l’auditeur. Solde de 5,2 en Programme à 100 %, environ 3,5 en Médian et Révision des traités (baisses comptées en entier, hausses à 86 %). La CSG progressive n’est pas chiffrée, faute de barème 2027.
 - **Taxe sur les transferts d’argent (M. Le Pen)** : en Révision des traités, 1,65 retenus pour un haut de 1,2 (confiance moyenne). Cet écart n’a pas été arbitré et n’est ni corrigé ni signalé.
 - **Retraites (B. Retailleau)** : 20,6 retenus pour un haut de 20, écart jugé non établi par l’audit.
 
@@ -48,9 +49,20 @@ Les montants sont des calculs : aucune évaluation officielle du coût de l’AA
 - **20 000 places de prison (D. Lisnard)** : 0,7 Md€ (borne basse : investissement sur dix ans à 200 000 € par place et fonctionnement), trois scénarios. M. Le Pen (1 Md€ déjà compté) et É. Philippe (inclus dans 3 Md€) : inchangés.
 - **Revenu familial (B. Retailleau)** : aucun effet sur la simulation ni sur les notes, signalement seul. La bonification du 3e enfant vaut environ 3 Md€ et non 1,5 (Insee, recensement 2023 : 1,26 M de familles × 2 880 €, puis exclusion de 17,8 % sans parent en emploi). Le coût net de l’ensemble reste indéterminable, signe compris.
 
+## Contre-expertise des recalculs « autres candidats » (23/12/2026)
+
+Calculs statiques du comparateur, en Md€ par an ; les effectifs publics, le retour d’impôt d’environ 10 % et les taux patronaux sont des hypothèses. Validation humaine requise avant diffusion.
+
+- **CSG (R. Glucksmann)** : 17,1 à 17,3 (privé) + 5,0 (public, 5 M d’EQTP) = 22,3 brut, soit 20 net. Les 15 annoncés restent en « Programme à 100 % » ; 20 en Médian et Révision des traités. Ciblage des ménages : `centileMax` de 0,6 à 0,87.
+- **Zéro cotisation (B. Retailleau)** : assiette de 2,45 / 11,31 % = 22 Md€ ; coût net 3,7 / 4,6 / 6,0. Confiance basse, borne la plus proche : 6. « Programme à 100 % » : 10. `phil-heures-sup` (1,3 / 3,2 / 5,5 sur la même assiette) reste à 5.
+- **Cotisations (D. Lisnard)** : l’enveloppe est comptée, 120 − 36,5 (CSG brute, 33 nets) = 83 dans les trois scénarios, au lieu de 35. Environ 50 Md€ (et non 70) ne correspondaient à aucune mesure détaillée ; ils sont désormais comptés.
+- **+250 € (N. Polony)** : 45,3 (privé) + 12,7 (public) = 58 brut, 52 après retour d’impôt, dans les trois scénarios, confiance basse.
+- **Impôts de production** : « cohérent » si l’essentiel du montant se recalcule à partir d’impôts nommés, sinon « invérifiable ». M. Le Pen et B. Retailleau : cohérent ; D. Lisnard (environ 9 identifiés sur 40) et É. Philippe : invérifiable. Montants inchangés.
+- **CVAE et octroi de mer** : aucune correction.
+
 ## Rangs proches
 
-En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent les 5e et 6e rangs du classement macro global. L’audit a inversé leur ordre.
+En scénario médian, É. Philippe (43,6 sur 100), B. Retailleau (43,2) et M. Le Pen (42,5) occupent les 4e, 5e et 6e rangs du classement macro global. L’audit a inversé l’ordre des deux derniers.
 
 ## Limites
 
@@ -62,7 +74,7 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 
 ## Tableau des mesures auditées
 
-« Annoncé » : montant du candidat ou, à défaut, du comparateur. « Retenu » : montant effectif en année pleine dans le modèle en Médian, après audit. « Verdict » et « confiance » : ceux de l’audit initial.
+« Annoncé » : montant du candidat ou, à défaut, du comparateur. « Retenu » : montant effectif en année pleine dans le modèle en Médian, après audit. « Verdict » et « confiance » : ceux de l’audit initial, sauf les lignes reprises par la contre-expertise des recalculs « autres candidats ».
 
 | mesure | candidat | annoncé | retenu | fourchette | verdict | confiance | traitement | sources |
 |---|---|---|---|---|---|---|---|---|
@@ -72,27 +84,28 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `ret-fraude-fisc` | B. Retailleau | 4,3 Md€ | 1,9 | 1,5 / 2,5 / 4 | cohérent | moyenne | signalé, contesté | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Commission européenne / CASE](https://case-research.eu/app/uploads/2025/12/vat-gap-in-europe-KP0125054ENN-1.pdf) |
 | `ret-fraude-soc` | B. Retailleau | 8 Md€ (fraude 4, gestion 4) | 4 | 2 / 3,5 / 5 | cohérent | moyenne | signalé, contesté | [HCFiPS](https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-01-13%20-%20HCFiPS%20-%20note%20annuelle%20fraude%20sociale/HCFIPS%20-%20Synth%C3%A8se%20Fraude%20sociale%202025%20-%20Version%20finalis%C3%A9e_0.pdf) |
 | `ret-immig-prestations` | B. Retailleau | 10 Md€ | 3,5 | 2 / 3,5 / 5 | cohérent | basse | signalé, contesté | [Institut Montaigne](https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/les-republicains/instaurer-un-minimum-de-5-ans-sur-le-territoire-pour-toucher-les-prestations-sociales-financees-en-dehors-des-cotisations-salariales-2) ; [fiche 9](https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20%281%29.pdf) |
-| `ret-impots-prod` | B. Retailleau | 15 | 15 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
+| `ret-impots-prod` | B. Retailleau | 15 | 15 | 11,9 / 13,8 / 15,8 | cohérent | basse | inchangé | aucune source ouverte |
 | `ret-menages` | B. Retailleau | 21 | 21 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `ret-regalien` | B. Retailleau | 8 | 8 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `ret-retraites` | B. Retailleau | 24,2 Md€ | 20,6 | 9 / 14 / 20 | écart non établi (effectif dans la fourchette) | basse | signalé, contesté | [Cour des comptes, situation des retraites](https://www.vie-publique.fr/files/rapport/pdf/297428.pdf) |
-| `ret-zero-cotis` | B. Retailleau | 10 | 10 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
+| `ret-zero-cotis` | B. Retailleau | 10 | 6 | 3,7 / 4,6 / 6 | surestimé | basse | montant crédible en Médian et traités | [BOSS](https://boss.gouv.fr/portail/accueil/exonerations/exonerations-heures-supplementai.html) ; [CCSS](https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf) |
 | `lisn-accise-elec` | D. Lisnard | 5 | 5 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `lisn-aides-ent` | D. Lisnard | 40 Md€ | 30 | 8 / 21 / 32 | écart non établi (effectif dans la fourchette) | basse | signalé, contesté | [IGF, revue de dépenses](https://www.igf.gouv.fr/files/igf/files/contributed/Rapports%20de%20mission/2024/2023-M-105-03_Rapport_Aides_aux_entreprises.pdf) ; [Fondation iFRAP](https://www.ifrap.org/la-revue/la-verite-sur-les-aides-aux-entreprises) ; [HCSP 2026](https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-07-16%20-%20Rapport%20Aides%20aux%20entreprises/HCSP-2026-RAPPORT-AIDES-ENTREPRISES.pdf) |
 | `lisn-capitalisation` | D. Lisnard | 30 | 27 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `lisn-contrib-locale` | D. Lisnard | 7 Md€ | 6 | 5 / 9 / 21,8 | invérifiable (possiblement sous-estimé) | basse | inchangé | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
-| `lisn-cotis` | D. Lisnard | 35 | 35 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
+| `lisn-cotis` | D. Lisnard | 35 | 83 | n.d. | sous-estimé | basse | corrigé (3 scénarios) | [Lisnard, programme](https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/) |
 | `lisn-etat` | D. Lisnard | 73 Md€ (part modélisée de 200) ; 450 000 postes | 47,5 | 20 / 40 / 63 | écart non établi (effectif dans la fourchette) | basse | signalé, contesté | [Cour des comptes, note structurelle masse salariale](https://www.ccomptes.fr/sites/default/files/2026-09/20260921-note-structurelle-Masse-salariale_2.pdf) ; [Sénat, commission d’enquête n°807](https://www.senat.fr/rap/r24-807-1/r24-807-122.html) ; [Public Sénat (position de la rapporteure)](https://www.publicsenat.fr/actualites/parlementaire/tous-ceux-qui-annoncent-des-milliards-deuros-deconomies-en-parlant-des-agences-mentent-un-peu-aux-francais-pointe-la-senatrice-christine-lavarde) ; [Fipeco](https://www.fipeco.fr/pdf/CotisEPSP.pdf) |
 | `lisn-fraude` | D. Lisnard | 12 Md€ | 6 | 2,5 / 4 / 6 | écart non établi (effectif dans la fourchette) | basse | signalé, contesté | [HCFiPS](https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-01-13%20-%20HCFiPS%20-%20note%20annuelle%20fraude%20sociale/HCFIPS%20-%20Synth%C3%A8se%20Fraude%20sociale%202025%20-%20Version%20finalis%C3%A9e_0.pdf) |
 | `lisn-immig` | D. Lisnard | 10 Md€ | 3,5 | 1 / 3 / 6 | cohérent | basse | signalé, contesté | [Institut Montaigne](https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/les-republicains/instaurer-un-minimum-de-5-ans-sur-le-territoire-pour-toucher-les-prestations-sociales-financees-en-dehors-des-cotisations-salariales-2) |
-| `lisn-impots-prod` | D. Lisnard | 40 | 40 | n.d. | coherent | basse | inchangé | [Lisnard, programme](https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/) |
+| `lisn-impots-prod` | D. Lisnard | 40 | 40 | n.d. | invérifiable | basse | inchangé | [Lisnard, programme](https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/) |
 | `lisn-ir-menages` | D. Lisnard | 15 | 33 | 31 / 33 / 36,5 | sous-estime | moyenne | corrigé (3 scénarios) | [CCSS](https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf) ; [Lisnard (parti Nouvelle Énergie)](https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/) |
 | `lisn-regalien` | D. Lisnard | 15 | 15 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `lisn-retraites` | D. Lisnard | 26 Md€ | 22,1 | 14 / 20 / 28 | cohérent | moyenne | signalé, contesté | [Cour des comptes, situation des retraites](https://www.vie-publique.fr/files/rapport/pdf/297428.pdf) |
 | `lisn-successions` | D. Lisnard | 18 | 9 | 8,5 / 9 / 13,5 | surestime | moyenne | corrigé (3 scénarios) | [FIPECO](https://www.fipeco.fr/fiche/Les-imp%C3%B4ts-sur-le-patrimoine-des-m%C3%A9nages) ; [Cour des comptes 2024, annexe 7](https://www.ccomptes.fr/sites/default/files/2024-09/20240925-Droits-de-succession--_1.pdf) |
 | `lisn-transferts` | D. Lisnard | 24 Md€ | 20,4 | 6 / 13 / 24 | écart non établi (effectif dans la fourchette) | basse | signalé, contesté | [CAE, note n°90](https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf) ; [Unédic, prévisions financières](https://www.unedic.org/publications/previsions-financieres-de-lunedic-octobre-2026) ; [DREES, dépenses de santé édition 2025](https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2025%20-%20Les%20indemnit%C3%A9s%20journali%C3%A8res.pdf) |
 | `ABSENT-lfi-conscription` | J.-L. Mélenchon |  | 11 | 11 / 18 / 20 | sous-estime | basse | corrigé (3 scénarios) | [Institut Montaigne](https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/mettre-en-place-une-conscription-citoyenne-de-9-mois-remuneree-au-smic-pour-les-moins-de-25-ans/) ; [Cour des comptes](https://www.vie-publique.fr/files/rapport/pdf/295374.pdf) ; [L'Avenir en commun (livre LFI)](https://melenchon2027.fr/programme/livre/) |
-| `lfi-an1-capital` | J.-L. Mélenchon | ISF climatique 10 + fin PFU 9 = 19 Md€ (18,7 en € 2026) | 10,5 | 3 / 10,5 / 18 | surestimé | moyenne | montant crédible en Médian et traités | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Conseil constitutionnel 2012-654 DC, cons. 33](https://www.conseil-constitutionnel.fr/decision/2012/2012654DC.htm) ; [CAE, Focus 118 (Suède/France)](https://cae-eco.fr/static/pdf/Focus_118_emigration_fiscale_250725_v2.pdf) ; [France Stratégie 2023](https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre_2.pdf) |
+| `lfi-an1-capital` | J.-L. Mélenchon | ISF climatique 10 Md€ (9,9) | 7,5 | 4 / 7,5 / 15 | compatible | basse | montant crédible en Médian et traités | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
+| `lfi-an1-pfu` | J.-L. Mélenchon | fin du PFU 9 Md€ (8,9) | 3 | -3 / 3 / 6,5 | surestimé | moyenne | montant crédible en Médian et traités | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [IPP, note 46](https://www.ipp.eu/wp-content/uploads/2019/10/n46-notesIPP-octobre2019.pdf) |
 | `lfi-an1-cvae-is` | J.-L. Mélenchon | CVAE 3 + barème IS 3 = 6 (5,9) | 5,1 | 4 / 5,5 / 7 | cohérent | moyenne | inchangé | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
 | `lfi-an1-fraude` | J.-L. Mélenchon | 2 Md€ (1,97) | 2 | 1 / 2 / 3,5 | sous-estimé | moyenne | annonce confirmée, décote retirée | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Commission européenne / CASE](https://case-research.eu/app/uploads/2025/12/vat-gap-in-europe-KP0125054ENN-1.pdf) |
 | `lfi-an1-holdings-succ` | J.-L. Mélenchon | 20 + 15 = 35 Md€ (34,5) | 28,3 | 12 / 25 / 40 | cohérent (très incertain) | basse | signalé, contesté | [CAE, note 69](https://cae-eco.fr/static/pdf/cae-note069.pdf) ; [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [OFCE, document de travail 6-2026](https://www.ofce.fr/wp/2026/6/v0/OFCEWP2026-6.pdf) ; [Sénat, commission des finances, PPL impôt plancher (l24-689)](https://www.senat.fr/rap/l24-689/l24-689_mono.html) ; [Conseil constitutionnel 2012-654 DC, cons. 33](https://www.conseil-constitutionnel.fr/decision/2012/2012654DC.htm) ; [Blandhol (Norvège, document de travail, modèle)](https://cblandhol.github.io/JMP/blandhol_JMP.pdf) ; [Programme L'Avenir en commun (candidat)](https://melenchon2027.fr/programme/livre/) |
@@ -100,9 +113,10 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `lfi-an1-niches` | J.-L. Mélenchon | 22 Md€ (21,7) | 17,8 | 7 / 18 / 32 | cohérent | basse | inchangé | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Comité Guillaume (IGF), rapport 2011](https://www.vie-publique.fr/files/rapport/pdf/114000528.pdf) ; [FIPECO, liste PLF 2027 (think tank)](https://fipeco.fr/pdf/Niches2026.pdf) |
 | `lfi-an1-rachats-crypto` | J.-L. Mélenchon | 2,5 + 1 = 3,5 Md€ | 2,7 | 0,4 / 1,2 / 2,5 | surestimé | basse | inchangé | [IDEP ; Assemblée nationale](https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B3189.html) |
 | `lfi-an1-ttf` | J.-L. Mélenchon | +5 Md€ (4,9) | 2,5 | 1 / 2,2 / 4 | cohérent | moyenne | signalé, contesté | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Cour des comptes via liberta.press (presse)](https://liberta.press/2026/09/25/taxe-transactions-financieres-cour-comptes/) |
-| `lfi-ap-dividendes` | J.-L. Mélenchon | 19 Md€ (18,7) | 10 | 0 / 5 / 10 | surestimé | basse | corrigé (3 scénarios) | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [IPP, note 46](https://www.ipp.eu/wp-content/uploads/2019/10/n46-notesIPP-octobre2019.pdf) ; [France Stratégie 2023](https://www.strategie-plan.gouv.fr/files/files/Publications/Rapport/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre_2.pdf) |
+| `lfi-ap-dividendes` | J.-L. Mélenchon | 19 Md€ (18,7) | 3,9 | 0 / 5 / 10 | surestimé | basse | corrigé à 5 (3 scénarios), taux d’exécution habituel | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [IPP, note 46](https://www.ipp.eu/wp-content/uploads/2019/10/n46-notesIPP-octobre2019.pdf) |
 | `lfi-ap-exo-hautes` | J.-L. Mélenchon | 20 Md€ (19,7) | 5,1 | 4,5 / 6 / 7 | surestimé | haute | corrigé (3 scénarios) | [Groupe LFI, amendement n°1240 au PLFSS 2027](https://www.assemblee-nationale.fr/dyn/17/amendements/3211/AN/1240) ; [Cour des comptes, RALFSS 2025, graphique 16](https://www.ccomptes.fr/sites/default/files/2025-05/20250526-RALFSS-2025-Maitriser-dynamique-allegements-generaux-de-cotisations-sociales.pdf) ; [calcul de l'auditeur : formule officielle + déciles Insee 20](https://entreprendre.service-public.gouv.fr/vosdroits/F24542) |
-| `lfi-ap-ir-csg` | J.-L. Mélenchon | 22 Md€ (21,7) | 18,6 | -5 / 8 / 20 | invérifiable | basse | signalé, contesté | [Institut Montaigne (2022, IR seul, TMI 65 %)](https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/rendre-limpot-sur-le-revenu-plus-progressif-avec-un-bareme-a-14-tranches/) ; [Institut Montaigne (2022, CSG progressive sur 5 tranches sup](https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/rendre-la-csg-progressive-sur-14-tranches/) ; [CAE](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
+| `lfi-ap-ir-gains` | J.-L. Mélenchon | baisses du barème à 14 tranches | -6,6 | solde IR : -4 / 3 / 6 | calé sur l’annonce de LFI | basse | corrigé (3 scénarios) | [Amendement I-1648](https://www.assemblee-nationale.fr/dyn/17/amendements/1906A/AN/1648) ; [Amendement n° 141](https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/141) |
+| `lfi-ap-ir-csg` | J.-L. Mélenchon | hausses du barème à 14 tranches (solde annoncé 5,2 Md€) | 10,1 | solde IR : -4 / 3 / 6 | calé sur l’annonce de LFI | basse | corrigé (3 scénarios), contesté ; CSG non chiffrée | [Amendement I-1648](https://www.assemblee-nationale.fr/dyn/17/amendements/1906A/AN/1648) ; [Amendement n° 141](https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/141) |
 | `lfi-ap-mutuelles` | J.-L. Mélenchon | 23 Md€ (22,7) | 19,3 | 20 / 23 / 45 | cohérent | basse | inchangé | [DREES, rapport 2026 sur les organismes complémentaires](https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/261210-rapport-2026-organismes-complementaires) ; [DREES](https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_0.pdf) |
 | `lfi-cades` | J.-L. Mélenchon | 19 Md€ | 0 | 0 / 0 / 0 | cohérent | haute | inchangé | aucune source ouverte |
 | `lfi-conso-an1` | J.-L. Mélenchon | 17 | 38,6 | 20 / 22 / 25 | sous-estime | basse | inchangé | [Assemblée nationale](https://www.assemblee-nationale.fr/dyn/docs/RAPPANR5L15B0273-tIII-a26.raw) |
@@ -133,7 +147,7 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `rn-immig-asile` | M. Le Pen | 1,7 Md€ | 0,2 (traités : 0,6) | 0 / 0,5 / 1 | invérifiable | basse | inchangé | aucune source ouverte |
 | `rn-immig-national` | M. Le Pen | 4,3 Md€ | 1,5 | 0,8 / 2 / 3 | cohérent | basse | inchangé | [RN](https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf) |
 | `rn-immig-pref-ue` | M. Le Pen | 18,1 Md€ (2031) | 0 (traités : 6,3) | 2 / 6 / 9 | surestimé | basse | signalé, contesté | [Institut Montaigne](https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/les-republicains/instaurer-un-minimum-de-5-ans-sur-le-territoire-pour-toucher-les-prestations-sociales-financees-en-dehors-des-cotisations-salariales-2) ; [Institut de l’Entreprise](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) |
-| `rn-impots-prod` | M. Le Pen | 19.2 | 19,2 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
+| `rn-impots-prod` | M. Le Pen | 19.2 | 19,2 | 18,6 / 19,6 / 20,6 | cohérent | moyenne | inchangé | aucune source ouverte |
 | `rn-is-ca` | M. Le Pen | 3,75 Md€ (2027) à 7,5 | 4,6 | 0 / 2 / 4,6 | surestimé | basse | montant crédible en Médian et traités | [Institut de l'Entreprise (think tank d'entreprises)](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) ; [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
 | `rn-prix-electricite` | M. Le Pen | 9,34 Md€ (2031) ; 5,6 en 2027 | 0 | 0 / 0 / 2 | invérifiable | haute | montant crédible en Médian et traités | [Institut de l’Entreprise](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) |
 | `rn-rachats-actions` | M. Le Pen | 11,35 (2027) + 0,75 superdividendes ; 0,34 ensuite | 0,3 | 0,3 / 1 / 3 | surestimé | moyenne | montant crédible en Médian et traités | [Institut de l'Entreprise (think tank d'entreprises)](https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf) ; [Bersingéco](https://img1.wsimg.com/blobby/go/65161c13-9a53-4a2b-b14f-eb8b783e98e3/downloads/a704fe07-0739-401f-8639-b56097dd6b31/Bersing%C3%A9co%20-%20Contre_budget_RN%20-%206%20octobre%2026.pdf) |
@@ -152,11 +166,11 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `polony-enseignants` | N. Polony | 12.2 | 12,2 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `polony-niches` | N. Polony | 30 Md€ | 24,6 | 7 / 18 / 32 | surestimé | basse | signalé, contesté | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [Comité Guillaume (IGF), rapport 2011](https://www.vie-publique.fr/files/rapport/pdf/114000528.pdf) ; [FIPECO, liste PLF 2027 (think tank)](https://fipeco.fr/pdf/Niches2026.pdf) |
 | `polony-patrimoine` | N. Polony | 5 Md€ | 4,1 | 2 / 4 / 6 | cohérent | basse | inchangé | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
-| `polony-salaires-250` | N. Polony | 45.3 | 45,3 | n.d. | inverifiable | basse | inchangé | [Polony, projet](https://www.npolony.fr/projet/mesures) ; [CCSS oct. 2026, tableau 6](https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf) |
+| `polony-salaires-250` | N. Polony | 45.3 | 52 | n.d. | sous-estimé | basse | corrigé (3 scénarios) ; financement non chiffré signalé | [Polony, projet](https://www.npolony.fr/projet/mesures) ; [CCSS oct. 2026, tableau 6](https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf) |
 | `ABSENT-gluck-service` | R. Glucksmann |  | 3,5 | 1,8 / 3,5 / 19 | sous-estime | basse | corrigé (3 scénarios) | [Cour des comptes](https://www.vie-publique.fr/files/rapport/pdf/295374.pdf) ; [Sénat (rapporteur spécial)](https://www.senat.fr/rap/r22-406/r22-406_mono.html) ; [franceinfo](https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/plan-de-trump-pour-l-ukraine-retour-du-service-militaire-et-desunion-de-la-gauche-le-8-30-franceinfo-de-raphael-glucksmann_7606847.html) |
 | `gluck-aides-ent` | R. Glucksmann | 12 Md€ | 9 | 3 / 8 / 12 | cohérent | basse | signalé, contesté | [IGF, revue de dépenses](https://www.igf.gouv.fr/files/igf/files/contributed/Rapports%20de%20mission/2024/2023-M-105-03_Rapport_Aides_aux_entreprises.pdf) ; [HCSP 2026](https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-07-16%20-%20Rapport%20Aides%20aux%20entreprises/HCSP-2026-RAPPORT-AIDES-ENTREPRISES.pdf) |
 | `gluck-cepic` | R. Glucksmann | 50 Md€, une seule fois | 39 | 15 / 32 / 50 | cohérent (très incertain) | basse | signalé, contesté | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) ; [OFCE, document de travail 6-2026](https://www.ofce.fr/wp/2026/6/v0/OFCEWP2026-6.pdf) ; [Sénat, commission des finances, PPL impôt plancher (l24-689)](https://www.senat.fr/rap/l24-689/l24-689_mono.html) ; [Conseil constitutionnel 2012-654 DC, cons. 34](https://www.conseil-constitutionnel.fr/decision/2012/2012654DC.htm) ; [CAE, Focus 118 (Suède/France)](https://cae-eco.fr/static/pdf/Focus_118_emigration_fiscale_250725_v2.pdf) ; [Blandhol (Norvège, document de travail, modèle)](https://cblandhol.github.io/JMP/blandhol_JMP.pdf) ; [Livret 100 jours (candidat)](https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf) |
-| `gluck-csg` | R. Glucksmann | 15 | 15 | n.d. | inverifiable | basse | inchangé | [Glucksmann, franceinfo](https://www.franceinfo.fr/replay-radio/le-vrai-du-faux/augmenter-les-salaires-en-taxant-les-plus-gros-heritages-la-proposition-de-raphael-glucksmann-est-elle-realiste_8076284.html) ; [CCSS oct. 2026, tableau 6](https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf) |
+| `gluck-csg` | R. Glucksmann | 15 | 20 | 18 / 20 / 22,3 | sous-estimé | moyenne | montant crédible en Médian et traités ; ciblage 0,87 | [Simulateur Glucksmann](https://monsalaire.glucks2027.fr/) ; [Insee](https://www.insee.fr/fr/statistiques/9087193) ; [DGAFP](https://www.fonction-publique.gouv.fr/files/files/publications/vue-rapport-annuel/2026/ra_2026_remu_niveaux.pdf) |
 | `gluck-ecolo-kerosene-intl` | R. Glucksmann | 2,5 Md€ (palier C) | 0,7 (traités : 2) | 1,5 / 2,5 / 5 | cohérent | moyenne | inchangé | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
 | `gluck-ecolo-national` | R. Glucksmann | 3,5 Md€ | 2,9 | 1,5 / 3 / 4 | cohérent | moyenne | inchangé | [CAE, Focus 147, annexe D3/D4](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf) |
 | `gluck-emprunt-ue` | R. Glucksmann | 15 | 0 | 0 / 5 / 10 | inverifiable | basse | inchangé | aucune source ouverte |
@@ -169,7 +183,7 @@ En scénario médian, B. Retailleau (43,0 sur 100) et M. Le Pen (42,0) occupent 
 | `phil-chomage` | É. Philippe | 10 Md€ | 8,5 | 4 / 7 / 10 | cohérent | basse | signalé, contesté | [CAE, note n°90](https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf) ; [Unédic, prévisions financières](https://www.unedic.org/publications/previsions-financieres-de-lunedic-octobre-2026) ; [DREES, dépenses de santé édition 2025](https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2025%20-%20Les%20indemnit%C3%A9s%20journali%C3%A8res.pdf) |
 | `phil-fonc` | É. Philippe | 15 Md€ ; 250 000 postes | 9,8 | 6 / 9 / 13 | cohérent (après décote) | moyenne | signalé, contesté | [Cour des comptes, note structurelle masse salariale](https://www.ccomptes.fr/sites/default/files/2026-09/20260921-note-structurelle-Masse-salariale_2.pdf) ; [Sénat, commission d’enquête n°807](https://www.senat.fr/rap/r24-807-1/r24-807-122.html) ; [Fipeco](https://www.fipeco.fr/pdf/CotisEPSP.pdf) |
 | `phil-heures-sup` | É. Philippe | 5 | 5 | 4 / 6 / 9 | inverifiable | basse | inchangé | [CPO via Daf-Mag](https://www.daf-mag.fr/Thematique/reglementation-1243/fiscalite-2115/Breves/heures-supplementaires-fin-exonerations-fiscales-485593.htm) |
-| `phil-impots-prod` | É. Philippe | 50 | 50 | n.d. | coherent | basse | inchangé | [Philippe, programme](https://www.edouardphilippe.fr/programme/entreprises) |
+| `phil-impots-prod` | É. Philippe | 50 | 50 | n.d. | invérifiable | basse | inchangé | [Philippe, programme](https://www.edouardphilippe.fr/programme/entreprises) |
 | `phil-regalien` | É. Philippe | 3 | 3 | n.d. | inverifiable | basse | inchangé | aucune source ouverte |
 | `phil-retraites` | É. Philippe | 30 Md€ « à terme » (65 ans, 45 annuités) | 25,5 | 14 / 25 / 35 | écart non établi (effectif dans la fourchette) | basse | inchangé | [Cour des comptes, situation des retraites](https://www.vie-publique.fr/files/rapport/pdf/297428.pdf) |
 
@@ -527,7 +541,7 @@ Les bornes viennent en majorité du jugement, surtout pour les économies, l’i
 - Fourchette (bas / central / haut) : 11 / 18 / 20. Calcul : 680 000 conscrits x 9/12 = 510 000 équivalents-années ; soldes 10,8 + encadrement, formation, vie courante 6,5-8 = 17-19. Bas : coûts bruts annoncés par la campagne 2022 (11,4 ; 7,4 net), repris par la page IM. SNU = plancher seulement.
 - Remarques : Le livre chargé localement provient du corpus existant (aucune requête vers melenchon2027.fr).
 
-### `lfi-an1-capital` — J.-L. Mélenchon
+### `lfi-an1-capital` et `lfi-an1-pfu` — J.-L. Mélenchon
 
 **Ce qui vient des sources**
 
@@ -542,8 +556,9 @@ Les bornes viennent en majorité du jugement, surtout pour les économies, l’i
 
 **Ce qui relève du calcul ou du jugement de l’auditeur**
 
-- Fourchette (bas / central / haut) : 3 / 10,5 / 18. Fin du PFU : annoncé 9 contre 3,2 majorant (CAE), -0,7 si l'assiette revient à 2017 : écart vérifié. ISF climatique : bas 4, haut 15 (Institut Montaigne, statique), central 9 (CAE ISF rétabli : 5,6). Total central 10,5.
-- Remarques : ISF renforcé : pas de plafonnement précisé dans les textes LFI lus, or le CC l'exige à barème élevé. La fourchette ISF est un jugement (confiance basse) ; l'écart PFU est prouvé.
+- ISF climatique, fourchette 4 / 7,5 / 15 (confiance basse) : barème 2027 non publié ; 10 annoncés restent plausibles.
+- Fin du PFU, fourchette -3 / 3 / 6,5 (confiance moyenne) : environ 9,5 si personne ne réagit (l’annonce de 9 est alors exacte), 3,4 si l’assiette baisse de 20 %, -2,6 de 40 % (comme en 2013). Les 3,2 du CAE ne sont pas un plafond : ils actualisent un coût de 2018 sur une assiette plus petite.
+- Remarques : ISF renforcé : pas de plafonnement précisé dans les textes LFI lus, or le CC l'exige à barème élevé.
 
 ### `lfi-an1-cvae-is` — J.-L. Mélenchon
 
@@ -646,7 +661,8 @@ Les bornes viennent en majorité du jugement, surtout pour les économies, l’i
 **Ce qui relève du calcul ou du jugement de l’auditeur**
 
 - Fourchette (bas / central / haut) : 0 / 5 / 10. 19 Md€ supposent ≈50 % de prélèvement supplémentaire sur la totalité des dividendes des ménages (déjà imposés à 31,4 %), sans réaction, et après suppression du PFU comptée ailleurs.
-- Remarques : Montant du comparateur, à réviser. Taux marginaux cumulés (IR 14 tranches + ce prélèvement) potentiellement >100 %.
+- Retenu : 5 (central), la fin du prélèvement forfaitaire frappant la même assiette.
+- Remarques : Montant du comparateur. Taux marginaux cumulés (IR 14 tranches + ce prélèvement) potentiellement >100 %.
 
 ### `lfi-ap-exo-hautes` — J.-L. Mélenchon
 
@@ -661,17 +677,19 @@ Les bornes viennent en majorité du jugement, surtout pour les économies, l’i
 - Fourchette (bas / central / haut) : 4,5 / 6 / 7. Le propre chiffrage LFI d'octobre 2026 est de 6 Md€ ; la Cour situe l'ancien barème, plus généreux, à ≈8 Md€ au-dessus de 2 SMIC ; calcul RGDU : ≈5 Md€.
 - Remarques : 20 Md€ = montant du comparateur. Avant effets sur l'emploi et l'IS.
 
-### `lfi-ap-ir-csg` — J.-L. Mélenchon
+### `lfi-ap-ir-gains` et `lfi-ap-ir-csg` — J.-L. Mélenchon
 
 **Ce qui vient des sources**
 
-- Assiette ou repère : 1 pt de CSG = 14,6 Md€ ; 1 pt d'IR sur toutes tranches = 6,8 ([CAE](http://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf)) — « Hausse d’un point du taux de CSG 14,6 »
-- [Institut Montaigne (2022, IR seul, TMI 65 %)](https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/rendre-limpot-sur-le-revenu-plus-progressif-avec-un-bareme-a-14-tranches/), 2022 : « le rendement de l’impôt sur le revenu serait majoré d’environ 4,7 Md€ par an »
-- [Institut Montaigne (2022, CSG progressive sur 5 tranches supposées)](https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/rendre-la-csg-progressive-sur-14-tranches/), 2022 : « Une CSG progressive sur cinq tranches aurait ainsi un rendement diminué de 39 Md€ par an. »
+- [Amendement I-1648](https://www.assemblee-nationale.fr/dyn/17/amendements/1906A/AN/1648), 10/2025 : rendement annoncé de 5,2 Md€ (simulateur LexImpact de l’Assemblée).
+- [Amendement n° 141](https://www.assemblee-nationale.fr/dyn/17/amendements/3609/AN/141), 10/12/2026 : mêmes taux, « plusieurs milliards d'euros de recettes supplémentaires », aucune CSG dans le dispositif.
+- [Institut Montaigne (2022, IR seul, taux marginal de 65 %)](https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/rendre-limpot-sur-le-revenu-plus-progressif-avec-un-bareme-a-14-tranches/), 2022 : « le rendement de l’impôt sur le revenu serait majoré d’environ 4,7 Md€ par an »
 
 **Ce qui relève du calcul ou du jugement de l’auditeur**
 
-- Fourchette (bas / central / haut) : -5 / 8 / 20. Barème non publié ; aucune évaluation ne soutient 22 Md€ nets. Probable surestimation.
+- Solde IR, fourchette (bas / central / haut) : -4 / 3 / 6. Recalcul sur les données DGFiP : 3,8 sans réaction.
+- Répartition : -6,6 de baisses et +11,8 de hausses, calées sur les 5,2 annoncés.
+- CSG progressive : non chiffrée, aucun barème 2027.
 
 ### `lfi-ap-mutuelles` — J.-L. Mélenchon
 

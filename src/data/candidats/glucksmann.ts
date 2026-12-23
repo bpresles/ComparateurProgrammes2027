@@ -96,7 +96,8 @@ export const PROGRAMME_GLUCKSMANN: ProgrammeCandidat = {
       statut: 'officiel-programme',
       refs: ['GLUCK_SIMULATEUR', 'GLUCK_FINFO_HERITAGES'],
       note: 'Gain annoncé de 85 à 150 € nets par mois dès le 01/09/2027 ; 15 Md€ est le montant annoncé en août 2026, aucun coût actualisé du barème n’est publié.',
-      ciblageDistribution: { composante: 'salaires', centileMax: 0.6 },
+      ciblageDistribution: { composante: 'salaires', centileMax: 0.87 },
+      contestation: CONTESTATIONS['gluck-csg'],
     },
     {
       id: 'gluck-superprofits',

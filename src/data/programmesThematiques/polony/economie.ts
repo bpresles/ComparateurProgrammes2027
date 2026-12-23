@@ -82,13 +82,13 @@ export const MESURES_POLONY_ECONOMIE: readonly MesureThematique[] = [
     axeId: 'eco-5',
     titre: '+250 € net par mois jusqu’à 4 500 € brut',
     resume:
-      'Le gain net serait financé par une bascule progressive de cotisations vers une CSG à assiette élargie. L’estimation INSEE externe porte seulement sur le transfert net du privé : environ 45,3 Md€/an, sans intégrer la fonction publique ni le financement CSG non chiffré.',
+      'Le gain net serait financé par une bascule progressive de cotisations vers une CSG à assiette élargie. L’estimation du comparateur, secteur public inclus, est d’environ 52 Md€/an, sans le financement CSG non chiffré.',
     badgeChiffre: '+250 € net/mois',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024', 'DGAFP_REMU_2026'],
     impactsFond: [
       {
         dimensionId: 'eco-d3',

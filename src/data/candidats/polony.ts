@@ -8,7 +8,7 @@ import { CONTESTATIONS } from '../contestations'
  * La simulation n’est donc pas le bouclage officiel du programme. Elle code :
  * - les montants affichés de 30 Md€ (niches) et 5 Md€ (patrimoines/héritages), convertis en flux annuels par hypothèse ;
  * - le fonds souverain de 27 Md€/an pendant 15 ans hors APU, sans transformer sa capacité de 400 Md€ en dépense publique ;
- * - des estimations externes reproductibles : +250 € net dans le seul privé (45,3 Md€/an, plancher), enseignants (12,2 Md€/an
+ * - des estimations externes reproductibles : +250 € net, secteur public inclus (52 Md€/an), enseignants (12,2 Md€/an
  *   en coût employeur), crèches (3,36 Md€/an de fonctionnement + 8 Md€ d’investissement étalé), internes (≈0,234 Md€/an)
  *   et rail (2 Md€ au total, étalement hypothétique).
  *
@@ -34,7 +34,7 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
   couleurClair: '#0f766e',
   couleurSombre: '#2dd4bf',
   resumePoints: [
-    '+250 € net/mois jusqu’à 4 500 € brut et bascule progressive de cotisations vers une CSG élargie ; estimation externe du seul volet net du privé : 45,3 Md€/an, financement non chiffré exclu.',
+    '+250 € net/mois jusqu’à 4 500 € brut et bascule progressive de cotisations vers une CSG élargie ; estimation du comparateur, secteur public inclus : 52 Md€/an, financement non chiffré exclu.',
     'Fonds souverain d’au moins 400 Md€, 27 Md€/an pendant 15 ans, sept filières et priorité à la production française puis européenne dans la commande publique.',
     'École : +20 à 30 % de rémunération des professeurs sur le quinquennat, 100 h de formation/an et certifications remplaçant brevet et bac ; 200 000 places de garde d’ici 2032 et 20 000 médecins par un service territorial de 3 ans.',
     'RIC à seuils précis, peines de prison immédiates dès la première condamnation pour violences ou narcotrafic, Grand Plan immigration et retraite par points sans âge pivot avec capitalisation progressive sur 15–20 ans dans la vidéo.',
@@ -80,14 +80,18 @@ export const PROGRAMME_POLONY: ProgrammeCandidat = {
     },
     {
       id: 'polony-salaires-250',
-      libelle: '+250 € net/mois jusqu’à 4 500 € brut — estimation du seul transfert net dans le secteur privé',
+      libelle: '+250 € net/mois jusqu’à 4 500 € brut — estimation du comparateur, secteur public inclus',
       categorie: 'impots_menages_travail',
-      montantAnneePleine: -45.3,
+      montantAnneePleine: -52.0,
       profil: PROGRESSIF,
       statut: 'evaluation-externe',
-      refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024', 'DOLLS_FUEST_PEICHL_2012'],
+      refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'INSEE_SALAIRES_PRIVE_2024', 'DGAFP_REMU_2026', 'DOLLS_FUEST_PEICHL_2012'],
       ciblageDistribution: { composante: 'salaires', centileMax: 0.82 },
-      note: 'Plancher privé : 250 € × 12 × 15,094 M EQTP = 45,3 Md€/an (fourchette 44,8–45,8). Le seuil de 4 500 € brut est converti en 3 346–3 494 € net avec les ratios INSEE publiés ; le centileMax 0,82 est une approximation ménage, pas un centile salarial exact. Hors fonction publique, agriculture, particuliers employeurs, temps partiels, coût brut/employeur, effets de seuil et comportements. Profil progressif hypothétique. Aucune recette CSG ni part patronale inventée en contrepartie.',
+      note: 'Estimation du comparateur, confiance basse. Privé : 250 € × 12 × 15,094 M EQTP = 45,3 Md€ (Insee). Public : 85 % des agents sous 4 500 € bruts (déciles DGAFP) × 5 M EQTP (hypothèse) × 3 000 € = 12,7 Md€. Total brut 58 Md€, moins environ 10 % de retour d’impôt sur le revenu (hypothèse) : 52 Md€. Le centileMax 0,82 est une approximation ménage. Hors coût employeur, effets de seuil et comportements. Profil progressif hypothétique.',
+      signalement: {
+        texte: 'La recette de CSG élargie qui doit financer la mesure n’est pas chiffrée : elle n’est pas comptée. Le programme chiffré est annoncé pour janvier 2027.',
+        refs: ['POLONY_MESURES'],
+      },
     },
     {
       id: 'polony-enseignants',

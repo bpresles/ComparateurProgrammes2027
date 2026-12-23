@@ -65,6 +65,7 @@ export type SourceId =
   | 'LFI_REVOLUTION_FISCALE'
   | 'LFI_SIMU_NFP_2024'
   | 'LFI_AMDT_IR14_141_2026'
+  | 'LFI_AMDT_IR14_1648_2025'
   | 'GLUCK_PROG'
   | 'GLUCK_ACTE1'
   | 'GLUCK_PLAN_ECO'
@@ -481,6 +482,8 @@ export type SourceId =
   | 'LFI_AMDT_1240_2026'
   | 'CDC_RALFSS_2025'
   | 'CCSS_OCT_2026'
+  | 'DGAFP_REMU_2026'
+  | 'BOSS_HEURES_SUP'
   | 'FIPECO_PATRIMOINE_2026'
   | 'CDC_SUCCESSIONS_2024'
 // <integre:sources>

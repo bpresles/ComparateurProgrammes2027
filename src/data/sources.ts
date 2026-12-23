@@ -22,6 +22,14 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     url: 'https://web.archive.org/web/20240708231125/https://impots.lafranceinsoumise.fr/',
     precision: 'Barèmes lus dans le programme de calcul de la page. La copie du 06/11/2026 utilisait le même programme ; depuis, la page annonce une mise à jour.',
   },
+  LFI_AMDT_IR14_1648_2025: {
+    id: 'LFI_AMDT_IR14_1648_2025',
+    categorie: 'programme',
+    auteur: 'Groupe La France insoumise - Nouveau Front Populaire',
+    titre: 'Amendement n° I-1648 au projet de loi de finances pour 2026 (impôt sur le revenu à 14 tranches, rendement annoncé de 5,2 Md€)',
+    date: '10/2025',
+    url: 'https://www.assemblee-nationale.fr/dyn/17/amendements/1906A/AN/1648',
+  },
   LFI_AMDT_IR14_141_2026: {
     id: 'LFI_AMDT_IR14_141_2026',
     categorie: 'programme',
@@ -3413,6 +3421,22 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     titre: 'Rapport d’octobre 2026 (rendement d’un point de CSG)',
     date: '10/2026',
     url: 'https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf',
+  },
+  DGAFP_REMU_2026: {
+    id: 'DGAFP_REMU_2026',
+    categorie: 'institution',
+    auteur: 'Direction générale de l’administration et de la fonction publique',
+    titre: 'Rapport annuel sur l’état de la fonction publique 2026 — niveaux de rémunération',
+    date: '2026',
+    url: 'https://www.fonction-publique.gouv.fr/files/files/publications/vue-rapport-annuel/2026/ra_2026_remu_niveaux.pdf',
+  },
+  BOSS_HEURES_SUP: {
+    id: 'BOSS_HEURES_SUP',
+    categorie: 'institution',
+    auteur: 'Bulletin officiel de la Sécurité sociale',
+    titre: 'Exonérations sur les heures supplémentaires et complémentaires',
+    date: 'Version consultée le 23/12/2026',
+    url: 'https://boss.gouv.fr/portail/accueil/exonerations/exonerations-heures-supplementai.html',
   },
   FIPECO_PATRIMOINE_2026: {
     id: 'FIPECO_PATRIMOINE_2026',

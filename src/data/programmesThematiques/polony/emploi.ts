@@ -6,13 +6,13 @@ export const MESURES_POLONY_EMPLOI: readonly MesureThematique[] = [
   {
     axeId: 'emp-1',
     titre: '+250 € net par mois pour les bas et moyens salaires',
-    resume: 'Le gain concerne les salaires jusqu’à 4 500 € brut, financé selon le discours par les niches fiscales, les aides non conditionnées aux entreprises et une refonte du financement social. L’estimation externe de 45,3 Md€/an ne couvre que le net du privé.',
+    resume: 'Le gain concerne les salaires jusqu’à 4 500 € brut, financé selon le discours par les niches fiscales, les aides non conditionnées aux entreprises et une refonte du financement social. L’estimation du comparateur, secteur public inclus, est de 52 Md€/an.',
     badgeChiffre: '+250 € net/mois',
     niveauPrecision: 'chiffre-calendrier',
     niveauChiffrage: 'chiffre-partiel',
     vecteurJuridique: 'loi-ordinaire-decret',
     capaciteExecution: 'directe',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'INSEE_SALAIRES_PRIVE_2024'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'INSEE_SALAIRES_PRIVE_2024', 'DGAFP_REMU_2026'],
     impactsFond: [
       {
         dimensionId: 'emp-d3',

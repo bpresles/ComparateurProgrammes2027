@@ -5,8 +5,9 @@ import { CONTESTATIONS } from '../contestations'
  * Programme David Lisnard (Nouvelle Énergie). Montants en Md€ constants 2026.
  * Sources officielles vérifiées au 22/12/2026. L’enveloppe de 200 Md€ d’économies est annoncée par le candidat ;
  * sa ventilation par poste relève d’une hypothèse de modélisation. Seuls les montants rattachés à une mesure décrite
- * sont simulés (185 Md€ d’économies) : le solde de 15 Md€ sans mesure et la part des 120 Md€ « rendus en salaire net »
- * au-delà des cotisations et de la CSG (environ 70 Md€) ne le sont pas. Le simulateur « Lisnard 2027 » est une
+ * sont simulés (185 Md€ d’économies) : le solde de 15 Md€ sans mesure ne l’est pas. Les 120 Md€ « rendus en salaire
+ * net » sont comptés en entier (CSG 33 Md€ nets, 36,5 bruts ; cotisations 83 Md€), dont environ 50 Md€ sans mesure
+ * détaillée. Le simulateur « Lisnard 2027 » est une
  * initiative de soutiens et non un document officiel.
  */
 export const PROGRAMME_LISNARD: ProgrammeCandidat = {
@@ -118,13 +119,13 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
     },
     {
       id: 'lisn-impots-prod',
-      libelle: 'Suppression des impôts de production résiduels (C3S et CVAE : −11,5 Md€) et allègements entreprises',
+      libelle: 'Suppression des impôts de production résiduels (C3S et CVAE : environ 9 Md€ identifiés) et allègements entreprises',
       categorie: 'impots_production_is',
       montantAnneePleine: -40.0,
       profil: [0.35, 0.70, 0.90, 1, 1, 1, 1, 1, 1],
       statut: 'officiel-programme',
       refs: ['LISN_AMBITION', 'LISN_LYON', 'LISN_Q_ECONOMIES', 'REXECODE'],
-      note: '40 Md€ annoncés (20 % des 200 Md€ d’économies) ; le meeting du 13/12/2026 confirme une division par deux des impôts de production, dont C3S et CVAE (11,5 Md€).',
+      note: '40 Md€ annoncés (20 % des 200 Md€ d’économies) ; le meeting du 13/12/2026 confirme une division par deux des impôts de production, dont C3S et CVAE (11,5 Md€ annoncés, environ 9 Md€ aux recettes actuelles, calcul du comparateur).',
     },
     {
       id: 'lisn-successions',
@@ -141,11 +142,11 @@ export const PROGRAMME_LISNARD: ProgrammeCandidat = {
       id: 'lisn-cotis',
       libelle: 'Baisse des cotisations sociales et charges patronales négatives (RSA longue durée)',
       categorie: 'cotisations_cout_travail',
-      montantAnneePleine: -35.0,
+      montantAnneePleine: -83.0,
       profil: [0.20, 0.50, 0.75, 0.90, 1, 1, 1, 1, 1],
       statut: 'hypothese-modelisation',
       refs: ['LISN_AMBITION', 'LISN_Q_ECONOMIES', 'CARBONNIER_2022', 'COTTET_2024'],
-      note: 'Montant modélisé. Le candidat annonce 120 Md€ rendus aux actifs en salaire net : seules les mesures décrites sont simulées (cotisations 35 Md€ et CSG 15 Md€), le reste (environ 70 Md€), sans mesure, n’est pas compté.',
+      note: 'Montant modélisé. Le candidat annonce 120 Md€ rendus aux actifs en salaire net, en désignant les cotisations et la CSG : la CSG est comptée à part (33 Md€ nets, 36,5 bruts) et le solde, 120 − 36,5 = environ 83 Md€, ici. Environ 50 Md€ de ce montant ne correspondent à aucune mesure détaillée.',
     },
     {
       id: 'lisn-ir-menages',

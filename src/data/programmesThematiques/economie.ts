@@ -576,8 +576,8 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
         axeId: 'eco-2',
         titre: 'Impôts de production divisés par deux et baisse de l’IS',
         resume:
-          'Suppression de la C3S et, le cas échéant, de la CVAE (11,5 Md€) pour ramener les impôts de production de 2 % à 1 % du PIB, avec une baisse de l’IS vers les standards européens.',
-        badgeChiffre: 'C3S + CVAE : −11,5 Md€',
+          'Suppression de la C3S et, le cas échéant, de la CVAE (11,5 Md€ annoncés, environ 9 Md€ aux recettes actuelles) pour ramener les impôts de production de 2 % à 1 % du PIB, avec une baisse de l’IS vers les standards européens.',
+        badgeChiffre: 'C3S + CVAE : environ −9 Md€',
         niveauPrecision: 'chiffre-calendrier',
         niveauChiffrage: 'chiffre-finance',
         vecteurJuridique: 'loi-ordinaire-decret',
@@ -948,7 +948,7 @@ export const DONNEES_ECONOMIE: DonneesCategorieProgramme = {
       },
       {
         axeId: 'eco-6',
-        mesuresModele: ['lfi-an1-capital', 'lfi-an1-holdings-succ'],
+        mesuresModele: ['lfi-an1-capital', 'lfi-an1-pfu', 'lfi-an1-holdings-succ'],
         titre: 'ISF climatique, fin flat tax, taxe > 100 M€ et héritage maximal',
         resume: 'ISF climatique (10 Md€), fin de la flat tax (9 Md€), taxe sur les patrimoines de plus de 100 M€ (15 Md€) et réforme des successions (20 Md€), complétés par une exit tax renforcée et un impôt universel contre l’évasion fiscale. Le budget 2027 ajoute une taxe sur les rachats d’actions (2,5 Md€) et une fiscalité des crypto-actifs (1 Md€).',
         badgeChiffre: '54 Md€ (budget 2027)',

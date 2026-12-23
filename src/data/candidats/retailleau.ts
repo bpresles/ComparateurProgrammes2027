@@ -129,6 +129,7 @@ export const PROGRAMME_RETAILLEAU: ProgrammeCandidat = {
       statut: 'officiel-programme',
       refs: ['RET_PROG', 'RET_THEME_2026'],
       note: 'Le candidat la présente comme autofinancée par 16 heures travaillées de plus ; le coût est saisi et l’effet des heures est calculé par le moteur, sans double compte.',
+      contestation: CONTESTATIONS['ret-zero-cotis'],
     },
     {
       id: 'ret-menages',
@@ -139,7 +140,7 @@ export const PROGRAMME_RETAILLEAU: ProgrammeCandidat = {
       profil: CALENDRIER,
       statut: 'officiel-programme',
       refs: ['RET_PROG', 'RET_L_TRAVAIL'],
-      note: 'Dont 15 Md€ de cotisations salariales, proportionnelles au salaire : le ciblage sur les 60 % les plus bas n’est plus retenu.',
+      note: 'Dont 15 Md€ de cotisations salariales. Aucun barème n’est publié : le gain annoncé (environ 500 € nets par an au salaire médian) suggère un montant à peu près constant plutôt que proportionnel au salaire. La répartition au prorata des salaires est une hypothèse du comparateur, qui peut trop avantager le haut de l’échelle. Le ciblage sur les 60 % les plus bas n’est plus retenu.',
     },
     {
       id: 'ret-fraude-fisc',
