@@ -14,9 +14,11 @@ interface CibleApi {
 
 type ModuleApi = {
   GET: (request: Request) => Response | Promise<Response>
+  HEAD?: (request: Request) => Response | Promise<Response>
 }
 
 const REGEX_ROUTE_PODIUM = /^\/(?:qui-veut-etre-mon-president|p)\/([^/]+)\/?$/
+const REGEX_ROUTE_OG_PNG = /^\/og\/podium\/([^/]+)\/card\.png$/
 
 function resoudreCibleApi(req: IncomingMessage): CibleApi | null {
   const method = req.method ?? 'GET'
@@ -46,6 +48,23 @@ function resoudreCibleApi(req: IncomingMessage): CibleApi | null {
     return {
       modulePath: '/api/podium.ts',
       filePath: 'api/podium.ts',
+      request: new Request(targetUrl.toString(), { method }),
+    }
+  }
+
+  const matchOgPng = REGEX_ROUTE_OG_PNG.exec(incoming.pathname)
+  if (matchOgPng) {
+    const targetUrl = new URL('/api/og-podium', origin)
+    let token: string
+    try {
+      token = decodeURIComponent(matchOgPng[1])
+    } catch {
+      token = matchOgPng[1]
+    }
+    targetUrl.searchParams.set('r', token)
+    return {
+      modulePath: '/api/og-podium.ts',
+      filePath: 'api/og-podium.ts',
       request: new Request(targetUrl.toString(), { method }),
     }
   }
@@ -99,7 +118,8 @@ function ogPodiumDevPlugin(): Plugin {
         void (async () => {
           try {
             const mod = (await server.ssrLoadModule(cible.modulePath)) as ModuleApi
-            const response = await mod.GET(cible.request)
+            const handler = req.method === 'HEAD' ? (mod.HEAD ?? mod.GET) : mod.GET
+            const response = await handler(cible.request)
             await envoyerReponseWeb(req, res, response)
           } catch (err) {
             next(err)
@@ -124,7 +144,8 @@ function ogPodiumDevPlugin(): Plugin {
             return
           }
           try {
-            const response = await mod.GET(cible.request)
+            const handler = req.method === 'HEAD' ? (mod.HEAD ?? mod.GET) : mod.GET
+            const response = await handler(cible.request)
             await envoyerReponseWeb(req, res, response)
           } catch (err) {
             next(err)

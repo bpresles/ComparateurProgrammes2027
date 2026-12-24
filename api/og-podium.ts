@@ -641,20 +641,43 @@ function rendreCarteGenerique(): ReactElement {
   )
 }
 
+async function genererReponsePng(request: Request): Promise<Response> {
+  const url = new URL(request.url)
+  const decode = decoderTokenPodium(url.searchParams.get('r'))
+  const arbre = decode ? rendreCartePodium(decode) : rendreCarteGenerique()
+
+  const imageResponse = new ImageResponse(arbre, {
+    width: 1200,
+    height: 630,
+  })
+  const png = await imageResponse.arrayBuffer()
+
+  return new Response(png, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/png',
+      'Content-Length': String(png.byteLength),
+      'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000',
+    },
+  })
+}
+
 /**
  * Fonction serverless Vercel générant dynamiquement l'image PNG Open Graph (1200 × 630)
  * d'un podium 2027 via `@vercel/og` (Satori + resvg).
  */
 export async function GET(request: Request): Promise<Response> {
-  const url = new URL(request.url)
-  const decode = decoderTokenPodium(url.searchParams.get('r'))
-  const arbre = decode ? rendreCartePodium(decode) : rendreCarteGenerique()
+  return genererReponsePng(request)
+}
 
-  return new ImageResponse(arbre, {
-    width: 1200,
-    height: 630,
-    headers: {
-      'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000',
-    },
+/**
+ * Support explicite de HEAD pour les crawlers sociaux (ex. Twitterbot/X) qui vérifient
+ * l'image avant de la télécharger.
+ */
+export async function HEAD(request: Request): Promise<Response> {
+  const res = await genererReponsePng(request)
+  return new Response(null, {
+    status: res.status,
+    headers: res.headers,
   })
 }

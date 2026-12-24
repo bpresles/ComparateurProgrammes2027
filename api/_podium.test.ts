@@ -8,8 +8,8 @@ import {
   decoderTokenPodium,
   encoderTokenPodium,
 } from '../src/lib/podiumPartageCodec'
-import { GET as getOgPodium } from './og-podium'
-import { GET as getPodium } from './podium'
+import { GET as getOgPodium, HEAD as headOgPodium } from './og-podium'
+import { GET as getPodium, HEAD as headPodium } from './podium'
 
 describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => {
   it('garde les métadonnées de podium strictement alignées avec CANDIDATS et CATEGORIES_PROGRAMMES', () => {
@@ -95,10 +95,14 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     expect(res.headers.get('Content-Type')).toContain('text/html')
 
     const html = await res.text()
-    expect(html).toContain('content="noindex, follow"')
+    expect(html).toContain('name="googlebot" content="noindex, follow"')
+    expect(html).not.toContain('name="robots" content="noindex')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain(
-      `property="og:image" content="https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=${token}"`,
+      `property="og:image" content="https://comparateur-programmes-2027.balivernologie.info/og/podium/${token}/card.png"`,
+    )
+    expect(html).toContain(
+      `name="twitter:image" content="https://comparateur-programmes-2027.balivernologie.info/og/podium/${token}/card.png"`,
     )
     expect(html).toContain('Jean-Luc Mélenchon')
     expect(html).toContain('68,4 / 100')
@@ -108,9 +112,20 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       `property="og:url" content="https://comparateur-programmes-2027.balivernologie.info/p/${token}"`,
     )
     expect(html).toContain(
-      `<img src="https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=${token}"`,
+      `<img src="https://comparateur-programmes-2027.balivernologie.info/og/podium/${token}/card.png"`,
     )
     expect(html).toContain('href="/qui-veut-etre-mon-president"')
+    expect(Number(res.headers.get('Content-Length'))).toBeGreaterThan(500)
+
+    const resHead = headPodium(
+      new Request(`https://comparateur-programmes-2027.balivernologie.info/api/podium?r=${token}`, {
+        method: 'HEAD',
+      }),
+    )
+    expect(resHead.status).toBe(200)
+    expect(resHead.headers.get('Content-Type')).toContain('text/html')
+    expect(Number(resHead.headers.get('Content-Length'))).toBeGreaterThan(500)
+    expect((await resHead.arrayBuffer()).byteLength).toBe(0)
 
     // Fallback propre si token invalide
     const resInvalide = getPodium(
@@ -149,13 +164,13 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     )
     const html = await res.text()
     expect(html).toContain(
-      `property="og:image" content="http://localhost:5173/api/og-podium?r=${token}"`,
+      `property="og:image" content="http://localhost:5173/og/podium/${token}/card.png"`,
     )
     expect(html).toContain(
       `property="og:url" content="http://localhost:5173/p/${token}"`,
     )
     expect(html).toContain(
-      `<img src="http://localhost:5173/api/og-podium?r=${token}"`,
+      `<img src="http://localhost:5173/og/podium/${token}/card.png"`,
     )
     expect(html).toContain('href="/qui-veut-etre-mon-president"')
     expect(html).not.toContain('window.location.replace')
@@ -178,10 +193,27 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     )
     expect(res.status).toBe(200)
     expect(res.headers.get('Content-Type')).toContain('image/png')
+    expect(res.headers.get('Cache-Control')).toBe(
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000',
+    )
     const bytes = new Uint8Array(await res.arrayBuffer())
     expect(bytes.length).toBeGreaterThan(10_000)
+    expect(Number(res.headers.get('Content-Length'))).toBe(bytes.length)
     // Signature magique PNG : 0x89 0x50 0x4E 0x47
     expect(Array.from(bytes.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
+
+    const resHeadOg = await headOgPodium(
+      new Request(`https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=${token}`, {
+        method: 'HEAD',
+      }),
+    )
+    expect(resHeadOg.status).toBe(200)
+    expect(resHeadOg.headers.get('Content-Type')).toContain('image/png')
+    expect(Number(resHeadOg.headers.get('Content-Length'))).toBe(bytes.length)
+    expect(resHeadOg.headers.get('Cache-Control')).toBe(
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000',
+    )
+    expect((await resHeadOg.arrayBuffer()).byteLength).toBe(0)
 
     // Fallback générique si token absent ou invalide
     const resFallback = await getOgPodium(

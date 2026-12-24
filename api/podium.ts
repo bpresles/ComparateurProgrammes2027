@@ -56,7 +56,7 @@ export function GET(request: Request): Response {
 
   const pageUrl = decode ? `${origine}/p/${decode.token}` : `${origine}${CHEMIN_SIMULATEUR}`
   const imageUrl = decode
-    ? `${origine}/api/og-podium?r=${decode.token}`
+    ? `${origine}/og/podium/${decode.token}/card.png`
     : `${origine}/og-image.png`
   const imageAlt = decode
     ? `Podium présidentielle 2027 : ${decode.podium.map((p) => `${p.rang}. ${p.meta.nom} (${p.scoreTexte})`).join(', ')}`
@@ -78,7 +78,7 @@ export function GET(request: Request): Response {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${echapperHtml(titre)} | ${SITE_NAME}</title>
     <meta name="description" content="${echapperHtml(description)}" />
-    <meta name="robots" content="noindex, follow" />
+    <meta name="googlebot" content="noindex, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:locale" content="fr_FR" />
@@ -107,11 +107,26 @@ export function GET(request: Request): Response {
   </body>
 </html>`
 
-  return new Response(html, {
+  const body = new TextEncoder().encode(html)
+
+  return new Response(body, {
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
+      'Content-Length': String(body.byteLength),
       'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
     },
+  })
+}
+
+/**
+ * Support explicite de HEAD pour les crawlers sociaux (ex. Twitterbot/X) qui testent
+ * la page avant d'en extraire les balises Open Graph / Twitter Card.
+ */
+export function HEAD(request: Request): Response {
+  const res = GET(request)
+  return new Response(null, {
+    status: res.status,
+    headers: res.headers,
   })
 }

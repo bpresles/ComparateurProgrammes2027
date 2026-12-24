@@ -5,7 +5,8 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/qui-veut-etre-mon-president/:token", "destination": "/api/podium?r=:token" },
-    { "source": "/p/:token", "destination": "/api/podium?r=:token" }
+    { "source": "/p/:token", "destination": "/api/podium?r=:token" },
+    { "source": "/og/podium/:token/card.png", "destination": "/api/og-podium?r=:token" }
   ],
   "redirects": [
     { "source": "/mon-candidat", "destination": "/qui-veut-etre-mon-president", "permanent": true },
