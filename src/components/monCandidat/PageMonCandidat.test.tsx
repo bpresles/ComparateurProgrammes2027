@@ -220,15 +220,22 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html1).toContain(`href="/?compare=${id1},${id2}"`)
     expect(html1).not.toContain('/programmes/')
 
-    // 4 boutons de partage social PNG avec logos SVG
+    // 4 boutons de partage social avec logos SVG (Instagram et TikTok masqués sur desktop)
     expect(html1).toContain('Télécharger le résultat')
     expect(html1).toContain('Partager le résultat :')
-    for (const reseau of ['X', 'Bluesky', 'Instagram', 'TikTok']) {
-      expect(html1).toMatch(
-        new RegExp(
-          `aria-label="Partager le résultat sur ${reseau}"[^>]*><svg[^>]*aria-hidden="true"`,
-        ),
+    for (const reseau of ['X', 'Bluesky']) {
+      const m = html1.match(
+        new RegExp(`<button[^>]*aria-label="Partager le résultat sur ${reseau}"[^>]*><svg[^>]*aria-hidden="true"`),
       )
+      expect(m).not.toBeNull()
+      expect(m![0]).not.toContain('pointer-coarse:inline-flex')
+    }
+    for (const reseau of ['Instagram', 'TikTok']) {
+      const m = html1.match(
+        new RegExp(`<button[^>]*aria-label="Partager le résultat sur ${reseau}"[^>]*><svg[^>]*aria-hidden="true"`),
+      )
+      expect(m).not.toBeNull()
+      expect(m![0]).toContain('hidden pointer-coarse:inline-flex')
     }
 
     // Index podium #2

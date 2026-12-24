@@ -14,11 +14,15 @@ interface Props {
   resultat: ResultatMonCandidat
 }
 
-const PLATEFORMES: readonly { id: PlateformePartageSocial; label: string }[] = [
-  { id: 'x', label: 'X' },
-  { id: 'bluesky', label: 'Bluesky' },
-  { id: 'instagram', label: 'Instagram' },
-  { id: 'tiktok', label: 'TikTok' },
+const PLATEFORMES: readonly {
+  id: PlateformePartageSocial
+  label: string
+  mobileUniquement: boolean
+}[] = [
+  { id: 'x', label: 'X', mobileUniquement: false },
+  { id: 'bluesky', label: 'Bluesky', mobileUniquement: false },
+  { id: 'instagram', label: 'Instagram', mobileUniquement: true },
+  { id: 'tiktok', label: 'TikTok', mobileUniquement: true },
 ]
 
 const CHEMINS_LOGOS_RESEAUX: Readonly<Record<PlateformePartageSocial, string>> = {
@@ -230,7 +234,9 @@ export function BoutonPartageAnonyme({ resultat }: Props) {
               disabled={partageEnCours !== null}
               aria-label={`Partager le résultat sur ${p.label}`}
               onClick={() => partagerSurReseau(p.id)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand/60 hover:bg-brand-soft/60 disabled:opacity-50"
+              className={`${
+                p.mobileUniquement ? 'hidden pointer-coarse:inline-flex' : 'inline-flex'
+              } items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand/60 hover:bg-brand-soft/60 disabled:opacity-50`}
             >
               <IconeReseauSocial plateforme={p.id} />
               <span>{p.label}</span>
