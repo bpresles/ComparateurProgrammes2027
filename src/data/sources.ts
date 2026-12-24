@@ -5301,6 +5301,22 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     date: '30/10/2025',
     url: 'https://deputes-rn.fr/article/rendre-systematique-linformation-de-provenance-des-aliments',
   },
+  DGFIP_BAREME_IR_2026: {
+    id: 'DGFIP_BAREME_IR_2026',
+    categorie: 'institution',
+    auteur: 'DGFiP / impots.gouv.fr',
+    titre: 'Barème de l’impôt sur le revenu 2026 (revenus 2025), plafonds de quotient familial (cases T et L) et décote — CGI art. 195 et 197',
+    date: '2026',
+    url: 'https://www.impots.gouv.fr/particulier/questions/comment-calculer-mon-impot-dapres-le-bareme-de-limpot-sur-le-revenu',
+  },
+  CAF_BAREMES_2026: {
+    id: 'CAF_BAREMES_2026',
+    categorie: 'institution',
+    auteur: 'CAF / service-public.fr',
+    titre: 'Barèmes des prestations familiales de base 2026 (allocations familiales, ASF et plancher RSA socle)',
+    date: '2026',
+    url: 'https://www.service-public.fr/particuliers/vosdroits/F13213',
+  },
 }
 
 export const CATEGORIES_SOURCES_LABELS: Record<SourceReference['categorie'], string> = {

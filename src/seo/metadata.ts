@@ -36,6 +36,7 @@ import {
   urlComparateur,
   urlMentionsLegales,
   urlMethode,
+  urlMonCandidat,
 } from './routes'
 
 const NB_CANDIDATS = CANDIDATS.length
@@ -83,6 +84,8 @@ function construireBreadcrumbs(etat: EtatComparateurUrl): FilArianeItem[] {
     }
     case 'comparateur':
       return [accueil, { name: 'Comparateur macro-économique', path: urlComparateur() }]
+    case 'mon-candidat':
+      return [accueil, { name: 'Qui veut être mon président ?', path: urlMonCandidat() }]
     case 'classement': {
       const base: FilArianeItem = { name: 'Classement', path: urlClassement() }
       if (etat.domaineClassement === 'global-domaines') {
@@ -261,6 +264,29 @@ export function construireMetadataPage(
         ],
       },
     )
+  } else if (etat.vue === 'mon-candidat') {
+    canonicalPath = urlMonCandidat()
+    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    title = `Qui veut être mon président ? — Simulation 2027 | ${SITE_NAME}`
+    description =
+      `Croisez l’impact estimé sur votre foyer, vos priorités (18 domaines) et vos choix de société face aux ${NB_CANDIDATS} programmes 2027. Calcul 100 % local.`
+    graph.push({
+      '@type': 'WebApplication',
+      name: 'Qui veut être mon président ? — Simulateur présidentielle 2027',
+      description,
+      url: canonicalUrl,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'All',
+      browserRequirements: 'Requires JavaScript',
+      inLanguage: 'fr-FR',
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'EUR',
+      },
+      publisher: { '@id': `${siteUrl}/#organization` },
+    })
   } else if (etat.vue === 'classement') {
     if (etat.domaineClassement === 'global-domaines') {
       canonicalPath = urlClassement()
@@ -556,6 +582,7 @@ export function construireLlmsTxt(
     `- [Comparateur de programmes — Économie (Accueil)](${urlAbsolue(siteUrl, urlAccueil())})`,
     `- [Comparateur macro-économique 2026–2035](${urlAbsolue(siteUrl, urlComparateur())})`,
     `- [Classement général des programmes](${urlAbsolue(siteUrl, urlClassement())})`,
+    `- [Qui veut être mon président ? — Simulation personnalisée 2027](${urlAbsolue(siteUrl, urlMonCandidat())})`,
     `- [Méthode, validation historique et sources](${urlAbsolue(siteUrl, urlMethode())})`,
     `- [Mentions légales](${urlAbsolue(siteUrl, urlMentionsLegales())})`,
     '',

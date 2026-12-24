@@ -1,7 +1,7 @@
-import { BookOpen, Columns3, Info, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
+import { BookOpen, Columns3, Compass, Info, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
 import { SCENARIOS_EXECUTION, SCENARIOS_META } from '../../data/parametresModele'
 import type { ScenarioExecution } from '../../model/types'
-import { urlAccueil, urlClassement, urlComparateur, urlMethode } from '../../seo/routes'
+import { urlAccueil, urlClassement, urlComparateur, urlMethode, urlMonCandidat } from '../../seo/routes'
 import type { VueApplication } from '../../state/useComparateurState'
 import type { Theme } from '../../state/useTheme'
 import { LienInterne } from '../ui/LienInterne'
@@ -105,6 +105,12 @@ export function EnTete({
                 href: urlClassement(),
                 label: 'Classement',
                 icone: Trophy,
+              },
+              {
+                id: 'mon-candidat',
+                href: urlMonCandidat(),
+                label: 'Qui veut être mon président ?',
+                icone: Compass,
               },
             ] as const
           ).map((item) => {

@@ -338,7 +338,7 @@ export function calculerTrajectoireBase(options: OptionsMoteur = {}): PointAnnue
   return points
 }
 
-interface AgregatsAnnee {
+export interface AgregatsAnnee {
   depensesMdConst: number
   recettesMdConst: number
   invPublicMdConst: number
@@ -356,7 +356,7 @@ interface AgregatsAnnee {
   chocPrixEnergieDirectPts: number
 }
 
-function agregerMesuresAnnee(
+export function agregerMesuresAnnee(
   mesures: readonly MesureProgramme[],
   leviers: LeviersStructurels,
   indexAnneeReforme: number,
@@ -481,6 +481,70 @@ export interface EntreeSimulationProgramme {
   nom: string
   mesures: readonly MesureProgramme[]
   leviers: LeviersStructurels
+}
+
+export interface ContexteDistributionAnnee {
+  indexAnneeReforme: number
+  fluxDistribution: FluxDistribution[]
+  smicCiblePct: number
+  indiceChocEnergieCumul: number
+}
+
+/**
+ * Calcule le contexte distributionnel exact pour une année cible (sans alourdir `PointAnnuel`),
+ * en réutilisant la même logique que `simulerProgramme`.
+ */
+export function calculerContexteDistributionAnnee(
+  programme: EntreeSimulationProgramme | ProgrammeCandidat,
+  scenario: ScenarioExecution,
+  annee: number,
+): ContexteDistributionAnnee {
+  const is100 = scenario === '100'
+  const indexCible = ANNEES.indexOf(annee as (typeof ANNEES)[number])
+  if (indexCible <= 0) {
+    return {
+      indexAnneeReforme: -1,
+      fluxDistribution: [],
+      smicCiblePct: 0,
+      indiceChocEnergieCumul: 1,
+    }
+  }
+
+  let indiceChocEnergieCumul = 1
+  let chocPrixEnergiePrec = 0
+  let fluxDistribution: FluxDistribution[] = []
+  let smicCiblePct = 0
+
+  for (let i = 1; i <= indexCible; i++) {
+    const k = i - 1
+    const agg = agregerMesuresAnnee(programme.mesures, programme.leviers, k, scenario)
+    const piReg = programme.leviers.regulationPrixEnergie
+      ? (programme.leviers.regulationPrixEnergie.profilImpactInflationPts[k] ?? 0) *
+        tauxExecutionRegulationPrix(programme.leviers.regulationPrixEnergie, scenario)
+      : 0
+    indiceChocEnergieCumul = Math.max(
+      0.01,
+      indiceChocEnergieCumul *
+        (1 + (piReg + agg.chocPrixEnergieDirectPts - chocPrixEnergiePrec) / 100),
+    )
+    chocPrixEnergiePrec = agg.chocPrixEnergieDirectPts
+
+    if (i === indexCible) {
+      fluxDistribution = agg.fluxDistribution
+      smicCiblePct = programme.leviers.smicChocReelPct
+        ? programme.leviers.smicChocReelPct.pctCible *
+          (programme.leviers.smicChocReelPct.profil[k] ?? 1) *
+          (is100 ? 1.0 : TAUX_EXECUTION_LEVIERS_MEDIAN.smic)
+        : 0
+    }
+  }
+
+  return {
+    indexAnneeReforme: indexCible - 1,
+    fluxDistribution,
+    smicCiblePct,
+    indiceChocEnergieCumul,
+  }
 }
 
 /**

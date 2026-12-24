@@ -103,6 +103,10 @@ export function urlClassement(): string {
   return '/classement'
 }
 
+export function urlMonCandidat(): string {
+  return '/mon-candidat'
+}
+
 export function urlClassementDomaine(domaine: DomaineClassement): string {
   return domaine === 'global-domaines' ? '/classement' : `/classement/${SLUG_PAR_CATEGORIE[domaine]}`
 }
@@ -180,6 +184,7 @@ export function listerRoutesStatiques(): readonly RouteStatique[] {
 
   routes.push({ path: urlComparateur(), priority: '0.9', changefreq: 'weekly' })
   routes.push({ path: urlClassement(), priority: '0.9', changefreq: 'weekly' })
+  routes.push({ path: urlMonCandidat(), priority: '0.9', changefreq: 'weekly' })
 
   for (const cat of CATEGORIES_PROGRAMMES) {
     routes.push({

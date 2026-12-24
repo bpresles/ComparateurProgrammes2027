@@ -30,6 +30,7 @@ import {
   urlComparateur,
   urlMentionsLegales,
   urlMethode,
+  urlMonCandidat,
 } from '../seo/routes'
 
 export type AnneeSynthese = (typeof ANNEES_SYNTHESE)[number]
@@ -37,6 +38,7 @@ export type VueApplication =
   | 'comparateur'
   | 'classement'
   | 'programmes'
+  | 'mon-candidat'
   | 'mentions-legales'
   | 'appreciation'
   | 'methode'
@@ -265,6 +267,10 @@ export function lireRouteComparateur(pathname: string, search = ''): EtatCompara
     return { ...base, vue: 'comparateur' }
   }
 
+  if (path === '/mon-candidat') {
+    return { ...base, vue: 'mon-candidat' }
+  }
+
   if (path === '/classement') {
     return { ...base, vue: 'classement', domaineClassement: 'global-domaines' }
   }
@@ -336,6 +342,13 @@ export function construireUrlComparateur(etat: EtatComparateurUrl): string {
   }
   if (etat.vue === 'introuvable') {
     return '/404'
+  }
+
+  if (etat.vue === 'mon-candidat') {
+    const path = urlMonCandidat()
+    if (etat.scenario !== 'median') q.set('scenario', etat.scenario)
+    const qs = q.toString()
+    return qs ? `${path}?${qs}` : path
   }
 
   if (etat.vue === 'appreciation') {

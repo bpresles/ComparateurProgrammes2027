@@ -8,6 +8,7 @@ import {
   urlComparateur,
   urlMentionsLegales,
   urlMethode,
+  urlMonCandidat,
 } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
 
@@ -86,6 +87,15 @@ export function PiedDePage({
           <div>
             <p className="font-bold uppercase tracking-wide text-ink">Outils &amp; classements</p>
             <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+              <li>
+                <LienInterne
+                  href={urlMonCandidat()}
+                  onNaviguer={onNaviguer}
+                  className="text-ink-soft hover:text-brand hover:underline"
+                >
+                  Qui veut être mon président ?
+                </LienInterne>
+              </li>
               <li>
                 <LienInterne
                   href={urlComparateur()}

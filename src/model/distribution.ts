@@ -304,7 +304,7 @@ const DISTRIBUTION_2026 = distributionAEchelle(DISTRIBUTION_2024, FACTEUR_PRIX_2
 const MEDIAN_REEL_2026 = medianeDistributionClasses(DISTRIBUTION_2026.moyennes)
 
 /** Interpolation continue entre les centres de déciles, sans saut artificiel à D1/D2, etc. */
-function interpolerDeciles(valeurs: readonly number[], q: number): number {
+export function interpolerDeciles(valeurs: readonly number[], q: number): number {
   const x = clamp(q, 0, 1) * 10 - 0.5
   if (x <= 0) return valeurs[0]
   if (x >= valeurs.length - 1) return valeurs[valeurs.length - 1]
@@ -313,7 +313,7 @@ function interpolerDeciles(valeurs: readonly number[], q: number): number {
   return valeurs[i] + (valeurs[i + 1] - valeurs[i]) * f
 }
 
-function partComposante(composante: ComposanteDistribution, q: number): number {
+export function partComposante(composante: ComposanteDistribution, q: number): number {
   const c = COMPOSITION_NIVEAU_VIE_2021
   const part = (valeurs: readonly number[]) => interpolerDeciles(valeurs, q) / 100
   switch (composante) {
@@ -377,7 +377,7 @@ function poidsFlux(
  * restent des parts égales de personnes ; à défaut de ratio UC/personne publié par centile,
  * l'incidence suppose ce ratio constant entre classes (limite explicite du module simplifié).
  */
-function repartitionMontant(
+export function repartitionMontant(
   flux: FluxDistribution,
   annee: number,
   croissanceUc: number,
@@ -571,11 +571,23 @@ export interface ContexteDistributionPoint {
   options?: OptionsMoteur
 }
 
+export interface DecompositionDistributionPoint {
+  indiceRevenuBase: number
+  ratioPotentiel: number
+  ratioPrix: number
+  facteurCommun: number
+  facteursEnergie: readonly number[]
+  chocChomageParUc: readonly number[]
+  facteursSmic: readonly number[]
+  fluxAjouts: readonly (readonly number[])[]
+  moyennesFinales: readonly number[]
+}
+
 /**
- * Applique les écarts candidat/baseline à la distribution 2026 et retourne les classes reclassées.
- * Les mesures sont des niveaux annuels contrefactuels : elles ne sont jamais cumulées une seconde fois.
+ * Décompose les effets des canaux distributionnels par classe AVANT le reclassement final (.sort()).
+ * Utilisé à la fois par `classesDistributionAuPoint` et par le simulateur individuel de foyer.
  */
-export function classesDistributionAuPoint({
+export function decomposerDistributionAuPoint({
   point,
   base,
   base2026,
@@ -583,7 +595,7 @@ export function classesDistributionAuPoint({
   smicCiblePct = 0,
   indiceChocEnergieCumul = 1,
   options,
-}: ContexteDistributionPoint): number[] {
+}: ContexteDistributionPoint): DecompositionDistributionPoint {
   const parametres: ParametresDistribution = {
     ...PARAMETRES_DISTRIBUTION_CENTRAUX,
     ...options?.distribution,
@@ -606,12 +618,11 @@ export function classesDistributionAuPoint({
     parametres.ratioInflationEnergieBasHaut,
   )
 
-  // Une seule représentation de la distribution est modifiée ; les classes seront reclassées à la fin.
   const moyennes = DISTRIBUTION_2026.moyennes.map(
     (valeur, i) => valeur * facteurCommun * facteursEnergie[i],
   )
 
-  // Choc de chômage : perte brute de masse salariale, nette des stabilisateurs automatiques.
+  const chocChomageParUc: number[] = Array.from({ length: n }, () => 0)
   const deltaChomage = point.chomageBit - base.chomageBit
   if (Math.abs(deltaChomage) > 1e-12) {
     const masseSalariale2026 =
@@ -633,36 +644,56 @@ export function classesDistributionAuPoint({
       (1 - parametres.absorptionChocChomage)
 
     for (let i = 0; i < n; i++) {
-      const choc = totalPoidsChomage > 0
-        ? -perteMoyenneNette * n * (poidsChomage[i] / totalPoidsChomage)
-        : 0
+      const choc =
+        totalPoidsChomage > 0
+          ? -perteMoyenneNette * n * (poidsChomage[i] / totalPoidsChomage)
+          : 0
+      chocChomageParUc[i] = choc
       moyennes[i] += choc
     }
   }
 
-  // Hausse réelle du SMIC : élasticités de revenu par quantile, pas élasticité de pauvreté US.
+  const facteursSmic: number[] = Array.from({ length: n }, () => 1)
   if (Math.abs(smicCiblePct) > 1e-12) {
     const deltaLogSmic = Math.log1p(smicCiblePct / 100)
     for (let i = 0; i < n; i++) {
       const q = (i + 0.5) / n
-      moyennes[i] *= Math.exp(
+      const facteur = Math.exp(
         parametres.echelleIncidenceSmic * elasticiteSmic(q) * deltaLogSmic,
       )
+      facteursSmic[i] = facteur
+      moyennes[i] *= facteur
     }
   }
 
-  // Mesures discrétionnaires : addition signée en niveau, avec incidence observée par composante.
+  const fluxAjouts: number[][] = []
   for (const flux of fluxDistribution) {
     if (Math.abs(flux.montantRevenuMdConst) < 1e-12) continue
     const ajout = repartitionMontant(flux, point.annee, parametres.croissanceUc)
+    fluxAjouts.push(ajout)
     for (let i = 0; i < n; i++) moyennes[i] += ajout[i]
   }
 
-  // Plancher explicite à zéro, puis reclassement unique avant le calcul des trois indicateurs.
-  const moyennesReclassees = moyennes
-    .map((valeur) => Math.max(0, valeur))
-    .sort((a, b) => a - b)
-  return moyennesReclassees
+  return {
+    indiceRevenuBase,
+    ratioPotentiel,
+    ratioPrix,
+    facteurCommun,
+    facteursEnergie,
+    chocChomageParUc,
+    facteursSmic,
+    fluxAjouts,
+    moyennesFinales: moyennes.map((valeur) => Math.max(0, valeur)),
+  }
+}
+
+/**
+ * Applique les écarts candidat/baseline à la distribution 2026 et retourne les classes reclassées.
+ * Les mesures sont des niveaux annuels contrefactuels : elles ne sont jamais cumulées une seconde fois.
+ */
+export function classesDistributionAuPoint(contexte: ContexteDistributionPoint): number[] {
+  const { moyennesFinales } = decomposerDistributionAuPoint(contexte)
+  return [...moyennesFinales].sort((a, b) => a - b)
 }
 
 /** Applique les canaux puis calcule les indicateurs sur les classes reclassées. */
@@ -686,6 +717,14 @@ export function distributionErfs2024(): DistributionQuantiles {
   return {
     moyennes: [...DISTRIBUTION_2024.moyennes],
     bornes: [...DISTRIBUTION_2024.bornes],
+  }
+}
+
+/** Distribution 2026 nowcastée (euros constants 2026), pour le positionnement des foyers. */
+export function distributionErfs2026(): DistributionQuantiles {
+  return {
+    moyennes: [...DISTRIBUTION_2026.moyennes],
+    bornes: [...DISTRIBUTION_2026.bornes],
   }
 }
 

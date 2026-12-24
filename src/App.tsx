@@ -11,6 +11,7 @@ import { PageIntrouvable } from './components/layout/PageIntrouvable'
 import { PiedDePage } from './components/layout/PiedDePage'
 import { PageMentionsLegales } from './components/legal/PageMentionsLegales'
 import { PageMethode } from './components/methodologie/PageMethode'
+import { PageMonCandidat } from './components/monCandidat/PageMonCandidat'
 import { PageComparatifProgrammes } from './components/programmes/PageComparatifProgrammes'
 import { construireMetadataPage } from './seo/metadata'
 import { useDocumentMeta } from './seo/useDocumentMeta'
@@ -82,6 +83,12 @@ export default function App({ urlInitiale }: Props) {
           />
         ) : etat.vue === 'methode' ? (
           <PageMethode onNaviguer={naviguerAvecScroll} />
+        ) : etat.vue === 'mon-candidat' ? (
+          <PageMonCandidat
+            scenario={etat.scenarioEffectif}
+            onChangerScenario={etat.setScenario}
+            onNaviguer={naviguerAvecScroll}
+          />
         ) : etat.vue === 'mentions-legales' ? (
           <PageMentionsLegales onNaviguer={naviguerAvecScroll} />
         ) : etat.vue === 'introuvable' ? (

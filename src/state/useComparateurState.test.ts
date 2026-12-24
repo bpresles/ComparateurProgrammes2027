@@ -272,4 +272,33 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
       verrouille: true,
     })
   })
+
+  it('gère /mon-candidat sans aucune donnée personnelle ni modeEval dans l’URL', () => {
+    const defaut = lireRouteComparateur('/mon-candidat', '')
+    expect(defaut.vue).toBe('mon-candidat')
+    expect(defaut.scenario).toBe('median')
+    expect(defaut.modeEvaluation).toBe('fond')
+    expect(construireUrlComparateur(defaut)).toBe('/mon-candidat')
+
+    const avecOptions = lireRouteComparateur(
+      '/mon-candidat',
+      '?scenario=rupture&modeEval=forme&revenu=56000&enfants=2&age=41',
+    )
+    expect(avecOptions.vue).toBe('mon-candidat')
+    expect(avecOptions.scenario).toBe('rupture')
+    // Aucune donnée personnelle ni modeEval ne doit être sérialisé
+    const url = construireUrlComparateur(avecOptions)
+    expect(url).toBe('/mon-candidat?scenario=rupture')
+    expect(url).not.toContain('modeEval')
+    expect(url).not.toContain('revenu')
+    expect(url).not.toContain('enfants')
+    expect(url).not.toContain('age')
+
+    expect(
+      resoudreScenario('median', 'forme', 'mon-candidat', 'global-domaines', 'programme'),
+    ).toEqual({ scenario: 'median', verrouille: false })
+    expect(
+      resoudreScenario('rupture', 'fond', 'mon-candidat', 'global-domaines', 'programme'),
+    ).toEqual({ scenario: 'rupture', verrouille: false })
+  })
 })

@@ -3,6 +3,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'bun:test'
 import { BAREMES } from './baremes'
 import { CANDIDATS } from './candidats'
+import { SITUATIONS_CHOIX_SOCIETE } from './choixSociete'
+import { PROFILS_TYPES } from './fiscaliteReference'
 import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from './programmesThematiques'
 import { SOURCES } from './sources'
 
@@ -43,6 +45,8 @@ describe('Textes affichés sur le front', () => {
     collecterTextes(SOURCES, 'sources', textes)
     collecterTextes(CANDIDATS, 'candidats', textes)
     collecterTextes(BAREMES, 'baremes', textes)
+    collecterTextes(SITUATIONS_CHOIX_SOCIETE, 'choixSociete', textes)
+    collecterTextes(PROFILS_TYPES, 'profilsTypes', textes)
     expect(textes.length).toBeGreaterThan(1000)
     const fautifs = textes.filter(([, t]) => REFERENCE_INTERNE.test(t)).map(([c, t]) => `${c} : ${t}`)
     expect(fautifs).toEqual([])
