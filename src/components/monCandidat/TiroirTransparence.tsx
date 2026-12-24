@@ -107,8 +107,9 @@ export function TiroirTransparence({ resultat, reponsesSociete, onNaviguer }: Pr
                 [0, 100]. Les réponses « Pas d’avis » sont exclues.
               </li>
               <li>
-                • <strong>Confidentialité</strong> : calcul 100 % en mémoire dans votre navigateur —
-                aucun envoi réseau, aucun stockage local et aucune donnée personnelle dans l’URL.
+                • <strong>Confidentialité</strong> : calcul 100 % local dans votre navigateur avec
+                mémorisation dans le stockage local (effaçable via « Recommencer ») — aucun envoi
+                réseau et aucune donnée personnelle dans l’URL.
               </li>
             </ul>
           </div>

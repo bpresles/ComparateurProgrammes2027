@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, RotateCcw, ShieldCheck } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { SITUATIONS_CHOIX_SOCIETE, type ReponseLikert } from '../../data/choixSociete'
 import type { ProfilTypeReference } from '../../data/fiscaliteReference'
 import {
@@ -10,14 +10,25 @@ import {
 import { diagnostiquerFiscaliteFoyer, type ProfilFoyer } from '../../model/fiscaliteFoyer'
 import { HORIZON_DEFAUT, type HorizonImpact } from '../../model/impactFoyer'
 import {
+  ajusterEnfantsProfil,
+  ajusterRevenuProfil,
   ALPHA_DEFAUT,
+  basculerPassageRetraite,
   calculerMonCandidat,
   estPrioritesCompletes,
   GAMMA_DEFAUT,
   ORDRE_PRIORITES_DEFAUT,
+  type SnapshotAvantRetraite,
 } from '../../model/monCandidat'
 import type { CategorieProgrammeId } from '../../model/programmesTypes'
 import type { CandidatId, ScenarioExecution } from '../../model/types'
+import {
+  effacerEtatMonCandidat,
+  lireSnapshotMonCandidatClient,
+  lireSnapshotMonCandidatServeur,
+  sabonnerStockageMonCandidat,
+  sauvegarderEtatMonCandidat,
+} from '../../state/stockageMonCandidat'
 import { BarreProfilsTypes } from './BarreProfilsTypes'
 import { CarteHeroResultat } from './CarteHeroResultat'
 import { CheminDeFer, type EtapeCheminDeFer, type EtapeMonCandidat } from './CheminDeFer'
@@ -47,11 +58,35 @@ function remonterEnHaut() {
   }
 }
 
+function saisieDepuisProfil(p: ProfilFoyer): SaisieFoyer {
+  return {
+    revenuNetImposable: p.revenuNetImposable,
+    situationFamiliale: p.situationFamiliale,
+    nbEnfants: p.nbEnfants,
+    age: p.age,
+    statutPro: p.statutPro,
+    aEnfantMoins3Ans: p.aEnfantMoins3Ans,
+    nbEnfants14Plus: p.nbEnfants14Plus,
+    caseL: p.caseL,
+    aEuTroisEnfantsOuPlus: p.aEuTroisEnfantsOuPlus,
+    logement: p.logement,
+    expositionPatrimoine: p.expositionPatrimoine,
+    forteDepenseEnergie: p.forteDepenseEnergie,
+  }
+}
+
 export function PageMonCandidat({
   scenario,
   onChangerScenario,
   onNaviguer,
 }: Props) {
+  const etatSauvegarde = useSyncExternalStore(
+    sabonnerStockageMonCandidat,
+    lireSnapshotMonCandidatClient,
+    lireSnapshotMonCandidatServeur,
+  )
+  const [aRestaure, setARestaure] = useState(false)
+
   const [etape, setEtape] = useState<EtapeMonCandidat>(1)
   const [profilActifId, setProfilActifId] = useState<string | null>(null)
   const [saisieFoyer, setSaisieFoyer] = useState<SaisieFoyer>(SAISIE_FOYER_VIDE)
@@ -62,7 +97,23 @@ export function PageMonCandidat({
   const [horizon, setHorizon] = useState<HorizonImpact>(HORIZON_DEFAUT)
   const [masquerPerimetrePartiel, setMasquerPerimetrePartiel] = useState(false)
   const [candidatDetailId, setCandidatDetailId] = useState<CandidatId | null>(null)
+  const [snapshotAvantRetraite, setSnapshotAvantRetraite] = useState<SnapshotAvantRetraite | null>(
+    null,
+  )
   const [resetKey, setResetKey] = useState(0)
+
+  if (etatSauvegarde !== null && !aRestaure) {
+    setARestaure(true)
+    setEtape(etatSauvegarde.etape)
+    setProfilActifId(etatSauvegarde.profilActifId)
+    setSaisieFoyer(etatSauvegarde.saisieFoyer)
+    setPriorites([...etatSauvegarde.priorites])
+    setEtape2Confirmee(etatSauvegarde.etape2Confirmee)
+    setReponsesSociete(etatSauvegarde.reponsesSociete)
+    setHorizon(etatSauvegarde.horizon)
+    setMasquerPerimetrePartiel(etatSauvegarde.masquerPerimetrePartiel)
+    setSnapshotAvantRetraite(etatSauvegarde.snapshotAvantRetraite)
+  }
 
   const profil = useMemo(() => construireProfilFoyer(saisieFoyer), [saisieFoyer])
   const champsManquants = useMemo(() => listerChampsManquantsFoyer(saisieFoyer), [saisieFoyer])
@@ -129,6 +180,35 @@ export function PageMonCandidat({
     reponsesSociete,
   ])
 
+  useEffect(() => {
+    if (etapeEffective === 4 && resultat !== null && profil !== null) {
+      sauvegarderEtatMonCandidat({
+        version: 1,
+        etape: 4,
+        profilActifId,
+        saisieFoyer,
+        priorites,
+        etape2Confirmee,
+        reponsesSociete,
+        horizon,
+        masquerPerimetrePartiel,
+        snapshotAvantRetraite,
+      })
+    }
+  }, [
+    etapeEffective,
+    resultat,
+    profil,
+    profilActifId,
+    saisieFoyer,
+    priorites,
+    etape2Confirmee,
+    reponsesSociete,
+    horizon,
+    masquerPerimetrePartiel,
+    snapshotAvantRetraite,
+  ])
+
   const allerEtape = (cible: EtapeMonCandidat) => {
     if (cible === 2 && !etape1Valide) return
     if (cible === 3 && !etape2Completee) return
@@ -144,6 +224,7 @@ export function PageMonCandidat({
 
   const appliquerProfilType = (p: ProfilTypeReference) => {
     setProfilActifId(p.id)
+    setSnapshotAvantRetraite(null)
     setSaisieFoyer({
       revenuNetImposable: p.revenuNetImposable,
       situationFamiliale: p.situationFamiliale,
@@ -161,31 +242,39 @@ export function PageMonCandidat({
 
   const appliquerVarianteProfil = (nouveauProfil: ProfilFoyer) => {
     setProfilActifId(null)
-    setSaisieFoyer({
-      revenuNetImposable: nouveauProfil.revenuNetImposable,
-      situationFamiliale: nouveauProfil.situationFamiliale,
-      nbEnfants: nouveauProfil.nbEnfants,
-      age: nouveauProfil.age,
-      statutPro: nouveauProfil.statutPro,
-      aEnfantMoins3Ans: nouveauProfil.aEnfantMoins3Ans,
-      nbEnfants14Plus: nouveauProfil.nbEnfants14Plus,
-      caseL: nouveauProfil.caseL,
-      aEuTroisEnfantsOuPlus: nouveauProfil.aEuTroisEnfantsOuPlus,
-      logement: nouveauProfil.logement,
-      expositionPatrimoine: nouveauProfil.expositionPatrimoine,
-      forteDepenseEnergie: nouveauProfil.forteDepenseEnergie,
-    })
+    setSaisieFoyer(saisieDepuisProfil(nouveauProfil))
     setResetKey((k) => k + 1)
+  }
+
+  const gererAjustementEnfants = (delta: -1 | 1) => {
+    if (!profil) return
+    appliquerVarianteProfil(ajusterEnfantsProfil(profil, delta))
+  }
+
+  const gererAjustementRevenu = (direction: 'hausse' | 'baisse') => {
+    if (!profil) return
+    appliquerVarianteProfil(ajusterRevenuProfil(profil, direction))
+  }
+
+  const gererBasculeRetraite = () => {
+    if (!profil) return
+    const suivant = basculerPassageRetraite(profil, snapshotAvantRetraite)
+    setSnapshotAvantRetraite(suivant.snapshot)
+    appliquerVarianteProfil(suivant.profil)
   }
 
   const effacerFoyer = () => {
     setProfilActifId(null)
+    setSnapshotAvantRetraite(null)
     setSaisieFoyer(SAISIE_FOYER_VIDE)
     setResetKey((k) => k + 1)
   }
 
   const recommencerTout = () => {
+    effacerEtatMonCandidat()
+    setARestaure(true)
     setProfilActifId(null)
+    setSnapshotAvantRetraite(null)
     setSaisieFoyer(SAISIE_FOYER_VIDE)
     setPriorites([...ORDRE_PRIORITES_DEFAUT])
     setEtape2Confirmee(false)
@@ -248,8 +337,9 @@ export function PageMonCandidat({
         <div className="mt-3 flex items-center gap-2 rounded-lg border border-mention-vert/30 bg-surface-alt px-3 py-2 text-xs text-ink">
           <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-mention-vert" />
           <span>
-            <strong>Calcul 100 % local :</strong> aucune donnée envoyée, stockée ni inscrite dans
-            l’URL.
+            <strong>Calcul 100 % local :</strong> vos saisies et résultats sont mémorisés uniquement
+            dans votre navigateur (effaçables via « Recommencer ») — aucun envoi réseau ni donnée
+            dans l’URL.
           </span>
         </div>
       </section>
@@ -277,6 +367,7 @@ export function PageMonCandidat({
             resetKey={resetKey}
             onChange={(s) => {
               setProfilActifId(null)
+              setSnapshotAvantRetraite(null)
               setSaisieFoyer(s)
             }}
             onEffacer={effacerFoyer}
@@ -434,21 +525,28 @@ export function PageMonCandidat({
             </div>
           </div>
 
-          <CarteHeroResultat resultat={resultat} onNaviguer={onNaviguer} />
+          <CarteHeroResultat
+            resultat={resultat}
+            onNaviguer={onNaviguer}
+            onSelectionnerCandidat={setCandidatDetailId}
+          />
           <ClassementPersonnalise
             resultat={resultat}
             onChangerScenario={onChangerScenario}
             onSelectionnerCandidat={setCandidatDetailId}
           />
+          <MatricePriorites resultat={resultat} />
           <EncartImpactFoyer
             resultat={resultat}
             profil={profil}
             candidatSelectionneId={candidatDetailId}
+            retraiteSimuleeActive={snapshotAvantRetraite !== null}
             onSelectionnerCandidat={setCandidatDetailId}
             onChangerHorizon={setHorizon}
-            onAppliquerVariante={appliquerVarianteProfil}
+            onAjusterEnfants={gererAjustementEnfants}
+            onAjusterRevenu={gererAjustementRevenu}
+            onBasculerRetraite={gererBasculeRetraite}
           />
-          <MatricePriorites resultat={resultat} onNaviguer={onNaviguer} />
           <TiroirTransparence
             resultat={resultat}
             reponsesSociete={reponsesSociete}

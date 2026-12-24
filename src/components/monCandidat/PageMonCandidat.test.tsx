@@ -1,24 +1,30 @@
 import { describe, expect, it } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { PROFILS_TYPES } from '../../data/fiscaliteReference'
+import { PROFILS_TYPES, TRANCHES_AGE } from '../../data/fiscaliteReference'
+import { trancheAgeDepuisAge } from '../../model/fiscaliteFoyer'
 import { calculerMonCandidat, ORDRE_PRIORITES_DEFAUT } from '../../model/monCandidat'
 import { EnTete } from '../layout/EnTete'
 import { basculerSelectionPodium, CarteHeroResultat } from './CarteHeroResultat'
 import { ClassementPersonnalise } from './ClassementPersonnalise'
+import { EncartImpactFoyer } from './EncartImpactFoyer'
 import {
   construireProfilFoyer,
+  FormulaireFoyer,
+  listerChampsManquantsFoyer,
   SAISIE_FOYER_VIDE,
   type SaisieFoyer,
 } from './FormulaireFoyer'
+import { MatricePriorites } from './MatricePriorites'
 import { PageMonCandidat } from './PageMonCandidat'
 import { RadarPrioritesSvg } from './RadarPrioritesSvg'
 import { SectionChoixSociete } from './SectionChoixSociete'
 import { calculerIndexCibleInsertion, SelecteurPriorites } from './SelecteurPriorites'
+import { SimulateurVariantesVie } from './SimulateurVariantesVie'
 
 describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
   const noop = () => {}
 
-  it('rend l’étape 1 SSR vierge (> 500 car., h1, chemin de fer, 5 profils, 0 id dupliqué, 0 résultat/candidat, 0 Qualité formelle)', () => {
+  it('rend l’étape 1 SSR vierge (> 500 car., h1, chemin de fer, 5 profils, 6 tranches d’âge, 0 id dupliqué, 0 résultat/candidat, 0 Qualité formelle)', () => {
     const html = renderToStaticMarkup(
       <PageMonCandidat
         scenario="median"
@@ -31,13 +37,20 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).toContain('Qui veut être mon président ?')
     expect(html).not.toContain('Qualité formelle')
 
-    // Chemin de fer 4 étapes (Vos priorités sans « 5 »)
+    // Chemin de fer 4 étapes
     expect(html).toContain('Votre foyer')
     expect(html).toContain('Vos priorités')
     expect(html).not.toContain('Vos 5 priorités')
     expect(html).toContain('Vos souhaits &amp; choix')
     expect(html).toContain('Votre résultat')
     expect(html).toContain('aria-current="step"')
+
+    // 6 tranches d'âge à la place de l'input numérique
+    expect(html).toContain('aria-label="Tranche d’âge (déclarant principal)"')
+    for (const t of TRANCHES_AGE) {
+      expect(html).toContain(t.label)
+    }
+    expect(html).not.toContain('Entre 18 et 95 ans.')
 
     // Affiner mon profil déplié par défaut
     expect(html).toContain('aria-expanded="true"')
@@ -64,7 +77,37 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(ids.length).toBe(new Set(ids).size)
   })
 
-  it('rend SectionChoixSociete avec exactement les 5 boutons Likert dans l’ordre (Pas d’avis en dernier)', () => {
+  it('gère les 6 tranches d’âge et trancheAgeDepuisAge dans FormulaireFoyer', () => {
+    expect(trancheAgeDepuisAge(null)).toBeNull()
+    expect(trancheAgeDepuisAge(17)).toBeNull()
+    expect(trancheAgeDepuisAge(96)).toBeNull()
+    expect(trancheAgeDepuisAge(21)?.id).toBe('18-24')
+    expect(trancheAgeDepuisAge(25)?.id).toBe('25-29')
+    expect(trancheAgeDepuisAge(41)?.id).toBe('30-49')
+    expect(trancheAgeDepuisAge(57)?.id).toBe('50-64')
+    expect(trancheAgeDepuisAge(69)?.id).toBe('65-74')
+    expect(trancheAgeDepuisAge(79)?.id).toBe('75-plus')
+
+    expect(listerChampsManquantsFoyer(SAISIE_FOYER_VIDE)).toContain('tranche d’âge')
+
+    const html = renderToStaticMarkup(
+      <FormulaireFoyer
+        saisie={{
+          revenuNetImposable: 35_000,
+          situationFamiliale: 'couple',
+          nbEnfants: 1,
+          age: 57,
+        }}
+        diagnostic={null}
+        onChange={noop}
+        onEffacer={noop}
+      />,
+    )
+    expect(html).toContain('A eu 3 enfants ou plus')
+    expect(html).toMatch(/aria-checked="true"[^>]*>50–64 ans</)
+  })
+
+  it('rend SectionChoixSociete avec 54 affirmations et exactement les 5 boutons Likert dans l’ordre (Pas d’avis en dernier)', () => {
     const html = renderToStaticMarkup(
       <SectionChoixSociete
         priorites={PROFILS_TYPES[2].priorites.slice(0, 5)}
@@ -73,11 +116,14 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
         onReinitialiser={noop}
       />,
     )
+    expect(html).toContain('0 / 54')
+    expect(html).toContain('Progression des 54 affirmations explorées')
+
     const texte = html.replace(/<[^>]+>/g, ' ')
     expect(texte.toLowerCase()).not.toContain('optionnel')
 
     const interdits =
-      /\b(glucksmann|le\s*pen|lisnard|m[eé]lenchon|philippe|polony|retailleau|lfi|france insoumise|rassemblement national|horizons|les\s+r[eé]publicains|parcoursup|zfe|sru|rsa|otan|ric)\b/i
+      /\b(glucksmann|le\s*pen|lisnard|m[eé]lenchon|philippe|polony|retailleau|macron|lfi|france insoumise|rassemblement national|horizons|les\s+r[eé]publicains|parcoursup|zfe|sru|rsa|otan|ric)\b/i
     expect(interdits.test(texte)).toBe(false)
 
     const radios = [...html.matchAll(/<button[^>]*role="radio"[^>]*>([\s\S]*?)<\/button>/g)].map(
@@ -133,8 +179,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).not.toContain('type="range"')
   })
 
-  it('rend le podium visuel 3 marches et le sélecteur 2 candidats sur Économie dans CarteHeroResultat', () => {
-    // Helper basculerSelectionPodium
+  it('rend le podium interactif (indexPodiumInitial 0/1/2), le sélecteur 2 candidats et les 4 boutons de partage social dans CarteHeroResultat', () => {
     expect(basculerSelectionPodium(['glucksmann', 'philippe'], 'lepen')).toEqual([
       'glucksmann',
       'lepen',
@@ -149,28 +194,57 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
       priorites: PROFILS_TYPES[2].priorites,
       scenario: 'median',
     })
-    const html = renderToStaticMarkup(
-      <CarteHeroResultat resultat={resultat} onNaviguer={noop} />,
-    )
-    // Podium 3 marches (hauteurs 16 > 11 > 7)
-    expect(html).toContain('h-16')
-    expect(html).toContain('h-11')
-    expect(html).toContain('h-7')
 
-    // 3 boutons aria-pressed (#1 et #2 actifs par défaut)
-    const pressedTrue = html.match(/aria-pressed="true"/g) ?? []
-    const pressedFalse = html.match(/aria-pressed="false"/g) ?? []
+    const html1 = renderToStaticMarkup(
+      <CarteHeroResultat resultat={resultat} onNaviguer={noop} indexPodiumInitial={0} />,
+    )
+    expect(html1).toContain('Candidat le plus favorable à votre profil et vos priorités')
+    expect(html1).toContain('role="tablist"')
+    expect(html1).toContain('h-16')
+    expect(html1).toContain('h-11')
+    expect(html1).toContain('h-7')
+
+    const pressedTrue = html1.match(/aria-pressed="true"/g) ?? []
+    const pressedFalse = html1.match(/aria-pressed="false"/g) ?? []
     expect(pressedTrue.length).toBe(2)
     expect(pressedFalse.length).toBe(1)
 
-    // Lien Comparer pointe vers /?compare=<id1>,<id2> (Économie)
     const id1 = resultat.classement[0].candidatId
     const id2 = resultat.classement[1].candidatId
-    expect(html).toContain(`href="/?compare=${id1},${id2}"`)
-    expect(html).not.toContain('/programmes/')
+    expect(html1).toContain(`href="/?compare=${id1},${id2}"`)
+    expect(html1).not.toContain('/programmes/')
+
+    // 4 boutons de partage social PNG avec logos SVG
+    expect(html1).toContain('Télécharger le résultat')
+    expect(html1).toContain('Partager le résultat :')
+    for (const reseau of ['X', 'Bluesky', 'Instagram', 'TikTok']) {
+      expect(html1).toMatch(
+        new RegExp(
+          `aria-label="Partager le résultat sur ${reseau}"[^>]*><svg[^>]*aria-hidden="true"`,
+        ),
+      )
+    }
+
+    // Index podium #2
+    const html2 = renderToStaticMarkup(
+      <CarteHeroResultat resultat={resultat} onNaviguer={noop} indexPodiumInitial={1} />,
+    )
+    expect(html2).toContain('2ème candidat le plus favorable à votre profil et vos priorités')
+    expect(html2).toContain(`Bulletin de ${resultat.classement[1].nomFamille}`)
+    expect(html2).toContain('Avance de +')
+    expect(html2).toContain('pt vs #1')
+
+    // Index podium #3
+    const html3 = renderToStaticMarkup(
+      <CarteHeroResultat resultat={resultat} onNaviguer={noop} indexPodiumInitial={2} />,
+    )
+    expect(html3).toContain('3ème candidat le plus favorable à votre profil et vos priorités')
+    expect(html3).toContain(`Bulletin de ${resultat.classement[2].nomFamille}`)
+    expect(html3).toContain('Avance de +')
+    expect(html3).toContain('pt vs #1')
   })
 
-  it('valide calculerIndexCibleInsertion (insertIndex=0 -> toujours 0) et tous les 18 badges bleus', () => {
+  it('valide calculerIndexCibleInsertion, la poignée tactile touch-none / data-drag-handle et les 18 badges bleus', () => {
     expect(calculerIndexCibleInsertion(0, 0, 18)).toBe(0)
     expect(calculerIndexCibleInsertion(5, 0, 18)).toBe(0)
     expect(calculerIndexCibleInsertion(17, 0, 18)).toBe(0)
@@ -181,34 +255,118 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
       <SelecteurPriorites priorites={ORDRE_PRIORITES_DEFAUT} onChange={noop} />,
     )
     expect(html).toContain('2. Vos priorités (18 domaines classés)')
-    expect(html).toContain('draggable="true"')
-    expect(html).toContain('en tête (#1)')
-    expect(html).toContain('Monter ')
-    expect(html).toContain('Descendre ')
-    expect(html).toContain('10,5')
-    expect(html).toContain('0,6')
+    expect(html).not.toContain('draggable="true"')
+    const poignees = html.match(/data-drag-handle="true"/g) ?? []
+    expect(poignees.length).toBe(18)
+    expect(html).toContain('touch-none')
+    const actions = html.match(/data-prio-action="true"/g) ?? []
+    expect(actions.length).toBe(54)
+
     const items = html.match(/<li\b/g) ?? []
     expect(items.length).toBe(18)
-    // Tous les 18 badges #1..#18 ont bg-brand text-on-brand
-    const badgesBleus = html.match(/bg-brand px-1\.5 py-0\.5 text-center text-\[11px\] font-bold text-on-brand/g) ?? []
+    const badgesBleus =
+      html.match(/bg-brand px-1\.5 py-0\.5 text-center text-\[11px\] font-bold text-on-brand/g) ??
+      []
     expect(badgesBleus.length).toBe(18)
   })
 
-  it('rend RadarPrioritesSvg accessible avec 5 axes même sur 18 priorités', () => {
+  it('rend EncartImpactFoyer avec les services publics adaptés, le titre contestation renommé et SimulateurVariantesVie', () => {
+    const profil = PROFILS_TYPES[2]
+    const resultat = calculerMonCandidat({
+      profil,
+      priorites: profil.priorites,
+      scenario: 'median',
+    })
+    const html = renderToStaticMarkup(
+      <EncartImpactFoyer
+        resultat={resultat}
+        profil={profil}
+        candidatSelectionneId="glucksmann"
+        retraiteSimuleeActive={false}
+        onSelectionnerCandidat={noop}
+        onChangerHorizon={noop}
+        onAjusterEnfants={noop}
+        onAjusterRevenu={noop}
+        onBasculerRetraite={noop}
+      />,
+    )
+    expect(html).toContain('Impacts sur les services publics (adaptés à votre profil)')
+    expect(html).toContain('Voir les autres services publics (4)')
+    expect(html).toContain(
+      'Montant(s) annoncés dans le programme du candidat, contesté(s) factuellement, touchant votre foyer :',
+    )
+
+    const htmlSim = renderToStaticMarkup(
+      <SimulateurVariantesVie
+        profil={profil}
+        retraiteSimuleeActive={false}
+        onAjusterEnfants={noop}
+        onAjusterRevenu={noop}
+        onBasculerRetraite={noop}
+      />,
+    )
+    expect(htmlSim).toContain('2 enfants à charge')
+    expect(htmlSim).toMatch(/56[\s\u202f\u00a0]000 €\/an/)
+    expect(htmlSim).toContain('Passage à la retraite')
+    expect(htmlSim).toContain('aria-pressed="false"')
+
+    const htmlRetraite = renderToStaticMarkup(
+      <SimulateurVariantesVie
+        profil={PROFILS_TYPES[4]}
+        retraiteSimuleeActive={false}
+        onAjusterEnfants={noop}
+        onAjusterRevenu={noop}
+        onBasculerRetraite={noop}
+      />,
+    )
+    expect(htmlRetraite).toContain('Déjà retraité(e)')
+  })
+
+  it('rend MatricePriorites sans la bannière bleue choix de société et RadarPrioritesSvg (5 vs 18 branches, Top 3 vs 7, légende interactive)', () => {
     const resultat = calculerMonCandidat({
       profil: PROFILS_TYPES[2],
       priorites: PROFILS_TYPES[2].priorites,
       scenario: 'median',
     })
-    const html = renderToStaticMarkup(
-      <RadarPrioritesSvg premier={resultat.classement[0]} second={resultat.classement[1]} />,
+
+    const htmlMatrice = renderToStaticMarkup(<MatricePriorites resultat={resultat} />)
+    expect(htmlMatrice).toContain('Vos priorités : Radar (18 domaines) &amp; Matrice')
+    expect(htmlMatrice).toContain('Afficher le Top 5')
+    expect(htmlMatrice).toContain('Afficher les 7 candidats')
+    expect(htmlMatrice).toContain('viewBox="0 0 520 440"')
+    expect((htmlMatrice.match(/<polygon\b/g) ?? []).length).toBe(4 + 3)
+    expect(htmlMatrice).not.toContain('choix de société non notés objectivement')
+    expect(htmlMatrice).toContain('aria-expanded="false"')
+    expect(htmlMatrice).toContain('Afficher le tableau détaillé (18 domaines)')
+    expect(htmlMatrice).not.toContain('<table')
+
+    const htmlMatriceOuverte = renderToStaticMarkup(
+      <MatricePriorites resultat={resultat} tableauOuvertInitial={true} />,
     )
-    expect(html).toContain('role="img"')
-    expect(html).toContain('<title')
-    expect(html).toContain('<desc')
-    expect(html).toContain('viewBox="0 0 320 280"')
-    expect(html).toContain('stroke-dasharray="5 3"')
-    expect((html.match(/<line\b/g) ?? []).length).toBe(5)
+    expect(htmlMatriceOuverte).toContain('aria-expanded="true"')
+    expect(htmlMatriceOuverte).toContain('Masquer le tableau détaillé')
+    expect(htmlMatriceOuverte).toContain('<table')
+    expect((htmlMatriceOuverte.match(/<tbody[\s\S]*?<\/tbody>/)?.[0].match(/<tr\b/g) ?? []).length).toBe(18)
+
+    const html5 = renderToStaticMarkup(
+      <RadarPrioritesSvg candidats={resultat.classement.slice(0, 3)} nbDomaines={5} />,
+    )
+    expect(html5).toContain('role="img"')
+    expect(html5).toContain('<title')
+    expect(html5).toContain('<desc')
+    expect(html5).toContain('viewBox="0 0 320 280"')
+    expect(html5).toContain('stroke-dasharray="5 3"')
+    expect(html5).toContain('stroke-dasharray="2 2"')
+    // 5 axes + 3 tirets de légende
+    expect((html5.match(/<polygon\b/g) ?? []).length).toBe(4 + 3)
+
+    const html18 = renderToStaticMarkup(
+      <RadarPrioritesSvg candidats={resultat.classement} nbDomaines={18} />,
+    )
+    expect(html18).toContain('viewBox="0 0 520 440"')
+    expect((html18.match(/<polygon\b/g) ?? []).length).toBe(4 + 7)
+    const legendeBoutons = html18.match(/aria-pressed="true"/g) ?? []
+    expect(legendeBoutons.length).toBe(7)
   })
 
   it('affiche le 4e onglet Qui veut être mon président ? dans EnTete', () => {

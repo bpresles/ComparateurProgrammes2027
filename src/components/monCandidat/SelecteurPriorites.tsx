@@ -24,7 +24,7 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import { useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques/categories'
 import { fmtNombre } from '../../lib/format'
 import {
@@ -55,6 +55,11 @@ const ICONES_PAR_NOM: Readonly<Record<string, LucideIcon>> = {
   Globe,
 }
 
+const SEUIL_SOURIS_PX = 4
+const SEUIL_ANNULATION_TACTILE_PX = 8
+const DELAI_APPUI_LONG_MS = 220
+const ZONE_AUTOSCROLL_PX = 72
+
 /**
  * Calcule l'index cible pour `reordonnerPriorites` à partir de l'index d'insertion visuel
  * (`0` = avant #1, `longueur` = après le dernier élément).
@@ -74,12 +79,39 @@ interface Props {
   onChange: (priorites: CategorieProgrammeId[]) => void
 }
 
+interface EtatDragActif {
+  id: CategorieProgrammeId
+  fromIdx: number
+  pointerId: number
+  insertIndex: number
+  clientY: number
+  left: number
+  width: number
+  offsetY: number
+}
+
+interface EtatAppuiEnAttente {
+  id: CategorieProgrammeId
+  fromIdx: number
+  pointerId: number
+  pointerType: string
+  startX: number
+  startY: number
+  lastClientY: number
+  rowEl: HTMLElement
+  timerId: number | null
+}
+
+interface SessionPointerDrag {
+  pending: EtatAppuiEnAttente | null
+  active: EtatDragActif | null
+  rafId: number | null
+  cleanupListeners: (() => void) | null
+}
+
 function BarreInsertion({ rangCible }: { rangCible: number }) {
   return (
-    <div
-      aria-hidden="true"
-      className="relative flex h-2 items-center"
-    >
+    <div aria-hidden="true" className="relative flex h-2 items-center">
       <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
       <div className="h-1 flex-1 rounded-full bg-brand" />
       <span className="nombre ml-1.5 shrink-0 rounded bg-brand px-1.5 py-0.5 text-[10px] font-bold leading-none text-on-brand">
@@ -92,32 +124,48 @@ function BarreInsertion({ rangCible }: { rangCible: number }) {
 export function SelecteurPriorites({ priorites, onChange }: Props) {
   const titreId = useId()
   const olRef = useRef<HTMLOListElement | null>(null)
-  const [draggedId, setDraggedId] = useState<CategorieProgrammeId | null>(null)
-  const [insertIndex, setInsertIndex] = useState<number | null>(null)
+  const [dragActif, setDragActif] = useState<EtatDragActif | null>(null)
   const [annonce, setAnnonce] = useState('')
+
+  const sessionRef = useRef<SessionPointerDrag>({
+    pending: null,
+    active: null,
+    rafId: null,
+    cleanupListeners: null,
+  })
 
   const estOrdreAlphabetique =
     priorites.length === ORDRE_PRIORITES_DEFAUT.length &&
     priorites.every((id, i) => id === ORDRE_PRIORITES_DEFAUT[i])
 
-  const deplacer = (deIndex: number, versIndex: number) => {
-    if (deIndex === versIndex || versIndex < 0 || versIndex >= priorites.length) return
-    const nouvelleListe = reordonnerPriorites(priorites, deIndex, versIndex)
-    const idDeplace = priorites[deIndex]
-    const label = CATEGORIES_PROGRAMMES_PAR_ID[idDeplace]?.label ?? idDeplace
-    const poidsPct = fmtNombre((POIDS_PRIORITES[versIndex] ?? 0) * 100, 1)
-    onChange(nouvelleListe)
-    setAnnonce(`${label} déplacé au rang #${versIndex + 1} (${poidsPct} %)`)
-  }
+  const deplacer = useCallback(
+    (deIndex: number, versIndex: number) => {
+      if (deIndex === versIndex || versIndex < 0 || versIndex >= priorites.length) return
+      const nouvelleListe = reordonnerPriorites(priorites, deIndex, versIndex)
+      const idDeplace = priorites[deIndex]
+      const label = CATEGORIES_PROGRAMMES_PAR_ID[idDeplace]?.label ?? idDeplace
+      const poidsPct = fmtNombre((POIDS_PRIORITES[versIndex] ?? 0) * 100, 1)
+      onChange(nouvelleListe)
+      setAnnonce(`${label} déplacé au rang #${versIndex + 1} (${poidsPct} %)`)
+    },
+    [priorites, onChange],
+  )
+
+  const prioritesRef = useRef(priorites)
+  const deplacerRef = useRef(deplacer)
+  useEffect(() => {
+    prioritesRef.current = priorites
+    deplacerRef.current = deplacer
+  }, [priorites, deplacer])
 
   const reinitialiserOrdre = () => {
     onChange([...ORDRE_PRIORITES_DEFAUT])
     setAnnonce('Les 18 domaines ont été remis en ordre alphabétique.')
   }
 
-  const calculerInsertDepuisClientY = (clientY: number): number => {
+  const calculerInsertDepuisClientY = useCallback((clientY: number): number => {
     const ol = olRef.current
-    if (!ol) return priorites.length
+    if (!ol) return prioritesRef.current.length
     const items = ol.querySelectorAll<HTMLLIElement>(':scope > li[data-prio-id]')
     for (let i = 0; i < items.length; i++) {
       const rect = items[i].getBoundingClientRect()
@@ -125,30 +173,252 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
       if (clientY < milieu) return i
     }
     return items.length
-  }
+  }, [])
 
-  const gererDrop = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault()
-    const idText = e.dataTransfer.getData('text/plain') as CategorieProgrammeId
-    const idSource = draggedId ?? (priorites.includes(idText) ? idText : null)
-    if (idSource !== null) {
-      const fromIdx = priorites.indexOf(idSource)
-      const ins = insertIndex ?? calculerInsertDepuisClientY(e.clientY)
-      if (fromIdx !== -1) {
-        const cible = calculerIndexCibleInsertion(fromIdx, ins, priorites.length)
-        deplacer(fromIdx, cible)
+  const nettoyerRessources = useCallback(() => {
+    if (typeof window === 'undefined') return
+    const s = sessionRef.current
+    if (s.pending?.timerId !== null && s.pending?.timerId !== undefined) {
+      window.clearTimeout(s.pending.timerId)
+    }
+    if (s.rafId !== null) {
+      window.cancelAnimationFrame(s.rafId)
+    }
+    if (s.cleanupListeners) {
+      s.cleanupListeners()
+    }
+    s.pending = null
+    s.active = null
+    s.rafId = null
+    s.cleanupListeners = null
+  }, [])
+
+  const terminerInteraction = useCallback(() => {
+    nettoyerRessources()
+    setDragActif(null)
+  }, [nettoyerRessources])
+
+  useEffect(() => {
+    return () => {
+      nettoyerRessources()
+    }
+  }, [nettoyerRessources])
+
+  const lancerBoucleAutoscroll = useCallback(() => {
+    if (typeof window === 'undefined') return
+    const s = sessionRef.current
+    if (s.rafId !== null) return
+
+    const step = () => {
+      const actif = sessionRef.current.active
+      if (!actif) {
+        sessionRef.current.rafId = null
+        return
+      }
+      const h = window.innerHeight
+      let dy = 0
+      if (actif.clientY < ZONE_AUTOSCROLL_PX) {
+        dy = -Math.max(4, Math.round(((ZONE_AUTOSCROLL_PX - actif.clientY) / ZONE_AUTOSCROLL_PX) * 16))
+      } else if (actif.clientY > h - ZONE_AUTOSCROLL_PX) {
+        dy = Math.max(
+          4,
+          Math.round(((actif.clientY - (h - ZONE_AUTOSCROLL_PX)) / ZONE_AUTOSCROLL_PX) * 16),
+        )
+      }
+
+      if (dy !== 0) {
+        window.scrollBy(0, dy)
+        const ins = calculerInsertDepuisClientY(actif.clientY)
+        if (ins !== actif.insertIndex) {
+          actif.insertIndex = ins
+          setDragActif({ ...actif })
+        }
+      }
+
+      sessionRef.current.rafId = window.requestAnimationFrame(step)
+    }
+
+    s.rafId = window.requestAnimationFrame(step)
+  }, [calculerInsertDepuisClientY])
+
+  const activerDragDepuisElement = useCallback(
+    (
+      id: CategorieProgrammeId,
+      fromIdx: number,
+      pointerId: number,
+      clientY: number,
+      rowEl: HTMLElement,
+    ) => {
+      const rect = rowEl.getBoundingClientRect()
+      const actif: EtatDragActif = {
+        id,
+        fromIdx,
+        pointerId,
+        insertIndex: calculerInsertDepuisClientY(clientY),
+        clientY,
+        left: rect.left,
+        width: rect.width,
+        offsetY: Math.max(0, Math.min(rect.height, clientY - rect.top)),
+      }
+      sessionRef.current.pending = null
+      sessionRef.current.active = actif
+      setDragActif({ ...actif })
+      lancerBoucleAutoscroll()
+    },
+    [calculerInsertDepuisClientY, lancerBoucleAutoscroll],
+  )
+
+  const attacherEcouteursFenetre = useCallback(() => {
+    if (typeof window === 'undefined') return
+
+    const surPointerMove = (ev: PointerEvent) => {
+      const s = sessionRef.current
+      if (s.active && ev.pointerId === s.active.pointerId) {
+        s.active.clientY = ev.clientY
+        s.active.insertIndex = calculerInsertDepuisClientY(ev.clientY)
+        setDragActif({ ...s.active })
+        return
+      }
+      if (s.pending && ev.pointerId === s.pending.pointerId) {
+        const attente = s.pending
+        attente.lastClientY = ev.clientY
+        if (attente.pointerType === 'mouse') {
+          if (Math.abs(ev.clientY - attente.startY) > SEUIL_SOURIS_PX) {
+            activerDragDepuisElement(
+              attente.id,
+              attente.fromIdx,
+              attente.pointerId,
+              ev.clientY,
+              attente.rowEl,
+            )
+          }
+        } else {
+          const dist = Math.hypot(ev.clientX - attente.startX, ev.clientY - attente.startY)
+          if (dist > SEUIL_ANNULATION_TACTILE_PX) {
+            terminerInteraction()
+          }
+        }
       }
     }
-    setDraggedId(null)
-    setInsertIndex(null)
+
+    const surTouchMove = (ev: TouchEvent) => {
+      if (sessionRef.current.active !== null) {
+        ev.preventDefault()
+      }
+    }
+
+    const surPointerUp = (ev: PointerEvent) => {
+      const s = sessionRef.current
+      if (s.active && ev.pointerId === s.active.pointerId) {
+        const fromIdx = s.active.fromIdx
+        const finalInsert = calculerInsertDepuisClientY(ev.clientY)
+        const longueur = prioritesRef.current.length
+        terminerInteraction()
+        const cible = calculerIndexCibleInsertion(fromIdx, finalInsert, longueur)
+        deplacerRef.current(fromIdx, cible)
+        return
+      }
+      if (s.pending && ev.pointerId === s.pending.pointerId) {
+        terminerInteraction()
+      }
+    }
+
+    const surPointerCancel = (ev: PointerEvent) => {
+      const s = sessionRef.current
+      if (
+        (s.active && ev.pointerId === s.active.pointerId) ||
+        (s.pending && ev.pointerId === s.pending.pointerId)
+      ) {
+        terminerInteraction()
+      }
+    }
+
+    window.addEventListener('pointermove', surPointerMove)
+    window.addEventListener('pointerup', surPointerUp)
+    window.addEventListener('pointercancel', surPointerCancel)
+    window.addEventListener('touchmove', surTouchMove, { passive: false })
+
+    sessionRef.current.cleanupListeners = () => {
+      window.removeEventListener('pointermove', surPointerMove)
+      window.removeEventListener('pointerup', surPointerUp)
+      window.removeEventListener('pointercancel', surPointerCancel)
+      window.removeEventListener('touchmove', surTouchMove)
+    }
+  }, [activerDragDepuisElement, calculerInsertDepuisClientY, terminerInteraction])
+
+  const gererPointerDownPoignee = (
+    e: React.PointerEvent<HTMLDivElement>,
+    id: CategorieProgrammeId,
+    idx: number,
+  ) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    e.stopPropagation()
+    e.preventDefault()
+    const rowEl = e.currentTarget.closest<HTMLElement>('[data-prio-row="true"]')
+    if (!rowEl || typeof window === 'undefined') return
+    nettoyerRessources()
+    attacherEcouteursFenetre()
+    activerDragDepuisElement(id, idx, e.pointerId, e.clientY, rowEl)
+  }
+
+  const gererPointerDownLigne = (
+    e: React.PointerEvent<HTMLDivElement>,
+    id: CategorieProgrammeId,
+    idx: number,
+  ) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    const cible = e.target as HTMLElement | null
+    if (cible?.closest('[data-prio-action="true"]') || cible?.closest('[data-drag-handle="true"]')) {
+      return
+    }
+    if (typeof window === 'undefined') return
+    const rowEl = e.currentTarget
+    nettoyerRessources()
+    attacherEcouteursFenetre()
+
+    let timerId: number | null = null
+    if (e.pointerType !== 'mouse') {
+      const pointerId = e.pointerId
+      timerId = window.setTimeout(() => {
+        const attente = sessionRef.current.pending
+        if (!attente || attente.pointerId !== pointerId) return
+        if (typeof navigator !== 'undefined') {
+          navigator.vibrate?.(10)
+        }
+        activerDragDepuisElement(
+          attente.id,
+          attente.fromIdx,
+          attente.pointerId,
+          attente.lastClientY,
+          attente.rowEl,
+        )
+      }, DELAI_APPUI_LONG_MS)
+    }
+
+    sessionRef.current.pending = {
+      id,
+      fromIdx: idx,
+      pointerId: e.pointerId,
+      pointerType: e.pointerType,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastClientY: e.clientY,
+      rowEl,
+      timerId,
+    }
   }
 
   const rangApercu = (ins: number): number => {
-    if (draggedId === null) return ins + 1
-    const fromIdx = priorites.indexOf(draggedId)
-    if (fromIdx === -1) return ins + 1
-    return calculerIndexCibleInsertion(fromIdx, ins, priorites.length) + 1
+    if (dragActif === null) return ins + 1
+    return calculerIndexCibleInsertion(dragActif.fromIdx, ins, priorites.length) + 1
   }
+
+  const catFlottante = dragActif ? CATEGORIES_PROGRAMMES_PAR_ID[dragActif.id] : undefined
+  const IconeFlottante = catFlottante ? (ICONES_PAR_NOM[catFlottante.icone] ?? Factory) : Factory
+  const rangFlottant = dragActif
+    ? calculerIndexCibleInsertion(dragActif.fromIdx, dragActif.insertIndex, priorites.length)
+    : 0
+  const poidsFlottant = POIDS_PRIORITES[rangFlottant] ?? 0
 
   return (
     <section
@@ -161,10 +431,10 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
             2. Vos priorités ({priorites.length} domaines classés)
           </h2>
           <p className="mt-0.5 text-xs text-ink-soft">
-            Classez les 18 domaines par ordre d’importance (du #1 au #18) par glisser-déposer ou à
-            l’aide des flèches ↑ / ↓. Pondération décroissante : #1 pèse{' '}
-            <span className="nombre font-semibold text-ink">10,5 %</span> (18× plus que #18 à{' '}
-            <span className="nombre font-semibold text-ink">0,6 %</span>).
+            Classez les 18 domaines par ordre d’importance (du #1 au #18) en glissant la poignée
+            (ou par appui long sur mobile), ou à l’aide des flèches ↑ / ↓. Pondération décroissante :
+            #1 pèse <span className="nombre font-semibold text-ink">10,5 %</span> (18× plus que #18
+            à <span className="nombre font-semibold text-ink">0,6 %</span>).
           </p>
         </div>
         {!estOrdreAlphabetique && (
@@ -183,22 +453,7 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
         {annonce}
       </p>
 
-      {/* Conteneur global sans zone morte avec marges haut/bas pour déposer en #1 ou #18 */}
-      <div
-        className="mt-2 py-2"
-        onDragOver={(e) => {
-          e.preventDefault()
-          e.dataTransfer.dropEffect = 'move'
-          const ins = calculerInsertDepuisClientY(e.clientY)
-          if (ins !== insertIndex) setInsertIndex(ins)
-        }}
-        onDragLeave={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-            setInsertIndex(null)
-          }
-        }}
-        onDrop={gererDrop}
-      >
+      <div className="mt-2 py-2">
         <ol
           ref={olRef}
           className="space-y-1.5"
@@ -209,42 +464,35 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
             if (!cat) return null
             const Icone = ICONES_PAR_NOM[cat.icone] ?? Factory
             const poids = POIDS_PRIORITES[idx] ?? 0
-            const estEnCoursDrag = draggedId === id
-            const afficherBarreAvant =
-              draggedId !== null && insertIndex === idx
+            const estEnCoursDrag = dragActif?.id === id
+            const afficherBarreAvant = dragActif !== null && dragActif.insertIndex === idx
 
             return (
-              <li
-                key={id}
-                data-prio-id={id}
-                className="space-y-1"
-              >
+              <li key={id} data-prio-id={id} className="space-y-1">
                 {afficherBarreAvant && <BarreInsertion rangCible={rangApercu(idx)} />}
                 <div
-                  draggable="true"
-                  onDragStart={(e) => {
-                    setDraggedId(id)
-                    setInsertIndex(idx)
-                    e.dataTransfer.effectAllowed = 'move'
-                    e.dataTransfer.setData('text/plain', id)
-                  }}
-                  onDragEnd={() => {
-                    setDraggedId(null)
-                    setInsertIndex(null)
-                  }}
-                  className={`flex cursor-grab select-none items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs transition-colors active:cursor-grabbing sm:px-3 ${
+                  data-prio-row="true"
+                  onPointerDown={(e) => gererPointerDownLigne(e, id, idx)}
+                  className={`flex select-none items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs transition-colors sm:px-3 ${
                     estEnCoursDrag
                       ? 'border-dashed border-brand bg-brand-soft/30 opacity-40'
                       : 'border-line bg-surface-alt hover:border-brand/50'
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-                    <span aria-hidden="true" className="shrink-0 text-ink-soft">
-                      <GripVertical className="h-4 w-4" />
-                    </span>
-                    <span className="nombre w-8 shrink-0 rounded bg-brand px-1.5 py-0.5 text-center text-[11px] font-bold text-on-brand">
-                      #{idx + 1}
-                    </span>
+                    <div
+                      data-drag-handle="true"
+                      onPointerDown={(e) => gererPointerDownPoignee(e, id, idx)}
+                      aria-hidden="true"
+                      className="flex shrink-0 cursor-grab touch-none items-center gap-1.5 py-0.5 pr-1 active:cursor-grabbing"
+                    >
+                      <span className="shrink-0 text-ink-soft">
+                        <GripVertical className="h-4 w-4" />
+                      </span>
+                      <span className="nombre w-8 shrink-0 rounded bg-brand px-1.5 py-0.5 text-center text-[11px] font-bold text-on-brand">
+                        #{idx + 1}
+                      </span>
+                    </div>
                     <Icone aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
                     <span className="truncate font-semibold text-ink sm:text-sm">{cat.label}</span>
                   </div>
@@ -256,6 +504,7 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
                     <div className="flex items-center gap-0.5">
                       <button
                         type="button"
+                        data-prio-action="true"
                         aria-label={`Placer ${cat.label} en tête (#1)`}
                         disabled={idx === 0}
                         onClick={() => deplacer(idx, 0)}
@@ -265,6 +514,7 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
                       </button>
                       <button
                         type="button"
+                        data-prio-action="true"
                         aria-label={`Monter ${cat.label}`}
                         disabled={idx === 0}
                         onClick={() => deplacer(idx, idx - 1)}
@@ -274,6 +524,7 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
                       </button>
                       <button
                         type="button"
+                        data-prio-action="true"
                         aria-label={`Descendre ${cat.label}`}
                         disabled={idx === priorites.length - 1}
                         onClick={() => deplacer(idx, idx + 1)}
@@ -288,12 +539,41 @@ export function SelecteurPriorites({ priorites, onChange }: Props) {
             )
           })}
         </ol>
-        {draggedId !== null && insertIndex === priorites.length && (
+        {dragActif !== null && dragActif.insertIndex === priorites.length && (
           <div className="mt-1">
             <BarreInsertion rangCible={rangApercu(priorites.length)} />
           </div>
         )}
       </div>
+
+      {/* Aperçu flottant fixe suivant clientY pendant le glisser */}
+      {dragActif && catFlottante && (
+        <div
+          aria-hidden="true"
+          style={{
+            top: dragActif.clientY - dragActif.offsetY,
+            left: dragActif.left,
+            width: dragActif.width,
+          }}
+          className="pointer-events-none fixed z-50 flex items-center justify-between gap-2 rounded-lg border border-brand bg-surface px-2.5 py-2 text-xs shadow-lg ring-2 ring-brand sm:px-3"
+        >
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <span className="shrink-0 text-ink-soft">
+              <GripVertical className="h-4 w-4" />
+            </span>
+            <span className="nombre w-8 shrink-0 rounded bg-brand px-1.5 py-0.5 text-center text-[11px] font-bold text-on-brand">
+              #{rangFlottant + 1}
+            </span>
+            <IconeFlottante className="h-4 w-4 shrink-0 text-brand" />
+            <span className="truncate font-semibold text-ink sm:text-sm">
+              {catFlottante.label}
+            </span>
+          </div>
+          <span className="nombre w-12 shrink-0 text-right text-xs font-semibold text-ink-soft">
+            {fmtNombre(poidsFlottant * 100, 1)}&nbsp;%
+          </span>
+        </div>
+      )}
     </section>
   )
 }

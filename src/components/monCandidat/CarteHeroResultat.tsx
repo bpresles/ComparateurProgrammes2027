@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowRight } from 'lucide-react'
 import { useId, useState } from 'react'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques/categories'
 import { fmtNombre } from '../../lib/format'
-import type { ResultatMonCandidat } from '../../model/monCandidat'
+import type { LigneClassementMonCandidat, ResultatMonCandidat } from '../../model/monCandidat'
 import type { CandidatId } from '../../model/types'
 import { urlCandidat, urlCategorieProgramme } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
@@ -24,6 +24,8 @@ export function basculerSelectionPodium(
 interface Props {
   resultat: ResultatMonCandidat
   onNaviguer: (href: string) => void
+  indexPodiumInitial?: 0 | 1 | 2
+  onSelectionnerCandidat?: (id: CandidatId) => void
 }
 
 function fmtEuroFourchette(bas: number, haut: number): string {
@@ -31,33 +33,53 @@ function fmtEuroFourchette(bas: number, haut: number): string {
   return `${f(bas)} à ${f(haut)} / an`
 }
 
-export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
+const SURTITRES_PODIUM: Readonly<Record<0 | 1 | 2, string>> = {
+  0: 'Candidat le plus favorable à votre profil et vos priorités',
+  1: '2ème candidat le plus favorable à votre profil et vos priorités',
+  2: '3ème candidat le plus favorable à votre profil et vos priorités',
+}
+
+export function CarteHeroResultat({
+  resultat,
+  onNaviguer,
+  indexPodiumInitial = 0,
+  onSelectionnerCandidat,
+}: Props) {
   const titreId = useId()
   const top3 = resultat.classement.slice(0, 3)
   const cleTop3 = top3.map((c) => c.candidatId).join(',')
+  const [indexPodiumActif, setIndexPodiumActif] = useState<0 | 1 | 2>(indexPodiumInitial)
   const [selectionCompare, setSelectionCompare] = useState<CandidatId[]>(() =>
     top3.slice(0, 2).map((c) => c.candidatId),
   )
   const [prevCleTop3, setPrevCleTop3] = useState(cleTop3)
   if (prevCleTop3 !== cleTop3) {
     setPrevCleTop3(cleTop3)
+    setIndexPodiumActif(0)
     setSelectionCompare(top3.slice(0, 2).map((c) => c.candidatId))
   }
 
   const leader = resultat.classement[0]
   if (!leader) return null
 
-  const badgeEcart =
+  const indexValide: 0 | 1 | 2 = top3[indexPodiumActif] ? indexPodiumActif : 0
+  const candidatActif = top3[indexValide] ?? leader
+
+  const badgeLeader =
     resultat.sensibilite.niveauEcart === 'tres-serre'
       ? { label: `Très serré (+${fmtNombre(resultat.sensibilite.ecartTop2, 1)} pt)`, cls: 'bg-attention-soft text-attention' }
       : resultat.sensibilite.niveauEcart === 'serre'
         ? { label: `Serré (+${fmtNombre(resultat.sensibilite.ecartTop2, 1)} pt)`, cls: 'bg-info-soft text-info' }
         : { label: `Avance nette (+${fmtNombre(resultat.sensibilite.ecartTop2, 1)} pt)`, cls: 'bg-brand-soft text-brand' }
 
-  const topPrio = [...leader.detailsPriorites.slice(0, 5)]
+  const suivant = resultat.classement[indexValide + 1]
+  const ecartVsSuivant = suivant ? Math.max(0, candidatActif.scoreGlobal - suivant.scoreGlobal) : null
+  const retardVsLeader = Math.max(0, leader.scoreGlobal - candidatActif.scoreGlobal)
+
+  const topPrio = [...candidatActif.detailsPriorites.slice(0, 5)]
     .sort((a, b) => b.score - a.score)
     .slice(0, 2)
-  const mesurePhare = leader.impactFoyer.detailsMicro[0]
+  const mesurePhare = candidatActif.impactFoyer.detailsMicro[0]
   const hrefCompare =
     selectionCompare.length === 2
       ? `${urlCategorieProgramme('economie')}?compare=${selectionCompare[0]},${selectionCompare[1]}${
@@ -69,6 +91,75 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
   const nomSel1 =
     top3.find((c) => c.candidatId === selectionCompare[1])?.nomFamille ?? ''
 
+  const selectionnerMarche = (idx: 0 | 1 | 2, cand: LigneClassementMonCandidat) => {
+    setIndexPodiumActif(idx)
+    onSelectionnerCandidat?.(cand.candidatId)
+  }
+
+  const rendreMarche = (
+    cand: LigneClassementMonCandidat | undefined,
+    idx: 0 | 1 | 2,
+    hauteurClasse: string,
+    tailleTitre: string,
+    tailleScore: string,
+    tailleSocle: string,
+    paddingCarte: string,
+  ) => {
+    if (!cand) return <div className="flex flex-col" />
+    const estActif = indexValide === idx
+    return (
+      <button
+        type="button"
+        role="tab"
+        aria-selected={estActif}
+        onClick={() => selectionnerMarche(idx, cand)}
+        className="group flex w-full cursor-pointer flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      >
+        <div
+          className={`w-full rounded-t-xl text-center transition-colors ${paddingCarte} ${
+            estActif
+              ? 'border-2 border-b-0 border-brand bg-brand-soft/40'
+              : 'border border-b-0 border-line bg-surface-alt group-hover:border-brand/60'
+          }`}
+        >
+          <div className="flex items-center justify-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
+              style={{ backgroundColor: cand.couleurVar }}
+            />
+            <span className={`truncate text-ink ${tailleTitre}`}>{cand.nom}</span>
+          </div>
+          <p className="mt-0.5 hidden truncate text-[11px] text-ink-soft sm:block">
+            {cand.parti}
+          </p>
+          <p
+            className={`nombre mt-1 ${tailleScore} ${
+              estActif ? 'text-brand' : 'text-ink'
+            }`}
+          >
+            {fmtNombre(cand.scoreGlobal, 1)}
+            <span className="text-[11px] font-medium text-ink-soft"> / 100</span>
+          </p>
+          {cand.perimetrePartiel && (
+            <span className="mt-1 inline-flex items-center gap-1 rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
+              Périmètre partiel
+            </span>
+          )}
+        </div>
+        <div
+          className={`flex w-full items-center justify-center rounded-b-lg transition-colors ${hauteurClasse} ${
+            estActif
+              ? 'bg-brand text-on-brand'
+              : 'border border-line bg-neutre-soft text-ink-soft group-hover:border-brand/60'
+          }`}
+        >
+          <span className={`nombre font-extrabold ${tailleSocle}`}>{idx + 1}</span>
+        </div>
+      </button>
+    )
+  }
+
   return (
     <section
       aria-labelledby={titreId}
@@ -76,11 +167,24 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-extrabold uppercase tracking-wide text-brand">
-          Candidat le plus favorable à votre profil et vos priorités
+          {SURTITRES_PODIUM[indexValide]}
         </p>
-        <span className={`nombre rounded-full px-2.5 py-0.5 text-xs font-bold ${badgeEcart.cls}`}>
-          {badgeEcart.label}
-        </span>
+        {indexValide === 0 ? (
+          <span className={`nombre rounded-full px-2.5 py-0.5 text-xs font-bold ${badgeLeader.cls}`}>
+            {badgeLeader.label}
+          </span>
+        ) : (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {ecartVsSuivant !== null && (
+              <span className="nombre rounded-full bg-info-soft px-2.5 py-0.5 text-xs font-bold text-info">
+                Avance de +{fmtNombre(ecartVsSuivant, 1)} pt
+              </span>
+            )}
+            <span className="nombre rounded-full bg-neutre-soft px-2.5 py-0.5 text-xs font-bold text-ink-soft">
+              −{fmtNombre(retardVsLeader, 1)} pt vs #1
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
@@ -89,26 +193,28 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
             <span
               aria-hidden="true"
               className="h-4 w-4 shrink-0 rounded-full"
-              style={{ backgroundColor: leader.couleurVar }}
+              style={{ backgroundColor: candidatActif.couleurVar }}
             />
             <h2 id={titreId} className="text-xl font-extrabold text-ink sm:text-2xl">
-              {leader.nom}
+              {candidatActif.nom}
             </h2>
-            <span className="text-sm font-medium text-ink-soft">({leader.parti})</span>
+            <span className="text-sm font-medium text-ink-soft">({candidatActif.parti})</span>
           </div>
 
           <p className="nombre mt-1.5 text-xs text-ink-soft sm:text-sm">
-            Impact foyer : <strong className="text-ink">{fmtNombre(leader.scoreFoyer, 1)}/100</strong>
-            {' · '}Priorités (18 domaines) : <strong className="text-ink">{fmtNombre(leader.scorePriorites, 1)}/100</strong>
-            {leader.scoreSociete !== null && (
+            Impact foyer :{' '}
+            <strong className="text-ink">{fmtNombre(candidatActif.scoreFoyer, 1)}/100</strong>
+            {' · '}Priorités (18 domaines) :{' '}
+            <strong className="text-ink">{fmtNombre(candidatActif.scorePriorites, 1)}/100</strong>
+            {candidatActif.scoreSociete !== null && (
               <>
                 {' · '}Choix de société :{' '}
-                <strong className="text-ink">{fmtNombre(leader.scoreSociete, 1)}/100</strong>
+                <strong className="text-ink">{fmtNombre(candidatActif.scoreSociete, 1)}/100</strong>
               </>
             )}
           </p>
 
-          {leader.perimetrePartiel && (
+          {candidatActif.perimetrePartiel && (
             <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-attention-soft px-2.5 py-1 text-xs font-semibold text-attention">
               <AlertTriangle aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               <span>Périmètre partiel (financement non publié)</span>
@@ -121,7 +227,7 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
             Score global
           </span>
           <span className="nombre text-2xl font-extrabold text-brand sm:text-3xl">
-            {fmtNombre(leader.scoreGlobal, 1)}
+            {fmtNombre(candidatActif.scoreGlobal, 1)}
           </span>
           <span className="nombre text-xs font-semibold text-ink-soft"> / 100</span>
         </div>
@@ -130,11 +236,17 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
       {/* 3 raisons sourcées */}
       <ul className="mt-4 space-y-1.5 rounded-lg bg-surface-alt p-3 text-xs text-ink sm:text-sm">
         <li>
-          • <strong className="nombre">{fmtEuroFourchette(leader.impactFoyer.borneBasse, leader.impactFoyer.borneHaute)}</strong>{' '}
+          •{' '}
+          <strong className="nombre">
+            {fmtEuroFourchette(
+              candidatActif.impactFoyer.borneBasse,
+              candidatActif.impactFoyer.borneHaute,
+            )}
+          </strong>{' '}
           estimés en {resultat.horizon} (
           <span className="nombre">
-            {leader.impactFoyer.deltaPct >= 0 ? '+' : ''}
-            {fmtNombre(leader.impactFoyer.deltaPct, 1)} %
+            {candidatActif.impactFoyer.deltaPct >= 0 ? '+' : ''}
+            {fmtNombre(candidatActif.impactFoyer.deltaPct, 1)} %
           </span>
           )
         </li>
@@ -160,111 +272,39 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
         )}
       </ul>
 
-      {/* Podium visuel olympique en 3 marches : 2e | 1er | 3e */}
+      {/* Podium visuel olympique interactif en 3 marches : 2e | 1er | 3e */}
       <div
+        role="tablist"
         aria-label="Podium des trois premiers candidats"
         className="mt-5 grid grid-cols-3 items-end gap-2 sm:gap-4"
       >
-        {/* 2e marche (gauche) */}
-        <div className="flex flex-col">
-          {top3[1] && (
-            <>
-              <div className="rounded-t-xl border border-b-0 border-line bg-surface-alt p-2.5 text-center sm:p-3.5">
-                <div className="flex items-center justify-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: top3[1].couleurVar }}
-                  />
-                  <span className="truncate text-xs font-bold text-ink sm:text-base">
-                    {top3[1].nom}
-                  </span>
-                </div>
-                <p className="mt-0.5 hidden truncate text-[11px] text-ink-soft sm:block">
-                  {top3[1].parti}
-                </p>
-                <p className="nombre mt-1 text-base font-bold text-ink sm:text-xl">
-                  {fmtNombre(top3[1].scoreGlobal, 1)}
-                  <span className="text-[11px] font-medium text-ink-soft"> / 100</span>
-                </p>
-                {top3[1].perimetrePartiel && (
-                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
-                    Périmètre partiel
-                  </span>
-                )}
-              </div>
-              <div className="flex h-11 items-center justify-center rounded-b-lg border border-line bg-neutre-soft sm:h-14">
-                <span className="nombre text-lg font-extrabold text-ink-soft sm:text-2xl">2</span>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* 1re marche (centre, la plus haute) */}
-        <div className="flex flex-col">
-          <div className="rounded-t-xl border-2 border-b-0 border-brand/50 bg-brand-soft/40 p-3 text-center sm:p-4">
-            <div className="flex items-center justify-center gap-1.5">
-              <span
-                aria-hidden="true"
-                className="h-3 w-3 shrink-0 rounded-full"
-                style={{ backgroundColor: leader.couleurVar }}
-              />
-              <span className="truncate text-sm font-extrabold text-ink sm:text-lg">
-                {leader.nom}
-              </span>
-            </div>
-            <p className="mt-0.5 hidden truncate text-xs text-ink-soft sm:block">
-              {leader.parti}
-            </p>
-            <p className="nombre mt-1 text-xl font-extrabold text-brand sm:text-3xl">
-              {fmtNombre(leader.scoreGlobal, 1)}
-              <span className="text-xs font-semibold text-ink-soft"> / 100</span>
-            </p>
-            {leader.perimetrePartiel && (
-              <span className="mt-1 inline-flex items-center gap-1 rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
-                Périmètre partiel
-              </span>
-            )}
-          </div>
-          <div className="flex h-16 items-center justify-center rounded-b-lg bg-brand text-on-brand sm:h-20">
-            <span className="nombre text-2xl font-extrabold sm:text-3xl">1</span>
-          </div>
-        </div>
-
-        {/* 3e marche (droite, la plus basse) */}
-        <div className="flex flex-col">
-          {top3[2] && (
-            <>
-              <div className="rounded-t-xl border border-b-0 border-line bg-surface-alt p-2 text-center sm:p-3">
-                <div className="flex items-center justify-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: top3[2].couleurVar }}
-                  />
-                  <span className="truncate text-xs font-bold text-ink sm:text-sm">
-                    {top3[2].nom}
-                  </span>
-                </div>
-                <p className="mt-0.5 hidden truncate text-[11px] text-ink-soft sm:block">
-                  {top3[2].parti}
-                </p>
-                <p className="nombre mt-1 text-sm font-bold text-ink sm:text-lg">
-                  {fmtNombre(top3[2].scoreGlobal, 1)}
-                  <span className="text-[11px] font-medium text-ink-soft"> / 100</span>
-                </p>
-                {top3[2].perimetrePartiel && (
-                  <span className="mt-1 inline-flex items-center gap-1 rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
-                    Périmètre partiel
-                  </span>
-                )}
-              </div>
-              <div className="flex h-7 items-center justify-center rounded-b-lg border border-line bg-neutre-soft sm:h-9">
-                <span className="nombre text-sm font-extrabold text-ink-soft sm:text-lg">3</span>
-              </div>
-            </>
-          )}
-        </div>
+        {rendreMarche(
+          top3[1],
+          1,
+          'h-11 sm:h-14',
+          'text-xs font-bold sm:text-base',
+          'text-base font-bold sm:text-xl',
+          'text-lg sm:text-2xl',
+          'p-2.5 sm:p-3.5',
+        )}
+        {rendreMarche(
+          top3[0],
+          0,
+          'h-16 sm:h-20',
+          'text-sm font-extrabold sm:text-lg',
+          'text-xl font-extrabold sm:text-3xl',
+          'text-2xl sm:text-3xl',
+          'p-3 sm:p-4',
+        )}
+        {rendreMarche(
+          top3[2],
+          2,
+          'h-7 sm:h-9',
+          'text-xs font-bold sm:text-sm',
+          'text-sm font-bold sm:text-lg',
+          'text-sm sm:text-lg',
+          'p-2 sm:p-3',
+        )}
       </div>
 
       {/* CTAs : sélecteur 2 candidats du podium + Bulletin + Partage anonyme */}
@@ -274,7 +314,11 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
             <span className="text-xs font-semibold text-ink-soft">
               Comparer 2 candidats du podium :
             </span>
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Choisir 2 candidats du podium à comparer">
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="Choisir 2 candidats du podium à comparer"
+            >
               {top3.map((cand) => {
                 const estSelectionne = selectionCompare.includes(cand.candidatId)
                 return (
@@ -331,11 +375,11 @@ export function CarteHeroResultat({ resultat, onNaviguer }: Props) {
 
         <div className="flex flex-wrap items-center gap-2">
           <LienInterne
-            href={urlCandidat(leader.candidatId)}
+            href={urlCandidat(candidatActif.candidatId)}
             onNaviguer={onNaviguer}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-bold text-ink hover:border-brand/60 hover:bg-brand-soft/60"
           >
-            <span>Bulletin de {leader.nomFamille}</span>
+            <span>Bulletin de {candidatActif.nomFamille}</span>
             <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
           </LienInterne>
         </div>

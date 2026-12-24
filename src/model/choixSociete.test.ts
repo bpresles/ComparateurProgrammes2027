@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { SITUATIONS_CHOIX_SOCIETE } from '../data/choixSociete'
-import { PROGRAMMES_THEMATIQUES } from '../data/programmesThematiques'
+import { CATEGORIES_PROGRAMMES, PROGRAMMES_THEMATIQUES } from '../data/programmesThematiques'
 import {
   calculerNoteFondAffirmation,
   calculerScoreChoixSociete,
@@ -22,15 +22,31 @@ const CANDIDATS_IDS: readonly CandidatId[] = [
   'retailleau',
 ]
 
-describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
+describe('choixSociete (Pilier C — 54 affirmations Likert)', () => {
   const comparaison = calculerComparaison('median')
 
-  it('contient exactement 25 affirmations (18 fond + 7 orientation)', () => {
-    expect(SITUATIONS_CHOIX_SOCIETE.length).toBe(25)
+  it('contient exactement 54 affirmations (3 par domaine × 18, 41 fond + 13 orientation) sans chevauchement de dimensionIds', () => {
+    expect(SITUATIONS_CHOIX_SOCIETE.length).toBe(54)
+    expect(new Set(SITUATIONS_CHOIX_SOCIETE.map((s) => s.id)).size).toBe(54)
+
     const fonds = SITUATIONS_CHOIX_SOCIETE.filter((s) => s.source === 'fond')
     const orientations = SITUATIONS_CHOIX_SOCIETE.filter((s) => s.source === 'orientation')
-    expect(fonds.length).toBe(18)
-    expect(orientations.length).toBe(7)
+    expect(fonds.length).toBe(41)
+    expect(orientations.length).toBe(13)
+
+    for (const cat of CATEGORIES_PROGRAMMES) {
+      const duDomaine = SITUATIONS_CHOIX_SOCIETE.filter((s) => s.domaine === cat.id)
+      expect(duDomaine.length).toBe(3)
+
+      const dimsVues = new Set<string>()
+      for (const s of duDomaine) {
+        if (s.source !== 'fond') continue
+        for (const dId of s.dimensionIds) {
+          expect(dimsVues.has(dId)).toBe(false)
+          dimsVues.add(dId)
+        }
+      }
+    }
   })
 
   it('vérifie que chaque dimensionId fond existe et est non plate en median', () => {
@@ -48,7 +64,7 @@ describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
     }
   })
 
-  it('vérifie la couverture 7/7 sans non-precise pour les 7 orientations', () => {
+  it('vérifie la couverture 7/7 sans non-precise pour les 13 orientations', () => {
     for (const s of SITUATIONS_CHOIX_SOCIETE) {
       if (s.source !== 'orientation') continue
       const prog = PROGRAMMES_THEMATIQUES[s.domaine]
@@ -66,9 +82,9 @@ describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
     }
   })
 
-  it('ne contient aucun nom de candidat 2027, parti, sigle partisan ni ID brut', () => {
+  it('ne contient aucun nom de candidat 2027, personnalité politique, parti, sigle partisan ni ID brut', () => {
     const interdits =
-      /\b(glucksmann|le\s*pen|lisnard|m[eé]lenchon|philippe|polony|retailleau|lfi|france insoumise|place publique|rassemblement national|\brn\b|horizons|nouvelle [eé]nergie|les\s+r[eé]publicains|\blr\b|bardella|nfp|nouveau front populaire|parcoursup|zfe|sru|rsa|otan|ric|vie r[eé]publique)\b|\b(?:ecol|eco|cul|def|dem|edu|emp|fin|ret|san|imm|log|fam|jus|sec|ter|soc)-\d{1,2}\b/i
+      /\b(glucksmann|le\s*pen|lisnard|m[eé]lenchon|philippe|polony|retailleau|macron|lfi|france insoumise|place publique|rassemblement national|\brn\b|horizons|nouvelle [eé]nergie|les\s+r[eé]publicains|\blr\b|bardella|nfp|nouveau front populaire|parcoursup|zfe|sru|rsa|otan|ric|vie r[eé]publique)\b|\b(?:ecol|eco|cul|def|dem|edu|emp|fin|ret|san|imm|log|fam|jus|sec|ter|soc|aff)-\d{1,2}\b/i
     const fautifs: string[] = []
     for (const s of SITUATIONS_CHOIX_SOCIETE) {
       for (const t of [s.titre, s.affirmation]) {
@@ -93,7 +109,6 @@ describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
     expect(calculerScoreChoixSociete({}, comparaison)).toBeNull()
     expect(calculerScoreChoixSociete({ 'aff-sante-delais': 'pas_d_avis' }, comparaison)).toBeNull()
 
-    // Affirmation fond : Totalement d'accord = F(c), Plutôt d'accord garde le même classement, Pas du tout = 100 - F(c)
     const tot = calculerScoreChoixSociete(
       { 'aff-sante-delais': 'totalement_d_accord' },
       comparaison,
@@ -113,7 +128,6 @@ describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
       expect(opp.scores[id]).toBeCloseTo(100 - f, 8)
     }
 
-    // Affirmation orientation : Manhattan exact 100 / 0
     const ori = calculerScoreChoixSociete(
       { 'aff-retraite-depart': 'totalement_d_accord' },
       comparaison,
@@ -123,7 +137,7 @@ describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
     expect(ori.scores.polony).toBeCloseTo(50, 8)
   })
 
-  it('entrelace les 25 affirmations sans doublon de domaine consécutif', () => {
+  it('entrelace les 54 affirmations sans doublon de domaine consécutif', () => {
     const priorites: CategorieProgrammeId[] = [
       'education',
       'economie',
@@ -132,8 +146,8 @@ describe('choixSociete (Pilier C — 25 affirmations Likert)', () => {
       'securite',
     ]
     const ordonnees = ordonnerSituationsEntrelacees(SITUATIONS_CHOIX_SOCIETE, priorites)
-    expect(ordonnees.length).toBe(25)
-    expect(new Set(ordonnees.map((s) => s.id)).size).toBe(25)
+    expect(ordonnees.length).toBe(54)
+    expect(new Set(ordonnees.map((s) => s.id)).size).toBe(54)
 
     const setPrio = new Set(priorites)
     expect(setPrio.has(ordonnees[0].domaine)).toBe(true)

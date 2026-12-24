@@ -1,77 +1,139 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques/categories'
 import { fmtNombre } from '../../lib/format'
 import type { LigneClassementMonCandidat } from '../../model/monCandidat'
+import type { CandidatId } from '../../model/types'
 
 interface Props {
-  premier: LigneClassementMonCandidat
-  second?: LigneClassementMonCandidat
+  candidats: readonly LigneClassementMonCandidat[]
+  nbDomaines: number
 }
 
-const CX = 160
-const CY = 142
-const RAYON_MAX = 88
 const GRADUATIONS = [25, 50, 75, 100] as const
+const TIRETS_PAR_INDEX = ['', '5 3', '2 2', '7 2 2 2', '4 4', '8 3', '2 3'] as const
 
-function coordonnees(index: number, valeur: number): { x: number; y: number } {
-  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / 5
-  const r = (Math.max(0, Math.min(100, valeur)) / 100) * RAYON_MAX
+function coordonnees(
+  index: number,
+  total: number,
+  valeur: number,
+  cx: number,
+  cy: number,
+  rayonMax: number,
+): { x: number; y: number; cos: number; sin: number } {
+  const angle = -Math.PI / 2 + (index * 2 * Math.PI) / total
+  const cos = Math.cos(angle)
+  const sin = Math.sin(angle)
+  const r = (Math.max(0, Math.min(100, valeur)) / 100) * rayonMax
   return {
-    x: CX + r * Math.cos(angle),
-    y: CY + r * Math.sin(angle),
+    x: cx + r * cos,
+    y: cy + r * sin,
+    cos,
+    sin,
   }
 }
 
-function pointsPolygone(valeurs: readonly number[]): string {
+function pointsPolygone(
+  valeurs: readonly number[],
+  cx: number,
+  cy: number,
+  rayonMax: number,
+): string {
+  const total = valeurs.length
   return valeurs
     .map((v, i) => {
-      const { x, y } = coordonnees(i, v)
+      const { x, y } = coordonnees(i, total, v, cx, cy, rayonMax)
       return `${x.toFixed(1)},${y.toFixed(1)}`
     })
     .join(' ')
 }
 
-export function RadarPrioritesSvg({ premier, second }: Props) {
+export function RadarPrioritesSvg({ candidats, nbDomaines }: Props) {
   const baseId = useId()
   const titleId = `${baseId}-title`
   const descId = `${baseId}-desc`
-  const top5Premier = premier.detailsPriorites.slice(0, 5)
-  const top5Second = second ? second.detailsPriorites.slice(0, 5) : []
-  const labels = top5Premier.map(
+
+  const cleCandidats = candidats.map((c) => c.candidatId).join(',')
+  const [masques, setMasques] = useState<ReadonlySet<CandidatId>>(() => new Set())
+  const [prevCleCandidats, setPrevCleCandidats] = useState(cleCandidats)
+  if (prevCleCandidats !== cleCandidats) {
+    setPrevCleCandidats(cleCandidats)
+    setMasques(new Set())
+  }
+
+  const premier = candidats[0]
+  if (!premier) return null
+
+  const n = Math.max(3, Math.min(nbDomaines, premier.detailsPriorites.length || nbDomaines))
+  const modeLarge = n > 5
+  const viewBox = modeLarge ? '0 0 520 440' : '0 0 320 280'
+  const cx = modeLarge ? 260 : 160
+  const cy = modeLarge ? 220 : 142
+  const rayonMax = modeLarge ? 132 : 88
+  const rayonLabels = modeLarge ? 150 : 128
+  const fontSize = modeLarge ? 9 : 10
+
+  const detailsRef = premier.detailsPriorites.slice(0, n)
+  const labels = detailsRef.map(
     (d) => CATEGORIES_PROGRAMMES_PAR_ID[d.categorieId]?.labelCourt ?? d.categorieId,
   )
-  const scores1 = top5Premier.map((d) => d.score)
-  const scores2 = top5Second.map((d) => d.score)
 
-  const horsRepere1 = scores1.some((s) => s < 0 || s > 100)
-  const horsRepere2 = scores2.some((s) => s < 0 || s > 100)
+  const candidatsVisiblesAvecIndex = candidats
+    .map((cand, idx) => ({ cand, idx }))
+    .filter(({ cand }) => !masques.has(cand.candidatId))
 
-  const desc = second
-    ? `Comparaison radar sur vos 5 premières priorités entre ${premier.nom} et ${second.nom} : ` +
-      labels
-        .map((l, i) => `${l} (${fmtNombre(scores1[i], 0)} vs ${fmtNombre(scores2[i], 0)})`)
-        .join(', ')
-    : `Profil radar sur vos 5 premières priorités pour ${premier.nom} : ` +
-      labels.map((l, i) => `${l} (${fmtNombre(scores1[i], 0)})`).join(', ')
+  const horsRepere = candidatsVisiblesAvecIndex.some(({ cand }) =>
+    cand.detailsPriorites.slice(0, n).some((d) => d.score < 0 || d.score > 100),
+  )
+
+  const basculerCandidat = (id: CandidatId) => {
+    setMasques((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  const nomsVisibles = candidatsVisiblesAvecIndex.map(({ cand }) => cand.nomFamille).join(', ')
+  const desc =
+    candidatsVisiblesAvecIndex.length === 0
+      ? `Radar sur ${n} priorités : aucun candidat sélectionné.`
+      : `Radar sur vos ${n} premières priorités (${nomsVisibles}) : ` +
+        labels
+          .map((l, i) => {
+            const scores = candidatsVisiblesAvecIndex
+              .map(({ cand }) => {
+                const s = cand.detailsPriorites[i]?.score ?? 0
+                return `${cand.nomFamille} ${fmtNombre(s, 0)}`
+              })
+              .join(', ')
+            return `${l} (${scores})`
+          })
+          .join(' ; ')
 
   return (
     <div className="flex flex-col items-center">
       <svg
-        viewBox="0 0 320 280"
+        viewBox={viewBox}
         role="img"
         aria-labelledby={`${titleId} ${descId}`}
-        className="h-auto w-full max-w-[320px]"
+        className={modeLarge ? 'h-auto w-full max-w-[520px]' : 'h-auto w-full max-w-[320px]'}
       >
         <title id={titleId}>
-          {`Radar de vos 5 premières priorités : ${premier.nomFamille}${second ? ` vs ${second.nomFamille}` : ''}`}
+          {`Radar de vos ${n} premières priorités (${candidatsVisiblesAvecIndex.length} candidat${candidatsVisiblesAvecIndex.length > 1 ? 's' : ''} affiché${candidatsVisiblesAvecIndex.length > 1 ? 's' : ''})`}
         </title>
         <desc id={descId}>{desc}</desc>
 
-        {/* Graduations pentagonales */}
+        {/* Graduations polygonales à N sommets */}
         {GRADUATIONS.map((g) => (
           <polygon
             key={g}
-            points={pointsPolygone([g, g, g, g, g])}
+            points={pointsPolygone(
+              Array.from({ length: n }, () => g),
+              cx,
+              cy,
+              rayonMax,
+            )}
             fill="none"
             stroke="var(--color-line)"
             strokeWidth={g === 100 ? 1.2 : 0.8}
@@ -80,15 +142,32 @@ export function RadarPrioritesSvg({ premier, second }: Props) {
 
         {/* Axes radiaux et libellés */}
         {labels.map((label, i) => {
-          const ext = coordonnees(i, 100)
-          const posLabel = coordonnees(i, 128)
-          const textAnchor =
-            Math.abs(posLabel.x - CX) < 8 ? 'middle' : posLabel.x > CX ? 'start' : 'end'
+          const ext = coordonnees(i, n, 100, cx, cy, rayonMax)
+          const posLabel = coordonnees(i, n, (rayonLabels / rayonMax) * 100, cx, cy, rayonMax)
+          const textAnchor = modeLarge
+            ? Math.abs(posLabel.cos) < 0.15
+              ? 'middle'
+              : posLabel.cos > 0
+                ? 'start'
+                : 'end'
+            : Math.abs(posLabel.x - cx) < 8
+              ? 'middle'
+              : posLabel.x > cx
+                ? 'start'
+                : 'end'
+          const decalageY = modeLarge
+            ? posLabel.sin < -0.5
+              ? -2
+              : posLabel.sin > 0.5
+                ? 7
+                : 3
+            : 4
+
           return (
             <g key={label}>
               <line
-                x1={CX}
-                y1={CY}
+                x1={cx}
+                y1={cy}
                 x2={ext.x}
                 y2={ext.y}
                 stroke="var(--color-line)"
@@ -96,9 +175,9 @@ export function RadarPrioritesSvg({ premier, second }: Props) {
               />
               <text
                 x={posLabel.x}
-                y={posLabel.y + 4}
+                y={posLabel.y + decalageY}
                 textAnchor={textAnchor}
-                fontSize={10}
+                fontSize={fontSize}
                 fontWeight={600}
                 fill="var(--color-ink)"
               >
@@ -108,51 +187,74 @@ export function RadarPrioritesSvg({ premier, second }: Props) {
           )
         })}
 
-        {/* Polygone #2 (contour pointillé, double encodage daltonisme) */}
-        {second && (
-          <polygon
-            points={pointsPolygone(scores2)}
-            fill={second.couleurVar}
-            fillOpacity="0.10"
-            stroke={second.couleurVar}
-            strokeWidth="2"
-            strokeDasharray="5 3"
-          />
-        )}
-
-        {/* Polygone #1 (contour plein) */}
-        <polygon
-          points={pointsPolygone(scores1)}
-          fill={premier.couleurVar}
-          fillOpacity="0.22"
-          stroke={premier.couleurVar}
-          strokeWidth="2.5"
-        />
+        {/* Polygones tracés en ordre inverse pour garder #1 au-dessus */}
+        {[...candidatsVisiblesAvecIndex].reverse().map(({ cand, idx }) => {
+          const scores = cand.detailsPriorites.slice(0, n).map((d) => d.score)
+          const dash = TIRETS_PAR_INDEX[idx] ?? '4 4'
+          const estPremier = idx === 0
+          return (
+            <polygon
+              key={cand.candidatId}
+              points={pointsPolygone(scores, cx, cy, rayonMax)}
+              fill={cand.couleurVar}
+              fillOpacity={estPremier ? '0.22' : '0.08'}
+              stroke={cand.couleurVar}
+              strokeWidth={estPremier ? '2.5' : '1.8'}
+              strokeDasharray={dash || undefined}
+            />
+          )
+        })}
       </svg>
 
-      {/* Légende accessible */}
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-4 text-xs">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
-          <span
-            aria-hidden="true"
-            className="inline-block h-0.5 w-5"
-            style={{ backgroundColor: premier.couleurVar }}
-          />
-          #{premier.rang} {premier.nomFamille}
-        </span>
-        {second && (
-          <span className="inline-flex items-center gap-1.5 font-semibold text-ink-soft">
-            <span
-              aria-hidden="true"
-              className="inline-block h-0 w-5 border-t-2 border-dashed"
-              style={{ borderColor: second.couleurVar }}
-            />
-            #{second.rang} {second.nomFamille}
-          </span>
+      {/* Légende interactive accessible */}
+      <div
+        role="group"
+        aria-label="Afficher ou masquer des candidats sur le radar"
+        className="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-xs"
+      >
+        {candidats.map((cand, idx) => {
+          const estVisible = !masques.has(cand.candidatId)
+          const dash = TIRETS_PAR_INDEX[idx] ?? '4 4'
+          return (
+            <button
+              key={cand.candidatId}
+              type="button"
+              aria-pressed={estVisible}
+              onClick={() => basculerCandidat(cand.candidatId)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-semibold transition-colors ${
+                estVisible
+                  ? 'border-line bg-surface-alt text-ink hover:border-brand/60'
+                  : 'border-line/60 bg-surface text-ink-soft opacity-55 hover:opacity-85'
+              }`}
+            >
+              <svg aria-hidden="true" width="20" height="6" viewBox="0 0 20 6">
+                <line
+                  x1="0"
+                  y1="3"
+                  x2="20"
+                  y2="3"
+                  stroke={cand.couleurVar}
+                  strokeWidth="2.5"
+                  strokeDasharray={dash || undefined}
+                />
+              </svg>
+              <span className="nombre">#{cand.rang}</span>
+              <span>{cand.nomFamille}</span>
+            </button>
+          )
+        })}
+        {masques.size > 0 && (
+          <button
+            type="button"
+            onClick={() => setMasques(new Set())}
+            className="rounded-lg border border-brand/40 bg-brand-soft/60 px-2 py-1 text-xs font-semibold text-brand hover:bg-brand-soft"
+          >
+            Tout réafficher
+          </button>
         )}
       </div>
 
-      {(horsRepere1 || horsRepere2) && (
+      {horsRepere && (
         <p className="mt-1 text-center text-[10px] text-attention">
           Tracé borné visuellement à [0, 100] ; les notes exactes hors repère figurent dans la matrice.
         </p>

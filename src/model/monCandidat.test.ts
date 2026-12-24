@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from '../data/candidats'
 import { PROFILS_TYPES } from '../data/fiscaliteReference'
 import {
+  ajusterEnfantsProfil,
+  ajusterRevenuProfil,
+  basculerPassageRetraite,
   calculerComparaisonCachee,
   calculerMonCandidat,
   construireOrdrePriorites,
@@ -169,5 +172,90 @@ describe('monCandidat', () => {
       expect(ligne.scorePriorites).toBeCloseTo(sommeAttendue, 8)
       expect(ligne.scoreGlobal).toBeCloseTo(sommeAttendue, 8)
     }
+  })
+
+  it('ajuste le nombre d’enfants de façon réversible et bornée (ajusterEnfantsProfil)', () => {
+    const celib = {
+      revenuNetImposable: 30_000,
+      situationFamiliale: 'celibataire' as const,
+      nbEnfants: 0,
+      age: 34,
+      caseL: true,
+    }
+    const avec1 = ajusterEnfantsProfil(celib, 1)
+    expect(avec1.nbEnfants).toBe(1)
+    expect(avec1.situationFamiliale).toBe('parent_isole')
+    expect(avec1.aEnfantMoins3Ans).toBe(true)
+    expect(avec1.caseL).toBe(false)
+
+    const retour0 = ajusterEnfantsProfil(avec1, -1)
+    expect(retour0.nbEnfants).toBe(0)
+    expect(retour0.situationFamiliale).toBe('celibataire')
+    expect(retour0.aEnfantMoins3Ans).toBe(false)
+
+    const maxEnfants = ajusterEnfantsProfil({ ...celib, situationFamiliale: 'couple', nbEnfants: 8 }, 1)
+    expect(maxEnfants.nbEnfants).toBe(8)
+    const borneNb14 = ajusterEnfantsProfil(
+      { ...celib, situationFamiliale: 'couple', nbEnfants: 2, nbEnfants14Plus: 2 },
+      -1,
+    )
+    expect(borneNb14.nbEnfants).toBe(1)
+    expect(borneNb14.nbEnfants14Plus).toBe(1)
+  })
+
+  it('ajuste le revenu de ±20 % arrondi à 500 € et borné [0, 1 000 000] (ajusterRevenuProfil)', () => {
+    const base = {
+      revenuNetImposable: 0,
+      situationFamiliale: 'celibataire' as const,
+      nbEnfants: 0,
+      age: 30,
+    }
+    const hausseDepuisZero = ajusterRevenuProfil(base, 'hausse')
+    expect(hausseDepuisZero.revenuNetImposable).toBe(17_500)
+
+    const hausse = ajusterRevenuProfil({ ...base, revenuNetImposable: 42_000 }, 'hausse')
+    expect(hausse.revenuNetImposable).toBe(50_500)
+
+    const baisse = ajusterRevenuProfil({ ...base, revenuNetImposable: 50_500 }, 'baisse')
+    expect(baisse.revenuNetImposable).toBe(40_500)
+
+    const plafond = ajusterRevenuProfil({ ...base, revenuNetImposable: 950_000 }, 'hausse')
+    expect(plafond.revenuNetImposable).toBe(1_000_000)
+
+    const plancher = ajusterRevenuProfil(base, 'baisse')
+    expect(plancher.revenuNetImposable).toBe(0)
+  })
+
+  it('bascule et restaure proprement le passage à la retraite (basculerPassageRetraite)', () => {
+    const actif = {
+      revenuNetImposable: 40_000,
+      situationFamiliale: 'couple' as const,
+      nbEnfants: 1,
+      age: 57,
+      statutPro: 'salarie_prive' as const,
+    }
+
+    const active = basculerPassageRetraite(actif, null)
+    expect(active.snapshot).not.toBeNull()
+    expect(active.profil.statutPro).toBe('retraite')
+    expect(active.profil.age).toBe(65)
+    expect(active.profil.revenuNetImposable).toBe(28_800)
+
+    // Modification du nombre d'enfants pendant la simulation de retraite préservée au retour
+    const avecEnfantEnPlus = ajusterEnfantsProfil(active.profil, 1)
+    const desactive = basculerPassageRetraite(avecEnfantEnPlus, active.snapshot)
+    expect(desactive.snapshot).toBeNull()
+    expect(desactive.profil.statutPro).toBe('salarie_prive')
+    expect(desactive.profil.age).toBe(57)
+    expect(desactive.profil.revenuNetImposable).toBe(40_000)
+    expect(desactive.profil.nbEnfants).toBe(2)
+
+    // Déjà retraité : aucun changement ni snapshot
+    const dejaRetraite = basculerPassageRetraite(
+      { ...actif, age: 69, statutPro: 'retraite' },
+      null,
+    )
+    expect(dejaRetraite.snapshot).toBeNull()
+    expect(dejaRetraite.profil.age).toBe(69)
   })
 })

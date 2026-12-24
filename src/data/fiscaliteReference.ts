@@ -6,6 +6,25 @@ import type { CandidatId, SourceId } from '../model/types'
  * et table des mesures micro-simulées. Zéro logique ici.
  */
 
+export type TrancheAgeId = '18-24' | '25-29' | '30-49' | '50-64' | '65-74' | '75-plus'
+
+export interface TrancheAgeReference {
+  readonly id: TrancheAgeId
+  readonly label: string
+  readonly min: number
+  readonly max: number
+  readonly ageRepresentatif: number
+}
+
+export const TRANCHES_AGE: readonly TrancheAgeReference[] = [
+  { id: '18-24', label: '18–24 ans', min: 18, max: 24, ageRepresentatif: 21 },
+  { id: '25-29', label: '25–29 ans', min: 25, max: 29, ageRepresentatif: 27 },
+  { id: '30-49', label: '30–49 ans', min: 30, max: 49, ageRepresentatif: 40 },
+  { id: '50-64', label: '50–64 ans', min: 50, max: 64, ageRepresentatif: 57 },
+  { id: '65-74', label: '65–74 ans', min: 65, max: 74, ageRepresentatif: 69 },
+  { id: '75-plus', label: '75 ans et +', min: 75, max: 95, ageRepresentatif: 79 },
+]
+
 export interface TrancheBaremeIr {
   readonly plafond: number
   readonly taux: number

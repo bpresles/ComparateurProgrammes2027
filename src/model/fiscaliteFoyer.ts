@@ -2,6 +2,8 @@ import {
   BAREMES_PRESTATIONS_2026,
   BAREME_IR_2026,
   TAUX_CSG_NON_DEDUCTIBLE_2026,
+  TRANCHES_AGE,
+  type TrancheAgeReference,
 } from '../data/fiscaliteReference'
 import { BAREMES } from '../data/baremes'
 import { distributionErfs2026 } from './distribution'
@@ -82,6 +84,13 @@ export interface DiagnosticFiscalFoyer {
 }
 
 const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v))
+
+/** Retourne la tranche d'âge correspondant à un âge entier dans [18, 95], ou `null`. */
+export function trancheAgeDepuisAge(age: number | null): TrancheAgeReference | null {
+  if (age === null || !Number.isFinite(age)) return null
+  const a = Math.round(age)
+  return TRANCHES_AGE.find((t) => a >= t.min && a <= t.max) ?? null
+}
 
 export function normaliserProfilFoyer(profil: ProfilFoyer): {
   revenuNetImposable: number

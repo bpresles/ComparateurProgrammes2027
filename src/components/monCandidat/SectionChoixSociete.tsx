@@ -180,7 +180,7 @@ export function SectionChoixSociete({
           aria-valuenow={nbExplorees}
           aria-valuemin={0}
           aria-valuemax={situationsOrdonnees.length}
-          aria-label="Progression des 25 affirmations explorées"
+          aria-label={`Progression des ${situationsOrdonnees.length} affirmations explorées`}
         >
           <div
             className="h-full rounded-full bg-brand transition-all"

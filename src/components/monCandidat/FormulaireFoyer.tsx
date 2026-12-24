@@ -1,14 +1,15 @@
 import { ChevronDown, ChevronUp, Info, Minus, Plus, RotateCcw } from 'lucide-react'
 import { useId, useState } from 'react'
-import { BAREME_IR_2026 } from '../../data/fiscaliteReference'
+import { BAREME_IR_2026, TRANCHES_AGE } from '../../data/fiscaliteReference'
 import { fmtNombre } from '../../lib/format'
-import type {
-  DiagnosticFiscalFoyer,
-  ExpositionPatrimoine,
-  LogementFoyer,
-  ProfilFoyer,
-  SituationFamiliale,
-  StatutPro,
+import {
+  trancheAgeDepuisAge,
+  type DiagnosticFiscalFoyer,
+  type ExpositionPatrimoine,
+  type LogementFoyer,
+  type ProfilFoyer,
+  type SituationFamiliale,
+  type StatutPro,
 } from '../../model/fiscaliteFoyer'
 
 /**
@@ -116,7 +117,7 @@ export function listerChampsManquantsFoyer(saisie: SaisieFoyer): string[] {
     saisie.age < 18 ||
     saisie.age > 95
   ) {
-    manquants.push('âge (18–95 ans)')
+    manquants.push('tranche d’âge')
   }
   return manquants
 }
@@ -176,8 +177,10 @@ export function FormulaireFoyer({ saisie, diagnostic, resetKey = 0, onChange, on
     (saisie.situationFamiliale === 'celibataire' || saisie.situationFamiliale === 'veuf') &&
     saisie.nbEnfants === 0
 
+  const trancheActive = trancheAgeDepuisAge(saisie.age)
+
   const afficherCaseTroisEnfants =
-    saisie.statutPro === 'retraite' || (saisie.age !== null && saisie.age >= 60)
+    saisie.statutPro === 'retraite' || (saisie.age !== null && saisie.age >= 50)
 
   const majSituation = (situationFamiliale: SituationFamiliale) => {
     const nbEnfants =
@@ -436,31 +439,34 @@ export function FormulaireFoyer({ saisie, diagnostic, resetKey = 0, onChange, on
         </div>
 
         <div>
-          <label htmlFor={`${baseId}-age-declarant`} className="block text-xs font-semibold text-ink">
-            Âge (déclarant principal) <span aria-hidden="true">*</span>
-          </label>
-          <input
-            id={`${baseId}-age-declarant`}
-            type="number"
-            min={18}
-            max={95}
-            required
-            placeholder="Ex. 41"
-            value={saisie.age ?? ''}
-            onChange={(e) => {
-              const brut = e.target.value
-              if (brut.trim() === '') {
-                onChange({ ...saisie, age: null })
-                return
-              }
-              const age = Number(brut)
-              if (Number.isFinite(age)) {
-                onChange({ ...saisie, age: Math.round(age) })
-              }
-            }}
-            className="nombre mt-1.5 w-full rounded-lg border border-line bg-surface-alt px-3 py-2 text-sm font-semibold text-ink"
-          />
-          <p className="mt-1 text-[11px] text-ink-soft">Entre 18 et 95 ans.</p>
+          <span className="block text-xs font-semibold text-ink">
+            Tranche d’âge (déclarant principal) <span aria-hidden="true">*</span>
+          </span>
+          <div
+            role="radiogroup"
+            aria-label="Tranche d’âge (déclarant principal)"
+            className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+          >
+            {TRANCHES_AGE.map((tranche) => {
+              const actif = trancheActive?.id === tranche.id
+              return (
+                <button
+                  key={tranche.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={actif}
+                  onClick={() => onChange({ ...saisie, age: tranche.ageRepresentatif })}
+                  className={`nombre rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
+                    actif
+                      ? 'border-brand bg-brand text-on-brand'
+                      : 'border-line bg-surface-alt text-ink hover:border-brand/60'
+                  }`}
+                >
+                  {tranche.label}
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
 

@@ -13,6 +13,7 @@ import {
   normaliserProfilFoyer,
   type DiagnosticFiscalFoyer,
   type ProfilFoyer,
+  type StatutPro,
 } from './fiscaliteFoyer'
 import {
   evaluerImpactFoyerProgramme,
@@ -21,6 +22,10 @@ import {
   type ImpactFoyerProgramme,
 } from './impactFoyer'
 import type { CategorieProgrammeId } from './programmesTypes'
+import {
+  evaluerImpactsServicesPublicsCandidat,
+  type ImpactServicePublicFoyer,
+} from './servicesPublicsFoyer'
 import type { CandidatId, ProgrammeCandidat, ScenarioExecution } from './types'
 
 /**
@@ -88,6 +93,7 @@ export interface LigneClassementMonCandidat {
   readonly scoreGlobal: number
   readonly perimetrePartiel: boolean
   readonly impactFoyer: ImpactFoyerProgramme
+  readonly impactsServicesPublics: readonly ImpactServicePublicFoyer[]
   readonly detailsPriorites: readonly DetailPrioriteCandidat[]
 }
 
@@ -312,6 +318,12 @@ function calculerClassementPourScenario(
       gammaEffectif,
     )
 
+    const impactsServicesPublics = evaluerImpactsServicesPublicsCandidat(
+      profil,
+      prog.id,
+      comparaison,
+    )
+
     bruts.push({
       candidatId: prog.id,
       nom: prog.nom,
@@ -326,6 +338,7 @@ function calculerClassementPourScenario(
       scoreGlobal,
       perimetrePartiel: impactFoyer.perimetrePartiel,
       impactFoyer,
+      impactsServicesPublics,
       detailsPriorites,
     })
   }
@@ -445,6 +458,126 @@ export function calculerMonCandidat(entree: EntreeMonCandidat): ResultatMonCandi
     },
     alertesAxesSociete: alertes,
     totalAxesChoixDeSociete: total,
+  }
+}
+
+export interface SnapshotAvantRetraite {
+  readonly statutPro?: StatutPro
+  readonly age: number
+  readonly revenuAvant: number
+  readonly revenuApres: number
+}
+
+/**
+ * Ajuste le nombre d'enfants à charge d'un profil foyer (+1 ou -1) de façon pure et immuable.
+ */
+export function ajusterEnfantsProfil(profil: ProfilFoyer, delta: -1 | 1): ProfilFoyer {
+  const norm = normaliserProfilFoyer(profil)
+  if (delta === 1) {
+    const nouveauNb = Math.min(8, norm.nbEnfants + 1)
+    const situationFamiliale =
+      norm.situationFamiliale === 'celibataire' && norm.nbEnfants === 0
+        ? 'parent_isole'
+        : norm.situationFamiliale
+    return {
+      ...norm,
+      nbEnfants: nouveauNb,
+      situationFamiliale,
+      aEnfantMoins3Ans: true,
+      caseL: false,
+    }
+  }
+  const nouveauNb = Math.max(0, norm.nbEnfants - 1)
+  const nbEnfants14Plus = Math.min(norm.nbEnfants14Plus, nouveauNb)
+  return {
+    ...norm,
+    nbEnfants: nouveauNb,
+    nbEnfants14Plus,
+    aEnfantMoins3Ans: nouveauNb === 0 ? false : norm.aEnfantMoins3Ans,
+    situationFamiliale:
+      nouveauNb === 0 && norm.situationFamiliale === 'parent_isole'
+        ? 'celibataire'
+        : norm.situationFamiliale,
+  }
+}
+
+/**
+ * Ajuste le revenu net imposable de ±20 % (arrondi à 500 €, borné dans [0, 1 000 000]) de façon pure.
+ */
+export function ajusterRevenuProfil(
+  profil: ProfilFoyer,
+  direction: 'hausse' | 'baisse',
+): ProfilFoyer {
+  const norm = normaliserProfilFoyer(profil)
+  if (direction === 'hausse') {
+    const revenuNetImposable =
+      norm.revenuNetImposable <= 0
+        ? 17_500
+        : Math.min(1_000_000, Math.round((norm.revenuNetImposable * 1.2) / 500) * 500)
+    return {
+      ...norm,
+      revenuNetImposable,
+    }
+  }
+  const revenuNetImposable = Math.max(
+    0,
+    Math.round((norm.revenuNetImposable * 0.8) / 500) * 500,
+  )
+  return {
+    ...norm,
+    revenuNetImposable,
+  }
+}
+
+/**
+ * Active ou désactive une simulation réversible de passage à la retraite.
+ * Préserve les éventuelles modifications sur le nombre d'enfants effectuées entre-temps.
+ */
+export function basculerPassageRetraite(
+  profil: ProfilFoyer,
+  snapshotActuel: SnapshotAvantRetraite | null,
+): { profil: ProfilFoyer; snapshot: SnapshotAvantRetraite | null } {
+  const norm = normaliserProfilFoyer(profil)
+  const taux = PARAMETRES_MESURES_MICRO.tauxRemplacementRetraiteIndicatif
+
+  if (snapshotActuel === null) {
+    if (norm.statutPro === 'retraite') {
+      return { profil, snapshot: null }
+    }
+    const pensionEstimee = Math.round(norm.revenuNetImposable * taux)
+    const snapshot: SnapshotAvantRetraite = {
+      statutPro: profil.statutPro ?? norm.statutPro,
+      age: norm.age,
+      revenuAvant: norm.revenuNetImposable,
+      revenuApres: pensionEstimee,
+    }
+    return {
+      profil: {
+        ...norm,
+        statutPro: 'retraite',
+        age: Math.max(norm.age, 65),
+        revenuNetImposable: pensionEstimee,
+      },
+      snapshot,
+    }
+  }
+
+  const revenuRestaure =
+    norm.revenuNetImposable === snapshotActuel.revenuApres
+      ? snapshotActuel.revenuAvant
+      : Math.min(
+          1_000_000,
+          Math.max(0, Math.round(norm.revenuNetImposable / taux / 500) * 500),
+        )
+
+  return {
+    profil: {
+      ...norm,
+      statutPro: snapshotActuel.statutPro,
+      age: snapshotActuel.age,
+      revenuNetImposable: revenuRestaure,
+    },
+    snapshot: null,
   }
 }
 
