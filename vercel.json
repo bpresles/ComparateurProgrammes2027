@@ -3,7 +3,12 @@
   "buildCommand": "bun run build",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/qui-veut-etre-mon-president/:token", "destination": "/api/podium?r=:token" },
+    { "source": "/p/:token", "destination": "/api/podium?r=:token" }
+  ],
   "redirects": [
+    { "source": "/mon-candidat", "destination": "/qui-veut-etre-mon-president", "permanent": true },
     { "source": "/programmes", "destination": "/", "permanent": true },
     { "source": "/programmes/economie", "destination": "/", "permanent": true },
     {

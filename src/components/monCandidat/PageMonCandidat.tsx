@@ -42,13 +42,13 @@ import {
   type SaisieFoyer,
 } from './FormulaireFoyer'
 import { MatricePriorites } from './MatricePriorites'
+import { PonderationModele } from './PonderationModele'
 import { SectionChoixSociete } from './SectionChoixSociete'
 import { SelecteurPriorites } from './SelecteurPriorites'
 import { TiroirTransparence } from './TiroirTransparence'
 
 interface Props {
   scenario: ScenarioExecution
-  onChangerScenario: (scenario: ScenarioExecution) => void
   onNaviguer: (href: string) => void
 }
 
@@ -77,7 +77,6 @@ function saisieDepuisProfil(p: ProfilFoyer): SaisieFoyer {
 
 export function PageMonCandidat({
   scenario,
-  onChangerScenario,
   onNaviguer,
 }: Props) {
   const etatSauvegarde = useSyncExternalStore(
@@ -525,6 +524,7 @@ export function PageMonCandidat({
             </div>
           </div>
 
+          <PonderationModele resultat={resultat} />
           <CarteHeroResultat
             resultat={resultat}
             onNaviguer={onNaviguer}
@@ -532,7 +532,6 @@ export function PageMonCandidat({
           />
           <ClassementPersonnalise
             resultat={resultat}
-            onChangerScenario={onChangerScenario}
             onSelectionnerCandidat={setCandidatDetailId}
           />
           <MatricePriorites resultat={resultat} />

@@ -86,7 +86,6 @@ export default function App({ urlInitiale }: Props) {
         ) : etat.vue === 'mon-candidat' ? (
           <PageMonCandidat
             scenario={etat.scenarioEffectif}
-            onChangerScenario={etat.setScenario}
             onNaviguer={naviguerAvecScroll}
           />
         ) : etat.vue === 'mentions-legales' ? (

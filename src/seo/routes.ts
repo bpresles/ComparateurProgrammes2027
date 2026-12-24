@@ -104,7 +104,7 @@ export function urlClassement(): string {
 }
 
 export function urlMonCandidat(): string {
-  return '/mon-candidat'
+  return '/qui-veut-etre-mon-president'
 }
 
 export function urlClassementDomaine(domaine: DomaineClassement): string {

@@ -2,6 +2,11 @@ import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques/categories'
 import type { ResultatMonCandidat } from '../model/monCandidat'
 import type { ScenarioExecution } from '../model/types'
 import { obtenirSiteUrl } from '../seo/config'
+import { urlMonCandidat } from '../seo/routes'
+import {
+  construireUrlPodiumPartage,
+  encoderTokenPodium,
+} from './podiumPartageCodec'
 
 /**
  * Export anonyme local (texte copié, partage social ou PNG via Canvas navigateur).
@@ -55,7 +60,24 @@ function formaterScore(score: number): string {
 }
 
 export function obtenirUrlSitePartage(): string {
-  return `${obtenirSiteUrl()}/mon-candidat`
+  return `${obtenirSiteUrl()}${urlMonCandidat()}`
+}
+
+/**
+ * Construit l'URL de partage Open Graph dynamique (`/p/<token>`) pour X et Bluesky.
+ * Ne contient aucune donnée personnelle ni fiscale (uniquement le Top 3, scénario, horizon et Top 5 priorités).
+ */
+export function obtenirUrlPartagePodium(resultat: ResultatMonCandidat): string {
+  const token = encoderTokenPodium({
+    podium: resultat.classement.slice(0, 3).map((l) => ({
+      id: l.candidatId,
+      scoreGlobal: l.scoreGlobal,
+    })),
+    scenario: resultat.scenario,
+    horizon: resultat.horizon,
+    prioritesTop5: resultat.priorites.slice(0, 5),
+  })
+  return construireUrlPodiumPartage(obtenirSiteUrl(), token)
 }
 
 /** Construit le contenu structuré et strictement anonyme de la carte PNG de partage. */
@@ -100,22 +122,27 @@ export function construireContenuCartePartage(
   }
 }
 
+const MEDAILLES = ['🥇', '🥈', '🥉'] as const
+
 /**
- * Formate un résumé court et strictement anonyme (≤ 210 caractères) compatible
- * avec les limites de X (280 car.) et Bluesky (300 graphèmes) une fois l'URL ajoutée.
+ * Formate un résumé court, espacé, accrocheur et strictement anonyme
+ * compatible avec les limites de X (280 car.) et Bluesky (300 graphèmes) une fois l'URL ajoutée.
  */
 export function formaterTextePartageSocial(resultat: ResultatMonCandidat): string {
-  const entete = `Mon podium 2027 (${resultat.horizon}) :`
   const top3 = resultat.classement.slice(0, 3)
-  const complet = `${entete}\n${top3
-    .map((l) => `#${l.rang} ${l.nom} (${formaterScore(l.scoreGlobal)}/100)`)
-    .join(' · ')}`
-  if (complet.length <= 210) return complet
+  const lignesPodium = top3.map((l, i) => `${MEDAILLES[i] ?? `#${l.rang}`} ${l.nom}`)
 
-  const compact = `${entete}\n${top3
-    .map((l) => `#${l.rang} ${l.nomFamille} (${formaterScore(l.scoreGlobal)})`)
-    .join(' · ')}`
-  return compact.length <= 210 ? compact : `${compact.slice(0, 207)}…`
+  return [
+    '🗳️ Qui veut être mon président ? 🇫🇷',
+    '',
+    '🏆 Mon podium :',
+    '',
+    ...lignesPodium,
+    '',
+    '#Presidentielle2027',
+    '',
+    'Vous aussi, découvrez vos candidats 👉',
+  ].join('\n')
 }
 
 /** Construit l'URL de partage social pour la plateforme ciblée. */
@@ -124,13 +151,32 @@ export function construireUrlPartageSocial(
   resultat: ResultatMonCandidat,
 ): string {
   const texte = formaterTextePartageSocial(resultat)
-  const url = obtenirUrlSitePartage()
 
   switch (plateforme) {
-    case 'x':
-      return `https://x.com/intent/post?text=${encodeURIComponent(texte)}&url=${encodeURIComponent(url)}`
-    case 'bluesky':
-      return `https://bsky.app/intent/compose?text=${encodeURIComponent(`${texte}\n${url}`)}`
+    case 'x': {
+      const urlTest = obtenirUrlSitePartage()
+      const urlPodium = obtenirUrlPartagePodium(resultat)
+      const contenuX = `${texte} ${urlTest}\n\n🖼️ ${urlPodium}`
+      return `https://x.com/intent/post?text=${encodeURIComponent(contenuX)}`
+    }
+    case 'bluesky': {
+      const urlTest = obtenirUrlSitePartage()
+      const urlPodium = obtenirUrlPartagePodium(resultat)
+      const top3 = resultat.classement.slice(0, 3)
+      const lignesPodium = top3.map((l, i) => `${MEDAILLES[i] ?? `#${l.rang}`} ${l.nom}`)
+      const contenuBsky = [
+        '🗳️ Qui veut être mon président ? 🇫🇷',
+        '',
+        '🏆 Mon podium :',
+        ...lignesPodium,
+        '',
+        `🖼️ ${urlPodium}`,
+        '',
+        '#Presidentielle2027',
+        `Vous aussi, faites le test 👉 ${urlTest}`,
+      ].join('\n')
+      return `https://bsky.app/intent/compose?text=${encodeURIComponent(contenuBsky)}`
+    }
     case 'instagram':
       return 'https://www.instagram.com/'
     case 'tiktok':
@@ -141,9 +187,10 @@ export function construireUrlPartageSocial(
 /** Formate un résumé texte anonyme prêt à être copié ou partagé. */
 export function formaterResumeAnonyme(resultat: ResultatMonCandidat): string {
   const top3 = resultat.classement.slice(0, 3)
-  const lignesPodium = top3.map((ligne) => {
+  const lignesPodium = top3.map((ligne, idx) => {
+    const medaille = MEDAILLES[idx] ?? '•'
     const suffixePartiel = ligne.perimetrePartiel ? ' [périmètre partiel]' : ''
-    return `${ligne.rang}. ${ligne.nom} — ${formaterScore(ligne.scoreGlobal)} / 100${suffixePartiel}`
+    return `${medaille} ${ligne.rang}. ${ligne.nom} — ${formaterScore(ligne.scoreGlobal)} / 100${suffixePartiel}`
   })
 
   const lignesPriorites = resultat.priorites
@@ -151,16 +198,16 @@ export function formaterResumeAnonyme(resultat: ResultatMonCandidat): string {
     .map((id, index) => `#${index + 1} ${libelleDomaine(id)}`)
 
   return [
-    'Qui veut être mon président ? — Comparateur Présidentielle 2027',
-    `Hypothèse : ${LABELS_SCENARIO[resultat.scenario]} · Horizon ${resultat.horizon}`,
+    '🗳️ Qui veut être mon président ? — Comparateur Présidentielle 2027',
+    `📊 Hypothèse : ${LABELS_SCENARIO[resultat.scenario]} · Horizon ${resultat.horizon}`,
     '',
-    'Podium :',
+    '🏆 Podium :',
     ...lignesPodium,
     '',
-    `Top 5 priorités : ${lignesPriorites.join(' · ')}`,
+    `🎯 Top 5 priorités : ${lignesPriorites.join(' · ')}`,
     '',
-    'Simulation 100 % locale et anonyme — aucune donnée personnelle partagée.',
-    `Simulez votre résultat : ${obtenirUrlSitePartage()}`,
+    '🔒 Simulation 100 % locale et anonyme — aucune donnée personnelle partagée.',
+    `👉 Faites le test gratuitement : ${obtenirUrlSitePartage()}`,
   ].join('\n')
 }
 

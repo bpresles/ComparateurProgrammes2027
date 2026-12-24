@@ -267,7 +267,13 @@ export function lireRouteComparateur(pathname: string, search = ''): EtatCompara
     return { ...base, vue: 'comparateur' }
   }
 
-  if (path === '/mon-candidat') {
+  if (
+    path === '/qui-veut-etre-mon-president' ||
+    path.startsWith('/qui-veut-etre-mon-president/') ||
+    path === '/mon-candidat' ||
+    path === '/p' ||
+    path.startsWith('/p/')
+  ) {
     return { ...base, vue: 'mon-candidat' }
   }
 

@@ -16,6 +16,7 @@ import {
 } from './FormulaireFoyer'
 import { MatricePriorites } from './MatricePriorites'
 import { PageMonCandidat } from './PageMonCandidat'
+import { PonderationModele } from './PonderationModele'
 import { RadarPrioritesSvg } from './RadarPrioritesSvg'
 import { SectionChoixSociete } from './SectionChoixSociete'
 import { calculerIndexCibleInsertion, SelecteurPriorites } from './SelecteurPriorites'
@@ -28,7 +29,6 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     const html = renderToStaticMarkup(
       <PageMonCandidat
         scenario="median"
-        onChangerScenario={noop}
         onNaviguer={noop}
       />,
     )
@@ -160,22 +160,28 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(construireProfilFoyer(parentIsoleZeroEnfant)).toBeNull()
   })
 
-  it('rend ClassementPersonnalise sans curseur range avec poids fixes et badge Polony', () => {
+  it('rend PonderationModele et ClassementPersonnalise sans sélecteur de scénario ni curseur range', () => {
     const resultat = calculerMonCandidat({
       profil: PROFILS_TYPES[2],
       priorites: PROFILS_TYPES[2].priorites,
       scenario: 'median',
     })
+    const htmlPond = renderToStaticMarkup(<PonderationModele resultat={resultat} />)
+    expect(htmlPond).toContain('Pondération du modèle')
+    expect(htmlPond).toContain('40 % Impact foyer')
+    expect(htmlPond).not.toContain('Scénarios :')
+    expect(htmlPond).not.toContain('type="range"')
+
     const html = renderToStaticMarkup(
       <ClassementPersonnalise
         resultat={resultat}
-        onChangerScenario={noop}
         onSelectionnerCandidat={noop}
       />,
     )
+    expect(html).toContain('Classement complet')
     expect(html).toContain('Périmètre partiel')
-    expect(html).toContain('Pondération du modèle')
-    expect(html).toContain('40 % Impact foyer')
+    expect(html).not.toContain('Pondération du modèle')
+    expect(html).not.toContain('Scénarios :')
     expect(html).not.toContain('type="range"')
   })
 
@@ -381,7 +387,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
         onBasculerTheme={noop}
       />,
     )
-    expect(html).toContain('href="/mon-candidat"')
+    expect(html).toContain('href="/qui-veut-etre-mon-president"')
     expect(html).toContain('Qui veut être mon président ?')
     expect(html).toContain('aria-current="page"')
   })

@@ -11,7 +11,7 @@ export default tseslint.config(
     languageOptions: { ecmaVersion: 2023, globals: globals.browser },
   },
   {
-    files: ['scripts/**/*.ts'],
+    files: ['vite.config.ts', 'scripts/**/*.ts', 'api/**/*.ts'],
     languageOptions: { ecmaVersion: 2023, globals: globals.node },
   },
 )

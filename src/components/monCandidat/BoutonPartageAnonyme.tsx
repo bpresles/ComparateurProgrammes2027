@@ -128,6 +128,23 @@ export function BoutonPartageAnonyme({ resultat }: Props) {
 
   const partagerSurReseau = async (plateforme: PlateformePartageSocial) => {
     if (typeof window === 'undefined') return
+    const nomPlateforme =
+      PLATEFORMES.find((item) => item.id === plateforme)?.label ?? plateforme
+
+    // X et Bluesky : lien du simulateur + lien Open Graph du podium (/p/<token>)
+    if (plateforme === 'x' || plateforme === 'bluesky') {
+      window.open(
+        construireUrlPartageSocial(plateforme, resultat),
+        '_blank',
+        'noopener,noreferrer',
+      )
+      afficherMessageTemporaire(
+        `Fenêtre ${nomPlateforme} ouverte avec l’aperçu dynamique de votre podium.`,
+      )
+      return
+    }
+
+    // Instagram et TikTok : partage direct du fichier PNG (Web Share API mobile ou téléchargement desktop)
     setPartageEnCours(plateforme)
     try {
       const blob = await genererPngCartePartage(resultat)
@@ -143,53 +160,22 @@ export function BoutonPartageAnonyme({ resultat }: Props) {
         typeof navigator.canShare === 'function' &&
         navigator.canShare({ files: [fichier] })
 
-      const nomPlateforme =
-        PLATEFORMES.find((item) => item.id === plateforme)?.label ?? plateforme
-
-      if (plateforme === 'instagram' || plateforme === 'tiktok') {
-        if (peutPartagerFichiers) {
-          try {
-            await navigator.share({ files: [fichier], title: titre, text: `${texte}\n${url}` })
-            return
-          } catch (err) {
-            if (err instanceof Error && err.name === 'AbortError') return
-          }
-        }
-        await tenterCopieImage(blob)
-        declencherTelechargementPng(blob)
-        window.open(
-          construireUrlPartageSocial(plateforme, resultat),
-          '_blank',
-          'noopener,noreferrer',
-        )
-        afficherMessageTemporaire(`Image PNG téléchargée — importez-la sur ${nomPlateforme}.`)
-        return
-      }
-
-      const estTactile = window.matchMedia?.('(pointer: coarse)').matches ?? false
-      if (estTactile && peutPartagerFichiers) {
+      if (peutPartagerFichiers) {
         try {
-          await navigator.share({ files: [fichier], title: titre, text: `${texte}\n${url}` })
+          await navigator.share({ files: [fichier], title: titre, text: `${texte} ${url}` })
           return
         } catch (err) {
           if (err instanceof Error && err.name === 'AbortError') return
         }
       }
-
-      const imageCopiee = await tenterCopieImage(blob)
-      if (!imageCopiee) {
-        declencherTelechargementPng(blob)
-      }
+      await tenterCopieImage(blob)
+      declencherTelechargementPng(blob)
       window.open(
         construireUrlPartageSocial(plateforme, resultat),
         '_blank',
         'noopener,noreferrer',
       )
-      afficherMessageTemporaire(
-        imageCopiee
-          ? `Image PNG copiée — collez-la (Ctrl+V / ⌘V) dans votre post ${nomPlateforme}.`
-          : `Image PNG téléchargée — joignez-la à votre post ${nomPlateforme}.`,
-      )
+      afficherMessageTemporaire(`Image PNG téléchargée — importez-la sur ${nomPlateforme}.`)
     } finally {
       setPartageEnCours(null)
     }

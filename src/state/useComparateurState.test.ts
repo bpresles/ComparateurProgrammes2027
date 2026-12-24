@@ -273,22 +273,38 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     })
   })
 
-  it('gère /mon-candidat sans aucune donnée personnelle ni modeEval dans l’URL', () => {
-    const defaut = lireRouteComparateur('/mon-candidat', '')
+  it('gère /qui-veut-etre-mon-president (et alias /mon-candidat, /p/:token) sans donnée personnelle ni modeEval', () => {
+    const defaut = lireRouteComparateur('/qui-veut-etre-mon-president', '')
     expect(defaut.vue).toBe('mon-candidat')
     expect(defaut.scenario).toBe('median')
     expect(defaut.modeEvaluation).toBe('fond')
-    expect(construireUrlComparateur(defaut)).toBe('/mon-candidat')
+    expect(construireUrlComparateur(defaut)).toBe('/qui-veut-etre-mon-president')
+
+    // Rétro-compatibilité de l'ancien slug et des sous-chemins de partage Open Graph
+    const ancienAlias = lireRouteComparateur('/mon-candidat', '')
+    expect(ancienAlias.vue).toBe('mon-candidat')
+    expect(construireUrlComparateur(ancienAlias)).toBe('/qui-veut-etre-mon-president')
+
+    const partageLong = lireRouteComparateur(
+      '/qui-veut-etre-mon-president/me577-gl556-ph523-m32-eldmsaedem',
+      '',
+    )
+    expect(partageLong.vue).toBe('mon-candidat')
+    expect(construireUrlComparateur(partageLong)).toBe('/qui-veut-etre-mon-president')
+
+    const partageCourt = lireRouteComparateur('/p/me577-gl556-ph523-m32-eldmsaedem', '')
+    expect(partageCourt.vue).toBe('mon-candidat')
+    expect(construireUrlComparateur(partageCourt)).toBe('/qui-veut-etre-mon-president')
 
     const avecOptions = lireRouteComparateur(
-      '/mon-candidat',
+      '/qui-veut-etre-mon-president',
       '?scenario=rupture&modeEval=forme&revenu=56000&enfants=2&age=41',
     )
     expect(avecOptions.vue).toBe('mon-candidat')
     expect(avecOptions.scenario).toBe('rupture')
     // Aucune donnée personnelle ni modeEval ne doit être sérialisé
     const url = construireUrlComparateur(avecOptions)
-    expect(url).toBe('/mon-candidat?scenario=rupture')
+    expect(url).toBe('/qui-veut-etre-mon-president?scenario=rupture')
     expect(url).not.toContain('modeEval')
     expect(url).not.toContain('revenu')
     expect(url).not.toContain('enfants')
