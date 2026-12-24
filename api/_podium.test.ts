@@ -202,14 +202,10 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     // Signature magique PNG : 0x89 0x50 0x4E 0x47
     expect(Array.from(bytes.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
 
-    const resHeadOg = await headOgPodium(
-      new Request(`https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=${token}`, {
-        method: 'HEAD',
-      }),
-    )
+    const resHeadOg = headOgPodium()
     expect(resHeadOg.status).toBe(200)
     expect(resHeadOg.headers.get('Content-Type')).toContain('image/png')
-    expect(Number(resHeadOg.headers.get('Content-Length'))).toBe(bytes.length)
+    expect(resHeadOg.headers.get('Access-Control-Allow-Origin')).toBe('*')
     expect(resHeadOg.headers.get('Cache-Control')).toBe(
       'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000',
     )

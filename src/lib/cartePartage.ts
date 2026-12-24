@@ -150,13 +150,25 @@ export function construireUrlPartageSocial(
   plateforme: PlateformePartageSocial,
   resultat: ResultatMonCandidat,
 ): string {
-  const texte = formaterTextePartageSocial(resultat)
-
   switch (plateforme) {
     case 'x': {
       const urlTest = obtenirUrlSitePartage()
       const urlPodium = obtenirUrlPartagePodium(resultat)
-      const contenuX = `${texte} ${urlTest}\n\n🖼️ ${urlPodium}`
+      const top3 = resultat.classement.slice(0, 3)
+      const lignesPodium = top3.map((l, i) => `${MEDAILLES[i] ?? `#${l.rang}`} ${l.nom}`)
+      const contenuX = [
+        '🗳️ Qui veut être mon président ? 🇫🇷',
+        '',
+        '🏆 Mon podium :',
+        '',
+        ...lignesPodium,
+        '',
+        `🖼️ ${urlPodium}`,
+        '',
+        '#Presidentielle2027',
+        '',
+        `Vous aussi, découvrez vos candidats 👉 ${urlTest}`,
+      ].join('\n')
       return `https://x.com/intent/post?text=${encodeURIComponent(contenuX)}`
     }
     case 'bluesky': {

@@ -98,12 +98,26 @@ describe('cartePartage', () => {
     expect(urlPodium).not.toContain('parent')
     expect(urlPodium).not.toContain('patrimoine')
 
-    // X : lien du test à droite de 👉, lien image /p/<token> séparé en toute fin (dernière URL = aperçu X)
+    // X : lien image /p/<token> en première URL (aperçu), lien du test séparé à droite de 👉 en fin de tweet
     const urlX = construireUrlPartageSocial('x', resultatTest)
-    const contenuX = `${texte} ${urlTest}\n\n🖼️ ${urlPodium}`
+    const contenuX = [
+      '🗳️ Qui veut être mon président ? 🇫🇷',
+      '',
+      '🏆 Mon podium :',
+      '',
+      `🥇 ${resultatTest.classement[0].nom}`,
+      `🥈 ${resultatTest.classement[1].nom}`,
+      `🥉 ${resultatTest.classement[2].nom}`,
+      '',
+      `🖼️ ${urlPodium}`,
+      '',
+      '#Presidentielle2027',
+      '',
+      `Vous aussi, découvrez vos candidats 👉 ${urlTest}`,
+    ].join('\n')
     expect(urlX).toBe(`https://x.com/intent/post?text=${encodeURIComponent(contenuX)}`)
-    expect(contenuX).toContain(`Vous aussi, découvrez vos candidats 👉 ${urlTest}`)
-    expect(contenuX.endsWith(`🖼️ ${urlPodium}`)).toBe(true)
+    expect(contenuX.indexOf(urlPodium)).toBeLessThan(contenuX.indexOf(urlTest))
+    expect(contenuX.endsWith(`Vous aussi, découvrez vos candidats 👉 ${urlTest}`)).toBe(true)
 
     const compterPoidsX = (msg: string): number => {
       const sansUrls = msg.replace(/https?:\/\/\S+/g, 'x'.repeat(23))
@@ -160,11 +174,11 @@ describe('cartePartage', () => {
       `🥈 ${piresNoms[1]}`,
       `🥉 ${piresNoms[2]}`,
       '',
+      `🖼️ ${urlPodium}`,
+      '',
       '#Presidentielle2027',
       '',
       `Vous aussi, découvrez vos candidats 👉 ${urlTest}`,
-      '',
-      `🖼️ ${urlPodium}`,
     ].join('\n')
     expect(compterPoidsX(contenuXPireCas)).toBeLessThanOrEqual(280)
 

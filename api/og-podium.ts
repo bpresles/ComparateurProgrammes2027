@@ -641,6 +641,9 @@ function rendreCarteGenerique(): ReactElement {
   )
 }
 
+const CACHE_CONTROL_OG =
+  'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000'
+
 async function genererReponsePng(request: Request): Promise<Response> {
   const url = new URL(request.url)
   const decode = decoderTokenPodium(url.searchParams.get('r'))
@@ -657,7 +660,8 @@ async function genererReponsePng(request: Request): Promise<Response> {
     headers: {
       'Content-Type': 'image/png',
       'Content-Length': String(png.byteLength),
-      'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': CACHE_CONTROL_OG,
     },
   })
 }
@@ -671,13 +675,16 @@ export async function GET(request: Request): Promise<Response> {
 }
 
 /**
- * Support explicite de HEAD pour les crawlers sociaux (ex. Twitterbot/X) qui vérifient
- * l'image avant de la télécharger.
+ * Support explicite et instantané de HEAD (sans rendu Satori/WASM) pour les crawlers sociaux
+ * (ex. Twitterbot/X) qui vérifient l'URL de l'image avant de la télécharger.
  */
-export async function HEAD(request: Request): Promise<Response> {
-  const res = await genererReponsePng(request)
+export function HEAD(): Response {
   return new Response(null, {
-    status: res.status,
-    headers: res.headers,
+    status: 200,
+    headers: {
+      'Content-Type': 'image/png',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': CACHE_CONTROL_OG,
+    },
   })
 }
