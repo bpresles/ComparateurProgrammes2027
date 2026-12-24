@@ -5,7 +5,7 @@ import {
   LABELS_SCENARIO_PODIUM,
   type EntreePodiumDecodee,
   type PodiumDecode,
-} from '../src/lib/podiumPartageCodec'
+} from './_podiumCodec.js'
 
 const URL_AFFICHAGE = 'comparateur-programmes-2027.balivernologie.info/qui-veut-etre-mon-president'
 

@@ -1,7 +1,7 @@
 import {
   decoderTokenPodium,
   LABELS_SCENARIO_PODIUM,
-} from '../src/lib/podiumPartageCodec'
+} from './_podiumCodec.js'
 
 const DEFAULT_ORIGIN = 'https://comparateur-programmes-2027.balivernologie.info'
 const SITE_NAME = 'Balivernologie'
