@@ -1,10 +1,12 @@
 import { ArrowLeft, ArrowRight, RotateCcw, ShieldCheck } from 'lucide-react'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
-import { SITUATIONS_CHOIX_SOCIETE, type ReponseLikert } from '../../data/choixSociete'
+import { GRAINE_TIRAGE_DEFAUT, type ReponseLikert } from '../../data/choixSociete'
 import type { ProfilTypeReference } from '../../data/fiscaliteReference'
 import {
   estSituationExploree,
-  ordonnerSituationsEntrelacees,
+  genererGraineAleatoire,
+  genererTirageChoixSociete,
+  ordonnerEtapesDomaines,
   type ReponsesChoixSociete,
 } from '../../model/choixSociete'
 import { diagnostiquerFiscaliteFoyer, type ProfilFoyer } from '../../model/fiscaliteFoyer'
@@ -91,8 +93,10 @@ export function PageMonCandidat({
   const [saisieFoyer, setSaisieFoyer] = useState<SaisieFoyer>(SAISIE_FOYER_VIDE)
   const [priorites, setPriorites] = useState<CategorieProgrammeId[]>([...ORDRE_PRIORITES_DEFAUT])
   const [etape2Confirmee, setEtape2Confirmee] = useState(false)
+  const [graineTirage, setGraineTirage] = useState<number>(GRAINE_TIRAGE_DEFAUT)
+  const [tirageInitialise, setTirageInitialise] = useState(false)
   const [reponsesSociete, setReponsesSociete] = useState<ReponsesChoixSociete>({})
-  const [indexCarteSociete, setIndexCarteSociete] = useState(0)
+  const [indexDomaineSociete, setIndexDomaineSociete] = useState(0)
   const [horizon, setHorizon] = useState<HorizonImpact>(HORIZON_DEFAUT)
   const [masquerPerimetrePartiel, setMasquerPerimetrePartiel] = useState(false)
   const [candidatDetailId, setCandidatDetailId] = useState<CandidatId | null>(null)
@@ -108,6 +112,8 @@ export function PageMonCandidat({
     setSaisieFoyer(etatSauvegarde.saisieFoyer)
     setPriorites([...etatSauvegarde.priorites])
     setEtape2Confirmee(etatSauvegarde.etape2Confirmee)
+    setGraineTirage(etatSauvegarde.graineTirage)
+    setTirageInitialise(true)
     setReponsesSociete(etatSauvegarde.reponsesSociete)
     setHorizon(etatSauvegarde.horizon)
     setMasquerPerimetrePartiel(etatSauvegarde.masquerPerimetrePartiel)
@@ -118,19 +124,20 @@ export function PageMonCandidat({
   const champsManquants = useMemo(() => listerChampsManquantsFoyer(saisieFoyer), [saisieFoyer])
   const diagnostic = useMemo(() => (profil ? diagnostiquerFiscaliteFoyer(profil) : null), [profil])
 
-  const situationsOrdonnees = useMemo(
-    () => ordonnerSituationsEntrelacees(SITUATIONS_CHOIX_SOCIETE, priorites.slice(0, 5)),
-    [priorites],
+  const tirage = useMemo(() => genererTirageChoixSociete(graineTirage), [graineTirage])
+  const etapesSociete = useMemo(
+    () => ordonnerEtapesDomaines(tirage, priorites),
+    [tirage, priorites],
   )
   const nbExplorees = useMemo(
-    () => SITUATIONS_CHOIX_SOCIETE.filter((s) => estSituationExploree(reponsesSociete[s.id])).length,
-    [reponsesSociete],
+    () => tirage.propositions.filter((p) => estSituationExploree(reponsesSociete[p.id])).length,
+    [tirage.propositions, reponsesSociete],
   )
 
   const etape1Valide = profil !== null
   const etape2Valide = estPrioritesCompletes(priorites)
   const etape2Completee = etape1Valide && etape2Valide && etape2Confirmee
-  const etape3Valide = nbExplorees === SITUATIONS_CHOIX_SOCIETE.length
+  const etape3Valide = nbExplorees === tirage.propositions.length
 
   // Si l'utilisateur invalide une étape amont, les étapes aval se re-verrouillent automatiquement
   const etapeEffective: EtapeMonCandidat =
@@ -167,6 +174,8 @@ export function PageMonCandidat({
       horizon,
       masquerPerimetrePartiel,
       reponsesSociete,
+      propositionsSociete: tirage.propositions,
+      graineTirageSociete: graineTirage,
     })
   }, [
     etapeEffective,
@@ -177,17 +186,20 @@ export function PageMonCandidat({
     horizon,
     masquerPerimetrePartiel,
     reponsesSociete,
+    tirage.propositions,
+    graineTirage,
   ])
 
   useEffect(() => {
     if (etapeEffective === 4 && resultat !== null && profil !== null) {
       sauvegarderEtatMonCandidat({
-        version: 1,
+        version: 3,
         etape: 4,
         profilActifId,
         saisieFoyer,
         priorites,
         etape2Confirmee,
+        graineTirage,
         reponsesSociete,
         horizon,
         masquerPerimetrePartiel,
@@ -202,6 +214,7 @@ export function PageMonCandidat({
     saisieFoyer,
     priorites,
     etape2Confirmee,
+    graineTirage,
     reponsesSociete,
     horizon,
     masquerPerimetrePartiel,
@@ -212,16 +225,24 @@ export function PageMonCandidat({
     if (cible === 2 && !etape1Valide) return
     if (cible === 3 && !etape2Completee) return
     if (cible === 4 && !(etape2Completee && etape3Valide)) return
+    setARestaure(true)
+    if (cible === 3 && !tirageInitialise) {
+      setGraineTirage(genererGraineAleatoire())
+      setTirageInitialise(true)
+    }
     setEtape(cible)
     remonterEnHaut()
   }
 
-  const allerSituationManquante = () => {
-    const idx = situationsOrdonnees.findIndex((s) => !estSituationExploree(reponsesSociete[s.id]))
-    if (idx !== -1) setIndexCarteSociete(idx)
+  const allerDomaineIncomplet = () => {
+    const idx = etapesSociete.findIndex((e) =>
+      e.propositions.some((p) => !estSituationExploree(reponsesSociete[p.id])),
+    )
+    if (idx !== -1) setIndexDomaineSociete(idx)
   }
 
   const appliquerProfilType = (p: ProfilTypeReference) => {
+    setARestaure(true)
     setProfilActifId(p.id)
     setSnapshotAvantRetraite(null)
     setSaisieFoyer({
@@ -277,8 +298,10 @@ export function PageMonCandidat({
     setSaisieFoyer(SAISIE_FOYER_VIDE)
     setPriorites([...ORDRE_PRIORITES_DEFAUT])
     setEtape2Confirmee(false)
+    setTirageInitialise(false)
+    setGraineTirage(GRAINE_TIRAGE_DEFAUT)
     setReponsesSociete({})
-    setIndexCarteSociete(0)
+    setIndexDomaineSociete(0)
     setHorizon(HORIZON_DEFAUT)
     setMasquerPerimetrePartiel(false)
     setCandidatDetailId(null)
@@ -287,8 +310,17 @@ export function PageMonCandidat({
     remonterEnHaut()
   }
 
-  const repondreSociete = (situationId: string, rep: ReponseLikert) => {
-    setReponsesSociete((prev) => ({ ...prev, [situationId]: rep }))
+  const repondreSociete = (propositionId: string, rep: ReponseLikert) => {
+    setARestaure(true)
+    setReponsesSociete((prev) => ({ ...prev, [propositionId]: rep }))
+  }
+
+  const gererNouveauTirage = () => {
+    setARestaure(true)
+    setGraineTirage(genererGraineAleatoire())
+    setTirageInitialise(true)
+    setReponsesSociete({})
+    setIndexDomaineSociete(0)
   }
 
   const etapesChemin: readonly EtapeCheminDeFer[] = [
@@ -365,6 +397,7 @@ export function PageMonCandidat({
             diagnostic={diagnostic}
             resetKey={resetKey}
             onChange={(s) => {
+              setARestaure(true)
               setProfilActifId(null)
               setSnapshotAvantRetraite(null)
               setSaisieFoyer(s)
@@ -393,7 +426,13 @@ export function PageMonCandidat({
 
       {etapeEffective === 2 && (
         <div className="space-y-4">
-          <SelecteurPriorites priorites={priorites} onChange={setPriorites} />
+          <SelecteurPriorites
+            priorites={priorites}
+            onChange={(p) => {
+              setARestaure(true)
+              setPriorites(p)
+            }}
+          />
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3.5 shadow-xs">
             <button
@@ -409,7 +448,12 @@ export function PageMonCandidat({
               type="button"
               disabled={!etape2Valide}
               onClick={() => {
+                setARestaure(true)
                 setEtape2Confirmee(true)
+                if (!tirageInitialise) {
+                  setGraineTirage(genererGraineAleatoire())
+                  setTirageInitialise(true)
+                }
                 setEtape(3)
                 remonterEnHaut()
               }}
@@ -425,15 +469,17 @@ export function PageMonCandidat({
       {etapeEffective === 3 && (
         <div className="space-y-4">
           <SectionChoixSociete
-            priorites={priorites.slice(0, 5)}
+            priorites={priorites}
+            tirage={tirage}
             reponses={reponsesSociete}
             onRepondre={repondreSociete}
             onReinitialiser={() => {
               setReponsesSociete({})
-              setIndexCarteSociete(0)
+              setIndexDomaineSociete(0)
             }}
-            indexCarteControle={indexCarteSociete}
-            onChangerIndexCarte={setIndexCarteSociete}
+            onNouveauTirage={gererNouveauTirage}
+            indexDomaineControle={indexDomaineSociete}
+            onChangerIndexDomaine={setIndexDomaineSociete}
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3.5 shadow-xs">
@@ -450,10 +496,10 @@ export function PageMonCandidat({
               {!etape3Valide && (
                 <button
                   type="button"
-                  onClick={allerSituationManquante}
+                  onClick={allerDomaineIncomplet}
                   className="rounded-lg border border-line bg-surface-alt px-3 py-2 text-xs font-semibold text-brand hover:border-brand/60"
                 >
-                  Aller à la question manquante
+                  Aller au domaine incomplet
                 </button>
               )}
               <button
@@ -463,7 +509,7 @@ export function PageMonCandidat({
                 className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-on-brand transition-opacity hover:opacity-90 disabled:opacity-45"
               >
                 <span>
-                  Voir mon résultat ({nbExplorees} / {SITUATIONS_CHOIX_SOCIETE.length})
+                  Voir mon résultat ({nbExplorees} / {tirage.propositions.length})
                 </span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -548,6 +594,7 @@ export function PageMonCandidat({
           />
           <TiroirTransparence
             resultat={resultat}
+            propositionsSociete={tirage.propositions}
             reponsesSociete={reponsesSociete}
             onNaviguer={onNaviguer}
           />

@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { CANDIDATS } from '../../data/candidats'
+import { GRAINE_TIRAGE_DEFAUT } from '../../data/choixSociete'
 import { PROFILS_TYPES, TRANCHES_AGE } from '../../data/fiscaliteReference'
+import { genererTirageChoixSociete } from '../../model/choixSociete'
 import { trancheAgeDepuisAge } from '../../model/fiscaliteFoyer'
 import { calculerMonCandidat, ORDRE_PRIORITES_DEFAUT } from '../../model/monCandidat'
+import { urlCategorieProgramme } from '../../seo/routes'
 import { EnTete } from '../layout/EnTete'
 import { basculerSelectionPodium, CarteHeroResultat } from './CarteHeroResultat'
 import { ClassementPersonnalise } from './ClassementPersonnalise'
@@ -21,6 +25,7 @@ import { RadarPrioritesSvg } from './RadarPrioritesSvg'
 import { SectionChoixSociete } from './SectionChoixSociete'
 import { calculerIndexCibleInsertion, SelecteurPriorites } from './SelecteurPriorites'
 import { SimulateurVariantesVie } from './SimulateurVariantesVie'
+import { TiroirTransparence } from './TiroirTransparence'
 
 describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
   const noop = () => {}
@@ -107,35 +112,142 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).toMatch(/aria-checked="true"[^>]*>50–64 ans</)
   })
 
-  it('rend SectionChoixSociete avec 54 affirmations et exactement les 5 boutons Likert dans l’ordre (Pas d’avis en dernier)', () => {
+  it('rend SectionChoixSociete avec 18 domaines, 7 propositions empilées (1 par candidat) et les 5 boutons Likert à droite (Pas du tout d’accord, Pas d’avis en dernier)', () => {
+    const tirage = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
     const html = renderToStaticMarkup(
       <SectionChoixSociete
-        priorites={PROFILS_TYPES[2].priorites.slice(0, 5)}
+        priorites={PROFILS_TYPES[2].priorites}
+        tirage={tirage}
         reponses={{}}
         onRepondre={noop}
         onReinitialiser={noop}
+        onNouveauTirage={noop}
       />,
     )
-    expect(html).toContain('0 / 54')
-    expect(html).toContain('Progression des 54 affirmations explorées')
+    expect(html).toContain('0 / 126')
+    expect(html).toContain('0 / 18')
+    expect(html).toContain('domaines complétés')
+    expect(html).toContain('Nouveau tirage')
+    expect(html).toContain('Progression des 126 propositions explorées')
+    expect(html).toContain('Étape 1 / 18')
+
+    // 18 étapes dans le navigateur des domaines
+    const navMatch = html.match(/<nav aria-label="Domaines des souhaits et choix"[\s\S]*?<\/nav>/)
+    expect(navMatch).not.toBeNull()
+    expect((navMatch![0].match(/<li\b/g) ?? []).length).toBe(18)
+
+    // 5 colonnes smileys alignées au-dessus des options Likert
+    const smileys = [
+      ...html.matchAll(/<div[^>]*data-smiley-colonne="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g),
+    ]
+    expect(smileys.map((m) => m[1])).toEqual([
+      'totalement_d_accord',
+      'plutot_d_accord',
+      'plutot_pas_d_accord',
+      'pas_du_tout_d_accord',
+      'pas_d_avis',
+    ])
+    for (const m of smileys) {
+      expect(m[2]).toContain('<svg')
+    }
+
+    // Absence de guillemets autour des propositions et de la mention "sur ce domaine"
+    const propositionsTextes = [
+      ...html.matchAll(/<p id="[^"]+"[^>]*>([\s\S]*?)<\/p>/g),
+    ]
+      .map((m) => m[1])
+      .filter((t) => t.includes('font-bold text-ink-soft'))
+    expect(propositionsTextes.length).toBe(7)
+    for (const p of propositionsTextes) {
+      expect(p).not.toContain('«')
+      expect(p).not.toContain('»')
+    }
+    expect(html).not.toContain('sur ce domaine')
+    expect(html).not.toContain('anonymisées et reformulées')
+
+    // Vérification du rendu des explications sous les 7 propositions du domaine actif
+    const premierDomaine = PROFILS_TYPES[2].priorites[0]
+    for (const p of tirage.parDomaine[premierDomaine]) {
+      expect(p.explication.length).toBeGreaterThanOrEqual(60)
+      expect(html).toContain(
+        p.explication.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+      )
+    }
+
+    // 7 groupes de boutons radio (1 par proposition empilée)
+    expect((html.match(/role="radiogroup"/g) ?? []).length).toBe(7)
 
     const texte = html.replace(/<[^>]+>/g, ' ')
     expect(texte.toLowerCase()).not.toContain('optionnel')
 
     const interdits =
-      /\b(glucksmann|le\s*pen|lisnard|m[eé]lenchon|philippe|polony|retailleau|macron|lfi|france insoumise|rassemblement national|horizons|les\s+r[eé]publicains|parcoursup|zfe|sru|rsa|otan|ric)\b/i
+      /\b(glucksmann|le\s*pen|lisnard|m[eé]lenchon|philippe|polony|retailleau|macron|lfi|france insoumise|rassemblement national|horizons|les\s+r[eé]publicains|zfe|sru|otan|ric)\b/i
     expect(interdits.test(texte)).toBe(false)
 
     const radios = [...html.matchAll(/<button[^>]*role="radio"[^>]*>([\s\S]*?)<\/button>/g)].map(
       (m) => m[1].replace(/<[^>]+>/g, ' ').trim(),
     )
-    expect(radios).toEqual([
-      'Totalement d’accord',
-      'Plutôt d’accord',
-      'Plutôt pas d’accord',
-      'Pas d’accord du tout',
-      'Pas d’avis',
-    ])
+    expect(radios.length).toBe(35)
+    for (let i = 0; i < 7; i++) {
+      expect(radios.slice(i * 5, i * 5 + 5)).toEqual([
+        'Totalement d’accord',
+        'Plutôt d’accord',
+        'Plutôt pas d’accord',
+        'Pas du tout d’accord',
+        'Pas d’avis',
+      ])
+    }
+  })
+
+  it('rend TiroirTransparence en SSR avec l’effet miroir a posteriori et la source d’origine', () => {
+    const tirage = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
+    const prop = tirage.propositions.find((p) => Boolean(p.sourceUrl)) ?? tirage.propositions[0]
+    const reponses = { [prop.id]: 'totalement_d_accord' as const }
+    const resultat = calculerMonCandidat({
+      profil: PROFILS_TYPES[2],
+      priorites: PROFILS_TYPES[2].priorites,
+      scenario: 'median',
+      reponsesSociete: reponses,
+      propositionsSociete: tirage.propositions,
+    })
+
+    const html = renderToStaticMarkup(
+      <TiroirTransparence
+        resultat={resultat}
+        propositionsSociete={tirage.propositions}
+        reponsesSociete={reponses}
+        onNaviguer={noop}
+        ouvertInitial={true}
+      />,
+    )
+
+    expect(html).toContain('Effet miroir — Origine réelle des propositions évaluées (1)')
+    expect(html).toContain('126')
+    expect(html).toContain('propositions par')
+    const cand = CANDIDATS.find((c) => c.id === prop.candidatId)!
+    expect(html).toContain(cand.nom)
+    expect(html).toContain(prop.affirmation)
+    expect(html).toContain('Totalement d’accord')
+    expect(html).toContain(prop.mesureOriginale)
+    expect(html).toContain(`href="${urlCategorieProgramme(prop.domaine)}"`)
+    if (prop.sourceUrl) {
+      expect(html).toContain(`href="${prop.sourceUrl}"`)
+      expect(html).toContain('Source')
+    }
+
+    // Rejet défensif d'une sourceUrl non HTTP(S) (ex. javascript:)
+    const propXss = { ...prop, id: 'prop-xss', sourceUrl: 'javascript:alert(1)' }
+    const htmlXss = renderToStaticMarkup(
+      <TiroirTransparence
+        resultat={resultat}
+        propositionsSociete={[propXss]}
+        reponsesSociete={{ 'prop-xss': 'totalement_d_accord' }}
+        onNaviguer={noop}
+        ouvertInitial={true}
+      />,
+    )
+    expect(htmlXss).not.toContain('javascript:alert(1)')
+    expect(htmlXss).not.toContain('>Source<')
   })
 
   it('valide construireProfilFoyer (null si vide, 0 € valide, parent_isole 0 enfant invalide)', () => {

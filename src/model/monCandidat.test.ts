@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from '../data/candidats'
+import { GRAINE_TIRAGE_DEFAUT } from '../data/choixSociete'
 import { PROFILS_TYPES } from '../data/fiscaliteReference'
+import { genererTirageChoixSociete } from './choixSociete'
 import {
   ajusterEnfantsProfil,
   ajusterRevenuProfil,
@@ -81,15 +83,21 @@ describe('monCandidat', () => {
     expect(sansC.pilierCActif).toBe(false)
     expect(sansC.gamma).toBe(0)
 
+    const tirage = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
+    const propGluck = tirage.propositions.find((p) => p.candidatId === 'glucksmann')!
     const avecC = calculerMonCandidat({
       profil: profilRef,
       priorites: profilRef.priorites,
       scenario: 'median',
       gamma: 0.25,
-      reponsesSociete: { 'aff-retraite-depart': 'totalement_d_accord' },
+      propositionsSociete: tirage.propositions,
+      reponsesSociete: { [propGluck.id]: 'totalement_d_accord' },
     })
     expect(avecC.pilierCActif).toBe(true)
     expect(avecC.gamma).toBe(0.25)
+    expect(avecC.nbReponsesSociete).toBe(1)
+    const ligneGluck = avecC.classement.find((l) => l.candidatId === 'glucksmann')!
+    expect(ligneGluck.scoreSociete).toBeCloseTo(200 / 3, 6)
   })
 
   it('permet de masquer les programmes à périmètre partiel sur option', () => {

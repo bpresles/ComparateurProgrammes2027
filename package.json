@@ -12,6 +12,7 @@
     "lint": "bun --bun eslint .",
     "typecheck": "bun --bun tsc -b --noEmit",
     "registre:export": "bun scripts/exporte-registre.ts",
+    "propositions:sync": "bun scripts/sync-propositions-societe.ts",
     "veille": "bun scripts/veille-programmes.ts",
     "veille:update": "bun scripts/veille-programmes.ts --update-snapshots"
   },

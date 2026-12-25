@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import { SITUATIONS_CHOIX_SOCIETE } from '../data/choixSociete'
+import { GRAINE_TIRAGE_DEFAUT } from '../data/choixSociete'
+import { genererTirageChoixSociete } from '../model/choixSociete'
 import { ORDRE_PRIORITES_DEFAUT } from '../model/monCandidat'
 import {
   chargerEtatMonCandidat,
@@ -29,8 +30,9 @@ function creerMemoireStorage(): Storage {
 }
 
 describe('stockageMonCandidat', () => {
+  const tirageDefaut = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
   const etatValide: EtatMonCandidatPersiste = {
-    version: 1,
+    version: 3,
     etape: 4,
     profilActifId: 'famille-classe-moyenne',
     saisieFoyer: {
@@ -44,8 +46,9 @@ describe('stockageMonCandidat', () => {
     },
     priorites: [...ORDRE_PRIORITES_DEFAUT],
     etape2Confirmee: true,
+    graineTirage: GRAINE_TIRAGE_DEFAUT,
     reponsesSociete: {
-      [SITUATIONS_CHOIX_SOCIETE[0].id]: 'totalement_d_accord',
+      [tirageDefaut.propositions[0].id]: 'totalement_d_accord',
     },
     horizon: 2032,
     masquerPerimetrePartiel: false,
@@ -70,7 +73,19 @@ describe('stockageMonCandidat', () => {
     storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, '{json-invalide')
     expect(chargerEtatMonCandidat(storage)).toBeNull()
 
+    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 1 }))
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
     storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 2 }))
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 4 }))
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, graineTirage: 0 }))
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, graineTirage: 1.5 }))
     expect(chargerEtatMonCandidat(storage)).toBeNull()
 
     storage.setItem(
@@ -98,10 +113,25 @@ describe('stockageMonCandidat', () => {
       CLE_STOCKAGE_MON_CANDIDAT,
       JSON.stringify({
         ...etatValide,
-        reponsesSociete: { 'aff-inconnue': 'totalement_d_accord' },
+        reponsesSociete: { 'prop-inconnue': 'totalement_d_accord' },
       }),
     )
     expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    // Un ID issu d'une autre graine (absent du tirage courant) doit être rejeté
+    const autreTirage = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT + 1)
+    const idsCourants = new Set(tirageDefaut.propositions.map((p) => p.id))
+    const propAutreGraine = autreTirage.propositions.find((p) => !idsCourants.has(p.id))
+    if (propAutreGraine) {
+      storage.setItem(
+        CLE_STOCKAGE_MON_CANDIDAT,
+        JSON.stringify({
+          ...etatValide,
+          reponsesSociete: { [propAutreGraine.id]: 'totalement_d_accord' },
+        }),
+      )
+      expect(chargerEtatMonCandidat(storage)).toBeNull()
+    }
   })
 
   it('reste SSR-safe sans window/localStorage', () => {

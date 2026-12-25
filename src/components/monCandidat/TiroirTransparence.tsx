@@ -1,34 +1,59 @@
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
 import { useId, useState } from 'react'
 import { CANDIDATS } from '../../data/candidats'
-import { OPTIONS_LIKERT, SITUATIONS_CHOIX_SOCIETE } from '../../data/choixSociete'
+import {
+  NB_DOMAINES_CHOIX_SOCIETE,
+  NB_PROPOSITIONS_PAR_DOMAINE,
+  NB_TOTAL_PROPOSITIONS_SOCIETE,
+  OPTIONS_LIKERT,
+} from '../../data/choixSociete'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques/categories'
 import { fmtNombre } from '../../lib/format'
 import {
-  calculerNoteFondAffirmation,
   estReponseActive,
-  valeurOrientationLikert,
+  scoreAccordLikert,
+  SEUIL_STABILISATION_CANDIDAT,
+  type PropositionChoixSociete,
   type ReponsesChoixSociete,
 } from '../../model/choixSociete'
-import { calculerComparaisonCachee, type ResultatMonCandidat } from '../../model/monCandidat'
+import type { ResultatMonCandidat } from '../../model/monCandidat'
 import { urlCategorieProgramme } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
 
 interface Props {
   resultat: ResultatMonCandidat
+  propositionsSociete: readonly PropositionChoixSociete[]
   reponsesSociete: ReponsesChoixSociete
   onNaviguer: (href: string) => void
+  ouvertInitial?: boolean
 }
 
-export function TiroirTransparence({ resultat, reponsesSociete, onNaviguer }: Props) {
+const CANDIDATS_PAR_ID = new Map(CANDIDATS.map((c) => [c.id, c]))
+
+export function estUrlHttpValide(url: string | undefined): url is string {
+  if (!url) return false
+  try {
+    const parsed = new URL(url)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+export function TiroirTransparence({
+  resultat,
+  propositionsSociete,
+  reponsesSociete,
+  onNaviguer,
+  ouvertInitial = false,
+}: Props) {
   const titreId = useId()
-  const [ouvert, setOuvert] = useState(false)
+  const [ouvert, setOuvert] = useState(ouvertInitial)
   const diag = resultat.diagnostic
 
-  const situationsRepondues = SITUATIONS_CHOIX_SOCIETE.filter((s) =>
-    estReponseActive(reponsesSociete[s.id]),
+  const propositionsRepondues = propositionsSociete.filter((p) =>
+    estReponseActive(reponsesSociete[p.id]),
   )
-  const comparaison = ouvert ? calculerComparaisonCachee(resultat.scenario) : null
 
   return (
     <section
@@ -100,11 +125,20 @@ export function TiroirTransparence({ resultat, reponsesSociete, onNaviguer }: Pr
                 pouvoir d’achat).
               </li>
               <li>
-                • <strong>Pilier C — Vos souhaits &amp; choix</strong> : échelle de Likert à 5
-                niveaux combinant les notes d’<strong>Impact sur le fond</strong> des dimensions
-                associées (poids 1 pour Totalement / Pas du tout, 0,5 pour Plutôt) et les{' '}
-                <strong>orientations de société</strong> par distance de Manhattan normalisée sur
-                [0, 100]. Les réponses « Pas d’avis » sont exclues.
+                • <strong>Pilier C — Vos souhaits &amp; choix</strong> :{' '}
+                <span className="nombre">{NB_TOTAL_PROPOSITIONS_SOCIETE}</span> propositions réelles
+                tirées au hasard (1 par candidat dans chacun des{' '}
+                <span className="nombre">{NB_DOMAINES_CHOIX_SOCIETE}</span> domaines, soit{' '}
+                <span className="nombre">{NB_PROPOSITIONS_PAR_DOMAINE}</span> propositions par
+                domaine et <span className="nombre">{NB_DOMAINES_CHOIX_SOCIETE}</span> propositions
+                par candidat), anonymisées et reformulées à la première personne. Barème Likert :{' '}
+                <span className="nombre">100</span> (Totalement d’accord),{' '}
+                <span className="nombre">75</span> (Plutôt d’accord),{' '}
+                <span className="nombre">25</span> (Plutôt pas d’accord),{' '}
+                <span className="nombre">0</span> (Pas du tout d’accord), « Pas d’avis » exclu.
+                Plancher de stabilisation bayésienne à{' '}
+                <span className="nombre">{SEUIL_STABILISATION_CANDIDAT}</span> avis exprimés par
+                candidat (complément à <span className="nombre">50</span> en deçà).
               </li>
               <li>
                 • <strong>Confidentialité</strong> : calcul 100 % local dans votre navigateur avec
@@ -115,82 +149,76 @@ export function TiroirTransparence({ resultat, reponsesSociete, onNaviguer }: Pr
           </div>
 
           {/* Effet miroir a posteriori du Pilier C */}
-          {situationsRepondues.length > 0 && comparaison && (
+          {propositionsRepondues.length > 0 && (
             <div>
               <h3 className="font-bold text-ink">
-                3. Effet miroir — Positions &amp; notes des 7 candidats sur vos réponses ({situationsRepondues.length})
+                3. Effet miroir — Origine réelle des propositions évaluées (
+                {propositionsRepondues.length})
               </h3>
               <p className="mt-1 text-[11px]">
-                Révélation a posteriori : pour chaque souhait de fond, la note sur 100 reflète
-                l’impact évalué des programmes sur les dimensions concernées ; pour chaque question
-                d’orientation, la mention reflète la proximité entre votre avis et le programme.
+                Révélation a posteriori : pour chaque proposition sur laquelle vous avez exprimé un
+                avis, voici le candidat auteur de la mesure et le libellé sourcé d’origine.
               </p>
               <div className="mt-2 space-y-2.5">
-                {situationsRepondues.map((sit) => {
-                  const repUser = reponsesSociete[sit.id]
+                {propositionsRepondues.map((prop) => {
+                  const repUser = reponsesSociete[prop.id]
                   if (!repUser || repUser === 'pas_d_avis') return null
                   const labelUser = OPTIONS_LIKERT.find((o) => o.id === repUser)?.label ?? repUser
+                  const score = scoreAccordLikert(repUser)
+                  const cand = CANDIDATS_PAR_ID.get(prop.candidatId)
+                  const cat = CATEGORIES_PROGRAMMES_PAR_ID[prop.domaine]
                   return (
                     <div
-                      key={sit.id}
+                      key={prop.id}
                       className="rounded-lg border border-line bg-surface-alt p-2.5 text-[11px]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-bold text-ink">{sit.titre}</span>
-                        <LienInterne
-                          href={urlCategorieProgramme(sit.domaine)}
-                          onNaviguer={onNaviguer}
-                          className="font-semibold text-brand hover:underline"
-                        >
-                          Voir {CATEGORIES_PROGRAMMES_PAR_ID[sit.domaine]?.labelCourt}
-                        </LienInterne>
+                        <div className="flex flex-wrap items-center gap-2">
+                          {cand && (
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-0.5 font-bold text-ink">
+                              <span
+                                aria-hidden="true"
+                                className="inline-block h-2 w-2 rounded-full"
+                                style={{ backgroundColor: cand.couleurVar }}
+                              />
+                              <span>{cand.nom}</span>
+                            </span>
+                          )}
+                          <span className="font-semibold text-ink-soft">
+                            {cat?.labelCourt ?? prop.domaine}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <LienInterne
+                            href={urlCategorieProgramme(prop.domaine)}
+                            onNaviguer={onNaviguer}
+                            className="font-semibold text-brand hover:underline"
+                          >
+                            Voir {cat?.labelCourt ?? prop.domaine}
+                          </LienInterne>
+                          {estUrlHttpValide(prop.sourceUrl) && (
+                            <a
+                              href={prop.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
+                            >
+                              <span>Source</span>
+                              <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
                       </div>
-                      <p className="mt-0.5 text-ink">
-                        Votre réponse : <strong>{labelUser}</strong>
+                      <p className="mt-1.5 text-ink">« {prop.affirmation} »</p>
+                      <p className="mt-1 text-ink-soft">
+                        Votre réponse : <strong className="text-ink">{labelUser}</strong>
+                        {score !== null && (
+                          <span className="nombre"> ({score}/100)</span>
+                        )}
                       </p>
-
-                      {sit.source === 'fond' ? (
-                        <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                          {CANDIDATS.map((cand) => {
-                            const note = calculerNoteFondAffirmation(
-                              sit.domaine,
-                              sit.dimensionIds,
-                              cand.id,
-                              comparaison,
-                            )
-                            return (
-                              <li
-                                key={cand.id}
-                                className="nombre rounded border border-line bg-surface px-1.5 py-0.5 font-medium text-ink"
-                              >
-                                {cand.nomFamille} : {fmtNombre(note, 0)}/100
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      ) : (
-                        <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                          {CANDIDATS.map((cand) => {
-                            const u = valeurOrientationLikert(repUser) ?? 0
-                            const pos = sit.positions[cand.id]
-                            const dist = Math.abs(u - pos)
-                            const estProche = dist < 0.26
-                            const estInterm = !estProche && dist <= 0.76
-                            const accord = estProche
-                              ? 'border-mention-vert/50 text-mention-vert'
-                              : 'border-line text-ink-soft'
-                            return (
-                              <li
-                                key={cand.id}
-                                className={`rounded border bg-surface px-1.5 py-0.5 font-medium ${accord}`}
-                              >
-                                {cand.nomFamille} :{' '}
-                                {estProche ? 'proche' : estInterm ? 'interm.' : 'opposé'}
-                              </li>
-                            )
-                          })}
-                        </ul>
-                      )}
+                      <p className="mt-1 text-ink-soft">
+                        Mesure d’origine : <span className="text-ink">{prop.mesureOriginale}</span>
+                      </p>
                     </div>
                   )
                 })}

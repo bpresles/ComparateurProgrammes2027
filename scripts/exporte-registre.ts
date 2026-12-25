@@ -7,6 +7,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { CATEGORIES_PROGRAMMES } from '../src/data/programmesThematiques'
 import { preparerExport, type EntreeExport } from '../src/model/registreExport'
+import { synchroniserDictionnairePropositions } from './sync-propositions-societe'
 
 export interface Fichiers {
   lister(dossier: string): Promise<string[]>
@@ -64,10 +65,15 @@ export async function exporter({
 }
 
 if (import.meta.main) {
+  const destination = join(import.meta.dirname, '..', 'public', 'registre')
   const bilan = await exporter({
     source: process.argv[2] ?? process.env.REGISTRE_DIR,
-    destination: join(import.meta.dirname, '..', 'public', 'registre'),
+    destination,
     fichiers: fichiersDisque,
   })
   console.log(`${bilan.publiees} mesures publiées, ${bilan.ecartees} écartées.`)
+  const bilanSync = await synchroniserDictionnairePropositions({ registreDir: destination })
+  console.log(
+    `Dictionnaire Pilier C synchronisé : ${bilanSync.totalEligibles} / ${bilanSync.totalCatalogue} propositions éligibles.`,
+  )
 }

@@ -1,10 +1,14 @@
 import { CANDIDATS } from '../data/candidats'
+import { GRAINE_TIRAGE_DEFAUT } from '../data/choixSociete'
 import { PARAMETRES_MESURES_MICRO } from '../data/fiscaliteReference'
 import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques/categories'
 import {
   calculerScoreChoixSociete,
   estReponseActive,
+  genererTirageChoixSociete,
+  type PropositionChoixSociete,
   type ReponsesChoixSociete,
+  type ResultatScoreChoixSociete,
 } from './choixSociete'
 import { calculerComparaison, type ComparaisonComplete } from './comparateur'
 import { calculerEvaluationCategorie, SCENARIO_QUALITE_FORMELLE } from './evaluationProgrammes'
@@ -68,6 +72,8 @@ export interface EntreeMonCandidat {
   readonly horizon?: HorizonImpact
   readonly masquerPerimetrePartiel?: boolean
   readonly reponsesSociete?: ReponsesChoixSociete
+  readonly propositionsSociete?: readonly PropositionChoixSociete[]
+  readonly graineTirageSociete?: number
   readonly programmes?: readonly ProgrammeCandidat[]
 }
 
@@ -266,7 +272,7 @@ function calculerClassementPourScenario(
   horizon: HorizonImpact,
   alpha: number,
   gamma: number,
-  reponsesSociete: ReponsesChoixSociete | undefined,
+  resSociete: ResultatScoreChoixSociete | null,
   masquerPerimetrePartiel: boolean,
 ): { classement: LigneClassementMonCandidat[]; nbReponsesSociete: number; pilierCActif: boolean } {
   const scenarioEffectif =
@@ -274,9 +280,6 @@ function calculerClassementPourScenario(
   const comparaison = calculerComparaisonCachee(scenarioEffectif)
   const base = comparaison.baseline.points
 
-  const resSociete = reponsesSociete
-    ? calculerScoreChoixSociete(reponsesSociete, comparaison)
-    : null
   const pilierCActif = resSociete !== null
   const gammaEffectif = pilierCActif ? gamma : 0
   const scoresSociete = resSociete?.scores ?? null
@@ -367,6 +370,12 @@ export function calculerMonCandidat(entree: EntreeMonCandidat): ResultatMonCandi
     ? Object.values(entree.reponsesSociete).some((r) => estReponseActive(r))
     : false
   const gammaDemande = hasActiveSociete ? clamp(entree.gamma ?? GAMMA_DEFAUT, 0, GAMMA_MAX) : 0
+  const propositionsSociete =
+    entree.propositionsSociete ??
+    genererTirageChoixSociete(entree.graineTirageSociete ?? GRAINE_TIRAGE_DEFAUT).propositions
+  const resSociete = entree.reponsesSociete
+    ? calculerScoreChoixSociete(entree.reponsesSociete, propositionsSociete)
+    : null
 
   const diagnostic = diagnostiquerFiscaliteFoyer(entree.profil)
 
@@ -380,7 +389,7 @@ export function calculerMonCandidat(entree: EntreeMonCandidat): ResultatMonCandi
     horizon,
     alpha,
     gammaDemande,
-    entree.reponsesSociete,
+    resSociete,
     masquerPerimetrePartiel,
   )
   const gamma = pilierCActif ? gammaDemande : 0
@@ -428,7 +437,7 @@ export function calculerMonCandidat(entree: EntreeMonCandidat): ResultatMonCandi
         horizon,
         alpha,
         gamma,
-        entree.reponsesSociete,
+        resSociete,
         masquerPerimetrePartiel,
       )
       leadersParScenario[sc] = clsSc.classement[0]?.candidatId ?? null
