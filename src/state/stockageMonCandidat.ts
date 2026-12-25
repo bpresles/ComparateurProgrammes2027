@@ -4,8 +4,10 @@ import {
   OPTIONS_LIKERT,
   type ReponseLikert,
 } from '../data/choixSociete'
+import { CATEGORIES_PROGRAMMES } from '../data/programmesThematiques/categories'
 import {
   genererTirageChoixSociete,
+  type GrainesParDomaine,
   type ReponsesChoixSociete,
 } from '../model/choixSociete'
 import type {
@@ -21,13 +23,14 @@ import type { CategorieProgrammeId } from '../model/programmesTypes'
 export const CLE_STOCKAGE_MON_CANDIDAT = 'comparateur2027:mon-candidat:v1'
 
 export interface EtatMonCandidatPersiste {
-  readonly version: 3
+  readonly version: 4
   readonly etape: EtapeMonCandidat
   readonly profilActifId: string | null
   readonly saisieFoyer: SaisieFoyer
   readonly priorites: readonly CategorieProgrammeId[]
   readonly etape2Confirmee: boolean
   readonly graineTirage: number
+  readonly grainesParDomaine?: GrainesParDomaine
   readonly reponsesSociete: ReponsesChoixSociete
   readonly horizon: HorizonImpact
   readonly masquerPerimetrePartiel: boolean
@@ -63,6 +66,7 @@ const PATRIMOINES_VALIDES = new Set<ExpositionPatrimoine>([
 ])
 const LIKERT_VALIDES = new Set<ReponseLikert>(OPTIONS_LIKERT.map((o) => o.id))
 const HORIZONS_VALIDES = new Set<number>(HORIZONS_DISPONIBLES)
+const DOMAINES_VALIDES = new Set<string>(CATEGORIES_PROGRAMMES.map((c) => c.id))
 
 function estObjetPlain(val: unknown): val is Record<string, unknown> {
   return typeof val === 'object' && val !== null && !Array.isArray(val)
@@ -166,6 +170,18 @@ function validerSaisieFoyer(raw: unknown): SaisieFoyer | null {
   }
 }
 
+function validerGrainesParDomaine(raw: unknown): GrainesParDomaine | null {
+  if (raw === undefined) return {}
+  if (!estObjetPlain(raw)) return null
+  const propre: GrainesParDomaine = {}
+  for (const [k, v] of Object.entries(raw)) {
+    if (!DOMAINES_VALIDES.has(k)) return null
+    if (!estEntierBorne(v, 1, 0xffffffff)) return null
+    propre[k as CategorieProgrammeId] = v
+  }
+  return propre
+}
+
 function validerReponsesSociete(
   raw: unknown,
   idsValides: ReadonlySet<string>,
@@ -210,7 +226,7 @@ export function parserEtatMonCandidat(brut: string | null): EtatMonCandidatPersi
     return null
   }
   if (!estObjetPlain(parsed)) return null
-  if (parsed.version !== 3) return null
+  if (parsed.version !== 4) return null
   if (typeof parsed.etape !== 'number' || !ETAPES_VALIDES.has(parsed.etape)) return null
   if (parsed.profilActifId !== null && typeof parsed.profilActifId !== 'string') return null
 
@@ -225,7 +241,9 @@ export function parserEtatMonCandidat(brut: string | null): EtatMonCandidatPersi
 
   if (!estEntierBorne(parsed.graineTirage, 1, 0xffffffff)) return null
   const graineTirage = parsed.graineTirage
-  const tirageValide = genererTirageChoixSociete(graineTirage)
+  const grainesParDomaine = validerGrainesParDomaine(parsed.grainesParDomaine)
+  if (!grainesParDomaine) return null
+  const tirageValide = genererTirageChoixSociete(graineTirage, grainesParDomaine)
   const idsValides = new Set(tirageValide.propositions.map((p) => p.id))
 
   const reponsesSociete = validerReponsesSociete(parsed.reponsesSociete, idsValides)
@@ -238,13 +256,14 @@ export function parserEtatMonCandidat(brut: string | null): EtatMonCandidatPersi
   if (snapshotAvantRetraite === undefined) return null
 
   return {
-    version: 3,
+    version: 4,
     etape: parsed.etape as EtapeMonCandidat,
     profilActifId: parsed.profilActifId,
     saisieFoyer,
     priorites: [...priorites],
     etape2Confirmee: parsed.etape2Confirmee,
     graineTirage,
+    ...(Object.keys(grainesParDomaine).length > 0 ? { grainesParDomaine } : {}),
     reponsesSociete,
     horizon: parsed.horizon as HorizonImpact,
     masquerPerimetrePartiel: parsed.masquerPerimetrePartiel,

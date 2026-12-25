@@ -3,10 +3,12 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { GRAINE_TIRAGE_DEFAUT, type ReponseLikert } from '../../data/choixSociete'
 import type { ProfilTypeReference } from '../../data/fiscaliteReference'
 import {
+  deriverGraineDomaine,
   estSituationExploree,
   genererGraineAleatoire,
   genererTirageChoixSociete,
   ordonnerEtapesDomaines,
+  type GrainesParDomaine,
   type ReponsesChoixSociete,
 } from '../../model/choixSociete'
 import { diagnostiquerFiscaliteFoyer, type ProfilFoyer } from '../../model/fiscaliteFoyer'
@@ -94,6 +96,7 @@ export function PageMonCandidat({
   const [priorites, setPriorites] = useState<CategorieProgrammeId[]>([...ORDRE_PRIORITES_DEFAUT])
   const [etape2Confirmee, setEtape2Confirmee] = useState(false)
   const [graineTirage, setGraineTirage] = useState<number>(GRAINE_TIRAGE_DEFAUT)
+  const [grainesParDomaine, setGrainesParDomaine] = useState<GrainesParDomaine>({})
   const [tirageInitialise, setTirageInitialise] = useState(false)
   const [reponsesSociete, setReponsesSociete] = useState<ReponsesChoixSociete>({})
   const [indexDomaineSociete, setIndexDomaineSociete] = useState(0)
@@ -113,6 +116,7 @@ export function PageMonCandidat({
     setPriorites([...etatSauvegarde.priorites])
     setEtape2Confirmee(etatSauvegarde.etape2Confirmee)
     setGraineTirage(etatSauvegarde.graineTirage)
+    setGrainesParDomaine(etatSauvegarde.grainesParDomaine ?? {})
     setTirageInitialise(true)
     setReponsesSociete(etatSauvegarde.reponsesSociete)
     setHorizon(etatSauvegarde.horizon)
@@ -124,7 +128,10 @@ export function PageMonCandidat({
   const champsManquants = useMemo(() => listerChampsManquantsFoyer(saisieFoyer), [saisieFoyer])
   const diagnostic = useMemo(() => (profil ? diagnostiquerFiscaliteFoyer(profil) : null), [profil])
 
-  const tirage = useMemo(() => genererTirageChoixSociete(graineTirage), [graineTirage])
+  const tirage = useMemo(
+    () => genererTirageChoixSociete(graineTirage, grainesParDomaine),
+    [graineTirage, grainesParDomaine],
+  )
   const etapesSociete = useMemo(
     () => ordonnerEtapesDomaines(tirage, priorites),
     [tirage, priorites],
@@ -193,13 +200,14 @@ export function PageMonCandidat({
   useEffect(() => {
     if (etapeEffective === 4 && resultat !== null && profil !== null) {
       sauvegarderEtatMonCandidat({
-        version: 3,
+        version: 4,
         etape: 4,
         profilActifId,
         saisieFoyer,
         priorites,
         etape2Confirmee,
         graineTirage,
+        ...(Object.keys(grainesParDomaine).length > 0 ? { grainesParDomaine } : {}),
         reponsesSociete,
         horizon,
         masquerPerimetrePartiel,
@@ -215,6 +223,7 @@ export function PageMonCandidat({
     priorites,
     etape2Confirmee,
     graineTirage,
+    grainesParDomaine,
     reponsesSociete,
     horizon,
     masquerPerimetrePartiel,
@@ -228,6 +237,7 @@ export function PageMonCandidat({
     setARestaure(true)
     if (cible === 3 && !tirageInitialise) {
       setGraineTirage(genererGraineAleatoire())
+      setGrainesParDomaine({})
       setTirageInitialise(true)
     }
     setEtape(cible)
@@ -300,6 +310,7 @@ export function PageMonCandidat({
     setEtape2Confirmee(false)
     setTirageInitialise(false)
     setGraineTirage(GRAINE_TIRAGE_DEFAUT)
+    setGrainesParDomaine({})
     setReponsesSociete({})
     setIndexDomaineSociete(0)
     setHorizon(HORIZON_DEFAUT)
@@ -315,12 +326,24 @@ export function PageMonCandidat({
     setReponsesSociete((prev) => ({ ...prev, [propositionId]: rep }))
   }
 
-  const gererNouveauTirage = () => {
+  const gererNouveauTirageDomaine = (domaine: CategorieProgrammeId) => {
     setARestaure(true)
-    setGraineTirage(genererGraineAleatoire())
+    const anciensIds = new Set((tirage.parDomaine[domaine] ?? []).map((p) => p.id))
+    const precedente =
+      grainesParDomaine[domaine] ?? deriverGraineDomaine(graineTirage, domaine)
+    const brute = genererGraineAleatoire()
+    const suivante = brute === precedente ? ((brute + 1) >>> 0) || 1 : brute
+    setGrainesParDomaine((prev) => ({ ...prev, [domaine]: suivante }))
     setTirageInitialise(true)
-    setReponsesSociete({})
-    setIndexDomaineSociete(0)
+    setReponsesSociete((prev) => {
+      const filtre: ReponsesChoixSociete = {}
+      for (const [id, rep] of Object.entries(prev)) {
+        if (!anciensIds.has(id) && rep !== undefined) {
+          filtre[id] = rep
+        }
+      }
+      return filtre
+    })
   }
 
   const etapesChemin: readonly EtapeCheminDeFer[] = [
@@ -363,7 +386,8 @@ export function PageMonCandidat({
         </h1>
         <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
           Suivez les 4 étapes ci-dessous pour croiser l’impact estimé sur votre foyer, la solidité
-          évaluée des programmes sur vos priorités (18 domaines) et vos choix de société.
+          évaluée des programmes sur vos priorités et vos choix de société dans les 18 domaines du
+          comparateur.
         </p>
         <div className="mt-3 flex items-center gap-2 rounded-lg border border-mention-vert/30 bg-surface-alt px-3 py-2 text-xs text-ink">
           <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-mention-vert" />
@@ -452,6 +476,7 @@ export function PageMonCandidat({
                 setEtape2Confirmee(true)
                 if (!tirageInitialise) {
                   setGraineTirage(genererGraineAleatoire())
+                  setGrainesParDomaine({})
                   setTirageInitialise(true)
                 }
                 setEtape(3)
@@ -477,7 +502,7 @@ export function PageMonCandidat({
               setReponsesSociete({})
               setIndexDomaineSociete(0)
             }}
-            onNouveauTirage={gererNouveauTirage}
+            onNouveauTirageDomaine={gererNouveauTirageDomaine}
             indexDomaineControle={indexDomaineSociete}
             onChangerIndexDomaine={setIndexDomaineSociete}
           />

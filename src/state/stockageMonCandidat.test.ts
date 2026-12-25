@@ -32,7 +32,7 @@ function creerMemoireStorage(): Storage {
 describe('stockageMonCandidat', () => {
   const tirageDefaut = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
   const etatValide: EtatMonCandidatPersiste = {
-    version: 3,
+    version: 4,
     etape: 4,
     profilActifId: 'famille-classe-moyenne',
     saisieFoyer: {
@@ -55,13 +55,24 @@ describe('stockageMonCandidat', () => {
     snapshotAvantRetraite: null,
   }
 
-  it('sauvegarde, recharge et efface proprement un état valide', () => {
+  it('sauvegarde, recharge et efface proprement un état valide (avec ou sans grainesParDomaine)', () => {
     const storage = creerMemoireStorage()
     expect(chargerEtatMonCandidat(storage)).toBeNull()
 
     sauvegarderEtatMonCandidat(etatValide, storage)
-    const charge = chargerEtatMonCandidat(storage)
-    expect(charge).toEqual(etatValide)
+    expect(chargerEtatMonCandidat(storage)).toEqual(etatValide)
+
+    const graineSante = 987654321
+    const tirageSurcharge = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT, { sante: graineSante })
+    const etatSurcharge: EtatMonCandidatPersiste = {
+      ...etatValide,
+      grainesParDomaine: { sante: graineSante },
+      reponsesSociete: {
+        [tirageSurcharge.parDomaine.sante[0].id]: 'plutot_d_accord',
+      },
+    }
+    sauvegarderEtatMonCandidat(etatSurcharge, storage)
+    expect(chargerEtatMonCandidat(storage)).toEqual(etatSurcharge)
 
     effacerEtatMonCandidat(storage)
     expect(chargerEtatMonCandidat(storage)).toBeNull()
@@ -79,7 +90,22 @@ describe('stockageMonCandidat', () => {
     storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 2 }))
     expect(chargerEtatMonCandidat(storage)).toBeNull()
 
-    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 4 }))
+    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 3 }))
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, version: 5 }))
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    storage.setItem(
+      CLE_STOCKAGE_MON_CANDIDAT,
+      JSON.stringify({ ...etatValide, grainesParDomaine: { inexistant: 42 } }),
+    )
+    expect(chargerEtatMonCandidat(storage)).toBeNull()
+
+    storage.setItem(
+      CLE_STOCKAGE_MON_CANDIDAT,
+      JSON.stringify({ ...etatValide, grainesParDomaine: { sante: 0 } }),
+    )
     expect(chargerEtatMonCandidat(storage)).toBeNull()
 
     storage.setItem(CLE_STOCKAGE_MON_CANDIDAT, JSON.stringify({ ...etatValide, graineTirage: 0 }))

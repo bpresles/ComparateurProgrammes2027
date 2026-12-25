@@ -159,6 +159,27 @@ describe('choixSociete (Pilier C — 18 domaines × 7 propositions réelles stra
     expect(idsParGraine.size).toBe(20)
   })
 
+  it('permet de retirer au sort un seul domaine sans modifier les 17 autres', () => {
+    const base = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
+    const modifie = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT, { sante: 987654321 })
+
+    for (const cat of CATEGORIES_PROGRAMMES) {
+      if (cat.id === 'sante') {
+        expect(modifie.parDomaine[cat.id].length).toBe(NB_PROPOSITIONS_PAR_DOMAINE)
+        expect(new Set(modifie.parDomaine[cat.id].map((p) => p.candidatId)).size).toBe(7)
+        for (const p of modifie.parDomaine[cat.id]) {
+          expect(estTexteSansFuite(p.affirmation, cat.id)).toBe(true)
+          expect(estExplicationSansFuite(p.explication, cat.id)).toBe(true)
+        }
+        expect(modifie.parDomaine[cat.id].map((p) => p.id)).not.toEqual(
+          base.parDomaine[cat.id].map((p) => p.id),
+        )
+      } else {
+        expect(modifie.parDomaine[cat.id]).toEqual(base.parDomaine[cat.id])
+      }
+    }
+  })
+
   it('ordonne les 18 étapes selon les priorités utilisateur sans altérer les propositions tirées', () => {
     const tirage = genererTirageChoixSociete(GRAINE_TIRAGE_DEFAUT)
     const priorites: CategorieProgrammeId[] = [

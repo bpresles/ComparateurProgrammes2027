@@ -121,7 +121,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
         reponses={{}}
         onRepondre={noop}
         onReinitialiser={noop}
-        onNouveauTirage={noop}
+        onNouveauTirageDomaine={noop}
       />,
     )
     expect(html).not.toContain('0 / 126')
@@ -130,6 +130,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).toContain('Nouveau tirage')
     expect(html).toContain('Progression des 126 propositions explorées')
     expect(html).toContain('Étape 1 / 18')
+    expect(html.indexOf('Nouveau tirage')).toBeGreaterThan(html.indexOf('Étape 1 / 18'))
 
     // 18 étapes dans le navigateur des domaines
     const navMatch = html.match(/<nav aria-label="Domaines des souhaits et choix"[\s\S]*?<\/nav>/)
@@ -226,9 +227,16 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).toContain('propositions par')
     const cand = CANDIDATS.find((c) => c.id === prop.candidatId)!
     expect(html).toContain(cand.nom)
-    expect(html).toContain(prop.affirmation)
+    const echapperHtml = (s: string) =>
+      s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;')
+    expect(html).toContain(echapperHtml(prop.affirmation))
     expect(html).toContain('Totalement d’accord')
-    expect(html).toContain(prop.mesureOriginale)
+    expect(html).toContain(echapperHtml(prop.mesureOriginale))
     expect(html).toContain(`href="${urlCategorieProgramme(prop.domaine)}"`)
     if (prop.sourceUrl) {
       expect(html).toContain(`href="${prop.sourceUrl}"`)

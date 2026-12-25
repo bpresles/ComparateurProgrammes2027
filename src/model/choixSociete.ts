@@ -24,6 +24,7 @@ import type { CandidatId } from './types'
  */
 
 export type ReponsesChoixSociete = Partial<Record<string, ReponseLikert>>
+export type GrainesParDomaine = Partial<Record<CategorieProgrammeId, number>>
 
 export interface PropositionChoixSociete {
   readonly id: string
@@ -236,32 +237,61 @@ function selectionnerDansDomaine(
   return melangerFisherYates(choisies, rng)
 }
 
+/** Dérive une graine uint32 non nulle indépendante par domaine (hash FNV-1a 32 bits). */
+export function deriverGraineDomaine(graineBase: number, domaine: CategorieProgrammeId): number {
+  let h = 2166136261 ^ normaliserGraineUint32(graineBase)
+  for (let i = 0; i < domaine.length; i++) {
+    h ^= domaine.charCodeAt(i)
+    h = Math.imul(h, 16777619)
+  }
+  return normaliserGraineUint32(h)
+}
+
+/**
+ * Tire au sort les 7 propositions d'un seul domaine (1 par candidat) de façon déterministe
+ * à partir de la graine dédiée à ce domaine.
+ */
+export function genererTirageDomaine(
+  domaine: CategorieProgrammeId,
+  graineDomaine: number,
+  dictionnaire: DictionnairePropositions = DICTIONNAIRE_PROPOSITIONS,
+): readonly PropositionChoixSociete[] {
+  const rng = creerPrng(normaliserGraineUint32(graineDomaine))
+  const selection = selectionnerDansDomaine(
+    domaine,
+    dictionnaire.parDomaine[domaine],
+    dictionnaire.sources,
+    rng,
+  )
+  if (selection.length !== NB_PROPOSITIONS_PAR_DOMAINE) {
+    throw new Error(`Nombre de propositions invalide pour ${domaine} : ${selection.length}`)
+  }
+  return selection
+}
+
 /**
  * Génère un tirage stratifié déterministe de 126 propositions (18 domaines × 7 candidats,
  * soit 1 proposition par candidat dans chaque domaine et 18 par candidat au total)
  * directement depuis le dictionnaire pré-reformulé `DICTIONNAIRE_PROPOSITIONS`.
+ * Chaque domaine utilise une graine indépendante (dérivée de `graine` ou surchargée via `grainesParDomaine`).
  * Indépendant de l'ordre des priorités utilisateur.
  */
 export function genererTirageChoixSociete(
   graine: number = GRAINE_TIRAGE_DEFAUT,
+  grainesParDomaine: GrainesParDomaine = {},
   dictionnaire: DictionnairePropositions = DICTIONNAIRE_PROPOSITIONS,
 ): TirageChoixSociete {
   const graineNorm = normaliserGraineUint32(graine)
-  const rng = creerPrng(graineNorm)
 
   const parDomaine = {} as Record<CategorieProgrammeId, readonly PropositionChoixSociete[]>
   const propositions: PropositionChoixSociete[] = []
 
   for (const domaine of DOMAINES_CANONIQUES) {
-    const selection = selectionnerDansDomaine(
-      domaine,
-      dictionnaire.parDomaine[domaine],
-      dictionnaire.sources,
-      rng,
-    )
-    if (selection.length !== NB_PROPOSITIONS_PAR_DOMAINE) {
-      throw new Error(`Nombre de propositions invalide pour ${domaine} : ${selection.length}`)
-    }
+    const graineDomaine =
+      grainesParDomaine[domaine] !== undefined
+        ? normaliserGraineUint32(grainesParDomaine[domaine]!)
+        : deriverGraineDomaine(graineNorm, domaine)
+    const selection = genererTirageDomaine(domaine, graineDomaine, dictionnaire)
     parDomaine[domaine] = selection
     propositions.push(...selection)
   }

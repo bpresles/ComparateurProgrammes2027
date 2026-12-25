@@ -32,7 +32,7 @@ interface Props {
   reponses: ReponsesChoixSociete
   onRepondre: (propositionId: string, reponse: ReponseLikert) => void
   onReinitialiser: () => void
-  onNouveauTirage: () => void
+  onNouveauTirageDomaine: (domaine: CategorieProgrammeId) => void
   indexDomaineControle?: number
   onChangerIndexDomaine?: (index: number) => void
 }
@@ -51,7 +51,7 @@ export function SectionChoixSociete({
   reponses,
   onRepondre,
   onReinitialiser,
-  onNouveauTirage,
+  onNouveauTirageDomaine,
   indexDomaineControle,
   onChangerIndexDomaine,
 }: Props) {
@@ -133,17 +133,6 @@ export function SectionChoixSociete({
             domaines complétés ({nbAvisExprimes} avis exprimé{nbAvisExprimes > 1 ? 's' : ''})
           </span>
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                onNouveauTirage()
-                definirIndex(0)
-              }}
-              className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
-            >
-              <Shuffle aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Nouveau tirage</span>
-            </button>
             {nbExplorees > 0 && (
               <button
                 type="button"
@@ -235,15 +224,26 @@ export function SectionChoixSociete({
                 <p className="mt-0.5 text-xs text-ink-soft">{catActive.description}</p>
               )}
             </div>
-            <span
-              className={`nombre shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                domaineComplete
-                  ? 'bg-mention-vert/15 text-mention-vert'
-                  : 'bg-neutre-soft text-ink'
-              }`}
-            >
-              {nbReponduesDomaine} / {NB_PROPOSITIONS_PAR_DOMAINE}
-            </span>
+            <div className="flex shrink-0 items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => onNouveauTirageDomaine(etapeActive.domaine)}
+                title={`Tirer au sort ${NB_PROPOSITIONS_PAR_DOMAINE} nouvelles propositions pour ${catActive?.label ?? etapeActive.domaine}`}
+                className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-alt px-2.5 py-1 text-xs font-semibold text-brand transition-colors hover:border-brand/60 hover:underline"
+              >
+                <Shuffle aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Nouveau tirage</span>
+              </button>
+              <span
+                className={`nombre rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                  domaineComplete
+                    ? 'bg-mention-vert/15 text-mention-vert'
+                    : 'bg-neutre-soft text-ink'
+                }`}
+              >
+                {nbReponduesDomaine} / {NB_PROPOSITIONS_PAR_DOMAINE}
+              </span>
+            </div>
           </div>
 
           <div
