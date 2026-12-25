@@ -110,22 +110,17 @@ export function SectionChoixSociete({
       className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
     >
       {/* En-tête */}
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h2
-            id={titreId}
-            className="text-sm font-extrabold uppercase tracking-wide text-ink"
-          >
-            3. Vos souhaits &amp; choix
-          </h2>
-          <p className="mt-0.5 text-xs text-ink-soft">
-            {totalDomaines} domaines · {NB_PROPOSITIONS_PAR_DOMAINE} propositions réelles tirées au
-            hasard par domaine.
-          </p>
-        </div>
-        <span className="nombre shrink-0 rounded-full bg-neutre-soft px-2.5 py-0.5 text-xs font-bold text-ink">
-          {nbExplorees} / {totalPropositions}
-        </span>
+      <div className="min-w-0">
+        <h2
+          id={titreId}
+          className="text-sm font-extrabold uppercase tracking-wide text-ink"
+        >
+          3. Vos souhaits &amp; choix
+        </h2>
+        <p className="mt-0.5 text-xs text-ink-soft">
+          {totalDomaines} domaines · {NB_PROPOSITIONS_PAR_DOMAINE} propositions réelles tirées au
+          hasard par domaine.
+        </p>
       </div>
 
       {/* Compteur + actions + barre de progression */}

@@ -124,7 +124,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
         onNouveauTirage={noop}
       />,
     )
-    expect(html).toContain('0 / 126')
+    expect(html).not.toContain('0 / 126')
     expect(html).toContain('0 / 18')
     expect(html).toContain('domaines complétés')
     expect(html).toContain('Nouveau tirage')
