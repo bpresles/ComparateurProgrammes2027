@@ -531,6 +531,15 @@ function calculerCoucheMicro(
 }
 
 /**
+ * Convertit un écart de revenu disponible (`deltaPct`, en %) en Score Impact Foyer borné dans `[0, 100]`.
+ * Courbe sigmoïde centrée en 50 avec pente exacte de 5 pts / % autour de 0 % :
+ * `50 + 50 × tanh(Δ% / 10)`.
+ */
+export function convertirDeltaPctEnScoreFoyer(deltaPct: number): number {
+  return 50 + 50 * Math.tanh(deltaPct / 10)
+}
+
+/**
  * Évalue l'impact financier et fiscal estimé d'un programme pour un foyer donné à l'horizon `t*`.
  */
 export function evaluerImpactFoyerProgramme(
@@ -692,10 +701,10 @@ export function evaluerImpactFoyerProgramme(
   const borneBasse = arrondir50(deltaTotal - deltaIncert - micro.margePrudenceBassePolony)
   const borneHaute = arrondir50(deltaTotal + deltaIncert)
 
-  // Conversion en Score Impact Foyer absolu (5 pts / %, calé sur pouvoirAchat)
+  // Conversion en Score Impact Foyer borné dans [0, 100] (50 + 50 × tanh(Δ% / 10), pente 5 pts / % autour de 0 %)
   const rRef = Math.max(rDispBaseHorizon, 0.6 * medianReelNowcast2026() * uc)
   const deltaPct = rRef > 0 ? (100 * deltaTotal) / rRef : 0
-  const scoreFoyer = 50 + 5 * deltaPct
+  const scoreFoyer = convertirDeltaPctEnScoreFoyer(deltaPct)
 
   const repereRetraite = estCandidatId(programme.id)
     ? REPERES_RETRAITE_CANDIDATS[programme.id]

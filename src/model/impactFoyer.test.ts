@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import { CANDIDATS } from '../data/candidats'
 import { regleDistributionMesure } from './distribution'
-import { evaluerImpactFoyerProgramme, HORIZONS_DISPONIBLES, MESURES_MICRO_IDS } from './impactFoyer'
+import {
+  convertirDeltaPctEnScoreFoyer,
+  evaluerImpactFoyerProgramme,
+  HORIZONS_DISPONIBLES,
+  MESURES_MICRO_IDS,
+} from './impactFoyer'
 import type { EntreeSimulationProgramme } from './moteur'
 
 describe('impactFoyer', () => {
@@ -182,5 +187,59 @@ describe('impactFoyer', () => {
     const etuSans = evaluerImpactFoyerProgramme(melSansTransf, etudiant, 'median', { horizon: 2032 })
     expect(etuAvec.deltaMicro).toBeGreaterThan(0)
     expect(etuAvec.deltaResiduel).toBeCloseTo(etuSans.deltaResiduel, 6)
+  })
+
+  it('borne scoreFoyer dans [0, 100] via 50 + 50 × tanh(Δ% / 10) y compris sur les profils extrêmes', () => {
+    expect(convertirDeltaPctEnScoreFoyer(0)).toBeCloseTo(50, 10)
+    for (const x of [1, 2, 5, 10, 20, 109, 1000]) {
+      expect(convertirDeltaPctEnScoreFoyer(x) + convertirDeltaPctEnScoreFoyer(-x)).toBeCloseTo(
+        100,
+        10,
+      )
+    }
+    const echantillon = [-1000, -35, -10, 0, 5, 10, 20, 109, 1000]
+    for (let i = 1; i < echantillon.length; i++) {
+      expect(convertirDeltaPctEnScoreFoyer(echantillon[i])).toBeGreaterThanOrEqual(
+        convertirDeltaPctEnScoreFoyer(echantillon[i - 1]),
+      )
+    }
+    expect(convertirDeltaPctEnScoreFoyer(-1000)).toBeGreaterThanOrEqual(0)
+    expect(convertirDeltaPctEnScoreFoyer(1000)).toBeLessThanOrEqual(100)
+
+    const profilsExtremes = [
+      {
+        revenuNetImposable: 0,
+        situationFamiliale: 'celibataire' as const,
+        nbEnfants: 0,
+        age: 21,
+        statutPro: 'etudiant_jeune' as const,
+        logement: 'locataire_prive' as const,
+      },
+      {
+        revenuNetImposable: 20_000,
+        situationFamiliale: 'couple' as const,
+        nbEnfants: 6,
+        age: 40,
+        statutPro: 'salarie_prive' as const,
+        logement: 'locataire_hlm' as const,
+      },
+      {
+        revenuNetImposable: 1_000_000,
+        situationFamiliale: 'celibataire' as const,
+        nbEnfants: 0,
+        age: 50,
+        statutPro: 'salarie_prive' as const,
+        logement: 'proprietaire' as const,
+        expositionPatrimoine: 'patrimoine_sup_100m' as const,
+      },
+    ]
+
+    for (const profil of profilsExtremes) {
+      for (const c of CANDIDATS) {
+        const res = evaluerImpactFoyerProgramme(c, profil, 'median', { horizon: 2032 })
+        expect(res.scoreFoyer).toBeGreaterThanOrEqual(0)
+        expect(res.scoreFoyer).toBeLessThanOrEqual(100)
+      }
+    }
   })
 })

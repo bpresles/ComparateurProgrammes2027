@@ -266,4 +266,71 @@ describe('monCandidat', () => {
     expect(dejaRetraite.snapshot).toBeNull()
     expect(dejaRetraite.profil.age).toBe(69)
   })
+
+  it('maintient scoreFoyer et scoreGlobal dans [0, 100] pour un étudiant à 0 € (non-régression 225,7/100)', () => {
+    const etudiantZero = {
+      revenuNetImposable: 0,
+      situationFamiliale: 'celibataire' as const,
+      nbEnfants: 0,
+      nbEnfants14Plus: 0,
+      aEnfantMoins3Ans: false,
+      age: 21,
+      statutPro: 'etudiant_jeune' as const,
+      logement: 'locataire_prive' as const,
+      forteDepenseEnergie: false,
+    }
+    const tirage = genererTirageChoixSociete(2280064007)
+    const res = calculerMonCandidat({
+      profil: etudiantZero,
+      priorites: [
+        'democratie',
+        'education',
+        'emploi',
+        'logement',
+        'ecologie',
+        'economie',
+        'affaires_etrangeres',
+        'culture',
+        'famille',
+        'sante',
+        'retraite',
+        'territoires',
+        'societe',
+        'finances_publiques',
+        'justice',
+        'defense',
+        'securite',
+        'immigration',
+      ],
+      scenario: 'median',
+      horizon: 2032,
+      propositionsSociete: tirage.propositions,
+      reponsesSociete: {
+        'prop-democratie-melenchon-dem-14-1': 'plutot_d_accord',
+        'prop-education-melenchon-edu-1-1': 'totalement_d_accord',
+        'prop-emploi-melenchon-emp-12-12': 'plutot_d_accord',
+        'prop-logement-melenchon-log-8-0': 'plutot_d_accord',
+        'prop-ecologie-melenchon-ecol-3-1': 'plutot_d_accord',
+        'prop-sante-melenchon-san-8-12': 'totalement_d_accord',
+        'prop-retraite-melenchon-ret-2-0': 'plutot_pas_d_accord',
+        'prop-territoires-melenchon-ter-4-5': 'plutot_d_accord',
+        'prop-societe-melenchon-soc-12-8': 'plutot_d_accord',
+        'prop-finances_publiques-melenchon-fin-12-8': 'plutot_d_accord',
+        'prop-justice-melenchon-jus-7-0': 'plutot_d_accord',
+        'prop-securite-melenchon-sec-9-5': 'plutot_d_accord',
+        'prop-immigration-melenchon-imm-11-2': 'plutot_d_accord',
+      },
+    })
+
+    for (const ligne of res.classement) {
+      expect(ligne.scoreFoyer).toBeGreaterThanOrEqual(0)
+      expect(ligne.scoreFoyer).toBeLessThanOrEqual(100)
+      expect(ligne.scoreGlobal).toBeGreaterThanOrEqual(0)
+      expect(ligne.scoreGlobal).toBeLessThanOrEqual(100)
+    }
+
+    const mel = res.classement.find((l) => l.candidatId === 'melenchon')!
+    expect(mel.scoreFoyer).toBeCloseTo(100, 1)
+    expect(mel.scoreGlobal).toBeLessThan(100)
+  })
 })

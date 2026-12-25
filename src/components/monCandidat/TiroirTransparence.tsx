@@ -121,8 +121,11 @@ export function TiroirTransparence({
                 • <strong>Pilier B — Impact foyer</strong> : partition mathématique disjointe entre
                 Couche 1 (macro, prix, énergie, chômage, SMIC), Couche 2A (mesures micro-simulées
                 directes) et Couche 2B (flux distributionnels résiduels filtrés par éligibilité).
-                Conversion absolue : <span className="nombre">50 + 5 × Δ%</span> (calée sur la pente
-                pouvoir d’achat).
+                Conversion bornée dans <span className="nombre">[0, 100]</span> :{' '}
+                <span className="nombre">50 + 50 × tanh(Δ% / 10)</span> (pente{' '}
+                <span className="nombre">5 pts / %</span> autour de{' '}
+                <span className="nombre">0 %</span>, sans écraser les autres piliers sur les
+                profils extrêmes).
               </li>
               <li>
                 • <strong>Pilier C — Vos souhaits &amp; choix</strong> :{' '}
