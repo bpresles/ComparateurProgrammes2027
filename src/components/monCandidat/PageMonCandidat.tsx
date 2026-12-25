@@ -381,10 +381,13 @@ export function PageMonCandidat({
     <div className="space-y-5">
       {/* En-tête de la page */}
       <section className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5">
-        <h1 className="text-lg font-extrabold text-ink sm:text-xl">
-          Qui veut être mon président ? — Simulation personnalisée 2027
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+          Qui veut être mon président ?
         </h1>
-        <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">
+        <p className="mt-0.5 text-sm font-semibold text-ink sm:text-base">
+          Découvrez qui est le candidat qui vous correspond le plus
+        </p>
+        <p className="mt-1 text-xs text-ink-soft sm:text-sm">
           Suivez les 4 étapes ci-dessous pour croiser l’impact estimé sur votre foyer, la solidité
           évaluée des programmes sur vos priorités et vos choix de société dans les 18 domaines du
           comparateur.

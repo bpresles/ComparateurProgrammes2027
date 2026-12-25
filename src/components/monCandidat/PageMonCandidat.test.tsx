@@ -40,6 +40,8 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html.length).toBeGreaterThan(500)
     expect(html).toContain('<h1')
     expect(html).toContain('Qui veut être mon président ?')
+    expect(html).not.toContain('Simulation personnalisée 2027')
+    expect(html).toContain('Découvrez qui est le candidat qui vous correspond le plus')
     expect(html).not.toContain('Qualité formelle')
 
     // Chemin de fer 4 étapes
