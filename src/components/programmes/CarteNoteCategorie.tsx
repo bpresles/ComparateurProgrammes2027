@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
-import { AlertTriangle, ChevronDown, ChevronUp, ExternalLink, FileText, Scale, X } from 'lucide-react'
+import { AlertTriangle, ChevronDown, ChevronUp, FileText, Scale, X } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { CANDIDATS_ECHIQUIER } from '../../data/candidats'
 import { SOURCES } from '../../data/sources'
 import { fmtNombre, largeurBarreNote } from '../../lib/format'
@@ -346,7 +347,7 @@ export function CarteNoteCategorie({
                                       className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
                                     >
                                       <span>{s.auteur.split('/')[0].trim()}</span>
-                                      <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
+                                      <IconeLienExterne className="h-2.5 w-2.5" />
                                     </a>
                                   )
                                 })}

@@ -1,4 +1,5 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { SOCLE_2026 } from '../../data/baseline'
 import { CANDIDATS } from '../../data/candidats'
 import {
@@ -402,7 +403,7 @@ export function PageMethode({ onNaviguer }: Props) {
                         className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
                       >
                         <span>Source</span>
-                        <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                        <IconeLienExterne className="h-3 w-3" />
                       </a>
                     </li>
                   ))}

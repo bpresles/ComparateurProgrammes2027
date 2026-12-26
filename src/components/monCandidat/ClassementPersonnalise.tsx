@@ -83,7 +83,7 @@ export function ClassementPersonnalise({
                     {fmtNombre(ligne.impactFoyer.deltaTotal, 0)} €/an
                   </span>
                   <span className="text-sm font-extrabold text-ink">
-                    {fmtNombre(ligne.scoreGlobal, 1)}
+                    {fmtNombre(ligne.scoreGlobal, 1)} %
                     <MentionHorsRepere note={ligne.scoreGlobal} />
                   </span>
                 </div>

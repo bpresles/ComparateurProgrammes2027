@@ -1,5 +1,6 @@
 import { CANDIDATS } from '../../data/candidats'
 import { CATEGORIES_PROGRAMMES, NB_CATEGORIES } from '../../data/programmesThematiques'
+import { PARENT_SITE_URL } from '../../seo/config'
 import {
   urlCandidat,
   urlCategorieProgramme,
@@ -153,6 +154,33 @@ export function PiedDePage({
             </ul>
           </div>
         </nav>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3 text-xs text-ink-soft">
+          <p>
+            Projet publié par{' '}
+            <a
+              href={`${PARENT_SITE_URL}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+            >
+              Balivernologie
+            </a>
+            .
+          </p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="font-semibold text-ink">Données ouvertes &amp; IA :</span>
+            <a href="/llms.txt" className="hover:text-brand hover:underline">
+              llms.txt
+            </a>
+            <a href="/llms-full.txt" className="hover:text-brand hover:underline">
+              llms-full.txt
+            </a>
+            <a href="/data/comparateur-2027.json" className="hover:text-brand hover:underline">
+              comparateur-2027.json
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   )

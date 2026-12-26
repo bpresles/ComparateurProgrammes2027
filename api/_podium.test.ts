@@ -50,9 +50,9 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     expect(decode!.scenario).toBe('rupture')
     expect(decode!.horizon).toBe(2035)
     expect(decode!.podium.map((p) => p.meta.id)).toEqual(['melenchon', 'glucksmann', 'polony'])
-    expect(decode!.podium[0].scoreTexte).toBe('68,4 / 100')
+    expect(decode!.podium[0].scoreTexte).toBe('68,4 %')
     expect(decode!.podium[2].scoreGlobal).toBe(-4.5)
-    expect(decode!.podium[2].scoreTexte).toBe('-4,5 / 100')
+    expect(decode!.podium[2].scoreTexte).toBe('-4,5 %')
     expect(decode!.prioritesTop5.map((c) => c.id)).toEqual([
       'education',
       'sante',
@@ -95,7 +95,15 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     expect(res.headers.get('Content-Type')).toContain('text/html')
 
     const html = await res.text()
+    expect(html).toContain(
+      '<link rel="canonical" href="https://comparateur-programmes-2027.balivernologie.info/qui-veut-etre-mon-president" />',
+    )
     expect(html).toContain('name="googlebot" content="noindex, follow"')
+    expect(html).toContain('name="bingbot" content="noindex, follow"')
+    expect(html).toContain('name="GPTBot" content="noindex, follow"')
+    expect(html).toContain('name="OAI-SearchBot" content="noindex, follow"')
+    expect(html).toContain('name="ClaudeBot" content="noindex, follow"')
+    expect(html).toContain('name="PerplexityBot" content="noindex, follow"')
     expect(html).not.toContain('name="robots" content="noindex')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain(
@@ -105,7 +113,7 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       `name="twitter:image" content="https://comparateur-programmes-2027.balivernologie.info/og/podium/${token}/card.png"`,
     )
     expect(html).toContain('Jean-Luc Mélenchon')
-    expect(html).toContain('68,4 / 100')
+    expect(html).toContain('68,4 %')
     expect(html).not.toContain('http-equiv="refresh"')
     expect(html).not.toContain('window.location.replace')
     expect(html).toContain(

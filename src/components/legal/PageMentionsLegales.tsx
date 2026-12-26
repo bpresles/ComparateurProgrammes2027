@@ -1,4 +1,5 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { urlAccueil } from '../../seo/routes'
 import { MENTION_NEUTRALITE } from '../layout/PiedDePage'
 import { LienInterne } from '../ui/LienInterne'
@@ -63,7 +64,7 @@ export function PageMentionsLegales({ onNaviguer }: Props) {
               className="inline-flex items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
             >
               <span>https://vercel.com</span>
-              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+              <IconeLienExterne className="h-3.5 w-3.5" />
             </a>
           </p>
         </section>

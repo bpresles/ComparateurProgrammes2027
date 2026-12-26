@@ -26,6 +26,7 @@ import {
 } from '../../model/monCandidat'
 import type { CategorieProgrammeId } from '../../model/programmesTypes'
 import type { CandidatId, ScenarioExecution } from '../../model/types'
+import { urlClassement, urlComparateur, urlMethode } from '../../seo/routes'
 import {
   effacerEtatMonCandidat,
   lireSnapshotMonCandidatClient,
@@ -33,6 +34,7 @@ import {
   sabonnerStockageMonCandidat,
   sauvegarderEtatMonCandidat,
 } from '../../state/stockageMonCandidat'
+import { LienInterne } from '../ui/LienInterne'
 import { BarreProfilsTypes } from './BarreProfilsTypes'
 import { CarteHeroResultat } from './CarteHeroResultat'
 import { CheminDeFer, type EtapeCheminDeFer, type EtapeMonCandidat } from './CheminDeFer'
@@ -448,6 +450,48 @@ export function PageMonCandidat({
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </button>
           </div>
+
+          <section
+            aria-label="Présentation méthodologique des 3 piliers"
+            className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
+          >
+            <h2 className="text-sm font-bold text-ink sm:text-base">
+              Comment fonctionne la simulation en 3 piliers ?
+            </h2>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-soft sm:text-sm">
+              Le score final croise à parts complémentaires l’impact fiscal et social estimé sur
+              votre foyer (40 %), la solidité des propositions sur vos priorités classées dans 18
+              domaines (30 %) et votre positionnement en aveugle sur 126 propositions issues des
+              programmes (30 %). Le calcul s’exécute à 100 % localement dans votre navigateur, sans
+              enregistrement ni transmission de données.
+            </p>
+            <nav
+              aria-label="Liens complémentaires du comparateur"
+              className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-semibold"
+            >
+              <LienInterne
+                href={urlComparateur()}
+                onNaviguer={onNaviguer}
+                className="text-brand underline underline-offset-2 hover:opacity-80"
+              >
+                Simulateur macro-économique 2026–2035
+              </LienInterne>
+              <LienInterne
+                href={urlClassement()}
+                onNaviguer={onNaviguer}
+                className="text-brand underline underline-offset-2 hover:opacity-80"
+              >
+                Palmarès général des programmes
+              </LienInterne>
+              <LienInterne
+                href={urlMethode()}
+                onNaviguer={onNaviguer}
+                className="text-brand underline underline-offset-2 hover:opacity-80"
+              >
+                Méthode et sources
+              </LienInterne>
+            </nav>
+          </section>
         </div>
       )}
 

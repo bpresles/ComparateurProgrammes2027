@@ -15,7 +15,7 @@ function definirMeta(attr: 'name' | 'property', cle: string, contenu: string) {
 function definirLien(rel: string, href: string, hreflang?: string) {
   const selecteur = hreflang
     ? `link[rel="${rel}"][hreflang="${hreflang}"]`
-    : `link[rel="${rel}"]:not([hreflang])`
+    : `link[rel="${rel}"]:not([hreflang]):not([type])`
   let el = document.head.querySelector<HTMLLinkElement>(selecteur)
   if (!href) {
     el?.remove()
@@ -30,13 +30,31 @@ function definirLien(rel: string, href: string, hreflang?: string) {
   el.setAttribute('href', href)
 }
 
-/** Synchronise document.title, balises meta/OG/Twitter, canonical/hreflang et JSON-LD lors de la navigation SPA. */
+function definirLienType(rel: string, type: string, href: string | undefined, title: string) {
+  const selecteur = `link[rel="${rel}"][type="${type}"]`
+  let el = document.head.querySelector<HTMLLinkElement>(selecteur)
+  if (!href) {
+    el?.remove()
+    return
+  }
+  if (!el) {
+    el = document.createElement('link')
+    el.setAttribute('rel', rel)
+    el.setAttribute('type', type)
+    document.head.appendChild(el)
+  }
+  el.setAttribute('href', href)
+  el.setAttribute('title', title)
+}
+
+/** Synchronise document.title, balises meta/OG/Twitter, canonical/hreflang, liens IA et JSON-LD lors de la navigation SPA. */
 export function useDocumentMeta(meta: MetadataPage) {
   useEffect(() => {
     if (typeof document === 'undefined') return
 
     document.title = meta.title
-    const ogUrl = meta.canonicalUrl || `${obtenirSiteUrl()}/`
+    const siteUrl = obtenirSiteUrl()
+    const ogUrl = meta.canonicalUrl || `${siteUrl}/`
 
     definirMeta('name', 'description', meta.description)
     definirMeta('name', 'robots', meta.robots)
@@ -45,6 +63,13 @@ export function useDocumentMeta(meta: MetadataPage) {
     definirLien('canonical', meta.canonicalUrl)
     definirLien('alternate', meta.canonicalUrl, 'fr')
     definirLien('alternate', meta.canonicalUrl, 'x-default')
+    definirLienType(
+      'alternate',
+      'text/plain',
+      meta.llmsTxtUrl || `${siteUrl}/llms.txt`,
+      'Index IA (llms.txt)',
+    )
+    definirLienType('alternate', 'text/markdown', meta.markdownAlternateUrl, 'Version Markdown')
 
     definirMeta('property', 'og:type', meta.ogType)
     definirMeta('property', 'og:site_name', SITE_NAME)

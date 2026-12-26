@@ -5,7 +5,6 @@ import {
   BookOpen,
   Briefcase,
   Columns3,
-  ExternalLink,
   Factory,
   GraduationCap,
   HeartPulse,
@@ -65,6 +64,7 @@ import {
   urlMethode,
 } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { MentionHorsRepere } from '../ui/MentionHorsRepere'
 import { MentionPastille, TamponMention } from './TamponMention'
 
@@ -598,7 +598,7 @@ export function PageClassement({
                     className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand-soft"
                   >
                     <span>{s.auteur.split('(')[0].split('/')[0].trim()}</span>
-                    <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
+                    <IconeLienExterne className="h-2.5 w-2.5" />
                   </a>
                 )
               })}

@@ -10,13 +10,12 @@ import { FilAriane } from './components/layout/FilAriane'
 import { PageIntrouvable } from './components/layout/PageIntrouvable'
 import { PiedDePage } from './components/layout/PiedDePage'
 import { PageMentionsLegales } from './components/legal/PageMentionsLegales'
-import { PageMethode } from './components/methodologie/PageMethode'
-import { PageMonCandidat } from './components/monCandidat/PageMonCandidat'
 import { PageComparatifProgrammes } from './components/programmes/PageComparatifProgrammes'
 import { construireMetadataPage } from './seo/metadata'
 import { useDocumentMeta } from './seo/useDocumentMeta'
 import { useComparateurState, type UrlInitiale } from './state/useComparateurState'
 import { useTheme } from './state/useTheme'
+import { VueMethodeLazy, VueMonCandidatLazy } from './vuesRegistre'
 
 interface Props {
   urlInitiale?: UrlInitiale
@@ -82,9 +81,9 @@ export default function App({ urlInitiale }: Props) {
             onNaviguer={naviguerAvecScroll}
           />
         ) : etat.vue === 'methode' ? (
-          <PageMethode onNaviguer={naviguerAvecScroll} />
+          <VueMethodeLazy onNaviguer={naviguerAvecScroll} />
         ) : etat.vue === 'mon-candidat' ? (
-          <PageMonCandidat
+          <VueMonCandidatLazy
             scenario={etat.scenarioEffectif}
             onNaviguer={naviguerAvecScroll}
           />

@@ -13,10 +13,34 @@ interface ModuleSsr {
   listerRoutesAPrerendre: () => readonly RouteStatique[]
   rendrePageStatique: (pathname: string, siteUrl?: string) => { headHtml: string; html: string }
   genererLlmsTxt: (siteUrl?: string) => string
+  genererExportsIa: (siteUrl?: string) => {
+    llmsTxt: string
+    llmsFullTxt: string
+    pagesMarkdown: Record<string, string>
+    donneesJson: unknown
+  }
 }
 
 const MARQUEUR_HEAD_REGEX = /<!--seo-head-start-->[\s\S]*?<!--seo-head-end-->/
 const MARQUEUR_ROOT = '<div id="root"><!--app-html--></div>'
+const JSONLD_REGEX = /<script id="seo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/
+
+const ROBOTS_AGENTS = [
+  '*',
+  'Googlebot',
+  'Google-Extended',
+  'Bingbot',
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-Web',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Applebot',
+  'Applebot-Extended',
+  'MistralAI-User',
+] as const
 
 function fichierSortiePourRoute(distDir: string, routePath: string): string {
   if (routePath === '/') return path.join(distDir, 'index.html')
@@ -56,6 +80,23 @@ function construireSitemapXml(
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 }
 
+function construireRobotsTxt(siteUrl: string): string {
+  const blocs = ROBOTS_AGENTS.map((agent) =>
+    [`User-agent: ${agent}`, 'Allow: /', 'Disallow: /api/'].join('\n'),
+  ).join('\n\n')
+
+  return [
+    `# Index IA & données structurées : ${siteUrl}/llms.txt`,
+    `# Dossier complet Markdown : ${siteUrl}/llms-full.txt`,
+    `# Export JSON structuré : ${siteUrl}/data/comparateur-2027.json`,
+    '',
+    blocs,
+    '',
+    `Sitemap: ${siteUrl}/sitemap.xml`,
+    '',
+  ].join('\n')
+}
+
 function injecterHtml(
   template: string,
   headHtml: string,
@@ -67,6 +108,29 @@ function injecterHtml(
     MARQUEUR_ROOT,
     `<div id="root" data-prerendered="${routeAttribut}">${appHtml}</div>`,
   )
+}
+
+function validerPagePrerendue(routePath: string, documentComplet: string): void {
+  if (!documentComplet.includes('<h1')) {
+    throw new Error(`Balise <h1> manquante sur la route ${routePath}`)
+  }
+  if (!documentComplet.includes('<link rel="canonical"')) {
+    throw new Error(`Balise <link rel="canonical"> manquante sur la route ${routePath}`)
+  }
+  const matchJsonLd = JSONLD_REGEX.exec(documentComplet)
+  if (!matchJsonLd) {
+    throw new Error(`Script JSON-LD manquant sur la route ${routePath}`)
+  }
+  try {
+    const parsed = JSON.parse(matchJsonLd[1]) as { '@context'?: string; '@graph'?: unknown[] }
+    if (parsed['@context'] !== 'https://schema.org' || !Array.isArray(parsed['@graph'])) {
+      throw new Error('Structure JSON-LD invalide')
+    }
+  } catch (err) {
+    throw new Error(`JSON-LD non parsable sur la route ${routePath} : ${String(err)}`, {
+      cause: err,
+    })
+  }
 }
 
 async function executer() {
@@ -94,6 +158,7 @@ async function executer() {
       throw new Error(`Pré-rendu invalide ou incomplet pour la route ${route.path}`)
     }
     const documentComplet = injecterHtml(template, headHtml, html, route.path)
+    validerPagePrerendue(route.path, documentComplet)
     const cible = fichierSortiePourRoute(distDir, route.path)
     await mkdir(path.dirname(cible), { recursive: true })
     await writeFile(cible, documentComplet, 'utf8')
@@ -110,21 +175,37 @@ async function executer() {
     'utf8',
   )
 
-  // sitemap.xml, robots.txt, llms.txt
+  // sitemap.xml et robots.txt
   await writeFile(
     path.join(distDir, 'sitemap.xml'),
     construireSitemapXml(routes, siteUrl, lastmod),
     'utf8',
   )
+  await writeFile(path.join(distDir, 'robots.txt'), construireRobotsTxt(siteUrl), 'utf8')
+
+  // Exports IA & Open Data (llms.txt, .well-known/llms.txt, llms-full.txt, llms/**/*.md, data/comparateur-2027.json)
+  const { llmsTxt, llmsFullTxt, pagesMarkdown, donneesJson } = ssr.genererExportsIa(siteUrl)
+
+  await writeFile(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8')
+  await mkdir(path.join(distDir, '.well-known'), { recursive: true })
+  await writeFile(path.join(distDir, '.well-known', 'llms.txt'), llmsTxt, 'utf8')
+  await writeFile(path.join(distDir, 'llms-full.txt'), llmsFullTxt, 'utf8')
+
+  for (const [relPath, contenu] of Object.entries(pagesMarkdown)) {
+    const cibleMd = path.join(distDir, 'llms', relPath)
+    await mkdir(path.dirname(cibleMd), { recursive: true })
+    await writeFile(cibleMd, contenu, 'utf8')
+  }
+
+  await mkdir(path.join(distDir, 'data'), { recursive: true })
   await writeFile(
-    path.join(distDir, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+    path.join(distDir, 'data', 'comparateur-2027.json'),
+    JSON.stringify(donneesJson, null, 2),
     'utf8',
   )
-  await writeFile(path.join(distDir, 'llms.txt'), ssr.genererLlmsTxt(siteUrl), 'utf8')
 
   console.log(
-    `Pré-rendu SEO terminé : ${routes.length} pages canoniques + 404.html + sitemap.xml + robots.txt + llms.txt (${siteUrl})`,
+    `Pré-rendu SEO & IA terminé : ${routes.length} pages canoniques + 404.html + sitemap.xml + robots.txt + llms.txt + llms-full.txt + ${Object.keys(pagesMarkdown).length} miroirs Markdown + comparateur-2027.json (${siteUrl})`,
   )
 }
 

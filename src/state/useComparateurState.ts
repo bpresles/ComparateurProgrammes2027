@@ -23,6 +23,7 @@ import {
   normaliserPathname,
   resoudreCandidatSlug,
   resoudreCategorieSlug,
+  resoudreCritereSlug,
   urlCandidat,
   urlCategorieProgramme,
   urlClassementDomaine,
@@ -282,13 +283,14 @@ export function lireRouteComparateur(pathname: string, search = ''): EtatCompara
   }
 
   if (path.startsWith('/classement/economie/')) {
-    const crit = path.slice('/classement/economie/'.length)
-    if (!crit.includes('/') && CRITERES_VALIDES.has(crit as CritereClassement)) {
+    const slug = path.slice('/classement/economie/'.length)
+    const crit = !slug.includes('/') ? resoudreCritereSlug(slug) : null
+    if (crit) {
       return {
         ...base,
         vue: 'classement',
         domaineClassement: 'economie',
-        critereClassement: crit as CritereClassement,
+        critereClassement: crit,
       }
     }
     return { ...base, vue: 'introuvable' }

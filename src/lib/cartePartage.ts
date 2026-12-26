@@ -95,7 +95,7 @@ export function construireContenuCartePartage(
       nomFamille: ligne.nomFamille,
       parti: ligne.parti,
       scoreValeur,
-      scoreTexte: `${scoreValeur} / 100`,
+      scoreTexte: `${scoreValeur} %`,
       couleurAccent: ligne.couleurSombre,
       perimetrePartiel: ligne.perimetrePartiel,
     }
@@ -202,7 +202,7 @@ export function formaterResumeAnonyme(resultat: ResultatMonCandidat): string {
   const lignesPodium = top3.map((ligne, idx) => {
     const medaille = MEDAILLES[idx] ?? '•'
     const suffixePartiel = ligne.perimetrePartiel ? ' [périmètre partiel]' : ''
-    return `${medaille} ${ligne.rang}. ${ligne.nom} — ${formaterScore(ligne.scoreGlobal)} / 100${suffixePartiel}`
+    return `${medaille} ${ligne.rang}. ${ligne.nom} — ${formaterScore(ligne.scoreGlobal)} %${suffixePartiel}`
   })
 
   const lignesPriorites = resultat.priorites
@@ -301,7 +301,6 @@ interface ConfigMarchePodium {
   readonly tailleChiffre: number
   readonly tailleNom: number
   readonly tailleScore: number
-  readonly tailleSur100: number
 }
 
 function dessinerMarchePodium(
@@ -393,17 +392,13 @@ function dessinerMarchePodium(
   const yScore = yNom + (cfg.estPremier ? 76 : 68)
   ctx.font = `bold ${cfg.tailleScore}px ${FONT_MONO}`
   const wScore = ctx.measureText(candidat.scoreValeur).width
-  ctx.font = `600 ${cfg.tailleSur100}px ${FONT_MONO}`
-  const wSur100 = ctx.measureText(' / 100').width
-  const xScore = cx - (wScore + wSur100) / 2
+  const wPct = ctx.measureText(' %').width
+  const xScore = cx - (wScore + wPct) / 2
 
   ctx.textAlign = 'left'
-  ctx.font = `bold ${cfg.tailleScore}px ${FONT_MONO}`
   ctx.fillStyle = cfg.estPremier ? '#38bdf8' : '#f1f5f9'
   ctx.fillText(candidat.scoreValeur, xScore, yScore)
-  ctx.font = `600 ${cfg.tailleSur100}px ${FONT_MONO}`
-  ctx.fillStyle = '#94a3b8'
-  ctx.fillText(' / 100', xScore + wScore, yScore)
+  ctx.fillText(' %', xScore + wScore, yScore)
 
   // Badge optionnel périmètre partiel
   if (candidat.perimetrePartiel) {
@@ -573,7 +568,6 @@ export async function genererPngCartePartage(
       tailleChiffre: 48,
       tailleNom: 22,
       tailleScore: 34,
-      tailleSur100: 15,
     },
     {
       index: 0,
@@ -594,7 +588,6 @@ export async function genererPngCartePartage(
       tailleChiffre: 64,
       tailleNom: 26,
       tailleScore: 46,
-      tailleSur100: 18,
     },
     {
       index: 2,
@@ -615,7 +608,6 @@ export async function genererPngCartePartage(
       tailleChiffre: 38,
       tailleNom: 22,
       tailleScore: 34,
-      tailleSur100: 15,
     },
   ]
 

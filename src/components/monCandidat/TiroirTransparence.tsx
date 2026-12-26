@@ -1,4 +1,5 @@
-import { ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { useId, useState } from 'react'
 import { CANDIDATS } from '../../data/candidats'
 import {
@@ -207,7 +208,7 @@ export function TiroirTransparence({
                               className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"
                             >
                               <span>Source</span>
-                              <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                              <IconeLienExterne className="h-3 w-3" />
                             </a>
                           )}
                         </div>

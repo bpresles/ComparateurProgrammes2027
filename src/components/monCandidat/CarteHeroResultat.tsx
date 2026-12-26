@@ -139,7 +139,7 @@ export function CarteHeroResultat({
             }`}
           >
             {fmtNombre(cand.scoreGlobal, 1)}
-            <span className="text-[11px] font-medium text-ink-soft"> / 100</span>
+            <span> %</span>
           </p>
           {cand.perimetrePartiel && (
             <span className="mt-1 inline-flex items-center gap-1 rounded bg-attention-soft px-1.5 py-0.5 text-[10px] font-bold text-attention">
@@ -203,13 +203,13 @@ export function CarteHeroResultat({
 
           <p className="nombre mt-1.5 text-xs text-ink-soft sm:text-sm">
             Impact foyer :{' '}
-            <strong className="text-ink">{fmtNombre(candidatActif.scoreFoyer, 1)}/100</strong>
+            <strong className="text-ink">{fmtNombre(candidatActif.scoreFoyer, 1)} %</strong>
             {' · '}Priorités (18 domaines) :{' '}
-            <strong className="text-ink">{fmtNombre(candidatActif.scorePriorites, 1)}/100</strong>
+            <strong className="text-ink">{fmtNombre(candidatActif.scorePriorites, 1)} %</strong>
             {candidatActif.scoreSociete !== null && (
               <>
                 {' · '}Choix de société :{' '}
-                <strong className="text-ink">{fmtNombre(candidatActif.scoreSociete, 1)}/100</strong>
+                <strong className="text-ink">{fmtNombre(candidatActif.scoreSociete, 1)} %</strong>
               </>
             )}
           </p>
@@ -229,7 +229,7 @@ export function CarteHeroResultat({
           <span className="nombre text-2xl font-extrabold text-brand sm:text-3xl">
             {fmtNombre(candidatActif.scoreGlobal, 1)}
           </span>
-          <span className="nombre text-xs font-semibold text-ink-soft"> / 100</span>
+          <span className="nombre text-2xl font-extrabold text-brand sm:text-3xl"> %</span>
         </div>
       </div>
 

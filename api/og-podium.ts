@@ -186,12 +186,13 @@ function rendreMarche(entree: EntreePodiumDecodee, cfg: ConfigMarche): ReactElem
           'span',
           {
             style: {
-              color: '#94a3b8',
-              fontSize: cfg.estPremier ? 17 : 14,
+              color: cfg.estPremier ? '#38bdf8' : '#f1f5f9',
+              fontSize: cfg.scoreSize,
               fontWeight: 700,
+              lineHeight: 1,
             },
           },
-          '/ 100',
+          '%',
         ),
       ),
       // Badge périmètre partiel

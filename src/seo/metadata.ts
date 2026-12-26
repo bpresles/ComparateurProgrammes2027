@@ -1,7 +1,6 @@
 import { SOCLE_2026 } from '../data/baseline'
 import { CANDIDATS } from '../data/candidats'
 import {
-  CATEGORIES_PROGRAMMES,
   CATEGORIES_PROGRAMMES_PAR_ID,
   LIBELLE_AXES_PAR_RUBRIQUE,
   LIBELLE_DIMENSIONS_PAR_RUBRIQUE,
@@ -21,12 +20,16 @@ import type { EtatComparateurUrl } from '../state/useComparateurState'
 import {
   CONTACT_EMAIL,
   DATE_PUBLICATION_ISO,
+  LICENSE_URL,
   obtenirDateModificationIso,
   obtenirSiteUrl,
+  PARENT_SITE_URL,
   SITE_LABEL,
   SITE_NAME,
 } from './config'
 import {
+  SLUG_PAR_CANDIDAT,
+  SLUG_PAR_CATEGORIE,
   urlAccueil,
   urlCandidat,
   urlCategorieProgramme,
@@ -38,6 +41,8 @@ import {
   urlMethode,
   urlMonCandidat,
 } from './routes'
+
+export { construireLlmsTxt } from './aiExports'
 
 const NB_CANDIDATS = CANDIDATS.length
 
@@ -55,6 +60,8 @@ export interface MetadataPage {
   ogType: 'website' | 'article'
   ogImage: string
   ogImageAlt: string
+  llmsTxtUrl?: string
+  markdownAlternateUrl?: string
   breadcrumbs: readonly FilArianeItem[]
   jsonLd: Record<string, unknown>
 }
@@ -66,6 +73,29 @@ const ROBOTS_NOINDEX = 'noindex, follow'
 function urlAbsolue(siteUrl: string, path: string): string {
   if (!path) return ''
   return path === '/' ? `${siteUrl}/` : `${siteUrl}${path}`
+}
+
+function construireDistributionDataset(siteUrl: string) {
+  return [
+    {
+      '@type': 'DataDownload',
+      name: 'Export JSON structuré — Comparateur 2027',
+      encodingFormat: 'application/json',
+      contentUrl: `${siteUrl}/data/comparateur-2027.json`,
+    },
+    {
+      '@type': 'DataDownload',
+      name: 'Index du registre des mesures sourcées',
+      encodingFormat: 'application/json',
+      contentUrl: `${siteUrl}/registre/index.json`,
+    },
+    {
+      '@type': 'DataDownload',
+      name: 'Dossier complet Markdown (llms-full.txt)',
+      encodingFormat: 'text/plain',
+      contentUrl: `${siteUrl}/llms-full.txt`,
+    },
+  ]
 }
 
 function construireBreadcrumbs(etat: EtatComparateurUrl): FilArianeItem[] {
@@ -129,19 +159,23 @@ export function construireMetadataPage(
   comparaison: ComparaisonComplete,
   siteUrl = obtenirSiteUrl(),
 ): MetadataPage {
-  const ogImage = `${siteUrl}/og-image.png`
+  const base = siteUrl.replace(/\/+$/, '')
+  const ogImage = `${base}/og-image.png`
+  const llmsTxtUrl = `${base}/llms.txt`
   const dateModif = obtenirDateModificationIso()
   const breadcrumbs = construireBreadcrumbs(etat)
+  const distributions = construireDistributionDataset(base)
 
   const orgNode = {
     '@type': 'Organization',
-    '@id': `${siteUrl}/#organization`,
+    '@id': `${base}/#organization`,
     name: SITE_NAME,
-    url: `${siteUrl}/`,
+    url: `${PARENT_SITE_URL}/`,
+    sameAs: [`${PARENT_SITE_URL}/`, `${base}/`],
     email: `mailto:${CONTACT_EMAIL}`,
     logo: {
       '@type': 'ImageObject',
-      url: `${siteUrl}/apple-touch-icon.png`,
+      url: `${base}/apple-touch-icon.png`,
       width: 180,
       height: 180,
     },
@@ -149,12 +183,16 @@ export function construireMetadataPage(
 
   const websiteNode = {
     '@type': 'WebSite',
-    '@id': `${siteUrl}/#website`,
+    '@id': `${base}/#website`,
     name: SITE_LABEL,
     alternateName: SITE_NAME,
-    url: `${siteUrl}/`,
+    url: `${base}/`,
+    description: `Comparateur indépendant et sourcé des ${NB_CANDIDATS} programmes de l’élection présidentielle 2027 (${NB_CATEGORIES} thèmes, ${NB_AXES_TOTAL} axes, simulation 2026–2035).`,
+    datePublished: DATE_PUBLICATION_ISO,
+    dateModified: dateModif,
+    license: LICENSE_URL,
     inLanguage: 'fr-FR',
-    publisher: { '@id': `${siteUrl}/#organization` },
+    publisher: { '@id': `${base}/#organization` },
   }
 
   const graph: Record<string, unknown>[] = [orgNode, websiteNode]
@@ -166,7 +204,7 @@ export function construireMetadataPage(
         '@type': 'ListItem',
         position: index + 1,
         name: b.name,
-        item: urlAbsolue(siteUrl, b.path),
+        item: urlAbsolue(base, b.path),
       })),
     })
   }
@@ -177,10 +215,12 @@ export function construireMetadataPage(
   let robots = ROBOTS_INDEX
   let ogType: 'website' | 'article' = 'website'
   let ogImageAlt = `${SITE_LABEL} — ${SITE_NAME}`
+  let markdownAlternateUrl: string | undefined
 
   if (etat.vue === 'programmes') {
     const rubrique = CATEGORIES_PROGRAMMES_PAR_ID[etat.categorieProgramme]
     canonicalPath = urlCategorieProgramme(etat.categorieProgramme)
+    markdownAlternateUrl = `${base}/llms/programmes/${SLUG_PAR_CATEGORIE[etat.categorieProgramme]}.md`
 
     if (etat.categorieProgramme === 'economie') {
       title = `Comparateur de programmes 2027 — ${NB_CANDIDATS} candidats | ${SITE_NAME}`
@@ -192,33 +232,48 @@ export function construireMetadataPage(
       description = `Comparatif sourcé des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur le thème ${rubrique.label} (${rubrique.axes.length} axes) : ${rubrique.description}`
     }
 
-    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
     graph.push(
       {
         '@type': 'CollectionPage',
         name: title,
         description,
         url: canonicalUrl,
+        datePublished: DATE_PUBLICATION_ISO,
+        dateModified: dateModif,
         inLanguage: 'fr-FR',
-        isPartOf: { '@id': `${siteUrl}/#website` },
+        isPartOf: { '@id': `${base}/#website` },
       },
       {
         '@type': 'Dataset',
         name: `Programmes présidentielle 2027 — ${rubrique.label} (${rubrique.axes.length} axes × ${NB_CANDIDATS} candidats)`,
         description: `Comparatif sourcé et notation sur 100 des ${NB_CANDIDATS} candidats sur les ${rubrique.axes.length} axes de la rubrique ${rubrique.label}.`,
         url: canonicalUrl,
+        datePublished: DATE_PUBLICATION_ISO,
+        dateModified: dateModif,
         inLanguage: 'fr-FR',
         isAccessibleForFree: true,
-        license: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+        license: LICENSE_URL,
         temporalCoverage: '2026/2035',
         spatialCoverage: 'France',
-        creator: { '@id': `${siteUrl}/#organization` },
+        keywords: [
+          'présidentielle 2027',
+          'programmes politiques',
+          rubrique.label,
+          'comparateur économique',
+          'France',
+        ],
+        measurementTechnique:
+          'Notation symétrique à deux volets : Impact sur le fond (/100 sur 2 à 4 dimensions empiriques) et Qualité formelle (/100 : précision, chiffrage, faisabilité juridique), adossée à une grille à 4 paliers juridiques.',
+        distribution: distributions,
+        creator: { '@id': `${base}/#organization` },
         variableMeasured: rubrique.axes.map((a) => a.libelle),
       },
     )
   } else if (etat.vue === 'comparateur') {
     canonicalPath = urlComparateur()
-    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    markdownAlternateUrl = `${base}/llms/comparateur.md`
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
     title = `Simulateur macro-économique 2027 (2026–2035) | ${SITE_NAME}`
     description =
       `Simulez l’impact sur 10 ans (2026–2035) des ${NB_CANDIDATS} programmes de la présidentielle 2027 : croissance, chômage, finances publiques, inégalités de niveau de vie, pauvreté relative et pouvoir d’achat médian.`
@@ -228,6 +283,8 @@ export function construireMetadataPage(
         name: 'Comparateur macro-économique — Présidentielle 2027',
         description,
         url: canonicalUrl,
+        datePublished: DATE_PUBLICATION_ISO,
+        dateModified: dateModif,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'All',
         browserRequirements: 'Requires JavaScript',
@@ -238,7 +295,7 @@ export function construireMetadataPage(
           price: '0',
           priceCurrency: 'EUR',
         },
-        publisher: { '@id': `${siteUrl}/#organization` },
+        publisher: { '@id': `${base}/#organization` },
       },
       {
         '@type': 'Dataset',
@@ -246,11 +303,25 @@ export function construireMetadataPage(
         description:
           `Neuf indicateurs macroéconomiques, budgétaires et distributionnels annuels (2026–2035) pour les ${NB_CANDIDATS} candidats et la trajectoire tendancielle sans réforme. Les trois indicateurs distributionnels sont des estimations conditionnelles d’un module simplifié, pas des prévisions officielles.`,
         url: canonicalUrl,
+        datePublished: DATE_PUBLICATION_ISO,
+        dateModified: dateModif,
         inLanguage: 'fr-FR',
         isAccessibleForFree: true,
+        license: LICENSE_URL,
         temporalCoverage: '2026/2035',
         spatialCoverage: 'France',
-        creator: { '@id': `${siteUrl}/#organization` },
+        keywords: [
+          'macroéconomie France 2026-2035',
+          'présidentielle 2027',
+          'dette publique',
+          'déficit public',
+          'pouvoir d’achat médian',
+          'Gini',
+        ],
+        measurementTechnique:
+          'Moteur macroéconomique keynésien-offre calibré sur les comptes nationaux Insee T3 2026, prévisions Commission européenne automne 2026 et module distributionnel ERFS sur 3 scénarios d’exécution (médian, rupture, 100 %).',
+        distribution: distributions,
+        creator: { '@id': `${base}/#organization` },
         variableMeasured: [
           'Croissance du PIB réel (%/an)',
           'Taux de chômage BIT (%)',
@@ -266,7 +337,8 @@ export function construireMetadataPage(
     )
   } else if (etat.vue === 'mon-candidat') {
     canonicalPath = urlMonCandidat()
-    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    markdownAlternateUrl = `${base}/llms/qui-veut-etre-mon-president.md`
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
     title = `Qui veut être mon président ? — Simulation 2027 | ${SITE_NAME}`
     description =
       `Croisez l’impact estimé sur votre foyer, vos priorités (18 domaines) et vos choix de société face aux ${NB_CANDIDATS} programmes 2027. Calcul 100 % local.`
@@ -275,6 +347,8 @@ export function construireMetadataPage(
       name: 'Qui veut être mon président ? — Simulateur présidentielle 2027',
       description,
       url: canonicalUrl,
+      datePublished: DATE_PUBLICATION_ISO,
+      dateModified: dateModif,
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript',
@@ -285,12 +359,13 @@ export function construireMetadataPage(
         price: '0',
         priceCurrency: 'EUR',
       },
-      publisher: { '@id': `${siteUrl}/#organization` },
+      publisher: { '@id': `${base}/#organization` },
     })
   } else if (etat.vue === 'classement') {
+    markdownAlternateUrl = `${base}/llms/classement.md`
     if (etat.domaineClassement === 'global-domaines') {
       canonicalPath = urlClassement()
-      const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+      const canonicalUrl = urlAbsolue(base, canonicalPath)
       const res = calculerClassementGlobalDomaines(comparaison, 'fond')
       title = `Classement général des programmes 2027 | ${SITE_NAME}`
       description =
@@ -301,8 +376,10 @@ export function construireMetadataPage(
           name: title,
           description,
           url: canonicalUrl,
+          datePublished: DATE_PUBLICATION_ISO,
+          dateModified: dateModif,
           inLanguage: 'fr-FR',
-          isPartOf: { '@id': `${siteUrl}/#website` },
+          isPartOf: { '@id': `${base}/#website` },
         },
         {
           '@type': 'ItemList',
@@ -313,13 +390,13 @@ export function construireMetadataPage(
             '@type': 'ListItem',
             position: l.rang,
             name: `${l.nom} (${l.parti}) — ${fmtNombre(l.scoreExact / 5, 1)}/20`,
-            url: urlAbsolue(siteUrl, urlCandidat(l.id)),
+            url: urlAbsolue(base, urlCandidat(l.id)),
           })),
         },
       )
     } else if (etat.domaineClassement === 'economie' && etat.critereClassement !== 'programme') {
       canonicalPath = urlClassementMacro(etat.critereClassement)
-      const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+      const canonicalUrl = urlAbsolue(base, canonicalPath)
       const res = calculerClassement(comparaison, etat.critereClassement, '2027-2035')
       const metaCrit = res.metaCritere
       title = `Classement 2027 — ${metaCrit.label} (2027–2035) | ${SITE_NAME}`
@@ -331,8 +408,10 @@ export function construireMetadataPage(
           name: title,
           description,
           url: canonicalUrl,
+          datePublished: DATE_PUBLICATION_ISO,
+          dateModified: dateModif,
           inLanguage: 'fr-FR',
-          isPartOf: { '@id': `${siteUrl}/#website` },
+          isPartOf: { '@id': `${base}/#website` },
         },
         {
           '@type': 'ItemList',
@@ -345,13 +424,13 @@ export function construireMetadataPage(
             '@type': 'ListItem',
             position: l.rang,
             name: `${l.nom} (${l.parti})`,
-            url: urlAbsolue(siteUrl, urlCandidat(l.id as (typeof CANDIDATS)[number]['id'])),
+            url: urlAbsolue(base, urlCandidat(l.id as (typeof CANDIDATS)[number]['id'])),
           })),
         },
       )
     } else {
       canonicalPath = urlClassementDomaine(etat.domaineClassement)
-      const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+      const canonicalUrl = urlAbsolue(base, canonicalPath)
       const res = calculerClassementDomaine(comparaison, etat.domaineClassement, 'fond')
       const titreLong = `Classement ${res.rubrique.label} — Programmes 2027 | ${SITE_NAME}`
       title = titreLong.length <= 75 ? titreLong : titreLong.replace(res.rubrique.label, res.rubrique.labelCourt)
@@ -362,8 +441,10 @@ export function construireMetadataPage(
           name: title,
           description,
           url: canonicalUrl,
+          datePublished: DATE_PUBLICATION_ISO,
+          dateModified: dateModif,
           inLanguage: 'fr-FR',
-          isPartOf: { '@id': `${siteUrl}/#website` },
+          isPartOf: { '@id': `${base}/#website` },
         },
         {
           '@type': 'ItemList',
@@ -374,7 +455,7 @@ export function construireMetadataPage(
             '@type': 'ListItem',
             position: l.rang,
             name: `${l.nom} (${l.parti}) — ${fmtNombre(l.scoreExact / 5, 1)}/20`,
-            url: urlAbsolue(siteUrl, urlCandidat(l.id)),
+            url: urlAbsolue(base, urlCandidat(l.id)),
           })),
         },
       )
@@ -383,10 +464,11 @@ export function construireMetadataPage(
     const cand = CANDIDATS.find((c) => c.id === etat.candidatAppreciation)!
     const bulletin = construireBulletin(comparaison, cand.id, 'fond')
     canonicalPath = urlCandidat(cand.id)
-    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    markdownAlternateUrl = `${base}/llms/candidats/${SLUG_PAR_CANDIDAT[cand.id]}.md`
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
     ogType = 'article'
     ogImageAlt = `${cand.nom} (${cand.parti}) — Bulletin et analyse économique 2027 | ${SITE_NAME}`
-    title = `${cand.nom} — Programme 2027 & note (${fmtNombre(bulletin.noteSur20, 1)}/20) | ${SITE_NAME}`
+    title = `${cand.nom} — Programme 2027 (${fmtNombre(bulletin.noteSur20, 1)}/20) | ${SITE_NAME}`
     description = `Bulletin et chiffrage du programme de ${cand.nom} (${cand.parti}) pour 2027 : ${fmtNombre(bulletin.noteSur20, 1)}/20 (${bulletin.mention.court}), points forts/faibles sur ${NB_CATEGORIES} thèmes et sources.`
 
     graph.push({
@@ -396,9 +478,14 @@ export function construireMetadataPage(
       datePublished: DATE_PUBLICATION_ISO,
       dateModified: dateModif,
       inLanguage: 'fr-FR',
-      author: { '@id': `${siteUrl}/#organization` },
-      publisher: { '@id': `${siteUrl}/#organization` },
-      image: ogImage,
+      author: { '@id': `${base}/#organization` },
+      publisher: { '@id': `${base}/#organization` },
+      image: {
+        '@type': 'ImageObject',
+        url: ogImage,
+        width: 1200,
+        height: 630,
+      },
       mainEntityOfPage: canonicalUrl,
       about: {
         '@type': 'Person',
@@ -412,7 +499,8 @@ export function construireMetadataPage(
     })
   } else if (etat.vue === 'methode') {
     canonicalPath = urlMethode()
-    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    markdownAlternateUrl = `${base}/llms/methode.md`
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
     ogType = 'article'
     title = `Méthode, modèle macro et sources 2027 | ${SITE_NAME}`
     description =
@@ -425,8 +513,8 @@ export function construireMetadataPage(
         datePublished: DATE_PUBLICATION_ISO,
         dateModified: dateModif,
         inLanguage: 'fr-FR',
-        author: { '@id': `${siteUrl}/#organization` },
-        publisher: { '@id': `${siteUrl}/#organization` },
+        author: { '@id': `${base}/#organization` },
+        publisher: { '@id': `${base}/#organization` },
         mainEntityOfPage: canonicalUrl,
       },
       {
@@ -469,7 +557,7 @@ export function construireMetadataPage(
     )
   } else if (etat.vue === 'mentions-legales') {
     canonicalPath = urlMentionsLegales()
-    const canonicalUrl = urlAbsolue(siteUrl, canonicalPath)
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
     title = `Mentions légales | ${SITE_NAME}`
     description =
       'Mentions légales du comparateur indépendant des programmes de la présidentielle 2027 (LCEN), hébergement, absence de cookies et données personnelles.'
@@ -478,8 +566,10 @@ export function construireMetadataPage(
       name: title,
       description,
       url: canonicalUrl,
+      datePublished: DATE_PUBLICATION_ISO,
+      dateModified: dateModif,
       inLanguage: 'fr-FR',
-      isPartOf: { '@id': `${siteUrl}/#website` },
+      isPartOf: { '@id': `${base}/#website` },
     })
   } else {
     canonicalPath = ''
@@ -493,11 +583,13 @@ export function construireMetadataPage(
     title,
     description: tronquerDescription(description),
     canonicalPath,
-    canonicalUrl: urlAbsolue(siteUrl, canonicalPath),
+    canonicalUrl: urlAbsolue(base, canonicalPath),
     robots,
     ogType,
     ogImage,
     ogImageAlt,
+    llmsTxtUrl,
+    markdownAlternateUrl,
     breadcrumbs,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -527,7 +619,9 @@ function echapperTexteHtml(texte: string): string {
 
 /** Sérialise le bloc <head> SEO complet pour injection dans dist/index.html et les pages pré-rendues. */
 export function serialiserHeadHtml(meta: MetadataPage): string {
-  const ogUrl = meta.canonicalUrl || `${obtenirSiteUrl()}/`
+  const siteUrl = obtenirSiteUrl()
+  const ogUrl = meta.canonicalUrl || `${siteUrl}/`
+  const llmsUrl = meta.llmsTxtUrl || `${siteUrl}/llms.txt`
   const jsonLdStr = JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')
 
   const lignes: string[] = [
@@ -542,6 +636,15 @@ export function serialiserHeadHtml(meta: MetadataPage): string {
       `<link rel="canonical" href="${echapperAttrHtml(meta.canonicalUrl)}" />`,
       `<link rel="alternate" hreflang="fr" href="${echapperAttrHtml(meta.canonicalUrl)}" />`,
       `<link rel="alternate" hreflang="x-default" href="${echapperAttrHtml(meta.canonicalUrl)}" />`,
+    )
+  }
+
+  lignes.push(
+    `<link rel="alternate" type="text/plain" href="${echapperAttrHtml(llmsUrl)}" title="Index IA (llms.txt)" />`,
+  )
+  if (meta.markdownAlternateUrl) {
+    lignes.push(
+      `<link rel="alternate" type="text/markdown" href="${echapperAttrHtml(meta.markdownAlternateUrl)}" title="Version Markdown" />`,
     )
   }
 
@@ -566,52 +669,4 @@ export function serialiserHeadHtml(meta: MetadataPage): string {
   )
 
   return lignes.join('\n    ')
-}
-
-/** Génère un fichier /llms.txt concis listant toutes les pages canoniques pour les moteurs et assistants. */
-export function construireLlmsTxt(
-  comparaison: ComparaisonComplete,
-  siteUrl = obtenirSiteUrl(),
-): string {
-  const lignes: string[] = [
-    `# ${SITE_LABEL} (${SITE_NAME})`,
-    '',
-    `> Comparateur indépendant et sourcé des ${NB_CANDIDATS} programmes économiques de l’élection présidentielle française 2027 (${NB_CATEGORIES} thèmes × ${LIBELLE_AXES_PAR_RUBRIQUE} axes, trajectoires macroéconomiques et distributionnelles 2026–2035 et bulletins de notes).`,
-    '',
-    '## Pages principales',
-    `- [Comparateur de programmes — Économie (Accueil)](${urlAbsolue(siteUrl, urlAccueil())})`,
-    `- [Comparateur macro-économique 2026–2035](${urlAbsolue(siteUrl, urlComparateur())})`,
-    `- [Classement général des programmes](${urlAbsolue(siteUrl, urlClassement())})`,
-    `- [Qui veut être mon président ? — Simulation personnalisée 2027](${urlAbsolue(siteUrl, urlMonCandidat())})`,
-    `- [Méthode, validation historique et sources](${urlAbsolue(siteUrl, urlMethode())})`,
-    `- [Mentions légales](${urlAbsolue(siteUrl, urlMentionsLegales())})`,
-    '',
-    '## Candidats (bulletins détaillés et chiffrage)',
-  ]
-
-  for (const cand of CANDIDATS) {
-    const bulletin = construireBulletin(comparaison, cand.id, 'fond')
-    lignes.push(
-      `- [${cand.nom} (${cand.parti}) — ${fmtNombre(bulletin.noteSur20, 1)}/20](${urlAbsolue(siteUrl, urlCandidat(cand.id))})`,
-    )
-  }
-
-  lignes.push('', `## Thèmes du comparateur de programmes (${LIBELLE_AXES_PAR_RUBRIQUE} axes chacun)`)
-  for (const cat of CATEGORIES_PROGRAMMES) {
-    lignes.push(
-      `- [${cat.label}](${urlAbsolue(siteUrl, urlCategorieProgramme(cat.id))}) : ${cat.description}`,
-    )
-  }
-
-  lignes.push('', '## Classements par domaine et indicateur macro')
-  for (const cat of CATEGORIES_PROGRAMMES) {
-    lignes.push(`- [Classement ${cat.label}](${urlAbsolue(siteUrl, urlClassementDomaine(cat.id))})`)
-  }
-  for (const crit of CRITERES_CLASSEMENT) {
-    lignes.push(
-      `- [Classement macro : ${crit.label}](${urlAbsolue(siteUrl, urlClassementMacro(crit.id))})`,
-    )
-  }
-
-  return `${lignes.join('\n')}\n`
 }

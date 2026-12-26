@@ -56,6 +56,14 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
       construireUrlComparateur(lireRouteComparateur('/classement/economie/deficit', '')),
     ).toBe('/classement/economie/deficit')
     expect(
+      construireUrlComparateur(lireRouteComparateur('/classement/economie/pouvoir-achat', '')),
+    ).toBe('/classement/economie/pouvoir-achat')
+    // Rétro-compatibilité de l'alias historique camelCase vers le slug canonique kebab-case
+    const aliasPouvoirAchat = lireRouteComparateur('/classement/economie/pouvoirAchat', '')
+    expect(aliasPouvoirAchat.vue).toBe('classement')
+    expect(aliasPouvoirAchat.critereClassement).toBe('pouvoirAchat')
+    expect(construireUrlComparateur(aliasPouvoirAchat)).toBe('/classement/economie/pouvoir-achat')
+    expect(
       construireUrlComparateur(lireRouteComparateur('/candidats/jean-luc-melenchon', '')),
     ).toBe('/candidats/jean-luc-melenchon')
     expect(construireUrlComparateur(lireRouteComparateur('/methode', ''))).toBe('/methode')

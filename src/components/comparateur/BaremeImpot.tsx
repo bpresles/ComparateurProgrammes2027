@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { BAREMES } from '../../data/baremes'
 import { SOURCES } from '../../data/sources'
 import { tranchesBareme, type BaremeProgressif, type TrancheBareme } from '../../model/bareme'
@@ -54,7 +54,7 @@ function LienSource({ sourceId }: { sourceId: SourceId }) {
         className="inline-flex items-center gap-1 font-semibold text-brand underline underline-offset-2"
       >
         <span>Lien</span>
-        <ExternalLink aria-hidden="true" className="h-3 w-3" />
+        <IconeLienExterne className="h-3 w-3" />
       </a>
     </p>
   )

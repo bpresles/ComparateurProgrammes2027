@@ -1,10 +1,12 @@
 import { DATE_VERIFICATION } from '../data/sources'
 
 export const DEFAULT_SITE_URL = 'https://comparateur-programmes-2027.balivernologie.info'
+export const PARENT_SITE_URL = 'https://www.balivernologie.info'
 export const SITE_NAME = 'Balivernologie'
 export const SITE_LABEL = 'Comparateur de programmes — Présidentielle 2027'
 export const CONTACT_EMAIL = 'contact@balivernologie.info'
 export const DATE_PUBLICATION_ISO = '2026-11-27'
+export const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 
 /**
  * URL canonique du site sans slash final.

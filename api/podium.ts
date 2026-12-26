@@ -71,6 +71,8 @@ export function GET(request: Request): Response {
         .join('')
     : ''
 
+  const canonicalUrl = `${origine}${CHEMIN_SIMULATEUR}`
+
   const html = `<!doctype html>
 <html lang="fr">
   <head>
@@ -78,7 +80,13 @@ export function GET(request: Request): Response {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${echapperHtml(titre)} | ${SITE_NAME}</title>
     <meta name="description" content="${echapperHtml(description)}" />
+    <link rel="canonical" href="${echapperHtml(canonicalUrl)}" />
     <meta name="googlebot" content="noindex, follow" />
+    <meta name="bingbot" content="noindex, follow" />
+    <meta name="GPTBot" content="noindex, follow" />
+    <meta name="OAI-SearchBot" content="noindex, follow" />
+    <meta name="ClaudeBot" content="noindex, follow" />
+    <meta name="PerplexityBot" content="noindex, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:locale" content="fr_FR" />

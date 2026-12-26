@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { calculerComparaison } from '../model/comparateur'
 import { construireUrlComparateur, lireRouteComparateur } from '../state/useComparateurState'
-import { DEFAULT_SITE_URL } from './config'
+import { DEFAULT_SITE_URL, LICENSE_URL, PARENT_SITE_URL } from './config'
 import { construireLlmsTxt, construireMetadataPage, serialiserHeadHtml } from './metadata'
 import { listerRoutesStatiques, normaliserPathname } from './routes'
 
@@ -9,10 +9,12 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
   const comparaison = calculerComparaison('median')
   const routes = listerRoutesStatiques()
 
-  it('énumère exactement 56 routes canoniques uniques sans slash final (hors racine)', () => {
+  it('énumère exactement 56 routes canoniques uniques sans slash final (hors racine) ni camelCase pouvoirAchat', () => {
     expect(routes.length).toBe(56)
     const chemins = routes.map((r) => r.path)
     expect(new Set(chemins).size).toBe(56)
+    expect(chemins).toContain('/classement/economie/pouvoir-achat')
+    expect(chemins).not.toContain('/classement/economie/pouvoirAchat')
 
     for (const p of chemins) {
       if (p !== '/') {
@@ -27,7 +29,7 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
     }
   })
 
-  it('génère des titres uniques, descriptions uniques, canonicals et JSON-LD valides sur les 56 routes', () => {
+  it('génère des titres uniques, descriptions uniques, canonicals, liens alternatifs IA et JSON-LD valides sur les 56 routes', () => {
     const titres = new Set<string>()
     const descriptions = new Set<string>()
     const canonicals = new Set<string>()
@@ -38,6 +40,9 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
 
       expect(meta.title.length).toBeGreaterThanOrEqual(25)
       expect(meta.title.length).toBeLessThanOrEqual(75)
+      if (route.path.startsWith('/candidats/')) {
+        expect(meta.title.length).toBeLessThanOrEqual(66)
+      }
       expect(meta.title).toContain('Balivernologie')
 
       expect(meta.description.length).toBeGreaterThanOrEqual(80)
@@ -55,6 +60,12 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
 
       const head = serialiserHeadHtml(meta)
       expect(head).toContain(`<link rel="canonical" href="${meta.canonicalUrl}" />`)
+      expect(head).toContain(
+        `<link rel="alternate" type="text/plain" href="${DEFAULT_SITE_URL}/llms.txt"`,
+      )
+      if (route.path !== '/mentions-legales') {
+        expect(head).toContain('rel="alternate" type="text/markdown"')
+      }
       expect(head).toContain('property="og:image"')
       expect(head).toContain('name="twitter:card"')
 
@@ -64,24 +75,29 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
       expect(matchJsonLd).not.toBeNull()
       const parsed = JSON.parse(matchJsonLd![1]) as {
         '@context': string
-        '@graph': Array<{ '@type': string }>
+        '@graph': Array<Record<string, unknown>>
       }
       expect(parsed['@context']).toBe('https://schema.org')
       const types = parsed['@graph'].map((n) => n['@type'])
       expect(types).toContain('WebSite')
       expect(types).toContain('Organization')
+
+      const org = parsed['@graph'].find((n) => n['@type'] === 'Organization')!
+      expect(org.url).toBe(`${PARENT_SITE_URL}/`)
+      expect(org.sameAs).toEqual([`${PARENT_SITE_URL}/`, `${DEFAULT_SITE_URL}/`])
     }
   })
 
-  it('produit les schémas spécialisés attendus (Dataset, ItemList, Article, FAQPage, BreadcrumbList)', () => {
-    const typesPour = (path: string) => {
+  it('produit les schémas spécialisés enrichis (Dataset complet, ImageObject Article, ItemList, FAQPage, BreadcrumbList)', () => {
+    const graphPour = (path: string) => {
       const meta = construireMetadataPage(
         lireRouteComparateur(path, ''),
         comparaison,
         DEFAULT_SITE_URL,
       )
-      return (meta.jsonLd['@graph'] as Array<{ '@type': string }>).map((n) => n['@type'])
+      return meta.jsonLd['@graph'] as Array<Record<string, unknown>>
     }
+    const typesPour = (path: string) => graphPour(path).map((n) => n['@type'])
 
     expect(typesPour('/')).toContain('Dataset')
     expect(typesPour('/programmes/ecologie')).toContain('BreadcrumbList')
@@ -91,10 +107,34 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
     expect(typesPour('/qui-veut-etre-mon-president')).toContain('BreadcrumbList')
     expect(typesPour('/classement')).toContain('ItemList')
     expect(typesPour('/classement/economie/dette')).toContain('ItemList')
+    expect(typesPour('/classement/economie/pouvoir-achat')).toContain('ItemList')
     expect(typesPour('/candidats/jean-luc-melenchon')).toContain('Article')
     expect(typesPour('/candidats/natacha-polony')).toContain('Article')
     expect(typesPour('/methode')).toContain('TechArticle')
     expect(typesPour('/methode')).toContain('FAQPage')
+
+    for (const path of ['/', '/comparateur']) {
+      const dataset = graphPour(path).find((n) => n['@type'] === 'Dataset')!
+      expect(dataset.license).toBe(LICENSE_URL)
+      expect(typeof dataset.datePublished).toBe('string')
+      expect(typeof dataset.dateModified).toBe('string')
+      expect(Array.isArray(dataset.keywords)).toBe(true)
+      expect(typeof dataset.measurementTechnique).toBe('string')
+      const dist = dataset.distribution as Array<{ '@type': string; contentUrl: string }>
+      expect(dist.map((d) => d.contentUrl)).toEqual([
+        `${DEFAULT_SITE_URL}/data/comparateur-2027.json`,
+        `${DEFAULT_SITE_URL}/registre/index.json`,
+        `${DEFAULT_SITE_URL}/llms-full.txt`,
+      ])
+    }
+
+    const article = graphPour('/candidats/jean-luc-melenchon').find((n) => n['@type'] === 'Article')!
+    expect(article.image).toEqual({
+      '@type': 'ImageObject',
+      url: `${DEFAULT_SITE_URL}/og-image.png`,
+      width: 1200,
+      height: 630,
+    })
   })
 
   it('marque la page 404 en noindex, follow et sans balise canonical', () => {
@@ -108,13 +148,20 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
     expect(head).toContain('content="noindex, follow"')
   })
 
-  it('génère un llms.txt contenant toutes les sections et les URLs canoniques', () => {
+  it('génère un llms.txt contenant les accès directs IA, le tableau des 7 candidats et toutes les URLs canoniques', () => {
     const llms = construireLlmsTxt(comparaison, DEFAULT_SITE_URL)
     expect(llms).toContain('# Comparateur de programmes — Présidentielle 2027 (Balivernologie)')
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/llms-full.txt`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/data/comparateur-2027.json`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/registre/index.json`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/llms/candidats/jean-luc-melenchon.md`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/llms/programmes/economie.md`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/candidats/jean-luc-melenchon`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/candidats/natacha-polony`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/programmes/ecologie`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/comparateur`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/qui-veut-etre-mon-president`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/classement/economie/pouvoir-achat`)
+    expect(llms).not.toContain('/classement/economie/pouvoirAchat')
   })
 })

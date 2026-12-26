@@ -22,6 +22,11 @@
       "destination": "/classement/finances-publiques",
       "permanent": true
     },
+    {
+      "source": "/classement/economie/pouvoirAchat",
+      "destination": "/classement/economie/pouvoir-achat",
+      "permanent": true
+    },
     { "source": "/candidats", "destination": "/classement", "permanent": true },
     {
       "source": "/candidats/glucksmann",
@@ -82,6 +87,10 @@
         {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors 'none'"
+        },
+        {
+          "key": "Link",
+          "value": "<https://comparateur-programmes-2027.balivernologie.info/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },
@@ -95,7 +104,7 @@
       ]
     },
     {
-      "source": "/(og-image\\.png|apple-touch-icon\\.png|favicon-32x32\\.png|favicon\\.svg|site\\.webmanifest)",
+      "source": "/(og-image\\.png|apple-touch-icon\\.png|favicon\\.ico|favicon-48x48\\.png|favicon-32x32\\.png|icon-192x192\\.png|icon-512x512\\.png|favicon\\.svg|site\\.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -104,8 +113,59 @@
       ]
     },
     {
-      "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt)",
+      "source": "/(sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt|\\.well-known/llms\\.txt)",
       "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/llms/(.*)\\.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*)\\.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/registre/(.*)\\.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"

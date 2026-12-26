@@ -4,7 +4,6 @@ import {
   ArrowLeftRight,
   BookOpen,
   Briefcase,
-  ExternalLink,
   Factory,
   GraduationCap,
   HeartPulse,
@@ -60,6 +59,7 @@ import {
 } from '../../seo/routes'
 import { MAX_CANDIDATS_COMPARES } from '../../state/useComparateurState'
 import { LienInterne } from '../ui/LienInterne'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { MontantsContestes, SignalementMesure } from '../ui/MontantConteste'
 import { MesuresRecensees } from '../registre/MesuresRecensees'
 import { CarteNoteCategorie } from './CarteNoteCategorie'
@@ -256,7 +256,7 @@ function CelluleMesure({
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
             >
               <span>{s.auteur.split('/')[0].trim()}</span>
-              <ExternalLink aria-hidden="true" className="h-3 w-3" />
+              <IconeLienExterne className="h-3 w-3" />
             </a>
           )
         })}
@@ -486,7 +486,7 @@ export function PageComparatifProgrammes({
                   className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand-soft"
                 >
                   <span>{s.auteur.split('(')[0].split('/')[0].trim()}</span>
-                  <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
+                  <IconeLienExterne className="h-2.5 w-2.5" />
                 </a>
               )
             })}

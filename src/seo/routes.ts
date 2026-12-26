@@ -79,12 +79,39 @@ const CATEGORIE_PAR_SLUG: Record<string, CategorieProgrammeId> = {
   affaires_etrangeres: 'affaires_etrangeres',
 }
 
+export const SLUG_PAR_CRITERE: Record<CritereClassement, string> = {
+  global: 'global',
+  croissance: 'croissance',
+  chomage: 'chomage',
+  deficit: 'deficit',
+  dette: 'dette',
+  gini: 'gini',
+  pauvrete: 'pauvrete',
+  pouvoirAchat: 'pouvoir-achat',
+}
+
+const CRITERE_PAR_SLUG: Record<string, CritereClassement> = {
+  global: 'global',
+  croissance: 'croissance',
+  chomage: 'chomage',
+  deficit: 'deficit',
+  dette: 'dette',
+  gini: 'gini',
+  pauvrete: 'pauvrete',
+  'pouvoir-achat': 'pouvoirAchat',
+  pouvoirachat: 'pouvoirAchat',
+}
+
 export function resoudreCandidatSlug(slug: string): CandidatId | null {
   return CANDIDAT_PAR_SLUG[slug.toLowerCase()] ?? null
 }
 
 export function resoudreCategorieSlug(slug: string): CategorieProgrammeId | null {
   return CATEGORIE_PAR_SLUG[slug.toLowerCase()] ?? null
+}
+
+export function resoudreCritereSlug(slug: string): CritereClassement | null {
+  return CRITERE_PAR_SLUG[slug.toLowerCase()] ?? null
 }
 
 export function urlAccueil(): string {
@@ -112,7 +139,7 @@ export function urlClassementDomaine(domaine: DomaineClassement): string {
 }
 
 export function urlClassementMacro(critere: CritereClassement): string {
-  return `/classement/economie/${critere}`
+  return `/classement/economie/${SLUG_PAR_CRITERE[critere]}`
 }
 
 export function urlCandidat(id: CandidatId): string {

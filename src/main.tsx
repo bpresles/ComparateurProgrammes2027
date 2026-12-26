@@ -4,26 +4,33 @@ import './index.css'
 import App from './App.tsx'
 import { normaliserPathname } from './seo/routes'
 import { lireRouteComparateur } from './state/useComparateurState'
+import { chargerVueSiNecessaire } from './vuesRegistre'
 
-const rootEl = document.getElementById('root')!
-const app = (
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
+async function demarrer() {
+  const rootEl = document.getElementById('root')!
+  const pathNormalise = normaliserPathname(window.location.pathname)
+  const routePrerendue = rootEl.dataset.prerendered
+  const etatActuel = lireRouteComparateur(window.location.pathname, window.location.search)
 
-const pathNormalise = normaliserPathname(window.location.pathname)
-const routePrerendue = rootEl.dataset.prerendered
-const etatActuel = lireRouteComparateur(window.location.pathname, window.location.search)
+  await chargerVueSiNecessaire(etatActuel.vue)
 
-const peutHydrater =
-  rootEl.hasChildNodes() &&
-  window.location.search === '' &&
-  ((routePrerendue !== undefined && routePrerendue === pathNormalise) ||
-    (routePrerendue === '/404' && etatActuel.vue === 'introuvable'))
+  const app = (
+    <StrictMode>
+      <App />
+    </StrictMode>
+  )
 
-if (peutHydrater) {
-  hydrateRoot(rootEl, app)
-} else {
-  createRoot(rootEl).render(app)
+  const peutHydrater =
+    rootEl.hasChildNodes() &&
+    window.location.search === '' &&
+    ((routePrerendue !== undefined && routePrerendue === pathNormalise) ||
+      (routePrerendue === '/404' && etatActuel.vue === 'introuvable'))
+
+  if (peutHydrater) {
+    hydrateRoot(rootEl, app)
+  } else {
+    createRoot(rootEl).render(app)
+  }
 }
+
+void demarrer()

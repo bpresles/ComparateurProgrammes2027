@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import type { MesureRecensee } from '../../model/registre'
 import type { Chargement } from './useChargement'
 
@@ -11,7 +11,7 @@ function LienSource({ url, libelle }: { url: string; libelle: string }) {
       className="inline-flex items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
     >
       <span>{libelle}</span>
-      <ExternalLink aria-hidden="true" className="h-3 w-3" />
+      <IconeLienExterne className="h-3 w-3" />
     </a>
   )
 }

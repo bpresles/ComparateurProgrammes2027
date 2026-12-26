@@ -32,6 +32,8 @@ describe('cartePartage', () => {
     expect(resume).toContain('🎯 Top 5 priorités :')
     expect(resume).toContain('🔒')
     expect(resume).toContain('Horizon 2032')
+    expect(resume).toContain(' %')
+    expect(resume).not.toContain('/ 100')
     expect(resume).toContain('#1 Éducation')
     expect(resume).toContain(obtenirUrlSitePartage())
 
@@ -59,6 +61,7 @@ describe('cartePartage', () => {
       expect(ligne.parti.length).toBeGreaterThan(0)
       expect(ligne.couleurAccent).toMatch(/^#[0-9a-f]{6}$/i)
       expect(ligne.scoreValeur).toMatch(/^-?\d+,\d$/)
+      expect(ligne.scoreTexte).toBe(`${ligne.scoreValeur} %`)
       expect(ligne.nomFamille.length).toBeGreaterThan(0)
     }
     expect(contenu.noteUrlSite).toContain(

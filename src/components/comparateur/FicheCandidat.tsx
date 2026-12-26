@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { NB_CATEGORIES } from '../../data/programmesThematiques'
-import { ExternalLink, X } from 'lucide-react'
+import { X } from 'lucide-react'
+import { IconeLienExterne } from '../ui/IconeLienExterne'
 import { CANDIDATS } from '../../data/candidats'
 import { SENS_CATEGORIE } from '../../data/parametresModele'
 import { SOURCES } from '../../data/sources'
@@ -234,7 +235,7 @@ export function DetailsChiffrageCandidat({
                   className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
                 >
                   <span>Lien</span>
-                  <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                  <IconeLienExterne className="h-3 w-3" />
                 </a>
               </li>
             )

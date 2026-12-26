@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react'
+import { IconeLienExterne } from './IconeLienExterne'
 import { SOURCES } from '../../data/sources'
 import { fmtMd } from '../../lib/format'
 import type { MesureProgramme, Signalement, SourceId } from '../../model/types'
@@ -19,7 +19,7 @@ function LiensSources({ refs }: { refs: readonly SourceId[] }) {
       className="ml-1.5 inline-flex items-center gap-0.5 font-semibold text-brand hover:underline"
     >
       {SOURCES[id].auteur}
-      <ExternalLink aria-hidden="true" className="h-2.5 w-2.5" />
+      <IconeLienExterne className="h-2.5 w-2.5" />
     </a>
   ))
 }

@@ -304,7 +304,7 @@ export function decoderTokenPodium(tokenBrut: string | null | undefined): Podium
       meta,
       scoreGlobal,
       scoreValeur,
-      scoreTexte: `${scoreValeur} / 100`,
+      scoreTexte: `${scoreValeur} %`,
     })
   }
 
