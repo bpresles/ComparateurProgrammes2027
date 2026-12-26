@@ -130,18 +130,18 @@ export default function App({ urlInitiale }: Props) {
               onOuvrirFiche={etat.setCandidatFicheId}
             />
 
-            <TableauSynthese
-              comparaison={etat.comparaison}
-              seriesActives={etat.seriesActives}
-              annee={etat.anneeTableau}
-              onChangerAnnee={etat.setAnneeTableau}
-            />
-
             <GrilleIndicateurs
               comparaison={etat.comparaison}
               seriesActives={etat.seriesActives}
               anneeSurvolee={etat.anneeSurvolee}
               onSurvolAnnee={etat.setAnneeSurvolee}
+            />
+
+            <TableauSynthese
+              comparaison={etat.comparaison}
+              seriesActives={etat.seriesActives}
+              annee={etat.anneeTableau}
+              onChangerAnnee={etat.setAnneeTableau}
             />
 
             <SectionComprendreProgrammes
