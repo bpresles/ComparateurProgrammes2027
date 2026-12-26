@@ -10,6 +10,7 @@ import {
   urlMentionsLegales,
   urlMethode,
   urlMonCandidat,
+  urlSources,
 } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
 
@@ -140,6 +141,15 @@ export function PiedDePage({
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Méthode &amp; sources
+                </LienInterne>
+              </li>
+              <li>
+                <LienInterne
+                  href={urlSources()}
+                  onNaviguer={onNaviguer}
+                  className="text-ink-soft hover:text-brand hover:underline"
+                >
+                  Registre des sources
                 </LienInterne>
               </li>
               <li>

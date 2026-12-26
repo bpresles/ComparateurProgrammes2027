@@ -15,7 +15,7 @@ import { construireMetadataPage } from './seo/metadata'
 import { useDocumentMeta } from './seo/useDocumentMeta'
 import { useComparateurState, type UrlInitiale } from './state/useComparateurState'
 import { useTheme } from './state/useTheme'
-import { VueMethodeLazy, VueMonCandidatLazy } from './vuesRegistre'
+import { VueMethodeLazy, VueMonCandidatLazy, VueSourcesLazy } from './vuesRegistre'
 
 interface Props {
   urlInitiale?: UrlInitiale
@@ -82,6 +82,8 @@ export default function App({ urlInitiale }: Props) {
           />
         ) : etat.vue === 'methode' ? (
           <VueMethodeLazy onNaviguer={naviguerAvecScroll} />
+        ) : etat.vue === 'sources' ? (
+          <VueSourcesLazy onNaviguer={naviguerAvecScroll} />
         ) : etat.vue === 'mon-candidat' ? (
           <VueMonCandidatLazy
             scenario={etat.scenarioEffectif}
@@ -128,18 +130,18 @@ export default function App({ urlInitiale }: Props) {
               onOuvrirFiche={etat.setCandidatFicheId}
             />
 
-            <GrilleIndicateurs
-              comparaison={etat.comparaison}
-              seriesActives={etat.seriesActives}
-              anneeSurvolee={etat.anneeSurvolee}
-              onSurvolAnnee={etat.setAnneeSurvolee}
-            />
-
             <TableauSynthese
               comparaison={etat.comparaison}
               seriesActives={etat.seriesActives}
               annee={etat.anneeTableau}
               onChangerAnnee={etat.setAnneeTableau}
+            />
+
+            <GrilleIndicateurs
+              comparaison={etat.comparaison}
+              seriesActives={etat.seriesActives}
+              anneeSurvolee={etat.anneeSurvolee}
+              onSurvolAnnee={etat.setAnneeSurvolee}
             />
 
             <SectionComprendreProgrammes

@@ -9,10 +9,11 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
   const comparaison = calculerComparaison('median')
   const routes = listerRoutesStatiques()
 
-  it('énumère exactement 56 routes canoniques uniques sans slash final (hors racine) ni camelCase pouvoirAchat', () => {
-    expect(routes.length).toBe(56)
+  it('énumère exactement 57 routes canoniques uniques sans slash final (hors racine) ni camelCase pouvoirAchat', () => {
+    expect(routes.length).toBe(57)
     const chemins = routes.map((r) => r.path)
-    expect(new Set(chemins).size).toBe(56)
+    expect(new Set(chemins).size).toBe(57)
+    expect(chemins).toContain('/sources')
     expect(chemins).toContain('/classement/economie/pouvoir-achat')
     expect(chemins).not.toContain('/classement/economie/pouvoirAchat')
 
@@ -112,6 +113,8 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
     expect(typesPour('/candidats/natacha-polony')).toContain('Article')
     expect(typesPour('/methode')).toContain('TechArticle')
     expect(typesPour('/methode')).toContain('FAQPage')
+    expect(typesPour('/sources')).toContain('CollectionPage')
+    expect(typesPour('/sources')).toContain('Dataset')
 
     for (const path of ['/', '/comparateur']) {
       const dataset = graphPour(path).find((n) => n['@type'] === 'Dataset')!
@@ -159,6 +162,8 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
     expect(llms).toContain(`${DEFAULT_SITE_URL}/candidats/jean-luc-melenchon`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/candidats/natacha-polony`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/programmes/ecologie`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/sources`)
+    expect(llms).toContain(`${DEFAULT_SITE_URL}/llms/sources.md`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/comparateur`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/qui-veut-etre-mon-president`)
     expect(llms).toContain(`${DEFAULT_SITE_URL}/classement/economie/pouvoir-achat`)

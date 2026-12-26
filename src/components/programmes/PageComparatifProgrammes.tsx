@@ -39,6 +39,8 @@ import {
   NB_CATEGORIES,
 } from '../../data/programmesThematiques'
 import { SOURCES } from '../../data/sources'
+import { fmtNombre, mentionBaccalaureat } from '../../lib/format'
+import { calculerClassementDomaine } from '../../model/classementDomaines'
 import type { ComparaisonComplete } from '../../model/comparateur'
 import { calculerComparatifCategorie } from '../../model/evaluationProgrammes'
 import { indexerParId } from '../../model/indexation'
@@ -52,6 +54,7 @@ import type {
 } from '../../model/programmesTypes'
 import type { CandidatId, MesureProgramme } from '../../model/types'
 import {
+  urlCandidat,
   urlCategorieProgramme,
   urlClassement,
   urlComparateur,
@@ -297,6 +300,11 @@ export function PageComparatifProgrammes({
     [categorie, candidatsCompares, comparaison],
   )
 
+  const syntheseDomaine = useMemo(
+    () => calculerClassementDomaine(comparaison, categorie, modeEvaluation),
+    [comparaison, categorie, modeEvaluation],
+  )
+
   const lignesFiltrees = useMemo(() => {
     const requete = recherche.trim().toLowerCase()
 
@@ -494,7 +502,7 @@ export function PageComparatifProgrammes({
         </div>
 
         {/* Sélecteur rapide des 1 à 7 candidats (de gauche à droite) */}
-        <div className="mt-4 space-y-2 border-t border-line/70 pt-3.5">
+        <div data-nosnippet className="mt-4 space-y-2 border-t border-line/70 pt-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
               Candidats (de gauche à droite) :
@@ -548,7 +556,7 @@ export function PageComparatifProgrammes({
         </div>
 
         {/* Barre de filtres et recherche instantanée */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-3">
+        <div data-nosnippet className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-3">
           <div className="flex flex-wrap items-center gap-3">
             <div
               role="group"
@@ -615,6 +623,89 @@ export function PageComparatifProgrammes({
               </button>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Synthèse tabulaire sémantique (accessible et lisible dès le début de <main>) */}
+      <section
+        aria-label={`Synthèse des notes — ${rubrique.label}`}
+        className="rounded-xl border border-line bg-surface p-3.5 shadow-xs sm:p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-ink">
+            Synthèse des notes — {rubrique.label} ({syntheseDomaine.lignes.length} candidats)
+          </h2>
+          <span className="text-[11px] text-ink-soft">
+            Scénario actif :{' '}
+            <strong className="text-ink">
+              {SCENARIOS_META[comparaison.scenario].labelCourt}
+            </strong>
+          </span>
+        </div>
+        <div className="mt-2.5 overflow-x-auto">
+          <table className="w-full text-left text-xs sm:text-sm">
+            <caption className="sr-only">
+              Classement et notes comparées des {syntheseDomaine.lignes.length} candidats sur le thème {rubrique.label} ({SCENARIOS_META[comparaison.scenario].label})
+            </caption>
+            <thead>
+              <tr className="border-b border-line text-xs text-ink-soft">
+                <th scope="col" className="py-1.5 pr-2 font-semibold whitespace-nowrap">
+                  Rang
+                </th>
+                <th scope="col" className="px-2 py-1.5 font-semibold whitespace-nowrap">
+                  Candidat
+                </th>
+                <th scope="col" className="px-2 py-1.5 font-semibold whitespace-nowrap">
+                  Parti
+                </th>
+                <th scope="col" className="px-2 py-1.5 text-right font-semibold whitespace-nowrap">
+                  Impact fond (/20)
+                </th>
+                <th scope="col" className="px-2 py-1.5 text-right font-semibold whitespace-nowrap">
+                  Qualité formelle (/20)
+                </th>
+                <th scope="col" className="pl-2 py-1.5 font-semibold whitespace-nowrap">
+                  Mention
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {syntheseDomaine.lignes.map((ligne) => {
+                const mention = mentionBaccalaureat(ligne.scoreExact)
+                return (
+                  <tr key={ligne.id} className="border-b border-line/60 last:border-b-0">
+                    <td className="nombre py-1.5 pr-2 font-bold text-ink whitespace-nowrap">
+                      {ligne.rang}
+                    </td>
+                    <th scope="row" className="px-2 py-1.5 font-semibold text-ink whitespace-nowrap">
+                      <LienInterne
+                        href={urlCandidat(ligne.id)}
+                        onNaviguer={onNaviguer}
+                        className="inline-flex items-center gap-1.5 text-brand hover:underline"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="inline-block h-2 w-2 shrink-0 rounded-full"
+                          style={{ backgroundColor: ligne.couleurVar }}
+                        />
+                        <span>{ligne.nom}</span>
+                      </LienInterne>
+                    </th>
+                    <td className="px-2 py-1.5 text-ink-soft whitespace-nowrap">{ligne.parti}</td>
+                    <td className="nombre px-2 py-1.5 text-right font-semibold text-ink whitespace-nowrap">
+                      {fmtNombre(ligne.evaluation.evaluationFond.sommeExacte / 5, 1)}/20
+                    </td>
+                    <td className="nombre px-2 py-1.5 text-right text-ink-soft whitespace-nowrap">
+                      {fmtNombre(ligne.evaluation.evaluationFormelle.sommeExacte / 5, 1)}/20
+                    </td>
+                    <td className="pl-2 py-1.5 text-ink-soft whitespace-nowrap">
+                      {mention.court}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 

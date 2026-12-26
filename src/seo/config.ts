@@ -7,6 +7,7 @@ export const SITE_LABEL = 'Comparateur de programmes — Présidentielle 2027'
 export const CONTACT_EMAIL = 'contact@balivernologie.info'
 export const DATE_PUBLICATION_ISO = '2026-11-27'
 export const LICENSE_URL = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
+export const INDEXNOW_KEY = 'ee8ff069193239bd638f1068aa29319a'
 
 /**
  * URL canonique du site sans slash final.

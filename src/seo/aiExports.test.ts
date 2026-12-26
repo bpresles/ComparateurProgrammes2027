@@ -36,6 +36,7 @@ describe('Exports IA & Open Data (aiExports)', () => {
     expect(txt).toContain(`${DEFAULT_SITE_URL}/llms/classement.md`)
     expect(txt).toContain(`${DEFAULT_SITE_URL}/llms/comparateur.md`)
     expect(txt).toContain(`${DEFAULT_SITE_URL}/llms/methode.md`)
+    expect(txt).toContain(`${DEFAULT_SITE_URL}/llms/sources.md`)
     expect(txt).toContain(`${DEFAULT_SITE_URL}/llms/qui-veut-etre-mon-president.md`)
   })
 
@@ -56,10 +57,10 @@ describe('Exports IA & Open Data (aiExports)', () => {
     expect(full).toContain(`${DEFAULT_SITE_URL}/registre/{candidatId}/{domaineId}.json`)
   })
 
-  it('génère les 29 miroirs Markdown (/llms/candidats/*.md, /llms/programmes/*.md, classement, comparateur, methode, simulateur)', () => {
+  it('génère les 30 miroirs Markdown (/llms/candidats/*.md, /llms/programmes/*.md, classement, comparateur, methode, sources, simulateur)', () => {
     const pages = construirePagesMarkdown(comparaisons, DEFAULT_SITE_URL)
     const cles = Object.keys(pages)
-    expect(cles.length).toBe(7 + 18 + 4)
+    expect(cles.length).toBe(7 + 18 + 5)
 
     for (const c of CANDIDATS) {
       const cle = `candidats/${SLUG_PAR_CANDIDAT[c.id]}.md`
@@ -83,6 +84,7 @@ describe('Exports IA & Open Data (aiExports)', () => {
     expect(pages['comparateur.md']).toContain('Scénario : Rupture / Révision des traités (`rupture`)')
     expect(pages['comparateur.md']).toContain('Scénario : Programme à 100 % (`100`)')
     expect(pages['methode.md']).toContain('H1 — Relance Mauroy')
+    expect(pages['sources.md']).toContain('Registre complet des sources')
     expect(pages['qui-veut-etre-mon-president.md']).toContain('Pilier A')
     expect(pages['qui-veut-etre-mon-president.md']).toContain('Pilier B')
     expect(pages['qui-veut-etre-mon-president.md']).toContain('Pilier C')

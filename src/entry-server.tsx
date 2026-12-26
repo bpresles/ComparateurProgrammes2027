@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.tsx'
 import { PageMethode } from './components/methodologie/PageMethode'
+import { PageSources } from './components/methodologie/PageSources'
 import { PageMonCandidat } from './components/monCandidat/PageMonCandidat'
 import { calculerComparaison } from './model/comparateur'
 import {
@@ -18,7 +19,7 @@ import { listerRoutesStatiques, type RouteStatique } from './seo/routes'
 import { lireRouteComparateur } from './state/useComparateurState'
 import { enregistrerVuesSync } from './vuesRegistre'
 
-enregistrerVuesSync({ PageMethode, PageMonCandidat })
+enregistrerVuesSync({ PageMethode, PageSources, PageMonCandidat })
 
 let cacheComparaisons: ComparaisonsParScenario | null = null
 

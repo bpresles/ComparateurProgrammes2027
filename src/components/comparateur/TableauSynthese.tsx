@@ -112,6 +112,9 @@ export function TableauSynthese({
       {metasActives.length > 0 ? (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">
+              Chiffres clés comparés en {annee} ({SCENARIOS_META[comparaison.scenario].label}) pour les neuf indicateurs macroéconomiques et distributionnels
+            </caption>
             <thead>
               <tr className="border-b border-line text-xs text-ink-soft">
                 <th scope="col" className="py-2 pr-3 font-semibold">

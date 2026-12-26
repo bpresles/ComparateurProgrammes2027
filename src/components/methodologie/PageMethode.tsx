@@ -1,5 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
-import { IconeLienExterne } from '../ui/IconeLienExterne'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { SOCLE_2026 } from '../../data/baseline'
 import { CANDIDATS } from '../../data/candidats'
 import {
@@ -22,7 +21,7 @@ import { fmtNombre, fmtPct } from '../../lib/format'
 import { medianReelNowcast2026 } from '../../model/distribution'
 import { calculerTrajectoireBase } from '../../model/moteur'
 import type { CategorieSource, SourceReference } from '../../model/types'
-import { urlAccueil } from '../../seo/routes'
+import { urlAccueil, urlSources } from '../../seo/routes'
 import { LienInterne } from '../ui/LienInterne'
 
 const TRAJECTOIRE_BASE = calculerTrajectoireBase()
@@ -369,48 +368,42 @@ export function PageMethode({ onNaviguer }: Props) {
       </section>
 
       <section className="mt-7 border-t border-line pt-6">
-        <h2 className="text-lg font-bold text-ink">Registre complet des sources</h2>
-        <div className="mt-3 space-y-5">
+        <h2 className="text-lg font-bold text-ink">
+          Registre complet des sources ({Object.keys(SOURCES).length} références)
+        </h2>
+        <p className="mt-1 text-xs text-ink-soft sm:text-sm">
+          L’ensemble des {Object.keys(SOURCES).length} sources vérifiées (programmes des {CANDIDATS.length} candidats, rapports institutionnels et études académiques) est regroupé sur une page dédiée pour faciliter la consultation.
+        </p>
+        <ul className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
           {ORDRE_CATEGORIES.map((cat) => {
             const liste = parCategorie.get(cat) ?? []
             if (liste.length === 0) return null
             return (
-              <div key={cat}>
-                <h3 className="text-sm font-bold text-brand">
+              <li
+                key={cat}
+                className="flex items-center justify-between gap-2 rounded-lg border border-line bg-surface-alt/60 px-3 py-2"
+              >
+                <LienInterne
+                  href={`${urlSources()}#cat-${cat}`}
+                  onNaviguer={onNaviguer}
+                  className="font-semibold text-ink hover:text-brand hover:underline"
+                >
                   {CATEGORIES_SOURCES_LABELS[cat]}
-                </h3>
-                <ul className="mt-1.5 space-y-1.5 text-xs">
-                  {liste.map((s) => (
-                    <li
-                      key={s.id}
-                      className="flex items-start justify-between gap-3 border-b border-line/40 pb-1.5"
-                    >
-                      <div>
-                        <span className="font-semibold text-ink">{s.auteur}</span>
-                        {' — '}
-                        <span className="text-ink-soft">{s.titre}</span>{' '}
-                        <span className="text-ink-soft">({s.date})</span>
-                        {s.precision && (
-                          <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
-                            {s.precision}
-                          </p>
-                        )}
-                      </div>
-                      <a
-                        href={s.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand underline underline-offset-2 hover:opacity-80"
-                      >
-                        <span>Source</span>
-                        <IconeLienExterne className="h-3 w-3" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                </LienInterne>
+                <span className="nombre shrink-0 font-bold text-brand">{liste.length}</span>
+              </li>
             )
           })}
+        </ul>
+        <div className="mt-4">
+          <LienInterne
+            href={urlSources()}
+            onNaviguer={onNaviguer}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-on-brand transition-opacity hover:opacity-90"
+          >
+            <span>Consulter le registre complet des {Object.keys(SOURCES).length} sources</span>
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </LienInterne>
         </div>
       </section>
     </article>

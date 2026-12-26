@@ -6,7 +6,16 @@
   "rewrites": [
     { "source": "/qui-veut-etre-mon-president/:token", "destination": "/api/podium?r=:token" },
     { "source": "/p/:token", "destination": "/api/podium?r=:token" },
-    { "source": "/og/podium/:token/card.png", "destination": "/api/og-podium?r=:token" }
+    { "source": "/og/podium/:token/card.png", "destination": "/api/og-podium?r=:token" },
+    { "source": "/index.md", "destination": "/llms/programmes/economie.md" },
+    { "source": "/programmes/economie.md", "destination": "/llms/programmes/economie.md" },
+    { "source": "/programmes/:slug.md", "destination": "/llms/programmes/:slug.md" },
+    { "source": "/candidats/:slug.md", "destination": "/llms/candidats/:slug.md" },
+    { "source": "/classement.md", "destination": "/llms/classement.md" },
+    { "source": "/comparateur.md", "destination": "/llms/comparateur.md" },
+    { "source": "/methode.md", "destination": "/llms/methode.md" },
+    { "source": "/sources.md", "destination": "/llms/sources.md" },
+    { "source": "/qui-veut-etre-mon-president.md", "destination": "/llms/qui-veut-etre-mon-president.md" }
   ],
   "redirects": [
     { "source": "/mon-candidat", "destination": "/qui-veut-etre-mon-president", "permanent": true },
@@ -169,6 +178,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/ee8ff069193239bd638f1068aa29319a\\.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     }

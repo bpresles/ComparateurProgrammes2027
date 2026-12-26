@@ -14,11 +14,13 @@
     "registre:export": "bun scripts/exporte-registre.ts",
     "propositions:sync": "bun scripts/sync-propositions-societe.ts",
     "veille": "bun scripts/veille-programmes.ts",
-    "veille:update": "bun scripts/veille-programmes.ts --update-snapshots"
+    "veille:update": "bun scripts/veille-programmes.ts --update-snapshots",
+    "indexnow": "bun scripts/indexnow.ts"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@vercel/functions": "4.0.8",
     "@vercel/og": "1.4.0",
     "lucide-react": "^1.70.0",
     "react": "^19.3.1",

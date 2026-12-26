@@ -40,6 +40,7 @@ import {
   urlMentionsLegales,
   urlMethode,
   urlMonCandidat,
+  urlSources,
 } from './routes'
 
 export { construireLlmsTxt } from './aiExports'
@@ -147,6 +148,12 @@ function construireBreadcrumbs(etat: EtatComparateurUrl): FilArianeItem[] {
     }
     case 'methode':
       return [accueil, { name: 'Méthode et sources', path: urlMethode() }]
+    case 'sources':
+      return [
+        accueil,
+        { name: 'Méthode et sources', path: urlMethode() },
+        { name: 'Registre des sources', path: urlSources() },
+      ]
     case 'mentions-legales':
       return [accueil, { name: 'Mentions légales', path: urlMentionsLegales() }]
     case 'introuvable':
@@ -553,6 +560,40 @@ export function construireMetadataPage(
             },
           },
         ],
+      },
+    )
+  } else if (etat.vue === 'sources') {
+    const nbSources = Object.keys(SOURCES).length
+    canonicalPath = urlSources()
+    markdownAlternateUrl = `${base}/llms/sources.md`
+    const canonicalUrl = urlAbsolue(base, canonicalPath)
+    title = `Registre des sources (${nbSources}) — 2027 | ${SITE_NAME}`
+    description = `Consultez les ${nbSources} sources vérifiées du comparateur 2027 : programmes officiels des ${NB_CANDIDATS} candidats, rapports institutionnels et études académiques.`
+    graph.push(
+      {
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url: canonicalUrl,
+        datePublished: DATE_PUBLICATION_ISO,
+        dateModified: dateModif,
+        inLanguage: 'fr-FR',
+        isPartOf: { '@id': `${base}/#website` },
+      },
+      {
+        '@type': 'Dataset',
+        name: `Registre complet des sources du comparateur 2027 (${nbSources} références)`,
+        description,
+        url: canonicalUrl,
+        inLanguage: 'fr-FR',
+        isAccessibleForFree: true,
+        license: LICENSE_URL,
+        datePublished: DATE_PUBLICATION_ISO,
+        dateModified: dateModif,
+        temporalCoverage: '2026/2035',
+        spatialCoverage: 'France',
+        creator: { '@id': `${base}/#organization` },
+        distribution: construireDistributionDataset(base),
       },
     )
   } else if (etat.vue === 'mentions-legales') {

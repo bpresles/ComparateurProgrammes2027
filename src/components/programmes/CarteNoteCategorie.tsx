@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { CATEGORIES_PROGRAMMES_PAR_ID } from '../../data/programmesThematiques'
 import { AlertTriangle, ChevronDown, ChevronUp, FileText, Scale, X } from 'lucide-react'
 import { IconeLienExterne } from '../ui/IconeLienExterne'
@@ -58,6 +58,11 @@ export function CarteNoteCategorie({
   onNaviguer,
 }: Props) {
   const [detailOuvert, setDetailOuvert] = useState(false)
+  const estClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
   const candidat = CANDIDATS_ECHIQUIER.find((c) => c.id === evaluation.candidatId)!
   const noteFond = fmtNombre(evaluation.evaluationFond.sommeExacte, 1)
   const noteFormelle = fmtNombre(evaluation.evaluationFormelle.sommeExacte, 1)
@@ -80,21 +85,29 @@ export function CarteNoteCategorie({
               className="inline-block h-3 w-3 shrink-0 rounded-full"
               style={{ backgroundColor: candidat.couleurVar }}
             />
-            <label htmlFor={`select-colonne-${indexColonne}`} className="sr-only">
-              Candidat de la colonne {indexColonne + 1}
-            </label>
-            <select
-              id={`select-colonne-${indexColonne}`}
-              value={candidat.id}
-              onChange={(e) => onRemplacerCandidat(indexColonne, e.target.value as CandidatId)}
-              className="min-w-0 flex-1 truncate rounded-md border border-line bg-surface-alt px-2 py-1 text-sm font-bold text-ink focus:border-brand"
-            >
-              {CANDIDATS_ECHIQUIER.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.nom} ({c.parti})
-                </option>
-              ))}
-            </select>
+            {estClient ? (
+              <>
+                <label htmlFor={`select-colonne-${indexColonne}`} className="sr-only">
+                  Candidat de la colonne {indexColonne + 1}
+                </label>
+                <select
+                  id={`select-colonne-${indexColonne}`}
+                  value={candidat.id}
+                  onChange={(e) => onRemplacerCandidat(indexColonne, e.target.value as CandidatId)}
+                  className="min-w-0 flex-1 truncate rounded-md border border-line bg-surface-alt px-2 py-1 text-sm font-bold text-ink focus:border-brand"
+                >
+                  {CANDIDATS_ECHIQUIER.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nom} ({c.parti})
+                    </option>
+                  ))}
+                </select>
+              </>
+            ) : (
+              <span className="min-w-0 flex-1 truncate rounded-md border border-line bg-surface-alt px-2 py-1 text-sm font-bold text-ink">
+                {candidat.nom}
+              </span>
+            )}
           </div>
 
           {nbColonnes > 1 && (

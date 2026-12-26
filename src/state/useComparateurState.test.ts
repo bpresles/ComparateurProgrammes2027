@@ -67,6 +67,7 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
       construireUrlComparateur(lireRouteComparateur('/candidats/jean-luc-melenchon', '')),
     ).toBe('/candidats/jean-luc-melenchon')
     expect(construireUrlComparateur(lireRouteComparateur('/methode', ''))).toBe('/methode')
+    expect(construireUrlComparateur(lireRouteComparateur('/sources', ''))).toBe('/sources')
     expect(construireUrlComparateur(lireRouteComparateur('/mentions-legales', ''))).toBe(
       '/mentions-legales',
     )
@@ -211,6 +212,10 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     const etatMethode = lireUrlComparateur('?vue=methode')
     expect(etatMethode.vue).toBe('methode')
     expect(construireUrlComparateur(etatMethode)).toBe('/methode')
+
+    const etatSources = lireUrlComparateur('?vue=sources')
+    expect(etatSources.vue).toBe('sources')
+    expect(construireUrlComparateur(etatSources)).toBe('/sources')
   })
 
   it('lit et sérialise modeEval=forme sans altérer les URLs par défaut en mode fond', () => {

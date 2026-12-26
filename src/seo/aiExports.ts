@@ -16,7 +16,7 @@ import {
   NB_CATEGORIES,
   PROGRAMMES_THEMATIQUES,
 } from '../data/programmesThematiques'
-import { DATE_VERIFICATION, SOURCES } from '../data/sources'
+import { CATEGORIES_SOURCES_LABELS, DATE_VERIFICATION, SOURCES } from '../data/sources'
 import { fmtMd, fmtNombre, fmtPct, mentionBaccalaureat } from '../lib/format'
 import { construireBulletin } from '../model/appreciation'
 import { calculerClassement, CRITERES_CLASSEMENT } from '../model/classement'
@@ -54,6 +54,7 @@ import {
   urlMentionsLegales,
   urlMethode,
   urlMonCandidat,
+  urlSources,
 } from './routes'
 
 export type ComparaisonsParScenario = Record<ScenarioExecution, ComparaisonComplete>
@@ -182,6 +183,7 @@ export function construireLlmsTxt(
     `- [Classement général des programmes](${urlAbsolue(base, urlClassement())}) · [Markdown](${base}/llms/classement.md)`,
     `- [Qui veut être mon président ? — Simulation 2027](${urlAbsolue(base, urlMonCandidat())}) · [Markdown](${base}/llms/qui-veut-etre-mon-president.md)`,
     `- [Méthode, validation historique et sources](${urlAbsolue(base, urlMethode())}) · [Markdown](${base}/llms/methode.md)`,
+    `- [Registre complet des ${Object.keys(SOURCES).length} sources](${urlAbsolue(base, urlSources())}) · [Markdown](${base}/llms/sources.md)`,
     `- [Mentions légales](${urlAbsolue(base, urlMentionsLegales())})`,
     '',
     '## Candidats (bulletins détaillés, chiffrage et miroirs Markdown)',
@@ -345,6 +347,7 @@ export function construireLlmsFullTxt(
     `- **Date de publication :** ${DATE_PUBLICATION_ISO} · **Dernière vérification :** ${DATE_VERIFICATION}`,
     `- **Export JSON structuré :** ${base}/data/comparateur-2027.json`,
     `- **Registre atomique JSON :** ${base}/registre/index.json (patron \`${base}/registre/{candidatId}/{domaineId}.json\`)`,
+    `- **Registre des sources (${Object.keys(SOURCES).length} références) :** ${urlAbsolue(base, urlSources())} · [Markdown](${base}/llms/sources.md)`,
     '',
     '## 1. Méthodologie, socle Insee fin 2026 et limites',
     '',
@@ -804,8 +807,52 @@ function construirePageMonCandidatMd(base: string): string {
     `- [Comparateur macro-économique 2026–2035](${urlAbsolue(base, urlComparateur())})`,
     `- [Classement général des programmes](${urlAbsolue(base, urlClassement())})`,
     `- [Méthode et sources](${urlAbsolue(base, urlMethode())})`,
+    `- [Registre complet des sources](${urlAbsolue(base, urlSources())})`,
     '',
   ].join('\n')
+}
+
+const ORDRE_CATEGORIES_SOURCES_MD = [
+  'programme',
+  'institution',
+  'institution-sectorielle',
+  'academique-sectoriel',
+  'academique-macro-dette',
+  'academique-distribution',
+  'academique-salaire-emploi',
+  'academique-fiscalite-patrimoine',
+  'academique-retraites',
+  'academique-prix-marches',
+] as const
+
+function construirePageSourcesMd(base: string): string {
+  const toutes = Object.values(SOURCES)
+  const parCat = new Map<string, typeof toutes>()
+  for (const cat of ORDRE_CATEGORIES_SOURCES_MD) parCat.set(cat, [])
+  for (const s of toutes) parCat.get(s.categorie)?.push(s)
+
+  const lignes: string[] = [
+    `# Registre complet des sources (${toutes.length} références) — Comparateur 2027`,
+    '',
+    `- **Page canonique HTML :** ${urlAbsolue(base, urlSources())}`,
+    `- **Miroir Markdown :** ${base}/llms/sources.md`,
+    `- **Méthodologie :** ${urlAbsolue(base, urlMethode())}`,
+    `- **Dernière vérification :** ${DATE_VERIFICATION}`,
+    '',
+  ]
+
+  for (const cat of ORDRE_CATEGORIES_SOURCES_MD) {
+    const liste = parCat.get(cat) ?? []
+    if (liste.length === 0) continue
+    lignes.push(`## ${CATEGORIES_SOURCES_LABELS[cat]} (${liste.length})`, '')
+    for (const s of liste) {
+      const prec = s.precision ? ` — ${s.precision}` : ''
+      lignes.push(`- **${s.auteur}** — ${s.titre} (${s.date}) : ${s.url}${prec}`)
+    }
+    lignes.push('')
+  }
+
+  return `${lignes.join('\n')}\n`
 }
 
 /** Génère l’ensemble des miroirs Markdown destinés à `dist/llms/`. */
@@ -829,6 +876,7 @@ export function construirePagesMarkdown(
   pages['classement.md'] = construirePageClassementMd(comparaisons.median, base)
   pages['comparateur.md'] = construirePageComparateurMd(comparaisons, base)
   pages['methode.md'] = construirePageMethodeMd(base)
+  pages['sources.md'] = construirePageSourcesMd(base)
   pages['qui-veut-etre-mon-president.md'] = construirePageMonCandidatMd(base)
 
   return pages

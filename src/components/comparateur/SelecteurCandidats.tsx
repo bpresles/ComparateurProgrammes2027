@@ -22,6 +22,7 @@ export function SelecteurCandidats({
 
   return (
     <section
+      data-nosnippet
       aria-label="Sélection des programmes affichés"
       className="rounded-xl border border-line bg-surface p-3.5 shadow-xs sm:p-4"
     >

@@ -150,6 +150,10 @@ export function urlMethode(): string {
   return '/methode'
 }
 
+export function urlSources(): string {
+  return '/sources'
+}
+
 export function urlMentionsLegales(): string {
   return '/mentions-legales'
 }
@@ -238,6 +242,7 @@ export function listerRoutesStatiques(): readonly RouteStatique[] {
   }
 
   routes.push({ path: urlMethode(), priority: '0.7', changefreq: 'monthly' })
+  routes.push({ path: urlSources(), priority: '0.7', changefreq: 'monthly' })
   routes.push({ path: urlMentionsLegales(), priority: '0.3', changefreq: 'yearly' })
 
   return routes

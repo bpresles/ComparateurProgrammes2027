@@ -32,6 +32,7 @@ import {
   urlMentionsLegales,
   urlMethode,
   urlMonCandidat,
+  urlSources,
 } from '../seo/routes'
 
 export type AnneeSynthese = (typeof ANNEES_SYNTHESE)[number]
@@ -43,6 +44,7 @@ export type VueApplication =
   | 'mentions-legales'
   | 'appreciation'
   | 'methode'
+  | 'sources'
   | 'introuvable'
 
 const IDS_CANDIDATS = new Set<CandidatId>(CANDIDATS.map((c) => c.id))
@@ -168,7 +170,9 @@ function lireEtatLegacyQuery(q: URLSearchParams): EtatComparateurUrl {
             ? 'appreciation'
             : vueParam === 'methode'
               ? 'methode'
-              : vueParam === 'programmes'
+              : vueParam === 'sources'
+                ? 'sources'
+                : vueParam === 'programmes'
                 ? 'programmes'
                 : q.has('candidats') || q.has('annee') || q.has('reference')
                   ? 'comparateur'
@@ -323,6 +327,10 @@ export function lireRouteComparateur(pathname: string, search = ''): EtatCompara
     return { ...base, vue: 'methode' }
   }
 
+  if (path === '/sources') {
+    return { ...base, vue: 'sources' }
+  }
+
   if (path === '/mentions-legales') {
     return { ...base, vue: 'mentions-legales' }
   }
@@ -347,6 +355,9 @@ export function construireUrlComparateur(etat: EtatComparateurUrl): string {
   }
   if (etat.vue === 'methode') {
     return urlMethode()
+  }
+  if (etat.vue === 'sources') {
+    return urlSources()
   }
   if (etat.vue === 'introuvable') {
     return '/404'

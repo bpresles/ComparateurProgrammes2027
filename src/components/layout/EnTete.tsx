@@ -135,7 +135,10 @@ export function EnTete({
           })}
         </nav>
 
-        <div className="mt-4 rounded-xl bg-white/10 p-3 lg:flex lg:items-center lg:justify-between lg:gap-4">
+        <div
+          data-nosnippet
+          className="mt-4 rounded-xl bg-white/10 p-3 lg:flex lg:items-center lg:justify-between lg:gap-4"
+        >
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="text-xs font-semibold uppercase tracking-wide text-white/80">
