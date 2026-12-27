@@ -128,22 +128,32 @@ function ogPodiumDevPlugin(): Plugin {
       })
     },
     configurePreviewServer(server) {
+      const isBunRuntime = typeof (globalThis as { Bun?: unknown }).Bun === 'object'
+      if (!isBunRuntime) {
+        server.config.logger.warn(
+          '[og-podium-dev-middleware] Les routes preview /api/*, /p/* et /og/podium/* nécessitent Bun (`bun run preview`) pour charger directement les fonctions TypeScript ESM.',
+        )
+      }
       server.middlewares.use((req, res, next) => {
         const cible = resolveApiTarget(req)
         if (!cible) {
           next()
           return
         }
+        if (!isBunRuntime) {
+          res.statusCode = 501
+          res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+          res.end(
+            req.method === 'HEAD'
+              ? undefined
+              : 'Preview des fonctions api/*.ts indisponible hors Bun : utilisez `bun run preview`.',
+          )
+          return
+        }
         void (async () => {
-          let mod: ApiModule
           try {
             const urlModule = pathToFileURL(resolve(process.cwd(), cible.filePath)).href
-            mod = (await import(urlModule)) as ApiModule
-          } catch {
-            next()
-            return
-          }
-          try {
+            const mod = (await import(urlModule)) as ApiModule
             const handler = req.method === 'HEAD' ? (mod.HEAD ?? mod.GET) : mod.GET
             const response = await handler(cible.request)
             await sendWebResponse(req, res, response)
@@ -187,7 +197,7 @@ export default defineConfig(({ isSsrBuild }) => ({
                 },
                 {
                   name: 'data-references',
-                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/](?:sources|sectoralPrecedents|historicalPrecedents|baseline|distribution|modelParameters)\.ts$|adapters[\\/]secondary[\\/]static[\\/]data[\\/]candidates[\\/]/,
+                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/](?:sources|disputes|taxBrackets|sectoralPrecedents|historicalPrecedents|baseline|distribution|modelParameters)\.ts$|adapters[\\/]secondary[\\/]static[\\/]data[\\/]candidates[\\/]/,
                   priority: 20,
                 },
               ],
