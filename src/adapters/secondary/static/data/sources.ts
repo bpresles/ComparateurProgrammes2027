@@ -1,7 +1,7 @@
 import type { SourceId, SourceReference } from '../../../../domain/shared/types'
 
 /** Registre complet et typé des sources (programmes, institutions, littérature académique). Zéro logique ici. */
-export const VERIFICATION_DATE = '23/12/2026'
+export const VERIFICATION_DATE = '27/12/2026'
 
 export const SOURCES: Record<SourceId, SourceReference> = {
   // --- Programmes candidats ---
@@ -75,7 +75,7 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     category: 'programme',
     author: 'WikiGlucksmann (site indépendant, NON officiel)',
     title: 'Document non officiel : index des engagements et déclarations datées',
-    date: '16/12/2026',
+    date: '23/12/2026',
     url: 'https://www.wikiglucksmann.fr/programme.html',
   },
   GLUCK_SIMULATEUR: {
@@ -3769,7 +3769,7 @@ export const SOURCES: Record<SourceId, SourceReference> = {
     category: 'programme',
     author: 'WikiGlucksmann (site indépendant, NON officiel)',
     title: 'Document non officiel : programme compilé (PDF)',
-    date: '12/07/2026',
+    date: '27/12/2026',
     url: 'https://www.wikiglucksmann.fr/programme-raphael-glucksmann-2027.pdf',
   },
   GLUCK_QUEL_CANDIDAT_DEFEND_LA_LAICITE: {

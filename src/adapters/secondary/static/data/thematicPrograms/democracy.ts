@@ -22,12 +22,12 @@ export const DEMOCRACY_DATA: ProgramCategoryData = {
       {
         axisId: 'dem-2',
         title: 'Proportionnelle avant toute législative, puis dissolution',
-        summary: 'Proportionnelle instaurée dès l’élection, de préférence par circonscriptions régionales, puis dissolution de l’Assemblée nationale.',
+        summary: 'Proportionnelle instaurée dès l’élection, de préférence par circonscriptions régionales (par référendum dès 2027 faute d’accord parlementaire), puis dissolution de l’Assemblée nationale.',
         precisionLevel: 'chiffre-calendrier',
         costingLevel: 'sans-objet',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
-        refs: ['GLUCK_LCP_INSTITUTIONS', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_LCP_INSTITUTIONS', 'GLUCK_ACTE1', 'GLUCK_COMMENT_RAPHAEL_GLUCKSMANN_VEUT_PRESIDER'],
         substanceImpacts: [
           {
             dimensionId: 'dem-d1',
@@ -247,12 +247,12 @@ export const DEMOCRACY_DATA: ProgramCategoryData = {
       {
         axisId: 'dem-15',
         title: 'Fin de l’unanimité dans l’Union, d’abord par les clauses passerelles',
-        summary: 'Grand traité d’ici 2030 (majorité qualifiée, notamment en politique étrangère et fiscalité, initiative législative du Parlement européen, initiatives citoyennes facilitées) ; sans attendre, clauses passerelles sur les sanctions et coopérations renforcées.',
+        summary: 'Grand traité d’ici 2030 (majorité qualifiée au Conseil européen, notamment en politique étrangère et fiscalité, chaque État restant libre de l’envoi de ses troupes, initiative législative du Parlement européen, initiatives citoyennes facilitées) ; sans attendre, clauses passerelles sur les sanctions et coopérations renforcées.',
         precisionLevel: 'chiffre-calendrier',
         costingLevel: 'sans-objet',
         legalVector: 'accord-ue-ou-traite',
         executionCapacity: 'contrainte-majeure',
-        refs: ['GLUCK_SAUVONS_EUROPE', 'GLUCK_ACTE1', 'GLUCK_GRANDCONTINENT'],
+        refs: ['GLUCK_SAUVONS_EUROPE', 'GLUCK_ACTE1', 'GLUCK_GRANDCONTINENT', 'GLUCK_COMMENT_RAPHAEL_GLUCKSMANN_VEUT_PRESIDER'],
       },
       {
         axisId: 'dem-16',

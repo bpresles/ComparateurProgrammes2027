@@ -32,12 +32,12 @@ export const DEFENSE_DATA: ProgramCategoryData = {
       {
         axisId: 'def-3',
         title: 'Dissuasion avancée pour l’Europe, décision d’emploi française',
-        summary: 'La dissuasion protégerait aussi les partenaires européens, la décision d’emploi, la planification et la mise en œuvre restant françaises.',
+        summary: 'La dissuasion protégerait aussi les partenaires européens, sans mutualisation, la décision d’emploi, la planification et la mise en œuvre restant françaises.',
         precisionLevel: 'mesure-concrete',
         costingLevel: 'sans-objet',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
-        refs: ['GLUCK_SAUVONS_EUROPE', 'GLUCK_ACTE1'],
+        refs: ['GLUCK_SAUVONS_EUROPE', 'GLUCK_ACTE1', 'GLUCK_COMMENT_RAPHAEL_GLUCKSMANN_VEUT_PRESIDER'],
       },
       {
         axisId: 'def-4',
