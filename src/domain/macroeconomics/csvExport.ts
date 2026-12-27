@@ -10,9 +10,9 @@ export function toCsv(entetes: readonly string[], lignes: readonly (readonly str
 }
 
 export function buildComparisonCsv({
-  comparison: comparaison,
-  activeMetas: metasActives,
-  scenarioLabel: labelScenario,
+  comparison,
+  activeMetas,
+  scenarioLabel,
 }: {
   comparison: FullComparison
   activeMetas: readonly SeriesMetadata[]
@@ -34,10 +34,10 @@ export function buildComparisonCsv({
   ]
   const lignes: string[][] = []
 
-  for (const meta of metasActives) {
-    for (const p of comparaison.byId[meta.id].points) {
+  for (const meta of activeMetas) {
+    for (const p of comparison.byId[meta.id].points) {
       lignes.push([
-        labelScenario,
+        scenarioLabel,
         meta.name,
         String(p.year),
         formatNumber(p.realGrowth, 2),
@@ -54,7 +54,7 @@ export function buildComparisonCsv({
   }
 
   return {
-    fileName: `comparateur-2027-${comparaison.scenario}.csv`,
+    fileName: `comparateur-2027-${comparison.scenario}.csv`,
     content: toCsv(entetes, lignes),
   }
 }

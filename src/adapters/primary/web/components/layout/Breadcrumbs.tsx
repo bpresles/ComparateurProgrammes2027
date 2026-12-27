@@ -7,7 +7,7 @@ interface Props {
   onNavigate: (href: string) => void
 }
 
-export function Breadcrumbs({ breadcrumbs, onNavigate: onNaviguer }: Props) {
+export function Breadcrumbs({ breadcrumbs, onNavigate }: Props) {
   if (breadcrumbs.length <= 1) return null
 
   return (
@@ -25,7 +25,7 @@ export function Breadcrumbs({ breadcrumbs, onNavigate: onNaviguer }: Props) {
               ) : (
                 <InternalLink
                   href={item.path}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="font-medium text-brand hover:underline"
                 >
                   {item.name}

@@ -11,17 +11,17 @@ interface Props {
 }
 
 export function CandidateSelector({
-  activeSeries: seriesActives,
-  onToggle: onBasculer,
-  onShowAll: onToutAfficher,
-  onBaselineOnly: onReferenceSeule,
-  onOpenProfile: onOuvrirFiche,
+  activeSeries,
+  onToggle,
+  onShowAll,
+  onBaselineOnly,
+  onOpenProfile,
 }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const CANDIDATES = referentiels.candidates.listCandidates()
-  const BASELINE_SERIES = referentiels.candidates.getBaseline()
-  const toutActif = seriesActives.length === CANDIDATES.length + 1
-  const baselineActif = seriesActives.includes('baseline')
+  const { repositories } = useAppContainer()
+  const CANDIDATES = repositories.candidates.listCandidates()
+  const BASELINE_SERIES = repositories.candidates.getBaseline()
+  const toutActif = activeSeries.length === CANDIDATES.length + 1
+  const baselineActif = activeSeries.includes('baseline')
 
   return (
     <section
@@ -36,7 +36,7 @@ export function CandidateSelector({
         <div className="flex items-center gap-2 text-xs">
           <button
             type="button"
-            onClick={onToutAfficher}
+            onClick={onShowAll}
             disabled={toutActif}
             className="rounded-md border border-line px-2.5 py-1 font-semibold text-brand transition-colors hover:bg-brand-soft disabled:opacity-45"
           >
@@ -44,8 +44,8 @@ export function CandidateSelector({
           </button>
           <button
             type="button"
-            onClick={onReferenceSeule}
-            disabled={seriesActives.length === 1 && baselineActif}
+            onClick={onBaselineOnly}
+            disabled={activeSeries.length === 1 && baselineActif}
             className="rounded-md border border-line px-2.5 py-1 font-semibold text-ink-soft transition-colors hover:bg-neutre-soft disabled:opacity-45"
           >
             Tendance seule
@@ -55,7 +55,7 @@ export function CandidateSelector({
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {CANDIDATES.map((c) => {
-          const actif = seriesActives.includes(c.id)
+          const actif = activeSeries.includes(c.id)
           return (
             <div
               key={c.id}
@@ -68,7 +68,7 @@ export function CandidateSelector({
               <button
                 type="button"
                 aria-pressed={actif}
-                onClick={() => onBasculer(c.id)}
+                onClick={() => onToggle(c.id)}
                 className="inline-flex items-center gap-2 rounded-l-full py-1.5 pl-3 pr-2 font-semibold text-ink"
               >
                 <span
@@ -84,7 +84,7 @@ export function CandidateSelector({
               </button>
               <button
                 type="button"
-                onClick={() => onOuvrirFiche(c.id)}
+                onClick={() => onOpenProfile(c.id)}
                 aria-label={`En savoir plus sur le programme de ${c.name}`}
                 title={`Résumé et sources : ${c.name}`}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-r-full border-l border-line/70 text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand"
@@ -100,7 +100,7 @@ export function CandidateSelector({
         <button
           type="button"
           aria-pressed={baselineActif}
-          onClick={() => onBasculer('baseline')}
+          onClick={() => onToggle('baseline')}
           className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${
             baselineActif
               ? 'border-line bg-surface text-ink shadow-xs'

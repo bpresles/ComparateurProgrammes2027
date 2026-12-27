@@ -32,16 +32,16 @@ const T = 20
 const B = 28
 
 export function ComparisonCurves({
-  title: titre,
+  title,
   description,
-  years: annees,
+  years,
   series,
-  unit: unite,
-  decimals: decimales = 1,
-  benchmark: repere,
-  zeroLine: ligneZero = false,
-  hoveredYear: anneeSurvolee,
-  onHoverYear: onSurvolAnnee,
+  unit,
+  decimals = 1,
+  benchmark,
+  zeroLine = false,
+  hoveredYear,
+  onHoverYear,
 }: Props) {
   const id = useId()
   const [ref, W] = useContainerWidth<HTMLDivElement>(540)
@@ -49,20 +49,20 @@ export function ComparisonCurves({
   const R = etiquettesDirectes ? 98 : 14
 
   const toutes = series.flatMap((s) => s.values)
-  if (repere) toutes.push(repere.value)
-  if (ligneZero) toutes.push(0)
+  if (benchmark) toutes.push(benchmark.value)
+  if (zeroLine) toutes.push(0)
 
   const [lo, hi] = computeBounds(toutes, 0.12)
-  const x = computeScale(annees[0], annees[annees.length - 1], L, W - R)
+  const x = computeScale(years[0], years[years.length - 1], L, W - R)
   const y = computeScale(lo, hi, H - B, T)
   const ticks = computeTicks(lo, hi, 5)
   const decTicksBase =
     ticks.length > 1 && !Number.isInteger(Math.round((ticks[1] - ticks[0]) * 1e9) / 1e9) ? 1 : 0
   // Au-delà d'une décimale (notamment pour le Gini), conserver la précision de l'indicateur
   // sur les graduations : un arrondi à une décimale afficherait plusieurs fois le même libellé.
-  const decTicks = decimales > 1 ? Math.max(decimales, decTicksBase) : decTicksBase
+  const decTicks = decimals > 1 ? Math.max(decimals, decTicksBase) : decTicksBase
 
-  const idxSurvol = anneeSurvolee !== null ? annees.indexOf(anneeSurvolee) : -1
+  const idxSurvol = hoveredYear !== null ? years.indexOf(hoveredYear) : -1
   const survolActif = idxSurvol >= 0
 
   const etiquettePlacees = etiquettesDirectes
@@ -79,24 +79,24 @@ export function ComparisonCurves({
     if (rect.width <= 0) return
     const posX = ((e.clientX - rect.left) / rect.width) * W
     if (posX < L - 12 || posX > W - R + 12) {
-      onSurvolAnnee(null)
+      onHoverYear(null)
       return
     }
-    let meilleureAnnee = annees[0]
+    let meilleureAnnee = years[0]
     let distMin = Infinity
-    for (const a of annees) {
+    for (const a of years) {
       const d = Math.abs(x(a) - posX)
       if (d < distMin) {
         distMin = d
         meilleureAnnee = a
       }
     }
-    onSurvolAnnee(meilleureAnnee)
+    onHoverYear(meilleureAnnee)
   }
 
-  const anneesAxe = W < 400 ? annees.filter((a) => a === 2026 || a === 2029 || a === 2032 || a === 2035) : annees
+  const anneesAxe = W < 400 ? years.filter((a) => a === 2026 || a === 2029 || a === 2032 || a === 2035) : years
 
-  const xCurseur = survolActif ? x(annees[idxSurvol]) : 0
+  const xCurseur = survolActif ? x(years[idxSurvol]) : 0
   const tooltipADroite = survolActif && xCurseur <= (L + (W - R)) / 2
 
   return (
@@ -111,9 +111,9 @@ export function ComparisonCurves({
           aria-labelledby={`${id}-t ${id}-d`}
           onPointerMove={gererPointeur}
           onPointerDown={gererPointeur}
-          onPointerLeave={() => onSurvolAnnee(null)}
+          onPointerLeave={() => onHoverYear(null)}
         >
-          <title id={`${id}-t`}>{titre}</title>
+          <title id={`${id}-t`}>{title}</title>
           <desc id={`${id}-d`}>{description}</desc>
 
           {ticks.map((t) => (
@@ -123,8 +123,8 @@ export function ComparisonCurves({
                 x2={W - R}
                 y1={y(t)}
                 y2={y(t)}
-                stroke={ligneZero && Math.abs(t) < 1e-9 ? 'var(--color-ink-soft)' : 'var(--color-line)'}
-                strokeWidth={ligneZero && Math.abs(t) < 1e-9 ? 1.3 : 1}
+                stroke={zeroLine && Math.abs(t) < 1e-9 ? 'var(--color-ink-soft)' : 'var(--color-line)'}
+                strokeWidth={zeroLine && Math.abs(t) < 1e-9 ? 1.3 : 1}
               />
               <text x={L - 6} y={y(t) + 3.5} textAnchor="end" fontSize="10.5" fill="var(--color-ink-soft)">
                 {formatNumber(t, decTicks)}
@@ -132,25 +132,25 @@ export function ComparisonCurves({
             </g>
           ))}
 
-          {repere && (
+          {benchmark && (
             <g>
               <line
                 x1={L}
                 x2={W - R}
-                y1={y(repere.value)}
-                y2={y(repere.value)}
+                y1={y(benchmark.value)}
+                y2={y(benchmark.value)}
                 stroke="var(--color-attention)"
                 strokeWidth={1.5}
                 strokeDasharray="4 4"
               />
               <text
                 x={L + 4}
-                y={y(repere.value) - 5}
+                y={y(benchmark.value) - 5}
                 fontSize="10.5"
                 fontWeight="600"
                 fill="var(--color-attention)"
               >
-                {repere.label}
+                {benchmark.label}
               </text>
             </g>
           )}
@@ -176,7 +176,7 @@ export function ComparisonCurves({
 
           {series.map((s) => {
             const pts = s.values
-              .map((v, i) => `${x(annees[i]).toFixed(1)},${y(v).toFixed(1)}`)
+              .map((v, i) => `${x(years[i]).toFixed(1)},${y(v).toFixed(1)}`)
               .join(' ')
             return (
               <g key={s.id}>
@@ -200,7 +200,7 @@ export function ComparisonCurves({
                   />
                 ) : (
                   <circle
-                    cx={x(annees[annees.length - 1])}
+                    cx={x(years[years.length - 1])}
                     cy={y(s.values[s.values.length - 1])}
                     r={2.8}
                     fill={s.color}
@@ -210,22 +210,22 @@ export function ComparisonCurves({
             )
           })}
 
-          {etiquettePlacees.map(({ item, targetY: yCible, displayedY: yAffiche }) => {
-            const xFin = x(annees[annees.length - 1])
+          {etiquettePlacees.map(({ item, targetY, displayedY }) => {
+            const xFin = x(years[years.length - 1])
             return (
               <g key={item.id}>
                 <line
                   x1={xFin + 3}
-                  y1={yCible}
+                  y1={targetY}
                   x2={xFin + 10}
-                  y2={yAffiche}
+                  y2={displayedY}
                   stroke={item.color}
                   strokeOpacity={0.55}
                   strokeWidth={1}
                 />
                 <text
                   x={xFin + 12}
-                  y={yAffiche + 3.5}
+                  y={displayedY + 3.5}
                   fontSize="10.5"
                   fontWeight={item.dashed ? '500' : '600'}
                   fill={item.color}
@@ -237,7 +237,7 @@ export function ComparisonCurves({
           })}
 
           <text x={4} y={12} fontSize="10.5" fill="var(--color-ink-soft)">
-            {unite}
+            {unit}
           </text>
         </svg>
 
@@ -253,7 +253,7 @@ export function ComparisonCurves({
             }
           >
             <p className="mb-1 border-b border-line pb-0.5 font-bold text-ink">
-              Année {annees[idxSurvol]}
+              Année {years[idxSurvol]}
             </p>
             <ul className="space-y-0.5">
               {series.map((s) => (
@@ -266,7 +266,7 @@ export function ComparisonCurves({
                     <span className="truncate text-ink-soft">{s.shortName}</span>
                   </span>
                   <span className="nombre shrink-0 font-semibold text-ink">
-                    {formatNumber(s.values[idxSurvol], decimales)}
+                    {formatNumber(s.values[idxSurvol], decimals)}
                   </span>
                 </li>
               ))}
@@ -298,11 +298,11 @@ export function ComparisonCurves({
 
       {series.length > 0 ? (
         <DataTable
-          legend={titre}
+          legend={title}
           columns={['Année', ...series.map((s) => s.shortName)]}
-          rows={annees.map((a, i) => [
+          rows={years.map((a, i) => [
             String(a),
-            ...series.map((s) => formatNumber(s.values[i], decimales)),
+            ...series.map((s) => formatNumber(s.values[i], decimals)),
           ])}
         />
       ) : (

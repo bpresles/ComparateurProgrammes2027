@@ -5,9 +5,9 @@ import type { SubstanceDimensionSubScore } from './types'
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { buildReportCard: buildReportCard, estBasseParChiffresSimules: isLoweredBySimulatedNumbers } = _t.reportCard
-const { computeGlobalDomainRanking: computeGlobalDomainRanking } = _t.domainRanking
+const { computeComparison } = _t
+const { buildReportCard, estBasseParChiffresSimules: isLoweredBySimulatedNumbers } = _t.reportCard
+const { computeGlobalDomainRanking } = _t.domainRanking
 
 describe('Bulletin de notes par candidat', () => {
   const cmp = computeComparison('median')

@@ -8,7 +8,7 @@ const rien = () => {}
 
 describe('PageClassement : sous-notes hors repères', () => {
   const { wrap } = createWebTestContainer()
-  const { computeComparison: computeComparison, ranking: classement } = createTestModules()
+  const { computeComparison, ranking } = createTestModules()
   const comparaison = computeComparison('median')
   const html = renderToStaticMarkup(
     wrap(
@@ -27,7 +27,7 @@ describe('PageClassement : sous-notes hors repères', () => {
   )
 
   it('affiche la valeur négative et sa mention', () => {
-    const lisnard = classement.computeRanking(comparaison, 'global').rows.find((l) => l.id === 'lisnard')!
+    const lisnard = ranking.computeRanking(comparaison, 'global').rows.find((l) => l.id === 'lisnard')!
     expect(lisnard.subScores.deficit).toBeLessThan(0)
     expect(html).toContain(`${formatNumber(lisnard.subScores.deficit, 0)}/100`)
     expect(html).toContain('au-delà du repère 0</span>')

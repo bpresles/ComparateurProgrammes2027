@@ -48,7 +48,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
     categories: PROGRAM_CATEGORIES,
     categoriesById: PROGRAM_CATEGORIES_BY_ID,
   } = ctx
-  const { computeGlobalDomainRanking: computeGlobalDomainRanking } = createDomainRankingModule(ctx)
+  const { computeGlobalDomainRanking } = createDomainRankingModule(ctx)
 
 
 
@@ -263,7 +263,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
       const noteSur100 =
         mode === 'fond' ? ev.substanceEvaluation.exactSum : ev.formalEvaluation.exactSum
       const mention = degreeGradeLabel(noteSur100)
-      const { positives: positifs, negative: negatifs } = extractPoints(ev, mode)
+      const { positives, negative } = extractPoints(ev, mode)
       const simulee = mode === 'fond' && isLoweredBySimulatedNumbers(ev.substanceEvaluation.dimensions)
       return {
         id: cat.id,
@@ -271,9 +271,9 @@ export function createReportCardModule(ctx: ProgramsContext) {
         scoreOutOf100: noteSur100,
         scoreOutOf20: noteSur100 / 5,
         notice: mention,
-        positives: positifs,
-        negative: negatifs,
-        reportCard: domainAssessment(domainOpening(mention, simulee), mention, positifs, negatifs),
+        positives: positives,
+        negative: negative,
+        reportCard: domainAssessment(domainOpening(mention, simulee), mention, positives, negative),
       }
     })
 

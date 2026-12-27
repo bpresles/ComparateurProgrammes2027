@@ -5,20 +5,20 @@ import { SAMPLE_PROFILES } from '../../adapters/secondary/static/data/referenceT
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { generateSocietyDraw: generateSocietyDraw } = _t.societyChoices
+const { generateSocietyDraw } = _t.societyChoices
 const calculerComparaisonCachee = _t.computeComparison
 const {
-  adjustProfileChildren: adjustProfileChildren,
-  adjustProfileIncome: adjustProfileIncome,
-  toggleRetirementTransition: toggleRetirementTransition,
-  computeMyCandidate: computeMyCandidate,
-  buildPriorityOrder: buildPriorityOrder,
+  adjustProfileChildren,
+  adjustProfileIncome,
+  toggleRetirementTransition,
+  computeMyCandidate,
+  buildPriorityOrder,
   arePrioritiesComplete,
   NB_PRIORITES,
   DEFAULT_PRIORITY_ORDER,
   POIDS_PRIORITES,
-  reorderPriorities: reorderPriorities,
-  simulateLifeVariants: simulateLifeVariants,
+  reorderPriorities,
+  simulateLifeVariants,
 } = _t.myCandidate
 
 describe('monCandidat', () => {

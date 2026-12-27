@@ -31,9 +31,9 @@ const CANDIDATES = _t.candidates.listCandidates()
 const DEFAULT_DRAW_SEED = _t.proposals.getSocietyChoicesConfig().defaultDrawSeed
 const SAMPLE_PROFILES = _t.taxation.listSampleProfiles()
 const AGE_BRACKETS = _t.taxation.listAgeBrackets()
-const { generateSocietyDraw: generateSocietyDraw } = _t.societyChoices
+const { generateSocietyDraw } = _t.societyChoices
 const { ageBracketFromAge } = _t.fiscaliteFoyer
-const { computeMyCandidate: computeMyCandidate, DEFAULT_PRIORITY_ORDER } = _t.myCandidate
+const { computeMyCandidate, DEFAULT_PRIORITY_ORDER } = _t.myCandidate
 
 describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
   const noop = () => {}

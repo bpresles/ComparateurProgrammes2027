@@ -7,7 +7,7 @@ import { DEFAULT_SITE_URL, LICENSE_URL, PARENT_SITE_URL } from './siteConstants'
 import type { ComparisonsByScenario } from './aiExports'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
+const { computeComparison } = _t
 const {
   buildJsonData,
   buildLlmsFullTxt,

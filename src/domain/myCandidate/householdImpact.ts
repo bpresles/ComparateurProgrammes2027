@@ -88,7 +88,7 @@ export function createHouseholdImpactModule(deps: {
 
   const dist = deps.distribution ?? createDistributionModule(deps.macroContext.distributionCalibration)
   const {
-    decomposeDistributionAtPoint: decomposeDistributionAtPoint,
+    decomposeDistributionAtPoint,
     interpolerDeciles: interpolateDeciles,
     medianReelNowcast2026: realMedianNowcast2026,
     regleDistributionMesure: measureDistributionRule,
@@ -98,11 +98,11 @@ export function createHouseholdImpactModule(deps: {
 
   const moteur = deps.engine ?? createMacroEngine(deps.macroContext, dist)
   const {
-    computeYearDistributionContext: computeYearDistributionContext,
-    computeBaselineTrajectory: computeBaselineTrajectory,
+    computeYearDistributionContext,
+    computeBaselineTrajectory,
     montantEffectifMesure: effectiveMeasureAmount,
     profilMesure: measureProfile,
-    simulateProgram: simulateProgram,
+    simulateProgram,
   } = moteur
 
   const fisc = deps.taxModule ?? createHouseholdTaxModule({
@@ -112,10 +112,10 @@ export function createHouseholdImpactModule(deps: {
     distribution: dist,
   })
   const {
-    computeMelenchonIncomeTax: computeMelenchonIncomeTax,
-    computeReferenceIncomeTax: computeReferenceIncomeTax,
-    diagnoseHouseholdTax: diagnoseHouseholdTax,
-    normalizeHouseholdProfile: normalizeHouseholdProfile,
+    computeMelenchonIncomeTax,
+    computeReferenceIncomeTax,
+    diagnoseHouseholdTax,
+    normalizeHouseholdProfile,
   } = fisc
 
 

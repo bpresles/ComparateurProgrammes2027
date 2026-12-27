@@ -3,11 +3,11 @@ import { INCOME_TAX_SCHEDULE_2026 } from '../../adapters/secondary/static/data/r
 import { createTestModules } from '../../composition/testHelper'
 
 const {
-  computeMelenchonIncomeTax: computeMelenchonIncomeTax,
-  computeReferenceIncomeTax: computeReferenceIncomeTax,
-  computeTaxShares: computeTaxShares,
-  computeConsumptionUnits: computeConsumptionUnits,
-  diagnoseHouseholdTax: diagnoseHouseholdTax,
+  computeMelenchonIncomeTax,
+  computeReferenceIncomeTax,
+  computeTaxShares,
+  computeConsumptionUnits,
+  diagnoseHouseholdTax,
 } = createTestModules().fiscaliteFoyer
 
 describe('fiscaliteFoyer', () => {

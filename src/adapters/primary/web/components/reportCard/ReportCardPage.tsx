@@ -31,50 +31,50 @@ function gradeLabel(mention: DegreeGrade): string {
 }
 
 /** « Félicitations » écrites au stylo rouge sous la note, uniquement à partir de 18/20. */
-function Congratulations({ notice: mention }: { notice: DegreeGrade }) {
-  if (mention.level !== 'felicitations') return null
+function Congratulations({ notice }: { notice: DegreeGrade }) {
+  if (notice.level !== 'felicitations') return null
   return (
     <div style={STYLO} className="mt-1 text-center text-xs font-semibold text-mention-rouge">
-      {mention.short}
+      {notice.short}
     </div>
   )
 }
 
-function RedScore({ scoreOutOf20: noteSur20, large: grande = false }: { scoreOutOf20: number; large?: boolean }) {
+function RedScore({ scoreOutOf20, large = false }: { scoreOutOf20: number; large?: boolean }) {
   return (
     <div
       style={STYLO}
       className={`inline-flex -rotate-3 items-baseline font-bold leading-none text-mention-rouge ${
-        grande ? 'text-6xl sm:text-7xl' : 'text-3xl'
+        large ? 'text-6xl sm:text-7xl' : 'text-3xl'
       }`}
-      aria-label={`Note : ${formatNumber(noteSur20, 1)} sur 20`}
+      aria-label={`Note : ${formatNumber(scoreOutOf20, 1)} sur 20`}
     >
-      <span className="underline decoration-2 underline-offset-4">{formatNumber(noteSur20, 1)}</span>
-      <span className={grande ? 'ml-1 text-3xl sm:text-4xl' : 'ml-0.5 text-lg'}>/20</span>
+      <span className="underline decoration-2 underline-offset-4">{formatNumber(scoreOutOf20, 1)}</span>
+      <span className={large ? 'ml-1 text-3xl sm:text-4xl' : 'ml-0.5 text-lg'}>/20</span>
     </div>
   )
 }
 
 function PointsColumn({
-  title: titre,
+  title,
   points,
-  positive: positif,
+  positive,
 }: {
   title: string
   points: readonly ReportCardPoint[]
   positive: boolean
 }) {
-  const Icone = positif ? ThumbsUp : ThumbsDown
-  const couleur = positif ? 'text-mention-vert' : 'text-mention-rouge'
+  const Icone = positive ? ThumbsUp : ThumbsDown
+  const couleur = positive ? 'text-mention-vert' : 'text-mention-rouge'
   return (
     <div>
       <h4 className={`flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide ${couleur}`}>
         <Icone aria-hidden="true" className="h-3.5 w-3.5" />
-        {titre}
+        {title}
       </h4>
       {points.length === 0 ? (
         <p className="mt-2 text-xs italic text-ink-soft">
-          {positif
+          {positive
             ? 'Aucun élément favorable identifié dans les sources publiques.'
             : 'Aucun élément défavorable identifié.'}
         </p>
@@ -93,47 +93,47 @@ function PointsColumn({
 }
 
 function DomainCard({
-  domain: domaine,
-  onNavigate: onNaviguer,
+  domain,
+  onNavigate,
 }: {
   domain: DomainReportCard
   onNavigate: (href: string) => void
 }) {
-  const { repositories: referentiels } = useAppContainer()
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+  const { repositories } = useAppContainer()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   return (
     <section
-      aria-label={`Domaine ${domaine.label}`}
+      aria-label={`Domaine ${domain.label}`}
       className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5"
     >
       <div className="border-b border-line pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
-              <h3 className="text-base font-extrabold text-ink sm:text-lg">{domaine.label}</h3>
+              <h3 className="text-base font-extrabold text-ink sm:text-lg">{domain.label}</h3>
               <InternalLink
-                href={programCategoryUrl(domaine.id)}
-                onNavigate={onNaviguer}
+                href={programCategoryUrl(domain.id)}
+                onNavigate={onNavigate}
                 className="text-xs font-semibold text-brand hover:underline"
               >
-                Comparer les {PROGRAM_CATEGORIES_BY_ID[domaine.id].axes.length} axes →
+                Comparer les {PROGRAM_CATEGORIES_BY_ID[domain.id].axes.length} axes →
               </InternalLink>
             </div>
             <p
               className={`text-xs font-bold ${
-                domaine.notice.color === 'vert'
+                domain.notice.color === 'vert'
                   ? 'text-mention-vert'
-                  : domaine.notice.color === 'orange'
+                  : domain.notice.color === 'orange'
                     ? 'text-mention-orange'
                     : 'text-mention-rouge'
               }`}
             >
-              {gradeLabel(domaine.notice)}
+              {gradeLabel(domain.notice)}
             </p>
           </div>
           <div>
-            <RedScore scoreOutOf20={domaine.scoreOutOf20} />
-            <Congratulations notice={domaine.notice} />
+            <RedScore scoreOutOf20={domain.scoreOutOf20} />
+            <Congratulations notice={domain.notice} />
           </div>
         </div>
 
@@ -141,13 +141,13 @@ function DomainCard({
           style={STYLO}
           className="mt-3 rounded-lg border-l-4 border-mention-rouge bg-surface-alt px-4 py-3 text-sm leading-relaxed text-mention-rouge"
         >
-          {domaine.reportCard}
+          {domain.reportCard}
         </blockquote>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
-        <PointsColumn title="Points positifs" points={domaine.positives} positive />
-        <PointsColumn title="Points négatifs" points={domaine.negative} positive={false} />
+        <PointsColumn title="Points positifs" points={domain.positives} positive />
+        <PointsColumn title="Points négatifs" points={domain.negative} positive={false} />
       </div>
     </section>
   )
@@ -155,28 +155,28 @@ function DomainCard({
 
 /** Bulletin de notes de l'« Épreuve nationale de Balivernologie » pour un candidat. */
 export function ReportCardPage({
-  comparison: comparaison,
-  candidateId: candidatId,
-  evaluationMode: modeEvaluation,
-  onChangeEvaluationMode: onChangerModeEvaluation,
-  onNavigate: onNaviguer,
+  comparison,
+  candidateId,
+  evaluationMode,
+  onChangeEvaluationMode,
+  onNavigate,
 }: Props) {
-  const { repositories: referentiels, getCandidateReportCard: consulterBulletinCandidat } = useAppContainer()
-  const CANDIDATES = referentiels.candidates.listCandidates()
-  const CANDIDATES_SPECTRUM = referentiels.candidates.listCandidatesSpectrum()
-  const CATEGORIES_COUNT = referentiels.programs.getCategoryMetadata().categoriesCount
+  const { repositories, getCandidateReportCard } = useAppContainer()
+  const CANDIDATES = repositories.candidates.listCandidates()
+  const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
+  const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
 
   const bulletin = useMemo(
-    () => consulterBulletinCandidat.execute(comparaison, candidatId, modeEvaluation).reportCard,
-    [consulterBulletinCandidat, comparaison, candidatId, modeEvaluation],
+    () => getCandidateReportCard.execute(comparison, candidateId, evaluationMode).reportCard,
+    [getCandidateReportCard, comparison, candidateId, evaluationMode],
   )
   const candidat = useMemo(
-    () => CANDIDATES.find((c) => c.id === candidatId)!,
-    [CANDIDATES, candidatId],
+    () => CANDIDATES.find((c) => c.id === candidateId)!,
+    [CANDIDATES, candidateId],
   )
   const autresCandidats = useMemo(
-    () => CANDIDATES_SPECTRUM.filter((c) => c.id !== candidatId),
-    [CANDIDATES_SPECTRUM, candidatId],
+    () => CANDIDATES_SPECTRUM.filter((c) => c.id !== candidateId),
+    [CANDIDATES_SPECTRUM, candidateId],
   )
 
   return (
@@ -184,7 +184,7 @@ export function ReportCardPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <InternalLink
           href={rankingUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -192,7 +192,7 @@ export function ReportCardPage({
         </InternalLink>
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <p className="text-xs text-ink-soft">
-            Notation selon {modeEvaluation === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · classé{' '}
+            Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · classé{' '}
             {bulletin.rank}
             {bulletin.rank === 1 ? 'er' : 'e'} sur {CANDIDATES.length}
           </p>
@@ -207,13 +207,13 @@ export function ReportCardPage({
                 { id: 'forme', label: 'Qualité formelle' },
               ] as const
             ).map((opt) => {
-              const actif = modeEvaluation === opt.id
+              const actif = evaluationMode === opt.id
               return (
                 <button
                   key={opt.id}
                   type="button"
                   aria-pressed={actif}
-                  onClick={() => onChangerModeEvaluation(opt.id)}
+                  onClick={() => onChangeEvaluationMode(opt.id)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
                     actif
                       ? 'bg-brand text-on-brand'
@@ -278,7 +278,7 @@ export function ReportCardPage({
       <section aria-label={`Notes par domaine sur ${CATEGORIES_COUNT} thèmes`} className="space-y-4">
         <h2 className="text-lg font-extrabold text-ink">Notes par domaine ({CATEGORIES_COUNT} thèmes)</h2>
         {bulletin.domains.map((d) => (
-          <DomainCard key={d.id} domain={d} onNavigate={onNaviguer} />
+          <DomainCard key={d.id} domain={d} onNavigate={onNavigate} />
         ))}
       </section>
 
@@ -302,7 +302,7 @@ export function ReportCardPage({
             <InternalLink
               key={c.id}
               href={candidateUrl(c.id)}
-              onNavigate={onNaviguer}
+              onNavigate={onNavigate}
               className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-brand hover:bg-brand-soft hover:text-brand sm:text-sm"
             >
               <span

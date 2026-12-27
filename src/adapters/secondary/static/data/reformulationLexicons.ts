@@ -3,8 +3,8 @@
  * à la première personne des mesures du registre.
  *
  * IMPORTANT : ce module ne doit JAMAIS être importé par le code client runtime ;
- * il est utilisé exclusivement par `src/model/reformulationProposition.ts`
- * (exécuté en build/sync par `scripts/sync-propositions-societe.ts` et en tests).
+ * il est utilisé exclusivement par `src/domain/ingestion/proposalReformulation.ts`
+ * (exécuté en build/sync par `scripts/sync-society-proposals.ts` et en tests).
  */
 
 /** Mots commençant par un « h » aspiré empêchant l’élision (`de + h` au lieu de `d’h`, `le/la + h` au lieu de `l’h`). */

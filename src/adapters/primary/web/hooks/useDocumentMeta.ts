@@ -4,9 +4,9 @@ import { useAppContainer } from '../context/AppContainerContext'
 
 /** Synchronise le `<head>` via le port `MetaDocumentPort`. */
 export function useDocumentMeta(meta: PageMetadata) {
-  const { metaDocument, siteConfig: configSite } = useAppContainer()
+  const { metaDocument, siteConfig } = useAppContainer()
 
   useEffect(() => {
-    metaDocument.apply(meta, configSite.getSiteUrl())
-  }, [metaDocument, configSite, meta])
+    metaDocument.apply(meta, siteConfig.getSiteUrl())
+  }, [metaDocument, siteConfig, meta])
 }

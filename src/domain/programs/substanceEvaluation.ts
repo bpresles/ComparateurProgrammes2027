@@ -27,9 +27,9 @@ export function createSubstanceEvaluationModule(
   const {
     categoriesById: PROGRAM_CATEGORIES_BY_ID,
     thematicPrograms: THEMATIC_PROGRAMS,
-    allSeries: toutesSeries,
+    allSeries,
   } = ctx
-  const { computeRanking: computeRanking } = createRankingModule(toutesSeries)
+  const { computeRanking } = createRankingModule(allSeries)
 
   const SOCLE_TENDANCIEL = 0.5
   const PENALITE_INACTION = 0.1
@@ -54,13 +54,13 @@ export function createSubstanceEvaluationModule(
     macroDetail: readonly CriterionSubScore[]
   }
 
-  function scoreEconomy({ dim, candidateId: candidatId, comparison: comparaison, row: ligne }: ContexteDimensionMacro): ScoreDimensionMacro {
-    const ptsCand = comparaison.byId[candidatId].points
-    const ptsBase = comparaison.baseline.points
+  function scoreEconomy({ dim, candidateId, comparison, row }: ContexteDimensionMacro): ScoreDimensionMacro {
+    const ptsCand = comparison.byId[candidateId].points
+    const ptsBase = comparison.baseline.points
     const p2035 = ptsCand[ptsCand.length - 1]
     const base2035 = ptsBase[ptsBase.length - 1]
     const gainPibPotentielPct = (p2035.potentialGdp / base2035.potentialGdp - 1) * 100
-    const scoreCroiss = ligne.subScores.growth
+    const scoreCroiss = row.subScores.growth
     const scorePotentiel = scoreOnScale(gainPibPotentielPct, POTENTIAL_GDP_SCALE)
     // La structure historique est conservée : 45 % croissance + 30 % potentiel + 25 % autres critères.
     // Ces 25 % se répartissent à parts égales entre 6 des 7 critères du score global : le pouvoir
@@ -73,11 +73,11 @@ export function createSubstanceEvaluationModule(
       poidsCroissance * scoreCroiss +
       poidsPotentiel * scorePotentiel +
       poidsCritereGlobal *
-        (ligne.subScores.unemployment +
-          ligne.subScores.deficit +
-          ligne.subScores.debt +
-          ligne.subScores.gini +
-          ligne.subScores.poverty)
+        (row.subScores.unemployment +
+          row.subScores.deficit +
+          row.subScores.debt +
+          row.subScores.gini +
+          row.subScores.poverty)
     const score = (pct / 100) * dim.weight
     const detail = (
       id: string,
@@ -98,7 +98,7 @@ export function createSubstanceEvaluationModule(
       macroDetail: [
         detail(
           'eco-f-m1',
-          `Croissance réelle moy. 2027–2035 (${formatNumber(ligne.metrics.growth, 2, true)}\u00A0%/an)`,
+          `Croissance réelle moy. 2027–2035 (${formatNumber(row.metrics.growth, 2, true)}\u00A0%/an)`,
           scoreCroiss,
           poidsCroissance,
           `Repère absolu ${OBJECTIVE_RANKING_SCALES.growth.baselineLabel} ; poids direct 45 % + part des autres critères.`,
@@ -112,36 +112,36 @@ export function createSubstanceEvaluationModule(
         ),
         detail(
           'eco-f-m3',
-          `Chômage BIT moy. 2027–2035 (${formatPct(ligne.metrics.unemployment, 1)})`,
-          ligne.subScores.unemployment,
+          `Chômage BIT moy. 2027–2035 (${formatPct(row.metrics.unemployment, 1)})`,
+          row.subScores.unemployment,
           poidsCritereGlobal,
           `Repère absolu ${OBJECTIVE_RANKING_SCALES.unemployment.baselineLabel}.`,
         ),
         detail(
           'eco-f-m4',
-          `Déficit public moy. 2027–2035 (${formatPct(ligne.metrics.deficit, 1)})`,
-          ligne.subScores.deficit,
+          `Déficit public moy. 2027–2035 (${formatPct(row.metrics.deficit, 1)})`,
+          row.subScores.deficit,
           poidsCritereGlobal,
           `Repère absolu ${OBJECTIVE_RANKING_SCALES.deficit.baselineLabel}.`,
         ),
         detail(
           'eco-f-m5',
-          `Dette publique en 2035 (${formatPct(ligne.metrics.debt, 1)})`,
-          ligne.subScores.debt,
+          `Dette publique en 2035 (${formatPct(row.metrics.debt, 1)})`,
+          row.subScores.debt,
           poidsCritereGlobal,
           `Repère absolu ${OBJECTIVE_RANKING_SCALES.debt.baselineLabel}.`,
         ),
         detail(
           'eco-f-m6',
-          `Gini du niveau de vie (${formatNumber(ligne.metrics.gini, 3)})`,
-          ligne.subScores.gini,
+          `Gini du niveau de vie (${formatNumber(row.metrics.gini, 3)})`,
+          row.subScores.gini,
           poidsCritereGlobal,
           `Repère de notation ${OBJECTIVE_RANKING_SCALES.gini.baselineLabel} ; plus bas est meilleur.`,
         ),
         detail(
           'eco-f-m7',
-          `Pauvreté relative sous 60 % du médian (${formatPct(ligne.metrics.poverty, 1)})`,
-          ligne.subScores.poverty,
+          `Pauvreté relative sous 60 % du médian (${formatPct(row.metrics.poverty, 1)})`,
+          row.subScores.poverty,
           poidsCritereGlobal,
           `Repère de notation ${OBJECTIVE_RANKING_SCALES.poverty.baselineLabel} ; seuil mobile, plus bas est meilleur.`,
         ),
@@ -154,9 +154,9 @@ export function createSubstanceEvaluationModule(
     id: string,
     libelle: string,
     critere: 'deficit' | 'debt',
-    { dim, row: ligne }: ContexteDimensionMacro,
+    { dim, row }: ContexteDimensionMacro,
   ): ScoreDimensionMacro {
-    const score = (ligne.subScores[critere] / 100) * dim.weight
+    const score = (row.subScores[critere] / 100) * dim.weight
     return {
       score,
       macroDetail: [
@@ -181,11 +181,11 @@ export function createSubstanceEvaluationModule(
     return scoreSingleSubScore('fin-f-m2', libelle, 'debt', contexte)
   }
 
-  function scoreEmployment({ candidateId: candidatId, comparison: comparaison, row: ligne }: ContexteDimensionMacro): ScoreDimensionMacro {
-    const ptsCand = comparaison.byId[candidatId].points
+  function scoreEmployment({ candidateId, comparison, row }: ContexteDimensionMacro): ScoreDimensionMacro {
+    const ptsCand = comparison.byId[candidateId].points
     const p2026 = ptsCand[0]
     const p2035 = ptsCand[ptsCand.length - 1]
-    const scoreChom = ligne.subScores.unemployment * 0.2
+    const scoreChom = row.subScores.unemployment * 0.2
     const deltaChomage = p2035.iloUnemployment - p2026.iloUnemployment
     const scoreBaisse = (scoreOnScale(deltaChomage, UNEMPLOYMENT_CHANGE_SCALE) / 100) * 15
     const score = scoreChom + scoreBaisse
@@ -194,7 +194,7 @@ export function createSubstanceEvaluationModule(
       macroDetail: [
         {
           id: 'emp-f-m1',
-          label: `Chômage BIT moy. 2027–2035 (${formatPct(ligne.metrics.unemployment, 1)})`,
+          label: `Chômage BIT moy. 2027–2035 (${formatPct(row.metrics.unemployment, 1)})`,
           score: scoreChom,
           max: 20,
           detail: `Repère absolu ${OBJECTIVE_RANKING_SCALES.unemployment.baselineLabel}.`,
@@ -211,9 +211,9 @@ export function createSubstanceEvaluationModule(
   }
 
   /** Retraite ret-d1 (30 pts : 15 pts macro + 15 pts couverture COR ret-c1). */
-  function scorePensions({ candidateId: candidatId, row: ligne }: ContexteDimensionMacro): ScoreDimensionMacro {
-    const scoreSout = ((ligne.subScores.deficit + ligne.subScores.debt) / 2) * 0.15
-    const evalRef = THEMATIC_PROGRAMS.retraite.frameworkByCandidate?.[candidatId]
+  function scorePensions({ candidateId, row }: ContexteDimensionMacro): ScoreDimensionMacro {
+    const scoreSout = ((row.subScores.deficit + row.subScores.debt) / 2) * 0.15
+    const evalRef = THEMATIC_PROGRAMS.retraite.frameworkByCandidate?.[candidateId]
     const corC1 = evalRef?.criteria.find((c) => c.criterionId === 'ret-c1')
     const scoreCor1 = (corC1?.score ?? 0) * 15
     return {
@@ -221,7 +221,7 @@ export function createSubstanceEvaluationModule(
       macroDetail: [
         {
           id: 'ret-f-m1',
-          label: `Soutenabilité macro-budgétaire (déficit moy. ${formatPct(ligne.metrics.deficit, 1)}, dette 2035 ${formatPct(ligne.metrics.debt, 1)})`,
+          label: `Soutenabilité macro-budgétaire (déficit moy. ${formatPct(row.metrics.deficit, 1)}, dette 2035 ${formatPct(row.metrics.debt, 1)})`,
           score: scoreSout,
           max: 15,
           detail: 'Moyenne des scores objectifs déficit et dette du simulateur.',

@@ -9,7 +9,7 @@ import { createLocalStorageDraftStorage } from './localStorageDraftStorage'
 
 const _t = createTestModules()
 const DEFAULT_DRAW_SEED = _t.proposals.getSocietyChoicesConfig().defaultDrawSeed
-const { generateSocietyDraw: generateSocietyDraw } = _t.societyChoices
+const { generateSocietyDraw } = _t.societyChoices
 const { DEFAULT_PRIORITY_ORDER, arePrioritiesComplete } = _t.myCandidate
 const domains = _t.programs.listCategories().map((c) => c.id)
 

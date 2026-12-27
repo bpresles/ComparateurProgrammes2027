@@ -40,17 +40,17 @@ const SURTITRES_PODIUM: Readonly<Record<0 | 1 | 2, string>> = {
 }
 
 export function HeroResultCard({
-  result: resultat,
-  onNavigate: onNaviguer,
-  initialPodiumIndex: indexPodiumInitial = 0,
-  onSelectCandidate: onSelectionnerCandidat,
+  result,
+  onNavigate,
+  initialPodiumIndex = 0,
+  onSelectCandidate,
 }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+  const { repositories } = useAppContainer()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const titreId = useId()
-  const top3 = resultat.ranking.slice(0, 3)
+  const top3 = result.ranking.slice(0, 3)
   const cleTop3 = top3.map((c) => c.candidateId).join(',')
-  const [indexPodiumActif, setIndexPodiumActif] = useState<0 | 1 | 2>(indexPodiumInitial)
+  const [indexPodiumActif, setIndexPodiumActif] = useState<0 | 1 | 2>(initialPodiumIndex)
   const [selectionCompare, setSelectionCompare] = useState<CandidateId[]>(() =>
     top3.slice(0, 2).map((c) => c.candidateId),
   )
@@ -61,20 +61,20 @@ export function HeroResultCard({
     setSelectionCompare(top3.slice(0, 2).map((c) => c.candidateId))
   }
 
-  const leader = resultat.ranking[0]
+  const leader = result.ranking[0]
   if (!leader) return null
 
   const indexValide: 0 | 1 | 2 = top3[indexPodiumActif] ? indexPodiumActif : 0
   const candidatActif = top3[indexValide] ?? leader
 
   const badgeLeader =
-    resultat.sensitivity.gapLevel === 'tres-serre'
-      ? { label: `Très serré (+${formatNumber(resultat.sensitivity.top2Gap, 1)} pt)`, cls: 'bg-attention-soft text-attention' }
-      : resultat.sensitivity.gapLevel === 'serre'
-        ? { label: `Serré (+${formatNumber(resultat.sensitivity.top2Gap, 1)} pt)`, cls: 'bg-info-soft text-info' }
-        : { label: `Avance nette (+${formatNumber(resultat.sensitivity.top2Gap, 1)} pt)`, cls: 'bg-brand-soft text-brand' }
+    result.sensitivity.gapLevel === 'tres-serre'
+      ? { label: `Très serré (+${formatNumber(result.sensitivity.top2Gap, 1)} pt)`, cls: 'bg-attention-soft text-attention' }
+      : result.sensitivity.gapLevel === 'serre'
+        ? { label: `Serré (+${formatNumber(result.sensitivity.top2Gap, 1)} pt)`, cls: 'bg-info-soft text-info' }
+        : { label: `Avance nette (+${formatNumber(result.sensitivity.top2Gap, 1)} pt)`, cls: 'bg-brand-soft text-brand' }
 
-  const suivant = resultat.ranking[indexValide + 1]
+  const suivant = result.ranking[indexValide + 1]
   const ecartVsSuivant = suivant ? Math.max(0, candidatActif.scoreGlobal - suivant.scoreGlobal) : null
   const retardVsLeader = Math.max(0, leader.scoreGlobal - candidatActif.scoreGlobal)
 
@@ -85,7 +85,7 @@ export function HeroResultCard({
   const hrefCompare =
     selectionCompare.length === 2
       ? `${programCategoryUrl('economie')}?compare=${selectionCompare[0]},${selectionCompare[1]}${
-          resultat.scenario !== 'median' ? `&scenario=${resultat.scenario}` : ''
+          result.scenario !== 'median' ? `&scenario=${result.scenario}` : ''
         }`
       : programCategoryUrl('economie')
   const nomSel0 =
@@ -95,7 +95,7 @@ export function HeroResultCard({
 
   const selectionnerMarche = (idx: 0 | 1 | 2, cand: MyCandidateRankingRow) => {
     setIndexPodiumActif(idx)
-    onSelectionnerCandidat?.(cand.candidateId)
+    onSelectCandidate?.(cand.candidateId)
   }
 
   const renderStep = (
@@ -245,7 +245,7 @@ export function HeroResultCard({
               candidatActif.householdImpact.upperBound,
             )}
           </strong>{' '}
-          estimés en {resultat.horizon} (
+          estimés en {result.horizon} (
           <span className="nombre">
             {candidatActif.householdImpact.deltaPct >= 0 ? '+' : ''}
             {formatNumber(candidatActif.householdImpact.deltaPct, 1)} %
@@ -352,7 +352,7 @@ export function HeroResultCard({
             {selectionCompare.length === 2 ? (
               <InternalLink
                 href={hrefCompare}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 aria-label={`Comparer ${nomSel0} et ${nomSel1} sur Économie`}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-1.5 text-xs font-bold text-on-brand transition-opacity hover:opacity-90"
               >
@@ -378,7 +378,7 @@ export function HeroResultCard({
         <div className="flex flex-wrap items-center gap-2">
           <InternalLink
             href={candidateUrl(candidatActif.candidateId)}
-            onNavigate={onNaviguer}
+            onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-bold text-ink hover:border-brand/60 hover:bg-brand-soft/60"
           >
             <span>Bulletin de {candidatActif.lastName}</span>
@@ -388,7 +388,7 @@ export function HeroResultCard({
       </div>
 
       <div className="mt-3">
-        <AnonymousShareButton result={resultat} />
+        <AnonymousShareButton result={result} />
       </div>
     </section>
   )

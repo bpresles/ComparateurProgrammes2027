@@ -3,7 +3,7 @@ import { BASELINE_2026 } from './baseline'
 
 /**
  * Socle distributionnel observé, principalement ERFS 2024 et décomposition ERFS 2021.
- * Zéro logique de simulation ici : les équations sont dans src/model/distribution.ts.
+ * Zéro logique de simulation ici : les équations sont dans src/domain/macroeconomics/distribution.ts.
  *
  * Sources primaires :
  * - https://www.insee.fr/fr/statistiques/9019316 (médian, pauvreté, Gini et champ 2024)

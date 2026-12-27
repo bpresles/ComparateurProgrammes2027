@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test'
 import { isValidElement, type ReactElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import * as appContext from '../../context/AppContainerContext'
-import * as chargement from '../../hooks/useAsyncLoad'
+import * as asyncLoadModule from '../../hooks/useAsyncLoad'
 import { MeasuresDialog } from './MeasuresDialog'
 import { MeasureList } from './MeasureList'
 import { RecordedMeasures } from './RecordedMeasures'
@@ -11,7 +11,7 @@ import { CoverageRate, CoverageText } from './CoverageRate'
 
 afterEach(() => mock.restore())
 
-const { useAsyncLoad: executerChargement } = chargement
+const { useAsyncLoad: runAsyncLoad } = asyncLoadModule
 
 const composition = {
   countAxisMeasures: { execute: async () => 0 },
@@ -41,7 +41,7 @@ function elements(noeud: ReactNode): ReactElementNode[] {
   return [element, ...elements(element.props.children)]
 }
 
-describe('useChargement', () => {
+describe('useAsyncLoad', () => {
   function monter(charger: () => Promise<number>, memoire: unknown) {
     const publier = mock<(etat: unknown) => void>(() => {})
     let nettoyer: () => void = () => {}
@@ -49,7 +49,7 @@ describe('useChargement', () => {
     spyOn(React, 'useEffect').mockImplementation(((effet: () => () => void) => {
       nettoyer = effet()
     }) as never)
-    const etat = executerChargement(charger)
+    const etat = runAsyncLoad(charger)
     return { state: etat, publier, nettoyer: () => nettoyer() }
   }
 
@@ -57,9 +57,9 @@ describe('useChargement', () => {
     ['la valeur reçue', () => Promise.resolve(2), { status: 'pret', value: 2 }],
     ['l’échec', () => Promise.reject(new Error('x')), { status: 'erreur' }],
   ] as const)('publie %s', async (_, charger, attendu) => {
-    const { state: etat, publier } = monter(charger, null)
+    const { state, publier } = monter(charger, null)
     await Bun.sleep(0)
-    expect(etat).toEqual({ status: 'chargement' })
+    expect(state).toEqual({ status: 'chargement' })
     expect(publier).toHaveBeenCalledTimes(1)
     expect(publier).toHaveBeenCalledWith({ load: charger, state: attendu })
   })
@@ -127,7 +127,7 @@ const demande = { candidateId: 'lepen', categoryId: 'sante', axisId: 'san-1' } a
 const props = { ...demande, candidateName: 'Nom', axisLabel: 'Thème' }
 
 /** Exécute le composant hors rendu : les hooks sont remplacés, le chargeur est capturé. */
-function preparer(etat: chargement.AsyncLoadState<unknown>, ouvert = false) {
+function preparer(etat: asyncLoadModule.AsyncLoadState<unknown>, ouvert = false) {
   const chargeurs: (() => Promise<unknown>)[] = []
   const setOuvert = mock<(ouvert: boolean) => void>(() => {})
   const effets: (() => () => void)[] = []
@@ -136,7 +136,7 @@ function preparer(etat: chargement.AsyncLoadState<unknown>, ouvert = false) {
   spyOn(React, 'useEffect').mockImplementation(((effet: () => () => void) => {
     effets.push(effet)
   }) as never)
-  spyOn(chargement, 'useAsyncLoad').mockImplementation(((charger: () => Promise<unknown>) => {
+  spyOn(asyncLoadModule, 'useAsyncLoad').mockImplementation(((charger: () => Promise<unknown>) => {
     chargeurs.push(charger)
     return etat
   }) as never)

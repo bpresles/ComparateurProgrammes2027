@@ -12,7 +12,7 @@ interface Props extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | '
  * Lien interne <a href="..."> indexable par les moteurs tout en conservant
  * une navigation SPA fluide au clic gauche simple.
  */
-export function InternalLink({ href, onNavigate: onNaviguer, onClick, children, ...rest }: Props) {
+export function InternalLink({ href, onNavigate, onClick, children, ...rest }: Props) {
   return (
     <a
       href={href}
@@ -20,7 +20,7 @@ export function InternalLink({ href, onNavigate: onNaviguer, onClick, children, 
         onClick?.(e)
         if (isInternalNavigationClick(e)) {
           e.preventDefault()
-          onNaviguer(href)
+          onNavigate(href)
         }
       }}
       {...rest}

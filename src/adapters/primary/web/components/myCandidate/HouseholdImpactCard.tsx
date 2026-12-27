@@ -66,37 +66,37 @@ function measureTrendLabel(m: PublicServiceMeasureSummary): { label: string; cls
 }
 
 export function HouseholdImpactCard({
-  result: resultat,
-  profile: profil,
-  selectedCandidateId: candidatSelectionneId,
-  simulatedRetirementActive: retraiteSimuleeActive,
-  onSelectCandidate: onSelectionnerCandidat,
-  onChangeHorizon: onChangerHorizon,
-  onAdjustChildren: onAjusterEnfants,
-  onAdjustIncome: onAjusterRevenu,
-  onToggleRetirement: onBasculerRetraite,
+  result,
+  profile,
+  selectedCandidateId,
+  simulatedRetirementActive,
+  onSelectCandidate,
+  onChangeHorizon,
+  onAdjustChildren,
+  onAdjustIncome,
+  onToggleRetirement,
 }: Props) {
   const titreId = useId()
   const [modeTous, setModeTous] = useState(false)
   const [autresServicesOuverts, setAutresServicesOuverts] = useState(false)
-  const [prevCandidatId, setPrevCandidatId] = useState(candidatSelectionneId)
-  if (prevCandidatId !== candidatSelectionneId) {
-    setPrevCandidatId(candidatSelectionneId)
-    if (candidatSelectionneId !== null) setModeTous(false)
+  const [prevCandidatId, setPrevCandidatId] = useState(selectedCandidateId)
+  if (prevCandidatId !== selectedCandidateId) {
+    setPrevCandidatId(selectedCandidateId)
+    if (selectedCandidateId !== null) setModeTous(false)
   }
 
-  const top3 = resultat.ranking.slice(0, 3)
+  const top3 = result.ranking.slice(0, 3)
   const ligneActive =
-    resultat.ranking.find((l) => l.candidateId === candidatSelectionneId) ??
-    resultat.ranking[0]
+    result.ranking.find((l) => l.candidateId === selectedCandidateId) ??
+    result.ranking[0]
   if (!ligneActive) return null
 
   const impact = ligneActive.householdImpact
-  const retraitesEnExergue = profil.age >= 50 && profil.age < 65
+  const retraitesEnExergue = profile.age >= 50 && profile.age < 65
   const polesServices = ligneActive.publicServiceImpacts
   const polesAffiches = autresServicesOuverts ? polesServices : polesServices.slice(0, 3)
   const nbAutresPoles = Math.max(0, polesServices.length - 3)
-  const polePrincipalLabel = resultat.ranking[0]?.publicServiceImpacts[0]?.label ?? 'Service #1'
+  const polePrincipalLabel = result.ranking[0]?.publicServiceImpacts[0]?.label ?? 'Service #1'
 
   return (
     <section
@@ -115,14 +115,14 @@ export function HouseholdImpactCard({
           className="inline-flex rounded-lg border border-line bg-surface-alt p-0.5"
         >
           {AVAILABLE_HORIZONS.map((h) => {
-            const actif = resultat.horizon === h
+            const actif = result.horizon === h
             return (
               <button
                 key={h}
                 type="button"
                 role="radio"
                 aria-checked={actif}
-                onClick={() => onChangerHorizon(h)}
+                onClick={() => onChangeHorizon(h)}
                 className={`nombre rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                   actif ? 'bg-brand text-on-brand' : 'text-ink-soft hover:text-ink'
                 }`}
@@ -144,7 +144,7 @@ export function HouseholdImpactCard({
               type="button"
               onClick={() => {
                 setModeTous(false)
-                onSelectionnerCandidat(l.candidateId)
+                onSelectCandidate(l.candidateId)
               }}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
                 actif
@@ -172,7 +172,7 @@ export function HouseholdImpactCard({
               : 'border-line bg-surface-alt text-ink hover:border-brand/60'
           }`}
         >
-          Tous ({resultat.ranking.length})
+          Tous ({result.ranking.length})
         </button>
       </div>
 
@@ -192,7 +192,7 @@ export function HouseholdImpactCard({
               </tr>
             </thead>
             <tbody>
-              {resultat.ranking.map((l) => {
+              {result.ranking.map((l) => {
                 const pole1 = l.publicServiceImpacts[0]
                 return (
                   <tr key={l.candidateId} className="border-b border-line/60">
@@ -229,7 +229,7 @@ export function HouseholdImpactCard({
         <div className="mt-3 space-y-3 text-xs">
           <div className="rounded-lg border border-line bg-surface-alt p-3">
             <p className="text-ink-soft">
-              Variation estimée du revenu disponible en {resultat.horizon} pour{' '}
+              Variation estimée du revenu disponible en {result.horizon} pour{' '}
               <strong className="text-ink">{ligneActive.name}</strong> :
             </p>
             <p className="nombre mt-1 text-lg font-extrabold text-ink">
@@ -408,11 +408,11 @@ export function HouseholdImpactCard({
       )}
 
       <LifeVariantSimulator
-        profile={profil}
-        simulatedRetirementActive={retraiteSimuleeActive}
-        onAdjustChildren={onAjusterEnfants}
-        onAdjustIncome={onAjusterRevenu}
-        onToggleRetirement={onBasculerRetraite}
+        profile={profile}
+        simulatedRetirementActive={simulatedRetirementActive}
+        onAdjustChildren={onAdjustChildren}
+        onAdjustIncome={onAdjustIncome}
+        onToggleRetirement={onToggleRetirement}
       />
     </section>
   )

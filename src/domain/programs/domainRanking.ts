@@ -62,7 +62,7 @@ export interface GlobalDomainRankingResult {
 }
 
 export function createDomainRankingModule(ctx: ProgramsContext) {
-  const { computeCategoryEvaluation: computeCategoryEvaluation } = createProgramEvaluationModule(ctx)
+  const { computeCategoryEvaluation } = createProgramEvaluationModule(ctx)
   const ordreAlpha = createOrderById(ctx.candidates.map((c) => c.id))
 
   function assignRanks<T extends { id: CandidateId; exactScore: number }>(

@@ -438,14 +438,14 @@ export function createHouseholdTaxModule(deps: {
     quantile: number
     decile: number
   } {
-    const { bounds: computeBounds } = erfs2026Distribution()
-    const n = computeBounds.length - 1
+    const { bounds } = erfs2026Distribution()
+    const n = bounds.length - 1
     const val = Math.max(0, niveauVieParUc)
     let bas = 0
     let haut = n - 1
     while (bas < haut) {
       const milieu = (bas + haut + 1) >> 1
-      if (computeBounds[milieu] <= val) bas = milieu
+      if (bounds[milieu] <= val) bas = milieu
       else haut = milieu - 1
     }
     const classeInitiale = clamp(bas, 0, n - 1)
@@ -489,7 +489,7 @@ export function createHouseholdTaxModule(deps: {
       revenuNetAvantAbattement - detailIr.netIncomeTax - csgNonDeductible + prestations.total,
     )
     const niveauVieParUc2026 = revenuDisponible2026 / unitesConsommation
-    const { initialClass: classeInitiale, quantile, decile } = locateInDistribution2026(niveauVieParUc2026)
+    const { initialClass, quantile, decile } = locateInDistribution2026(niveauVieParUc2026)
 
     return {
       taxableNetIncome: p.taxableNetIncome,
@@ -507,7 +507,7 @@ export function createHouseholdTaxModule(deps: {
       baseFamilyAllowances: prestations.familyAllowances,
       disposableIncome2026: revenuDisponible2026,
       livingStandardPerCu2026: niveauVieParUc2026,
-      initialClass: classeInitiale,
+      initialClass: initialClass,
       quantile,
       decile,
     }

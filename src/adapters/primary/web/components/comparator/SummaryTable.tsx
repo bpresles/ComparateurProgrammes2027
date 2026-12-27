@@ -13,20 +13,20 @@ interface Props {
 }
 
 export function SummaryTable({
-  comparison: comparaison,
-  activeSeries: seriesActives,
-  year: annee,
-  onChangeYear: onChangerAnnee,
+  comparison,
+  activeSeries,
+  year,
+  onChangeYear,
 }: Props) {
-  const { repositories: referentiels, resolveNavigation: resoudreNavigation, exportComparisonCsv: exporterComparaisonCsv } = useAppContainer()
-  const ALL_SERIES = referentiels.candidates.listAllSeries()
-  const SUMMARY_YEARS = resoudreNavigation.config.summaryYears
+  const { repositories, resolveNavigation, exportComparisonCsv } = useAppContainer()
+  const ALL_SERIES = repositories.candidates.listAllSeries()
+  const SUMMARY_YEARS = resolveNavigation.config.summaryYears
   const SCENARIO_META =
-    referentiels.macro.getMacroContext().modelParameters.scenarioMeta
-  const metasActives = ALL_SERIES.filter((m) => seriesActives.includes(m.id))
+    repositories.macro.getMacroContext().modelParameters.scenarioMeta
+  const metasActives = ALL_SERIES.filter((m) => activeSeries.includes(m.id))
 
   const exportCsv = () => {
-    exporterComparaisonCsv.execute({ comparison: comparaison, activeSeries: seriesActives })
+    exportComparisonCsv.execute({ comparison: comparison, activeSeries: activeSeries })
   }
 
   return (
@@ -43,13 +43,13 @@ export function SummaryTable({
             className="inline-flex rounded-lg border border-line bg-surface-alt p-0.5"
           >
             {SUMMARY_YEARS.map((a) => {
-              const actif = a === annee
+              const actif = a === year
               return (
                 <button
                   key={a}
                   type="button"
                   aria-pressed={actif}
-                  onClick={() => onChangerAnnee(a)}
+                  onClick={() => onChangeYear(a)}
                   className={`nombre rounded-md px-3 py-1 text-sm font-semibold transition-colors ${
                     actif
                       ? 'bg-brand text-on-brand'
@@ -78,7 +78,7 @@ export function SummaryTable({
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">
-              Chiffres clés comparés en {annee} ({SCENARIO_META[comparaison.scenario].label}) pour les neuf indicateurs macroéconomiques et distributionnels
+              Chiffres clés comparés en {year} ({SCENARIO_META[comparison.scenario].label}) pour les neuf indicateurs macroéconomiques et distributionnels
             </caption>
             <thead>
               <tr className="border-b border-line text-xs text-ink-soft">
@@ -116,7 +116,7 @@ export function SummaryTable({
             </thead>
             <tbody>
               {metasActives.map((meta) => {
-                const pt = comparaison.byId[meta.id].points.find((p) => p.year === annee)!
+                const pt = comparison.byId[meta.id].points.find((p) => p.year === year)!
                 const estBase = meta.id === 'baseline'
                 return (
                   <tr
@@ -166,7 +166,7 @@ export function SummaryTable({
             </tbody>
           </table>
           <p className="mt-2 text-xs text-ink-soft">
-            Scénario actif : <strong className="text-ink">{SCENARIO_META[comparaison.scenario].label}</strong> ({SCENARIO_META[comparaison.scenario].legend}). Unités : croissance en %/an, chômage en % de la population active, recettes, dépenses, déficit et dette en % du PIB. Gini entre 0 et 1, pauvreté sous 60 % du médian mobile, pouvoir d’achat médian réel base 100 en 2026. Un déficit positif signifie que les dépenses dépassent les recettes.
+            Scénario actif : <strong className="text-ink">{SCENARIO_META[comparison.scenario].label}</strong> ({SCENARIO_META[comparison.scenario].legend}). Unités : croissance en %/an, chômage en % de la population active, recettes, dépenses, déficit et dette en % du PIB. Gini entre 0 et 1, pauvreté sous 60 % du médian mobile, pouvoir d’achat médian réel base 100 en 2026. Un déficit positif signifie que les dépenses dépassent les recettes.
           </p>
         </div>
       ) : (

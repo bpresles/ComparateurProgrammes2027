@@ -20,34 +20,34 @@ interface Props {
   onNavigate: (href: string) => void
 }
 
-export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
+export function MyCandidatePage({ scenario, onNavigate }: Props) {
   const {
     setARestaure,
     etapeEffective,
     etapesChemin,
-    activeProfileId: profilActifId,
-    householdInput: saisieFoyer,
-    profile: profil,
+    activeProfileId,
+    householdInput,
+    profile,
     champsManquants,
-    diagnosis: diagnostic,
-    priorities: priorites,
+    diagnosis,
+    priorities,
     setPriorites,
-    draw: tirage,
+    draw,
     nbExplorees,
-    societyResponses: reponsesSociete,
+    societyResponses,
     indexDomaineSociete,
     setIndexDomaineSociete,
     setHorizon,
-    hidePartialScope: masquerPerimetrePartiel,
+    hidePartialScope,
     setMasquerPerimetrePartiel,
     candidatDetailId,
     setCandidatDetailId,
-    preRetirementSnapshot: snapshotAvantRetraite,
+    preRetirementSnapshot,
     resetKey,
-    step1Valid: etape1Valide,
+    step1Valid,
     etape2Valide,
-    step3Valid: etape3Valide,
-    result: resultat,
+    step3Valid,
+    result,
     allerEtape,
     confirmerEtape2EtContinuer,
     reinitialiserChoixSociete,
@@ -99,12 +99,12 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
             <p className="mb-2 text-xs font-semibold text-ink-soft">
               Ou pré-remplir avec un profil type :
             </p>
-            <SampleProfileBar activeProfileId={profilActifId} onSelect={appliquerProfilType} />
+            <SampleProfileBar activeProfileId={activeProfileId} onSelect={appliquerProfilType} />
           </div>
 
           <HouseholdForm
-            input={saisieFoyer}
-            diagnosis={diagnostic}
+            input={householdInput}
+            diagnosis={diagnosis}
             resetKey={resetKey}
             onChange={modifierSaisieFoyer}
             onClear={effacerFoyer}
@@ -112,13 +112,13 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3.5 shadow-xs">
             <p className="text-xs text-ink-soft" aria-live="polite">
-              {etape1Valide
+              {step1Valid
                 ? 'Profil foyer complet — vous pouvez passer à vos priorités.'
                 : `À renseigner : ${champsManquants.join(', ')}.`}
             </p>
             <button
               type="button"
-              disabled={!etape1Valide}
+              disabled={!step1Valid}
               onClick={() => allerEtape(2)}
               className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-on-brand transition-opacity hover:opacity-90 disabled:opacity-45"
             >
@@ -147,21 +147,21 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
             >
               <InternalLink
                 href={comparatorUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="text-brand underline underline-offset-2 hover:opacity-80"
               >
                 Simulateur macro-économique 2026–2035
               </InternalLink>
               <InternalLink
                 href={rankingUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="text-brand underline underline-offset-2 hover:opacity-80"
               >
                 Palmarès général des programmes
               </InternalLink>
               <InternalLink
                 href={methodologyUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="text-brand underline underline-offset-2 hover:opacity-80"
               >
                 Méthode et sources
@@ -174,7 +174,7 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
       {etapeEffective === 2 && (
         <div className="space-y-4">
           <PrioritySelector
-            priorities={priorites}
+            priorities={priorities}
             onChange={(p) => {
               setARestaure(true)
               setPriorites(p)
@@ -207,9 +207,9 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
       {etapeEffective === 3 && (
         <div className="space-y-4">
           <SocietyChoicesSection
-            priorities={priorites}
-            draw={tirage}
-            responses={reponsesSociete}
+            priorities={priorities}
+            draw={draw}
+            responses={societyResponses}
             onAnswer={repondreSociete}
             onReset={reinitialiserChoixSociete}
             onRedrawDomain={gererNouveauTirageDomaine}
@@ -228,7 +228,7 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
             </button>
 
             <div className="flex flex-wrap items-center gap-2">
-              {!etape3Valide && (
+              {!step3Valid && (
                 <button
                   type="button"
                   onClick={allerDomaineIncomplet}
@@ -239,12 +239,12 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
               )}
               <button
                 type="button"
-                disabled={!etape3Valide}
+                disabled={!step3Valid}
                 onClick={() => allerEtape(4)}
                 className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-on-brand transition-opacity hover:opacity-90 disabled:opacity-45"
               >
                 <span>
-                  Voir mon résultat ({nbExplorees} / {tirage.proposals.length})
+                  Voir mon résultat ({nbExplorees} / {draw.proposals.length})
                 </span>
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -253,7 +253,7 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
         </div>
       )}
 
-      {etapeEffective === 4 && resultat && profil && (
+      {etapeEffective === 4 && result && profile && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-3.5 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
@@ -285,7 +285,7 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
               <label className="inline-flex items-center gap-1.5 text-xs text-ink">
                 <input
                   type="checkbox"
-                  checked={masquerPerimetrePartiel}
+                  checked={hidePartialScope}
                   onChange={(e) => setMasquerPerimetrePartiel(e.target.checked)}
                   className="h-4 w-4 accent-brand"
                 />
@@ -303,22 +303,22 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
             </div>
           </div>
 
-          <ModelWeighting result={resultat} />
+          <ModelWeighting result={result} />
           <HeroResultCard
-            result={resultat}
-            onNavigate={onNaviguer}
+            result={result}
+            onNavigate={onNavigate}
             onSelectCandidate={setCandidatDetailId}
           />
           <PersonalizedRanking
-            result={resultat}
+            result={result}
             onSelectCandidate={setCandidatDetailId}
           />
-          <PriorityMatrix result={resultat} />
+          <PriorityMatrix result={result} />
           <HouseholdImpactCard
-            result={resultat}
-            profile={profil}
+            result={result}
+            profile={profile}
             selectedCandidateId={candidatDetailId}
-            simulatedRetirementActive={snapshotAvantRetraite !== null}
+            simulatedRetirementActive={preRetirementSnapshot !== null}
             onSelectCandidate={setCandidatDetailId}
             onChangeHorizon={setHorizon}
             onAdjustChildren={gererAjustementEnfants}
@@ -326,10 +326,10 @@ export function MyCandidatePage({ scenario, onNavigate: onNaviguer }: Props) {
             onToggleRetirement={gererBasculeRetraite}
           />
           <TransparencyDrawer
-            result={resultat}
-            societyProposals={tirage.proposals}
-            societyResponses={reponsesSociete}
-            onNavigate={onNaviguer}
+            result={result}
+            societyProposals={draw.proposals}
+            societyResponses={societyResponses}
+            onNavigate={onNavigate}
           />
         </div>
       )}

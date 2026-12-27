@@ -30,7 +30,7 @@ export function formatBn(
   v: number,
   opts: { decimals?: number; sign?: boolean; unit?: boolean } = {},
 ): string {
-  const { decimals: decimales = 1, sign: signe = false, unit: unite = true } = opts
-  const s = formatNumber(v, decimales, signe)
-  return unite ? `${s}${NBSP}Md€` : s
+  const { decimals = 1, sign = false, unit = true } = opts
+  const s = formatNumber(v, decimals, sign)
+  return unit ? `${s}${NBSP}Md€` : s
 }

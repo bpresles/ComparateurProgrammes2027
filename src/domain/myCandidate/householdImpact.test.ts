@@ -10,7 +10,7 @@ const { regleDistributionMesure: measureDistributionRule } = _t.distribution
 const {
   MESURES_MICRO_IDS,
   convertirDeltaPctEnScoreFoyer: convertDeltaPctToHouseholdScore,
-  evaluateProgramHouseholdImpact: evaluateProgramHouseholdImpact,
+  evaluateProgramHouseholdImpact,
 } = _t.householdImpact
 
 describe('impactFoyer', () => {

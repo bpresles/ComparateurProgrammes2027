@@ -12,15 +12,15 @@ interface Props {
 }
 
 export function LifeVariantSimulator({
-  profile: profil,
-  simulatedRetirementActive: retraiteSimuleeActive,
-  onAdjustChildren: onAjusterEnfants,
-  onAdjustIncome: onAjusterRevenu,
-  onToggleRetirement: onBasculerRetraite,
+  profile,
+  simulatedRetirementActive,
+  onAdjustChildren,
+  onAdjustIncome,
+  onToggleRetirement,
 }: Props) {
-  const { diagnoseHousehold: diagnostiquerFoyer } = useMyCandidateContainer()
-  const norm = diagnostiquerFoyer.normalizeProfile(profil)
-  const dejaRetraite = norm.employmentStatus === 'retraite' && !retraiteSimuleeActive
+  const { diagnoseHousehold } = useMyCandidateContainer()
+  const norm = diagnoseHousehold.normalizeProfile(profile)
+  const dejaRetraite = norm.employmentStatus === 'retraite' && !simulatedRetirementActive
 
   return (
     <div className="mt-4 border-t border-line pt-3">
@@ -36,7 +36,7 @@ export function LifeVariantSimulator({
             type="button"
             aria-label="Retirer 1 enfant à charge"
             disabled={norm.childCount <= 0}
-            onClick={() => onAjusterEnfants(-1)}
+            onClick={() => onAdjustChildren(-1)}
             className="inline-flex items-center gap-0.5 rounded-md bg-surface px-2 py-1 font-semibold text-ink hover:bg-neutre-soft disabled:opacity-40"
           >
             <Minus aria-hidden="true" className="h-3 w-3" />
@@ -49,7 +49,7 @@ export function LifeVariantSimulator({
             type="button"
             aria-label="Ajouter 1 enfant à charge"
             disabled={norm.childCount >= 8}
-            onClick={() => onAjusterEnfants(1)}
+            onClick={() => onAdjustChildren(1)}
             className="inline-flex items-center gap-0.5 rounded-md bg-surface px-2 py-1 font-semibold text-ink hover:bg-neutre-soft disabled:opacity-40"
           >
             <Plus aria-hidden="true" className="h-3 w-3" />
@@ -63,7 +63,7 @@ export function LifeVariantSimulator({
             type="button"
             aria-label="Baisser le revenu de 20 %"
             disabled={norm.taxableNetIncome <= 0}
-            onClick={() => onAjusterRevenu('baisse')}
+            onClick={() => onAdjustIncome('baisse')}
             className="nombre rounded-md bg-surface px-2 py-1 font-semibold text-ink hover:bg-neutre-soft disabled:opacity-40"
           >
             −20 %
@@ -75,7 +75,7 @@ export function LifeVariantSimulator({
             type="button"
             aria-label="Augmenter le revenu de 20 %"
             disabled={norm.taxableNetIncome >= 1_000_000}
-            onClick={() => onAjusterRevenu('hausse')}
+            onClick={() => onAdjustIncome('hausse')}
             className="nombre rounded-md bg-surface px-2 py-1 font-semibold text-ink hover:bg-neutre-soft disabled:opacity-40"
           >
             +20 %
@@ -85,11 +85,11 @@ export function LifeVariantSimulator({
         {/* 3. Toggle Passage à la retraite */}
         <button
           type="button"
-          aria-pressed={retraiteSimuleeActive}
+          aria-pressed={simulatedRetirementActive}
           disabled={dejaRetraite}
-          onClick={onBasculerRetraite}
+          onClick={onToggleRetirement}
           className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-45 ${
-            retraiteSimuleeActive
+            simulatedRetirementActive
               ? 'border-brand bg-brand text-on-brand'
               : 'border-line bg-surface-alt text-ink hover:border-brand/60'
           }`}

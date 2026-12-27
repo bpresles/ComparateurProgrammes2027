@@ -20,11 +20,11 @@ interface Props {
   initialUrl?: InitialUrl
 }
 
-export default function App({ initialUrl: urlInitiale }: Props) {
-  const { buildPageMetadata, lazyViews: vuesLazy } = useAppContainer()
-  const { MethodologyView: VueMethode, SourcesView: VueSources, MyCandidateView: VueMonCandidat } = vuesLazy
-  const etat = useComparatorController(urlInitiale)
-  const { theme, toggle: basculer } = useTheme()
+export default function App({ initialUrl }: Props) {
+  const { buildPageMetadata, lazyViews } = useAppContainer()
+  const { MethodologyView, SourcesView, MyCandidateView } = lazyViews
+  const etat = useComparatorController(initialUrl)
+  const { theme, toggle } = useTheme()
 
   const meta = useMemo(
     () => buildPageMetadata.execute(etat.etatUrl, etat.comparison),
@@ -48,11 +48,11 @@ export default function App({ initialUrl: urlInitiale }: Props) {
       <Header
         view={etat.view}
         onNavigate={naviguerAvecScroll}
-        scenario={etat.scenarioEffectif}
+        scenario={etat.effectiveScenario}
         scenarioLocked={etat.scenarioLocked}
         onChangeScenario={etat.setScenario}
         theme={theme}
-        onToggleTheme={basculer}
+        onToggleTheme={toggle}
       />
 
       <main
@@ -82,12 +82,12 @@ export default function App({ initialUrl: urlInitiale }: Props) {
             onNavigate={naviguerAvecScroll}
           />
         ) : etat.view === 'methode' ? (
-          <VueMethode onNavigate={naviguerAvecScroll} />
+          <MethodologyView onNavigate={naviguerAvecScroll} />
         ) : etat.view === 'sources' ? (
-          <VueSources onNavigate={naviguerAvecScroll} />
+          <SourcesView onNavigate={naviguerAvecScroll} />
         ) : etat.view === 'mon-candidat' ? (
-          <VueMonCandidat
-            scenario={etat.scenarioEffectif}
+          <MyCandidateView
+            scenario={etat.effectiveScenario}
             onNavigate={naviguerAvecScroll}
           />
         ) : etat.view === 'mentions-legales' ? (

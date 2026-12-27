@@ -154,25 +154,25 @@ function formatMacroGap(critere: RankingCriterion, ecart: number): string {
   return `${formatPts(ecart, 1, true)} vs sans réforme`
 }
 
-function RankBadge({ rank: rang }: { rank: number }) {
+function RankBadge({ rank }: { rank: number }) {
   return (
     <span
       className={`nombre mt-0.5 inline-flex h-10 w-11 shrink-0 items-center justify-center rounded-lg text-base font-extrabold ${
-        rang === 1 ? 'bg-brand text-on-brand' : 'border border-line bg-surface-alt text-ink'
+        rank === 1 ? 'bg-brand text-on-brand' : 'border border-line bg-surface-alt text-ink'
       }`}
-      aria-label={`Rang ${formatRank(rang)}`}
+      aria-label={`Rang ${formatRank(rank)}`}
     >
-      {formatRank(rang)}
+      {formatRank(rank)}
     </span>
   )
 }
 
 /** Valeur d’un critère et, au classement global, sa sous-note. */
 function CriterionTile({
-  label: libelle,
-  value: valeur,
-  subScore: sousScore,
-  active: actif,
+  label,
+  value,
+  subScore,
+  active,
 }: {
   label: string
   value: string
@@ -182,29 +182,29 @@ function CriterionTile({
   return (
     <div
       className={`rounded-lg border px-2.5 py-2 ${
-        actif ? 'border-brand bg-brand-soft/60' : 'border-line/70 bg-surface-alt/60'
+        active ? 'border-brand bg-brand-soft/60' : 'border-line/70 bg-surface-alt/60'
       }`}
     >
-      <div className="text-[11px] font-semibold text-ink-soft">{libelle}</div>
+      <div className="text-[11px] font-semibold text-ink-soft">{label}</div>
       <div className="mt-0.5 flex items-baseline justify-between gap-1">
-        <span className="nombre text-sm font-bold text-ink">{valeur}</span>
-        {sousScore !== null && (
+        <span className="nombre text-sm font-bold text-ink">{value}</span>
+        {subScore !== null && (
           <span className="nombre text-[11px] font-semibold text-ink-soft">
-            {formatNumber(sousScore, 0)}/100
+            {formatNumber(subScore, 0)}/100
           </span>
         )}
       </div>
-      {sousScore !== null && <OutOfBoundsLabel note={sousScore} />}
+      {subScore !== null && <OutOfBoundsLabel note={subScore} />}
     </div>
   )
 }
 
 function MacroRowCard({
-  row: ligne,
-  criterion: critere,
-  metricsDetail: detailMetriques,
-  onOpenProfile: onOuvrirFiche,
-  onNavigate: onNaviguer,
+  row,
+  criterion,
+  metricsDetail,
+  onOpenProfile,
+  onNavigate,
 }: {
   row: RankingRow
   criterion: RankingCriterion
@@ -212,8 +212,8 @@ function MacroRowCard({
   onOpenProfile: (id: CandidateId) => void
   onNavigate: (href: string) => void
 }) {
-  const estRef = ligne.isBaseline
-  const largeurBarre = scoreBarWidth(ligne.visualScore)
+  const estRef = row.isBaseline
+  const largeurBarre = scoreBarWidth(row.visualScore)
 
   return (
     <li
@@ -230,7 +230,7 @@ function MacroRowCard({
               Repère
             </span>
           ) : (
-            <RankBadge rank={ligne.rank!} />
+            <RankBadge rank={row.rank!} />
           )}
 
           <div className="min-w-0">
@@ -238,22 +238,22 @@ function MacroRowCard({
               <span
                 aria-hidden="true"
                 className="inline-block h-3 w-3 shrink-0 rounded-full"
-                style={{ backgroundColor: ligne.colorVar }}
+                style={{ backgroundColor: row.colorVar }}
               />
-              <h3 className="text-base font-extrabold text-ink sm:text-lg">{ligne.name}</h3>
+              <h3 className="text-base font-extrabold text-ink sm:text-lg">{row.name}</h3>
               {!estRef && (
                 <>
                   <button
                     type="button"
-                    onClick={() => onOuvrirFiche(ligne.id as CandidateId)}
+                    onClick={() => onOpenProfile(row.id as CandidateId)}
                     className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                   >
                     <span>Fiche chiffrée</span>
                     <ArrowRight aria-hidden="true" className="h-3 w-3" />
                   </button>
                   <InternalLink
-                    href={candidateUrl(ligne.id as CandidateId)}
-                    onNavigate={onNaviguer}
+                    href={candidateUrl(row.id as CandidateId)}
+                    onNavigate={onNavigate}
                     className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                   >
                     <span>Appréciation</span>
@@ -262,25 +262,25 @@ function MacroRowCard({
                 </>
               )}
             </div>
-            <p className="mt-0.5 text-xs text-ink-soft">{ligne.party}</p>
+            <p className="mt-0.5 text-xs text-ink-soft">{row.party}</p>
           </div>
         </div>
 
         <div className="flex items-center justify-end gap-3 text-right">
-          {critere === 'global' && <GradeStamp scoreOutOf100={ligne.primaryValue} />}
+          {criterion === 'global' && <GradeStamp scoreOutOf100={row.primaryValue} />}
           <div>
-            {critere === 'global' ? (
+            {criterion === 'global' ? (
               <>
                 <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
-                  {formatNumber(ligne.primaryValue / 5, 1)}&nbsp;/&nbsp;20
+                  {formatNumber(row.primaryValue / 5, 1)}&nbsp;/&nbsp;20
                 </div>
                 <div className="nombre mt-0.5 text-xs font-semibold text-ink-soft">
-                  {formatNumber(ligne.primaryValue, 1)}&nbsp;/&nbsp;100
+                  {formatNumber(row.primaryValue, 1)}&nbsp;/&nbsp;100
                 </div>
               </>
             ) : (
               <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
-                {formatMacroValue(critere, ligne.primaryValue)}
+                {formatMacroValue(criterion, row.primaryValue)}
               </div>
             )}
             <div className="mt-1 text-xs font-medium text-ink-soft">
@@ -289,14 +289,14 @@ function MacroRowCard({
               ) : (
                 <span
                   className={`inline-flex items-center rounded-full px-2 py-0.5 font-semibold ${
-                    ligne.betterThanBaseline === true
+                    row.betterThanBaseline === true
                       ? 'bg-info-soft text-info'
-                      : ligne.betterThanBaseline === false
+                      : row.betterThanBaseline === false
                         ? 'bg-attention-soft text-attention'
                         : 'bg-neutre-soft text-ink-soft'
                   }`}
                 >
-                  {formatMacroGap(critere, ligne.baselineGap)}
+                  {formatMacroGap(criterion, row.baselineGap)}
                 </span>
               )}
             </div>
@@ -310,7 +310,7 @@ function MacroRowCard({
             className="h-full rounded-full transition-all duration-300"
             style={{
               width: `${largeurBarre}%`,
-              backgroundColor: ligne.colorVar,
+              backgroundColor: row.colorVar,
               opacity: estRef ? 0.65 : 1,
             }}
           />
@@ -321,10 +321,10 @@ function MacroRowCard({
         {CRITERES_MACRO_DETAIL.map((item) => (
           <CriterionTile
             key={item.id}
-            label={detailMetriques[item.id]}
-            value={item.format(ligne.metrics[item.id])}
-            subScore={critere === 'global' ? ligne.subScores[item.id] : null}
-            active={critere === item.id}
+            label={metricsDetail[item.id]}
+            value={item.format(row.metrics[item.id])}
+            subScore={criterion === 'global' ? row.subScores[item.id] : null}
+            active={criterion === item.id}
           />
         ))}
       </div>
@@ -333,52 +333,52 @@ function MacroRowCard({
 }
 
 export function RankingPage({
-  comparison: comparaison,
-  domain: domaine,
-  criterion: critere,
+  comparison,
+  domain,
+  criterion,
   horizon,
-  onChangeHorizon: onChangerHorizon,
-  evaluationMode: modeEvaluation,
-  onChangeEvaluationMode: onChangerModeEvaluation,
-  onOpenProfile: onOuvrirFiche,
-  onNavigate: onNaviguer,
+  onChangeHorizon,
+  evaluationMode,
+  onChangeEvaluationMode,
+  onOpenProfile,
+  onNavigate,
 }: Props) {
-  const { repositories: referentiels, getRanking: consulterClassement } = useAppContainer()
-  const PROGRAM_CATEGORIES = referentiels.programs.listCategories()
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+  const { repositories, getRanking } = useAppContainer()
+  const PROGRAM_CATEGORIES = repositories.programs.listCategories()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const {
     axesPerCategoryLabel: AXES_PER_CATEGORY_LABEL,
     domainWeightLabel: DOMAIN_WEIGHT_LABEL,
     categoriesCount: CATEGORIES_COUNT,
-  } = referentiels.programs.getCategoryMetadata()
-  const SOURCES = referentiels.sources.getSources()
+  } = repositories.programs.getCategoryMetadata()
+  const SOURCES = repositories.sources.getSources()
 
-  const estVueMacro = domaine === 'economie' && critere !== 'programme'
+  const estVueMacro = domain === 'economie' && criterion !== 'programme'
   const critereMacroActif: RankingCriterion | null =
-    domaine === 'economie' && critere !== 'programme' ? critere : null
+    domain === 'economie' && criterion !== 'programme' ? criterion : null
 
   const classementGlobal = useMemo(
     () =>
-      domaine === 'global-domaines'
-        ? consulterClassement.globalDomains(comparaison, modeEvaluation)
+      domain === 'global-domaines'
+        ? getRanking.globalDomains(comparison, evaluationMode)
         : null,
-    [consulterClassement, comparaison, domaine, modeEvaluation],
+    [getRanking, comparison, domain, evaluationMode],
   )
 
   const classementDomaine = useMemo(
     () =>
-      domaine !== 'global-domaines' && !estVueMacro
-        ? consulterClassement.domain(comparaison, domaine, modeEvaluation)
+      domain !== 'global-domaines' && !estVueMacro
+        ? getRanking.domain(comparison, domain, evaluationMode)
         : null,
-    [consulterClassement, comparaison, domaine, estVueMacro, modeEvaluation],
+    [getRanking, comparison, domain, estVueMacro, evaluationMode],
   )
 
   const classementMacro = useMemo(
     () =>
       critereMacroActif
-        ? consulterClassement.macro(comparaison, critereMacroActif, horizon)
+        ? getRanking.macro(comparison, critereMacroActif, horizon)
         : null,
-    [consulterClassement, comparaison, critereMacroActif, horizon],
+    [getRanking, comparison, critereMacroActif, horizon],
   )
 
   const titreH1 = classementMacro
@@ -402,7 +402,7 @@ export function RankingPage({
             </p>
           </div>
 
-        {domaine === 'economie' && (
+        {domain === 'economie' && (
           <p className="mt-2 rounded-lg bg-surface-alt px-3 py-2 text-xs leading-relaxed text-ink-soft">
             Gini, pauvreté relative et pouvoir d’achat médian sont des estimations conditionnelles du module distributionnel simplifié (nowcast ERFS 2024 pour 2026), pas des mesures officielles. Leurs échelles de notation sont des conventions affichées dans le détail.
           </p>
@@ -411,7 +411,7 @@ export function RankingPage({
         {estVueMacro && (
           <p className="mt-2 rounded-lg bg-surface-alt px-3 py-2 text-xs leading-relaxed text-ink-soft">
             Les notes 0 et 100 sont des repères, pas des limites : au-delà, une note peut être négative. Une aide ciblée sur les ménages modestes peut relever la note globale même financée par la dette.{' '}
-            <InternalLink href={methodologyUrl()} onNavigate={onNaviguer} className="font-semibold text-brand underline">
+            <InternalLink href={methodologyUrl()} onNavigate={onNavigate} className="font-semibold text-brand underline">
               Voir la méthode
             </InternalLink>
           </p>
@@ -429,13 +429,13 @@ export function RankingPage({
                   { id: 'forme', label: 'Qualité formelle' },
                 ] as const
               ).map((opt) => {
-                const actif = modeEvaluation === opt.id
+                const actif = evaluationMode === opt.id
                 return (
                   <button
                     key={opt.id}
                     type="button"
                     aria-pressed={actif}
-                    onClick={() => onChangerModeEvaluation(opt.id)}
+                    onClick={() => onChangeEvaluationMode(opt.id)}
                     className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
                       actif
                         ? 'bg-brand text-on-brand'
@@ -460,7 +460,7 @@ export function RankingPage({
                     key={String(h.id)}
                     type="button"
                     aria-pressed={actif}
-                    onClick={() => onChangerHorizon(h.id)}
+                    onClick={() => onChangeHorizon(h.id)}
                     className={`nombre rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
                       actif
                         ? 'bg-brand text-on-brand'
@@ -482,10 +482,10 @@ export function RankingPage({
         >
           <InternalLink
             href={rankingUrl()}
-            aria-current={domaine === 'global-domaines' ? 'page' : undefined}
-            onNavigate={onNaviguer}
+            aria-current={domain === 'global-domaines' ? 'page' : undefined}
+            onNavigate={onNavigate}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
-              domaine === 'global-domaines'
+              domain === 'global-domaines'
                 ? 'border-brand bg-brand text-on-brand shadow-xs'
                 : 'border-line bg-surface-alt text-ink hover:border-brand/50 hover:bg-brand-soft hover:text-brand'
             }`}
@@ -495,14 +495,14 @@ export function RankingPage({
           </InternalLink>
 
           {PROGRAM_CATEGORIES.map((cat) => {
-            const actif = domaine === cat.id
+            const actif = domain === cat.id
             const Icone = ICONES_CATEGORIES[cat.icon]
             return (
               <InternalLink
                 key={cat.id}
                 href={domainRankingUrl(cat.id)}
                 aria-current={actif ? 'page' : undefined}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                   actif
                     ? 'border-brand bg-brand text-on-brand shadow-xs'
@@ -517,17 +517,17 @@ export function RankingPage({
         </nav>
 
         {/* Deuxième ligne quand Économie est sélectionnée : Note programme + indicateurs macro-économiques */}
-        {domaine === 'economie' && (
+        {domain === 'economie' && (
           <nav
             aria-label="Sous-critères Économie et macro-économie"
             className="mt-3 flex flex-wrap items-center gap-2 border-t border-line/70 pt-3"
           >
             <InternalLink
               href={domainRankingUrl('economie')}
-              aria-current={critere === 'programme' ? 'page' : undefined}
-              onNavigate={onNaviguer}
+              aria-current={criterion === 'programme' ? 'page' : undefined}
+              onNavigate={onNavigate}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
-                critere === 'programme'
+                criterion === 'programme'
                   ? 'border-brand bg-brand-soft text-brand shadow-2xs'
                   : 'border-line bg-surface-alt text-ink-soft hover:border-brand/50 hover:text-ink'
               }`}
@@ -545,14 +545,14 @@ export function RankingPage({
             </span>
 
             {RANKING_CRITERIA.map((c) => {
-              const actif = c.id === critere
+              const actif = c.id === criterion
               const Icone = ICONES_CRITERES_MACRO[c.id]
               return (
                 <InternalLink
                   key={c.id}
                   href={macroRankingUrl(c.id)}
                   aria-current={actif ? 'page' : undefined}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                     actif
                       ? 'border-brand bg-brand-soft text-brand shadow-2xs'
@@ -568,7 +568,7 @@ export function RankingPage({
         )}
 
         {/* Bandeau descriptif + référentiels */}
-        {domaine === 'global-domaines' && (
+        {domain === 'global-domaines' && (
           <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-alt px-3.5 py-2.5 text-xs text-ink-soft sm:text-sm">
             <span>
               <strong className="text-ink">Global ({CATEGORIES_COUNT} domaines) :</strong> moyenne exacte à parts
@@ -647,7 +647,7 @@ export function RankingPage({
                         </h3>
                         <button
                           type="button"
-                          onClick={() => onOuvrirFiche(ligne.id)}
+                          onClick={() => onOpenProfile(ligne.id)}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <span>Fiche chiffrée</span>
@@ -655,7 +655,7 @@ export function RankingPage({
                         </button>
                         <InternalLink
                           href={candidateUrl(ligne.id)}
-                          onNavigate={onNaviguer}
+                          onNavigate={onNavigate}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <span>Appréciation</span>
@@ -671,7 +671,7 @@ export function RankingPage({
                       <GradeStamp scoreOutOf100={ligne.exactScore} />
                       <div>
                         <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
-                          {modeEvaluation === 'fond' ? 'Impact fond' : 'Qualité formelle'}
+                          {evaluationMode === 'fond' ? 'Impact fond' : 'Qualité formelle'}
                         </div>
                         <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
                           {formatNumber(ligne.exactScore / 5, 1)}&nbsp;/&nbsp;20
@@ -701,14 +701,14 @@ export function RankingPage({
                   {PROGRAM_CATEGORIES.map((cat) => {
                     const ev = ligne.byCategory[cat.id]
                     const notePrimaire =
-                      modeEvaluation === 'fond'
+                      evaluationMode === 'fond'
                         ? ev.substanceEvaluation.exactSum
                         : ev.formalEvaluation.exactSum
                     return (
                       <InternalLink
                         key={cat.id}
                         href={domainRankingUrl(cat.id)}
-                        onNavigate={onNaviguer}
+                        onNavigate={onNavigate}
                         className="@container flex items-baseline justify-between gap-1.5 rounded-lg border border-line/70 bg-surface-alt/60 px-2.5 py-1.5 text-left transition-colors hover:border-brand/60 hover:bg-brand-soft/40"
                       >
                         <span className="truncate text-[11px] font-semibold text-ink-soft">
@@ -755,7 +755,7 @@ export function RankingPage({
                         </h3>
                         <InternalLink
                           href={programCategoryUrl(classementDomaine.domain)}
-                          onNavigate={onNaviguer}
+                          onNavigate={onNavigate}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <Columns3 aria-hidden="true" className="h-3 w-3" />
@@ -763,14 +763,14 @@ export function RankingPage({
                         </InternalLink>
                         <button
                           type="button"
-                          onClick={() => onOuvrirFiche(ligne.id)}
+                          onClick={() => onOpenProfile(ligne.id)}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-brand-soft hover:text-brand"
                         >
                           <span>Fiche chiffrée</span>
                         </button>
                         <InternalLink
                           href={candidateUrl(ligne.id)}
-                          onNavigate={onNaviguer}
+                          onNavigate={onNavigate}
                           className="inline-flex items-center gap-1 rounded-md border border-line bg-surface-alt px-2 py-0.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                         >
                           <span>Appréciation</span>
@@ -789,7 +789,7 @@ export function RankingPage({
                       <GradeStamp scoreOutOf100={ligne.exactScore} />
                       <div>
                         <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
-                          {modeEvaluation === 'fond' ? 'Impact fond' : 'Qualité formelle'}
+                          {evaluationMode === 'fond' ? 'Impact fond' : 'Qualité formelle'}
                         </div>
                         <div className="nombre text-xl font-extrabold text-ink sm:text-2xl">
                           {formatNumber(ligne.exactScore / 5, 1)}&nbsp;/&nbsp;20
@@ -815,7 +815,7 @@ export function RankingPage({
                 </div>
 
                 {/* Détail des dimensions de fond ou des 3 piliers formels */}
-                {modeEvaluation === 'fond' ? (
+                {evaluationMode === 'fond' ? (
                   <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
                     {ligne.evaluation.substanceEvaluation.dimensions.map((dim) => (
                       <div
@@ -882,8 +882,8 @@ export function RankingPage({
                 row={ligne}
                 criterion={critereMacroActif}
                 metricsDetail={classementMacro.horizonMeta.metricsDetail}
-                onOpenProfile={onOuvrirFiche}
-                onNavigate={onNaviguer}
+                onOpenProfile={onOpenProfile}
+                onNavigate={onNavigate}
               />
             ))}
           </ol>
@@ -907,7 +907,7 @@ export function RankingPage({
             <div className="flex flex-wrap gap-2 pt-1">
               <InternalLink
                 href={programCategoryUrl(classementDomaine ? classementDomaine.domain : 'economie')}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <Columns3 aria-hidden="true" className="h-3.5 w-3.5" />
@@ -915,7 +915,7 @@ export function RankingPage({
               </InternalLink>
               <InternalLink
                 href={comparatorUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <LineChart aria-hidden="true" className="h-3.5 w-3.5" />
@@ -923,7 +923,7 @@ export function RankingPage({
               </InternalLink>
               <InternalLink
                 href={methodologyUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />

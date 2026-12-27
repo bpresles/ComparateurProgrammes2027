@@ -15,7 +15,7 @@ function escapeHtml(valeur: string): string {
 
 export function buildOgPodiumDocument({
   decoded,
-  origin: origine,
+  origin,
   siteName,
 }: {
   decoded: DecodedPodium | null
@@ -33,10 +33,10 @@ export function buildOgPodiumDocument({
       ` — ${PODIUM_SCENARIO_LABELS[decoded.scenario]}, horizon ${decoded.horizon}. Simulation 100 % anonyme.`
     : 'Simulez gratuitement et anonymement quel programme de la présidentielle 2027 correspond le mieux à votre foyer et vos 18 priorités.'
 
-  const pageUrl = decoded ? `${origine}/p/${decoded.token}` : `${origine}${CHEMIN_SIMULATEUR}`
+  const pageUrl = decoded ? `${origin}/p/${decoded.token}` : `${origin}${CHEMIN_SIMULATEUR}`
   const imageUrl = decoded
-    ? `${origine}/og/podium/${decoded.token}/card.png`
-    : `${origine}/og-image.png`
+    ? `${origin}/og/podium/${decoded.token}/card.png`
+    : `${origin}/og-image.png`
   const imageAlt = decoded
     ? `Podium présidentielle 2027 : ${decoded.podium.map((p) => `${p.rank}. ${p.meta.name} (${p.scoreText})`).join(', ')}`
     : 'Comparateur de programmes — Présidentielle 2027'
@@ -50,7 +50,7 @@ export function buildOgPodiumDocument({
         .join('')
     : ''
 
-  const canonicalUrl = `${origine}${CHEMIN_SIMULATEUR}`
+  const canonicalUrl = `${origin}${CHEMIN_SIMULATEUR}`
 
   return `<!doctype html>
 <html lang="fr">

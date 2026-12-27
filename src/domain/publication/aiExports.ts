@@ -276,11 +276,11 @@ export function createAiExportsModule(ctx: AiExportsContext) {
   const SOURCES = ctx.sources
   const getModificationDateIso = () => convertFrDateToIso(ctx.verificationDate)
 
-  const { buildReportCard: buildReportCard } = createReportCardModule(ctx.programsContext)
-  const { computeRanking: computeRanking } = createRankingModule(ctx.programsContext.allSeries)
+  const { buildReportCard } = createReportCardModule(ctx.programsContext)
+  const { computeRanking } = createRankingModule(ctx.programsContext.allSeries)
   const {
-    computeDomainRanking: computeDomainRanking,
-    computeGlobalDomainRanking: computeGlobalDomainRanking,
+    computeDomainRanking,
+    computeGlobalDomainRanking,
   } = createDomainRankingModule(ctx.programsContext)
 
   const EXPORT_NEUTRALITY_NOTICE =

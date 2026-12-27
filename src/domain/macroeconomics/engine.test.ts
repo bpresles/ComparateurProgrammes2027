@@ -6,8 +6,8 @@ import { createTestModules } from '../../composition/testHelper'
 const {
   ratioStockBceResiduel: residualEcbStockRatio,
   tauxExecutionMesure: measureExecutionRate,
-  computeBaselineTrajectory: computeBaselineTrajectory,
-  simulateProgram: simulateProgram,
+  computeBaselineTrajectory,
+  simulateProgram,
 } = createTestModules().engine
 
 describe('Moteur macroéconomique — invariants et socle', () => {

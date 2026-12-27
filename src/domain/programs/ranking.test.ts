@@ -9,10 +9,10 @@ import {
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { computeRanking: computeRanking } = _t.ranking
-const { computeDomainRanking: computeDomainRanking, computeGlobalDomainRanking: computeGlobalDomainRanking } = _t.domainRanking
-const { computeCategoryEvaluation: computeCategoryEvaluation } = _t.programEvaluation
+const { computeComparison } = _t
+const { computeRanking } = _t.ranking
+const { computeDomainRanking, computeGlobalDomainRanking } = _t.domainRanking
+const { computeCategoryEvaluation } = _t.programEvaluation
 
 describe('Classement des programmes économiques', () => {
   it('classe les 7 candidats (rangs 1 à 7) et positionne la référence Sans réforme sans rang', () => {
@@ -66,29 +66,29 @@ describe('Classement des programmes économiques', () => {
         const res = computeRanking(cmp, 'global', horizon.id)
         for (const ligne of res.rows) {
           const {
-            growth: croissance,
-            unemployment: chomage,
+            growth,
+            unemployment,
             deficit,
-            debt: dette,
+            debt,
             gini,
-            poverty: pauvrete,
-            purchasingPower: pouvoirAchat,
+            poverty,
+            purchasingPower,
             global,
           } = ligne.subScores
           for (const s of [
-            croissance,
-            chomage,
+            growth,
+            unemployment,
             deficit,
-            dette,
+            debt,
             gini,
-            pauvrete,
-            pouvoirAchat,
+            poverty,
+            purchasingPower,
             global,
           ]) {
             expect(Number.isFinite(s)).toBe(true)
           }
           expect(global).toBeCloseTo(
-            (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7,
+            (growth + unemployment + deficit + debt + gini + poverty + purchasingPower) / 7,
             8,
           )
           expect(ligne.primaryValue).toBeCloseTo(global, 8)

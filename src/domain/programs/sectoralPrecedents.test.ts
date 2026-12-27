@@ -8,9 +8,9 @@ import type { ThematicMeasure } from './types'
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { computeRanking: computeRanking } = _t.ranking
-const { computeDomainRanking: computeDomainRanking } = _t.domainRanking
+const { computeComparison } = _t
+const { computeRanking } = _t.ranking
+const { computeDomainRanking } = _t.domainRanking
 const { evaluerFondSurMesures: evaluateSubstanceOnMeasures } = _t.substanceEvaluation
 const { calculerEvaluationFormelleMesures: computeMeasuresFormalEvaluation } = _t.programEvaluation
 
@@ -50,13 +50,13 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
 
       for (const sc of ['median', 'rupture', '100'] as const) {
         const fondNonPublie = evaluateSubstanceOnMeasures(cat.id, mesuresNonPubliees, sc)
-        const { formalEvaluation: formeNonPublie } = computeMeasuresFormalEvaluation(
+        const { formalEvaluation } = computeMeasuresFormalEvaluation(
           mesuresNonPubliees,
           sc,
         )
         // Livret non publié : 0 en Qualité formelle (F1/F2), mais strictement neutre à 50/100 sur le fond
-        expect(formeNonPublie.exactSum).toBe(0)
-        expect(formeNonPublie.finalScore).toBe(0)
+        expect(formalEvaluation.exactSum).toBe(0)
+        expect(formalEvaluation.finalScore).toBe(0)
         expect(fondNonPublie.exactSum).toBeCloseTo(50, 8)
         expect(fondNonPublie.finalScore).toBe(50)
         for (const dim of fondNonPublie.dimensions) {
@@ -171,11 +171,11 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
       }
     })
     const fond = evaluateSubstanceOnMeasures(cat.id, mesuresFormeParfaiteFondNegatif, 'median')
-    const { formalEvaluation: forme } = computeMeasuresFormalEvaluation(
+    const { formalEvaluation } = computeMeasuresFormalEvaluation(
       mesuresFormeParfaiteFondNegatif,
       'median',
     )
-    expect(forme.finalScore).toBeGreaterThan(80)
+    expect(formalEvaluation.finalScore).toBeGreaterThan(80)
     expect(fond.finalScore).toBeLessThan(35)
 
     // Et sur les 7 candidats réels, aucun secteur ne confond Fond et Forme
@@ -347,8 +347,8 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     // que les effets sur la pauvreté et le pouvoir d’achat peuvent orienter en sens inverse (accord du 23/12/2026).
     const rangsDeficitDette = rangsDecroissants(
       ordreIds.map((id) => {
-        const { deficit, debt: dette } = macroGlobal.rows.find((l) => l.id === id)!.subScores
-        return deficit + dette
+        const { deficit, debt } = macroGlobal.rows.find((l) => l.id === id)!.subScores
+        return deficit + debt
       }),
     )
 

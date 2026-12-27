@@ -5,8 +5,8 @@ import { SOURCES } from '../../adapters/secondary/static/data/sources'
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { computeCategoryComparison: computeCategoryComparison, computeCategoryEvaluation: computeCategoryEvaluation } = _t.programEvaluation
+const { computeComparison } = _t
+const { computeCategoryComparison, computeCategoryEvaluation } = _t.programEvaluation
 
 describe('Évaluation thématique et intégrité des catégories × axes × candidats', () => {
   it('découpe chaque rubrique en 2 à 4 dimensions (poids 100) qui partitionnent ses axes avec les choix de société', () => {

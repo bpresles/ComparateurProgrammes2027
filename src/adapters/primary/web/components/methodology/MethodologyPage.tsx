@@ -8,11 +8,11 @@ interface Props {
   onNavigate: (href: string) => void
 }
 
-export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
-  const { getMethodology: consulterMethodologie } = useMethodologyContainer()
+export function MethodologyPage({ onNavigate }: Props) {
+  const { getMethodology } = useMethodologyContainer()
   const {
     baseline2026: BASELINE_2026,
-    distributionCalibration: calibrationDistribution,
+    distributionCalibration,
     trajectoireBase,
     historicalPrecedents: HISTORICAL_PRECEDENTS,
     precedentsSectoriels: SECTORAL_PRECEDENTS,
@@ -20,13 +20,13 @@ export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
     categoriesCount: CATEGORIES_COUNT,
     nbCandidats,
     registreSources,
-  } = consulterMethodologie.execute()
+  } = getMethodology.execute()
   const {
     total: NB_SOURCES,
     verificationDate: VERIFICATION_DATE,
     labelsCategories: SOURCE_CATEGORY_LABELS,
     ordreCategories: ORDRE_CATEGORIES,
-    byCategory: parCategorie,
+    byCategory,
   } = registreSources
   const {
     priceFactor2026Over2024: PRICE_FACTOR_2026_OVER_2024,
@@ -39,7 +39,7 @@ export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
     taxCutPassthrough: TAX_CUT_PASSTHROUGH,
     energyTaxPassthrough: ENERGY_TAX_PASSTHROUGH,
     taxHikePassthrough: TAX_HIKE_PASSTHROUGH,
-  } = calibrationDistribution
+  } = distributionCalibration
   const TRAJECTOIRE_BASE = trajectoireBase.points
   const BASE_2027 = TRAJECTOIRE_BASE[1]
   const BASE_2028 = TRAJECTOIRE_BASE[2]
@@ -63,7 +63,7 @@ export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
         </div>
         <InternalLink
           href={homeUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -366,7 +366,7 @@ export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
         </p>
         <ul className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
           {ORDRE_CATEGORIES.map((cat) => {
-            const list = parCategorie.get(cat) ?? []
+            const list = byCategory.get(cat) ?? []
             if (list.length === 0) return null
             return (
               <li
@@ -375,7 +375,7 @@ export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
               >
                 <InternalLink
                   href={`${sourcesUrl()}#cat-${cat}`}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="font-semibold text-ink hover:text-brand hover:underline"
                 >
                   {SOURCE_CATEGORY_LABELS[cat]}
@@ -388,7 +388,7 @@ export function MethodologyPage({ onNavigate: onNaviguer }: Props) {
         <div className="mt-4">
           <InternalLink
             href={sourcesUrl()}
-            onNavigate={onNaviguer}
+            onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-on-brand transition-opacity hover:opacity-90"
           >
             <span>Consulter le registre complet des {NB_SOURCES} sources</span>

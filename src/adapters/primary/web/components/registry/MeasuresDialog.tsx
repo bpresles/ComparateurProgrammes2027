@@ -13,55 +13,55 @@ export interface MeasuresDialogProps extends MeasuresRequest {
 }
 
 export function MeasuresDialog({
-  candidateId: candidatId,
-  categoryId: categorieId,
-  axisId: axeId,
-  candidateName: candidatNom,
-  axisLabel: axeLibelle,
-  onClose: onFermer,
+  candidateId,
+  categoryId,
+  axisId,
+  candidateName,
+  axisLabel,
+  onClose,
 }: MeasuresDialogProps) {
-  const { queryAxisMeasures: consulterMesuresAxe } = useAppContainer()
+  const { queryAxisMeasures } = useAppContainer()
   const charger = useCallback(
-    () => consulterMesuresAxe.execute({ candidateId: candidatId, categoryId: categorieId, axisId: axeId }),
-    [consulterMesuresAxe, candidatId, categorieId, axeId],
+    () => queryAxisMeasures.execute({ candidateId: candidateId, categoryId: categoryId, axisId: axisId }),
+    [queryAxisMeasures, candidateId, categoryId, axisId],
   )
   const etat = useAsyncLoad(charger)
 
   useEffect(() => {
     const surTouche = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onFermer()
+      if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', surTouche)
     return () => window.removeEventListener('keydown', surTouche)
-  }, [onFermer])
+  }, [onClose])
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={`Mesures recensées — ${candidatNom} — ${axeLibelle}`}
+      aria-label={`Mesures recensées — ${candidateName} — ${axisLabel}`}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onFermer()
+        if (e.target === e.currentTarget) onClose()
       }}
     >
       <div className="max-h-[90vh] w-full max-w-2xl space-y-3 overflow-y-auto rounded-2xl border border-line bg-surface p-5 text-left shadow-xl sm:p-6">
         <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
           <div>
-            <h2 className="text-base font-extrabold text-ink">Mesures recensées — {candidatNom}</h2>
-            <p className="text-xs text-ink-soft">{axeLibelle}</p>
+            <h2 className="text-base font-extrabold text-ink">Mesures recensées — {candidateName}</h2>
+            <p className="text-xs text-ink-soft">{axisLabel}</p>
           </div>
           <button
             type="button"
             autoFocus
-            onClick={onFermer}
+            onClick={onClose}
             aria-label="Fermer la liste des mesures"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink-soft hover:bg-neutre-soft hover:text-ink"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>
-        <CoverageRate candidateId={candidatId} />
+        <CoverageRate candidateId={candidateId} />
         <MeasureList state={etat} />
       </div>
     </div>

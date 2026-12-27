@@ -7,9 +7,9 @@ const FONT_TAMPON = '"Stencil Std", Stencil, "Rockwell Extra Bold", "Arial Black
  * Tampon rouge « ADMIS » (ou « ADMIS AVEC MENTION » / « ADMIS AVEC FÉLICITATIONS ») : case cochée, capitales épaisses, filet en dessous,
  * encre légèrement irrégulière. Sous 10/20, le tampon devient « RECALÉ » (case barrée d'une croix).
  */
-export function PassStamp({ scoreOutOf100: noteSur100 }: { scoreOutOf100: number }) {
+export function PassStamp({ scoreOutOf100 }: { scoreOutOf100: number }) {
   const idFiltre = `${useId()}-encre`
-  const resultat = examResultLabel(noteSur100)
+  const resultat = examResultLabel(scoreOutOf100)
   const recale = resultat === 'recale'
   const sousTitre =
     resultat === 'admis-felicitations'

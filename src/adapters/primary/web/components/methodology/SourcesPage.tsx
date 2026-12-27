@@ -8,16 +8,16 @@ interface Props {
   onNavigate: (href: string) => void
 }
 
-export function SourcesPage({ onNavigate: onNaviguer }: Props) {
-  const { getSourceRegistry: consulterRegistreSources } = useMethodologyContainer()
+export function SourcesPage({ onNavigate }: Props) {
+  const { getSourceRegistry } = useMethodologyContainer()
   const {
     total,
     nbCandidats,
-    verificationDate: dateVerification,
+    verificationDate,
     labelsCategories: SOURCE_CATEGORY_LABELS,
     ordreCategories: SOURCE_CATEGORY_ORDER,
-    byCategory: parCategorie,
-  } = consulterRegistreSources.execute()
+    byCategory,
+  } = getSourceRegistry.execute()
 
   return (
     <article className="mx-auto max-w-4xl rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-8">
@@ -27,13 +27,13 @@ export function SourcesPage({ onNavigate: onNaviguer }: Props) {
             Registre complet des sources — Présidentielle 2027
           </h1>
           <p className="mt-1 text-xs text-ink-soft sm:text-sm">
-            {total} références vérifiées (programmes des {nbCandidats} candidats, institutions et littérature académique) — mise à jour : {dateVerification}
+            {total} références vérifiées (programmes des {nbCandidats} candidats, institutions et littérature académique) — mise à jour : {verificationDate}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <InternalLink
             href={methodologyUrl()}
-            onNavigate={onNaviguer}
+            onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
           >
             <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -41,7 +41,7 @@ export function SourcesPage({ onNavigate: onNaviguer }: Props) {
           </InternalLink>
           <InternalLink
             href={homeUrl()}
-            onNavigate={onNaviguer}
+            onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
           >
             <span>Comparateur</span>
@@ -58,7 +58,7 @@ export function SourcesPage({ onNavigate: onNaviguer }: Props) {
         </p>
         <ul className="mt-2 flex flex-wrap gap-2 text-xs">
           {SOURCE_CATEGORY_ORDER.map((cat) => {
-            const count = parCategorie.get(cat)?.length ?? 0
+            const count = byCategory.get(cat)?.length ?? 0
             if (count === 0) return null
             return (
               <li key={cat}>
@@ -77,7 +77,7 @@ export function SourcesPage({ onNavigate: onNaviguer }: Props) {
 
       <div className="mt-6 space-y-6">
         {SOURCE_CATEGORY_ORDER.map((cat) => {
-          const list = parCategorie.get(cat) ?? []
+          const list = byCategory.get(cat) ?? []
           if (list.length === 0) return null
           return (
             <section key={cat} id={`cat-${cat}`} className="scroll-mt-4">

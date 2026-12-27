@@ -11,7 +11,7 @@ export interface PrecedentResult {
 export function createValidationModule(ctx: MacroContext, moteurOverride?: MacroEngine) {
   const BASELINE_2026 = ctx.baseline2026
   const moteur = moteurOverride ?? createMacroEngine(ctx)
-  const { computeBaselineTrajectory: computeBaselineTrajectory, simulateProgram: simulateProgram } = moteur
+  const { computeBaselineTrajectory, simulateProgram } = moteur
 
   const PROFIL_CONSTANT = [1, 1, 1, 1, 1, 1, 1, 1, 1] as const
   const PIB_REF = BASELINE_2026.nominalGdpBn

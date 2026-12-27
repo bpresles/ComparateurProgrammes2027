@@ -4,8 +4,8 @@ import type { HouseholdProfile } from './householdTax'
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { evaluateCandidatePublicServiceImpacts: evaluateCandidatePublicServiceImpacts } = _t.householdPublicServices
+const { computeComparison } = _t
+const { evaluateCandidatePublicServiceImpacts } = _t.householdPublicServices
 
 describe('servicesPublicsFoyer', () => {
   const comparaison = computeComparison('median')

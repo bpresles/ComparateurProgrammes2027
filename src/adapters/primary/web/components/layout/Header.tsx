@@ -21,17 +21,17 @@ const EXPLICATION_VERROUILLEE =
   'Qualité formelle : le programme est évalué appliqué à 100 % (hypothèse imposée), car cette note juge la qualité du programme proposé et non son exécution.'
 
 export function Header({
-  view: vue,
-  onNavigate: onNaviguer,
+  view,
+  onNavigate,
   scenario,
-  scenarioLocked: scenarioVerrouille,
-  onChangeScenario: onChangerScenario,
+  scenarioLocked,
+  onChangeScenario,
   theme,
-  onToggleTheme: onBasculerTheme,
+  onToggleTheme,
 }: Props) {
-  const { repositories: referentiels } = useAppContainer()
+  const { repositories } = useAppContainer()
   const { executionScenarios: EXECUTION_SCENARIOS, scenarioMeta: SCENARIO_META } =
-    referentiels.macro.getMacroContext().modelParameters
+    repositories.macro.getMacroContext().modelParameters
   const libelleTheme = theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'
 
   return (
@@ -43,7 +43,7 @@ export function Header({
             <div className="min-w-0">
               <InternalLink
                 href={homeUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="block text-lg font-extrabold leading-tight text-white hover:underline sm:text-2xl"
               >
                 Comparateur de programmes — Présidentielle 2027
@@ -57,10 +57,10 @@ export function Header({
           <div className="flex shrink-0 items-center gap-2">
             <InternalLink
               href={methodologyUrl()}
-              onNavigate={onNaviguer}
-              aria-current={vue === 'methode' ? 'page' : undefined}
+              onNavigate={onNavigate}
+              aria-current={view === 'methode' ? 'page' : undefined}
               className={`inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold transition-colors ${
-                vue === 'methode'
+                view === 'methode'
                   ? 'bg-white text-[#17212e] shadow-xs'
                   : 'bg-white/12 text-white hover:bg-white/22'
               }`}
@@ -71,7 +71,7 @@ export function Header({
             </InternalLink>
             <button
               type="button"
-              onClick={onBasculerTheme}
+              onClick={onToggleTheme}
               aria-label={libelleTheme}
               title={libelleTheme}
               className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/12 text-white transition-colors hover:bg-white/22"
@@ -117,14 +117,14 @@ export function Header({
               },
             ] as const
           ).map((item) => {
-            const actif = vue === item.id
+            const actif = view === item.id
             const Icone = item.icon
             return (
               <InternalLink
                 key={item.id}
                 href={item.href}
                 aria-current={actif ? 'page' : undefined}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   actif
                     ? 'bg-white text-[#17212e] shadow-xs'
@@ -147,7 +147,7 @@ export function Header({
               <span className="text-xs font-semibold uppercase tracking-wide text-white/80">
                 Hypothèse d’exécution
               </span>
-              {!scenarioVerrouille && (
+              {!scenarioLocked && (
                 <span
                   title={SCENARIO_META[scenario].tooltip}
                   aria-label={SCENARIO_META[scenario].tooltip}
@@ -158,7 +158,7 @@ export function Header({
               )}
             </div>
             <p className="mt-0.5 text-xs text-white/95 sm:text-sm" aria-live="polite">
-              {scenarioVerrouille ? EXPLICATION_VERROUILLEE : SCENARIO_META[scenario].legend}
+              {scenarioLocked ? EXPLICATION_VERROUILLEE : SCENARIO_META[scenario].legend}
             </p>
           </div>
 
@@ -169,7 +169,7 @@ export function Header({
           >
             {EXECUTION_SCENARIOS.map((opt) => {
               const actif = scenario === opt.id
-              const desactive = scenarioVerrouille && !actif
+              const desactive = scenarioLocked && !actif
               return (
                 <button
                   key={opt.id}
@@ -182,7 +182,7 @@ export function Header({
                       ? 'Hypothèse imposée en mode Qualité formelle'
                       : `${opt.legend} — ${opt.tooltip}`
                   }
-                  onClick={() => onChangerScenario(opt.id)}
+                  onClick={() => onChangeScenario(opt.id)}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     actif
                       ? 'bg-white text-[#17212e] shadow-xs'
@@ -191,7 +191,7 @@ export function Header({
                         : 'text-white/85 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  {scenarioVerrouille && actif && <Lock aria-hidden="true" className="h-3.5 w-3.5" />}
+                  {scenarioLocked && actif && <Lock aria-hidden="true" className="h-3.5 w-3.5" />}
                   <span>{opt.label}</span>
                 </button>
               )

@@ -23,10 +23,10 @@ export type TaxSchedulesByCandidate = Partial<Record<CandidateId, CandidateTaxSc
 export interface TaxBracket {
   from: number
   /** `null` pour la dernière tranche, sans plafond. */
-  a: number | null
+  to: number | null
   rate: number
 }
 
-export function scheduleBrackets({ thresholds: seuils, rate: taux }: Pick<ProgressiveTaxSchedule, 'thresholds' | 'rate'>): TaxBracket[] {
-  return seuils.map((de, i) => ({ from: de, a: seuils[i + 1] ?? null, rate: taux[i] }))
+export function scheduleBrackets({ thresholds, rate }: Pick<ProgressiveTaxSchedule, 'thresholds' | 'rate'>): TaxBracket[] {
+  return thresholds.map((from, i) => ({ from, to: thresholds[i + 1] ?? null, rate: rate[i] }))
 }

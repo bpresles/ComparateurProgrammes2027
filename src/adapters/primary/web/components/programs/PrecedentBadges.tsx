@@ -2,8 +2,8 @@ import { useAppContainer } from '../../context/AppContainerContext'
 
 /** Précédents cités par un impact, désignés par leur nom : l’identifiant interne n’est jamais affiché. */
 export function PrecedentBadges({ ids = [], className }: { ids?: readonly string[]; className: string }) {
-  const { repositories: referentiels } = useAppContainer()
-  const precedents = referentiels.programs.listSectoralPrecedents()
+  const { repositories } = useAppContainer()
+  const precedents = repositories.programs.listSectoralPrecedents()
   return ids.map((id) => {
     const precedent = precedents.find((p) => p.id === id)
     if (!precedent) return null

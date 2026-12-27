@@ -8,7 +8,7 @@ interface Props {
   onNavigate: (href: string) => void
 }
 
-export function LegalNoticePage({ onNavigate: onNaviguer }: Props) {
+export function LegalNoticePage({ onNavigate }: Props) {
   return (
     <article className="mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
@@ -21,7 +21,7 @@ export function LegalNoticePage({ onNavigate: onNaviguer }: Props) {
 
         <InternalLink
           href={homeUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />

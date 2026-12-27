@@ -40,10 +40,10 @@ const NIVEAUX_AVEC_MENTION: ReadonlySet<GradeLevel> = new Set(['assez-bien', 'bi
  * « Admis avec félicitations » dès 18/20 ; « Recalé » en dessous de 10/20.
  */
 export function examResultLabel(noteSur100: number): ExamResult {
-  const { level: niveau } = degreeGradeLabel(noteSur100)
-  if (niveau === 'felicitations') return 'admis-felicitations'
-  if (NIVEAUX_AVEC_MENTION.has(niveau)) return 'admis-mention'
-  return niveau === 'passable' ? 'admis' : 'recale'
+  const { level } = degreeGradeLabel(noteSur100)
+  if (level === 'felicitations') return 'admis-felicitations'
+  if (NIVEAUX_AVEC_MENTION.has(level)) return 'admis-mention'
+  return level === 'passable' ? 'admis' : 'recale'
 }
 
 /** Libellé d’une note sortie de sa graduation (les repères 0 et 100 ne sont pas des bornes). */

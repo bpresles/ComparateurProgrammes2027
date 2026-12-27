@@ -88,8 +88,8 @@ export interface AppContainer {
 }
 
 const AppContainerContext = createContext<AppContainer | null>(null)
-const MonCandidatContainerContext = createContext<MyCandidateContainer | null>(null)
-const MethodologieContainerContext = createContext<MethodologyContainer | null>(null)
+const MyCandidateContainerContext = createContext<MyCandidateContainer | null>(null)
+const MethodologyContainerContext = createContext<MethodologyContainer | null>(null)
 
 export function AppContainerProvider({
   container,
@@ -111,9 +111,9 @@ export function MyCandidateContainerProvider({
   children: ReactNode
 }) {
   return (
-    <MonCandidatContainerContext.Provider value={container}>
+    <MyCandidateContainerContext.Provider value={container}>
       {children}
-    </MonCandidatContainerContext.Provider>
+    </MyCandidateContainerContext.Provider>
   )
 }
 
@@ -125,9 +125,9 @@ export function MethodologyContainerProvider({
   children: ReactNode
 }) {
   return (
-    <MethodologieContainerContext.Provider value={container}>
+    <MethodologyContainerContext.Provider value={container}>
       {children}
-    </MethodologieContainerContext.Provider>
+    </MethodologyContainerContext.Provider>
   )
 }
 
@@ -140,20 +140,20 @@ export function useAppContainer(): AppContainer {
 }
 
 export function useMyCandidateContainer(): MyCandidateContainer {
-  const ctx = useContext(MonCandidatContainerContext)
+  const ctx = useContext(MyCandidateContainerContext)
   if (!ctx) {
     throw new Error(
-      'useMonCandidatContainer doit être utilisé à l’intérieur de <MonCandidatContainerProvider>.',
+      'useMyCandidateContainer doit être utilisé à l’intérieur de <MyCandidateContainerProvider>.',
     )
   }
   return ctx
 }
 
 export function useMethodologyContainer(): MethodologyContainer {
-  const ctx = useContext(MethodologieContainerContext)
+  const ctx = useContext(MethodologyContainerContext)
   if (!ctx) {
     throw new Error(
-      'useMethodologieContainer doit être utilisé à l’intérieur de <MethodologieContainerProvider>.',
+      'useMethodologyContainer doit être utilisé à l’intérieur de <MethodologyContainerProvider>.',
     )
   }
   return ctx

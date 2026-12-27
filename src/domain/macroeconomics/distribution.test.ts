@@ -15,14 +15,14 @@ import type { DistributionFlow, ProgramMeasure } from '../shared/types'
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { computeBaselineTrajectory: computeBaselineTrajectory, simulateProgram: simulateProgram } = _t.engine
+const { computeComparison } = _t
+const { computeBaselineTrajectory, simulateProgram } = _t.engine
 const {
   normalCdf,
   normalQuantile,
   quantileDistribution2024: distribution2024Quantile,
   distributionAEchelle: scaleDistribution,
-  computeDistributionIndicators: computeDistributionIndicators,
+  computeDistributionIndicators,
   elasticiteSmic: minWageElasticity,
   facteursEnergieNormalises: normalizedEnergyFactors,
   regleDistributionMesure: measureDistributionRule,

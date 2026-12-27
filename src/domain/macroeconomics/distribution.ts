@@ -328,8 +328,8 @@ export function createDistributionModule(cal: DistributionCalibration) {
       throw new Error('Distribution invalide : au moins deux revenus finis et positifs sont requis')
     }
     const revenus = [...moyennes].sort((a, b) => a - b)
-    const { average: moyenne, momentP } = quantileIntegrals(revenus)
-    const gini = moyenne > 0 ? clamp((2 * momentP) / moyenne - 1, 0, 1) : 0
+    const { average, momentP } = quantileIntegrals(revenus)
+    const gini = average > 0 ? clamp((2 * momentP) / average - 1, 0, 1) : 0
     const médian = classQuantiles(revenus, 0.5)
     const tauxPauvrete = rateBelowThreshold(revenus, 0.6 * médian)
 
@@ -581,18 +581,18 @@ export function createDistributionModule(cal: DistributionCalibration) {
       }
     }
 
-    const { cpiPricePassthrough: transmissionPrixConso, energyPriceShock: chocPrixEnergie } = measurePriceRule(mesure)
+    const { cpiPricePassthrough, energyPriceShock } = measurePriceRule(mesure)
 
-    if (transmissionPrixConso < 0 || transmissionPrixConso > 1) {
+    if (cpiPricePassthrough < 0 || cpiPricePassthrough > 1) {
       throw new Error(`Transmission prix invalide pour la mesure ${mesure.id}`)
     }
-    if (flux && transmissionPrixConso !== 0) {
+    if (flux && cpiPricePassthrough !== 0) {
       throw new Error(
         `Double compte revenu/prix à ventiler explicitement pour la mesure ${mesure.id}`,
       )
     }
 
-    return { incomeFlows: flux, cpiPricePassthrough: transmissionPrixConso, energyPriceShock: chocPrixEnergie }
+    return { incomeFlows: flux, cpiPricePassthrough: cpiPricePassthrough, energyPriceShock: energyPriceShock }
   }
 
 
@@ -607,9 +607,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
     point,
     base,
     base2026,
-    distributionFlows: fluxDistribution = [],
-    targetMinWagePct: smicCiblePct = 0,
-    cumulativeEnergyShockIndex: indiceChocEnergieCumul = 1,
+    distributionFlows = [],
+    targetMinWagePct = 0,
+    cumulativeEnergyShockIndex = 1,
     options,
   }: PointDistributionContext): PointDistributionBreakdown {
     const parametres: DistributionParameters = {
@@ -630,7 +630,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     )
     const facteurCommun = indiceRevenuBase * ratioPotentiel * ratioPrix
     const facteursEnergie = normalizedEnergyFactors(
-      Math.max(0.01, indiceChocEnergieCumul),
+      Math.max(0.01, cumulativeEnergyShockIndex),
       parametres.energyInflationLowHighRatio,
     )
 
@@ -670,8 +670,8 @@ export function createDistributionModule(cal: DistributionCalibration) {
     }
 
     const facteursSmic: number[] = Array.from({ length: n }, () => 1)
-    if (Math.abs(smicCiblePct) > 1e-12) {
-      const deltaLogSmic = Math.log1p(smicCiblePct / 100)
+    if (Math.abs(targetMinWagePct) > 1e-12) {
+      const deltaLogSmic = Math.log1p(targetMinWagePct / 100)
       for (let i = 0; i < n; i++) {
         const q = (i + 0.5) / n
         const facteur = Math.exp(
@@ -683,7 +683,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     }
 
     const fluxAjouts: number[][] = []
-    for (const flux of fluxDistribution) {
+    for (const flux of distributionFlows) {
       if (Math.abs(flux.incomeAmountBnConst) < 1e-12) continue
       const ajout = amountBreakdown(flux, point.year, parametres.cuGrowth)
       fluxAjouts.push(ajout)
@@ -708,8 +708,8 @@ export function createDistributionModule(cal: DistributionCalibration) {
    * Les mesures sont des niveaux annuels contrefactuels : elles ne sont jamais cumulées une seconde fois.
    */
   function distributionClassesAtPoint(contexte: PointDistributionContext): number[] {
-    const { finalAverages: moyennesFinales } = decomposeDistributionAtPoint(contexte)
-    return [...moyennesFinales].sort((a, b) => a - b)
+    const { finalAverages } = decomposeDistributionAtPoint(contexte)
+    return [...finalAverages].sort((a, b) => a - b)
   }
 
   /** Applique les canaux puis calcule les indicateurs sur les classes reclassées. */

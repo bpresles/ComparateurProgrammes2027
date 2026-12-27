@@ -71,7 +71,7 @@ export function createMacroEngine(ctx: MacroContext, distOverride?: Distribution
     legalTierRates: LEGAL_TIER_RATES,
   } = pm
   const dist = distOverride ?? createDistributionModule(cal)
-  const { applyDistributionAtPoint: applyDistributionAtPoint, regleDistributionMesure: measureDistributionRule } = dist
+  const { applyDistributionAtPoint, regleDistributionMesure: measureDistributionRule } = dist
 
   const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v))
 

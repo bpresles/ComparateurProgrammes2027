@@ -14,15 +14,15 @@ interface Props {
  * États visuels distincts : complétée (icône Check, cliquable), active (aria-current="step"),
  * verrouillée (disabled).
  */
-export function StepProgressBar({ activeStep: etapeActive, steps: etapes, onGoToStep: onAllerEtape }: Props) {
+export function StepProgressBar({ activeStep, steps, onGoToStep }: Props) {
   return (
     <nav
       aria-label="Étapes de la simulation"
       className="rounded-xl border border-line bg-surface p-2 shadow-xs sm:p-3"
     >
       <ol className="grid grid-cols-4 gap-1.5 sm:gap-2">
-        {etapes.map((e) => {
-          const active = e.number === etapeActive
+        {steps.map((e) => {
+          const active = e.number === activeStep
           const completee = e.completed && !active
           const verrouillee = !e.accessible && !active
 
@@ -32,7 +32,7 @@ export function StepProgressBar({ activeStep: etapeActive, steps: etapes, onGoTo
                 type="button"
                 aria-current={active ? 'step' : undefined}
                 disabled={verrouillee}
-                onClick={() => onAllerEtape(e.number)}
+                onClick={() => onGoToStep(e.number)}
                 className={`flex w-full items-center gap-1.5 rounded-lg border px-2 py-2 text-left transition-colors sm:gap-2 sm:px-3 sm:py-2.5 ${
                   active
                     ? 'border-brand bg-brand text-on-brand shadow-xs'

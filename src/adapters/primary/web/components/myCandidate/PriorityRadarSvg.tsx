@@ -47,14 +47,14 @@ function polygonPoints(
     .join(' ')
 }
 
-export function PriorityRadarSvg({ candidates: candidats, domainCount: nbDomaines }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+export function PriorityRadarSvg({ candidates, domainCount }: Props) {
+  const { repositories } = useAppContainer()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const baseId = useId()
   const titleId = `${baseId}-title`
   const descId = `${baseId}-desc`
 
-  const cleCandidats = candidats.map((c) => c.candidateId).join(',')
+  const cleCandidats = candidates.map((c) => c.candidateId).join(',')
   const [masques, setMasques] = useState<ReadonlySet<CandidateId>>(() => new Set())
   const [prevCleCandidats, setPrevCleCandidats] = useState(cleCandidats)
   if (prevCleCandidats !== cleCandidats) {
@@ -62,10 +62,10 @@ export function PriorityRadarSvg({ candidates: candidats, domainCount: nbDomaine
     setMasques(new Set())
   }
 
-  const premier = candidats[0]
+  const premier = candidates[0]
   if (!premier) return null
 
-  const n = Math.max(3, Math.min(nbDomaines, premier.priorityDetails.length || nbDomaines))
+  const n = Math.max(3, Math.min(domainCount, premier.priorityDetails.length || domainCount))
   const modeLarge = n > 5
   const viewBox = modeLarge ? '0 0 520 440' : '0 0 320 280'
   const cx = modeLarge ? 260 : 160
@@ -79,7 +79,7 @@ export function PriorityRadarSvg({ candidates: candidats, domainCount: nbDomaine
     (d) => PROGRAM_CATEGORIES_BY_ID[d.categoryId]?.shortLabel ?? d.categoryId,
   )
 
-  const candidatsVisiblesAvecIndex = candidats
+  const candidatsVisiblesAvecIndex = candidates
     .map((cand, idx) => ({ cand, idx }))
     .filter(({ cand }) => !masques.has(cand.candidateId))
 
@@ -214,7 +214,7 @@ export function PriorityRadarSvg({ candidates: candidats, domainCount: nbDomaine
         aria-label="Afficher ou masquer des candidats sur le radar"
         className="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-xs"
       >
-        {candidats.map((cand, idx) => {
+        {candidates.map((cand, idx) => {
           const estVisible = !masques.has(cand.candidateId)
           const dash = TIRETS_PAR_INDEX[idx] ?? '4 4'
           return (

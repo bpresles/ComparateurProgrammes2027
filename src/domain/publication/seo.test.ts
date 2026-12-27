@@ -4,14 +4,14 @@ import { normalizePathname } from '../navigation/routes'
 import { DEFAULT_SITE_URL, LICENSE_URL, PARENT_SITE_URL } from './siteConstants'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison, resolveNavigation: resoudreNavigation } = _t
-const { buildPageMetadata, serializeHeadHtml: serializeHeadHtml } = _t.seoMetadata
+const { computeComparison, resolveNavigation } = _t
+const { buildPageMetadata, serializeHeadHtml } = _t.seoMetadata
 const { buildLlmsTxt } = _t.aiExports
-const listStaticRoutes = () => resoudreNavigation.listStaticRoutes()
+const listStaticRoutes = () => resolveNavigation.listStaticRoutes()
 const readComparatorRoute = (pathname: string, search = '') =>
-  resoudreNavigation.readRoute(pathname, search)
-const buildComparatorUrl = (etat: Parameters<typeof resoudreNavigation.buildUrl>[0]) =>
-  resoudreNavigation.buildUrl(etat)
+  resolveNavigation.readRoute(pathname, search)
+const buildComparatorUrl = (etat: Parameters<typeof resolveNavigation.buildUrl>[0]) =>
+  resolveNavigation.buildUrl(etat)
 
 describe('SEO — routes canoniques, métadonnées et données structurées', () => {
   const comparaison = computeComparison('median')

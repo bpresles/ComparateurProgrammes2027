@@ -6,12 +6,12 @@ import { useAsyncLoad } from '../../hooks/useAsyncLoad'
 
 /** Accès, depuis une fiche, aux mesures du registre qu’elle couvre. */
 export function RecordedMeasures(props: MeasuresRequest & { candidateName: string; axisLabel: string }) {
-  const { countAxisMeasures: compterMesuresAxe } = useAppContainer()
-  const { candidateId: candidatId, axisId: axeId } = props
+  const { countAxisMeasures } = useAppContainer()
+  const { candidateId, axisId } = props
   const [ouvert, setOuvert] = useState(false)
   const charger = useCallback(
-    () => compterMesuresAxe.execute({ candidateId: candidatId, axisId: axeId }),
-    [compterMesuresAxe, candidatId, axeId],
+    () => countAxisMeasures.execute({ candidateId: candidateId, axisId: axisId }),
+    [countAxisMeasures, candidateId, axisId],
   )
   const nombre = useAsyncLoad(charger)
   const fermer = useCallback(() => setOuvert(false), [])

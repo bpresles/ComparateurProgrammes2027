@@ -11,33 +11,33 @@ export interface ProgressBarStep {
 }
 
 export function computeEffectiveStep({
-  step: etape,
-  step1Valid: etape1Valide,
-  step2Completed: etape2Completee,
-  step3Valid: etape3Valide,
+  step,
+  step1Valid,
+  step2Completed,
+  step3Valid,
 }: {
   step: MyCandidateStep
   step1Valid: boolean
   step2Completed: boolean
   step3Valid: boolean
 }): MyCandidateStep {
-  if (etape === 4 && !(etape2Completee && etape3Valide)) {
-    return !etape1Valide ? 1 : !etape2Completee ? 2 : 3
+  if (step === 4 && !(step2Completed && step3Valid)) {
+    return !step1Valid ? 1 : !step2Completed ? 2 : 3
   }
-  if (etape === 3 && !etape2Completee) {
-    return !etape1Valide ? 1 : 2
+  if (step === 3 && !step2Completed) {
+    return !step1Valid ? 1 : 2
   }
-  if (etape === 2 && !etape1Valide) {
+  if (step === 2 && !step1Valid) {
     return 1
   }
-  return etape
+  return step
 }
 
 export function buildProgressBarSteps({
-  step1Valid: etape1Valide,
-  step2Completed: etape2Completee,
-  step3Valid: etape3Valide,
-  step4Completed: etape4Completee,
+  step1Valid,
+  step2Completed,
+  step3Valid,
+  step4Completed,
 }: {
   step1Valid: boolean
   step2Completed: boolean
@@ -49,29 +49,29 @@ export function buildProgressBarSteps({
       number: 1,
       title: 'Votre foyer',
       shortTitle: 'Foyer',
-      completed: etape1Valide,
+      completed: step1Valid,
       accessible: true,
     },
     {
       number: 2,
       title: 'Vos priorités',
       shortTitle: 'Priorités',
-      completed: etape2Completee,
-      accessible: etape1Valide,
+      completed: step2Completed,
+      accessible: step1Valid,
     },
     {
       number: 3,
       title: 'Vos souhaits & choix',
       shortTitle: 'Souhaits',
-      completed: etape3Valide,
-      accessible: etape2Completee,
+      completed: step3Valid,
+      accessible: step2Completed,
     },
     {
       number: 4,
       title: 'Votre résultat',
       shortTitle: 'Résultat',
-      completed: etape4Completee,
-      accessible: etape2Completee && etape3Valide,
+      completed: step4Completed,
+      accessible: step2Completed && step3Valid,
     },
   ]
 }

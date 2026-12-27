@@ -47,18 +47,18 @@ function formatAmplitude(amplitude: number): string {
 
 export function CategoryScoreCard({
   evaluation,
-  evaluationMode: modeEvaluation,
-  columnIndex: indexColonne,
-  columnCount: nbColonnes,
-  onReplaceCandidate: onRemplacerCandidat,
-  onRemoveColumn: onRetirerColonne,
-  onOpenProfile: onOuvrirFiche,
-  onNavigate: onNaviguer,
+  evaluationMode,
+  columnIndex,
+  columnCount,
+  onReplaceCandidate,
+  onRemoveColumn,
+  onOpenProfile,
+  onNavigate,
 }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const CANDIDATES_SPECTRUM = referentiels.candidates.listCandidatesSpectrum()
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
-  const SOURCES = referentiels.sources.getSources()
+  const { repositories } = useAppContainer()
+  const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
+  const SOURCES = repositories.sources.getSources()
   const [detailOuvert, setDetailOuvert] = useState(false)
   const estClient = useSyncExternalStore(
     () => () => {},
@@ -68,7 +68,7 @@ export function CategoryScoreCard({
   const candidat = CANDIDATES_SPECTRUM.find((c) => c.id === evaluation.candidateId)!
   const noteFond = formatNumber(evaluation.substanceEvaluation.exactSum, 1)
   const noteFormelle = formatNumber(evaluation.formalEvaluation.exactSum, 1)
-  const estModeFond = modeEvaluation === 'fond'
+  const estModeFond = evaluationMode === 'fond'
   const scoreActifExact = estModeFond
     ? evaluation.substanceEvaluation.exactSum
     : evaluation.formalEvaluation.exactSum
@@ -89,13 +89,13 @@ export function CategoryScoreCard({
             />
             {estClient ? (
               <>
-                <label htmlFor={`select-colonne-${indexColonne}`} className="sr-only">
-                  Candidat de la colonne {indexColonne + 1}
+                <label htmlFor={`select-colonne-${columnIndex}`} className="sr-only">
+                  Candidat de la colonne {columnIndex + 1}
                 </label>
                 <select
-                  id={`select-colonne-${indexColonne}`}
+                  id={`select-colonne-${columnIndex}`}
                   value={candidat.id}
-                  onChange={(e) => onRemplacerCandidat(indexColonne, e.target.value as CandidateId)}
+                  onChange={(e) => onReplaceCandidate(columnIndex, e.target.value as CandidateId)}
                   className="min-w-0 flex-1 truncate rounded-md border border-line bg-surface-alt px-2 py-1 text-sm font-bold text-ink focus:border-brand"
                 >
                   {CANDIDATES_SPECTRUM.map((c) => (
@@ -112,10 +112,10 @@ export function CategoryScoreCard({
             )}
           </div>
 
-          {nbColonnes > 1 && (
+          {columnCount > 1 && (
             <button
               type="button"
-              onClick={() => onRetirerColonne(indexColonne)}
+              onClick={() => onRemoveColumn(columnIndex)}
               aria-label={`Retirer ${candidat.name} de la comparaison`}
               title={`Retirer ${candidat.name}`}
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line text-ink-soft transition-colors hover:bg-neutre-soft hover:text-ink"
@@ -130,7 +130,7 @@ export function CategoryScoreCard({
           <div className="flex shrink-0 items-center gap-2">
             <InternalLink
               href={candidateUrl(candidat.id)}
-              onNavigate={onNaviguer}
+              onNavigate={onNavigate}
               className="font-semibold text-brand hover:underline"
             >
               Bulletin
@@ -138,7 +138,7 @@ export function CategoryScoreCard({
             <span aria-hidden="true" className="text-line">·</span>
             <button
               type="button"
-              onClick={() => onOuvrirFiche(candidat.id)}
+              onClick={() => onOpenProfile(candidat.id)}
               className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
             >
               <FileText aria-hidden="true" className="h-3 w-3" />

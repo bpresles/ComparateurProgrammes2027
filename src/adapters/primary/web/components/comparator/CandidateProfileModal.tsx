@@ -11,15 +11,15 @@ import { CoverageRate } from '../registry/CoverageRate'
 import { TaxBracketTable } from './TaxBracketTable'
 
 export function UnderstandProgramsSection({
-  onOpenProfile: onOuvrirFiche,
-  onNavigate: onNaviguer,
+  onOpenProfile,
+  onNavigate,
 }: {
   onOpenProfile: (id: CandidateId) => void
   onNavigate: (href: string) => void
 }) {
-  const { repositories: referentiels } = useAppContainer()
-  const CANDIDATES = referentiels.candidates.listCandidates()
-  const CATEGORIES_COUNT = referentiels.programs.getCategoryMetadata().categoriesCount
+  const { repositories } = useAppContainer()
+  const CANDIDATES = repositories.candidates.listCandidates()
+  const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
   return (
     <section
       aria-label="Comprendre chaque programme"
@@ -51,14 +51,14 @@ export function UnderstandProgramsSection({
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2 text-xs">
               <InternalLink
                 href={candidateUrl(c.id)}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="font-semibold text-brand hover:underline"
               >
                 Bulletin complet →
               </InternalLink>
               <button
                 type="button"
-                onClick={() => onOuvrirFiche(c.id)}
+                onClick={() => onOpenProfile(c.id)}
                 className="font-medium text-ink-soft hover:text-brand hover:underline"
               >
                 Aperçu chiffré
@@ -72,30 +72,30 @@ export function UnderstandProgramsSection({
 }
 
 export function CandidateCostingDetails({
-  candidate: candidat,
-  headingLevel: niveauTitre = 'h3',
+  candidate,
+  headingLevel = 'h3',
 }: {
   candidate: CandidateProgram
   headingLevel?: 'h3' | 'h4'
 }) {
-  const { repositories: referentiels } = useAppContainer()
-  const CATEGORY_DIRECTION = referentiels.macro.getMacroContext().modelParameters.categoryDirection
-  const SOURCES = referentiels.sources.getSources()
-  const Titre = niveauTitre
-  const depenses = candidat.measures.filter(
+  const { repositories } = useAppContainer()
+  const CATEGORY_DIRECTION = repositories.macro.getMacroContext().modelParameters.categoryDirection
+  const SOURCES = repositories.sources.getSources()
+  const Titre = headingLevel
+  const depenses = candidate.measures.filter(
     (m) => !m.internalGovTransfer && CATEGORY_DIRECTION[m.category] === 'depense',
   )
-  const recettes = candidat.measures.filter(
+  const recettes = candidate.measures.filter(
     (m) => !m.internalGovTransfer && CATEGORY_DIRECTION[m.category] === 'recette',
   )
-  const transfertsInternes = candidat.measures.filter((m) => m.internalGovTransfer)
+  const transfertsInternes = candidate.measures.filter((m) => m.internalGovTransfer)
 
   return (
     <div className="space-y-4">
       <div>
         <Titre className="text-sm font-bold text-ink">En bref</Titre>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink">
-          {candidat.summaryPoints.map((pt, idx) => (
+          {candidate.summaryPoints.map((pt, idx) => (
             <li key={idx}>{pt}</li>
           ))}
         </ul>
@@ -153,10 +153,10 @@ export function CandidateCostingDetails({
         </div>
       </div>
 
-      {(candidat.levers.offGovernmentInvestment ||
-        candidat.levers.monetaryInterestLevers ||
-        candidat.levers.equityPurchasesDebtBn ||
-        candidat.levers.migrationActivePopulationM ||
+      {(candidate.levers.offGovernmentInvestment ||
+        candidate.levers.monetaryInterestLevers ||
+        candidate.levers.equityPurchasesDebtBn ||
+        candidate.levers.migrationActivePopulationM ||
         transfertsInternes.length > 0) && (
         <div className="rounded-lg border border-line bg-surface-alt p-3 text-xs">
           <Titre className="font-bold text-ink">
@@ -176,37 +176,37 @@ export function CandidateCostingDetails({
                 )}
               </li>
             ))}
-            {candidat.levers.offGovernmentInvestment && (
+            {candidate.levers.offGovernmentInvestment && (
               <li>
-                • {candidat.levers.offGovernmentInvestment.description} :{' '}
+                • {candidate.levers.offGovernmentInvestment.description} :{' '}
                 <strong className="nombre text-ink">
-                  {formatBn(candidat.levers.offGovernmentInvestment.fullYearAmount, { sign: true })}/an
+                  {formatBn(candidate.levers.offGovernmentInvestment.fullYearAmount, { sign: true })}/an
                 </strong>
               </li>
             )}
-            {candidat.levers.monetaryInterestLevers && (
+            {candidate.levers.monetaryInterestLevers && (
               <li>
-                • {candidat.levers.monetaryInterestLevers.description} : jusqu’à{' '}
+                • {candidate.levers.monetaryInterestLevers.description} : jusqu’à{' '}
                 <strong className="nombre text-ink">
-                  {formatBn(candidat.levers.monetaryInterestLevers.maxFullYearAmount)}/an
+                  {formatBn(candidate.levers.monetaryInterestLevers.maxFullYearAmount)}/an
                 </strong>{' '}
                 (plafond initial, amorti avec le stock BCE).
               </li>
             )}
-            {candidat.levers.equityPurchasesDebtBn &&
-              Object.entries(candidat.levers.equityPurchasesDebtBn).map(([an, md]) => (
+            {candidate.levers.equityPurchasesDebtBn &&
+              Object.entries(candidate.levers.equityPurchasesDebtBn).map(([an, md]) => (
                 <li key={an}>
                   • Acquisition de titres publics en {an} (inscrite en dette hors déficit SEC 2010, portée en intérêts au taux OAT de marché) :{' '}
                   <strong className="nombre text-ink">{formatBn(md, { sign: true })}</strong>
                 </li>
               ))}
-            {candidat.levers.migrationActivePopulationM && (
+            {candidate.levers.migrationActivePopulationM && (
               <li>
-                • {candidat.levers.migrationActivePopulationM.description} :{' '}
+                • {candidate.levers.migrationActivePopulationM.description} :{' '}
                 <strong className="nombre text-ink">
-                  {candidat.levers.migrationActivePopulationM.targetActiveMillions >= 0 ? '+' : '−'}
+                  {candidate.levers.migrationActivePopulationM.targetActiveMillions >= 0 ? '+' : '−'}
                   {Math.round(
-                    Math.abs(candidat.levers.migrationActivePopulationM.targetActiveMillions) *
+                    Math.abs(candidate.levers.migrationActivePopulationM.targetActiveMillions) *
                       1_000_000,
                   ).toLocaleString('fr-FR')}{' '}
                   actifs à horizon 2035
@@ -217,14 +217,14 @@ export function CandidateCostingDetails({
         </div>
       )}
 
-      <TaxBracketTable candidateId={candidat.id} headingLevel={niveauTitre} />
+      <TaxBracketTable candidateId={candidate.id} headingLevel={headingLevel} />
 
-      <CoverageRate candidateId={candidat.id} />
+      <CoverageRate candidateId={candidate.id} />
 
       <div className="border-t border-line pt-3">
         <Titre className="text-sm font-bold text-ink">Sources consultées</Titre>
         <ul className="mt-2 space-y-1.5 text-xs">
-          {candidat.primaryRefs.map((refId) => {
+          {candidate.primaryRefs.map((refId) => {
             const s = SOURCES[refId]
             return (
               <li key={s.id} className="flex items-start justify-between gap-2">
@@ -250,27 +250,27 @@ export function CandidateCostingDetails({
 }
 
 export function CandidateProfileModal({
-  candidateId: candidatId,
-  onClose: onFermer,
-  onNavigate: onNaviguer,
+  candidateId,
+  onClose,
+  onNavigate,
 }: {
   candidateId: CandidateId | null
   onClose: () => void
   onNavigate: (href: string) => void
 }) {
-  const { repositories: referentiels } = useAppContainer()
-  const CANDIDATES = referentiels.candidates.listCandidates()
-  const CATEGORIES_COUNT = referentiels.programs.getCategoryMetadata().categoriesCount
-  const candidat = candidatId ? CANDIDATES.find((c) => c.id === candidatId) ?? null : null
+  const { repositories } = useAppContainer()
+  const CANDIDATES = repositories.candidates.listCandidates()
+  const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
+  const candidat = candidateId ? CANDIDATES.find((c) => c.id === candidateId) ?? null : null
 
   useEffect(() => {
     if (!candidat) return
     const surTouche = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onFermer()
+      if (e.key === 'Escape') onClose()
     }
     window.addEventListener('keydown', surTouche)
     return () => window.removeEventListener('keydown', surTouche)
-  }, [candidat, onFermer])
+  }, [candidat, onClose])
 
   if (!candidat) return null
 
@@ -281,7 +281,7 @@ export function CandidateProfileModal({
       aria-modal="true"
       aria-labelledby="titre-fiche-candidat"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onFermer()
+        if (e.target === e.currentTarget) onClose()
       }}
     >
       <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-xl sm:p-6">
@@ -302,7 +302,7 @@ export function CandidateProfileModal({
 
           <button
             type="button"
-            onClick={onFermer}
+            onClick={onClose}
             aria-label="Fermer la fiche du candidat"
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-soft hover:bg-neutre-soft hover:text-ink"
           >
@@ -318,8 +318,8 @@ export function CandidateProfileModal({
           <InternalLink
             href={candidateUrl(candidat.id)}
             onNavigate={(href) => {
-              onFermer()
-              onNaviguer(href)
+              onClose()
+              onNavigate(href)
             }}
             className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-on-brand transition-opacity hover:opacity-90"
           >

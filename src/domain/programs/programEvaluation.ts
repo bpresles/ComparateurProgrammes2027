@@ -69,7 +69,7 @@ export function createProgramEvaluationModule(
     comparaison: FullComparison,
   ): CategoryEvaluation {
     const mesures = ctx.thematicPrograms[categorieId].measuresByCandidate[candidatId]
-    const { formalEvaluation: evaluationFormelle, ratios } = computeMeasuresFormalEvaluation(
+    const { formalEvaluation, ratios } = computeMeasuresFormalEvaluation(
       mesures,
       FORMAL_QUALITY_SCENARIO,
     )
@@ -82,7 +82,7 @@ export function createProgramEvaluationModule(
       exactSum: evaluationFond.exactSum,
       finalScore: evaluationFond.finalScore,
       substanceEvaluation: evaluationFond,
-      formalEvaluation: evaluationFormelle,
+      formalEvaluation: formalEvaluation,
       ratios,
     }
   }

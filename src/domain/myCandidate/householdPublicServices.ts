@@ -43,8 +43,8 @@ export function createHouseholdPublicServicesModule(deps: {
   taxModule?: HouseholdTaxModule
 }) {
   const THEMATIC_PROGRAMS = deps.programsContext.thematicPrograms
-  const { computeCategoryEvaluation: computeCategoryEvaluation } = createProgramEvaluationModule(deps.programsContext)
-  const { normalizeHouseholdProfile: normalizeHouseholdProfile } = deps.taxModule ?? createHouseholdTaxModule({
+  const { computeCategoryEvaluation } = createProgramEvaluationModule(deps.programsContext)
+  const { normalizeHouseholdProfile } = deps.taxModule ?? createHouseholdTaxModule({
     taxation: deps.taxation,
     taxSchedules: deps.taxSchedules,
     distributionCalibration: deps.distributionCalibration,

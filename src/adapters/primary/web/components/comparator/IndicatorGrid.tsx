@@ -86,17 +86,17 @@ interface Props {
 }
 
 export function IndicatorGrid({
-  comparison: comparaison,
-  activeSeries: seriesActives,
-  hoveredYear: anneeSurvolee,
-  onHoverYear: onSurvolAnnee,
+  comparison,
+  activeSeries,
+  hoveredYear,
+  onHoverYear,
 }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const ALL_SERIES = referentiels.candidates.listAllSeries()
-  const { years: YEARS, modelParameters: parametresModele } = referentiels.macro.getMacroContext()
-  const SCENARIO_META = parametresModele.scenarioMeta
-  const metasActives = ALL_SERIES.filter((m) => seriesActives.includes(m.id))
-  const metaScenario = SCENARIO_META[comparaison.scenario]
+  const { repositories } = useAppContainer()
+  const ALL_SERIES = repositories.candidates.listAllSeries()
+  const { years: YEARS, modelParameters } = repositories.macro.getMacroContext()
+  const SCENARIO_META = modelParameters.scenarioMeta
+  const metasActives = ALL_SERIES.filter((m) => activeSeries.includes(m.id))
+  const metaScenario = SCENARIO_META[comparison.scenario]
 
   return (
     <section aria-label="Trajectoires des neuf indicateurs économiques de 2026 à 2035" className="space-y-3">
@@ -127,10 +127,10 @@ export function IndicatorGrid({
             shortName: meta.shortName,
             color: meta.colorVar,
             dashed: meta.dashed,
-            values: comparaison.byId[meta.id].points.map((p) => p[ind.key]),
+            values: comparison.byId[meta.id].points.map((p) => p[ind.key]),
           }))
 
-          const ptsBase = comparaison.baseline.points
+          const ptsBase = comparison.baseline.points
           return (
             <IndicatorCard
               key={ind.key}
@@ -144,8 +144,8 @@ export function IndicatorGrid({
               baselineValue2035={ptsBase[ptsBase.length - 1][ind.key]}
               benchmark={ind.benchmark}
               zeroLine={ind.zeroLine}
-              hoveredYear={anneeSurvolee}
-              onHoverYear={onSurvolAnnee}
+              hoveredYear={hoveredYear}
+              onHoverYear={onHoverYear}
             />
           )
         })}

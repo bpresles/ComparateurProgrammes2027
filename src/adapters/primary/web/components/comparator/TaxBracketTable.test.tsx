@@ -7,7 +7,7 @@ import { TaxBracketTable } from './TaxBracketTable'
 
 afterEach(() => mock.restore())
 
-describe('BaremeImpot', () => {
+describe('TaxBracketTable', () => {
   const { wrap } = createWebTestContainer()
 
   it('n’affiche rien et ne calcule rien pour un candidat sans barème publié', () => {
@@ -18,8 +18,8 @@ describe('BaremeImpot', () => {
 
   it('affiche les deux barèmes avec leur origine propre et rappelle l’ancien', () => {
     const tranches = spyOn(modele, 'scheduleBrackets').mockReturnValue([
-      { from: 0, a: 7200, rate: 6.5 },
-      { from: 7200, a: null, rate: 70 },
+      { from: 0, to: 7200, rate: 6.5 },
+      { from: 7200, to: null, rate: 70 },
     ])
     const html = renderToStaticMarkup(wrap(<TaxBracketTable candidateId="melenchon" headingLevel="h4" />))
     const bareme = TAX_SCHEDULES.melenchon!

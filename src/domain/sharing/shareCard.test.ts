@@ -15,7 +15,7 @@ import {
 
 const _t = createTestModules()
 const categories = _t.programs.listCategories()
-const { computeMyCandidate: computeMyCandidate, buildPriorityOrder: buildPriorityOrder } = _t.myCandidate
+const { computeMyCandidate, buildPriorityOrder } = _t.myCandidate
 const renduCarte = createCanvasCardRenderer()
 
 const buildShareCardContent = (r: MyCandidateResult) =>

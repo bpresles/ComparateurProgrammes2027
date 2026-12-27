@@ -5,9 +5,9 @@ import type { FullComparison } from '../macroeconomics/comparator'
 import { createTestModules } from '../../composition/testHelper'
 
 const _t = createTestModules()
-const { computeComparison: computeComparison } = _t
-const { computeRanking: computeRanking } = _t.ranking
-const { simulateProgram: simulateProgram } = _t.engine
+const { computeComparison } = _t
+const { computeRanking } = _t.ranking
+const { simulateProgram } = _t.engine
 
 const SCENARIOS: readonly ExecutionScenario[] = ['median', 'rupture', '100']
 const MONTANTS = [10, 30, 60, 100] as const

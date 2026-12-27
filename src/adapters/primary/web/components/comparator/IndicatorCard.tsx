@@ -17,52 +17,52 @@ interface Props {
 }
 
 export function IndicatorCard({
-  title: titre,
-  subtitle: sousTitre,
-  unit: unite,
-  years: annees,
+  title,
+  subtitle,
+  unit,
+  years,
   series,
-  value2026: valeur2026,
-  baselineValue2035: valeurBase2035,
-  decimals: decimales = 1,
-  benchmark: repere,
-  zeroLine: ligneZero = false,
-  hoveredYear: anneeSurvolee,
-  onHoverYear: onSurvolAnnee,
+  value2026,
+  baselineValue2035,
+  decimals = 1,
+  benchmark,
+  zeroLine = false,
+  hoveredYear,
+  onHoverYear,
 }: Props) {
   return (
     <article className="rounded-xl border border-line bg-surface p-4 shadow-xs sm:p-5">
       <div className="mb-2 flex items-start justify-between gap-2">
         <div>
           <h3 className="text-base font-bold text-ink">
-            {titre} <span className="font-normal text-ink-soft">({unite})</span>
+            {title} <span className="font-normal text-ink-soft">({unit})</span>
           </h3>
-          <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">{sousTitre}</p>
+          <p className="mt-0.5 text-xs text-ink-soft sm:text-sm">{subtitle}</p>
         </div>
       </div>
 
       <ComparisonCurves
-        title={`${titre} (${unite})`}
-        description={`${sousTitre} Trajectoire annuelle comparée de 2026 à 2035.`}
-        years={annees}
+        title={`${title} (${unit})`}
+        description={`${subtitle} Trajectoire annuelle comparée de 2026 à 2035.`}
+        years={years}
         series={series}
-        unit={unite}
-        decimals={decimales}
-        benchmark={repere}
-        zeroLine={ligneZero}
-        hoveredYear={anneeSurvolee}
-        onHoverYear={onSurvolAnnee}
+        unit={unit}
+        decimals={decimals}
+        benchmark={benchmark}
+        zeroLine={zeroLine}
+        hoveredYear={hoveredYear}
+        onHoverYear={onHoverYear}
       />
 
       <p className="mt-2.5 border-t border-line/60 pt-2 text-xs text-ink-soft">
         Point de départ 2026 :{' '}
         <strong className="nombre text-ink">
-          {formatNumber(valeur2026, decimales)} {unite}
+          {formatNumber(value2026, decimals)} {unit}
         </strong>
         {' · '}
         Sans réforme en 2035 :{' '}
         <strong className="nombre text-ink">
-          {formatNumber(valeurBase2035, decimales)} {unite}
+          {formatNumber(baselineValue2035, decimals)} {unit}
         </strong>
       </p>
     </article>

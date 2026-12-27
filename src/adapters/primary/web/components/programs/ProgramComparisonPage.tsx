@@ -135,9 +135,9 @@ function formatAmplitudePill(amplitude: number): string {
 }
 
 function MeasureCell({
-  measure: mesure,
-  modelMeasures: mesuresModele,
-  registry: registre,
+  measure,
+  modelMeasures,
+  registry,
   sources,
 }: {
   measure: ThematicMeasure
@@ -145,8 +145,8 @@ function MeasureCell({
   registry: ComponentProps<typeof RecordedMeasures>
   sources: Readonly<Record<SourceId, SourceReference>>
 }) {
-  const estVide = mesure.precisionLevel === 'non-precise'
-  const statut = STATUT_BADGES[mesure.precisionLevel]
+  const estVide = measure.precisionLevel === 'non-precise'
+  const statut = STATUT_BADGES[measure.precisionLevel]
 
   return (
     <div
@@ -163,9 +163,9 @@ function MeasureCell({
           >
             {statut.label}
           </span>
-          {mesure.numericBadge && (
+          {measure.numericBadge && (
             <span className="nombre inline-flex items-center rounded-full border border-line bg-surface-alt px-2 py-0.5 text-[11px] font-bold text-ink">
-              {mesure.numericBadge}
+              {measure.numericBadge}
             </span>
           )}
         </div>
@@ -175,20 +175,20 @@ function MeasureCell({
             estVide ? 'text-ink-soft' : 'text-ink'
           }`}
         >
-          {mesure.title}
+          {measure.title}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{mesure.summary}</p>
-        <DisputedAmounts measures={mesuresModele} ids={mesure.modelMeasures} />
-        <MeasureNoticeBadge notice={mesure.notice} />
-        <RecordedMeasures {...registre} />
+        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{measure.summary}</p>
+        <DisputedAmounts measures={modelMeasures} ids={measure.modelMeasures} />
+        <MeasureNoticeBadge notice={measure.notice} />
+        <RecordedMeasures {...registry} />
 
-        {mesure.substanceImpacts && mesure.substanceImpacts.length > 0 && (
+        {measure.substanceImpacts && measure.substanceImpacts.length > 0 && (
           <div className="mt-2 space-y-1.5 border-t border-line/60 pt-2">
-            {mesure.substanceImpacts.map((imp, idx) => {
+            {measure.substanceImpacts.map((imp, idx) => {
               const badge = BADGE_PREUVE_COURT[imp.evidenceLevel]
               return (
                 <div
-                  key={`${mesure.axisId}-imp-${idx}`}
+                  key={`${measure.axisId}-imp-${idx}`}
                   className="rounded-lg border border-line/70 bg-surface-alt/70 p-2 text-[11px] leading-snug"
                 >
                   <div className="flex flex-wrap items-center gap-1">
@@ -229,7 +229,7 @@ function MeasureCell({
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-line/60 pt-2">
-        {mesure.refs.map((refId) => {
+        {measure.refs.map((refId) => {
           const s = sources[refId]
           return (
             <a
@@ -251,22 +251,22 @@ function MeasureCell({
 }
 
 export function ProgramComparisonPage({
-  comparison: comparaison,
-  category: categorie,
-  evaluationMode: modeEvaluation,
-  onChangeEvaluationMode: onChangerModeEvaluation,
-  comparedCandidates: candidatsCompares,
-  onToggleCandidate: onBasculerCandidat,
-  onReplaceCandidate: onRemplacerCandidat,
-  onAddCandidate: onAjouterCandidat,
-  onShowAllCandidates: onAfficherTousCandidats,
-  onRemoveCandidate: onRetirerCandidat,
-  onOpenProfile: onOuvrirFiche,
-  onNavigate: onNaviguer,
+  comparison,
+  category,
+  evaluationMode,
+  onChangeEvaluationMode,
+  comparedCandidates,
+  onToggleCandidate,
+  onReplaceCandidate,
+  onAddCandidate,
+  onShowAllCandidates,
+  onRemoveCandidate,
+  onOpenProfile,
+  onNavigate,
 }: Props) {
-  const { repositories: referentiels, evaluateDomainPrograms: evaluerProgrammesDomaine, getRanking: consulterClassement } = useAppContainer()
-  const CANDIDATES = referentiels.candidates.listCandidates()
-  const CANDIDATES_SPECTRUM = referentiels.candidates.listCandidatesSpectrum()
+  const { repositories, evaluateDomainPrograms, getRanking } = useAppContainer()
+  const CANDIDATES = repositories.candidates.listCandidates()
+  const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
   const MAX_CANDIDATS_COMPARES = CANDIDATES.length
   const CANDIDATS_PAR_ID = useMemo(
     () =>
@@ -277,17 +277,17 @@ export function ProgramComparisonPage({
       ),
     [CANDIDATES],
   )
-  const SCENARIO_META = referentiels.macro.getMacroContext().modelParameters.scenarioMeta
-  const PROGRAM_CATEGORIES = referentiels.programs.listCategories()
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
-  const THEMATIC_PROGRAMS = referentiels.programs.getThematicPrograms()
+  const SCENARIO_META = repositories.macro.getMacroContext().modelParameters.scenarioMeta
+  const PROGRAM_CATEGORIES = repositories.programs.listCategories()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
+  const THEMATIC_PROGRAMS = repositories.programs.getThematicPrograms()
   const {
     axesPerCategoryLabel: AXES_PER_CATEGORY_LABEL,
     dimensionsPerCategoryLabel: DIMENSIONS_PER_CATEGORY_LABEL,
     categoriesCount: CATEGORIES_COUNT,
-  } = referentiels.programs.getCategoryMetadata()
-  const SECTORAL_PRECEDENTS = referentiels.programs.listSectoralPrecedents()
-  const SOURCES = referentiels.sources.getSources()
+  } = repositories.programs.getCategoryMetadata()
+  const SECTORAL_PRECEDENTS = repositories.programs.listSectoralPrecedents()
+  const SOURCES = repositories.sources.getSources()
 
   const [filtreMesures, setFiltreMesures] = useState<MeasureFilter>('toutes')
   const [masquerSansMesure, setMasquerSansMesure] = useState(false)
@@ -297,19 +297,19 @@ export function ProgramComparisonPage({
   const syncingScrollRef = useRef<'header' | 'body' | null>(null)
   const [estDebordeHorizontalement, setEstDebordeHorizontalement] = useState(false)
 
-  const nbColonnes = candidatsCompares.length
+  const nbColonnes = comparedCandidates.length
 
-  const rubrique = PROGRAM_CATEGORIES_BY_ID[categorie]
-  const donneesCategorie = THEMATIC_PROGRAMS[categorie]
+  const rubrique = PROGRAM_CATEGORIES_BY_ID[category]
+  const donneesCategorie = THEMATIC_PROGRAMS[category]
 
   const evaluations = useMemo(
-    () => evaluerProgrammesDomaine.execute(categorie, candidatsCompares, comparaison).evaluations,
-    [evaluerProgrammesDomaine, categorie, candidatsCompares, comparaison],
+    () => evaluateDomainPrograms.execute(category, comparedCandidates, comparison).evaluations,
+    [evaluateDomainPrograms, category, comparedCandidates, comparison],
   )
 
   const syntheseDomaine = useMemo(
-    () => consulterClassement.domain(comparaison, categorie, modeEvaluation),
-    [consulterClassement, comparaison, categorie, modeEvaluation],
+    () => getRanking.domain(comparison, category, evaluationMode),
+    [getRanking, comparison, category, evaluationMode],
   )
 
   const lignesFiltrees = useMemo(() => {
@@ -317,18 +317,18 @@ export function ProgramComparisonPage({
 
     return rubrique.axes
       .map((axe, idx) => {
-        const mesures = candidatsCompares.map(
+        const mesures = comparedCandidates.map(
           (id) => donneesCategorie.measuresByCandidate[id].find((m) => m.axisId === axe.id)!,
         )
         return { axe, number: idx + 1, measures: mesures }
       })
-      .filter(({ axe, measures: mesures }) => {
-        if (masquerSansMesure && mesures.every((m) => m.precisionLevel === 'non-precise')) {
+      .filter(({ axe, measures }) => {
+        if (masquerSansMesure && measures.every((m) => m.precisionLevel === 'non-precise')) {
           return false
         }
         if (
           filtreMesures === 'chiffrees' &&
-          !mesures.some(
+          !measures.some(
             (m) => m.costingLevel === 'chiffre-finance' || m.costingLevel === 'chiffre-partiel',
           )
         ) {
@@ -336,7 +336,7 @@ export function ProgramComparisonPage({
         }
         if (requete.length > 0) {
           const texteAxe = `${axe.label} ${axe.shortDescription}`.toLowerCase()
-          const texteMesures = mesures
+          const texteMesures = measures
             .map((m) => `${m.title} ${m.summary} ${m.numericBadge ?? ''}`.toLowerCase())
             .join(' ')
           if (!texteAxe.includes(requete) && !texteMesures.includes(requete)) {
@@ -345,7 +345,7 @@ export function ProgramComparisonPage({
         }
         return true
       })
-  }, [rubrique, candidatsCompares, donneesCategorie, masquerSansMesure, filtreMesures, recherche])
+  }, [rubrique, comparedCandidates, donneesCategorie, masquerSansMesure, filtreMesures, recherche])
 
   useEffect(() => {
     const el = bodyScrollRef.current ?? headerScrollRef.current
@@ -400,7 +400,7 @@ export function ProgramComparisonPage({
                 : 'grid-cols-[150px_repeat(7,minmax(240px,1fr))] md:grid-cols-[190px_repeat(7,minmax(240px,1fr))]'
 
   const titreH1 =
-    categorie === 'economie'
+    category === 'economie'
       ? 'Comparateur de programmes — Présidentielle 2027 : Économie'
       : `Programmes Présidentielle 2027 : ${rubrique.label}`
 
@@ -430,13 +430,13 @@ export function ProgramComparisonPage({
                   { id: 'forme', label: 'Qualité formelle' },
                 ] as const
               ).map((opt) => {
-                const actif = modeEvaluation === opt.id
+                const actif = evaluationMode === opt.id
                 return (
                   <button
                     key={opt.id}
                     type="button"
                     aria-pressed={actif}
-                    onClick={() => onChangerModeEvaluation(opt.id)}
+                    onClick={() => onChangeEvaluationMode(opt.id)}
                     className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                       actif
                         ? 'bg-brand text-on-brand'
@@ -461,14 +461,14 @@ export function ProgramComparisonPage({
           className="mt-4 flex flex-wrap gap-1.5"
         >
           {PROGRAM_CATEGORIES.map((cat) => {
-            const actif = cat.id === categorie
+            const actif = cat.id === category
             const Icone = ICONES_CATEGORIES[cat.icon]
             return (
               <InternalLink
                 key={cat.id}
                 href={programCategoryUrl(cat.id)}
                 aria-current={actif ? 'page' : undefined}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                   actif
                     ? 'border-brand bg-brand text-on-brand shadow-xs'
@@ -515,7 +515,7 @@ export function ProgramComparisonPage({
               Candidats (de gauche à droite) :
             </span>
             {CANDIDATES_SPECTRUM.map((cand) => {
-              const selectionne = candidatsCompares.includes(cand.id)
+              const selectionne = comparedCandidates.includes(cand.id)
               const desactive = selectionne && nbColonnes <= 1
               return (
                 <button
@@ -523,7 +523,7 @@ export function ProgramComparisonPage({
                   type="button"
                   aria-pressed={selectionne}
                   disabled={desactive}
-                  onClick={() => onBasculerCandidat(cand.id)}
+                  onClick={() => onToggleCandidate(cand.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                     selectionne
                       ? 'border-brand bg-brand-soft text-ink shadow-2xs'
@@ -544,7 +544,7 @@ export function ProgramComparisonPage({
               <>
                 <button
                   type="button"
-                  onClick={() => onAjouterCandidat()}
+                  onClick={() => onAddCandidate()}
                   className="inline-flex items-center gap-1 rounded-full border border-dashed border-brand px-3 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                 >
                   <Plus aria-hidden="true" className="h-3.5 w-3.5" />
@@ -552,7 +552,7 @@ export function ProgramComparisonPage({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onAfficherTousCandidats()}
+                  onClick={() => onShowAllCandidates()}
                   className="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
                 >
                   Tout afficher ({MAX_CANDIDATS_COMPARES})
@@ -666,11 +666,11 @@ export function ProgramComparisonPage({
               </div>
               <div
                 className="mt-2 text-[11px] text-ink-soft"
-                title={SCENARIO_META[comparaison.scenario].legend}
+                title={SCENARIO_META[comparison.scenario].legend}
               >
                 Scénario actif :{' '}
                 <strong className="text-ink">
-                  {SCENARIO_META[comparaison.scenario].shortLabel}
+                  {SCENARIO_META[comparison.scenario].shortLabel}
                 </strong>
               </div>
             </div>
@@ -679,13 +679,13 @@ export function ProgramComparisonPage({
               <CategoryScoreCard
                 key={`${evalCat.candidateId}-${idx}`}
                 evaluation={evalCat}
-                evaluationMode={modeEvaluation}
+                evaluationMode={evaluationMode}
                 columnIndex={idx}
                 columnCount={nbColonnes}
-                onReplaceCandidate={onRemplacerCandidat}
-                onRemoveColumn={onRetirerCandidat}
-                onOpenProfile={onOuvrirFiche}
-                onNavigate={onNaviguer}
+                onReplaceCandidate={onReplaceCandidate}
+                onRemoveColumn={onRemoveCandidate}
+                onOpenProfile={onOpenProfile}
+                onNavigate={onNavigate}
               />
             ))}
           </div>
@@ -721,7 +721,7 @@ export function ProgramComparisonPage({
             className="w-full max-w-full overflow-x-auto pb-2"
           >
             <div className="w-fit min-w-full space-y-3">
-              {lignesFiltrees.map(({ axe, number: numero, measures: mesures }) => (
+              {lignesFiltrees.map(({ axe, number, measures }) => (
                 <article
                   key={axe.id}
                   className={`grid w-fit min-w-full gap-3 ${gridTemplateColonnes}`}
@@ -729,7 +729,7 @@ export function ProgramComparisonPage({
                   {/* Colonne titre de l'axe */}
                   <div className="flex flex-col justify-center rounded-xl border border-line bg-surface p-3.5 shadow-2xs">
                     <span className="nombre text-[11px] font-bold uppercase tracking-wide text-brand">
-                      Axe {numero} / {rubrique.axes.length}
+                      Axe {number} / {rubrique.axes.length}
                     </span>
                     <h2 className="mt-0.5 text-sm font-extrabold leading-snug text-ink">
                       {axe.label}
@@ -745,8 +745,8 @@ export function ProgramComparisonPage({
                   </div>
 
                   {/* Colonnes candidats */}
-                  {mesures.map((mesure, idx) => {
-                    const cand = CANDIDATS_PAR_ID[candidatsCompares[idx]]
+                  {measures.map((mesure, idx) => {
+                    const cand = CANDIDATS_PAR_ID[comparedCandidates[idx]]
                     return (
                       <div key={`${axe.id}-${cand.id}-${idx}`} className="flex flex-col">
                         <div className="mb-1 flex items-center gap-1.5 px-1 md:hidden">
@@ -764,7 +764,7 @@ export function ProgramComparisonPage({
                           registry={{
                             candidateId: cand.id,
                             candidateName: cand.name,
-                            categoryId: categorie,
+                            categoryId: category,
                             axisId: axe.id,
                             axisLabel: axe.label,
                           }}
@@ -791,14 +791,14 @@ export function ProgramComparisonPage({
           <span className="text-[11px] text-ink-soft">
             Scénario actif :{' '}
             <strong className="text-ink">
-              {SCENARIO_META[comparaison.scenario].shortLabel}
+              {SCENARIO_META[comparison.scenario].shortLabel}
             </strong>
           </span>
         </div>
         <div className="mt-2.5 overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <caption className="sr-only">
-              Classement et notes comparées des {syntheseDomaine.rows.length} candidats sur le thème {rubrique.label} ({SCENARIO_META[comparaison.scenario].label})
+              Classement et notes comparées des {syntheseDomaine.rows.length} candidats sur le thème {rubrique.label} ({SCENARIO_META[comparison.scenario].label})
             </caption>
             <thead>
               <tr className="border-b border-line text-xs text-ink-soft">
@@ -833,7 +833,7 @@ export function ProgramComparisonPage({
                     <th scope="row" className="px-2 py-1.5 font-semibold text-ink whitespace-nowrap">
                       <InternalLink
                         href={candidateUrl(ligne.id)}
-                        onNavigate={onNaviguer}
+                        onNavigate={onNavigate}
                         className="inline-flex items-center gap-1.5 text-brand hover:underline"
                       >
                         <span
@@ -883,7 +883,7 @@ export function ProgramComparisonPage({
             <div className="flex flex-wrap gap-2 pt-1">
               <InternalLink
                 href={comparatorUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <LineChart aria-hidden="true" className="h-3.5 w-3.5" />
@@ -891,7 +891,7 @@ export function ProgramComparisonPage({
               </InternalLink>
               <InternalLink
                 href={rankingUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <Trophy aria-hidden="true" className="h-3.5 w-3.5" />
@@ -899,7 +899,7 @@ export function ProgramComparisonPage({
               </InternalLink>
               <InternalLink
                 href={methodologyUrl()}
-                onNavigate={onNaviguer}
+                onNavigate={onNavigate}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3 py-1.5 text-xs font-semibold text-brand transition-colors hover:bg-brand-soft"
               >
                 <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />

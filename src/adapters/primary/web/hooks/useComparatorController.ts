@@ -16,23 +16,23 @@ import { useAppContainer } from '../context/AppContainerContext'
 export type { SummaryYear, ComparatorUrlState, InitialUrl, AppView }
 
 export function useComparatorController(urlInitiale?: InitialUrl) {
-  const { repositories: referentiels, resolveNavigation: resoudreNavigation, simulateComparison: simulerComparaison, history: historique } = useAppContainer()
-  const maxCandidats = referentiels.candidates.listCandidates().length
+  const { repositories, resolveNavigation, simulateComparison, history } = useAppContainer()
+  const maxCandidats = repositories.candidates.listCandidates().length
   const seriesParDefaut = useMemo<SeriesId[]>(
-    () => [...referentiels.candidates.listCandidates().map((c) => c.id), 'baseline'],
-    [referentiels.candidates],
+    () => [...repositories.candidates.listCandidates().map((c) => c.id), 'baseline'],
+    [repositories.candidates],
   )
 
   const initial = useMemo(() => {
     if (urlInitiale) {
-      return resoudreNavigation.readRoute(urlInitiale.pathname, urlInitiale.search)
+      return resolveNavigation.readRoute(urlInitiale.pathname, urlInitiale.search)
     }
-    const loc = historique.readLocation()
+    const loc = history.readLocation()
     if (loc) {
-      return resoudreNavigation.readRoute(loc.pathname, loc.search)
+      return resolveNavigation.readRoute(loc.pathname, loc.search)
     }
-    return resoudreNavigation.readRoute('/', '')
-  }, [urlInitiale, resoudreNavigation, historique])
+    return resolveNavigation.readRoute('/', '')
+  }, [urlInitiale, resolveNavigation, history])
 
   const [vue, setVue] = useState<AppView>(initial.view)
   const [scenario, setScenario] = useState<ExecutionScenario>(initial.scenario)
@@ -60,8 +60,8 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
   const [anneeSurvolee, setAnneeSurvolee] = useState<number | null>(null)
   const [candidatFicheId, setCandidatFicheId] = useState<CandidateId | null>(null)
 
-  const { scenario: scenarioEffectif, locked: scenarioVerrouille } =
-    resoudreNavigation.resolveEffectiveScenario(
+  const { scenario: effectiveScenario, locked } =
+    resolveNavigation.resolveEffectiveScenario(
       scenario,
       modeEvaluation,
       vue,
@@ -69,8 +69,8 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
       critereClassement,
     )
   const comparaison = useMemo(
-    () => simulerComparaison.execute(scenarioEffectif),
-    [simulerComparaison, scenarioEffectif],
+    () => simulateComparison.execute(effectiveScenario),
+    [simulateComparison, effectiveScenario],
   )
 
   const basculerSerie = useCallback((id: SeriesId) => {
@@ -90,42 +90,42 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
   const basculerCandidatCompare = useCallback(
     (id: CandidateId, maxColonnes = maxCandidats) => {
       setCandidatsCompares((prev) =>
-        resoudreNavigation.toggleComparedCandidate(prev, id, maxColonnes),
+        resolveNavigation.toggleComparedCandidate(prev, id, maxColonnes),
       )
     },
-    [resoudreNavigation, maxCandidats],
+    [resolveNavigation, maxCandidats],
   )
 
   const remplacerCandidatCompare = useCallback(
     (index: number, nouveauId: CandidateId) => {
       setCandidatsCompares((prev) =>
-        resoudreNavigation.replaceComparedCandidate(prev, index, nouveauId),
+        resolveNavigation.replaceComparedCandidate(prev, index, nouveauId),
       )
     },
-    [resoudreNavigation],
+    [resolveNavigation],
   )
 
   const ajouterCandidatCompare = useCallback(
     (maxColonnes = maxCandidats) => {
       setCandidatsCompares((prev) =>
-        resoudreNavigation.addComparedCandidate(prev, maxColonnes),
+        resolveNavigation.addComparedCandidate(prev, maxColonnes),
       )
     },
-    [resoudreNavigation, maxCandidats],
+    [resolveNavigation, maxCandidats],
   )
 
   const afficherTousCandidatsCompares = useCallback(
     (maxColonnes = maxCandidats) => {
-      setCandidatsCompares(resoudreNavigation.showAllComparedCandidates(maxColonnes))
+      setCandidatsCompares(resolveNavigation.showAllComparedCandidates(maxColonnes))
     },
-    [resoudreNavigation, maxCandidats],
+    [resolveNavigation, maxCandidats],
   )
 
   const retirerCandidatCompare = useCallback(
     (index: number) => {
-      setCandidatsCompares((prev) => resoudreNavigation.removeComparedCandidate(prev, index))
+      setCandidatsCompares((prev) => resolveNavigation.removeComparedCandidate(prev, index))
     },
-    [resoudreNavigation],
+    [resolveNavigation],
   )
 
   const naviguerVers = useCallback(
@@ -133,7 +133,7 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
       const idxQuery = href.indexOf('?')
       const pathname = idxQuery === -1 ? href : href.slice(0, idxQuery)
       const search = idxQuery === -1 ? '' : href.slice(idxQuery)
-      const cible = resoudreNavigation.readRoute(pathname, search)
+      const cible = resolveNavigation.readRoute(pathname, search)
       const q = new URLSearchParams(search)
 
       setVue(cible.view)
@@ -151,19 +151,19 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
       if (q.has('annee')) setAnneeTableau(cible.tableYear)
 
       if (options?.scrollTop) {
-        historique.scrollToTop()
+        history.scrollToTop()
       }
     },
-    [resoudreNavigation, historique],
+    [resolveNavigation, history],
   )
 
   const ouvrirAppreciation = useCallback(
     (id: CandidateId) => {
       setCandidatAppreciation(id)
       setVue('appreciation')
-      historique.scrollToTop()
+      history.scrollToTop()
     },
-    [historique],
+    [history],
   )
 
   const depuisPopstateRef = useRef(false)
@@ -172,10 +172,10 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
 
   useEffect(() => {
     const surPopstate = () => {
-      const loc = historique.readLocation()
+      const loc = history.readLocation()
       if (!loc) return
       depuisPopstateRef.current = true
-      const prochain = resoudreNavigation.readRoute(loc.pathname, loc.search)
+      const prochain = resolveNavigation.readRoute(loc.pathname, loc.search)
       setVue(prochain.view)
       setScenario(prochain.scenario)
       setModeEvaluation(prochain.evaluationMode)
@@ -188,8 +188,8 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
       setCandidatsCompares(prochain.comparedCandidates)
       setCandidatAppreciation(prochain.reportCardCandidate)
     }
-    return historique.subscribePopstate(surPopstate)
-  }, [historique, resoudreNavigation])
+    return history.subscribePopstate(surPopstate)
+  }, [history, resolveNavigation])
 
   const etatUrl = useMemo<ComparatorUrlState>(
     () => ({
@@ -221,7 +221,7 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
   )
 
   useEffect(() => {
-    const loc = historique.readLocation()
+    const loc = history.readLocation()
     if (!loc) return
     if (etatUrl.view === 'introuvable') {
       monteRef.current = true
@@ -229,7 +229,7 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
       return
     }
 
-    const nouvelleUrl = resoudreNavigation.buildUrl(etatUrl)
+    const nouvelleUrl = resolveNavigation.buildUrl(etatUrl)
     const urlCourante = `${normalizePathname(loc.pathname)}${loc.search}`
 
     if (depuisPopstateRef.current) {
@@ -241,7 +241,7 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
     if (!monteRef.current) {
       monteRef.current = true
       if (urlCourante !== nouvelleUrl) {
-        historique.replace(nouvelleUrl)
+        history.replace(nouvelleUrl)
       }
       return
     }
@@ -252,18 +252,18 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
 
     if (minuteur.current !== undefined) clearTimeout(minuteur.current)
     if (pathCourant !== nouveauPath) {
-      historique.push(nouvelleUrl)
+      history.push(nouvelleUrl)
       return
     }
 
     minuteur.current = setTimeout(() => {
-      historique.replace(nouvelleUrl)
+      history.replace(nouvelleUrl)
     }, 150)
 
     return () => {
       if (minuteur.current !== undefined) clearTimeout(minuteur.current)
     }
-  }, [etatUrl, historique, resoudreNavigation])
+  }, [etatUrl, history, resolveNavigation])
 
   return {
     etatUrl,
@@ -271,8 +271,8 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
     setVue,
     naviguerVers,
     scenario,
-    scenarioEffectif,
-    scenarioLocked: scenarioVerrouille,
+    effectiveScenario,
+    scenarioLocked: locked,
     setScenario,
     evaluationMode: modeEvaluation,
     setModeEvaluation,

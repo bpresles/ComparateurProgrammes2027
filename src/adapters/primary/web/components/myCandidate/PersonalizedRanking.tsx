@@ -11,8 +11,8 @@ interface Props {
 }
 
 export function PersonalizedRanking({
-  result: resultat,
-  onSelectCandidate: onSelectionnerCandidat,
+  result,
+  onSelectCandidate,
 }: Props) {
   const titreId = useId()
 
@@ -23,7 +23,7 @@ export function PersonalizedRanking({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={titreId} className="text-sm font-extrabold uppercase tracking-wide text-ink">
-          Classement complet ({resultat.ranking.length} candidats)
+          Classement complet ({result.ranking.length} candidats)
         </h2>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-soft">
           <span className="inline-flex items-center gap-1">
@@ -32,7 +32,7 @@ export function PersonalizedRanking({
           <span className="inline-flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-xs bg-info" /> Priorités
           </span>
-          {resultat.pillarCActive && (
+          {result.pillarCActive && (
             <span className="inline-flex items-center gap-1">
               <span className="h-2.5 w-2.5 rounded-xs bg-mention-vert" /> Société
             </span>
@@ -41,12 +41,12 @@ export function PersonalizedRanking({
       </div>
 
       <ol className="mt-3 space-y-2.5">
-        {resultat.ranking.map((ligne) => {
+        {result.ranking.map((ligne) => {
           const largeurTotale = scoreBarWidth(ligne.scoreGlobal)
-          const partFoyer = (1 - resultat.gamma) * resultat.alpha * Math.max(0, ligne.householdScore)
-          const partPrio = (1 - resultat.gamma) * (1 - resultat.alpha) * Math.max(0, ligne.priorityScore)
+          const partFoyer = (1 - result.gamma) * result.alpha * Math.max(0, ligne.householdScore)
+          const partPrio = (1 - result.gamma) * (1 - result.alpha) * Math.max(0, ligne.priorityScore)
           const partSoc =
-            ligne.societyScore !== null ? resultat.gamma * Math.max(0, ligne.societyScore) : 0
+            ligne.societyScore !== null ? result.gamma * Math.max(0, ligne.societyScore) : 0
           const sommeParts = Math.max(1e-6, partFoyer + partPrio + partSoc)
 
           return (
@@ -57,7 +57,7 @@ export function PersonalizedRanking({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <button
                   type="button"
-                  onClick={() => onSelectionnerCandidat(ligne.candidateId)}
+                  onClick={() => onSelectCandidate(ligne.candidateId)}
                   className="flex min-w-0 items-center gap-2 text-left hover:underline"
                 >
                   <span className="nombre w-7 shrink-0 text-xs font-extrabold text-ink-soft">
@@ -103,7 +103,7 @@ export function PersonalizedRanking({
                     className="h-full bg-info"
                     style={{ width: `${(partPrio / sommeParts) * 100}%` }}
                   />
-                  {resultat.pillarCActive && (
+                  {result.pillarCActive && (
                     <div
                       className="h-full bg-mention-vert"
                       style={{ width: `${(partSoc / sommeParts) * 100}%` }}

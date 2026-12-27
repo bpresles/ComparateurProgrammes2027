@@ -59,10 +59,10 @@ const PATRIMOINES: readonly { id: WealthExposure; label: string }[] = [
 
 const CHOIX_ENFANTS = [0, 1, 2, 3, 4] as const
 
-export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey = 0, onChange, onClear: onEffacer }: Props) {
-  const { diagnoseHousehold: diagnostiquerFoyer } = useMyCandidateContainer()
-  const INCOME_TAX_SCHEDULE_2026 = diagnostiquerFoyer.getIncomeTaxSchedule()
-  const AGE_BRACKETS = diagnostiquerFoyer.listAgeBrackets()
+export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClear }: Props) {
+  const { diagnoseHousehold } = useMyCandidateContainer()
+  const INCOME_TAX_SCHEDULE_2026 = diagnoseHousehold.getIncomeTaxSchedule()
+  const AGE_BRACKETS = diagnoseHousehold.listAgeBrackets()
   const baseId = useId()
   const [afficherConvertisseur, setAfficherConvertisseur] = useState(false)
   const [netMensuelSaisi, setNetMensuelSaisi] = useState('')
@@ -74,25 +74,25 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
   const [affinerOuvert, setAffinerOuvert] = useState(true)
 
   const caseLEligible =
-    (saisie.familyStatus === 'celibataire' || saisie.familyStatus === 'veuf') &&
-    saisie.childCount === 0
+    (input.familyStatus === 'celibataire' || input.familyStatus === 'veuf') &&
+    input.childCount === 0
 
-  const trancheActive = diagnostiquerFoyer.ageBracketFromAge(saisie.age)
+  const trancheActive = diagnoseHousehold.ageBracketFromAge(input.age)
 
   const afficherCaseTroisEnfants =
-    saisie.employmentStatus === 'retraite' || (saisie.age !== null && saisie.age >= 50)
+    input.employmentStatus === 'retraite' || (input.age !== null && input.age >= 50)
 
   const majSituation = (situationFamiliale: FamilyStatus) => {
     const nbEnfants =
-      situationFamiliale === 'parent_isole' && (saisie.childCount === null || saisie.childCount === 0)
+      situationFamiliale === 'parent_isole' && (input.childCount === null || input.childCount === 0)
         ? 1
-        : saisie.childCount
+        : input.childCount
     const caseL =
       (situationFamiliale === 'celibataire' || situationFamiliale === 'veuf') && nbEnfants === 0
-        ? Boolean(saisie.boxL)
+        ? Boolean(input.boxL)
         : false
     onChange({
-      ...saisie,
+      ...input,
       familyStatus: situationFamiliale,
       childCount: nbEnfants,
       boxL: caseL,
@@ -101,13 +101,13 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
 
   const choisirNbEnfants = (n: number) => {
     const nbEnfants = Math.max(0, Math.min(8, n))
-    const nbEnfants14Plus = Math.min(saisie.children14PlusCount ?? 0, nbEnfants)
+    const nbEnfants14Plus = Math.min(input.children14PlusCount ?? 0, nbEnfants)
     onChange({
-      ...saisie,
+      ...input,
       childCount: nbEnfants,
       children14PlusCount: nbEnfants14Plus,
-      hasChildUnder3: nbEnfants === 0 ? false : saisie.hasChildUnder3,
-      boxL: nbEnfants > 0 ? false : saisie.boxL,
+      hasChildUnder3: nbEnfants === 0 ? false : input.hasChildUnder3,
+      boxL: nbEnfants > 0 ? false : input.boxL,
     })
   }
 
@@ -116,7 +116,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
     if (valeurBrute.trim() === '') return
     const num = Number(valeurBrute.replace(/\s+/g, '').replace(',', '.'))
     if (Number.isFinite(num) && num >= 0) {
-      const nbAdultes = saisie.familyStatus === 'couple' ? 2 : 1
+      const nbAdultes = input.familyStatus === 'couple' ? 2 : 1
       const brutAnnuel = num * 12
       const abattement = Math.min(
         INCOME_TAX_SCHEDULE_2026.allowance10Pct.maxPerAdult * nbAdultes,
@@ -126,12 +126,12 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
         ),
       )
       const annuel = Math.round(Math.max(0, brutAnnuel - abattement) / 500) * 500
-      onChange({ ...saisie, taxableNetIncome: Math.min(1_000_000, Math.max(0, annuel)) })
+      onChange({ ...input, taxableNetIncome: Math.min(1_000_000, Math.max(0, annuel)) })
     }
   }
 
   const statutParDefaut: EmploymentStatus =
-    saisie.employmentStatus ?? (saisie.age !== null && saisie.age >= 65 ? 'retraite' : 'salarie_prive')
+    input.employmentStatus ?? (input.age !== null && input.age >= 65 ? 'retraite' : 'salarie_prive')
 
   return (
     <section
@@ -152,7 +152,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
         </div>
         <button
           type="button"
-          onClick={onEffacer}
+          onClick={onClear}
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-neutre-soft hover:text-ink"
         >
           <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
@@ -174,16 +174,16 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
             step={500}
             required
             placeholder="Ex. 32 000"
-            value={saisie.taxableNetIncome ?? ''}
+            value={input.taxableNetIncome ?? ''}
             onChange={(e) => {
               const brut = e.target.value
               if (brut.trim() === '') {
-                onChange({ ...saisie, taxableNetIncome: null })
+                onChange({ ...input, taxableNetIncome: null })
                 return
               }
               const v = Number(brut)
               if (Number.isFinite(v)) {
-                onChange({ ...saisie, taxableNetIncome: Math.min(1_000_000, Math.max(0, v)) })
+                onChange({ ...input, taxableNetIncome: Math.min(1_000_000, Math.max(0, v)) })
               }
             }}
             className="nombre mt-1.5 w-full rounded-lg border border-line bg-surface-alt px-3 py-2 text-sm font-semibold text-ink"
@@ -194,8 +194,8 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
             min={0}
             max={250_000}
             step={500}
-            value={Math.min(250_000, saisie.taxableNetIncome ?? 0)}
-            onChange={(e) => onChange({ ...saisie, taxableNetIncome: Number(e.target.value) })}
+            value={Math.min(250_000, input.taxableNetIncome ?? 0)}
+            onChange={(e) => onChange({ ...input, taxableNetIncome: Number(e.target.value) })}
             className="mt-2 w-full accent-brand"
           />
           <p className="mt-1 text-[11px] text-ink-soft">
@@ -247,7 +247,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
             className="mt-1.5 grid grid-cols-2 gap-1.5"
           >
             {SITUATIONS.map((sit) => {
-              const actif = saisie.familyStatus === sit.id
+              const actif = input.familyStatus === sit.id
               return (
                 <button
                   key={sit.id}
@@ -266,7 +266,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               )
             })}
           </div>
-          {saisie.familyStatus === 'parent_isole' && (
+          {input.familyStatus === 'parent_isole' && (
             <p className="mt-1 text-[11px] text-ink-soft">
               Parent isolé (case T) : au moins 1 enfant à charge est retenu.
             </p>
@@ -288,9 +288,9 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
             {CHOIX_ENFANTS.map((n) => {
               const est4Plus = n === 4
               const actif =
-                saisie.childCount !== null &&
-                (est4Plus ? saisie.childCount >= 4 : saisie.childCount === n)
-              const desactive = n === 0 && saisie.familyStatus === 'parent_isole'
+                input.childCount !== null &&
+                (est4Plus ? input.childCount >= 4 : input.childCount === n)
+              const desactive = n === 0 && input.familyStatus === 'parent_isole'
               return (
                 <button
                   key={n}
@@ -298,7 +298,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
                   role="radio"
                   aria-checked={actif}
                   disabled={desactive}
-                  onClick={() => choisirNbEnfants(est4Plus ? Math.max(4, saisie.childCount ?? 4) : n)}
+                  onClick={() => choisirNbEnfants(est4Plus ? Math.max(4, input.childCount ?? 4) : n)}
                   className={`nombre rounded-lg border py-2 text-xs font-bold transition-colors ${
                     actif
                       ? 'border-brand bg-brand text-on-brand'
@@ -311,25 +311,25 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
             })}
           </div>
 
-          {saisie.childCount !== null && saisie.childCount >= 4 && (
+          {input.childCount !== null && input.childCount >= 4 && (
             <div className="mt-2 flex items-center justify-between rounded-lg border border-line bg-surface-alt p-1">
               <button
                 type="button"
                 aria-label="Retirer un enfant à charge"
-                onClick={() => choisirNbEnfants(Math.max(4, (saisie.childCount ?? 4) - 1))}
-                disabled={saisie.childCount <= 4}
+                onClick={() => choisirNbEnfants(Math.max(4, (input.childCount ?? 4) - 1))}
+                disabled={input.childCount <= 4}
                 className="flex h-7 w-7 items-center justify-center rounded-md bg-surface text-ink hover:bg-neutre-soft disabled:opacity-40"
               >
                 <Minus aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
               <span className="nombre text-xs font-bold text-ink">
-                {saisie.childCount === 8 ? '8+' : saisie.childCount} enfants
+                {input.childCount === 8 ? '8+' : input.childCount} enfants
               </span>
               <button
                 type="button"
                 aria-label="Ajouter un enfant à charge"
-                onClick={() => choisirNbEnfants(Math.min(8, (saisie.childCount ?? 4) + 1))}
-                disabled={saisie.childCount >= 8}
+                onClick={() => choisirNbEnfants(Math.min(8, (input.childCount ?? 4) + 1))}
+                disabled={input.childCount >= 8}
                 className="flex h-7 w-7 items-center justify-center rounded-md bg-surface text-ink hover:bg-neutre-soft disabled:opacity-40"
               >
                 <Plus aria-hidden="true" className="h-3.5 w-3.5" />
@@ -355,7 +355,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
                   type="button"
                   role="radio"
                   aria-checked={actif}
-                  onClick={() => onChange({ ...saisie, age: tranche.representativeAge })}
+                  onClick={() => onChange({ ...input, age: tranche.representativeAge })}
                   className={`nombre rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
                     actif
                       ? 'border-brand bg-brand text-on-brand'
@@ -371,7 +371,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
       </div>
 
       {/* Repère socio-fiscal en direct */}
-      {diagnostic ? (
+      {diagnosis ? (
         <div
           aria-live="polite"
           className="mt-4 flex items-start gap-2 rounded-lg border border-info/30 bg-info-soft px-3 py-2 text-xs text-ink"
@@ -379,14 +379,14 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
           <Info aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-info" />
           <div>
             <p className="font-semibold">
-              Repère détecté : {diagnostic.decile}e décile (D{diagnostic.decile})
+              Repère détecté : {diagnosis.decile}e décile (D{diagnosis.decile})
             </p>
             <p className="nombre mt-0.5 text-[11px] text-ink-soft">
-              ≈ {formatNumber(diagnostic.livingStandardPerCu2026, 0)} €/UC ·{' '}
-              {formatNumber(diagnostic.consumptionUnits, 1)} UC ·{' '}
-              {formatNumber(diagnostic.taxShares, 1)} part{diagnostic.taxShares > 1 ? 's' : ''}
-              {diagnostic.boxTActive ? ' (case T)' : ''}
-              {diagnostic.boxLActive ? ' (case L)' : ''}
+              ≈ {formatNumber(diagnosis.livingStandardPerCu2026, 0)} €/UC ·{' '}
+              {formatNumber(diagnosis.consumptionUnits, 1)} UC ·{' '}
+              {formatNumber(diagnosis.taxShares, 1)} part{diagnosis.taxShares > 1 ? 's' : ''}
+              {diagnosis.boxTActive ? ' (case T)' : ''}
+              {diagnosis.boxLActive ? ' (case L)' : ''}
             </p>
           </div>
         </div>
@@ -427,7 +427,7 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               <select
                 id={`${baseId}-statut-pro`}
                 value={statutParDefaut}
-                onChange={(e) => onChange({ ...saisie, employmentStatus: e.target.value as EmploymentStatus })}
+                onChange={(e) => onChange({ ...input, employmentStatus: e.target.value as EmploymentStatus })}
                 className="mt-1 w-full rounded-lg border border-line bg-surface-alt px-2.5 py-1.5 text-xs text-ink"
               >
                 {STATUTS.map((s) => (
@@ -438,13 +438,13 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               </select>
             </div>
 
-            {saisie.childCount !== null && saisie.childCount >= 1 && (
+            {input.childCount !== null && input.childCount >= 1 && (
               <>
                 <label className="flex items-center gap-2 text-ink">
                   <input
                     type="checkbox"
-                    checked={Boolean(saisie.hasChildUnder3)}
-                    onChange={(e) => onChange({ ...saisie, hasChildUnder3: e.target.checked })}
+                    checked={Boolean(input.hasChildUnder3)}
+                    onChange={(e) => onChange({ ...input, hasChildUnder3: e.target.checked })}
                     className="h-4 w-4 accent-brand"
                   />
                   <span>Enfant(s) de moins de 3 ans ou naissance prévue</span>
@@ -458,16 +458,16 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
                     id={`${baseId}-nb-enfants-14`}
                     type="number"
                     min={0}
-                    max={saisie.childCount}
-                    value={Math.min(saisie.children14PlusCount ?? 0, saisie.childCount)}
+                    max={input.childCount}
+                    value={Math.min(input.children14PlusCount ?? 0, input.childCount)}
                     onChange={(e) => {
                       const val = Number(e.target.value)
                       if (Number.isFinite(val)) {
                         onChange({
-                          ...saisie,
+                          ...input,
                           children14PlusCount: Math.max(
                             0,
-                            Math.min(saisie.childCount ?? 0, Math.round(val)),
+                            Math.min(input.childCount ?? 0, Math.round(val)),
                           ),
                         })
                       }
@@ -482,8 +482,8 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               <label className="flex items-start gap-2 rounded-lg border border-line bg-surface-alt p-2 text-ink">
                 <input
                   type="checkbox"
-                  checked={Boolean(saisie.boxL)}
-                  onChange={(e) => onChange({ ...saisie, boxL: e.target.checked })}
+                  checked={Boolean(input.boxL)}
+                  onChange={(e) => onChange({ ...input, boxL: e.target.checked })}
                   className="mt-0.5 h-4 w-4 accent-brand"
                 />
                 <span>
@@ -501,9 +501,9 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               <label className="flex items-start gap-2 text-ink">
                 <input
                   type="checkbox"
-                  checked={Boolean(saisie.hadThreeOrMoreChildren)}
+                  checked={Boolean(input.hadThreeOrMoreChildren)}
                   onChange={(e) =>
-                    onChange({ ...saisie, hadThreeOrMoreChildren: e.target.checked })
+                    onChange({ ...input, hadThreeOrMoreChildren: e.target.checked })
                   }
                   className="mt-0.5 h-4 w-4 accent-brand"
                 />
@@ -517,8 +517,8 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               </label>
               <select
                 id={`${baseId}-logement-foyer`}
-                value={saisie.housing ?? 'non_precise'}
-                onChange={(e) => onChange({ ...saisie, housing: e.target.value as HouseholdHousing })}
+                value={input.housing ?? 'non_precise'}
+                onChange={(e) => onChange({ ...input, housing: e.target.value as HouseholdHousing })}
                 className="mt-1 w-full rounded-lg border border-line bg-surface-alt px-2.5 py-1.5 text-xs text-ink"
               >
                 {LOGEMENTS.map((l) => (
@@ -535,10 +535,10 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
               </label>
               <select
                 id={`${baseId}-patrimoine-foyer`}
-                value={saisie.wealthExposure ?? 'standard'}
+                value={input.wealthExposure ?? 'standard'}
                 onChange={(e) =>
                   onChange({
-                    ...saisie,
+                    ...input,
                     wealthExposure: e.target.value as WealthExposure,
                   })
                 }
@@ -555,8 +555,8 @@ export function HouseholdForm({ input: saisie, diagnosis: diagnostic, resetKey =
             <label className="flex items-center gap-2 text-ink">
               <input
                 type="checkbox"
-                checked={Boolean(saisie.highEnergySpending)}
-                onChange={(e) => onChange({ ...saisie, highEnergySpending: e.target.checked })}
+                checked={Boolean(input.highEnergySpending)}
+                onChange={(e) => onChange({ ...input, highEnergySpending: e.target.checked })}
                 className="h-4 w-4 accent-brand"
               />
               <span>Forte dépense énergie / carburant (+30 % sensibilité prix énergie)</span>

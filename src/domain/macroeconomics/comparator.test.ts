@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { CANDIDATES } from '../../adapters/secondary/static/data/candidates'
 import { createTestModules } from '../../composition/testHelper'
 
-const { computeComparison: computeComparison } = createTestModules()
+const { computeComparison } = createTestModules()
 
 describe('Comparateur — 7 candidats et cohérence des scénarios', () => {
   it('présente exactement les 7 candidats dans l’ordre alphabétique strict par nom de famille', () => {

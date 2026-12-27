@@ -75,9 +75,9 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
   const SOURCES = ctx.sources
   const obtenirDateModificationIso = () => convertFrDateToIso(ctx.verificationDate)
 
-  const { buildReportCard: buildReportCard } = createReportCardModule(ctx.programsContext)
-  const { computeRanking: computeRanking } = createRankingModule(ctx.programsContext.allSeries)
-  const { computeDomainRanking: computeDomainRanking, computeGlobalDomainRanking: computeGlobalDomainRanking } =
+  const { buildReportCard } = createReportCardModule(ctx.programsContext)
+  const { computeRanking } = createRankingModule(ctx.programsContext.allSeries)
+  const { computeDomainRanking, computeGlobalDomainRanking } =
     createDomainRankingModule(ctx.programsContext)
 
 

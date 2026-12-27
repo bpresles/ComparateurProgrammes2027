@@ -10,8 +10,8 @@ const TITRES = {
 } as const
 
 function SourceLinks({ refs }: { refs: readonly SourceId[] }) {
-  const { repositories: referentiels } = useAppContainer()
-  const SOURCES = referentiels.sources.getSources()
+  const { repositories } = useAppContainer()
+  const SOURCES = repositories.sources.getSources()
   return refs.map((id) => (
     <a
       key={id}
@@ -27,23 +27,23 @@ function SourceLinks({ refs }: { refs: readonly SourceId[] }) {
 }
 
 /** Précision sourcée sur une mesure, sans effet sur la simulation. */
-export function MeasureNoticeBadge({ notice: signalement }: { notice: MeasureNotice | undefined }) {
-  if (!signalement) return null
+export function MeasureNoticeBadge({ notice }: { notice: MeasureNotice | undefined }) {
+  if (!notice) return null
   return (
     <span className="mt-1 block text-[11px] leading-snug text-ink-soft">
       <strong className="rounded bg-attention-soft px-1.5 py-0.5 font-bold text-attention">
         Précision
       </strong>{' '}
-      {signalement.text}
-      <SourceLinks refs={signalement.refs} />
+      {notice.text}
+      <SourceLinks refs={notice.refs} />
     </span>
   )
 }
 
 /** Mention d’audit d’une mesure chiffrée : fourchette, montant retenu, explication et sources. */
-export function DisputedAmount({ measure: mesure }: { measure: ProgramMeasure }) {
-  const c = mesure.dispute
-  if (!c) return <MeasureNoticeBadge notice={mesure.notice} />
+export function DisputedAmount({ measure }: { measure: ProgramMeasure }) {
+  const c = measure.dispute
+  if (!c) return <MeasureNoticeBadge notice={measure.notice} />
   return (
     <span className="mt-1 block text-[11px] leading-snug text-ink-soft">
       <strong className="rounded bg-attention-soft px-1.5 py-0.5 font-bold text-attention">
@@ -60,13 +60,13 @@ export function DisputedAmount({ measure: mesure }: { measure: ProgramMeasure })
 
 /** Mentions des mesures chiffrées citées par un des 15 axes. */
 export function DisputedAmounts({
-  measures: mesures,
+  measures,
   ids,
 }: {
   measures: readonly ProgramMeasure[]
   ids: readonly string[] | undefined
 }) {
-  const citees = mesures.filter(
+  const citees = measures.filter(
     (m) => ids?.includes(m.id) && (m.dispute || m.notice),
   )
   return citees.map((m) => (

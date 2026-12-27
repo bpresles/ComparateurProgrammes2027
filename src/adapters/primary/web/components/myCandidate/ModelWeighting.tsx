@@ -7,17 +7,17 @@ interface Props {
   result: MyCandidateResult
 }
 
-export function ModelWeighting({ result: resultat }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const candidats = referentiels.candidates.listCandidates()
+export function ModelWeighting({ result }: Props) {
+  const { repositories } = useAppContainer()
+  const candidats = repositories.candidates.listCandidates()
   const nomCourtCandidat = (id: CandidateId | null): string => {
     if (!id) return '—'
     return candidats.find((c) => c.id === id)?.lastName ?? id
   }
   const titreId = useId()
-  const poidsFoyerEff = Math.round((1 - resultat.gamma) * resultat.alpha * 100)
-  const poidsPrioEff = Math.round((1 - resultat.gamma) * (1 - resultat.alpha) * 100)
-  const poidsSocieteEff = resultat.pillarCActive ? Math.round(resultat.gamma * 100) : 0
+  const poidsFoyerEff = Math.round((1 - result.gamma) * result.alpha * 100)
+  const poidsPrioEff = Math.round((1 - result.gamma) * (1 - result.alpha) * 100)
+  const poidsSocieteEff = result.pillarCActive ? Math.round(result.gamma * 100) : 0
 
   return (
     <section
@@ -29,16 +29,16 @@ export function ModelWeighting({ result: resultat }: Props) {
           Pondération du modèle
         </h2>
         <span className="text-[11px] font-medium text-ink-soft">
-          {resultat.sensitivity.stableAlpha
+          {result.sensitivity.stableAlpha
             ? 'Sensibilité : #1 stable à α ± 15 %'
-            : `Sensibilité : #1 varie à α ± 15 % (${nomCourtCandidat(resultat.sensitivity.leaderAlphaMinus)} / ${nomCourtCandidat(resultat.sensitivity.leaderAlphaPlus)})`}
+            : `Sensibilité : #1 varie à α ± 15 % (${nomCourtCandidat(result.sensitivity.leaderAlphaMinus)} / ${nomCourtCandidat(result.sensitivity.leaderAlphaPlus)})`}
         </span>
       </div>
 
       <div className="mt-2.5">
         <p className="nombre text-xs font-semibold text-ink">
           {poidsFoyerEff} % Impact foyer · {poidsPrioEff} % Priorités (18 domaines)
-          {resultat.pillarCActive ? ` · ${poidsSocieteEff} % Choix de société` : ''}
+          {result.pillarCActive ? ` · ${poidsSocieteEff} % Choix de société` : ''}
         </p>
         <div
           className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full bg-neutre-soft"
@@ -46,7 +46,7 @@ export function ModelWeighting({ result: resultat }: Props) {
         >
           <div className="h-full bg-brand" style={{ width: `${poidsFoyerEff}%` }} />
           <div className="h-full bg-info" style={{ width: `${poidsPrioEff}%` }} />
-          {resultat.pillarCActive && (
+          {result.pillarCActive && (
             <div className="h-full bg-mention-vert" style={{ width: `${poidsSocieteEff}%` }} />
           )}
         </div>

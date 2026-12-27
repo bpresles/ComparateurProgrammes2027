@@ -17,14 +17,14 @@ export const NEUTRALITY_NOTICE =
   'Comparateur indépendant et neutre, sans affiliation partisane. Outil d’information et de simulation pédagogique, pas une prévision officielle.'
 
 export function Footer({
-  onNavigate: onNaviguer,
+  onNavigate,
 }: {
   onNavigate: (href: string) => void
 }) {
-  const { repositories: referentiels } = useAppContainer()
-  const CANDIDATES = referentiels.candidates.listCandidates()
-  const PROGRAM_CATEGORIES = referentiels.programs.listCategories()
-  const CATEGORIES_COUNT = referentiels.programs.getCategoryMetadata().categoriesCount
+  const { repositories } = useAppContainer()
+  const CANDIDATES = repositories.candidates.listCandidates()
+  const PROGRAM_CATEGORIES = repositories.programs.listCategories()
+  const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
   return (
     <footer className="mt-10 border-t border-line bg-surface">
       <div className="mx-auto max-w-[1920px] space-y-5 px-4 py-6 text-sm text-ink-soft sm:px-6">
@@ -34,7 +34,7 @@ export function Footer({
             Toutes les trajectoires sont calculées dynamiquement dans votre navigateur sur la base de règles identiques pour les {CANDIDATES.length} programmes (ordre alphabétique strict). Aucune donnée personnelle n’est collectée et aucune ressource externe n’est chargée.{' '}
             <InternalLink
               href={methodologyUrl()}
-              onNavigate={onNaviguer}
+              onNavigate={onNavigate}
               className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
             >
               Consulter la méthode et les sources complètes
@@ -42,7 +42,7 @@ export function Footer({
             {' · '}
             <InternalLink
               href={legalNoticeUrl()}
-              onNavigate={onNaviguer}
+              onNavigate={onNavigate}
               className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
             >
               Mentions légales
@@ -62,7 +62,7 @@ export function Footer({
                 <li key={cat.id}>
                   <InternalLink
                     href={programCategoryUrl(cat.id)}
-                    onNavigate={onNaviguer}
+                    onNavigate={onNavigate}
                     className="text-ink-soft hover:text-brand hover:underline"
                   >
                     {cat.label}
@@ -79,7 +79,7 @@ export function Footer({
                 <li key={c.id}>
                   <InternalLink
                     href={candidateUrl(c.id)}
-                    onNavigate={onNaviguer}
+                    onNavigate={onNavigate}
                     className="text-ink-soft hover:text-brand hover:underline"
                   >
                     {c.name}
@@ -95,7 +95,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={myCandidateUrl()}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Qui veut être mon président ?
@@ -104,7 +104,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={comparatorUrl()}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Simulateur macro 2026–2035
@@ -113,7 +113,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={rankingUrl()}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Classement général
@@ -122,7 +122,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={domainRankingUrl('economie')}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Classement Économie
@@ -131,7 +131,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={domainRankingUrl('finances_publiques')}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Classement Finances publiques
@@ -140,7 +140,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={methodologyUrl()}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Méthode &amp; sources
@@ -149,7 +149,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={sourcesUrl()}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Registre des sources
@@ -158,7 +158,7 @@ export function Footer({
               <li>
                 <InternalLink
                   href={legalNoticeUrl()}
-                  onNavigate={onNaviguer}
+                  onNavigate={onNavigate}
                   className="text-ink-soft hover:text-brand hover:underline"
                 >
                   Mentions légales

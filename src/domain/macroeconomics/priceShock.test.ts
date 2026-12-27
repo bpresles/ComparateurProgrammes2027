@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { ProgramMeasure, AnnualPoint } from '../shared/types'
 import { createTestModules } from '../../composition/testHelper'
 
-const { simulateProgram: simulateProgram } = createTestModules().engine
+const { simulateProgram } = createTestModules().engine
 
 const CONSTANT = [1, 1, 1, 1, 1, 1, 1, 1, 1]
 

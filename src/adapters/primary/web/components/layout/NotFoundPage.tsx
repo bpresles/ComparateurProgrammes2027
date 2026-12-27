@@ -13,9 +13,9 @@ interface Props {
   onNavigate: (href: string) => void
 }
 
-export function NotFoundPage({ onNavigate: onNaviguer }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const CANDIDATES_SPECTRUM = referentiels.candidates.listCandidatesSpectrum()
+export function NotFoundPage({ onNavigate }: Props) {
+  const { repositories } = useAppContainer()
+  const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
   return (
     <article className="mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-6 shadow-xs sm:p-8">
       <h1 className="text-2xl font-extrabold text-ink">Page introuvable (404)</h1>
@@ -26,7 +26,7 @@ export function NotFoundPage({ onNavigate: onNaviguer }: Props) {
       <div className="mt-5 flex flex-wrap gap-2.5">
         <InternalLink
           href={homeUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-opacity hover:opacity-90"
         >
           <ArrowLeft aria-hidden="true" className="h-4 w-4" />
@@ -34,7 +34,7 @@ export function NotFoundPage({ onNavigate: onNaviguer }: Props) {
         </InternalLink>
         <InternalLink
           href={comparatorUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink hover:bg-brand-soft hover:text-brand"
         >
           <LineChart aria-hidden="true" className="h-4 w-4" />
@@ -42,7 +42,7 @@ export function NotFoundPage({ onNavigate: onNaviguer }: Props) {
         </InternalLink>
         <InternalLink
           href={rankingUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink hover:bg-brand-soft hover:text-brand"
         >
           <Trophy aria-hidden="true" className="h-4 w-4" />
@@ -50,7 +50,7 @@ export function NotFoundPage({ onNavigate: onNaviguer }: Props) {
         </InternalLink>
         <InternalLink
           href={methodologyUrl()}
-          onNavigate={onNaviguer}
+          onNavigate={onNavigate}
           className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface-alt px-3.5 py-2 text-sm font-semibold text-ink hover:bg-brand-soft hover:text-brand"
         >
           <Columns3 aria-hidden="true" className="h-4 w-4" />
@@ -65,7 +65,7 @@ export function NotFoundPage({ onNavigate: onNaviguer }: Props) {
             <InternalLink
               key={c.id}
               href={candidateUrl(c.id)}
-              onNavigate={onNaviguer}
+              onNavigate={onNavigate}
               className="flex items-center gap-2 rounded-lg border border-line bg-surface-alt/60 px-3 py-2 text-sm font-semibold text-ink hover:border-brand hover:bg-brand-soft/40"
             >
               <span

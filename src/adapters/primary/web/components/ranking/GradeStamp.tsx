@@ -33,14 +33,14 @@ function lineWidth(texte: string): number {
  * Tampon de diplôme illustrant la mention du Baccalauréat (vert : très bien / bien,
  * orange : assez bien / passable, rouge : insuffisant / très insuffisant).
  */
-export function GradeStamp({ scoreOutOf100: noteSur100 }: { scoreOutOf100: number }) {
+export function GradeStamp({ scoreOutOf100 }: { scoreOutOf100: number }) {
   const idUnique = useId()
   const idHaut = `${idUnique}-haut`
   const idBas = `${idUnique}-bas`
-  const mention = degreeGradeLabel(noteSur100)
-  const { high: haut, center: centre } = TEXTES[mention.level]
-  const hauteurLigne = centre.length === 1 ? 0 : 11
-  const yDepart = 50 + 4 - ((centre.length - 1) * hauteurLigne) / 2
+  const mention = degreeGradeLabel(scoreOutOf100)
+  const { high, center } = TEXTES[mention.level]
+  const hauteurLigne = center.length === 1 ? 0 : 11
+  const yDepart = 50 + 4 - ((center.length - 1) * hauteurLigne) / 2
 
   return (
     <svg
@@ -64,7 +64,7 @@ export function GradeStamp({ scoreOutOf100: noteSur100 }: { scoreOutOf100: numbe
       <g fill="currentColor" fontWeight="800" fontFamily="inherit" textAnchor="middle">
         <text fontSize="7.4" letterSpacing="1.2">
           <textPath href={`#${idHaut}`} startOffset="50%">
-            {haut}
+            {high}
           </textPath>
         </text>
         <text fontSize="6.6" letterSpacing="0.9">
@@ -75,12 +75,12 @@ export function GradeStamp({ scoreOutOf100: noteSur100 }: { scoreOutOf100: numbe
         <text x="13.5" y="52.6" fontSize="7">★</text>
         <text x="86.5" y="52.6" fontSize="7">★</text>
 
-        {centre.map((ligne, i) => (
+        {center.map((ligne, i) => (
           <text
             key={ligne}
             x="50"
             y={yDepart + i * hauteurLigne}
-            fontSize={centre.length === 1 ? 11 : 10}
+            fontSize={center.length === 1 ? 11 : 10}
             textLength={lineWidth(ligne)}
             lengthAdjust="spacingAndGlyphs"
           >
@@ -103,8 +103,8 @@ const FONDS_POINT: Record<DegreeGrade['color'], string> = {
  * À placer dans un conteneur `@container` : sur les puces trop étroites, seul le cercle reste
  * (le libellé est alors dans l'infobulle et pour les lecteurs d'écran).
  */
-export function GradeBadge({ scoreOutOf100: noteSur100 }: { scoreOutOf100: number }) {
-  const mention = degreeGradeLabel(noteSur100)
+export function GradeBadge({ scoreOutOf100 }: { scoreOutOf100: number }) {
+  const mention = degreeGradeLabel(scoreOutOf100)
   return (
     <span
       title={mention.label}
