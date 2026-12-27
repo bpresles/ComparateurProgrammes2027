@@ -17,12 +17,12 @@ export const POLONY_ECONOMY_MEASURES: readonly ThematicMeasure[] = [
     axisId: 'eco-2',
     title: 'Moins taxer le travail et la production par une CSG élargie',
     summary:
-      'Une partie des cotisations salariales et patronales doit basculer progressivement vers une CSG à assiette élargie. Les taux d’IS, de CVAE ou de CSG et la ventilation entre salariés et employeurs ne sont pas publiés.',
+      'Une partie des cotisations salariales et patronales doit basculer progressivement vers une CSG à assiette élargie ; au Grand Jury du 1er novembre 2026, la candidate évoque également une taxation des superprofits. Les taux d’IS, de CVAE, de CSG ou de taxation des superprofits et la ventilation entre salariés et employeurs ne sont pas publiés.',
     precisionLevel: 'orientation',
     costingLevel: 'non-chiffre',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'directe',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU'],
+    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_GRAND_JURY_2026'],
   },
   {
     axisId: 'eco-3',
@@ -296,13 +296,13 @@ export const POLONY_ECONOMY_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'eco-17',
-    title: 'Non précisé à ce stade',
-    summary: 'Aucune proposition retrouvée dans les documents consultés sur la gouvernance d’entreprise et le partage de la valeur entre salariés et actionnaires.',
-    precisionLevel: 'non-precise',
-    absenceNature: 'non-publie',
+    title: 'Nouveau pacte gaullien de Participation',
+    summary:
+      'Le discours du 12 décembre 2026 propose un « nouveau pacte gaullien de Participation » fondé sur trois piliers : participation des salariés aux résultats, au capital et aux responsabilités de l’entreprise. Les seuils d’effectifs, les taux de partage et les règles de gouvernance ne sont pas publiés.',
+    precisionLevel: 'orientation',
     costingLevel: 'non-chiffre',
-    legalVector: 'non-applicable',
-    executionCapacity: 'non-applicable',
-    refs: ['POLONY_MESURES'],
+    legalVector: 'accord-social-ou-lo',
+    executionCapacity: 'contrainte-majeure',
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU'],
   },
 ]

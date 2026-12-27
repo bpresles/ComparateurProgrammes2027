@@ -200,7 +200,7 @@ export const CANDIDATE_PENSION_BENCHMARKS: Readonly<Record<CandidateId, Candidat
     legalAgeLabel: 'Points (sans âge pivot)',
     medianLegalAge: null,
     yearsDeltaVs64: null,
-    summary: 'Système universel par points piloté par la durée cotisée et la pénibilité, sans âge couperet unique.',
+    summary: 'Système universel par points tenant compte des carrières longues et de la pénibilité, sans âge couperet unique.',
     sourceId: 'POLONY_MESURES',
   },
   retailleau: {

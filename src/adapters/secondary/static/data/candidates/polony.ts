@@ -13,8 +13,11 @@ import { DISPUTES } from '../disputes'
  *   et rail (2 Md€ au total, étalement hypothétique).
  *
  * Sont exclus faute d’assiette, de taux ou de coût publié : recettes CSG et contribution IA, part patronale du +250 €,
- * désindexation des pensions, réforme de l’État, service médical obligatoire, prisons, asile/immigration, logement, eau,
- * défense, AESH/congé handicap, 4 000 places de médecine/an et fonds outre-mer/handicap non fermes. Les 5 Md€ d’économies
+ * désindexation des pensions, suppression de l’abattement de 10 % évoquée au Grand Jury (non reprise dans le document
+ * écrit de décembre), taxation des superprofits, solde net de la modulation du crédit d’impôt services à la personne
+ * (70 % / 30 %) et revalorisation horaire de l’aide à domicile (25 → 30 €), réforme de l’État, service médical
+ * obligatoire, prisons, centres éducatifs fermés, asile/immigration, logement, eau, défense, AESH/congé handicap,
+ * 4 000 places de médecine/an et fonds outre-mer/handicap non fermes. Les 5 Md€ d’économies
  * d’administration évoqués dans la vidéo ne sont pas repris comme engagement ferme dans le document officiel de décembre.
  * Le déficit simulé est ainsi un périmètre documentaire incomplet, à ne pas lire comme une prévision du programme complet.
  */
@@ -48,9 +51,14 @@ export const POLONY_PROGRAM: CandidateProgram = {
     'POLONY_VIDEO_REVENU',
     'POLONY_OUTRE_MER',
     'POLONY_HANDICAP',
+    'POLONY_FESP_2026',
+    'POLONY_GRAND_JURY_2026',
+    'POLONY_VIDEO_UKRAINE_2026',
+    'POLONY_QUINCY_2026',
     'INSEE_SALAIRES_PRIVE_2024',
     'COUR_COMPTES_RH_EDUCATION_2024',
     'COUR_COMPTES_PETITE_ENFANCE_2024',
+    'COUR_COMPTES_SAP_2024',
     'COR_RAPPORT',
   ],
   measures: [

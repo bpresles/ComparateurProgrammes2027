@@ -883,13 +883,13 @@ export const IMMIGRATION_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'imm-11',
-        title: 'Intégration et lutte contre les ghettos urbains',
-        summary: 'Réussir l\'intégration par la maîtrise de l\'immigration et lutter contre la constitution de ghettos urbains.',
+        title: 'Intégration, régulation de l’implantation et classes allophones',
+        summary: 'Réussir l\'intégration par la maîtrise de l\'immigration, lutter contre la constitution de ghettos urbains via une régulation de l\'implantation dans le logement social et donner davantage de moyens aux classes comptant beaucoup d\'élèves allophones.',
         precisionLevel: 'orientation',
         costingLevel: 'non-chiffre',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'tensions-capacite',
-        refs: ['POLONY_PROJET'],
+        refs: ['POLONY_PROJET', 'POLONY_GRAND_JURY_2026'],
       },
       {
         axisId: 'imm-12',

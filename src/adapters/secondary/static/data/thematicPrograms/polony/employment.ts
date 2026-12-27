@@ -151,13 +151,14 @@ export const POLONY_EMPLOYMENT_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'emp-12',
-    title: 'Sous-traitance : droits alignés et donneurs d’ordres responsables',
-    summary: 'Les salariés de la sous-traitance auraient les mêmes droits que ceux des donneurs d’ordres, les contrats devraient couvrir les coûts réels et les donneurs d’ordres répondre des pertes imposées. La pénibilité et les accidents du travail sont évoqués sans programme chiffré.',
+    title: 'Sous-traitance encadrée et revalorisation des métiers de l’aide à domicile',
+    summary:
+      'Les salariés de la sous-traitance auraient les mêmes droits que ceux des donneurs d’ordres, les contrats devraient couvrir les coûts réels et les donneurs d’ordres répondre des pertes imposées. Pour l’aide à domicile, la candidate propose un tarif horaire de référence relevé de 25 à 30 € et la réduction du temps partiel subi par mutualisation ; pénibilité et accidents du travail restent sans programme chiffré.',
     precisionLevel: 'mesure-concrete',
     costingLevel: 'non-chiffre',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'directe',
-    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'DREES_EVSI_2025'],
+    refs: ['POLONY_DISCOURS', 'POLONY_VIDEO_REVENU', 'POLONY_FESP_2026', 'DREES_EVSI_2025'],
   },
   {
     axisId: 'emp-13',

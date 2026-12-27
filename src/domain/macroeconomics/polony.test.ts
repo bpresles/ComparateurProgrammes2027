@@ -6,6 +6,8 @@ import {
 } from '../../adapters/secondary/static/data/thematicPrograms/polony/education'
 import { POLONY_PENSIONS_MEASURES } from '../../adapters/secondary/static/data/thematicPrograms/polony/pensions'
 import { POLONY_HEALTH_MEASURES } from '../../adapters/secondary/static/data/thematicPrograms/polony/health'
+import { POLONY_DEFENSE_MEASURES } from '../../adapters/secondary/static/data/thematicPrograms/polony/defense'
+import { THEMATIC_PROGRAMS } from '../../adapters/secondary/static/data/thematicPrograms/index'
 
 describe('Intégration documentaire de Natacha Polony', () => {
   it('garde le programme partiel et les hypothèses de chiffrage explicites', () => {
@@ -57,5 +59,32 @@ describe('Intégration documentaire de Natacha Polony', () => {
     const edu11 = POLONY_EDUCATION_MEASURES.find((m) => m.axisId === 'edu-11')!
     expect(edu11.summary).toContain('voies technologiques du bac')
     expect(edu11.summary).toContain('15 ans')
+  })
+
+  it('documente les positions primaires vérifiées et soumet les mesures débattues aux évaluations académiques', () => {
+    const fam2 = THEMATIC_PROGRAMS.famille.measuresByCandidate.polony.find((m) => m.axisId === 'fam-2')!
+    expect(fam2.precisionLevel).toBe('mesure-concrete')
+    expect(fam2.refs).toContain('POLONY_FESP_2026')
+    expect(fam2.refs).toContain('COUR_COMPTES_SAP_2024')
+    expect(fam2.refs).toContain('CARBONNIER_SAP_2009')
+    expect(fam2.substanceImpacts?.[0].evidenceLevel).toBe('debat-academique')
+    expect(fam2.substanceImpacts?.[0].theses?.favorableThesis.length).toBeGreaterThan(20)
+    expect(fam2.substanceImpacts?.[0].theses?.riskOrCritique.length).toBeGreaterThan(20)
+
+    const def6 = POLONY_DEFENSE_MEASURES.find((m) => m.axisId === 'def-6')!
+    expect(def6.precisionLevel).toBe('mesure-concrete')
+    expect(def6.refs).toContain('POLONY_VIDEO_UKRAINE_2026')
+    expect(def6.refs).toContain('MORGAN_SYROPOULOS_YOTOV_2023')
+
+    const jus8 = THEMATIC_PROGRAMS.justice.measuresByCandidate.polony.find((m) => m.axisId === 'jus-8')!
+    expect(jus8.precisionLevel).toBe('mesure-concrete')
+    expect(jus8.refs).toContain('POLONY_SUD_RADIO_2026')
+    expect(jus8.refs).toContain('COUR_COMPTES_CEF_2023')
+    expect(jus8.substanceImpacts ?? []).toHaveLength(0)
+
+    const soc11 = THEMATIC_PROGRAMS.societe.measuresByCandidate.polony.find((m) => m.axisId === 'soc-11')!
+    expect(soc11.precisionLevel).toBe('mesure-concrete')
+    expect(soc11.substanceImpacts?.[0].dimensionId).toBe('soc-d1')
+    expect(soc11.substanceImpacts?.[0].refs).toContain('DREES_NRPA_2026')
   })
 })

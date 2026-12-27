@@ -40,12 +40,12 @@ export const POLONY_PUBLIC_FINANCES_MEASURES: readonly ThematicMeasure[] = [
   {
     axisId: 'fin-4',
     title: 'Plus de progressivité et prélèvements déplacés vers la richesse',
-    summary: 'La refonte doit alléger travail et production, faire davantage contribuer capital et très hauts patrimoines, ajouter des tranches d’impôt sur le revenu et, à terme, financer toute la protection sociale par la CSG. Taux, seuils et assiette ne sont pas publiés.',
+    summary: 'La refonte doit alléger travail et production, faire davantage contribuer capital et très hauts patrimoines, ajouter des tranches d’impôt sur le revenu, taxer les superprofits (évoqué le 1er novembre 2026) et, à terme, financer toute la protection sociale par la CSG. Taux, seuils et assiette ne sont pas publiés.',
     precisionLevel: 'mesure-concrete',
     costingLevel: 'non-chiffre',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'contrainte-majeure',
-    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'KLEVEN_2020', 'CAE', 'IPP_FISCALITE'],
+    refs: ['POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_GRAND_JURY_2026', 'KLEVEN_2020', 'CAE', 'IPP_FISCALITE'],
   },
   {
     axisId: 'fin-5',
@@ -142,15 +142,15 @@ export const POLONY_PUBLIC_FINANCES_MEASURES: readonly ThematicMeasure[] = [
   {
     axisId: 'fin-10',
     modelMeasures: ['polony-niches'],
-    title: '30 Md€ d’économies sur les niches fiscales',
+    title: '30 Md€ d’économies sur les niches et modulation du crédit services à la personne',
     summary:
-      'Les dispositifs inefficaces doivent être supprimés et les autres recentrés sur leur utilité économique et sociale, pour un montant affiché de 30 Md€. La liste des niches, le calendrier et les effets redistributifs ne sont pas publiés.',
-    numericBadge: '30 Md€ de niches',
+      'Les dispositifs inefficaces doivent être supprimés et les autres recentrés sur leur utilité économique et sociale, pour un montant affiché de 30 Md€. Le crédit d’impôt services à la personne serait modulé à 70 % pour les services essentiels (autonomie, petite enfance, soutien scolaire) et ramené à 30 % pour le jardinage d’agrément ou le bricolage. La liste complète des niches, le calendrier et le solde net ne sont pas publiés.',
+    numericBadge: '30 Md€ de niches ; SAP 70 % / 30 %',
     precisionLevel: 'mesure-concrete',
     costingLevel: 'chiffre-finance',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'contrainte-majeure',
-    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'CPO_2026', 'COUR_COMPTES'],
+    refs: ['POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_FESP_2026', 'CPO_2026', 'COUR_COMPTES', 'COUR_COMPTES_SAP_2024', 'CARBONNIER_SAP_2009'],
     substanceImpacts: [
       {
         dimensionId: 'fin-d4',
@@ -158,8 +158,8 @@ export const POLONY_PUBLIC_FINANCES_MEASURES: readonly ThematicMeasure[] = [
         horizon: 'moyen-terme',
         evidenceLevel: 'evaluation-institutionnelle',
         justification:
-          'La revue des niches inefficientes peut améliorer la qualité de la dépense fiscale, mais le montant et les gagnants ou perdants dépendent de la liste effectivement arrêtée.',
-        refs: ['CPO_2026', 'COUR_COMPTES', 'EYRAUD_WEBER_2013'],
+          'La revue des niches inefficientes et la modulation du crédit d’impôt services à la personne rejoignent les constats de la Cour des comptes sur l’anti-redistributivité des services de confort, mais le rendement global dépend de la liste complète non publiée.',
+        refs: ['CPO_2026', 'COUR_COMPTES', 'COUR_COMPTES_SAP_2024', 'CARBONNIER_SAP_2009', 'EYRAUD_WEBER_2013'],
       },
     ],
   },

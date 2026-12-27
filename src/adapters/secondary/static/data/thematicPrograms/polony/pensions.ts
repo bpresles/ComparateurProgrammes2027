@@ -108,15 +108,14 @@ export const POLONY_PENSIONS_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'ret-7',
-    title: 'Non précisé à ce stade',
+    title: 'Carrières longues prises en compte dans le système par points',
     summary:
-      'Aucune règle sur les départs pour carrière longue ou la prise en compte des interruptions trouvée au 23/12/2026 ; le maintien en emploi après 60 ans est traité dans la catégorie Emploi.',
-    precisionLevel: 'non-precise',
-    absenceNature: 'non-publie',
+      'Au Grand Jury du 1er novembre 2026, la candidate indique que la réforme par points devra tenir compte des carrières longues et de la pénibilité. Aucun barème de durée cotisée, d’âge de départ anticipé ni de traitement des interruptions de carrière n’est publié ; le maintien en emploi après 60 ans est traité dans la catégorie Emploi.',
+    precisionLevel: 'orientation',
     costingLevel: 'non-chiffre',
-    legalVector: 'non-applicable',
-    executionCapacity: 'non-applicable',
-    refs: ['POLONY_VIDEO_REVENU'],
+    legalVector: 'accord-social-ou-lo',
+    executionCapacity: 'contrainte-majeure',
+    refs: ['POLONY_GRAND_JURY_2026', 'POLONY_VIDEO_REVENU', 'DREES_EVSI_2025', 'COR_RAPPORT'],
   },
   {
     axisId: 'ret-8',
@@ -159,14 +158,14 @@ export const POLONY_PENSIONS_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'ret-10',
-    title: 'Désindexation au-dessus de 2 500 € et abattement non documenté',
+    title: 'Désindexation au-dessus de 2 500 € et abattement de 10 % évoqué',
     summary:
-      'La mesure de participation des retraités aisés reprend le seuil de 2 500 € par mois. Aucune suppression ou réforme de l’abattement fiscal de 10 % n’est publiée ; aucun impact supplémentaire n’est compté pour éviter un doublon avec la mesure de désindexation ci-dessus.',
+      'Le document écrit de décembre 2026 retient la désindexation des pensions supérieures à 2 500 € par mois. Au Grand Jury du 1er novembre 2026, la candidate évoque également la suppression de l’abattement fiscal de 10 %, sans reprise ni chiffrage dans les mesures écrites ; aucun impact supplémentaire n’est compté pour éviter un doublon avec la désindexation.',
     precisionLevel: 'mesure-concrete',
     costingLevel: 'chiffre-partiel',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'directe',
-    refs: ['POLONY_MESURES', 'IPP_RETRAITES_2023'],
+    refs: ['POLONY_MESURES', 'POLONY_GRAND_JURY_2026', 'IPP_RETRAITES_2023'],
   },
   unpublished(
     'ret-11',
@@ -211,7 +210,7 @@ export const POLONY_PENSIONS_FRAMEWORK: CandidateFrameworkEvaluation = {
   criteria: [
     critere('ret-c1', 0.25, 'Les principes de financement sont affirmés, mais aucun solde des régimes à 2030–2040 ni trajectoire de cotisations n’est chiffré.', ['POLONY_VIDEO_REVENU', 'COR_RAPPORT']),
     critere('ret-c2', 0.5, 'La protection des pensions modestes est affichée et les plus hautes pensions sont ciblées, sans minimum de pension ni barème publié.', ['POLONY_MESURES', 'IPP_RETRAITES_2023']),
-    critere('ret-c3', 0.25, 'Pénibilité, carrières et maintien après 60 ans sont explicitement à travailler, sans critères ni droits opérationnels arrêtés.', ['POLONY_VIDEO_REVENU', 'DREES_EVSI_2025']),
+    critere('ret-c3', 0.25, 'Pénibilité, carrières longues et maintien après 60 ans sont explicitement mentionnés comme objectifs du système par points, sans critères ni droits opérationnels arrêtés.', ['POLONY_GRAND_JURY_2026', 'POLONY_VIDEO_REVENU', 'DREES_EVSI_2025']),
     critere('ret-c4', 0.25, 'La capitalisation est étalée sur 15 à 20 ans, mais le coût de transition et le besoin de double financement ne sont pas chiffrés.', ['POLONY_VIDEO_REVENU', 'BARR_DIAMOND_2009']),
   ],
 }

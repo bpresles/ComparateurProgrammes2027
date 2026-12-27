@@ -180,23 +180,24 @@ export const POLONY_HEALTH_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'san-11',
-    title: 'Loi grand âge, moyens garantis dix ans et droit au répit',
+    title: 'Loi grand âge, pacte pour la dignité et aide à domicile à 70 %',
     summary:
-      'Le plan handicap prévoit une loi de programmation sur le grand âge et l’autonomie, avec des moyens garantis pendant dix ans et un droit au répit pour les aidants. Le taux d’encadrement en EHPAD et le coût annuel ne sont pas publiés.',
-    numericBadge: 'Moyens garantis 10 ans',
+      'Le plan handicap prévoit une loi de programmation grand âge et autonomie avec des moyens garantis dix ans et un droit au répit ; le « pacte pour la dignité » complète le dispositif par la priorité au maintien à domicile, l’adaptation des logements, l’habitat partagé, un tarif horaire de référence de l’aide à domicile relevé de 25 à 30 € et un crédit d’impôt porté à 70 % pour les services essentiels d’aide aux personnes âgées ou handicapées. Le taux d’encadrement en EHPAD et le coût net global ne sont pas publiés.',
+    numericBadge: 'Moyens garantis 10 ans ; crédit 70 %',
     precisionLevel: 'mesure-concrete',
-    costingLevel: 'non-chiffre',
+    costingLevel: 'chiffre-partiel',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'contrainte-majeure',
-    refs: ['POLONY_HANDICAP', 'COUR_COMPTES'],
+    refs: ['POLONY_HANDICAP', 'POLONY_FESP_2026', 'COUR_COMPTES', 'COUR_COMPTES_SAP_2024'],
     substanceImpacts: [
       {
         dimensionId: 'san-d3',
         amplitude: 0.5,
         horizon: 'moyen-terme',
         evidenceLevel: 'evaluation-institutionnelle',
-        justification: 'Une programmation du grand âge et un droit au répit répondent à des besoins documentés, mais aucun montant ni taux d’encadrement n’est publié.',
-        refs: ['HCAAM_DREES', 'POLONY_HANDICAP'],
+        justification:
+          'Une programmation du grand âge, un droit au répit et le recentrage du crédit d’impôt vers les services d’autonomie répondent à des besoins documentés, sans coût global ni taux d’encadrement en EHPAD publiés.',
+        refs: ['HCAAM_DREES', 'POLONY_HANDICAP', 'COUR_COMPTES_SAP_2024'],
       },
     ],
   },

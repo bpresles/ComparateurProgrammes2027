@@ -61,11 +61,17 @@ export const POLONY_DEFENSE_MEASURES: readonly ThematicMeasure[] = [
     executionCapacity: 'contrainte-majeure',
     refs: ['POLONY_VIDEO_REVENU', 'SIPRI_IISS_2025', 'LPM_2030'],
   },
-  unpublished(
-    'def-6',
-    'Aucun niveau d’aide militaire ou financière à l’Ukraine, calendrier de livraison ou garantie de sécurité n’est publié dans les sources disponibles.',
-    ['POLONY_VIDEO_REVENU', 'LPM_2030', 'SIPRI_IISS_2025'],
-  ),
+  {
+    axisId: 'def-6',
+    title: 'Armes européennes pour Kiev, levier des sanctions et architecture de sécurité',
+    summary:
+      'La candidate refuse l’envoi de troupes françaises et l’escalade militaire, conditionne tout soutien militaire à l’Ukraine à des armes européennes et d’abord françaises plutôt qu’américaines, propose d’utiliser la levée des sanctions et la réouverture des échanges comme leviers de négociation avec Moscou, et défend une nouvelle architecture de sécurité européenne associant nations européennes, Ukraine, Russie et États-Unis. Aucun volume financier ni calendrier de livraison n’est chiffré.',
+    precisionLevel: 'mesure-concrete',
+    costingLevel: 'non-chiffre',
+    legalVector: 'accord-ue-ou-traite',
+    executionCapacity: 'contrainte-majeure',
+    refs: ['POLONY_VIDEO_UKRAINE_2026', 'POLONY_QUINCY_2026', 'LPM_2030', 'SIPRI_IISS_2025', 'MORGAN_SYROPOULOS_YOTOV_2023'],
+  },
   {
     axisId: 'def-7',
     title: 'BITD autonome, commande publique et maintenance navale',
@@ -194,7 +200,7 @@ export const POLONY_DEFENSE_FRAMEWORK: CandidateFrameworkEvaluation = {
     critere('def-c2', 0.5, 'Dissuasion et autonomie de décision sont affirmées, sans position sur la modernisation des composantes ni la doctrine.', ['POLONY_VIDEO_REVENU', 'LPM_2030']),
     critere('def-c3', 0.5, 'Une industrie de défense autonome et la maintenance navale sont visées, sans stocks de munitions, cadences ni mécanisme propre.', ['POLONY_PRODUIRE', 'SENAT_DEFENSE_2026']),
     critere('def-c4', 0, 'Aucun objectif d’effectifs, de réserves ou de service national n’est publié.', ['POLONY_VIDEO_REVENU', 'COUR_COMPTES_SNU_2024']),
-    critere('def-c5', 0.5, 'Maintien dans l’OTAN et partenariats européens choisis sont clairs, mais le refus du marché unique limite la mutualisation.', ['POLONY_VIDEO_REVENU', 'OTAN_1966_2009_IRSEM']),
+    critere('def-c5', 0.5, 'Maintien dans l’OTAN, partenariats européens choisis et posture négociée sur l’Ukraine sont précisés, mais le refus du marché unique limite la mutualisation.', ['POLONY_VIDEO_REVENU', 'POLONY_VIDEO_UKRAINE_2026', 'OTAN_1966_2009_IRSEM']),
     critere('def-c6', 0.5, 'Cyber, satellite, renseignement et numérique souverain sont abordés, sans doctrine IA militaire ni moyens détaillés.', ['POLONY_OUTRE_MER', 'POLONY_VIDEO_REVENU', 'LPM_2030']),
   ],
 }

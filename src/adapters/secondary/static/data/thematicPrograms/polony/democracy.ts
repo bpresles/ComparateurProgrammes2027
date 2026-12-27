@@ -157,11 +157,17 @@ export const POLONY_DEMOCRACY_MEASURES: readonly ThematicMeasure[] = [
     'Aucune position publiée ne concerne le vote à 16 ans, le vote blanc, le vote des étrangers aux élections locales ou le vote obligatoire.',
     ['POLONY_PROJET', 'POLONY_VIDEO_REVENU'],
   ),
-  unpublished(
-    'dem-12',
-    'La biographie de journaliste ne documente ni seuils anti-concentration, ni statut des rédactions, ni gouvernance de l’audiovisuel public.',
-    ['POLONY_PROJET', 'POLONY_VIDEO_REVENU', 'CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
-  ),
+  {
+    axisId: 'dem-12',
+    title: 'Critique de la concentration des médias, sans seuil publié',
+    summary:
+      'Dans La France, corps et âme (2026), la candidate critique la concentration des médias entre les mains de « quelques milliardaires ». Aucun seuil anti-concentration, statut juridique des rédactions ni dispositif législatif précis n’est publié à ce stade.',
+    precisionLevel: 'orientation',
+    costingLevel: 'sans-objet',
+    legalVector: 'loi-ordinaire-decret',
+    executionCapacity: 'directe',
+    refs: ['POLONY_CULTURE2027_2026', 'CAGE_MEDIAS_2020', 'ARCOM_CULTURE'],
+  },
   {
     axisId: 'dem-13',
     title: 'Formation anti-désinformation, PME et surveillance outre-mer',
@@ -237,25 +243,25 @@ export const POLONY_DEMOCRACY_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'dem-16',
-    title: 'Non précisé à ce stade',
-    summary: 'Aucune proposition retrouvée dans les documents consultés sur le numérique et l’IA dans l’action publique.',
-    precisionLevel: 'non-precise',
-    absenceNature: 'non-publie',
+    title: 'Outils numériques et IA pour simplifier les démarches publiques',
+    summary:
+      'La candidate se dit favorable à l’utilisation par les administrations des outils numériques et de l’intelligence artificielle pour simplifier les procédures, limiter les démarches répétitives et faciliter les échanges entre services, ainsi qu’en appui à la correction des évaluations scolaires. Aucun budget ni calendrier de déploiement n’est publié.',
+    precisionLevel: 'orientation',
     costingLevel: 'non-chiffre',
-    legalVector: 'non-applicable',
-    executionCapacity: 'non-applicable',
-    refs: ['POLONY_MESURES'],
+    legalVector: 'loi-ordinaire-decret',
+    executionCapacity: 'tensions-capacite',
+    refs: ['POLONY_FESP_2026', 'POLONY_ECOLE'],
   },
   {
     axisId: 'dem-17',
-    title: 'Non précisé à ce stade',
-    summary: 'Aucune proposition retrouvée dans les documents consultés sur le recrutement, le statut et l’encadrement de la fonction publique en général.',
-    precisionLevel: 'non-precise',
-    absenceNature: 'non-publie',
+    title: 'Gestion ciblée dans l’Éducation et titularisation des AESH',
+    summary:
+      'Dans l’Éducation nationale, le projet prévoit la fonctionnarisation des AESH (statut d’assistant pédagogique à temps complet), l’affectation des enseignants sur poste précis et la fin de la double mobilité des débutants. Aucune réforme générale du statut, du recrutement ou des effectifs de l’ensemble de la fonction publique n’est publiée.',
+    precisionLevel: 'orientation',
     costingLevel: 'non-chiffre',
-    legalVector: 'non-applicable',
-    executionCapacity: 'non-applicable',
-    refs: ['POLONY_MESURES'],
+    legalVector: 'loi-ordinaire-decret',
+    executionCapacity: 'tensions-capacite',
+    refs: ['POLONY_ECOLE', 'POLONY_HANDICAP'],
   },
 ]
 
@@ -265,7 +271,7 @@ export const POLONY_DEMOCRACY_FRAMEWORK: CandidateFrameworkEvaluation = {
     critere('dem-c2', 0.25, 'Aucune position publiée ne précise le 49.3, les droits du Parlement ou le mode de scrutin.', ['POLONY_PROJET', 'POLONY_VIDEO_REVENU']),
     critere('dem-c3', 0.75, 'Les trois volets du RIC sont chiffrés et datés, avec exclusion expresse des lois budgétaires.', ['POLONY_MESURES']),
     critere('dem-c4', 0.75, 'Autonomie locale, Corse et Outre-mer sont explicitement traités, sans carte définitive des compétences.', ['POLONY_CORSE', 'POLONY_OUTRE_MER', 'RAPPORT_WOERTH_2024']),
-    critere('dem-c5', 0.5, 'La lutte contre la corruption, le pantouflage et la protection des lanceurs d’alerte sont annoncés, sans dispositif sur la HATVP, le lobbying ou le pluralisme.', ['POLONY_DISCOURS', 'POLONY_VISION', 'POLONY_PROJET', 'POLONY_VIDEO_REVENU']),
+    critere('dem-c5', 0.5, 'La lutte contre la corruption, le pantouflage, la protection des lanceurs d’alerte et la critique de la concentration des médias sont annoncés, sans dispositif précis sur la HATVP, le lobbying ou des seuils médiatiques.', ['POLONY_DISCOURS', 'POLONY_VISION', 'POLONY_CULTURE2027_2026', 'POLONY_VIDEO_REVENU']),
     critere('dem-c6', 0.25, 'Les bras de fer avec les juridictions européennes et les peines incompressibles créent un risque pour l’État de droit, atténué par le maintien affiché des traités.', ['POLONY_VIDEO_REVENU', 'VENISE_CC', 'NAGIN_2013']),
   ],
 }

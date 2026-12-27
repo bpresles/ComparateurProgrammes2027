@@ -389,13 +389,13 @@ export const FOREIGN_AFFAIRS_DATA: ProgramCategoryData = {
     polony: [
       {
         axisId: 'aff-1',
-        title: 'Diplomatie indépendante et sans alignement',
-        summary: 'Mener une diplomatie indépendante, de dialogue et de paix, sans alignement.',
+        title: 'Diplomatie gaullienne indépendante et réalisme stratégique',
+        summary: 'Mener une diplomatie indépendante, de dialogue et de paix, fondée sur le réalisme stratégique et une relation franco-américaine de respect mutuel sans dépendance, tout en rebâtissant une architecture de sécurité européenne associant nations européennes, Ukraine, Russie et États-Unis.',
         precisionLevel: 'orientation',
         costingLevel: 'sans-objet',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
-        refs: ['POLONY_DISCOURS'],
+        refs: ['POLONY_DISCOURS', 'POLONY_QUINCY_2026', 'POLONY_VIDEO_UKRAINE_2026'],
       },
       {
         axisId: 'aff-2',
@@ -410,14 +410,13 @@ export const FOREIGN_AFFAIRS_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'aff-3',
-        title: 'Non précisé à ce stade',
-        summary: 'Aucune proposition retrouvée dans les documents consultés sur l’ONU, le droit international et les droits humains.',
-        precisionLevel: 'non-precise',
-        absenceNature: 'non-publie',
-        costingLevel: 'non-chiffre',
-        legalVector: 'non-applicable',
-        executionCapacity: 'non-applicable',
-        refs: ['POLONY_MESURES'],
+        title: 'Siège permanent à l’ONU et architecture de sécurité à garanties réciproques',
+        summary: 'Appuyer la diplomatie française sur son siège permanent au Conseil de sécurité de l’ONU et promouvoir une architecture de sécurité européenne fondée sur des garanties réciproques et la prévention des conflits. Aucune réforme détaillée des institutions onusiennes n’est publiée.',
+        precisionLevel: 'orientation',
+        costingLevel: 'sans-objet',
+        legalVector: 'accord-ue-ou-traite',
+        executionCapacity: 'contrainte-majeure',
+        refs: ['POLONY_QUINCY_2026', 'POLONY_VIDEO_UKRAINE_2026', 'POLONY_VIDEO_REVENU'],
       },
       {
         axisId: 'aff-4',

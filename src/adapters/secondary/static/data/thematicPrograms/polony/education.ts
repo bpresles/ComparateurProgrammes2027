@@ -73,12 +73,12 @@ export const POLONY_EDUCATION_MEASURES: readonly ThematicMeasure[] = [
   {
     axisId: 'edu-4',
     title: 'Priorité au primaire, effectifs réduits et groupes de compétences',
-    summary: 'Le livre École veut inverser les financements au profit du primaire, d’abord la maternelle, pour réduire le nombre d’élèves par classe, avec groupes de compétences jusqu’à la fin du lycée et tutorat. Un moratoire suspendrait les fermetures d’écoles rurales, avec une carte scolaire pensée sur trois ans. Aucun seuil ni montant.',
+    summary: 'Le livre École veut inverser les financements au profit du primaire, d’abord la maternelle, pour réduire le nombre d’élèves par classe, avec groupes de compétences jusqu’à la fin du lycée, tutorat et moyens renforcés pour les classes comptant beaucoup d’élèves allophones. Un moratoire suspendrait les fermetures d’écoles rurales, avec une carte scolaire pensée sur trois ans. Aucun seuil ni montant.',
     precisionLevel: 'mesure-concrete',
     costingLevel: 'non-chiffre',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'tensions-capacite',
-    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'PROJECT_STAR'],
+    refs: ['POLONY_ECOLE', 'POLONY_DISCOURS', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'POLONY_ECOLIERS', 'POLONY_GRAND_JURY_2026', 'PROJECT_STAR'],
     substanceImpacts: [
       {
         dimensionId: 'edu-d1',
@@ -138,14 +138,14 @@ export const POLONY_EDUCATION_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'edu-7',
-    title: 'Autorité des professeurs et compétences psychosociales',
+    title: 'Protection fonctionnelle amplifiée, formation laïcité et soutien hiérarchique',
     summary:
-      'Le discours veut restaurer l’autorité des professeurs et les protéger contre les violences ; le livre École mise sur les compétences psychosociales et la responsabilisation des élèves. Aucun régime de sanctions, tenue ou dispositif national précis n’est publié.',
-    precisionLevel: 'orientation',
-    costingLevel: 'sans-objet',
+      'Poursuite et amplification de la formation de tous les enseignants à la laïcité, protection fonctionnelle élargie, dépôt de plainte systématique en cas d’atteinte ou de menace de parents d’élèves, sanctions contre la hiérarchie ayant failli à protéger les professeurs et compétences psychosociales pour les élèves. Aucun chiffrage ni tenue scolaire obligatoire publiés.',
+    precisionLevel: 'mesure-concrete',
+    costingLevel: 'non-chiffre',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'directe',
-    refs: ['POLONY_DISCOURS', 'POLONY_ECOLE', 'POLONY_ECOLIERS'],
+    refs: ['POLONY_VIDEO_ISLAMISME_2026', 'POLONY_SUD_RADIO_2026', 'POLONY_DISCOURS', 'POLONY_ECOLE', 'POLONY_ECOLIERS'],
   },
   {
     axisId: 'edu-8',
@@ -213,13 +213,14 @@ export const POLONY_EDUCATION_MEASURES: readonly ThematicMeasure[] = [
   },
   {
     axisId: 'edu-12',
-    title: 'Niveaux certifiés et places ouvertes selon les besoins',
-    summary: 'Les formations du supérieur pourraient exiger des niveaux certifiés, avec des places ouvertes en priorité dans les métiers dont le pays a besoin et un pilotage renforcé par l’État. Le livre critique l’opacité de Parcoursup sans trancher sur son avenir.',
+    title: 'Parcoursup réformé, niveaux certifiés et places selon les besoins',
+    summary:
+      'Les formations du supérieur pourraient exiger des niveaux certifiés, avec des places ouvertes en priorité dans les métiers dont le pays a besoin et un pilotage renforcé par l’État. Interrogée sur Parcoursup, la candidate exclut sa suppression et défend sa réforme pour davantage de transparence et de lisibilité, sans modalités techniques publiées.',
     precisionLevel: 'mesure-concrete',
     costingLevel: 'sans-objet',
     legalVector: 'loi-ordinaire-decret',
     executionCapacity: 'directe',
-    refs: ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'STEENBERGEN_HU_2016'],
+    refs: ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_BFM_PARCOURSUP_2026', 'POLONY_VIDEO_REVENU', 'STEENBERGEN_HU_2016'],
   },
   {
     axisId: 'edu-13',
@@ -284,7 +285,7 @@ export const POLONY_EDUCATION_FRAMEWORK: CandidateFrameworkEvaluation = {
     critere('edu-c2', 0.75, 'La lecture syllabique et les savoirs fondamentaux sont prioritairement ciblés, avec des preuves fortes limitées au phonics systématique.', ['POLONY_ECOLIERS', 'EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018']),
     critere('edu-c3', 0.75, 'AESH, ULIS, IME et moratoire rural visent les publics fragiles et les territoires ; aucune mesure de mixité sociale ni chiffrage.', ['POLONY_ECOLE', 'POLONY_HANDICAP', 'POLONY_ECOLIERS']),
     critere('edu-c4', 0.75, 'Autonomie des établissements, statut des directeurs, évaluation indépendante et priorité au primaire sont précisés, sans seuil d’effectifs ni moyens chiffrés.', ['POLONY_ECOLE', 'POLONY_MESURES', 'PROJECT_STAR']),
-    critere('edu-c5', 0.75, 'Filières professionnelles, certifications, places dans le supérieur et recherche sont articulées, mais le sort de Parcoursup et les financements restent à préciser.', ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_VIDEO_REVENU', 'DEPP_RERS']),
+    critere('edu-c5', 0.75, 'Filières professionnelles, certifications, réforme de Parcoursup, places dans le supérieur et recherche sont articulées, mais les modalités techniques et financements restent à préciser.', ['POLONY_ECOLE', 'POLONY_MESURES', 'POLONY_BFM_PARCOURSUP_2026', 'POLONY_VIDEO_REVENU', 'DEPP_RERS']),
     critere('edu-c6', 0.5, 'Une loi de programmation de l’école sur 10 ans est annoncée et le bâti scolaire figure dans le plan canicules, sans enveloppe chiffrée.', ['POLONY_ECOLE', 'POLONY_CANICULES', 'POLONY_ENTRETIEN', 'COUR_COMPTES']),
   ],
 }

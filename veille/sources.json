@@ -480,6 +480,22 @@
       "url": "https://www.npolony.fr/discours/premier-meeting"
     },
     {
+      "id": "polony-communiques",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — Communiqués officiels",
+      "type": "html",
+      "url": "https://www.npolony.fr/communiques"
+    },
+    {
+      "id": "polony-videos",
+      "candidatId": "polony",
+      "candidatNom": "Natacha Polony",
+      "libelle": "Natacha Polony — Vidéos et prises de position",
+      "type": "html",
+      "url": "https://www.npolony.fr/videos"
+    },
+    {
       "id": "retailleau-sitemap",
       "candidatId": "retailleau",
       "candidatNom": "Bruno Retailleau",

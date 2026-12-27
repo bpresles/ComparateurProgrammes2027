@@ -778,14 +778,13 @@ export const JUSTICE_DATA: ProgramCategoryData = {
     polony: [
       {
         axisId: 'jus-1',
-        title: 'Non précisé à ce stade',
-        summary: 'Aucune proposition retrouvée dans les documents consultés sur les moyens et l’organisation de la justice.',
-        precisionLevel: 'non-precise',
-        absenceNature: 'non-publie',
+        title: 'Moyens renforcés outre-mer et filière dédiée aux crimes sexuels',
+        summary: 'Le programme outre-mer prévoit de renforcer les moyens de la justice aux Antilles et en Guyane, et le livret Enfants de doter de moyens propres une filière judiciaire dédiée aux crimes sexuels. Aucun budget national global ni cible nationale de magistrats ou de greffiers n’est publié.',
+        precisionLevel: 'orientation',
         costingLevel: 'non-chiffre',
-        legalVector: 'non-applicable',
-        executionCapacity: 'non-applicable',
-        refs: ['POLONY_MESURES'],
+        legalVector: 'loi-ordinaire-decret',
+        executionCapacity: 'tensions-capacite',
+        refs: ['POLONY_OUTRE_MER', 'POLONY_ENFANTS'],
       },
       {
         axisId: 'jus-2',
@@ -854,13 +853,13 @@ export const JUSTICE_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'jus-6',
-        title: 'Courtes peines de prison immédiates dès la première condamnation',
-        summary: 'Exécuter immédiatement de courtes peines de prison ferme, incompressibles, dès la première condamnation pour violences, infraction armée ou narcotrafic.',
+        title: 'Courtes peines immédiates sur le modèle néerlandais dès la première condamnation',
+        summary: 'Exécuter immédiatement de courtes peines de prison ferme, incompressibles, sur le modèle néerlandais dès la première condamnation pour violences, infraction armée ou narcotrafic.',
         precisionLevel: 'mesure-concrete',
         costingLevel: 'sans-objet',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
-        refs: ['POLONY_MESURES'],
+        refs: ['POLONY_MESURES', 'POLONY_GRAND_JURY_2026'],
         substanceImpacts: [
           {
             dimensionId: 'jus-d1',
@@ -887,14 +886,13 @@ export const JUSTICE_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'jus-8',
-        title: 'Non précisé à ce stade',
-        summary: 'Aucune proposition retrouvée dans les documents consultés sur la justice pénale des mineurs.',
-        precisionLevel: 'non-precise',
-        absenceNature: 'non-publie',
+        title: 'Centres éducatifs fermés fonctionnels pour mineurs délinquants',
+        summary: 'Créer des centres éducatifs fermés fonctionnels pour les jeunes qui commencent à dériver, sans volume de places, budget ni réforme de l’excuse de minorité publiés. La Cour des comptes (2023) relève que l’efficacité de ces centres sur la récidive n’est pas démontrée faute de suivi statistique des parcours.',
+        precisionLevel: 'mesure-concrete',
         costingLevel: 'non-chiffre',
-        legalVector: 'non-applicable',
-        executionCapacity: 'non-applicable',
-        refs: ['POLONY_MESURES'],
+        legalVector: 'loi-ordinaire-decret',
+        executionCapacity: 'tensions-capacite',
+        refs: ['POLONY_SUD_RADIO_2026', 'COUR_COMPTES_CEF_2023'],
       },
       {
         axisId: 'jus-9',
