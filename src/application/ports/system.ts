@@ -16,5 +16,5 @@ export interface ClockPort {
 }
 
 export interface CryptoHashPort {
-  sha256(contenu: string | Uint8Array): string
+  sha256(content: string | Uint8Array): string
 }

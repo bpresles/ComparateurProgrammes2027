@@ -1,15 +1,14 @@
 /** Ports sortants de partage anonyme, presse-papiers, téléchargement et rendu d’image. */
 import type { ShareCardContent } from '../../domain/sharing/shareCard'
-export type { ServerPodiumImageRendererPort } from './serverSharing.js'
 
 export interface ClipboardPort {
-  copyText(texte: string): Promise<boolean>
+  copyText(text: string): Promise<boolean>
   copyImage(blob: Blob): Promise<boolean>
 }
 
 export interface FileExportPort {
-  downloadText(nom: string, contenu: string, mime?: string): void
-  downloadBlob(nom: string, blob: Blob): void
+  downloadText(name: string, content: string, mime?: string): void
+  downloadBlob(name: string, blob: Blob): void
 }
 
 export interface SocialSharePort {
@@ -21,9 +20,9 @@ export interface SocialSharePort {
     title: string
     text: string
     url: string
-  }): Promise<'partage' | 'annule' | 'non-supporte'>
+  }): Promise<'shared' | 'cancelled' | 'unsupported'>
 }
 
 export interface ClientCardImageRendererPort {
-  generatePng(contenu: ShareCardContent): Promise<Blob | null>
+  generatePng(content: ShareCardContent): Promise<Blob | null>
 }

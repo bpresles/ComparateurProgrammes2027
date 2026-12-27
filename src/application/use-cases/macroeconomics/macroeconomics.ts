@@ -3,7 +3,6 @@ import { computeComparison, type FullComparison } from '../../../domain/macroeco
 import { createDistributionModule } from '../../../domain/macroeconomics/distribution'
 import { buildComparisonCsv } from '../../../domain/macroeconomics/csvExport'
 import { createMacroEngine } from '../../../domain/macroeconomics/engine'
-import { createValidationModule } from '../../../domain/macroeconomics/validation'
 import type { AnnualPoint, ExecutionScenario, SeriesId } from '../../../domain/shared/types'
 import type { FileExportPort } from '../../ports/sharing'
 import type { CandidateRepositoryPort, MacroRepositoryPort } from '../../ports/repositories'
@@ -102,17 +101,5 @@ export class ExportComparisonCsv {
     })
     this.fileExport.downloadText(fichier.fileName, fichier.content)
     return fichier
-  }
-}
-
-export class ReplayHistoricalPrecedents {
-  private readonly macro: MacroRepositoryPort
-
-  constructor(macro: MacroRepositoryPort) {
-    this.macro = macro
-  }
-
-  createReplayers() {
-    return createValidationModule(this.macro.getMacroContext())
   }
 }

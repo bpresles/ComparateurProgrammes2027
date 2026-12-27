@@ -46,7 +46,7 @@ export function createMyCandidateContainer(
     taxation: fiscalite,
     proposals: propositions,
     simulate: base.simulateComparison,
-    societyChoicesModule: genererTirageSociete.societyChoices,
+    societyDraw: genererTirageSociete,
   })
 
   const domainesValides = new Set<string>(
@@ -57,7 +57,7 @@ export function createMyCandidateContainer(
   const stockage = createLocalStorageDraftStorage({
     validDomains: domainesValides,
     validLikert: likertValides,
-    arePrioritiesComplete: (p) => calculerResultatMonCandidat.module.arePrioritiesComplete(p),
+    arePrioritiesComplete: (p) => calculerResultatMonCandidat.arePrioritiesComplete(p),
     proposalIdsForDraw: (graine, grainesParDomaine) =>
       genererTirageSociete.proposalIdsForDraw(graine, grainesParDomaine),
   })

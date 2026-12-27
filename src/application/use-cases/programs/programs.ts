@@ -35,6 +35,7 @@ import type {
   SourceRepositoryPort,
 } from '../../ports/repositories'
 import { GetBaselineTrajectory, type BaselineTrajectory } from '../macroeconomics/macroeconomics'
+import { buildProgramsContext } from './programsContext'
 
 export class EvaluateDomainPrograms {
   private readonly evaluation: ReturnType<typeof createProgramEvaluationModule>
@@ -46,7 +47,7 @@ export class EvaluateDomainPrograms {
   }) {
     this.programs = deps.programs
     this.evaluation = createProgramEvaluationModule(
-      deps.programs.getProgramsContext(deps.candidates),
+      buildProgramsContext({ candidates: deps.candidates, programs: deps.programs }),
     )
   }
 
@@ -81,7 +82,7 @@ export class GetRanking {
     candidates: CandidateRepositoryPort
     programs: ProgramRepositoryPort
   }) {
-    const ctx = deps.programs.getProgramsContext(deps.candidates)
+    const ctx = buildProgramsContext({ candidates: deps.candidates, programs: deps.programs })
     this.classementMacro = createRankingModule(ctx.allSeries)
     this.domainRanking = createDomainRankingModule(ctx)
   }
@@ -120,7 +121,7 @@ export class GetCandidateReportCard {
   }) {
     this.candidates = deps.candidates
     this.reportCard = createReportCardModule(
-      deps.programs.getProgramsContext(deps.candidates),
+      buildProgramsContext({ candidates: deps.candidates, programs: deps.programs }),
     )
   }
 
@@ -181,21 +182,21 @@ export class GetSourceRegistry {
 export class GetMethodology {
   private readonly macro: MacroRepositoryPort
   private readonly programs: ProgramRepositoryPort
-  private readonly sources: SourceRepositoryPort
   private readonly candidates: CandidateRepositoryPort
+  private readonly sourceRegistry: GetSourceRegistry
   private readonly consulterTrajectoire: GetBaselineTrajectory
   private cacheTrajectoire: BaselineTrajectory | null = null
 
   constructor(deps: {
     macro: MacroRepositoryPort
     programs: ProgramRepositoryPort
-    sources: SourceRepositoryPort
     candidates: CandidateRepositoryPort
+    sourceRegistry: GetSourceRegistry
   }) {
     this.macro = deps.macro
     this.programs = deps.programs
-    this.sources = deps.sources
     this.candidates = deps.candidates
+    this.sourceRegistry = deps.sourceRegistry
     this.consulterTrajectoire = new GetBaselineTrajectory(deps.macro)
   }
 
@@ -204,10 +205,7 @@ export class GetMethodology {
       this.cacheTrajectoire = this.consulterTrajectoire.execute()
     }
     const ctxMacro = this.macro.getMacroContext()
-    const registreSources = new GetSourceRegistry({
-      sources: this.sources,
-      candidates: this.candidates,
-    }).execute()
+    const registreSources = this.sourceRegistry.execute()
 
     return {
       baseline2026: ctxMacro.baseline2026,

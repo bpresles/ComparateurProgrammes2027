@@ -33,7 +33,7 @@ export interface MyCandidateDraftStoragePort {
   readClientSnapshot(): PersistedMyCandidateState | null
   readServerSnapshot(): PersistedMyCandidateState | null
   load(): PersistedMyCandidateState | null
-  save(etat: PersistedMyCandidateState): void
+  save(state: PersistedMyCandidateState): void
   clear(): void
   subscribe(cb: () => void): () => void
 }

@@ -3,9 +3,21 @@ import { createProposalDictionaryLoader } from './httpProposalDictionary'
 
 describe('httpProposalDictionary', () => {
   const sampleDictionary = {
-    generatedAt: '2026-12-27T00:00:00.000Z',
-    sources: { S1: { title: 'Source 1', url: 'https://exemple.fr' } },
-    byDomain: { economie: [] },
+    sources: ['https://exemple.fr/source-1'],
+    byDomain: {
+      economie: {
+        glucksmann: [
+          {
+            id: 'prop-economie-glucksmann-eco-1-0',
+            axisId: 'eco-1',
+            statement: 'Je soutiens cette mesure économique.',
+            explanation: 'Explication détaillée de la mesure.',
+            originalMeasure: 'Mesure économique originale.',
+            sourceIdx: 0,
+          },
+        ],
+      },
+    },
   }
 
   it('charge, valide et met en cache le dictionnaire en une seule requête', async () => {
@@ -34,11 +46,26 @@ describe('httpProposalDictionary', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('rejette un payload JSON invalide et invalide le cache', async () => {
-    const fetchMock = mock(async () => new Response(JSON.stringify({ invalid: true }), { status: 200 }))
-    const load = createProposalDictionaryLoader('/assets/proposalDictionary.json', fetchMock)
+  it('rejette un payload JSON invalide (structure, sources ou entrées) et invalide le cache', async () => {
+    const invalidPayloads = [
+      { invalid: true },
+      { sources: { S1: { title: 'Source 1' } }, byDomain: sampleDictionary.byDomain },
+      { sources: sampleDictionary.sources, byDomain: { economie: [] } },
+      {
+        sources: sampleDictionary.sources,
+        byDomain: {
+          economie: {
+            glucksmann: [{ id: 'x', sourceIdx: 99 }],
+          },
+        },
+      },
+    ]
 
-    await expect(load()).rejects.toThrow('Format invalide')
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    for (const payload of invalidPayloads) {
+      const fetchMock = mock(async () => new Response(JSON.stringify(payload), { status: 200 }))
+      const load = createProposalDictionaryLoader('/assets/proposalDictionary.json', fetchMock)
+      await expect(load()).rejects.toThrow('Format invalide')
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    }
   })
 })

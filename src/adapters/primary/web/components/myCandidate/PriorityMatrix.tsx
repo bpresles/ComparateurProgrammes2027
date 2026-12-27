@@ -11,20 +11,20 @@ interface Props {
   tableInitiallyOpen?: boolean
 }
 
-export function PriorityMatrix({ result: resultat, tableInitiallyOpen: tableauOuvertInitial = false }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const { computeMyCandidateResult: calculerResultatMonCandidat } = useMyCandidateContainer()
-  const { POIDS_PRIORITES } = calculerResultatMonCandidat.module
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+export function PriorityMatrix({ result, tableInitiallyOpen = false }: Props) {
+  const { repositories } = useAppContainer()
+  const { computeMyCandidateResult } = useMyCandidateContainer()
+  const POIDS_PRIORITES = computeMyCandidateResult.getPriorityWeights()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const titreId = useId()
   const [voirTous, setVoirTous] = useState(false)
   const [voirTousDomaines, setVoirTousDomaines] = useState(true)
-  const [tableauOuvert, setTableauOuvert] = useState(tableauOuvertInitial)
-  const premier = resultat.ranking[0]
+  const [tableauOuvert, setTableauOuvert] = useState(tableInitiallyOpen)
+  const premier = result.ranking[0]
   if (!premier) return null
 
-  const colonnes = voirTous ? resultat.ranking : resultat.ranking.slice(0, 3)
-  const domainesAffiches = voirTousDomaines ? resultat.priorities : resultat.priorities.slice(0, 5)
+  const colonnes = voirTous ? result.ranking : result.ranking.slice(0, 3)
+  const domainesAffiches = voirTousDomaines ? result.priorities : result.priorities.slice(0, 5)
 
   return (
     <section
@@ -48,7 +48,7 @@ export function PriorityMatrix({ result: resultat, tableInitiallyOpen: tableauOu
             onClick={() => setVoirTous((v) => !v)}
             className="text-xs font-semibold text-brand hover:underline"
           >
-            {voirTous ? 'Afficher Top 3' : `Afficher les ${resultat.ranking.length} candidats`}
+            {voirTous ? 'Afficher Top 3' : `Afficher les ${result.ranking.length} candidats`}
           </button>
         </div>
       </div>

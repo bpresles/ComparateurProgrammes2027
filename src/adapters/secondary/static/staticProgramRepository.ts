@@ -1,8 +1,5 @@
 /** Adaptateur secondaire statique pour les programmes thématiques et précédents sectoriels. */
-import type {
-  CandidateRepositoryPort,
-  ProgramRepositoryPort,
-} from '../../../application/ports/repositories'
+import type { ProgramRepositoryPort } from '../../../application/ports/repositories'
 import { SECTORAL_PRECEDENTS } from './data/sectoralPrecedents'
 import {
   PROGRAM_CATEGORIES,
@@ -26,13 +23,6 @@ export function createStaticProgramRepository(): ProgramRepositoryPort {
       domainWeightLabel: DOMAIN_WEIGHT_LABEL,
       totalAxesCount: TOTAL_AXES_COUNT,
       categoriesCount: CATEGORIES_COUNT,
-    }),
-    getProgramsContext: (candidats: CandidateRepositoryPort) => ({
-      candidates: candidats.listCandidates(),
-      allSeries: candidats.listAllSeries(),
-      categories: PROGRAM_CATEGORIES,
-      categoriesById: PROGRAM_CATEGORIES_BY_ID,
-      thematicPrograms: THEMATIC_PROGRAMS,
     }),
     listSectoralPrecedents: () => SECTORAL_PRECEDENTS,
   }

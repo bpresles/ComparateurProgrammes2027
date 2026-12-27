@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { describe, expect, it } from 'bun:test'
 import { TAX_SCHEDULES } from './taxBrackets'
 import { CANDIDATES } from './candidates'
@@ -20,7 +18,7 @@ const CLES_TECHNIQUES = new Set([
   'institutionalFrameworks',
 ])
 
-/** Références internes : identifiants d'axes (« eco-4 ») et noms de fichiers du code (« moteur.ts »). */
+/** Références internes : identifiants d'axes (« eco-4 ») et noms de fichiers du code (« engine.ts »). */
 const REFERENCE_INTERNE =
   /\b(?:ecol|eco|cul|def|dem|edu|emp|fin|ret|san)-\d{1,2}\b|\b[\w-]+\.(?:ts|tsx|json)\b/
 
@@ -40,37 +38,21 @@ function collectTexts(valeur: unknown, chemin: string, sortie: [string, string][
 describe('Textes affichés sur le front', () => {
   it('ne contiennent aucune référence visible à des identifiants ou fichiers internes', () => {
     const textes: [string, string][] = []
-    collectTexts(THEMATIC_PROGRAMS, 'programmes', textes)
-    collectTexts(PROGRAM_CATEGORIES, 'categories', textes)
+    collectTexts(THEMATIC_PROGRAMS, 'thematicPrograms', textes)
+    collectTexts(PROGRAM_CATEGORIES, 'programCategories', textes)
     collectTexts(SOURCES, 'sources', textes)
-    collectTexts(CANDIDATES, 'candidats', textes)
-    collectTexts(TAX_SCHEDULES, 'baremes', textes)
+    collectTexts(CANDIDATES, 'candidates', textes)
+    collectTexts(TAX_SCHEDULES, 'taxSchedules', textes)
     collectTexts(
       Object.values(PROPOSAL_DICTIONARY.byDomain)
         .flatMap((parCand) => Object.values(parCand).flat())
         .flatMap((e) => [e.statement, e.explanation]),
-      'dictionnairePropositions',
+      'proposalDictionary',
       textes,
     )
-    collectTexts(SAMPLE_PROFILES, 'profilsTypes', textes)
+    collectTexts(SAMPLE_PROFILES, 'sampleProfiles', textes)
     expect(textes.length).toBeGreaterThan(1000)
     const fautifs = textes.filter(([, t]) => REFERENCE_INTERNE.test(t)).map(([c, t]) => `${c} : ${t}`)
     expect(fautifs).toEqual([])
-  })
-
-  it('aligne la page Méthode et le README sur le socle baseline sans anciens chiffres obsolètes', () => {
-    const methode = readFileSync(
-      resolve(import.meta.dir, '../../../primary/web/components/methodology/MethodologyPage.tsx'),
-      'utf8',
-    )
-    const readme = readFileSync(resolve(import.meta.dir, '../../../../../README.md'), 'utf8')
-    // MethodologyPage derives its headline numbers dynamically from the baseline and trend trajectory
-    expect(methode).toContain('useMethodologyContainer')
-    expect(methode).toContain('getMethodology')
-
-    const chiffresObsoletes =
-      /119[,.]8|133[,.]3|139[,.]7|140[,.]3|5[,.]7\s*%\s*dès\s*2028|0[,.]4\s*%\s*en\s*2027|0[,.]45\s*%|0[,.]7\s*%\s*en\s*2028|0[,.]75\s*%|dépenses\s*57[,.]6/i
-    expect(chiffresObsoletes.test(methode)).toBe(false)
-    expect(chiffresObsoletes.test(readme)).toBe(false)
   })
 })

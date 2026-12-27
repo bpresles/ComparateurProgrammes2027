@@ -3,10 +3,13 @@ import type { PersistedMyCandidateState } from '../../../domain/myCandidate/draf
 import {
   createSocietyChoicesModule,
   type SeedsByDomain,
+  type SocietyChoiceDomainStep,
+  type SocietyChoiceProposal,
   type SocietyChoiceResponses,
   type SocietyChoiceDraw,
+  type SocietyChoiceScoreResult,
 } from '../../../domain/myCandidate/societyChoices'
-import type { LikertResponse } from '../../../domain/myCandidate/contracts'
+import type { LikertOption, LikertResponse } from '../../../domain/myCandidate/contracts'
 import {
   createHouseholdTaxModule,
   type HouseholdProfile,
@@ -15,6 +18,8 @@ import {
   createMyCandidateModule,
   type MyCandidateInput,
   type MyCandidateResult,
+  type PreRetirementSnapshot,
+  type SelectedPriorities,
 } from '../../../domain/myCandidate/orchestration'
 import {
   buildHouseholdProfile,
@@ -47,6 +52,7 @@ import type {
 } from '../../ports/repositories'
 import type { SiteConfigPort, EntropyGeneratorPort } from '../../ports/system'
 import type { SimulateComparison } from '../macroeconomics/macroeconomics'
+import { buildProgramsContext } from '../programs/programsContext'
 
 export class DiagnoseHousehold {
   private readonly taxModule: ReturnType<typeof createHouseholdTaxModule>
@@ -103,7 +109,7 @@ export class DiagnoseHousehold {
 }
 
 export class GenerateSocietyDraw {
-  readonly societyChoices: ReturnType<typeof createSocietyChoicesModule>
+  private readonly societyChoices: ReturnType<typeof createSocietyChoicesModule>
   private readonly entropy: EntropyGeneratorPort
   private readonly proposals: ProposalRepositoryPort
 
@@ -125,7 +131,7 @@ export class GenerateSocietyDraw {
     return this.proposals.getSocietyChoicesConfig().defaultDrawSeed
   }
 
-  getLikertOptions() {
+  getLikertOptions(): readonly LikertOption[] {
     return this.proposals.getSocietyChoicesConfig().likertOptions
   }
 
@@ -148,18 +154,36 @@ export class GenerateSocietyDraw {
   }
 
   generateDraw(
-    graine: number,
+    graine: number = this.getDefaultSeed(),
     grainesParDomaine?: SeedsByDomain,
   ): SocietyChoiceDraw {
     return this.societyChoices.generateSocietyDraw(graine, grainesParDomaine)
   }
 
-  orderSteps(tirage: SocietyChoiceDraw, priorites: readonly ProgramCategoryId[]) {
+  orderSteps(
+    tirage: SocietyChoiceDraw,
+    priorites: readonly ProgramCategoryId[],
+  ): SocietyChoiceDomainStep[] {
     return this.societyChoices.orderDomainSteps(tirage, priorites)
   }
 
   isSituationExplored(reponse: LikertResponse | undefined): boolean {
     return this.societyChoices.isSituationExplored(reponse)
+  }
+
+  isActiveResponse(reponse: LikertResponse | undefined): boolean {
+    return this.societyChoices.isActiveResponse(reponse)
+  }
+
+  likertAgreementScore(reponse: LikertResponse): number | null {
+    return this.societyChoices.likertAgreementScore(reponse)
+  }
+
+  computeScore(
+    reponses: SocietyChoiceResponses,
+    propositions: readonly SocietyChoiceProposal[],
+  ): SocietyChoiceScoreResult | null {
+    return this.societyChoices.computeSocietyChoiceScore(reponses, propositions)
   }
 
   proposalIdsForDraw(
@@ -178,7 +202,7 @@ export class GenerateSocietyDraw {
 }
 
 export class ComputeMyCandidateResult {
-  readonly module: ReturnType<typeof createMyCandidateModule>
+  private readonly module: ReturnType<typeof createMyCandidateModule>
 
   constructor(deps: {
     macro: MacroRepositoryPort
@@ -187,18 +211,68 @@ export class ComputeMyCandidateResult {
     taxation: TaxRepositoryPort
     proposals: ProposalRepositoryPort
     simulate: SimulateComparison
-    societyChoicesModule?: ReturnType<typeof createSocietyChoicesModule>
+    societyDraw?: GenerateSocietyDraw
   }) {
+    const societyDraw = deps.societyDraw
     this.module = createMyCandidateModule({
       macroContext: deps.macro.getMacroContext(),
-      programsContext: deps.programs.getProgramsContext(deps.candidates),
+      programsContext: buildProgramsContext({
+        candidates: deps.candidates,
+        programs: deps.programs,
+      }),
       taxation: deps.taxation.getTaxData(),
       taxSchedules: deps.candidates.getTaxSchedules(),
       societyChoicesConfig: deps.proposals.getSocietyChoicesConfig(),
       proposalDictionary: deps.proposals.getDictionary(),
       getComparison: (scenario) => deps.simulate.execute(scenario),
-      societyChoicesModule: deps.societyChoicesModule,
+      societyChoicesModule: societyDraw
+        ? {
+            computeSocietyChoiceScore: (reponses, propositions) =>
+              societyDraw.computeScore(reponses, propositions),
+            isActiveResponse: (reponse) => societyDraw.isActiveResponse(reponse),
+            generateSocietyDraw: (graine, grainesParDomaine) =>
+              societyDraw.generateDraw(graine, grainesParDomaine),
+          }
+        : undefined,
     })
+  }
+
+  getDefaultPriorityOrder(): readonly ProgramCategoryId[] {
+    return this.module.DEFAULT_PRIORITY_ORDER
+  }
+
+  getPriorityWeights(): readonly number[] {
+    return this.module.POIDS_PRIORITES
+  }
+
+  arePrioritiesComplete(priorites: readonly ProgramCategoryId[]): priorites is SelectedPriorities {
+    return this.module.arePrioritiesComplete(priorites)
+  }
+
+  reorderPriorities(
+    list: readonly ProgramCategoryId[],
+    fromIndex: number,
+    toIndex: number,
+  ): ProgramCategoryId[] {
+    return this.module.reorderPriorities(list, fromIndex, toIndex)
+  }
+
+  adjustProfileChildren(profil: HouseholdProfile, delta: -1 | 1): HouseholdProfile {
+    return this.module.adjustProfileChildren(profil, delta)
+  }
+
+  adjustProfileIncome(
+    profil: HouseholdProfile,
+    direction: 'hausse' | 'baisse',
+  ): HouseholdProfile {
+    return this.module.adjustProfileIncome(profil, direction)
+  }
+
+  toggleRetirementTransition(
+    profil: HouseholdProfile,
+    snapshotActuel: PreRetirementSnapshot | null,
+  ): { profile: HouseholdProfile; snapshot: PreRetirementSnapshot | null } {
+    return this.module.toggleRetirementTransition(profil, snapshotActuel)
   }
 
   execute(entree: MyCandidateInput): MyCandidateResult {
@@ -303,7 +377,7 @@ export class ShareAnonymousPodium {
       text: `${texte} ${url}`,
       url,
     })
-    if (res === 'partage' || res === 'annule') {
+    if (res === 'shared' || res === 'cancelled') {
       return { message: '' }
     }
 

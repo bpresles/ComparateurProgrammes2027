@@ -1,78 +1,46 @@
 /**
  * Synchronise le dictionnaire pré-reformulé des propositions du Pilier C
- * depuis `public/registre/` vers `src/adapters/secondary/statique/data/dictionnairePropositions.json`.
- * Usage : bun scripts/sync-propositions-societe.ts (ou `bun run propositions:sync`).
+ * depuis `public/registre/` vers `src/adapters/secondary/static/data/proposalDictionary.json`.
+ * Usage : bun scripts/sync-society-proposals.ts (ou `bun run proposals:sync`).
  */
 import { join } from 'node:path'
-import { createStaticLexiconRepository } from '../src/adapters/secondary/static/staticLexiconRepository'
-import { createRegistryExportContainer } from '../src/composition/cli'
 import {
-  buildProposalDictionary as construireDictionnairePur,
+  buildProposalDictionary as buildDictionaryViaCli,
+  createRegistryExportContainer,
+  type BuildDictionaryParams,
   type DictionarySyncSummary,
+  type ProposalDictionary,
+  type ProposalDictionaryEntry,
   type RegistryDataByPair,
-} from '../src/domain/ingestion/proposalDictionary'
-import { createReformulationModule } from '../src/domain/ingestion/proposalReformulation'
-import type {
-  ProposalDictionary,
-  ProposalDictionaryEntry,
-} from '../src/domain/myCandidate/contracts'
-import type { ProgramCategoryId } from '../src/domain/programs/types'
-import type { CandidateId } from '../src/domain/shared/types'
-
-export const REGISTRY_CANDIDATE_IDS: readonly CandidateId[] = [
-  'glucksmann',
-  'lepen',
-  'lisnard',
-  'melenchon',
-  'philippe',
-  'polony',
-  'retailleau',
-]
+} from '../src/composition/cli'
 
 export type ProposalDictionaryJsonEntry = ProposalDictionaryEntry
 export type ProposalDictionaryJson = ProposalDictionary
-export type { DictionarySyncSummary, RegistryDataByPair }
-
-export interface BuildDictionaryParams {
-  readonly domains: readonly ProgramCategoryId[]
-  readonly candidates: readonly CandidateId[]
-  readonly data: RegistryDataByPair
-  readonly statements?: Readonly<Record<string, string>>
-  readonly explanations?: Readonly<Record<string, string>>
-}
+export type { BuildDictionaryParams, DictionarySyncSummary, RegistryDataByPair }
 
 export function buildProposalDictionary(
   params: BuildDictionaryParams,
 ): ProposalDictionaryJson {
-  const reformulation = createReformulationModule(
-    createStaticLexiconRepository().getReformulationLexicons(),
-  )
-  return construireDictionnairePur({ ...params, reformulation })
+  return buildDictionaryViaCli(params)
 }
 
 export async function syncProposalDictionary({
-  registryDir: registreDir = join(import.meta.dirname, '..', 'public', 'registre'),
-  statementsPath: affirmationsPath = join(
+  registryDir = join(import.meta.dirname, '..', 'public', 'registre'),
+  statementsPath = join(
     import.meta.dirname,
     '..',
-    'src',
-    'adapters',
-    'secondary',
-    'static',
     'data',
+    'ingestion',
     'proposalStatements.json',
   ),
-  explanationsPath: explicationsPath = join(
+  explanationsPath = join(
     import.meta.dirname,
     '..',
-    'src',
-    'adapters',
-    'secondary',
-    'static',
     'data',
+    'ingestion',
     'proposalExplanations.json',
   ),
-  outputPath: sortiePath = join(
+  outputPath = join(
     import.meta.dirname,
     '..',
     'src',
@@ -88,13 +56,13 @@ export async function syncProposalDictionary({
   explanationsPath?: string
   outputPath?: string
 } = {}): Promise<DictionarySyncSummary> {
-  const { synchroniserDictionnaire, candidateIds: candidatsIds } = createRegistryExportContainer()
+  const { synchroniserDictionnaire, candidateIds } = createRegistryExportContainer()
   return synchroniserDictionnaire.execute({
-    candidateIds: candidatsIds,
-    registryDir: registreDir,
-    statementsPath: affirmationsPath,
-    explanationsPath: explicationsPath,
-    outputPath: sortiePath,
+    candidateIds,
+    registryDir,
+    statementsPath,
+    explanationsPath,
+    outputPath,
   })
 }
 

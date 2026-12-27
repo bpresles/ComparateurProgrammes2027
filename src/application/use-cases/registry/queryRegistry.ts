@@ -25,12 +25,12 @@ export class QueryAxisMeasures {
     this.options = options
   }
 
-  async execute({ candidateId: candidatId, categoryId: categorieId, axisId: axeId }: MeasuresRequest): Promise<readonly RecordedMeasure[]> {
-    if (!this.options.axesByCategory[categorieId].axes.some((a) => a.id === axeId)) {
-      throw new UnknownAxisError(axeId, categorieId)
+  async execute({ candidateId, categoryId, axisId }: MeasuresRequest): Promise<readonly RecordedMeasure[]> {
+    if (!this.options.axesByCategory[categoryId].axes.some((a) => a.id === axisId)) {
+      throw new UnknownAxisError(axisId, categoryId)
     }
-    const parAxe = await this.options.registry.readMeasures(candidatId, categorieId)
-    return parAxe[axeId] ?? []
+    const parAxe = await this.options.registry.readMeasures(candidateId, categoryId)
+    return parAxe[axisId] ?? []
   }
 }
 
@@ -41,9 +41,9 @@ export class CountAxisMeasures {
     this.options = options
   }
 
-  async execute({ candidateId: candidatId, axisId: axeId }: Pick<MeasuresRequest, 'candidateId' | 'axisId'>): Promise<number> {
+  async execute({ candidateId, axisId }: Pick<MeasuresRequest, 'candidateId' | 'axisId'>): Promise<number> {
     const index = await this.options.registry.readIndex()
-    return index[candidatId]?.[axeId] ?? 0
+    return index[candidateId]?.[axisId] ?? 0
   }
 }
 

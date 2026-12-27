@@ -1,4 +1,4 @@
-/** Ports sortants de lecture des référentiels statiques (adaptés par `adapters/secondary/statique/`). */
+/** Ports sortants de lecture des référentiels statiques (adaptés par `adapters/secondary/static/`). */
 import type { ReformulationLexicons } from '../../domain/ingestion/contracts'
 import type { TaxSchedulesByCandidate } from '../../domain/macroeconomics/taxBrackets'
 import type {
@@ -14,7 +14,7 @@ import type {
   SectoralPrecedent,
   CategoryDefinition,
 } from '../../domain/programs/types'
-import type { MacroContext, ProgramsContext } from '../../domain/shared/dataContracts'
+import type { MacroContext } from '../../domain/shared/dataContracts'
 import type {
   CandidateId,
   SeriesMetadata,
@@ -53,7 +53,6 @@ export interface ProgramRepositoryPort {
   getCategoriesById(): Readonly<Record<ProgramCategoryId, CategoryDefinition>>
   getThematicPrograms(): Readonly<Record<ProgramCategoryId, ProgramCategoryData>>
   getCategoryMetadata(): CategoryMetadata
-  getProgramsContext(candidats: CandidateRepositoryPort): ProgramsContext
   listSectoralPrecedents(): readonly SectoralPrecedent[]
 }
 
@@ -63,7 +62,7 @@ export interface TaxRepositoryPort {
   listSampleProfiles(): readonly ReferenceSampleProfile[]
 }
 
-/** Port séparé pour préserver le code-splitting de `dictionnairePropositions.json`. */
+/** Port séparé pour préserver le code-splitting de `proposalDictionary.json`. */
 export interface ProposalRepositoryPort {
   getDictionary(): ProposalDictionary
   getSocietyChoicesConfig(): SocietyChoicesConfig

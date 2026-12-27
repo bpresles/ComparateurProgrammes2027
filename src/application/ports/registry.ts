@@ -5,5 +5,5 @@ import type { CandidateId } from '../../domain/shared/types'
 
 export interface RegistrySourcePort {
   readIndex(): Promise<RegistryIndex>
-  readMeasures(candidatId: CandidateId, categorieId: ProgramCategoryId): Promise<MeasuresByAxis>
+  readMeasures(candidateId: CandidateId, categoryId: ProgramCategoryId): Promise<MeasuresByAxis>
 }

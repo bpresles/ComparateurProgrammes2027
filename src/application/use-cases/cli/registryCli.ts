@@ -135,7 +135,7 @@ export class SyncProposalDictionary {
       reformulation: this.reformulation,
     })
 
-    await this.files.write(params.outputPath, `${JSON.stringify(dictionnaire, null, 2)}\n`)
+    await this.files.write(params.outputPath, JSON.stringify(dictionnaire))
     return computeDictionarySummary(dictionnaire, domaines, params.candidateIds, totalCatalogue)
   }
 }

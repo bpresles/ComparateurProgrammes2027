@@ -104,24 +104,24 @@ interface SessionPointerDrag {
   cleanupListeners: (() => void) | null
 }
 
-function InsertionBar({ targetRank: rangCible }: { targetRank: number }) {
+function InsertionBar({ targetRank }: { targetRank: number }) {
   return (
     <div aria-hidden="true" className="relative flex h-2 items-center">
       <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
       <div className="h-1 flex-1 rounded-full bg-brand" />
       <span className="nombre ml-1.5 shrink-0 rounded bg-brand px-1.5 py-0.5 text-[10px] font-bold leading-none text-on-brand">
-        → #{rangCible}
+        → #{targetRank}
       </span>
     </div>
   )
 }
 
-export function PrioritySelector({ priorities: priorites, onChange }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const { computeMyCandidateResult: calculerResultatMonCandidat } = useMyCandidateContainer()
-  const { DEFAULT_PRIORITY_ORDER, POIDS_PRIORITES, reorderPriorities: reorderPriorities } =
-    calculerResultatMonCandidat.module
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+export function PrioritySelector({ priorities, onChange }: Props) {
+  const { repositories } = useAppContainer()
+  const { computeMyCandidateResult } = useMyCandidateContainer()
+  const DEFAULT_PRIORITY_ORDER = computeMyCandidateResult.getDefaultPriorityOrder()
+  const POIDS_PRIORITES = computeMyCandidateResult.getPriorityWeights()
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const titreId = useId()
   const olRef = useRef<HTMLOListElement | null>(null)
   const [dragActif, setDragActif] = useState<EtatDragActif | null>(null)
@@ -135,28 +135,38 @@ export function PrioritySelector({ priorities: priorites, onChange }: Props) {
   })
 
   const estOrdreAlphabetique =
-    priorites.length === DEFAULT_PRIORITY_ORDER.length &&
-    priorites.every((id, i) => id === DEFAULT_PRIORITY_ORDER[i])
+    priorities.length === DEFAULT_PRIORITY_ORDER.length &&
+    priorities.every((id, i) => id === DEFAULT_PRIORITY_ORDER[i])
 
   const deplacer = useCallback(
     (deIndex: number, versIndex: number) => {
-      if (deIndex === versIndex || versIndex < 0 || versIndex >= priorites.length) return
-      const nouvelleListe = reorderPriorities(priorites, deIndex, versIndex)
-      const idDeplace = priorites[deIndex]
+      if (deIndex === versIndex || versIndex < 0 || versIndex >= priorities.length) return
+      const nouvelleListe = computeMyCandidateResult.reorderPriorities(
+        priorities,
+        deIndex,
+        versIndex,
+      )
+      const idDeplace = priorities[deIndex]
       const label = PROGRAM_CATEGORIES_BY_ID[idDeplace]?.label ?? idDeplace
       const poidsPct = formatNumber((POIDS_PRIORITES[versIndex] ?? 0) * 100, 1)
       onChange(nouvelleListe)
       setAnnonce(`${label} déplacé au rang #${versIndex + 1} (${poidsPct} %)`)
     },
-    [PROGRAM_CATEGORIES_BY_ID, POIDS_PRIORITES, reorderPriorities, priorites, onChange],
+    [
+      PROGRAM_CATEGORIES_BY_ID,
+      POIDS_PRIORITES,
+      computeMyCandidateResult,
+      priorities,
+      onChange,
+    ],
   )
 
-  const prioritesRef = useRef(priorites)
+  const prioritesRef = useRef(priorities)
   const deplacerRef = useRef(deplacer)
   useEffect(() => {
-    prioritesRef.current = priorites
+    prioritesRef.current = priorities
     deplacerRef.current = deplacer
-  }, [priorites, deplacer])
+  }, [priorities, deplacer])
 
   const reinitialiserOrdre = () => {
     onChange([...DEFAULT_PRIORITY_ORDER])
@@ -410,13 +420,13 @@ export function PrioritySelector({ priorities: priorites, onChange }: Props) {
 
   const rangApercu = (ins: number): number => {
     if (dragActif === null) return ins + 1
-    return computeInsertionTargetIndex(dragActif.fromIdx, ins, priorites.length) + 1
+    return computeInsertionTargetIndex(dragActif.fromIdx, ins, priorities.length) + 1
   }
 
   const catFlottante = dragActif ? PROGRAM_CATEGORIES_BY_ID[dragActif.id] : undefined
   const IconeFlottante = catFlottante ? (ICONES_PAR_NOM[catFlottante.icon] ?? Factory) : Factory
   const rangFlottant = dragActif
-    ? computeInsertionTargetIndex(dragActif.fromIdx, dragActif.insertIndex, priorites.length)
+    ? computeInsertionTargetIndex(dragActif.fromIdx, dragActif.insertIndex, priorities.length)
     : 0
   const poidsFlottant = POIDS_PRIORITES[rangFlottant] ?? 0
 
@@ -428,7 +438,7 @@ export function PrioritySelector({ priorities: priorites, onChange }: Props) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 id={titreId} className="text-sm font-extrabold uppercase tracking-wide text-ink">
-            2. Vos priorités ({priorites.length} domaines classés)
+            2. Vos priorités ({priorities.length} domaines classés)
           </h2>
           <p className="mt-0.5 text-xs text-ink-soft">
             Classez les 18 domaines par ordre d’importance (du #1 au #18) en glissant la poignée
@@ -459,7 +469,7 @@ export function PrioritySelector({ priorities: priorites, onChange }: Props) {
           className="space-y-1.5"
           aria-label="Classement des 18 domaines par ordre d’importance"
         >
-          {priorites.map((id, idx) => {
+          {priorities.map((id, idx) => {
             const cat = PROGRAM_CATEGORIES_BY_ID[id]
             if (!cat) return null
             const Icone = ICONES_PAR_NOM[cat.icon] ?? Factory
@@ -526,7 +536,7 @@ export function PrioritySelector({ priorities: priorites, onChange }: Props) {
                         type="button"
                         data-prio-action="true"
                         aria-label={`Descendre ${cat.label}`}
-                        disabled={idx === priorites.length - 1}
+                        disabled={idx === priorities.length - 1}
                         onClick={() => deplacer(idx, idx + 1)}
                         className="rounded p-1 text-ink-soft hover:bg-surface hover:text-ink disabled:opacity-30"
                       >
@@ -539,9 +549,9 @@ export function PrioritySelector({ priorities: priorites, onChange }: Props) {
             )
           })}
         </ol>
-        {dragActif !== null && dragActif.insertIndex === priorites.length && (
+        {dragActif !== null && dragActif.insertIndex === priorities.length && (
           <div className="mt-1">
-            <InsertionBar targetRank={rangApercu(priorites.length)} />
+            <InsertionBar targetRank={rangApercu(priorities.length)} />
           </div>
         )}
       </div>

@@ -1,23 +1,24 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'bun:test'
-import { REGISTRY_CANDIDATE_IDS } from '../../../scripts/sync-society-proposals'
 import { PROPOSAL_DICTIONARY } from '../../adapters/secondary/static/data/proposalDictionary'
 import { PROGRAM_CATEGORIES } from '../../adapters/secondary/static/data/thematicPrograms/categories'
 import { parseWireMeasuresByAxis, type WireMeasuresByAxis } from '../registry/registry'
 import { createTestModules } from '../../composition/testHelper'
 
+const testModules = createTestModules()
+const REGISTRY_CANDIDATE_IDS = testModules.candidates.listCandidates().map((c) => c.id)
 const {
   anonymiserTexte: anonymizeText,
-  isLeakFreeExplanation: isLeakFreeExplanation,
-  isLeakFreeText: isLeakFreeText,
-  reformulateFirstPerson: reformulateFirstPerson,
-  reformulateProposal: reformulateProposal,
-} = createTestModules().reformulation
+  isLeakFreeExplanation,
+  isLeakFreeText,
+  reformulateFirstPerson,
+  reformulateProposal,
+} = testModules.reformulation
 
 const REGISTRE_DIR = join(import.meta.dirname, '..', '..', '..', 'public', 'registre')
 
-describe('reformulationProposition (anonymisation & 1re personne épicène)', () => {
+describe('proposalReformulation (anonymisation & 1re personne épicène)', () => {
   it('traite correctement les branches syntaxiques A, B, C, D, E, E2 et F1–F5', () => {
     // Branche A : s'opposer à/au/aux
     expect(reformulateFirstPerson('S’opposer à la hausse de la TVA', 0)).toBe(
@@ -339,7 +340,7 @@ describe('reformulationProposition (anonymisation & 1re personne épicène)', ()
     ).toBe(false)
   })
 
-  it('valide 100 % des entrées de src/data/dictionnairePropositions.json et les 126 couples', () => {
+  it('valide 100 % des entrées de src/adapters/secondary/static/data/proposalDictionary.json et les 126 couples', () => {
     const fautesElision =
       /\b(?:je|de|que)\s+[aàâäeéèêëiîïoôöuùûüy]\w|\b(?:à|de)\s+les?\b|\bd’(?:handicap|hausse)/i
     const participesGenrés = /\bJe\s+suis\s+(?:opposé|convaincu|persuadé|attaché|résolu|décidé)\b/

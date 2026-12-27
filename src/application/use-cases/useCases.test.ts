@@ -17,7 +17,8 @@ import {
   ShareAnonymousPodium,
 } from './myCandidate/myCandidate'
 import { ManageTheme } from './navigation/navigation'
-import { NegotiateMarkdownContent, PrepareOgPodiumPage } from './publication/publication'
+import { NegotiateMarkdownContent } from './publication/negotiateMarkdownContent'
+import { PrepareOgPodiumPage } from './publication/prepareOgPodiumPage'
 
 describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
   const modules = createTestModules()
@@ -146,28 +147,28 @@ describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
     const telechargerBlob = mock(() => {})
     const ouvrirUrlExterne = mock(() => {})
     const genererPng = mock(async () => new Blob(['png'], { type: 'image/png' }))
-    let modePartage: 'partage' | 'annule' | 'non-supporte' = 'partage'
+    let shareMode: 'shared' | 'cancelled' | 'unsupported' = 'shared'
 
-    const pressePapiers: ClipboardPort = { copyText: copierTexte, copyImage: copierImage }
-    const exportFichier: FileExportPort = { downloadText: () => {}, downloadBlob: telechargerBlob }
-    const partageSocial: SocialSharePort = {
+    const clipboard: ClipboardPort = { copyText: copierTexte, copyImage: copierImage }
+    const fileExport: FileExportPort = { downloadText: () => {}, downloadBlob: telechargerBlob }
+    const socialShare: SocialSharePort = {
       openExternalUrl: ouvrirUrlExterne,
       isMobile: () => false,
-      shareNativeFile: async () => modePartage,
+      shareNativeFile: async () => shareMode,
     }
-    const renduCarte: ClientCardImageRendererPort = { generatePng: genererPng }
-    const configSite: SiteConfigPort = {
+    const cardRenderer: ClientCardImageRendererPort = { generatePng: genererPng }
+    const siteConfig: SiteConfigPort = {
       getSiteUrl: () => DEFAULT_SITE_URL,
       getModificationDateIso: () => '2026-12-23',
       getIndexNowKey: () => 'a'.repeat(32),
     }
 
     const useCase = new ShareAnonymousPodium({
-      clipboard: pressePapiers,
-      cardRenderer: renduCarte,
-      fileExport: exportFichier,
-      socialShare: partageSocial,
-      siteConfig: configSite,
+      clipboard,
+      cardRenderer,
+      fileExport,
+      socialShare,
+      siteConfig,
       programs: modules.programs,
     })
 
@@ -191,7 +192,7 @@ describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
     expect(telechargerBlob).toHaveBeenCalledTimes(0)
 
     // Instagram fallback desktop : copie image (sans l'écraser par copierTexte), télécharge et ouvre l'URL
-    modePartage = 'non-supporte'
+    shareMode = 'unsupported'
     copierTexte.mockClear()
     const resFallback = await useCase.shareOnNetwork('instagram', resultat, 'Instagram')
     expect(resFallback.message).toBe('Image PNG téléchargée — importez-la sur Instagram.')
@@ -201,7 +202,7 @@ describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
     expect(ouvrirUrlExterne).toHaveBeenCalledTimes(2)
   })
 
-  it('PreparerPagePodiumOg et NegocierContenuMarkdown produisent les réponses attendues', () => {
+  it('PrepareOgPodiumPage et NegotiateMarkdownContent produisent les réponses attendues', () => {
     const og = new PrepareOgPodiumPage()
     const page = og.execute('https://comparateur-programmes-2027.balivernologie.info/api/podium?r=invalide')
     expect(page.status).toBe(200)

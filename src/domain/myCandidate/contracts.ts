@@ -174,6 +174,53 @@ export interface ProposalDictionary {
   readonly byDomain: Readonly<Record<ProgramCategoryId, ProposalsByCandidate>>
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isProposalDictionaryEntry(
+  value: unknown,
+  sourcesCount: number,
+): value is ProposalDictionaryEntry {
+  if (!isPlainObject(value)) return false
+  return (
+    typeof value.id === 'string' &&
+    typeof value.axisId === 'string' &&
+    typeof value.statement === 'string' &&
+    typeof value.explanation === 'string' &&
+    typeof value.originalMeasure === 'string' &&
+    typeof value.sourceIdx === 'number' &&
+    Number.isInteger(value.sourceIdx) &&
+    value.sourceIdx >= 0 &&
+    value.sourceIdx < sourcesCount
+  )
+}
+
+export function isProposalDictionary(value: unknown): value is ProposalDictionary {
+  if (!isPlainObject(value)) return false
+  if (!Array.isArray(value.sources)) return false
+  if (!value.sources.every((s) => typeof s === 'string')) return false
+  if (!isPlainObject(value.byDomain)) return false
+
+  const sourcesCount = value.sources.length
+  const domainEntries = Object.values(value.byDomain)
+  if (domainEntries.length === 0) return false
+
+  for (const byCandidate of domainEntries) {
+    if (!isPlainObject(byCandidate)) return false
+    const candidateEntries = Object.values(byCandidate)
+    if (candidateEntries.length === 0) return false
+    for (const entries of candidateEntries) {
+      if (!Array.isArray(entries)) return false
+      if (!entries.every((entry) => isProposalDictionaryEntry(entry, sourcesCount))) {
+        return false
+      }
+    }
+  }
+
+  return true
+}
+
 export interface SocietyChoicesConfig {
   readonly likertOptions: readonly LikertOption[]
   readonly proposalsPerDomainCount: number

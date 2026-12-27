@@ -11,27 +11,27 @@ export function createNavigatorSocialShare(): SocialSharePort {
       if (typeof navigator === 'undefined') return false
       return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent ?? '')
     },
-    shareNativeFile: async ({ blob, fileName: nomFichier, title: titre, text: texte }) => {
+    shareNativeFile: async ({ blob, fileName, title, text }) => {
       if (
         typeof navigator === 'undefined' ||
         typeof File === 'undefined' ||
         typeof navigator.share !== 'function' ||
         typeof navigator.canShare !== 'function'
       ) {
-        return 'non-supporte'
+        return 'unsupported'
       }
-      const fichier = new File([blob], nomFichier, { type: blob.type || 'image/png' })
-      if (!navigator.canShare({ files: [fichier] })) {
-        return 'non-supporte'
+      const file = new File([blob], fileName, { type: blob.type || 'image/png' })
+      if (!navigator.canShare({ files: [file] })) {
+        return 'unsupported'
       }
       try {
-        await navigator.share({ files: [fichier], title: titre, text: texte })
-        return 'partage'
+        await navigator.share({ files: [file], title, text })
+        return 'shared'
       } catch (err) {
         if ((err instanceof Error || err instanceof DOMException) && err.name === 'AbortError') {
-          return 'annule'
+          return 'cancelled'
         }
-        return 'non-supporte'
+        return 'unsupported'
       }
     },
   }

@@ -1,8 +1,9 @@
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { useAppContainer, useMyCandidateContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
+import { isValidHttpUrl } from '../../../../../domain/shared/urlValidation'
 import {
   CANDIDATE_STABILIZATION_THRESHOLD,
   type SocietyChoiceProposal,
@@ -20,41 +21,35 @@ interface Props {
   initiallyOpen?: boolean
 }
 
-export function isValidHttpUrl(url: string | undefined): url is string {
-  if (!url) return false
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-  } catch {
-    return false
-  }
-}
+export { isValidHttpUrl }
 
 export function TransparencyDrawer({
-  result: resultat,
-  societyProposals: propositionsSociete,
-  societyResponses: reponsesSociete,
-  onNavigate: onNaviguer,
-  initiallyOpen: ouvertInitial = false,
+  result,
+  societyProposals,
+  societyResponses,
+  onNavigate,
+  initiallyOpen = false,
 }: Props) {
-  const { repositories: referentiels } = useAppContainer()
-  const { generateSocietyDraw: genererTirageSociete } = useMyCandidateContainer()
-  const CANDIDATS_PAR_ID = new Map(referentiels.candidates.listCandidates().map((c) => [c.id, c]))
-  const PROGRAM_CATEGORIES_BY_ID = referentiels.programs.getCategoriesById()
+  const { repositories } = useAppContainer()
+  const { generateSocietyDraw } = useMyCandidateContainer()
+  const CANDIDATS_PAR_ID = useMemo(
+    () => new Map(repositories.candidates.listCandidates().map((c) => [c.id, c])),
+    [repositories.candidates],
+  )
+  const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const {
     domainCount: SOCIETY_CHOICE_DOMAINS_COUNT,
     proposalsPerDomainCount: PROPOSALS_PER_DOMAIN_COUNT,
     nbTotalPropositions: TOTAL_SOCIETY_PROPOSALS_COUNT,
     likertOptions: LIKERT_OPTIONS,
-  } = genererTirageSociete.getDrawMetadata()
-  const { isActiveResponse: isActiveResponse, likertAgreementScore: likertAgreementScore } = genererTirageSociete.societyChoices
+  } = generateSocietyDraw.getDrawMetadata()
 
   const titreId = useId()
-  const [ouvert, setOuvert] = useState(ouvertInitial)
-  const diag = resultat.diagnosis
+  const [ouvert, setOuvert] = useState(initiallyOpen)
+  const diag = result.diagnosis
 
-  const propositionsRepondues = propositionsSociete.filter((p) =>
-    isActiveResponse(reponsesSociete[p.id]),
+  const propositionsRepondues = societyProposals.filter((p) =>
+    generateSocietyDraw.isActiveResponse(societyResponses[p.id]),
   )
 
   return (
@@ -166,10 +161,10 @@ export function TransparencyDrawer({
               </p>
               <div className="mt-2 space-y-2.5">
                 {propositionsRepondues.map((prop) => {
-                  const repUser = reponsesSociete[prop.id]
+                  const repUser = societyResponses[prop.id]
                   if (!repUser || repUser === 'pas_d_avis') return null
                   const labelUser = LIKERT_OPTIONS.find((o) => o.id === repUser)?.label ?? repUser
-                  const score = likertAgreementScore(repUser)
+                  const score = generateSocietyDraw.likertAgreementScore(repUser)
                   const cand = CANDIDATS_PAR_ID.get(prop.candidateId)
                   const cat = PROGRAM_CATEGORIES_BY_ID[prop.domain]
                   return (
@@ -196,7 +191,7 @@ export function TransparencyDrawer({
                         <div className="flex items-center gap-3">
                           <InternalLink
                             href={programCategoryUrl(prop.domain)}
-                            onNavigate={onNaviguer}
+                            onNavigate={onNavigate}
                             className="font-semibold text-brand hover:underline"
                           >
                             Voir {cat?.shortLabel ?? prop.domain}

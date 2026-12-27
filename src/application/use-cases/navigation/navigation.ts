@@ -31,6 +31,7 @@ import type {
   SourceRepositoryPort,
 } from '../../ports/repositories'
 import type { SiteConfigPort } from '../../ports/system'
+import { buildProgramsContext } from '../programs/programsContext'
 
 export class ResolveNavigation {
   readonly config: NavigationConfig
@@ -137,7 +138,10 @@ export class BuildPageMetadata {
     this.siteConfig = deps.siteConfig
     this.moduleMeta = createSeoMetadataModule({
       macroContext: deps.macro.getMacroContext(),
-      programsContext: deps.programs.getProgramsContext(deps.candidates),
+      programsContext: buildProgramsContext({
+        candidates: deps.candidates,
+        programs: deps.programs,
+      }),
       sources: deps.sources.getSources(),
       verificationDate: deps.sources.getVerificationDate(),
       axesPerCategoryLabel: metaRubriques.axesPerCategoryLabel,

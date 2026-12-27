@@ -11,16 +11,17 @@ import {
 
 export function createMethodologyContainer(base: AppContainer): MethodologyContainer {
   const sources = createStaticSourceRepository()
+  const getSourceRegistry = new GetSourceRegistry({
+    sources,
+    candidates: base.repositories.candidates,
+  })
   return {
     getMethodology: new GetMethodology({
       macro: base.repositories.macro,
       programs: base.repositories.programs,
-      sources,
       candidates: base.repositories.candidates,
+      sourceRegistry: getSourceRegistry,
     }),
-    getSourceRegistry: new GetSourceRegistry({
-      sources,
-      candidates: base.repositories.candidates,
-    }),
+    getSourceRegistry,
   }
 }

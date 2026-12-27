@@ -130,7 +130,10 @@ export function createMyCandidateModule(deps: {
   societyChoicesConfig: SocietyChoicesConfig
   proposalDictionary: ProposalDictionary
   getComparison: (scenario: ExecutionScenario) => FullComparison
-  societyChoicesModule?: SocietyChoicesModule
+  societyChoicesModule?: Pick<
+    SocietyChoicesModule,
+    'computeSocietyChoiceScore' | 'isActiveResponse' | 'generateSocietyDraw'
+  >
 }) {
   const CANDIDATES = deps.programsContext.candidates
   const PROGRAM_CATEGORIES = deps.programsContext.categories
@@ -146,8 +149,8 @@ export function createMyCandidateModule(deps: {
     distributionCalibration: deps.macroContext.distributionCalibration,
     distribution: dist,
   })
-  const { diagnoseHouseholdTax: diagnoseHouseholdTax, normalizeHouseholdProfile: normalizeHouseholdProfile } = fisc
-  const { evaluateProgramHouseholdImpact: evaluateProgramHouseholdImpact } = createHouseholdImpactModule({
+  const { diagnoseHouseholdTax, normalizeHouseholdProfile } = fisc
+  const { evaluateProgramHouseholdImpact } = createHouseholdImpactModule({
     macroContext: deps.macroContext,
     taxation: deps.taxation,
     taxSchedules: deps.taxSchedules,
@@ -155,14 +158,14 @@ export function createMyCandidateModule(deps: {
     engine: moteur,
     taxModule: fisc,
   })
-  const { evaluateCandidatePublicServiceImpacts: evaluateCandidatePublicServiceImpacts } = createHouseholdPublicServicesModule({
+  const { evaluateCandidatePublicServiceImpacts } = createHouseholdPublicServicesModule({
     programsContext: deps.programsContext,
     taxation: deps.taxation,
     taxSchedules: deps.taxSchedules,
     distributionCalibration: deps.macroContext.distributionCalibration,
     taxModule: fisc,
   })
-  const { computeCategoryEvaluation: computeCategoryEvaluation, FORMAL_QUALITY_SCENARIO: FORMAL_QUALITY_SCENARIO } = createProgramEvaluationModule(
+  const { computeCategoryEvaluation, FORMAL_QUALITY_SCENARIO } = createProgramEvaluationModule(
     deps.programsContext,
   )
   const choixMod = deps.societyChoicesModule ?? createSocietyChoicesModule({
@@ -170,7 +173,7 @@ export function createMyCandidateModule(deps: {
     dictionary: deps.proposalDictionary,
     domains: PROGRAM_CATEGORIES.map((c) => c.id),
   })
-  const { computeSocietyChoiceScore: computeSocietyChoiceScore, isActiveResponse: isActiveResponse, generateSocietyDraw: generateSocietyDraw } = choixMod
+  const { computeSocietyChoiceScore, isActiveResponse, generateSocietyDraw } = choixMod
 
   const NB_PRIORITES = PROGRAM_CATEGORIES.length
   const SOMME_RANGS_PRIORITES = (NB_PRIORITES * (NB_PRIORITES + 1)) / 2
@@ -436,7 +439,7 @@ export function createMyCandidateModule(deps: {
 
     const diagnostic = diagnoseHouseholdTax(entree.profile)
 
-    const { ranking: classement, societyResponseCount: nbReponsesSociete, pillarCActive: pilierCActif } = computeRankingForScenario(
+    const { ranking, societyResponseCount, pillarCActive } = computeRankingForScenario(
       programmes,
       entree.profile,
       diagnostic,
@@ -449,17 +452,17 @@ export function createMyCandidateModule(deps: {
       resSociete,
       masquerPerimetrePartiel,
     )
-    const gamma = pilierCActif ? gammaDemande : 0
+    const gamma = pillarCActive ? gammaDemande : 0
 
     const ecartTop2 =
-      classement.length >= 2 ? classement[0].scoreGlobal - classement[1].scoreGlobal : 0
+      ranking.length >= 2 ? ranking[0].scoreGlobal - ranking[1].scoreGlobal : 0
     const niveauEcart: GapLevel =
       ecartTop2 < 3 ? 'tres-serre' : ecartTop2 < 6 ? 'serre' : 'avance-nette'
 
     const leaderPourAlpha = (a: number): CandidateId | null => {
       const clamped = clamp(a, 0, 1)
       const test = rankWithTies(
-        classement.map((l) => ({
+        ranking.map((l) => ({
           candidateId: l.candidateId,
           lastName: l.lastName,
           scoreGlobal: computeGlobalScore(l.householdScore, l.priorityScore, l.societyScore, clamped, gamma),
@@ -470,7 +473,7 @@ export function createMyCandidateModule(deps: {
 
     const leaderAlphaMoins = leaderPourAlpha(alpha - 0.15)
     const leaderAlphaPlus = leaderPourAlpha(alpha + 0.15)
-    const leaderCourant = classement[0]?.candidateId ?? null
+    const leaderCourant = ranking[0]?.candidateId ?? null
     const stableAlpha = leaderAlphaMoins === leaderCourant && leaderAlphaPlus === leaderCourant
 
     const leadersParScenario: Record<ExecutionScenario, CandidateId | null> = {
@@ -501,7 +504,7 @@ export function createMyCandidateModule(deps: {
       }
     }
 
-    const { alerts: alertes, total } = collectSocietyAxisAlerts(entree.priorities)
+    const { alerts, total } = collectSocietyAxisAlerts(entree.priorities)
 
     return {
       diagnosis: diagnostic,
@@ -511,9 +514,9 @@ export function createMyCandidateModule(deps: {
       horizon,
       alpha,
       gamma,
-      pillarCActive: pilierCActif,
-      societyResponseCount: nbReponsesSociete,
-      ranking: classement,
+      pillarCActive: pillarCActive,
+      societyResponseCount: societyResponseCount,
+      ranking: ranking,
       sensitivity: {
         top2Gap: ecartTop2,
         gapLevel: niveauEcart,
@@ -522,7 +525,7 @@ export function createMyCandidateModule(deps: {
         stableAlpha,
         leadersByScenario: leadersParScenario,
       },
-      societyAxisAlerts: alertes,
+      societyAxisAlerts: alerts,
       totalSocietyChoiceAxes: total,
     }
   }

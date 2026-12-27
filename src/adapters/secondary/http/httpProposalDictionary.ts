@@ -2,21 +2,13 @@
  * Adaptateur secondaire HTTP chargeant paresseusement `proposalDictionary.json`
  * comme asset statique versionné (`?url`), hors de tout chunk JavaScript.
  */
-import type { ProposalDictionary } from '../../../domain/myCandidate/contracts'
+import {
+  isProposalDictionary,
+  type ProposalDictionary,
+} from '../../../domain/myCandidate/contracts'
 import proposalDictionaryUrl from '../static/data/proposalDictionary.json?url'
 
 export type ProposalDictionaryFetchFn = (url: string) => Promise<Response>
-
-function isProposalDictionary(value: unknown): value is ProposalDictionary {
-  if (typeof value !== 'object' || value === null) return false
-  const record = value as Record<string, unknown>
-  return (
-    typeof record.byDomain === 'object' &&
-    record.byDomain !== null &&
-    typeof record.sources === 'object' &&
-    record.sources !== null
-  )
-}
 
 export function createProposalDictionaryLoader(
   url = proposalDictionaryUrl,
@@ -26,7 +18,8 @@ export function createProposalDictionaryLoader(
 
   return async function loadProposalDictionary(): Promise<ProposalDictionary> {
     if (!cachedPromise) {
-      cachedPromise = fetchFn(url)
+      cachedPromise = Promise.resolve()
+        .then(() => fetchFn(url))
         .then(async (response) => {
           if (!response.ok) {
             throw new Error(

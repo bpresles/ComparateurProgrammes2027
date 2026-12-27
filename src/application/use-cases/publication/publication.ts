@@ -1,4 +1,4 @@
-/** Cas d’usage de publication : exports IA et ré-exports des cas d’usage podium / négociation. */
+/** Cas d’usage de publication : exports IA. */
 import { createAiExportsModule } from '../../../domain/publication/aiExports'
 import type {
   CandidateRepositoryPort,
@@ -8,10 +8,7 @@ import type {
 } from '../../ports/repositories'
 import type { SiteConfigPort } from '../../ports/system'
 import type { SimulateComparison } from '../macroeconomics/macroeconomics'
-
-export { NegotiateMarkdownContent } from './negotiateMarkdownContent.js'
-export { PrepareOgPodiumPage } from './prepareOgPodiumPage.js'
-export { CACHE_CONTROL_OG_PODIUM, PrepareOgPodiumCard } from './prepareOgPodiumCard.js'
+import { buildProgramsContext } from '../programs/programsContext'
 
 export class GenerateAiExports {
   private readonly moduleExports: ReturnType<typeof createAiExportsModule>
@@ -31,7 +28,10 @@ export class GenerateAiExports {
     this.siteConfig = deps.siteConfig
     this.moduleExports = createAiExportsModule({
       macroContext: deps.macro.getMacroContext(),
-      programsContext: deps.programs.getProgramsContext(deps.candidates),
+      programsContext: buildProgramsContext({
+        candidates: deps.candidates,
+        programs: deps.programs,
+      }),
       historicalPrecedents: deps.macro.listHistoricalPrecedents(),
       sources: deps.sources.getSources(),
       sourceCategoryLabels: deps.sources.getCategoryLabels(),

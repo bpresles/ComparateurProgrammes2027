@@ -17,6 +17,7 @@ import { createStaticProposalRepository } from '../adapters/secondary/static/sta
 import { createStaticSourceRepository } from '../adapters/secondary/static/staticSourceRepository'
 import { SimulateComparison } from '../application/use-cases/macroeconomics/macroeconomics'
 import { ResolveNavigation } from '../application/use-cases/navigation/navigation'
+import { buildProgramsContext } from '../application/use-cases/programs/programsContext'
 import { createReformulationModule } from '../domain/ingestion/proposalReformulation'
 import { createDistributionModule } from '../domain/macroeconomics/distribution'
 import { createMacroEngine } from '../domain/macroeconomics/engine'
@@ -75,7 +76,7 @@ export function createTestModules() {
   const lexiques = createStaticLexiconRepository()
 
   const contexteMacro = macro.getMacroContext()
-  const contexteProgrammes = programmes.getProgramsContext(candidats)
+  const contexteProgrammes = buildProgramsContext({ candidates: candidats, programs: programmes })
   const metaRubriques = programmes.getCategoryMetadata()
   const simuler = new SimulateComparison({ candidates: candidats, macro })
   const distribution = createDistributionModule(contexteMacro.distributionCalibration)

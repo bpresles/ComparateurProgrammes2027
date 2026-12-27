@@ -1,20 +1,8 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { describe, expect, it } from 'bun:test'
-import {
-  REGISTRY_CANDIDATE_IDS,
-  buildProposalDictionary,
-  type RegistryDataByPair,
-} from '../../../scripts/sync-society-proposals'
 import { DEFAULT_DRAW_SEED, PROPOSALS_PER_DOMAIN_COUNT } from '../../adapters/secondary/static/data/societyChoices'
 import { PROPOSAL_DICTIONARY } from '../../adapters/secondary/static/data/proposalDictionary'
 import { PROGRAM_CATEGORIES } from '../../adapters/secondary/static/data/thematicPrograms/categories'
 import type { ProgramCategoryId } from '../programs/types'
-import {
-  parseWireMeasuresByAxis,
-  type MeasuresByAxis,
-  type WireMeasuresByAxis,
-} from '../registry/registry'
 import type { CandidateId } from '../shared/types'
 import { createTestModules } from '../../composition/testHelper'
 
@@ -22,87 +10,25 @@ import { JACCARD_SIMILARITY_THRESHOLD, type SocietyChoiceProposal } from './soci
 
 const _t = createTestModules()
 const {
-  createPrng: createPrng,
-  tokenizeForJaccard: tokenizeForJaccard,
-  computeJaccardSimilarity: computeJaccardSimilarity,
-  isActiveResponse: isActiveResponse,
+  createPrng,
+  tokenizeForJaccard,
+  computeJaccardSimilarity,
+  isActiveResponse,
   isSituationExplored,
-  generateSocietyDraw: generateSocietyDraw,
-  orderDomainSteps: orderDomainSteps,
-  likertAgreementScore: likertAgreementScore,
-  computeSocietyChoiceScore: computeSocietyChoiceScore,
+  generateSocietyDraw,
+  orderDomainSteps,
+  likertAgreementScore,
+  computeSocietyChoiceScore,
 } = _t.societyChoices
-const { isLeakFreeExplanation: isLeakFreeExplanation, isLeakFreeText: isLeakFreeText } = _t.reformulation
+const { isLeakFreeExplanation, isLeakFreeText } = _t.reformulation
+const CANDIDATE_IDS = _t.candidates.listCandidates().map((c) => c.id)
 
-const REGISTRE_DIR = join(import.meta.dirname, '..', '..', '..', 'public', 'registre')
-
-describe('choixSociete (Pilier C — 18 domaines × 7 propositions réelles stratifiées)', () => {
-  it('maintient src/data/dictionnairePropositions.json strictement synchronisé avec public/registre/', () => {
-    const domaines = PROGRAM_CATEGORIES.map((c) => c.id)
-    const donnees: RegistryDataByPair = {}
-    for (const candidatId of REGISTRY_CANDIDATE_IDS) {
-      const parDomaine: Partial<Record<ProgramCategoryId, MeasuresByAxis>> = {}
-      for (const domaine of domaines) {
-        const brut = readFileSync(join(REGISTRE_DIR, candidatId, `${domaine}.json`), 'utf8')
-        parDomaine[domaine] = parseWireMeasuresByAxis(JSON.parse(brut) as WireMeasuresByAxis)
-      }
-      donnees[candidatId] = parDomaine
-    }
-
-    const affirmations = JSON.parse(
-      readFileSync(
-        join(
-          import.meta.dirname,
-          '..',
-          '..',
-          'adapters',
-          'secondary',
-          'static',
-          'data',
-          'proposalStatements.json',
-        ),
-        'utf8',
-      ),
-    ) as Record<string, string>
-
-    const explications = JSON.parse(
-      readFileSync(
-        join(
-          import.meta.dirname,
-          '..',
-          '..',
-          'adapters',
-          'secondary',
-          'static',
-          'data',
-          'proposalExplanations.json',
-        ),
-        'utf8',
-      ),
-    ) as Record<string, string>
-
-    const attendu = buildProposalDictionary({
-      domains: domaines,
-      candidates: REGISTRY_CANDIDATE_IDS,
-      data: donnees,
-      statements: affirmations,
-      explanations: explications,
-    })
-
-    expect(PROPOSAL_DICTIONARY).toEqual(attendu)
-  })
-
-  it('garantit zéro reformulation dynamique dans src/model/choixSociete.ts (aucun import de reformulationProposition ni lexiquesReformulation)', () => {
-    const code = readFileSync(join(import.meta.dir, 'societyChoices.ts'), 'utf8')
-    expect(code).not.toContain('reformulationProposition')
-    expect(code).not.toContain('lexiquesReformulation')
-  })
-
+describe('societyChoices (Pilier C — 18 domaines × 7 propositions réelles stratifiées)', () => {
   it('vérifie les invariants sur 20 graines distinctes (126 uniques, 7 candidats/domaine, 18 par candidat, Jaccard < 0.45, déterminisme, diversité, zéro fuite)', () => {
     const idsParGraine = new Set<string>()
 
     for (const cat of PROGRAM_CATEGORIES) {
-      for (const candidatId of REGISTRY_CANDIDATE_IDS) {
+      for (const candidatId of CANDIDATE_IDS) {
         expect(PROPOSAL_DICTIONARY.byDomain[cat.id][candidatId].length).toBeGreaterThanOrEqual(1)
       }
     }

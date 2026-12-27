@@ -6,6 +6,7 @@ import type {
 import type { ProgramCategoryId } from '../programs/types'
 import type { MeasuresByAxis } from '../registry/registry'
 import type { CandidateId } from '../shared/types'
+import { isValidHttpUrl } from '../shared/urlValidation'
 import type { ReformulationModule } from './proposalReformulation'
 
 export type RegistryDataByPair = Partial<
@@ -42,24 +43,15 @@ function stableVariantIndexHash(cle: string): number {
   return (h >>> 0) % 6
 }
 
-function isValidHttpUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url)
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-  } catch {
-    return false
-  }
-}
-
 export function buildProposalDictionary({
-  domains: domaines,
-  candidates: candidats,
-  data: donnees,
-  statements: affirmations,
-  explanations: explications,
+  domains,
+  candidates,
+  data,
+  statements,
+  explanations,
   reformulation,
 }: BuildDictionaryParams): ProposalDictionary {
-  const candidatsTries = [...candidats].sort((a, b) => a.localeCompare(b, 'en'))
+  const candidatsTries = [...candidates].sort((a, b) => a.localeCompare(b, 'en'))
   const indexSources = new Map<string, number>()
   const sources: string[] = []
 
@@ -80,11 +72,11 @@ export function buildProposalDictionary({
     Record<CandidateId, ProposalDictionaryEntry[]>
   >
 
-  for (const domaine of domaines) {
+  for (const domaine of domains) {
     const parCandidat = {} as Record<CandidateId, ProposalDictionaryEntry[]>
 
     for (const candidatId of candidatsTries) {
-      const mesuresParAxe = donnees[candidatId]?.[domaine] ?? {}
+      const mesuresParAxe = data[candidatId]?.[domaine] ?? {}
       const axesTries = Object.keys(mesuresParAxe).sort((a, b) => a.localeCompare(b, 'en'))
       const entreesCouple: ProposalDictionaryEntry[] = []
 
@@ -99,8 +91,8 @@ export function buildProposalDictionary({
           )
           if (baseAffirmation === null) return
 
-          const polie = affirmations?.[id]
-          if (affirmations !== undefined) {
+          const polie = statements?.[id]
+          if (statements !== undefined) {
             if (!polie || !reformulation.isLeakFreeText(polie, domaine)) {
               throw new Error(
                 `Affirmation polie manquante ou invalide pour ${id} : "${polie ?? ''}"`,
@@ -109,8 +101,8 @@ export function buildProposalDictionary({
           }
           const affirmation = polie ?? baseAffirmation
 
-          const explication = explications?.[id] ?? ''
-          if (explications !== undefined) {
+          const explication = explanations?.[id] ?? ''
+          if (explanations !== undefined) {
             if (!explication || !reformulation.isLeakFreeExplanation(explication, domaine)) {
               throw new Error(
                 `Explication manquante ou invalide pour ${id} : "${explication}"`,
