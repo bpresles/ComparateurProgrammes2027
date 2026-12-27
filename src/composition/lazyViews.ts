@@ -71,10 +71,22 @@ export async function loadViewIfNeeded(
       chargementsEnCours['mon-candidat'] = Promise.all([
         import('../adapters/primary/web/components/myCandidate/MyCandidatePage'),
         import('./myCandidate'),
-      ]).then(([modPage, modComp]) => {
-        etat.MyCandidatePage = modPage.MyCandidatePage
-        etat.myCandidateContainer = modComp.createMyCandidateContainer(base)
-      })
+        import('../adapters/secondary/http/httpProposalDictionary').then((m) =>
+          m.loadProposalDictionary(),
+        ),
+        import('../adapters/secondary/static/proposalRepositoryFactory'),
+      ])
+        .then(([modPage, modComp, dictionary, modFactory]) => {
+          etat.MyCandidatePage = modPage.MyCandidatePage
+          etat.myCandidateContainer = modComp.createMyCandidateContainer(
+            base,
+            modFactory.createProposalRepositoryFromDictionary(dictionary),
+          )
+        })
+        .catch((error: unknown) => {
+          delete chargementsEnCours['mon-candidat']
+          throw error
+        })
     }
     return chargementsEnCours['mon-candidat']
   }
@@ -177,17 +189,49 @@ function LazyMyCandidateView(props: {
 }) {
   const base = useAppContainer()
   const [, setVersion] = useState(0)
+  const [erreur, setErreur] = useState<string | null>(null)
+  const [tentative, setTentative] = useState(0)
 
   useEffect(() => {
     if (etat.MyCandidatePage && etat.myCandidateContainer) return
     let actif = true
-    void loadViewIfNeeded('mon-candidat', base).then(() => {
-      if (actif) setVersion((v) => v + 1)
-    })
+    void loadViewIfNeeded('mon-candidat', base)
+      .then(() => {
+        if (actif) {
+          setErreur(null)
+          setVersion((v) => v + 1)
+        }
+      })
+      .catch(() => {
+        if (actif) {
+          setErreur('Impossible de charger le simulateur. Vérifiez votre connexion puis réessayez.')
+        }
+      })
     return () => {
       actif = false
     }
-  }, [base])
+  }, [base, tentative])
+
+  if (erreur) {
+    return createElement(
+      'div',
+      { role: 'alert', className: 'py-12 text-center text-sm text-ink-soft space-y-3' },
+      createElement('p', null, erreur),
+      createElement(
+        'button',
+        {
+          type: 'button',
+          onClick: () => {
+            setErreur(null)
+            setTentative((t) => t + 1)
+          },
+          className:
+            'rounded-lg border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-alt',
+        },
+        'Réessayer',
+      ),
+    )
+  }
 
   if (!etat.MyCandidatePage || !etat.myCandidateContainer) {
     return FallbackChargement()

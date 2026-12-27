@@ -17,7 +17,12 @@ async function bootstrap() {
     window.location.search,
   )
 
-  await loadViewIfNeeded(etatActuel.view, conteneur)
+  let preloadReussi = true
+  try {
+    await loadViewIfNeeded(etatActuel.view, conteneur)
+  } catch {
+    preloadReussi = false
+  }
 
   const app = (
     <StrictMode>
@@ -28,6 +33,7 @@ async function bootstrap() {
   )
 
   const peutHydrater =
+    preloadReussi &&
     rootEl.hasChildNodes() &&
     window.location.search === '' &&
     ((routePrerendue !== undefined && routePrerendue === pathNormalise) ||

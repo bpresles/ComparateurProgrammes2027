@@ -10,6 +10,7 @@ import { createLocalStorageDomTheme } from '../adapters/secondary/browser/localS
 import { createStaticCandidateRepository } from '../adapters/secondary/static/staticCandidateRepository'
 import { createStaticMacroRepository } from '../adapters/secondary/static/staticMacroRepository'
 import { createStaticProgramRepository } from '../adapters/secondary/static/staticProgramRepository'
+import { createStaticProposalRepository } from '../adapters/secondary/static/staticProposalRepository'
 import { createStaticSourceRepository } from '../adapters/secondary/static/staticSourceRepository'
 import {
   ExportComparisonCsv,
@@ -102,7 +103,7 @@ export function createSsrContainer() {
     lazyViews: WEB_LAZY_VIEWS,
   }
 
-  const conteneurMonCandidat = createMyCandidateContainer(app)
+  const conteneurMonCandidat = createMyCandidateContainer(app, createStaticProposalRepository())
   const conteneurMethodologie = createMethodologyContainer(app)
   registerSyncViews({
     MethodologyPage,

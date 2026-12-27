@@ -68,8 +68,9 @@ function extraireImportsRuntime(source: string): string[] {
 
 function resolveRelative(fichierAbs: string, spec: string): string | null {
   if (!spec.startsWith('.')) return null
-  const specSansJs = spec.replace(/\.js$/, '')
-  const base = path.resolve(path.dirname(fichierAbs), spec)
+  const specSansQuery = spec.split('?')[0]
+  const specSansJs = specSansQuery.replace(/\.js$/, '')
+  const base = path.resolve(path.dirname(fichierAbs), specSansQuery)
   const baseSansJs = path.resolve(path.dirname(fichierAbs), specSansJs)
   const candidats = [
     base,
@@ -262,8 +263,8 @@ describe('Garde-fous d’architecture hexagonale', () => {
   })
 
   it('préserve l’isolation des bundles (client principal, serverless, edge)', () => {
-    // 1. Client principal : jamais proposalDictionary.json, ingestion/ ni monitoring/ à l'exécution
-    for (const entree of ['src/main.tsx', 'src/composition/browser.ts']) {
+    // 1. Client principal & sous-composition navigateur : jamais proposalDictionary.json, ingestion/ ni monitoring/ à l'exécution
+    for (const entree of ['src/main.tsx', 'src/composition/browser.ts', 'src/composition/myCandidate.ts']) {
       const atteints = reachable(entree, grapheRuntime)
       for (const f of atteints) {
         expect(f).not.toContain('proposalDictionary.json')

@@ -1,12 +1,12 @@
 /**
  * Sous-composition lazy pour « Qui veut être mon président ? ».
- * IMPORTANT : seul point client autorisé à importer `referentielPropositionsStatique`
- * (`dictionnairePropositions.json`) afin de préserver le code-splitting du chunk initial.
+ * Reçoit son `ProposalRepositoryPort` par injection : aucun import statique de `proposalDictionary.json`.
  */
 import type {
   AppContainer,
   MyCandidateContainer,
 } from '../adapters/primary/web/context/AppContainerContext'
+import type { ProposalRepositoryPort } from '../application/ports/repositories'
 import { createWebCryptoEntropy } from '../adapters/secondary/browser/webCryptoEntropy'
 import { createDomFileExport } from '../adapters/secondary/browser/domFileExport'
 import { createNavigatorSocialShare } from '../adapters/secondary/browser/navigatorSocialShare'
@@ -14,7 +14,6 @@ import { createNavigatorClipboard } from '../adapters/secondary/browser/navigato
 import { createCanvasCardRenderer } from '../adapters/secondary/browser/canvasCardRenderer'
 import { createLocalStorageDraftStorage } from '../adapters/secondary/browser/localStorageDraftStorage'
 import { createStaticTaxRepository } from '../adapters/secondary/static/staticTaxRepository'
-import { createStaticProposalRepository } from '../adapters/secondary/static/staticProposalRepository'
 import {
   ComputeMyCandidateResult,
   DiagnoseHousehold,
@@ -23,9 +22,11 @@ import {
   ShareAnonymousPodium,
 } from '../application/use-cases/myCandidate/myCandidate'
 
-export function createMyCandidateContainer(base: AppContainer): MyCandidateContainer {
+export function createMyCandidateContainer(
+  base: AppContainer,
+  propositions: ProposalRepositoryPort,
+): MyCandidateContainer {
   const fiscalite = createStaticTaxRepository()
-  const propositions = createStaticProposalRepository()
   const entropie = createWebCryptoEntropy()
 
   const diagnostiquerFoyer = new DiagnoseHousehold({

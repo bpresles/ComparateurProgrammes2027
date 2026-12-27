@@ -156,6 +156,43 @@ function ogPodiumDevPlugin(): Plugin {
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), ogPodiumDevPlugin()],
-})
+  build: isSsrBuild
+    ? undefined
+    : {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'vendor',
+                  test: /node_modules[\\/]/,
+                  priority: 30,
+                },
+                {
+                  name: 'data-programs-economy',
+                  test: /thematicPrograms[\\/](?:polony[\\/])?(?:categories|shared|economy|employment|publicFinances|pensions)\.ts$/,
+                  priority: 20,
+                },
+                {
+                  name: 'data-programs-social',
+                  test: /thematicPrograms[\\/](?:polony[\\/])?(?:ecology|education|health|housing|family|society)\.ts$/,
+                  priority: 20,
+                },
+                {
+                  name: 'data-programs-regalian',
+                  test: /thematicPrograms[\\/](?:polony[\\/])?(?:democracy|culture|defense|security|justice|immigration|territories|foreignAffairs)\.ts$/,
+                  priority: 20,
+                },
+                {
+                  name: 'data-references',
+                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/](?:sources|sectoralPrecedents|historicalPrecedents|baseline|distribution|modelParameters)\.ts$|adapters[\\/]secondary[\\/]static[\\/]data[\\/]candidates[\\/]/,
+                  priority: 20,
+                },
+              ],
+            },
+          },
+        },
+      },
+}))
