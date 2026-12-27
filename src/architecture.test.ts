@@ -1,0 +1,342 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'bun:test'
+import ts from 'typescript'
+import { CANDIDATES } from './adapters/secondary/static/data/candidates'
+import { PROGRAM_CATEGORIES } from './adapters/secondary/static/data/thematicPrograms/categories'
+import { CANDIDATE_SLUGS_SET, PROGRAM_SLUGS_SET } from './domain/navigation/slugs'
+import { PODIUM_CANDIDATES_META, PODIUM_CATEGORIES_META } from './domain/sharing/lightweightCatalog'
+
+const RACINE = process.cwd()
+
+type Couche = 'domain' | 'application' | 'primary' | 'secondary' | 'composition' | 'autre'
+
+function listProductionFiles(dir: string, acc: string[] = []): string[] {
+  for (const entree of readdirSync(dir)) {
+    const plein = path.join(dir, entree)
+    const st = statSync(plein)
+    if (st.isDirectory()) {
+      if (entree === 'node_modules' || entree === 'dist' || entree === '.git') continue
+      listProductionFiles(plein, acc)
+    } else if (
+      /\.(ts|tsx)$/.test(entree) &&
+      !entree.includes('.test.') &&
+      !entree.endsWith('.d.ts')
+    ) {
+      acc.push(plein)
+    }
+  }
+  return acc
+}
+
+function layerOf(relPath: string): Couche {
+  const n = relPath.replaceAll('\\', '/')
+  if (n.startsWith('src/domain/')) return 'domain'
+  if (n.startsWith('src/application/')) return 'application'
+  if (n.startsWith('src/adapters/primary/')) return 'primary'
+  if (n.startsWith('src/adapters/secondary/')) return 'secondary'
+  if (n.startsWith('src/composition/')) return 'composition'
+  return 'autre'
+}
+
+const REGEX_IMPORT =
+  /(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/g
+
+const REGEX_IMPORT_RUNTIME =
+  /(?:import|export)\s+(?!type\b)(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/g
+
+function extraireImports(source: string): string[] {
+  const specifiers: string[] = []
+  REGEX_IMPORT.lastIndex = 0
+  let m: RegExpExecArray | null
+  while ((m = REGEX_IMPORT.exec(source)) !== null) {
+    specifiers.push(m[1])
+  }
+  return specifiers
+}
+
+function extraireImportsRuntime(source: string): string[] {
+  const sansCommentaires = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
+  const specifiers: string[] = []
+  REGEX_IMPORT_RUNTIME.lastIndex = 0
+  let m: RegExpExecArray | null
+  while ((m = REGEX_IMPORT_RUNTIME.exec(sansCommentaires)) !== null) {
+    specifiers.push(m[1])
+  }
+  return specifiers
+}
+
+function resolveRelative(fichierAbs: string, spec: string): string | null {
+  if (!spec.startsWith('.')) return null
+  const base = path.resolve(path.dirname(fichierAbs), spec)
+  const candidats = [
+    base,
+    `${base}.ts`,
+    `${base}.tsx`,
+    `${base}.json`,
+    path.join(base, 'index.ts'),
+    path.join(base, 'index.tsx'),
+  ]
+  for (const c of candidats) {
+    try {
+      if (statSync(c).isFile()) {
+        return path.relative(RACINE, c).replaceAll('\\', '/')
+      }
+    } catch {
+      /* essayer le candidat suivant */
+    }
+  }
+  return path.relative(RACINE, base).replaceAll('\\', '/')
+}
+
+function supprimerCommentairesEtChaines(code: string): string {
+  // Utilise le scanner TypeScript officiel pour ignorer exactement commentaires, chaînes et littéraux regex
+  const sourceFile = ts.createSourceFile('check.ts', code, ts.ScriptTarget.Latest, true)
+  const morceaux: string[] = []
+  function visiter(node: ts.Node): void {
+    if (
+      ts.isStringLiteralLike(node) ||
+      ts.isRegularExpressionLiteral(node) ||
+      ts.isTemplateHead(node) ||
+      ts.isTemplateMiddle(node) ||
+      ts.isTemplateTail(node)
+    ) {
+      return
+    }
+    if (node.getChildCount(sourceFile) === 0) {
+      const texte = node.getText(sourceFile)
+      if (texte) morceaux.push(texte)
+      return
+    }
+    node.forEachChild(visiter)
+  }
+  visiter(sourceFile)
+  return morceaux.join(' ')
+}
+
+function reachable(departRel: string, graphe: Map<string, string[]>): Set<string> {
+  const vus = new Set<string>()
+  const file = [departRel]
+  while (file.length > 0) {
+    const courant = file.shift()!
+    if (vus.has(courant)) continue
+    vus.add(courant)
+    for (const voisin of graphe.get(courant) ?? []) {
+      if (!vus.has(voisin)) file.push(voisin)
+    }
+  }
+  return vus
+}
+
+describe('Garde-fous d’architecture hexagonale', () => {
+  const fichiers = [
+    ...listProductionFiles(path.join(RACINE, 'src')),
+    ...listProductionFiles(path.join(RACINE, 'api')),
+    ...listProductionFiles(path.join(RACINE, 'scripts')),
+    path.join(RACINE, 'middleware.ts'),
+  ]
+
+  const grapheRel = new Map<string, string[]>()
+  const grapheRuntime = new Map<string, string[]>()
+  const grapheBrut = new Map<string, string[]>()
+
+  for (const abs of fichiers) {
+    const rel = path.relative(RACINE, abs).replaceAll('\\', '/')
+    const contenu = readFileSync(abs, 'utf8')
+    const specs = extraireImports(contenu)
+    grapheBrut.set(rel, specs)
+    const cibles: string[] = []
+    for (const spec of specs) {
+      const cible = resolveRelative(abs, spec)
+      if (cible) cibles.push(cible)
+    }
+    grapheRel.set(rel, cibles)
+
+    const ciblesRuntime: string[] = []
+    for (const spec of extraireImportsRuntime(contenu)) {
+      const cible = resolveRelative(abs, spec)
+      if (cible) ciblesRuntime.push(cible)
+    }
+    grapheRuntime.set(rel, ciblesRuntime)
+  }
+
+  it('respecte strictement le sens des dépendances entre couches', () => {
+    const violations: string[] = []
+    for (const [rel, specs] of grapheBrut.entries()) {
+      const couche = layerOf(rel)
+      const abs = path.join(RACINE, rel)
+
+      for (const spec of specs) {
+        if (couche === 'domain' || couche === 'application') {
+          if (/^(react|react-dom|lucide-react|@vercel\/|node:)/.test(spec)) {
+            violations.push(`${rel} -> ${spec} (dépendance externe interdite dans ${couche})`)
+          }
+        }
+        const cible = resolveRelative(abs, spec)
+        if (!cible) continue
+        const coucheCible = layerOf(cible)
+
+        if (couche === 'domain' && coucheCible !== 'domain') {
+          violations.push(`${rel} -> ${cible} (domain ne peut importer que domain)`)
+        } else if (
+          couche === 'application' &&
+          coucheCible !== 'domain' &&
+          coucheCible !== 'application'
+        ) {
+          violations.push(`${rel} -> ${cible} (application ne peut importer que domain/application)`)
+        } else if (
+          couche === 'primary' &&
+          (coucheCible === 'secondary' || coucheCible === 'composition')
+        ) {
+          violations.push(`${rel} -> ${cible} (primary ne peut importer ni secondary ni composition)`)
+        } else if (
+          couche === 'secondary' &&
+          (coucheCible === 'primary' || coucheCible === 'composition')
+        ) {
+          violations.push(`${rel} -> ${cible} (secondary ne peut importer ni primary ni composition)`)
+        }
+      }
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('ne contient aucun cycle de dépendances traversant une frontière de couche', () => {
+    const cyclesInterCouches: string[] = []
+    const etat = new Map<string, 0 | 1 | 2>()
+    const pile: string[] = []
+
+    function dfs(noeud: string): void {
+      etat.set(noeud, 1)
+      pile.push(noeud)
+      for (const voisin of grapheRel.get(noeud) ?? []) {
+        if (!grapheRel.has(voisin)) continue
+        const st = etat.get(voisin) ?? 0
+        if (st === 1) {
+          const idx = pile.indexOf(voisin)
+          const cycle = pile.slice(idx)
+          const couches = new Set(cycle.map(layerOf))
+          if (couches.size > 1) {
+            cyclesInterCouches.push([...cycle, voisin].join(' -> '))
+          }
+        } else if (st === 0) {
+          dfs(voisin)
+        }
+      }
+      pile.pop()
+      etat.set(noeud, 2)
+    }
+
+    for (const noeud of grapheRel.keys()) {
+      if ((etat.get(noeud) ?? 0) === 0) dfs(noeud)
+    }
+    expect(cyclesInterCouches).toEqual([])
+  })
+
+  it('interdit les globaux navigateur/Node/env dans src/domain/ et src/application/', () => {
+    const interdits = [
+      /\bwindow\b/,
+      /\bdocument\b/,
+      /\blocalStorage\b/,
+      /\bnavigator\b/,
+      /\bfetch\b/,
+      /process\.env/,
+      /import\.meta\.env/,
+      /crypto\.getRandomValues/,
+    ]
+    const violations: string[] = []
+    for (const abs of fichiers) {
+      const rel = path.relative(RACINE, abs).replaceAll('\\', '/')
+      if (!rel.startsWith('src/domain/') && !rel.startsWith('src/application/')) continue
+      const nettoye = supprimerCommentairesEtChaines(readFileSync(abs, 'utf8'))
+      for (const regex of interdits) {
+        if (regex.test(nettoye)) {
+          violations.push(`${rel} contient ${regex.source}`)
+        }
+      }
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('préserve l’isolation des bundles (client principal, serverless, edge)', () => {
+    // 1. Client principal : jamais proposalDictionary.json, ingestion/ ni monitoring/ à l'exécution
+    for (const entree of ['src/main.tsx', 'src/composition/browser.ts']) {
+      const atteints = reachable(entree, grapheRuntime)
+      for (const f of atteints) {
+        expect(f).not.toContain('proposalDictionary.json')
+        expect(f).not.toContain('src/domain/ingestion/')
+        expect(f).not.toContain('src/domain/monitoring/')
+      }
+    }
+
+    // 2. Serverless & Edge : jamais static/data/
+    for (const entree of ['api/podium.ts', 'api/og-podium.ts', 'middleware.ts']) {
+      const atteints = reachable(entree, grapheRuntime)
+      for (const f of atteints) {
+        expect(f).not.toContain('src/adapters/secondary/static/data/')
+      }
+    }
+
+    // 3. api/podium.ts : jamais @vercel/og ni satoriOgCardRenderer
+    const podiumReach = reachable('api/podium.ts', grapheRuntime)
+    for (const f of podiumReach) {
+      expect(f).not.toContain('satoriOgCardRenderer')
+      for (const spec of grapheBrut.get(f) ?? []) {
+        expect(spec).not.toContain('@vercel/og')
+      }
+    }
+  })
+
+  it('maintient une synchronisation 1-à-1 entre catalogue léger / slugs et référentiels complets', () => {
+    expect(PODIUM_CANDIDATES_META.length).toBe(CANDIDATES.length)
+    for (const c of CANDIDATES) {
+      const meta = PODIUM_CANDIDATES_META.find((m) => m.id === c.id)
+      expect(meta).toBeDefined()
+      expect(meta!.name).toBe(c.name)
+      expect(meta!.lastName).toBe(c.lastName)
+      expect(meta!.party).toBe(c.party)
+      expect(meta!.accentColor).toBe(c.darkColor)
+      expect(meta!.partialScope).toBe(c.id === 'polony')
+    }
+
+    expect(PODIUM_CATEGORIES_META.length).toBe(PROGRAM_CATEGORIES.length)
+    for (const cat of PROGRAM_CATEGORIES) {
+      const meta = PODIUM_CATEGORIES_META.find((m) => m.id === cat.id)
+      expect(meta).toBeDefined()
+      expect(meta!.shortLabel).toBe(cat.shortLabel)
+    }
+
+    expect(CANDIDATE_SLUGS_SET.size).toBe(CANDIDATES.length)
+    expect(PROGRAM_SLUGS_SET.size).toBe(PROGRAM_CATEGORIES.length - 1) // economie est sur '/'
+  })
+
+  it('impose des noms de dossiers et de fichiers en anglais dans src/, api/ et scripts/', () => {
+    const frenchTokens =
+      /(?:^|[-_/A-Z])(?:macroeconomie|programmes|registre|moncandidat|partage|veille|statique|navigateur|serveur|methode|methodologie|classement|comparateur|mentions|appreciation|bulletin|bareme|foyer|propositions|dictionnaire|saisie|brouillon|etape|tiroir|ecart|cout|chiffrage|mesures|fiche|panneau|graphiques|composants|donnees|referentiel|conteneur|chargeur|partager|exporter|synchroniser|prerendre|soumettre)(?:$|[-_/A-Z.])/i
+    const allowedCandidateNames = new Set([
+      'glucksmann',
+      'lepen',
+      'lisnard',
+      'melenchon',
+      'philippe',
+      'polony',
+      'retailleau',
+    ])
+    const violations: string[] = []
+    const checkTree = (dir: string) => {
+      for (const entry of readdirSync(dir)) {
+        if (entry === 'node_modules' || entry === 'dist' || entry === '.git') continue
+        const full = path.join(dir, entry)
+        const st = statSync(full)
+        const base = entry.replace(/\.(?:test\.)?(?:tsx?|json)$/, '').toLowerCase()
+        if (!allowedCandidateNames.has(base) && frenchTokens.test(entry)) {
+          violations.push(path.relative(RACINE, full).replaceAll('\\', '/'))
+        }
+        if (st.isDirectory()) checkTree(full)
+      }
+    }
+    checkTree(path.join(RACINE, 'src'))
+    checkTree(path.join(RACINE, 'api'))
+    checkTree(path.join(RACINE, 'scripts'))
+    expect(violations).toEqual([])
+  })
+})
