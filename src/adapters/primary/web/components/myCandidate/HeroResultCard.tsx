@@ -353,6 +353,7 @@ export function HeroResultCard({
               <InternalLink
                 href={hrefCompare}
                 onNavigate={onNavigate}
+                rel={hrefCompare.includes('?') ? 'nofollow' : undefined}
                 aria-label={`Comparer ${nomSel0} et ${nomSel1} sur Économie`}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-1.5 text-xs font-bold text-on-brand transition-opacity hover:opacity-90"
               >

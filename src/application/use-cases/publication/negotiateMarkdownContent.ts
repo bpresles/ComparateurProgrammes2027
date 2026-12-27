@@ -17,6 +17,7 @@ export class NegotiateMarkdownContent {
     return decideNegotiationResponse({
       method: params.method,
       pathname: parsed.pathname,
+      search: parsed.search,
       acceptHeader: params.acceptHeader,
       origin,
     })

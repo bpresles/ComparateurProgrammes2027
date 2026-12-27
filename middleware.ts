@@ -4,6 +4,7 @@ import { createEdgeContainer } from './src/composition/edge.js'
 export {
   prefersMarkdown,
   resolveCanonicalFromMarkdown,
+  resolveCanonicalQueryRedirect,
   resolveMarkdownMirror,
 } from './src/domain/navigation/contentNegotiation.js'
 
@@ -15,6 +16,16 @@ export default function middleware(request: Request): Response {
     url: request.url,
     acceptHeader: request.headers.get('accept'),
   })
+
+  if (decision.type === 'redirect') {
+    return new Response(null, {
+      status: decision.status,
+      headers: {
+        Location: decision.location,
+        ...decision.headers,
+      },
+    })
+  }
 
   if (decision.type === 'rewrite') {
     return rewrite(new URL(decision.destinationPath, request.url), {
@@ -35,6 +46,7 @@ export const config = {
     '/comparateur',
     '/methode',
     '/sources',
+    '/mentions-legales',
     '/qui-veut-etre-mon-president',
     '/llms/:path*',
   ],

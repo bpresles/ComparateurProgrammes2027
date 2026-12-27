@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import middleware, {
   prefersMarkdown,
   resolveCanonicalFromMarkdown,
+  resolveCanonicalQueryRedirect,
   resolveMarkdownMirror,
 } from './middleware'
 import { SLUG_BY_CANDIDATE, SLUG_BY_CATEGORY } from './src/domain/navigation/routes'
@@ -58,7 +59,7 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
     })
     expect(resolveCanonicalFromMarkdown('/llms/sources.md')).toBe('/sources')
 
-    // Routes exclues / dynamiques
+    // Routes exclues / dynamiques / invalides
     expect(resolveMarkdownMirror('/qui-veut-etre-mon-president/token123')).toBeNull()
     expect(resolveMarkdownMirror('/p/token123')).toBeNull()
     expect(resolveMarkdownMirror('/og/podium/token123/card.png')).toBeNull()
@@ -66,6 +67,16 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
     expect(resolveMarkdownMirror('/assets/index.js')).toBeNull()
     expect(resolveMarkdownMirror('/mentions-legales')).toBeNull()
     expect(resolveMarkdownMirror('/inexistant')).toBeNull()
+    expect(resolveMarkdownMirror('/classement/inexistant')).toBeNull()
+    expect(resolveMarkdownMirror('/classement/economie/inexistant')).toBeNull()
+    expect(resolveMarkdownMirror('/classement/economie')).toEqual({
+      mdPath: '/llms/classement.md',
+      canonicalPath: '/classement/economie',
+    })
+    expect(resolveMarkdownMirror('/classement/economie/pouvoir-achat')).toEqual({
+      mdPath: '/llms/classement.md',
+      canonicalPath: '/classement/economie/pouvoir-achat',
+    })
   })
 
   it('réécrit vers le miroir Markdown quand Accept: text/markdown est envoyé', () => {
@@ -95,6 +106,82 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
     expect(res.headers.get('Vary')).toBe('Accept')
     expect(res.headers.get('Link')).toContain(
       '<https://comparateur-programmes-2027.balivernologie.info/llms/programmes/sante.md>; rel="alternate"; type="text/markdown"',
+    )
+  })
+
+  it('redirige en 301 les anciennes URLs à query strings et paramètres par défaut sans boucle', () => {
+    const cas: Array<[string, string, string]> = [
+      ['/', '?scenario=median&categorie=economie', '/'],
+      [
+        '/',
+        '?scenario=median&categorie=economie&compare=melenchon,glucksmann',
+        '/?compare=melenchon%2Cglucksmann',
+      ],
+      ['/', '?categorie=ecologie&scenario=rupture', '/programmes/ecologie?scenario=rupture'],
+      ['/', '?categorie=finances_publiques', '/programmes/finances-publiques'],
+      ['/', '?vue=comparateur&candidats=lepen&annee=2032', '/comparateur?candidats=lepen'],
+      ['/', '?candidats=lepen&reference=0', '/comparateur?candidats=lepen&reference=0'],
+      ['/', '?vue=appreciation&candidat=melenchon', '/candidats/jean-luc-melenchon'],
+      ['/', '?vue=classement&domaine=finances_publiques', '/classement/finances-publiques'],
+      [
+        '/',
+        '?vue=classement&domaine=macro&critere=pouvoirAchat&horizon=2030',
+        '/classement/economie/pouvoir-achat?horizon=2030',
+      ],
+      ['/', '?vue=classement&critere=dette&horizon=2027-2035', '/classement/economie/dette'],
+      ['/', '?vue=methode', '/methode'],
+      ['/', '?vue=sources', '/sources'],
+      ['/', '?vue=mentions-legales', '/mentions-legales'],
+      ['/programmes/ecologie', '?scenario=median&modeEval=fond', '/programmes/ecologie'],
+      ['/comparateur', '?annee=2032&scenario=median', '/comparateur'],
+      ['/classement/economie/dette', '?horizon=2027-2035', '/classement/economie/dette'],
+    ]
+
+    for (const [pathname, search, expected] of cas) {
+      expect(resolveCanonicalQueryRedirect(pathname, search)).toBe(expected)
+      // Aucune boucle de redirection sur la cible
+      const cibleUrl = new URL(expected, 'https://comparateur-programmes-2027.balivernologie.info')
+      expect(resolveCanonicalQueryRedirect(cibleUrl.pathname, cibleUrl.search)).toBeNull()
+    }
+
+    const req = new Request(
+      'https://comparateur-programmes-2027.balivernologie.info/?scenario=median&categorie=economie&compare=melenchon,glucksmann',
+    )
+    const res = middleware(req)
+    expect(res.status).toBe(301)
+    expect(res.headers.get('Location')).toBe(
+      'https://comparateur-programmes-2027.balivernologie.info/?compare=melenchon%2Cglucksmann',
+    )
+  })
+
+  it('émet un en-tête HTTP Link rel=canonical sur les URLs filtrées conservées en 200', () => {
+    const reqCompare = new Request(
+      'https://comparateur-programmes-2027.balivernologie.info/?compare=melenchon,glucksmann',
+      { headers: { Accept: 'text/html' } },
+    )
+    const resCompare = middleware(reqCompare)
+    expect(resCompare.headers.get('x-middleware-next')).toBe('1')
+    expect(resCompare.headers.get('Link')).toBe(
+      '<https://comparateur-programmes-2027.balivernologie.info/>; rel="canonical", <https://comparateur-programmes-2027.balivernologie.info/llms/programmes/economie.md>; rel="alternate"; type="text/markdown", <https://comparateur-programmes-2027.balivernologie.info/llms.txt>; rel="alternate"; type="text/plain"',
+    )
+
+    const reqScenario = new Request(
+      'https://comparateur-programmes-2027.balivernologie.info/comparateur?scenario=rupture',
+      { headers: { Accept: 'text/html' } },
+    )
+    const resScenario = middleware(reqScenario)
+    expect(resScenario.headers.get('x-middleware-next')).toBe('1')
+    expect(resScenario.headers.get('Link')).toContain(
+      '<https://comparateur-programmes-2027.balivernologie.info/comparateur>; rel="canonical"',
+    )
+
+    const reqMentions = new Request(
+      'https://comparateur-programmes-2027.balivernologie.info/mentions-legales?utm_source=test',
+    )
+    const resMentions = middleware(reqMentions)
+    expect(resMentions.headers.get('x-middleware-next')).toBe('1')
+    expect(resMentions.headers.get('Link')).toBe(
+      '<https://comparateur-programmes-2027.balivernologie.info/mentions-legales>; rel="canonical", <https://comparateur-programmes-2027.balivernologie.info/llms.txt>; rel="alternate"; type="text/plain"',
     )
   })
 

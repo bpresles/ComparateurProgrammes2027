@@ -111,6 +111,8 @@ const CRITERE_PAR_SLUG: Record<string, RankingCriterionSlugId> = {
 
 export const CANDIDATE_SLUGS_SET: ReadonlySet<string> = new Set(Object.values(SLUG_BY_CANDIDATE))
 
+export const CRITERION_SLUGS_SET: ReadonlySet<string> = new Set(Object.values(SLUG_BY_CRITERION))
+
 /** Slugs canoniques de `/programmes/:slug` (hors `economie` qui est servi à `/`). */
 export const PROGRAM_SLUGS_SET: ReadonlySet<string> = new Set(
   Object.entries(SLUG_BY_CATEGORY)

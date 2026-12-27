@@ -1,5 +1,16 @@
-/** Logique pure de négociation de contenu Markdown (RFC 9110) et résolution des miroirs `/llms/`. */
-import { CANDIDATE_SLUGS_SET, normalizePathname, PROGRAM_SLUGS_SET } from './slugs.js'
+/** Logique pure de négociation de contenu Markdown (RFC 9110), redirections legacy et liens canoniques. */
+import {
+  CANDIDATE_SLUGS_SET,
+  CRITERION_SLUGS_SET,
+  normalizePathname,
+  PROGRAM_SLUGS_SET,
+  resolveCandidateSlug,
+  resolveCategorySlug,
+  resolveCriterionSlug,
+  SLUG_BY_CANDIDATE,
+  SLUG_BY_CATEGORY,
+  SLUG_BY_CRITERION,
+} from './slugs.js'
 
 export interface MarkdownMirror {
   readonly mdPath: string
@@ -87,8 +98,22 @@ export function resolveMarkdownMirror(pathname: string): MarkdownMirror | null {
       canonicalPath: '/qui-veut-etre-mon-president',
     }
   }
-  if (path === '/classement' || path.startsWith('/classement/')) {
-    return { mdPath: '/llms/classement.md', canonicalPath: path }
+  if (path === '/classement') {
+    return { mdPath: '/llms/classement.md', canonicalPath: '/classement' }
+  }
+  if (path.startsWith('/classement/economie/')) {
+    const slug = path.slice('/classement/economie/'.length)
+    if (!slug.includes('/') && CRITERION_SLUGS_SET.has(slug)) {
+      return { mdPath: '/llms/classement.md', canonicalPath: `/classement/economie/${slug}` }
+    }
+    return null
+  }
+  if (path.startsWith('/classement/')) {
+    const slug = path.slice('/classement/'.length)
+    if (!slug.includes('/') && (slug === 'economie' || PROGRAM_SLUGS_SET.has(slug))) {
+      return { mdPath: '/llms/classement.md', canonicalPath: `/classement/${slug}` }
+    }
+    return null
   }
   if (path.startsWith('/programmes/')) {
     const slug = path.slice('/programmes/'.length)
@@ -137,27 +162,181 @@ export function resolveCanonicalFromMarkdown(pathname: string): string | null {
   return null
 }
 
+const LEGACY_ROOT_PARAMS = [
+  'vue',
+  'categorie',
+  'domaine',
+  'critere',
+  'candidat',
+  'candidats',
+  'annee',
+  'reference',
+] as const
+
+const LEGACY_ROUTING_ONLY_PARAMS = [
+  'vue',
+  'categorie',
+  'domaine',
+  'critere',
+  'candidat',
+] as const
+
+function stripRedundantDefaultParams(targetPath: string, params: URLSearchParams): boolean {
+  let modified = false
+  if (params.get('scenario') === 'median') {
+    params.delete('scenario')
+    modified = true
+  }
+  if (params.get('modeEval') === 'fond') {
+    params.delete('modeEval')
+    modified = true
+  }
+  if (targetPath === '/comparateur' && params.get('annee') === '2032') {
+    params.delete('annee')
+    modified = true
+  }
+  if (
+    targetPath.startsWith('/classement/economie/') &&
+    params.get('horizon') === '2027-2035'
+  ) {
+    params.delete('horizon')
+    modified = true
+  }
+  return modified
+}
+
+function resolveLegacyRootPathname(q: URLSearchParams): string {
+  const vueParam = q.get('vue')
+  const vue =
+    vueParam === 'comparateur' ||
+    vueParam === 'classement' ||
+    vueParam === 'mentions-legales' ||
+    vueParam === 'appreciation' ||
+    vueParam === 'methode' ||
+    vueParam === 'sources' ||
+    vueParam === 'programmes'
+      ? vueParam
+      : q.has('candidats') || q.has('annee') || q.has('reference')
+        ? 'comparateur'
+        : 'programmes'
+
+  if (vue === 'comparateur') return '/comparateur'
+  if (vue === 'methode') return '/methode'
+  if (vue === 'sources') return '/sources'
+  if (vue === 'mentions-legales') return '/mentions-legales'
+
+  if (vue === 'appreciation') {
+    const candParam = q.get('candidat')
+    const cand = candParam ? resolveCandidateSlug(candParam) : null
+    return `/candidats/${SLUG_BY_CANDIDATE[cand ?? 'melenchon']}`
+  }
+
+  if (vue === 'classement') {
+    const domParam = q.get('domaine')
+    const critParam = q.get('critere')
+    const horParam = q.get('horizon')
+    const estAncienLienMacro =
+      domParam === 'macro' || (domParam === null && (critParam !== null || horParam !== null))
+
+    if (domParam === 'global-domaines') return '/classement'
+    if (estAncienLienMacro) {
+      const crit = critParam && critParam !== 'programme' ? resolveCriterionSlug(critParam) : null
+      return `/classement/economie/${SLUG_BY_CRITERION[crit ?? 'global']}`
+    }
+    const dom = domParam ? resolveCategorySlug(domParam) : null
+    if (!dom) return '/classement'
+    if (dom === 'economie' && critParam && critParam !== 'programme') {
+      const crit = resolveCriterionSlug(critParam)
+      return crit ? `/classement/economie/${SLUG_BY_CRITERION[crit]}` : '/classement/economie'
+    }
+    return `/classement/${SLUG_BY_CATEGORY[dom]}`
+  }
+
+  const catParam = q.get('categorie')
+  const cat = catParam ? resolveCategorySlug(catParam) : null
+  return !cat || cat === 'economie' ? '/' : `/programmes/${SLUG_BY_CATEGORY[cat]}`
+}
+
+/**
+ * Résout une redirection 301 vers le chemin propre canonique lorsque l'URL utilise
+ * des paramètres legacy pré-SSG (`?vue=...`, `?categorie=...`, etc.) ou des options par défaut redondantes.
+ */
+export function resolveCanonicalQueryRedirect(pathname: string, search: string): string | null {
+  if (!search || search === '?') return null
+
+  const path = normalizePathname(pathname)
+  const q = new URLSearchParams(search)
+
+  if (path === '/' && LEGACY_ROOT_PARAMS.some((k) => q.has(k))) {
+    const targetPath = resolveLegacyRootPathname(q)
+    const nextParams = new URLSearchParams(q)
+    for (const key of LEGACY_ROUTING_ONLY_PARAMS) {
+      nextParams.delete(key)
+    }
+    if (targetPath !== '/comparateur') {
+      nextParams.delete('candidats')
+      nextParams.delete('annee')
+      nextParams.delete('reference')
+    }
+    stripRedundantDefaultParams(targetPath, nextParams)
+    const qs = nextParams.toString()
+    const destination = qs ? `${targetPath}?${qs}` : targetPath
+    return destination === `${path}${search}` ? null : destination
+  }
+
+  const estRouteConnue = path === '/mentions-legales' || resolveMarkdownMirror(path) !== null
+  if (!estRouteConnue) return null
+
+  const nextParams = new URLSearchParams(q)
+  if (!stripRedundantDefaultParams(path, nextParams)) return null
+
+  const qs = nextParams.toString()
+  const destination = qs ? `${path}?${qs}` : path
+  return destination === `${path}${search}` ? null : destination
+}
+
 function absoluteUrl(origin: string, path: string): string {
   return path === '/' ? `${origin}/` : `${origin}${path}`
 }
 
 export type NegotiationDecision =
   | { readonly type: 'next'; readonly headers?: Readonly<Record<string, string>> }
-  | { readonly type: 'rewrite'; readonly destinationPath: string; readonly headers: Readonly<Record<string, string>> }
+  | {
+      readonly type: 'redirect'
+      readonly status: 301
+      readonly location: string
+      readonly headers?: Readonly<Record<string, string>>
+    }
+  | {
+      readonly type: 'rewrite'
+      readonly destinationPath: string
+      readonly headers: Readonly<Record<string, string>>
+    }
 
 export function decideNegotiationResponse({
   method,
   pathname,
+  search = '',
   acceptHeader,
   origin,
 }: {
   method: string
   pathname: string
+  search?: string
   acceptHeader: string | null
   origin: string
 }): NegotiationDecision {
   if (method !== 'GET' && method !== 'HEAD') {
     return { type: 'next' }
+  }
+
+  const redirectPath = resolveCanonicalQueryRedirect(pathname, search)
+  if (redirectPath) {
+    return {
+      type: 'redirect',
+      status: 301,
+      location: `${origin}${redirectPath}`,
+    }
   }
 
   const canonicalDepuisMd = resolveCanonicalFromMarkdown(pathname)
@@ -171,13 +350,32 @@ export function decideNegotiationResponse({
     }
   }
 
+  const hasQuery = Boolean(search && search !== '?')
+  const normalizedPath = normalizePathname(pathname)
+  if (normalizedPath === '/mentions-legales') {
+    const canonicalUrl = absoluteUrl(origin, '/mentions-legales')
+    const links = hasQuery
+      ? [
+          `<${canonicalUrl}>; rel="canonical"`,
+          `<${origin}/llms.txt>; rel="alternate"; type="text/plain"`,
+        ]
+      : [`<${origin}/llms.txt>; rel="alternate"; type="text/plain"`]
+    return {
+      type: 'next',
+      headers: {
+        Link: links.join(', '),
+      },
+    }
+  }
+
   const miroir = resolveMarkdownMirror(pathname)
   if (!miroir) {
     return { type: 'next' }
   }
 
+  const canonicalUrl = absoluteUrl(origin, miroir.canonicalPath)
+
   if (prefersMarkdown(acceptHeader)) {
-    const canonicalUrl = absoluteUrl(origin, miroir.canonicalPath)
     return {
       type: 'rewrite',
       destinationPath: miroir.mdPath,
@@ -189,11 +387,20 @@ export function decideNegotiationResponse({
     }
   }
 
+  const linkParts: string[] = []
+  if (hasQuery) {
+    linkParts.push(`<${canonicalUrl}>; rel="canonical"`)
+  }
+  linkParts.push(
+    `<${origin}${miroir.mdPath}>; rel="alternate"; type="text/markdown"`,
+    `<${origin}/llms.txt>; rel="alternate"; type="text/plain"`,
+  )
+
   return {
     type: 'next',
     headers: {
       Vary: 'Accept',
-      Link: `<${origin}${miroir.mdPath}>; rel="alternate"; type="text/markdown", <${origin}/llms.txt>; rel="alternate"; type="text/plain"`,
+      Link: linkParts.join(', '),
     },
   }
 }

@@ -96,10 +96,6 @@
         {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors 'none'"
-        },
-        {
-          "key": "Link",
-          "value": "<https://comparateur-programmes-2027.balivernologie.info/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
         }
       ]
     },
