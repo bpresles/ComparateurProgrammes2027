@@ -41,47 +41,49 @@ bun run lint         # Vérification ESLint
 bun test             # Suite de tests (invariants, comparateur, 11 précédents H1–H11, veille, format)
 bun run build        # Compilation production (dist/)
 bun run preview      # Prévisualisation du build de production
-bun run registre:export <dossier-données> # Republier le registre des mesures (public/registre/)
-bun run veille       # Vérifier si les sites / PDFs des 7 candidats ont évolué
-bun run veille:update # Mettre à jour veille/snapshots.json après intégration des nouveautés
+bun run registry:export <dossier-données> # Republier le registre des mesures (public/registre/)
+bun run proposals:sync # Synchroniser le dictionnaire Pilier C (proposalDictionary.json)
+bun run watch          # Vérifier si les sites / PDFs des 7 candidats ont évolué
+bun run watch:update   # Mettre à jour veille/snapshots.json après intégration des nouveautés
 ```
 
 ## Veille automatique des programmes
 
-Le workflow GitHub Actions `.github/workflows/veille-programmes.yml` s’exécute automatiquement deux fois par semaine (lundi et jeudi à 07h00 UTC, et à la demande via *Run workflow*) :
+Le workflow GitHub Actions `.github/workflows/watch-programs.yml` s’exécute automatiquement deux fois par semaine (lundi et jeudi à 07h00 UTC, et à la demande via *Run workflow*) :
 
 - `veille/sources.json` recense les sitemaps, pages programmes et PDFs des 7 candidats (officiels, ou signalés « non officiel » dans leur libellé).
 - Les sources d’un même site sont consultées l’une après l’autre, avec 60 secondes de pause (environ 20 minutes par passage) ; après une réponse 403 ou 429, les suivantes de ce site ne sont pas interrogées.
-- `scripts/veille-programmes.ts` compare chaque source à l’empreinte versionnée dans `veille/snapshots.json` (en filtrant le bruit dynamique HTML).
+- `scripts/watch-programs.ts` compare chaque source à l’empreinte versionnée dans `veille/snapshots.json` (en filtrant le bruit dynamique HTML).
 - Dès qu’un vrai changement est détecté (nouvelle page, PDF modifié, texte mis à jour ou source devenue inaccessible), le workflow ouvre (ou met à jour sans doublon) une **GitHub Issue** labellisée `veille-programmes` contenant les diffs détaillés et la checklist d’intégration.
-- Une fois les mesures vérifiées et intégrées dans `src/data/`, exécutez `bun run veille:update` pour rafraîchir `veille/snapshots.json`.
+- Une fois les mesures vérifiées et intégrées dans `src/adapters/secondary/static/data/`, exécutez `bun run watch:update` pour rafraîchir `veille/snapshots.json`.
 
 ## Registre des mesures
 
 Depuis chaque fiche thématique, les mesures recensées sont consultables avec leur citation et leur source. Les données sont des fichiers JSON publiés dans `public/registre/` et chargés à la demande.
 
-Pour les republier après complément du recensement : `bun run registre:export <dossier>` (ou variable `REGISTRE_DIR`). Le dossier contient `registre/<candidat>.json` et `axes/affectation-finale.json` ; chaque mesure doit y être affectée à un axe existant ou écartée avec motif (`hors:…`).
+Pour les republier après complément du recensement : `bun run registry:export <dossier>` (ou variable `REGISTRE_DIR`). Le dossier contient `registre/<candidat>.json` et `axes/affectation-finale.json` ; chaque mesure doit y être affectée à un axe existant ou écartée avec motif (`hors:…`).
 
 **Taux de couverture** : part des fiches décrivant une proposition (hors « Non précisé ») qui sont accompagnées d’au moins une mesure recensée. Le recensement n’est pas exhaustif et le nombre de mesures n’est pas comparable d’un candidat à l’autre.
 
 ## Architecture
 
-- `src/data/` : données sourcées et paramètres du modèle (zéro logique).
-  - `sources.ts` : registre bibliographique complet (programmes, institutions, littérature empirique).
-  - `baseline.ts` : socle France 2026 et trajectoire tendancielle 2026–2035.
-  - `distribution.ts` : calibration INSEE ERFS, composition par décile et paramètres distributionnels sourcés.
-  - `parametresModele.ts` : multiplicateurs dynamiques, taux d’exécution et coefficients calibrés.
-  - `candidats/` : paramétrage chiffré et sourcé des 7 programmes.
-  - `programmesThematiques/` : 18 catégories, 233 axes (6 à 16 par catégorie) × 7 candidats (`1 631` fiches sourcées et critères institutionnels).
-  - `precedentsHistoriques.ts` : documentation des 11 cas de validation historique et théorique (H1–H11).
-- `src/model/` : moteur macroéconomique pur (zéro DOM, zéro React).
-  - `moteur.ts` : résolution dynamique offre, demande, marché du travail, finances publiques, taux souverains et dette.
-  - `distribution.ts` : quantiles calibrés, Gini, FGT0 à seuil mobile, pouvoir d’achat médian réel et incidence des canaux macro/budgétaires.
-  - `comparateur.ts` : calcul groupé des 7 candidats et de la trajectoire de référence.
-  - `evaluationProgrammes.ts` : évaluation objective sur 100 (somme des 4 piliers sans plafonnement artificiel) par catégorie et scénario.
-  - `validation.ts` : rejeu des 11 précédents H1–H11 dans le moteur exact.
-  - `*.test.ts` : invariants comptables (`< 1e-9`), cohérence des scénarios et tests H1–H11.
-- `src/state/`, `src/lib/`, `src/components/` : état synchronisé avec l’URL, formatage français, graphiques SVG sur mesure sans dépendance tierce et interface accessible.
+Le projet suit une **architecture hexagonale (Ports & Adapters)** avec séparation stricte des couches, garantie automatiquement par `eslint.config.js` (`no-restricted-imports`) et `src/architecture.test.ts` :
+
+- `src/domain/` : cœur métier 100 % pur (zéro dépendance externe, zéro DOM/Node/env, zéro cache global mutable).
+  - `shared/` : types transverses, contrats de données injectables, indexation et formatage pur.
+  - `macroeconomics/` : moteur macroéconomique, distribution ERFS, barèmes, comparateur, validation H1–H11 et export CSV.
+  - `programs/` : notation objective sur 100, évaluation fond/forme, classements et bulletins candidats.
+  - `registry/` : logique du registre des mesures et préparation des exports.
+  - `myCandidate/` : diagnostic fiscal foyer, impact ménage, services publics, Pilier C, orchestration 3 piliers et validation du brouillon.
+  - `sharing/` : catalogue léger, codec de token `/p/<token>`, carte anonyme et page HTML Open Graph.
+  - `navigation/` : slugs, routes canoniques, état URL et négociation Markdown RFC 9110.
+  - `publication/` : constantes de site, métadonnées SEO/JSON-LD, exports IA (`llms*.txt`, Markdown, JSON) et pré-rendu.
+  - `ingestion/` & `monitoring/` : reformulation hors ligne des propositions, IndexNow, politique par hôte et analyse de sitemaps/HTML/PDF.
+- `src/application/` : cas d’usage et ports (`ports/` et `use-cases/`), dépendant uniquement de `src/domain/`.
+- `src/adapters/primary/web/` : adaptateur primaire React (`App.tsx`, contexte de conteneurs, hooks contrôleurs, formatage UI et composants).
+- `src/adapters/secondary/` : adaptateurs secondaires implémentant les ports (`static/` dont les référentiels et `static/data/`, `http/`, `browser/`, `server/`).
+- `src/composition/` : racines d’assemblage par runtime (`browser.ts`, `myCandidate.ts`, `methodology.ts`, `lazyViews.ts`, `ssr.ts`, `serverlessPodium.ts`, `serverlessOgPodium.ts`, `edge.ts`, `cli.ts`, `testHelper.ts`).
+- `api/`, `middleware.ts`, `scripts/` : points d’entrée minces Vercel Serverless, Vercel Edge et CLI.
 
 ## Indépendance et sources
 

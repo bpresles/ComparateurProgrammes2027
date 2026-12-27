@@ -26,7 +26,7 @@ jobs:
 
       - name: Vérifier les sites et PDFs des programmes
         run: |
-          bun scripts/veille-programmes.ts \
+          bun scripts/watch-programs.ts \
             --rapport /tmp/veille-rapport.md \
             --json /tmp/veille-resume.json
           cat /tmp/veille-rapport.md >> "$GITHUB_STEP_SUMMARY"
