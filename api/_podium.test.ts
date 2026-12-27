@@ -1,39 +1,41 @@
 import { describe, expect, it } from 'bun:test'
-import { CANDIDATS } from '../src/data/candidats'
-import { CATEGORIES_PROGRAMMES } from '../src/data/programmesThematiques/categories'
+import { CANDIDATES } from '../src/adapters/secondary/static/data/candidates'
+import { PROGRAM_CATEGORIES } from '../src/adapters/secondary/static/data/thematicPrograms/categories'
 import {
-  CANDIDATS_PODIUM_META,
-  CATEGORIES_PODIUM_META,
-  construireUrlPodiumPartage,
-  decoderTokenPodium,
-  encoderTokenPodium,
-} from '../src/lib/podiumPartageCodec'
+  PODIUM_CANDIDATES_META,
+  PODIUM_CATEGORIES_META,
+} from '../src/domain/sharing/lightweightCatalog'
+import {
+  buildSharedPodiumUrl,
+  decodePodiumToken,
+  encodePodiumToken,
+} from '../src/domain/sharing/podiumCodec'
 import { GET as getOgPodium, HEAD as headOgPodium } from './og-podium'
 import { GET as getPodium, HEAD as headPodium } from './podium'
 
 describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => {
   it('garde les métadonnées de podium strictement alignées avec CANDIDATS et CATEGORIES_PROGRAMMES', () => {
-    expect(CANDIDATS_PODIUM_META.length).toBe(CANDIDATS.length)
-    for (const c of CANDIDATS) {
-      const meta = CANDIDATS_PODIUM_META.find((m) => m.id === c.id)
+    expect(PODIUM_CANDIDATES_META.length).toBe(CANDIDATES.length)
+    for (const c of CANDIDATES) {
+      const meta = PODIUM_CANDIDATES_META.find((m) => m.id === c.id)
       expect(meta).toBeDefined()
-      expect(meta!.nom).toBe(c.nom)
-      expect(meta!.nomFamille).toBe(c.nomFamille)
-      expect(meta!.parti).toBe(c.parti)
-      expect(meta!.couleurAccent).toBe(c.couleurSombre)
-      expect(meta!.perimetrePartiel).toBe(c.id === 'polony')
+      expect(meta!.name).toBe(c.name)
+      expect(meta!.lastName).toBe(c.lastName)
+      expect(meta!.party).toBe(c.party)
+      expect(meta!.accentColor).toBe(c.darkColor)
+      expect(meta!.partialScope).toBe(c.id === 'polony')
     }
 
-    expect(CATEGORIES_PODIUM_META.length).toBe(CATEGORIES_PROGRAMMES.length)
-    for (const cat of CATEGORIES_PROGRAMMES) {
-      const meta = CATEGORIES_PODIUM_META.find((m) => m.id === cat.id)
+    expect(PODIUM_CATEGORIES_META.length).toBe(PROGRAM_CATEGORIES.length)
+    for (const cat of PROGRAM_CATEGORIES) {
+      const meta = PODIUM_CATEGORIES_META.find((m) => m.id === cat.id)
       expect(meta).toBeDefined()
-      expect(meta!.labelCourt).toBe(cat.labelCourt)
+      expect(meta!.shortLabel).toBe(cat.shortLabel)
     }
   })
 
   it('encode et décode proprement les tokens (y compris scores négatifs, 3 scénarios et 3 horizons) et rejette les entrées invalides', () => {
-    const token = encoderTokenPodium({
+    const token = encodePodiumToken({
       podium: [
         { id: 'melenchon', scoreGlobal: 68.4 },
         { id: 'glucksmann', scoreGlobal: 61.2 },
@@ -41,19 +43,19 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       ],
       scenario: 'rupture',
       horizon: 2035,
-      prioritesTop5: ['education', 'sante', 'economie', 'famille', 'ecologie'],
+      top5Priorities: ['education', 'sante', 'economie', 'famille', 'ecologie'],
     })
 
     expect(token).toBe('me684-gl612-pon45-r35-edsaecfael')
-    const decode = decoderTokenPodium(token)
-    expect(decode).not.toBeNull()
-    expect(decode!.scenario).toBe('rupture')
-    expect(decode!.horizon).toBe(2035)
-    expect(decode!.podium.map((p) => p.meta.id)).toEqual(['melenchon', 'glucksmann', 'polony'])
-    expect(decode!.podium[0].scoreTexte).toBe('68,4 %')
-    expect(decode!.podium[2].scoreGlobal).toBe(-4.5)
-    expect(decode!.podium[2].scoreTexte).toBe('-4,5 %')
-    expect(decode!.prioritesTop5.map((c) => c.id)).toEqual([
+    const decoded = decodePodiumToken(token)
+    expect(decoded).not.toBeNull()
+    expect(decoded!.scenario).toBe('rupture')
+    expect(decoded!.horizon).toBe(2035)
+    expect(decoded!.podium.map((p) => p.meta.id)).toEqual(['melenchon', 'glucksmann', 'polony'])
+    expect(decoded!.podium[0].scoreText).toBe('68,4 %')
+    expect(decoded!.podium[2].scoreGlobal).toBe(-4.5)
+    expect(decoded!.podium[2].scoreText).toBe('-4,5 %')
+    expect(decoded!.top5Priorities.map((c) => c.id)).toEqual([
       'education',
       'sante',
       'economie',
@@ -62,22 +64,22 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     ])
 
     // URL publique sans donnée personnelle
-    expect(construireUrlPodiumPartage('https://exemple.fr/', token)).toBe(
+    expect(buildSharedPodiumUrl('https://exemple.fr/', token)).toBe(
       `https://exemple.fr/p/${token}`,
     )
 
     // Rejets stricts
-    expect(decoderTokenPodium('')).toBeNull()
-    expect(decoderTokenPodium(null)).toBeNull()
-    expect(decoderTokenPodium('me684-me612-ph500-m32')).toBeNull() // doublon candidat
-    expect(decoderTokenPodium('zz684-gl612-ph500-m32')).toBeNull() // code inconnu
-    expect(decoderTokenPodium('me9999-gl612-ph500-m32')).toBeNull() // score hors bornes
-    expect(decoderTokenPodium('me684-gl612-m32-edz')).toBeNull() // priorités impaires
-    expect(decoderTokenPodium('me684-gl612-x32')).toBeNull() // scénario inconnu
+    expect(decodePodiumToken('')).toBeNull()
+    expect(decodePodiumToken(null)).toBeNull()
+    expect(decodePodiumToken('me684-me612-ph500-m32')).toBeNull() // doublon candidat
+    expect(decodePodiumToken('zz684-gl612-ph500-m32')).toBeNull() // code inconnu
+    expect(decodePodiumToken('me9999-gl612-ph500-m32')).toBeNull() // score hors bornes
+    expect(decodePodiumToken('me684-gl612-m32-edz')).toBeNull() // priorités impaires
+    expect(decodePodiumToken('me684-gl612-x32')).toBeNull() // scénario inconnu
   })
 
   it('sert une page HTML Open Graph valide sans meta refresh sur /api/podium (token valide et invalide)', async () => {
-    const token = encoderTokenPodium({
+    const token = encodePodiumToken({
       podium: [
         { id: 'melenchon', scoreGlobal: 68.4 },
         { id: 'glucksmann', scoreGlobal: 61.2 },
@@ -85,7 +87,7 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       ],
       scenario: 'median',
       horizon: 2032,
-      prioritesTop5: ['education', 'sante', 'economie', 'famille', 'ecologie'],
+      top5Priorities: ['education', 'sante', 'economie', 'famille', 'ecologie'],
     })
 
     const res = getPodium(
@@ -148,16 +150,16 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
 
   it('gère le jeton utilisateur exact en localhost en affichant directement la carte image', async () => {
     const token = 'me577-gl556-ph523-m32-eldmsaedem'
-    const decode = decoderTokenPodium(token)
-    expect(decode).not.toBeNull()
-    expect(decode!.scenario).toBe('median')
-    expect(decode!.horizon).toBe(2032)
-    expect(decode!.podium.map((p) => [p.meta.id, p.scoreGlobal])).toEqual([
+    const decoded = decodePodiumToken(token)
+    expect(decoded).not.toBeNull()
+    expect(decoded!.scenario).toBe('median')
+    expect(decoded!.horizon).toBe(2032)
+    expect(decoded!.podium.map((p) => [p.meta.id, p.scoreGlobal])).toEqual([
       ['melenchon', 57.7],
       ['glucksmann', 55.6],
       ['philippe', 52.3],
     ])
-    expect(decode!.prioritesTop5.map((c) => c.id)).toEqual([
+    expect(decoded!.top5Priorities.map((c) => c.id)).toEqual([
       'ecologie',
       'democratie',
       'sante',
@@ -185,7 +187,7 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
   })
 
   it('génère un PNG valide 1200×630 via @vercel/og sur /api/og-podium (token valide et fallback)', async () => {
-    const token = encoderTokenPodium({
+    const token = encodePodiumToken({
       podium: [
         { id: 'melenchon', scoreGlobal: 68.4 },
         { id: 'polony', scoreGlobal: 61.2 },
@@ -193,7 +195,7 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       ],
       scenario: 'median',
       horizon: 2032,
-      prioritesTop5: ['education', 'sante', 'economie', 'famille', 'ecologie'],
+      top5Priorities: ['education', 'sante', 'economie', 'famille', 'ecologie'],
     })
 
     const res = await getOgPodium(

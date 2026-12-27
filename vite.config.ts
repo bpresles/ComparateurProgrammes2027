@@ -6,13 +6,13 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-interface CibleApi {
+interface ApiTarget {
   modulePath: string
   filePath: string
   request: Request
 }
 
-type ModuleApi = {
+type ApiModule = {
   GET: (request: Request) => Response | Promise<Response>
   HEAD?: (request: Request) => Response | Promise<Response>
 }
@@ -20,7 +20,7 @@ type ModuleApi = {
 const REGEX_ROUTE_PODIUM = /^\/(?:qui-veut-etre-mon-president|p)\/([^/]+)\/?$/
 const REGEX_ROUTE_OG_PNG = /^\/og\/podium\/([^/]+)\/card\.png$/
 
-function resoudreCibleApi(req: IncomingMessage): CibleApi | null {
+function resolveApiTarget(req: IncomingMessage): ApiTarget | null {
   const method = req.method ?? 'GET'
   if (method !== 'GET' && method !== 'HEAD') return null
 
@@ -88,7 +88,7 @@ function resoudreCibleApi(req: IncomingMessage): CibleApi | null {
   return null
 }
 
-async function envoyerReponseWeb(
+async function sendWebResponse(
   req: IncomingMessage,
   res: ServerResponse,
   response: Response,
@@ -110,17 +110,17 @@ function ogPodiumDevPlugin(): Plugin {
     name: 'og-podium-dev-middleware',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const cible = resoudreCibleApi(req)
+        const cible = resolveApiTarget(req)
         if (!cible) {
           next()
           return
         }
         void (async () => {
           try {
-            const mod = (await server.ssrLoadModule(cible.modulePath)) as ModuleApi
+            const mod = (await server.ssrLoadModule(cible.modulePath)) as ApiModule
             const handler = req.method === 'HEAD' ? (mod.HEAD ?? mod.GET) : mod.GET
             const response = await handler(cible.request)
-            await envoyerReponseWeb(req, res, response)
+            await sendWebResponse(req, res, response)
           } catch (err) {
             next(err)
           }
@@ -129,16 +129,16 @@ function ogPodiumDevPlugin(): Plugin {
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        const cible = resoudreCibleApi(req)
+        const cible = resolveApiTarget(req)
         if (!cible) {
           next()
           return
         }
         void (async () => {
-          let mod: ModuleApi
+          let mod: ApiModule
           try {
             const urlModule = pathToFileURL(resolve(process.cwd(), cible.filePath)).href
-            mod = (await import(urlModule)) as ModuleApi
+            mod = (await import(urlModule)) as ApiModule
           } catch {
             next()
             return
@@ -146,7 +146,7 @@ function ogPodiumDevPlugin(): Plugin {
           try {
             const handler = req.method === 'HEAD' ? (mod.HEAD ?? mod.GET) : mod.GET
             const response = await handler(cible.request)
-            await envoyerReponseWeb(req, res, response)
+            await sendWebResponse(req, res, response)
           } catch (err) {
             next(err)
           }

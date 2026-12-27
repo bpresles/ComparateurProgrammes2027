@@ -1,22 +1,29 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.tsx'
-import { normaliserPathname } from './seo/routes'
-import { lireRouteComparateur } from './state/useComparateurState'
-import { chargerVueSiNecessaire } from './vuesRegistre'
+import App from './adapters/primary/web/App.tsx'
+import { AppContainerProvider } from './adapters/primary/web/context/AppContainerContext'
+import { createBrowserContainer } from './composition/browser'
+import { loadViewIfNeeded } from './composition/lazyViews'
+import { normalizePathname } from './domain/navigation/slugs'
 
-async function demarrer() {
+async function bootstrap() {
   const rootEl = document.getElementById('root')!
-  const pathNormalise = normaliserPathname(window.location.pathname)
+  const conteneur = createBrowserContainer()
+  const pathNormalise = normalizePathname(window.location.pathname)
   const routePrerendue = rootEl.dataset.prerendered
-  const etatActuel = lireRouteComparateur(window.location.pathname, window.location.search)
+  const etatActuel = conteneur.resolveNavigation.readRoute(
+    window.location.pathname,
+    window.location.search,
+  )
 
-  await chargerVueSiNecessaire(etatActuel.vue)
+  await loadViewIfNeeded(etatActuel.view, conteneur)
 
   const app = (
     <StrictMode>
-      <App />
+      <AppContainerProvider container={conteneur}>
+        <App />
+      </AppContainerProvider>
     </StrictMode>
   )
 
@@ -24,7 +31,7 @@ async function demarrer() {
     rootEl.hasChildNodes() &&
     window.location.search === '' &&
     ((routePrerendue !== undefined && routePrerendue === pathNormalise) ||
-      (routePrerendue === '/404' && etatActuel.vue === 'introuvable'))
+      (routePrerendue === '/404' && etatActuel.view === 'introuvable'))
 
   if (peutHydrater) {
     hydrateRoot(rootEl, app)
@@ -33,4 +40,4 @@ async function demarrer() {
   }
 }
 
-void demarrer()
+void bootstrap()

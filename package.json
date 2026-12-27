@@ -11,10 +11,10 @@
     "test": "bun test",
     "lint": "bun --bun eslint .",
     "typecheck": "bun --bun tsc -b --noEmit",
-    "registre:export": "bun scripts/exporte-registre.ts",
-    "propositions:sync": "bun scripts/sync-propositions-societe.ts",
-    "veille": "bun scripts/veille-programmes.ts",
-    "veille:update": "bun scripts/veille-programmes.ts --update-snapshots",
+    "registry:export": "bun scripts/export-registry.ts",
+    "proposals:sync": "bun scripts/sync-society-proposals.ts",
+    "watch": "bun scripts/watch-programs.ts",
+    "watch:update": "bun scripts/watch-programs.ts --update-snapshots",
     "indexnow": "bun scripts/indexnow.ts"
   },
   "dependencies": {

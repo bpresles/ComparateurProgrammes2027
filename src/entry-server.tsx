@@ -1,81 +1,51 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import App from './App.tsx'
-import { PageMethode } from './components/methodologie/PageMethode'
-import { PageSources } from './components/methodologie/PageSources'
-import { PageMonCandidat } from './components/monCandidat/PageMonCandidat'
-import { calculerComparaison } from './model/comparateur'
-import {
-  construireDonneesJson,
-  construireLlmsFullTxt,
-  construireLlmsTxt,
-  construirePagesMarkdown,
-  type ComparaisonsParScenario,
-  type DonneesExportJson,
-} from './seo/aiExports'
-import { obtenirDateModificationIso, obtenirSiteUrl } from './seo/config'
-import { construireMetadataPage, serialiserHeadHtml } from './seo/metadata'
-import { listerRoutesStatiques, type RouteStatique } from './seo/routes'
-import { lireRouteComparateur } from './state/useComparateurState'
-import { enregistrerVuesSync } from './vuesRegistre'
+import App from './adapters/primary/web/App.tsx'
+import { AppContainerProvider } from './adapters/primary/web/context/AppContainerContext'
+import { createSsrContainer } from './composition/ssr'
+import type { StaticRoute } from './domain/navigation/routes'
+import type { AiExportJsonData } from './domain/publication/aiExports'
 
-enregistrerVuesSync({ PageMethode, PageSources, PageMonCandidat })
+const ssr = createSsrContainer()
 
-let cacheComparaisons: ComparaisonsParScenario | null = null
-
-function obtenirComparaisons(): ComparaisonsParScenario {
-  if (!cacheComparaisons) {
-    cacheComparaisons = {
-      median: calculerComparaison('median'),
-      rupture: calculerComparaison('rupture'),
-      '100': calculerComparaison('100'),
-    }
-  }
-  return cacheComparaisons
-}
-
-export function obtenirConfigSeo(): { siteUrl: string; lastmod: string } {
+export function getSeoConfig(): { siteUrl: string; lastmod: string } {
   return {
-    siteUrl: obtenirSiteUrl(),
-    lastmod: obtenirDateModificationIso(),
+    siteUrl: ssr.siteConfig.getSiteUrl(),
+    lastmod: ssr.siteConfig.getModificationDateIso(),
   }
 }
 
-export function listerRoutesAPrerendre(): readonly RouteStatique[] {
-  return listerRoutesStatiques()
+export function listPrerenderRoutes(): readonly StaticRoute[] {
+  return ssr.app.resolveNavigation.listStaticRoutes()
 }
 
-export function rendrePageStatique(
+export function renderStaticPage(
   pathname: string,
-  siteUrl = obtenirSiteUrl(),
+  siteUrl = ssr.siteConfig.getSiteUrl(),
 ): { headHtml: string; html: string } {
-  const etat = lireRouteComparateur(pathname, '')
-  const comparaison = obtenirComparaisons().median
-  const meta = construireMetadataPage(etat, comparaison, siteUrl)
-  const headHtml = serialiserHeadHtml(meta)
+  const etat = ssr.app.resolveNavigation.readRoute(pathname, '')
+  const comparaison = ssr.app.simulateComparison.execute('median')
+  const meta = ssr.app.buildPageMetadata.execute(etat, comparaison, siteUrl)
+  const headHtml = ssr.app.buildPageMetadata.serializeHead(meta)
   const html = renderToString(
     <StrictMode>
-      <App urlInitiale={{ pathname, search: '' }} />
+      <AppContainerProvider container={ssr.app}>
+        <App initialUrl={{ pathname, search: '' }} />
+      </AppContainerProvider>
     </StrictMode>,
   )
   return { headHtml, html }
 }
 
-export function genererLlmsTxt(siteUrl = obtenirSiteUrl()): string {
-  return construireLlmsTxt(obtenirComparaisons().median, siteUrl)
+export function generateLlmsTxt(siteUrl = ssr.siteConfig.getSiteUrl()): string {
+  return ssr.generateAiExports.generateLlmsTxt(siteUrl)
 }
 
-export function genererExportsIa(siteUrl = obtenirSiteUrl()): {
+export function generateAiExports(siteUrl = ssr.siteConfig.getSiteUrl()): {
   llmsTxt: string
   llmsFullTxt: string
-  pagesMarkdown: Record<string, string>
-  donneesJson: DonneesExportJson
+  markdownPages: Record<string, string>
+  jsonData: AiExportJsonData
 } {
-  const comparaisons = obtenirComparaisons()
-  return {
-    llmsTxt: construireLlmsTxt(comparaisons.median, siteUrl),
-    llmsFullTxt: construireLlmsFullTxt(comparaisons, siteUrl),
-    pagesMarkdown: construirePagesMarkdown(comparaisons, siteUrl),
-    donneesJson: construireDonneesJson(comparaisons, siteUrl),
-  }
+  return ssr.generateAiExports.execute(siteUrl)
 }

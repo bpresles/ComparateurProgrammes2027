@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'bun:test'
-import { DEFAULT_SITE_URL, INDEXNOW_KEY } from '../src/seo/config'
+import { DEFAULT_SITE_URL, INDEXNOW_KEY } from '../src/domain/publication/siteConstants'
 import {
-  construirePayloadIndexNow,
-  extraireUrlsSitemap,
+  buildIndexNowPayload,
+  extractSitemapUrls,
   INDEXNOW_ENDPOINT,
-  soumettreIndexNow,
+  submitIndexNow,
 } from './indexnow'
 
 describe('IndexNow — clé statique et soumission des URLs', () => {
@@ -24,14 +24,14 @@ describe('IndexNow — clé statique et soumission des URLs', () => {
   <url><loc>https://exemple.fr/sources</loc></url>
   <url><loc>https://exemple.fr/sources</loc></url>
 </urlset>`
-    expect(extraireUrlsSitemap(xml)).toEqual([
+    expect(extractSitemapUrls(xml)).toEqual([
       'https://exemple.fr/',
       'https://exemple.fr/sources',
     ])
   })
 
   it('construit le payload JSON conforme à IndexNow', () => {
-    const payload = construirePayloadIndexNow({
+    const payload = buildIndexNowPayload({
       siteUrl: `${DEFAULT_SITE_URL}/`,
       key: INDEXNOW_KEY,
       urls: [`${DEFAULT_SITE_URL}/`, `${DEFAULT_SITE_URL}/sources`],
@@ -51,7 +51,7 @@ describe('IndexNow — clé statique et soumission des URLs', () => {
       return new Response('', { status: 202 })
     }) as unknown as typeof fetch
 
-    const dry = await soumettreIndexNow({
+    const dry = await submitIndexNow({
       siteUrl: DEFAULT_SITE_URL,
       key: INDEXNOW_KEY,
       urls: [`${DEFAULT_SITE_URL}/`],
@@ -62,7 +62,7 @@ describe('IndexNow — clé statique et soumission des URLs', () => {
     expect(dry.status).toBeNull()
     expect(appels).toBe(0)
 
-    const ok202 = await soumettreIndexNow({
+    const ok202 = await submitIndexNow({
       siteUrl: DEFAULT_SITE_URL,
       key: INDEXNOW_KEY,
       urls: [`${DEFAULT_SITE_URL}/`],
@@ -74,7 +74,7 @@ describe('IndexNow — clé statique et soumission des URLs', () => {
     })
     expect(ok202.status).toBe(202)
 
-    const ok200 = await soumettreIndexNow({
+    const ok200 = await submitIndexNow({
       siteUrl: DEFAULT_SITE_URL,
       key: INDEXNOW_KEY,
       urls: [`${DEFAULT_SITE_URL}/`],
@@ -83,7 +83,7 @@ describe('IndexNow — clé statique et soumission des URLs', () => {
     expect(ok200.status).toBe(200)
 
     await expect(
-      soumettreIndexNow({
+      submitIndexNow({
         siteUrl: DEFAULT_SITE_URL,
         key: INDEXNOW_KEY,
         urls: [`${DEFAULT_SITE_URL}/`],

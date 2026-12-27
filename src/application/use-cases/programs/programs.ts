@@ -1,0 +1,224 @@
+/** Cas d’usage des programmes thématiques, classements, bulletins, méthodologie et sources. */
+import type { FullComparison } from '../../../domain/macroeconomics/comparator'
+import {
+  createReportCardModule,
+  type CandidateReportCard,
+} from '../../../domain/programs/reportCard'
+import {
+  createRankingModule,
+  type RankingCriterion,
+  type RankingHorizon,
+  type RankingResult,
+} from '../../../domain/programs/ranking'
+import {
+  createDomainRankingModule,
+  type DomainRankingResult,
+  type GlobalDomainRankingResult,
+} from '../../../domain/programs/domainRanking'
+import { createProgramEvaluationModule } from '../../../domain/programs/programEvaluation'
+import type {
+  ProgramCategoryId,
+  CategoryEvaluation,
+  EvaluationMode,
+  CategoryDefinition,
+} from '../../../domain/programs/types'
+import type {
+  CandidateId,
+  SourceCategory,
+  CandidateProgram,
+  SourceReference,
+} from '../../../domain/shared/types'
+import type {
+  CandidateRepositoryPort,
+  MacroRepositoryPort,
+  ProgramRepositoryPort,
+  SourceRepositoryPort,
+} from '../../ports/repositories'
+import { GetBaselineTrajectory, type BaselineTrajectory } from '../macroeconomics/macroeconomics'
+
+export class EvaluateDomainPrograms {
+  private readonly evaluation: ReturnType<typeof createProgramEvaluationModule>
+  private readonly programs: ProgramRepositoryPort
+
+  constructor(deps: {
+    candidates: CandidateRepositoryPort
+    programs: ProgramRepositoryPort
+  }) {
+    this.programs = deps.programs
+    this.evaluation = createProgramEvaluationModule(
+      deps.programs.getProgramsContext(deps.candidates),
+    )
+  }
+
+  execute(
+    categorieId: ProgramCategoryId,
+    candidatsIds: readonly CandidateId[],
+    comparaison: FullComparison,
+  ): {
+    categoryDef: CategoryDefinition
+    evaluations: readonly CategoryEvaluation[]
+  } {
+    return {
+      categoryDef: this.programs.getCategoriesById()[categorieId],
+      evaluations: this.evaluation.computeCategoryComparison(categorieId, candidatsIds, comparaison),
+    }
+  }
+
+  evaluateOne(
+    categorieId: ProgramCategoryId,
+    candidatId: CandidateId,
+    comparaison: FullComparison,
+  ): CategoryEvaluation {
+    return this.evaluation.computeCategoryEvaluation(categorieId, candidatId, comparaison)
+  }
+}
+
+export class GetRanking {
+  private readonly classementMacro: ReturnType<typeof createRankingModule>
+  private readonly domainRanking: ReturnType<typeof createDomainRankingModule>
+
+  constructor(deps: {
+    candidates: CandidateRepositoryPort
+    programs: ProgramRepositoryPort
+  }) {
+    const ctx = deps.programs.getProgramsContext(deps.candidates)
+    this.classementMacro = createRankingModule(ctx.allSeries)
+    this.domainRanking = createDomainRankingModule(ctx)
+  }
+
+  macro(
+    comparaison: FullComparison,
+    critere: RankingCriterion,
+    horizon: RankingHorizon,
+  ): RankingResult {
+    return this.classementMacro.computeRanking(comparaison, critere, horizon)
+  }
+
+  domain(
+    comparaison: FullComparison,
+    domaine: ProgramCategoryId,
+    mode: EvaluationMode = 'fond',
+  ): DomainRankingResult {
+    return this.domainRanking.computeDomainRanking(comparaison, domaine, mode)
+  }
+
+  globalDomains(
+    comparaison: FullComparison,
+    mode: EvaluationMode = 'fond',
+  ): GlobalDomainRankingResult {
+    return this.domainRanking.computeGlobalDomainRanking(comparaison, mode)
+  }
+}
+
+export class GetCandidateReportCard {
+  private readonly reportCard: ReturnType<typeof createReportCardModule>
+  private readonly candidates: CandidateRepositoryPort
+
+  constructor(deps: {
+    candidates: CandidateRepositoryPort
+    programs: ProgramRepositoryPort
+  }) {
+    this.candidates = deps.candidates
+    this.reportCard = createReportCardModule(
+      deps.programs.getProgramsContext(deps.candidates),
+    )
+  }
+
+  execute(
+    comparaison: FullComparison,
+    candidatId: CandidateId,
+    mode: EvaluationMode = 'fond',
+  ): { candidate: CandidateProgram; reportCard: CandidateReportCard } {
+    return {
+      candidate: this.candidates.getCandidate(candidatId),
+      reportCard: this.reportCard.buildReportCard(comparaison, candidatId, mode),
+    }
+  }
+}
+
+export const SOURCE_CATEGORY_ORDER: readonly SourceCategory[] = [
+  'programme',
+  'institution',
+  'institution-sectorielle',
+  'academique-sectoriel',
+  'academique-macro-dette',
+  'academique-distribution',
+  'academique-salaire-emploi',
+  'academique-fiscalite-patrimoine',
+  'academique-retraites',
+  'academique-prix-marches',
+]
+
+export class GetSourceRegistry {
+  private readonly sources: SourceRepositoryPort
+  private readonly candidates: CandidateRepositoryPort
+
+  constructor(deps: {
+    sources: SourceRepositoryPort
+    candidates: CandidateRepositoryPort
+  }) {
+    this.sources = deps.sources
+    this.candidates = deps.candidates
+  }
+
+  execute() {
+    const toutes = Object.values(this.sources.getSources())
+    const parCategorie = new Map<SourceCategory, SourceReference[]>()
+    for (const cat of SOURCE_CATEGORY_ORDER) parCategorie.set(cat, [])
+    for (const src of toutes) parCategorie.get(src.category)?.push(src)
+
+    return {
+      total: toutes.length,
+      nbCandidats: this.candidates.listCandidates().length,
+      verificationDate: this.sources.getVerificationDate(),
+      labelsCategories: this.sources.getCategoryLabels(),
+      ordreCategories: SOURCE_CATEGORY_ORDER,
+      byCategory: parCategorie,
+    }
+  }
+}
+
+export class GetMethodology {
+  private readonly macro: MacroRepositoryPort
+  private readonly programs: ProgramRepositoryPort
+  private readonly sources: SourceRepositoryPort
+  private readonly candidates: CandidateRepositoryPort
+  private readonly consulterTrajectoire: GetBaselineTrajectory
+  private cacheTrajectoire: BaselineTrajectory | null = null
+
+  constructor(deps: {
+    macro: MacroRepositoryPort
+    programs: ProgramRepositoryPort
+    sources: SourceRepositoryPort
+    candidates: CandidateRepositoryPort
+  }) {
+    this.macro = deps.macro
+    this.programs = deps.programs
+    this.sources = deps.sources
+    this.candidates = deps.candidates
+    this.consulterTrajectoire = new GetBaselineTrajectory(deps.macro)
+  }
+
+  execute() {
+    if (!this.cacheTrajectoire) {
+      this.cacheTrajectoire = this.consulterTrajectoire.execute()
+    }
+    const ctxMacro = this.macro.getMacroContext()
+    const registreSources = new GetSourceRegistry({
+      sources: this.sources,
+      candidates: this.candidates,
+    }).execute()
+
+    return {
+      baseline2026: ctxMacro.baseline2026,
+      distributionCalibration: ctxMacro.distributionCalibration,
+      trajectoireBase: this.cacheTrajectoire,
+      historicalPrecedents: this.macro.listHistoricalPrecedents(),
+      precedentsSectoriels: this.programs.listSectoralPrecedents(),
+      categoriesById: this.programs.getCategoriesById(),
+      categoriesCount: this.programs.getCategoryMetadata().categoriesCount,
+      nbCandidats: this.candidates.listCandidates().length,
+      registreSources,
+    }
+  }
+}
