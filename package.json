@@ -10,7 +10,7 @@
     "preview": "bun --bun vite preview",
     "test": "bun test",
     "lint": "bun --bun eslint .",
-    "typecheck": "bun --bun tsc -b --noEmit",
+    "typecheck": "bun --bun tsc -b --noEmit && bun --bun tsc -p tsconfig.vercel.json --noEmit",
     "registry:export": "bun scripts/export-registry.ts",
     "proposals:sync": "bun scripts/sync-society-proposals.ts",
     "watch": "bun scripts/watch-programs.ts",

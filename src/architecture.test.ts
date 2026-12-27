@@ -39,31 +39,77 @@ function layerOf(relPath: string): Couche {
   return 'autre'
 }
 
-const REGEX_IMPORT =
-  /(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/g
-
-const REGEX_IMPORT_RUNTIME =
-  /(?:import|export)\s+(?!type\b)(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]/g
-
-function extraireImports(source: string): string[] {
-  const specifiers: string[] = []
-  REGEX_IMPORT.lastIndex = 0
-  let m: RegExpExecArray | null
-  while ((m = REGEX_IMPORT.exec(source)) !== null) {
-    specifiers.push(m[1])
-  }
-  return specifiers
+interface ExtractedImports {
+  readonly all: string[]
+  readonly runtime: string[]
 }
 
-function extraireImportsRuntime(source: string): string[] {
-  const sansCommentaires = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
-  const specifiers: string[] = []
-  REGEX_IMPORT_RUNTIME.lastIndex = 0
-  let m: RegExpExecArray | null
-  while ((m = REGEX_IMPORT_RUNTIME.exec(sansCommentaires)) !== null) {
-    specifiers.push(m[1])
+function isTypeOnlyImportDeclaration(node: ts.ImportDeclaration): boolean {
+  const clause = node.importClause
+  if (!clause) return false
+  if (clause.isTypeOnly) return true
+  if (
+    !clause.name &&
+    clause.namedBindings &&
+    ts.isNamedImports(clause.namedBindings) &&
+    clause.namedBindings.elements.length > 0 &&
+    clause.namedBindings.elements.every((el) => el.isTypeOnly)
+  ) {
+    return true
   }
-  return specifiers
+  return false
+}
+
+function isTypeOnlyExportDeclaration(node: ts.ExportDeclaration): boolean {
+  if (node.isTypeOnly) return true
+  if (
+    node.exportClause &&
+    ts.isNamedExports(node.exportClause) &&
+    node.exportClause.elements.length > 0 &&
+    node.exportClause.elements.every((el) => el.isTypeOnly)
+  ) {
+    return true
+  }
+  return false
+}
+
+function extractImportsAst(filePath: string, source: string): ExtractedImports {
+  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true)
+  const all: string[] = []
+  const runtime: string[] = []
+
+  function visit(node: ts.Node): void {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+      const spec = node.moduleSpecifier.text
+      all.push(spec)
+      if (!isTypeOnlyImportDeclaration(node)) {
+        runtime.push(spec)
+      }
+    } else if (
+      ts.isExportDeclaration(node) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteral(node.moduleSpecifier)
+    ) {
+      const spec = node.moduleSpecifier.text
+      all.push(spec)
+      if (!isTypeOnlyExportDeclaration(node)) {
+        runtime.push(spec)
+      }
+    } else if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+      node.arguments.length > 0 &&
+      ts.isStringLiteralLike(node.arguments[0])
+    ) {
+      const spec = node.arguments[0].text
+      all.push(spec)
+      runtime.push(spec)
+    }
+    ts.forEachChild(node, visit)
+  }
+
+  visit(sourceFile)
+  return { all, runtime }
 }
 
 function resolveRelative(fichierAbs: string, spec: string): string | null {
@@ -79,8 +125,8 @@ function resolveRelative(fichierAbs: string, spec: string): string | null {
     `${base}.ts`,
     `${base}.tsx`,
     `${base}.json`,
-    path.join(base, 'index.ts'),
-    path.join(base, 'index.tsx'),
+    path.join(baseSansJs, 'index.ts'),
+    path.join(baseSansJs, 'index.tsx'),
   ]
   for (const c of candidats) {
     try {
@@ -94,29 +140,81 @@ function resolveRelative(fichierAbs: string, spec: string): string | null {
   return path.relative(RACINE, base).replaceAll('\\', '/')
 }
 
-function supprimerCommentairesEtChaines(code: string): string {
-  // Utilise le scanner TypeScript officiel pour ignorer exactement commentaires, chaînes et littéraux regex
-  const sourceFile = ts.createSourceFile('check.ts', code, ts.ScriptTarget.Latest, true)
-  const morceaux: string[] = []
-  function visiter(node: ts.Node): void {
-    if (
-      ts.isStringLiteralLike(node) ||
-      ts.isRegularExpressionLiteral(node) ||
-      ts.isTemplateHead(node) ||
-      ts.isTemplateMiddle(node) ||
-      ts.isTemplateTail(node)
+const FORBIDDEN_GLOBALS = new Set([
+  'window',
+  'document',
+  'localStorage',
+  'sessionStorage',
+  'navigator',
+  'fetch',
+  'globalThis',
+  'location',
+  'history',
+  'setTimeout',
+  'clearTimeout',
+  'AbortController',
+  'RequestInit',
+])
+
+function isMemberOrPropertyName(node: ts.Identifier): boolean {
+  const parent = node.parent
+  if (!parent) return false
+  if (ts.isPropertyAccessExpression(parent) && parent.name === node) return true
+  if (ts.isPropertyAssignment(parent) && parent.name === node) return true
+  if (ts.isPropertySignature(parent) && parent.name === node) return true
+  if (ts.isPropertyDeclaration(parent) && parent.name === node) return true
+  if (ts.isMethodSignature(parent) && parent.name === node) return true
+  if (ts.isMethodDeclaration(parent) && parent.name === node) return true
+  if (ts.isGetAccessorDeclaration(parent) && parent.name === node) return true
+  if (ts.isSetAccessorDeclaration(parent) && parent.name === node) return true
+  if (ts.isBindingElement(parent) && parent.propertyName === node) return true
+  if (ts.isParameter(parent) && parent.name === node) return true
+  if (ts.isQualifiedName(parent) && parent.right === node) return true
+  return false
+}
+
+function findPurityViolations(filePath: string, source: string): string[] {
+  const sourceFile = ts.createSourceFile(filePath, source, ts.ScriptTarget.Latest, true)
+  const found: string[] = []
+
+  function visit(node: ts.Node): void {
+    if (ts.isIdentifier(node)) {
+      if (FORBIDDEN_GLOBALS.has(node.text) && !isMemberOrPropertyName(node)) {
+        found.push(`${filePath} contient ${node.text}`)
+      }
+    } else if (ts.isPropertyAccessExpression(node)) {
+      if (ts.isIdentifier(node.expression)) {
+        const obj = node.expression.text
+        const prop = node.name.text
+        if (obj === 'process' && prop === 'env') {
+          found.push(`${filePath} contient process.env`)
+        } else if (obj === 'crypto' && prop === 'getRandomValues') {
+          found.push(`${filePath} contient crypto.getRandomValues`)
+        } else if (obj === 'Math' && prop === 'random') {
+          found.push(`${filePath} contient Math.random`)
+        } else if (obj === 'Date' && prop === 'now') {
+          found.push(`${filePath} contient Date.now`)
+        } else if (obj === 'console') {
+          found.push(`${filePath} contient console.${prop}`)
+        }
+      } else if (
+        node.expression.kind === ts.SyntaxKind.MetaProperty &&
+        node.name.text === 'env'
+      ) {
+        found.push(`${filePath} contient import.meta.env`)
+      }
+    } else if (
+      ts.isNewExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === 'Date'
     ) {
-      return
+      found.push(`${filePath} contient new Date`)
     }
-    if (node.getChildCount(sourceFile) === 0) {
-      const texte = node.getText(sourceFile)
-      if (texte) morceaux.push(texte)
-      return
-    }
-    node.forEachChild(visiter)
+    ts.forEachChild(node, visit)
   }
-  visiter(sourceFile)
-  return morceaux.join(' ')
+
+  visit(sourceFile)
+  return found
 }
 
 function reachable(departRel: string, graphe: Map<string, string[]>): Set<string> {
@@ -148,7 +246,7 @@ describe('Garde-fous d’architecture hexagonale', () => {
   for (const abs of fichiers) {
     const rel = path.relative(RACINE, abs).replaceAll('\\', '/')
     const contenu = readFileSync(abs, 'utf8')
-    const specs = extraireImports(contenu)
+    const { all: specs, runtime: specsRuntime } = extractImportsAst(rel, contenu)
     grapheBrut.set(rel, specs)
     const cibles: string[] = []
     for (const spec of specs) {
@@ -158,7 +256,9 @@ describe('Garde-fous d’architecture hexagonale', () => {
     grapheRel.set(rel, cibles)
 
     const ciblesRuntime: string[] = []
-    for (const spec of extraireImportsRuntime(contenu)) {
+    for (const spec of specsRuntime) {
+      // Les imports `?url` de Vite produisent uniquement une chaîne URL d'asset, pas un module JS/JSON embarqué
+      if (spec.endsWith('?url')) continue
       const cible = resolveRelative(abs, spec)
       if (cible) ciblesRuntime.push(cible)
     }
@@ -238,26 +338,11 @@ describe('Garde-fous d’architecture hexagonale', () => {
   })
 
   it('interdit les globaux navigateur/Node/env dans src/domain/ et src/application/', () => {
-    const interdits = [
-      /\bwindow\b/,
-      /\bdocument\b/,
-      /\blocalStorage\b/,
-      /\bnavigator\b/,
-      /\bfetch\b/,
-      /process\.env/,
-      /import\.meta\.env/,
-      /crypto\.getRandomValues/,
-    ]
     const violations: string[] = []
     for (const abs of fichiers) {
       const rel = path.relative(RACINE, abs).replaceAll('\\', '/')
       if (!rel.startsWith('src/domain/') && !rel.startsWith('src/application/')) continue
-      const nettoye = supprimerCommentairesEtChaines(readFileSync(abs, 'utf8'))
-      for (const regex of interdits) {
-        if (regex.test(nettoye)) {
-          violations.push(`${rel} contient ${regex.source}`)
-        }
-      }
+      violations.push(...findPurityViolations(rel, readFileSync(abs, 'utf8')))
     }
     expect(violations).toEqual([])
   })
@@ -273,13 +358,16 @@ describe('Garde-fous d’architecture hexagonale', () => {
       }
     }
 
-    // 2. Serverless & Edge : jamais static/data/, aiExports ni le moteur d’évaluation des programmes
+    // 2. Serverless & Edge : jamais static/data/, aiExports, programs/, ingestion/, monitoring/ ni myCandidate/
     for (const entree of ['api/podium.ts', 'api/og-podium.ts', 'middleware.ts']) {
       const atteints = reachable(entree, grapheRuntime)
       for (const f of atteints) {
         expect(f).not.toContain('src/adapters/secondary/static/data/')
         expect(f).not.toContain('src/domain/publication/aiExports.ts')
         expect(f).not.toContain('src/domain/programs/')
+        expect(f).not.toContain('src/domain/ingestion/')
+        expect(f).not.toContain('src/domain/monitoring/')
+        expect(f).not.toContain('src/domain/myCandidate/')
       }
     }
 

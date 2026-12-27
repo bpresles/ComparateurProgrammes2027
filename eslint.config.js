@@ -3,6 +3,24 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import tseslint from 'typescript-eslint'
 
+const PRIMARY_FORBIDDEN_PATTERN = {
+  group: ['../secondary', '../secondary/**', '**/adapters/secondary/**', '**/composition/**'],
+  message:
+    'Les adaptateurs primaires (src/adapters/primary/) ne doivent jamais importer src/adapters/secondary/ ni src/composition/.',
+}
+
+const SECONDARY_FORBIDDEN_PATTERN = {
+  group: ['../primary', '../primary/**', '**/adapters/primary/**', '**/composition/**'],
+  message:
+    'Les adaptateurs secondaires (src/adapters/secondary/) ne doivent jamais importer src/adapters/primary/ ni src/composition/.',
+}
+
+const NODE_FORBIDDEN_IN_BROWSER_PATTERN = {
+  group: ['node:*'],
+  message:
+    'Les modules navigateur (src/adapters/primary/web/ et src/adapters/secondary/browser/) ne doivent jamais importer node:*.',
+}
+
 export default tseslint.config(
   { ignores: ['dist', 'node_modules'] },
   {
@@ -87,22 +105,16 @@ export default tseslint.config(
     files: ['src/adapters/primary/**/*.{ts,tsx}'],
     ignores: ['**/*.test.{ts,tsx}'],
     rules: {
+      'no-restricted-imports': ['error', { patterns: [PRIMARY_FORBIDDEN_PATTERN] }],
+    },
+  },
+  {
+    files: ['src/adapters/primary/web/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
       'no-restricted-imports': [
         'error',
-        {
-          patterns: [
-            {
-              group: [
-                '../secondary',
-                '../secondary/**',
-                '**/adapters/secondary/**',
-                '**/composition/**',
-              ],
-              message:
-                'Les adaptateurs primaires (src/adapters/primary/) ne doivent jamais importer src/adapters/secondary/ ni src/composition/.',
-            },
-          ],
-        },
+        { patterns: [PRIMARY_FORBIDDEN_PATTERN, NODE_FORBIDDEN_IN_BROWSER_PATTERN] },
       ],
     },
   },
@@ -110,21 +122,34 @@ export default tseslint.config(
     files: ['src/adapters/secondary/**/*.{ts,tsx}'],
     ignores: ['**/*.test.{ts,tsx}'],
     rules: {
+      'no-restricted-imports': ['error', { patterns: [SECONDARY_FORBIDDEN_PATTERN] }],
+    },
+  },
+  {
+    files: ['src/adapters/secondary/browser/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
       'no-restricted-imports': [
         'error',
+        { patterns: [SECONDARY_FORBIDDEN_PATTERN, NODE_FORBIDDEN_IN_BROWSER_PATTERN] },
+      ],
+    },
+  },
+  {
+    files: [
+      'src/domain/**/*.{ts,tsx}',
+      'src/application/**/*.{ts,tsx}',
+      'src/adapters/primary/**/*.{ts,tsx}',
+      'src/adapters/secondary/**/*.{ts,tsx}',
+    ],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
         {
-          patterns: [
-            {
-              group: [
-                '../primary',
-                '../primary/**',
-                '**/adapters/primary/**',
-                '**/composition/**',
-              ],
-              message:
-                'Les adaptateurs secondaires (src/adapters/secondary/) ne doivent jamais importer src/adapters/primary/ ni src/composition/.',
-            },
-          ],
+          selector: 'ImportExpression',
+          message:
+            'Les imports dynamiques import(...) sont réservés à src/composition/ afin de préserver le découpage de bundle contrôlé.',
         },
       ],
     },
