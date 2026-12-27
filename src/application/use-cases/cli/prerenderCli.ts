@@ -85,23 +85,23 @@ export class RunStaticPrerender {
     )
     await this.files.write(joinPath(distDir, 'robots.txt'), buildRobotsTxt(siteUrl))
 
-    const { llmsTxt, llmsFullTxt, markdownPages: pagesMarkdown, jsonData: donneesJson } = ssr.generateAiExports(siteUrl)
+    const { llmsTxt, llmsFullTxt, markdownPages, jsonData } = ssr.generateAiExports(siteUrl)
     await this.files.write(joinPath(distDir, 'llms.txt'), llmsTxt)
     await this.files.write(joinPath(distDir, '.well-known', 'llms.txt'), llmsTxt)
     await this.files.write(joinPath(distDir, 'llms-full.txt'), llmsFullTxt)
 
-    for (const [relPath, contenu] of Object.entries(pagesMarkdown)) {
+    for (const [relPath, contenu] of Object.entries(markdownPages)) {
       await this.files.write(joinPath(distDir, 'llms', relPath), contenu)
     }
 
     await this.files.write(
       joinPath(distDir, 'data', 'comparateur-2027.json'),
-      JSON.stringify(donneesJson, null, 2),
+      JSON.stringify(jsonData, null, 2),
     )
 
     return {
       routesCount: routes.length,
-      markdownMirrorsCount: Object.keys(pagesMarkdown).length,
+      markdownMirrorsCount: Object.keys(markdownPages).length,
       siteUrl,
     }
   }

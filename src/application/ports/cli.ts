@@ -1,12 +1,30 @@
 /** Ports sortants pour les adaptateurs CLI / scripts (système de fichiers et HTTP). */
 
 export interface FileSystemPort {
-  list(dossier: string): Promise<string[]>
-  read(chemin: string): Promise<string>
-  write(chemin: string, contenu: string): Promise<void>
-  empty(dossier: string): Promise<void>
+  list(dir: string): Promise<string[]>
+  read(path: string): Promise<string>
+  write(path: string, content: string): Promise<void>
+  empty(dir: string): Promise<void>
+}
+
+export interface HttpRequestOptions {
+  readonly timeoutMs?: number
+  readonly method?: string
+  readonly headers?: Readonly<Record<string, string>>
+  readonly body?: string
+  readonly redirect?: 'follow' | 'error' | 'manual'
+}
+
+export interface HttpResponse {
+  readonly ok: boolean
+  readonly status: number
+  readonly statusText: string
+  readonly url: string
+  readonly headers: { get(name: string): string | null }
+  text(): Promise<string>
+  arrayBuffer(): Promise<ArrayBuffer>
 }
 
 export interface HttpClientPort {
-  execute(input: string | URL, init?: RequestInit): Promise<Response>
+  execute(url: string | URL, options?: HttpRequestOptions): Promise<HttpResponse>
 }

@@ -1,33 +1,29 @@
 /**
  * Publie le recensement des mesures dans `public/registre/`.
- * Usage : bun run registre:export <dossier-données> (ou variable REGISTRE_DIR).
+ * Usage : bun run registry:export <dossier-données> (ou variable REGISTRE_DIR).
  * Le dossier contient `registre/<candidat>.json` et `axes/affectation-finale.json`.
  */
 import { join } from 'node:path'
-import { createNodeFileSystem } from '../src/adapters/secondary/server/nodeFileSystem'
-import { createStaticProgramRepository } from '../src/adapters/secondary/static/staticProgramRepository'
-import type { FileSystemPort } from '../src/application/ports/cli'
-import { ExportMeasureRegistry } from '../src/application/use-cases/cli/registryCli'
+import { createRegistryExportContainer, type FileSystemPort } from '../src/composition/cli'
 import { syncProposalDictionary } from './sync-society-proposals'
 
 export type FileSystem = FileSystemPort
 
-export const diskFiles: FileSystem = createNodeFileSystem()
+export const diskFiles: FileSystem = createRegistryExportContainer().files
 
 export async function exportRegistry({
   source,
   destination,
-  files: fichiers,
+  files,
 }: {
   source: string | undefined
   destination: string
   files: FileSystem
 }): Promise<{ published: number; excluded: number }> {
-  const casUsage = new ExportMeasureRegistry({
-    files: fichiers,
-    programs: createStaticProgramRepository(),
+  return createRegistryExportContainer({ files }).exporterRegistre.execute({
+    source,
+    destination,
   })
-  return casUsage.execute({ source, destination })
 }
 
 if (import.meta.main) {

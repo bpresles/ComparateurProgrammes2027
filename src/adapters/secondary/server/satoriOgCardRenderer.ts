@@ -2,10 +2,11 @@
 import { ImageResponse } from '@vercel/og'
 import { createElement as h, type ReactElement, type ReactNode } from 'react'
 import type { ServerPodiumImageRendererPort } from '../../../application/ports/serverSharing.js'
+import { DEFAULT_SITE_URL } from '../../../domain/publication/siteConstants.js'
 import { PODIUM_SCENARIO_LABELS } from '../../../domain/sharing/lightweightCatalog.js'
 import type { DecodedPodiumEntry, DecodedPodium } from '../../../domain/sharing/podiumCodec.js'
 
-const URL_AFFICHAGE = 'comparateur-programmes-2027.balivernologie.info/qui-veut-etre-mon-president'
+const DISPLAY_URL = `${DEFAULT_SITE_URL.replace(/^https?:\/\//, '')}/qui-veut-etre-mon-president`
 
 function starIcon(): ReactElement {
   return h(
@@ -561,7 +562,7 @@ function renderPodiumCard(decoded: DecodedPodium): ReactElement {
         h(
           'span',
           { style: { color: '#38bdf8', fontSize: 13, fontWeight: 700 } },
-          URL_AFFICHAGE,
+          DISPLAY_URL,
         ),
       ),
     ),
@@ -634,7 +635,7 @@ function renderGenericCard(): ReactElement {
       h(
         'span',
         { style: { color: '#38bdf8', fontSize: 18, fontWeight: 700, marginTop: 12 } },
-        URL_AFFICHAGE,
+        DISPLAY_URL,
       ),
     ),
   )

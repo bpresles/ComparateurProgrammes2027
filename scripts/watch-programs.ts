@@ -1,8 +1,27 @@
 import { resolve } from 'node:path'
-import { createNodeCrypto } from '../src/adapters/secondary/server/nodeCrypto'
-import { createMonitoringContainer } from '../src/composition/cli'
-import { createMonitoringAnalyzer } from '../src/domain/monitoring/monitoringAnalyzer'
-import { SAME_HOST_DELAY_MS, fetchByHost } from '../src/domain/monitoring/hostPolicy'
+import {
+  createMonitoringContainer,
+  fetchByHost,
+  parseWireSourcesManifest,
+  SAME_HOST_DELAY_MS,
+  type CheckStatus,
+  type FetchOutcome,
+  type HtmlDiff,
+  type MonitoringResult,
+  type MonitoringSource,
+  type MonitoringSourceResult,
+  type MonitoringSourcesManifest,
+  type MonitoringSourceType,
+  type PdfDiff,
+  type SitemapDiff,
+  type SitemapEntry,
+  type SnapshotsFile,
+  type SourceSnapshot,
+  type WireMonitoringSource,
+  type WireMonitoringSourcesManifest,
+  type WireSnapshotsFile,
+  type WireSourceSnapshot,
+} from '../src/composition/cli'
 
 export type {
   HtmlDiff,
@@ -22,16 +41,14 @@ export type {
   MonitoringSource,
   CheckStatus,
   MonitoringSourceType,
-} from '../src/domain/monitoring/types'
-export { parseWireSourcesManifest } from '../src/domain/monitoring/types'
+}
+export { parseWireSourcesManifest, SAME_HOST_DELAY_MS, fetchByHost }
 
-const nodeCrypto = createNodeCrypto()
+const { sha256: computeSha256, analyzer } = createMonitoringContainer()
 
 export function sha256(content: string | Uint8Array): string {
-  return nodeCrypto.sha256(content)
+  return computeSha256(content)
 }
-
-const analyzer = createMonitoringAnalyzer(sha256)
 
 export const {
   decodeHtmlEntities,
@@ -45,8 +62,6 @@ export const {
   generateMarkdownReport,
   compareWithSnapshot,
 } = analyzer
-
-export { SAME_HOST_DELAY_MS, fetchByHost }
 
 interface CliOptions {
   updateSnapshots: boolean

@@ -116,12 +116,9 @@ export class RunProgramMonitoring {
     dateIso: string,
     timeoutMs: number,
   ): Promise<FetchOutcome> {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), timeoutMs)
-
     try {
       const response = await this.http.execute(source.url, {
-        signal: controller.signal,
+        timeoutMs,
         redirect: 'follow',
         headers: {
           'User-Agent': USER_AGENT_MONITORING,
@@ -202,9 +199,13 @@ export class RunProgramMonitoring {
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err)
-      return { ok: false, reason: msg.includes('AbortError') ? `Timeout (${timeoutMs} ms)` : msg }
-    } finally {
-      clearTimeout(timer)
+      return {
+        ok: false,
+        reason:
+          err instanceof Error && (err.name === 'AbortError' || msg.includes('AbortError'))
+            ? `Timeout (${timeoutMs} ms)`
+            : msg,
+      }
     }
   }
 

@@ -5,19 +5,14 @@
  *   bun run indexnow
  */
 import path from 'node:path'
-import { createFetchHttpClient } from '../src/adapters/secondary/http/fetchHttpClient'
-import type { HttpClientPort } from '../src/application/ports/cli'
-import {
-  SubmitIndexNow,
-  type IndexNowResult,
-} from '../src/application/use-cases/cli/publicationCli'
-import { createIndexNowContainer } from '../src/composition/cli'
 import {
   buildIndexNowPayload,
+  createIndexNowContainer,
   extractSitemapUrls,
   INDEXNOW_ENDPOINT,
   type IndexNowPayload,
-} from '../src/domain/ingestion/indexNow'
+  type IndexNowResult,
+} from '../src/composition/cli'
 
 export { buildIndexNowPayload, extractSitemapUrls, INDEXNOW_ENDPOINT }
 export type { IndexNowPayload, IndexNowResult }
@@ -29,11 +24,8 @@ export async function submitIndexNow(params: {
   dryRun?: boolean
   fetchImpl?: (input: string | URL | Request, init?: RequestInit) => Promise<Response>
 }): Promise<IndexNowResult> {
-  const http: HttpClientPort = params.fetchImpl
-    ? { execute: (url, init) => params.fetchImpl!(url, init) }
-    : createFetchHttpClient()
-  const casUsage = new SubmitIndexNow(http)
-  return casUsage.execute({
+  const { soumettreIndexNow } = createIndexNowContainer({ fetchImpl: params.fetchImpl })
+  return soumettreIndexNow.execute({
     siteUrl: params.siteUrl,
     key: params.key,
     urls: params.urls,
@@ -43,16 +35,16 @@ export async function submitIndexNow(params: {
 
 if (import.meta.main) {
   const dryRun = process.argv.includes('--dry-run')
-  const { files: fichiers, siteConfig: configSite, resolveNavigation: resoudreNavigation, soumettreIndexNow: casUsage } =
+  const { files, siteConfig, resolveNavigation, soumettreIndexNow: casUsage } =
     createIndexNowContainer()
-  const siteUrl = configSite.getSiteUrl()
-  const key = configSite.getIndexNowKey()
+  const siteUrl = siteConfig.getSiteUrl()
+  const key = siteConfig.getIndexNowKey()
   const base = siteUrl.replace(/\/+$/, '')
-  const fallbackUrls = resoudreNavigation
+  const fallbackUrls = resolveNavigation
     .listStaticRoutes()
     .map((r) => (r.path === '/' ? `${base}/` : `${base}${r.path}`))
   const urls = await casUsage.loadUrlsFromSitemapOrFallback(
-    fichiers,
+    files,
     path.join(process.cwd(), 'dist', 'sitemap.xml'),
     fallbackUrls,
   )

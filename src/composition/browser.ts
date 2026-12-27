@@ -1,10 +1,11 @@
 /**
  * Racine de composition principale navigateur (légère).
- * N’importe jamais `referentielPropositionsStatique` ni `dictionnairePropositions.json`.
+ * N’importe jamais `createStaticProposalRepository` ni `proposalDictionary.json`.
  */
-import type { AppContainer } from '../adapters/primary/web/context/AppContainerContext'
+import type { AppContainer, WebLazyViews } from '../adapters/primary/web/context/AppContainerContext'
+import type { AppView } from '../domain/navigation/navigationState'
 import { createHttpRegistry } from '../adapters/secondary/http/httpRegistry'
-import { createEnvSiteConfig } from '../adapters/secondary/browser/envSiteConfig'
+import { createEnvSiteConfig } from '../adapters/secondary/config/envSiteConfig'
 import { createDomFileExport } from '../adapters/secondary/browser/domFileExport'
 import { createWindowHistory } from '../adapters/secondary/browser/windowHistory'
 import { createDomDocumentMeta } from '../adapters/secondary/browser/domDocumentMeta'
@@ -33,9 +34,9 @@ import {
   MeasureCoverage,
 } from '../application/use-cases/registry/queryRegistry'
 import { candidateEntries } from '../domain/registry/registry'
-import { WEB_LAZY_VIEWS } from './lazyViews'
+import { createLazyWebViews } from './lazyViews'
 
-export function createBrowserContainer(): AppContainer {
+function buildBrowserContainer(lazyViews: WebLazyViews): AppContainer {
   const candidats = createStaticCandidateRepository()
   const macro = createStaticMacroRepository()
   const programmes = createStaticProgramRepository()
@@ -88,6 +89,23 @@ export function createBrowserContainer(): AppContainer {
     history: createWindowHistory(),
     metaDocument: createDomDocumentMeta(),
     siteConfig: configSite,
-    lazyViews: WEB_LAZY_VIEWS,
+    lazyViews,
+  }
+}
+
+export function createBrowserContainer(): AppContainer {
+  const { lazyViews } = createLazyWebViews()
+  return buildBrowserContainer(lazyViews)
+}
+
+export function createBrowserApp(): {
+  container: AppContainer
+  preloadView: (view: AppView) => Promise<void>
+} {
+  const { lazyViews, preloadView } = createLazyWebViews()
+  const container = buildBrowserContainer(lazyViews)
+  return {
+    container,
+    preloadView: (view) => preloadView(view, container),
   }
 }
