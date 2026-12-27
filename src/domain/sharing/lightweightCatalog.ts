@@ -2,8 +2,8 @@
  * Catalogue léger et strictement typé pour le partage anonyme Open Graph (Edge / Serverless / Client).
  * Zéro import de données lourdes : synchronisé par test d’invariance avec les référentiels complets.
  */
-import type { ProgramCategoryId } from '../programs/types'
-import type { CandidateId, ExecutionScenario } from '../shared/types'
+import type { ProgramCategoryId } from '../programs/types.js'
+import type { CandidateId, ExecutionScenario } from '../shared/types.js'
 
 export type PodiumCandidateId = CandidateId
 export type PodiumCategoryId = ProgramCategoryId

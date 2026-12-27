@@ -1,6 +1,6 @@
 /** Source de vérité unique et ultra-légère des slugs de navigation (sans import data/). */
-import type { ProgramCategoryId } from '../programs/types'
-import type { CandidateId } from '../shared/types'
+import type { ProgramCategoryId } from '../programs/types.js'
+import type { CandidateId } from '../shared/types.js'
 
 export type RankingCriterionSlugId =
   | 'global'

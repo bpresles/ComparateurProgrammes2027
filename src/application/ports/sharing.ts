@@ -1,6 +1,6 @@
 /** Ports sortants de partage anonyme, presse-papiers, téléchargement et rendu d’image. */
 import type { ShareCardContent } from '../../domain/sharing/shareCard'
-import type { DecodedPodium } from '../../domain/sharing/podiumCodec'
+export type { ServerPodiumImageRendererPort } from './serverSharing.js'
 
 export interface ClipboardPort {
   copyText(texte: string): Promise<boolean>
@@ -26,8 +26,4 @@ export interface SocialSharePort {
 
 export interface ClientCardImageRendererPort {
   generatePng(contenu: ShareCardContent): Promise<Blob | null>
-}
-
-export interface ServerPodiumImageRendererPort {
-  generatePng(decoded: DecodedPodium | null): Promise<ArrayBuffer>
 }

@@ -1,4 +1,4 @@
-import { createPodiumCardContainer } from '../src/composition/serverlessOgPodium'
+import { createPodiumCardContainer } from '../src/composition/serverlessOgPodium.js'
 
 const { preparerCartePodium } = createPodiumCardContainer()
 

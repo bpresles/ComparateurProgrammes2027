@@ -68,9 +68,13 @@ function extraireImportsRuntime(source: string): string[] {
 
 function resolveRelative(fichierAbs: string, spec: string): string | null {
   if (!spec.startsWith('.')) return null
+  const specSansJs = spec.replace(/\.js$/, '')
   const base = path.resolve(path.dirname(fichierAbs), spec)
+  const baseSansJs = path.resolve(path.dirname(fichierAbs), specSansJs)
   const candidats = [
     base,
+    `${baseSansJs}.ts`,
+    `${baseSansJs}.tsx`,
     `${base}.ts`,
     `${base}.tsx`,
     `${base}.json`,
@@ -268,11 +272,13 @@ describe('Garde-fous d’architecture hexagonale', () => {
       }
     }
 
-    // 2. Serverless & Edge : jamais static/data/
+    // 2. Serverless & Edge : jamais static/data/, aiExports ni le moteur d’évaluation des programmes
     for (const entree of ['api/podium.ts', 'api/og-podium.ts', 'middleware.ts']) {
       const atteints = reachable(entree, grapheRuntime)
       for (const f of atteints) {
         expect(f).not.toContain('src/adapters/secondary/static/data/')
+        expect(f).not.toContain('src/domain/publication/aiExports.ts')
+        expect(f).not.toContain('src/domain/programs/')
       }
     }
 
@@ -284,6 +290,21 @@ describe('Garde-fous d’architecture hexagonale', () => {
         expect(spec).not.toContain('@vercel/og')
       }
     }
+  })
+
+  it('impose les extensions .js explicites sur tous les imports ESM de Vercel (middleware et api/)', () => {
+    const violations: string[] = []
+    for (const entree of ['middleware.ts', 'api/podium.ts', 'api/og-podium.ts']) {
+      const atteints = reachable(entree, grapheRel)
+      for (const rel of atteints) {
+        for (const spec of grapheBrut.get(rel) ?? []) {
+          if (spec.startsWith('.') && !/\.(?:js|mjs|cjs|json)$/.test(spec)) {
+            violations.push(`${rel} -> ${spec} (extension .js requise en ESM NodeNext/Vercel)`)
+          }
+        }
+      }
+    }
+    expect(violations).toEqual([])
   })
 
   it('maintient une synchronisation 1-à-1 entre catalogue léger / slugs et référentiels complets', () => {

@@ -1,14 +1,5 @@
-/** Cas d’usage de publication : exports IA, pages & cartes OG podium, négociation Markdown. */
-import {
-  decideNegotiationResponse,
-  resolveHttpOrigin,
-  type NegotiationDecision,
-} from '../../../domain/navigation/contentNegotiation'
-import { buildOgPodiumDocument } from '../../../domain/sharing/podiumHtmlPage'
-import { decodePodiumToken } from '../../../domain/sharing/podiumCodec'
-import { DEFAULT_SITE_URL, SITE_NAME } from '../../../domain/publication/siteConstants'
+/** Cas d’usage de publication : exports IA et ré-exports des cas d’usage podium / négociation. */
 import { createAiExportsModule } from '../../../domain/publication/aiExports'
-import type { ServerPodiumImageRendererPort } from '../../ports/sharing'
 import type {
   CandidateRepositoryPort,
   MacroRepositoryPort,
@@ -17,6 +8,10 @@ import type {
 } from '../../ports/repositories'
 import type { SiteConfigPort } from '../../ports/system'
 import type { SimulateComparison } from '../macroeconomics/macroeconomics'
+
+export { NegotiateMarkdownContent } from './negotiateMarkdownContent.js'
+export { PrepareOgPodiumPage } from './prepareOgPodiumPage.js'
+export { CACHE_CONTROL_OG_PODIUM, PrepareOgPodiumCard } from './prepareOgPodiumCard.js'
 
 export class GenerateAiExports {
   private readonly moduleExports: ReturnType<typeof createAiExportsModule>
@@ -59,91 +54,5 @@ export class GenerateAiExports {
       markdownPages: this.moduleExports.buildMarkdownPages(comparaisons, siteUrl),
       jsonData: this.moduleExports.buildJsonData(comparaisons, siteUrl),
     }
-  }
-}
-
-export class PrepareOgPodiumPage {
-  private readonly envSiteUrl: (() => string | undefined) | undefined
-
-  constructor(envSiteUrl?: () => string | undefined) {
-    this.envSiteUrl = envSiteUrl
-  }
-
-  execute(requestUrl: string): {
-    body: Uint8Array
-    headers: Readonly<Record<string, string>>
-    status: number
-  } {
-    const url = new URL(requestUrl)
-    const origine = resolveHttpOrigin(url, DEFAULT_SITE_URL, this.envSiteUrl?.())
-    const decoded = decodePodiumToken(url.searchParams.get('r'))
-    const html = buildOgPodiumDocument({ decoded, origin: origine, siteName: SITE_NAME })
-    const body = new TextEncoder().encode(html)
-
-    return {
-      status: 200,
-      body,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Content-Length': String(body.byteLength),
-        'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
-      },
-    }
-  }
-}
-
-export const CACHE_CONTROL_OG_PODIUM =
-  'public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000'
-
-export class PrepareOgPodiumCard {
-  private readonly rendu: ServerPodiumImageRendererPort
-
-  constructor(rendu: ServerPodiumImageRendererPort) {
-    this.rendu = rendu
-  }
-
-  async execute(requestUrl: string): Promise<{
-    body: ArrayBuffer
-    headers: Readonly<Record<string, string>>
-    status: number
-  }> {
-    const url = new URL(requestUrl)
-    const decoded = decodePodiumToken(url.searchParams.get('r'))
-    const png = await this.rendu.generatePng(decoded)
-    return {
-      status: 200,
-      body: png,
-      headers: {
-        'Content-Type': 'image/png',
-        'Content-Length': String(png.byteLength),
-        'Access-Control-Allow-Origin': '*',
-        'Cache-Control': CACHE_CONTROL_OG_PODIUM,
-      },
-    }
-  }
-
-  headHeaders(): Readonly<Record<string, string>> {
-    return {
-      'Content-Type': 'image/png',
-      'Access-Control-Allow-Origin': '*',
-      'Cache-Control': CACHE_CONTROL_OG_PODIUM,
-    }
-  }
-}
-
-export class NegotiateMarkdownContent {
-  execute(params: {
-    method: string
-    url: string
-    acceptHeader: string | null
-  }): NegotiationDecision {
-    const parsed = new URL(params.url)
-    const origin = resolveHttpOrigin(parsed, DEFAULT_SITE_URL)
-    return decideNegotiationResponse({
-      method: params.method,
-      pathname: parsed.pathname,
-      acceptHeader: params.acceptHeader,
-      origin,
-    })
   }
 }

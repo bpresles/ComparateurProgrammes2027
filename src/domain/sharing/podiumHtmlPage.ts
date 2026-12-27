@@ -1,6 +1,6 @@
 /** Construction pure du document HTML Open Graph de la page de partage `/p/<token>`. */
-import { PODIUM_SCENARIO_LABELS } from './lightweightCatalog'
-import type { DecodedPodium } from './podiumCodec'
+import { PODIUM_SCENARIO_LABELS } from './lightweightCatalog.js'
+import type { DecodedPodium } from './podiumCodec.js'
 
 const CHEMIN_SIMULATEUR = '/qui-veut-etre-mon-president'
 

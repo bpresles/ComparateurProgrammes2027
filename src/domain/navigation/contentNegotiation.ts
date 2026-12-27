@@ -1,5 +1,5 @@
 /** Logique pure de négociation de contenu Markdown (RFC 9110) et résolution des miroirs `/llms/`. */
-import { CANDIDATE_SLUGS_SET, normalizePathname, PROGRAM_SLUGS_SET } from './slugs'
+import { CANDIDATE_SLUGS_SET, normalizePathname, PROGRAM_SLUGS_SET } from './slugs.js'
 
 export interface MarkdownMirror {
   readonly mdPath: string

@@ -14,7 +14,7 @@ import {
   type PodiumCandidateMeta,
   type PodiumCategoryMeta,
   type PodiumScenario,
-} from './lightweightCatalog'
+} from './lightweightCatalog.js'
 
 export {
   PODIUM_CANDIDATES_META,

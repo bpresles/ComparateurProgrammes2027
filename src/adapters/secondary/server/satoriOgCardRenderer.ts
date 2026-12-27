@@ -1,9 +1,9 @@
 /** Adaptateur secondaire `@vercel/og` (Satori + resvg) pour générer le PNG Open Graph 1200×630. */
 import { ImageResponse } from '@vercel/og'
 import { createElement as h, type ReactElement, type ReactNode } from 'react'
-import type { ServerPodiumImageRendererPort } from '../../../application/ports/sharing'
-import { PODIUM_SCENARIO_LABELS } from '../../../domain/sharing/lightweightCatalog'
-import type { DecodedPodiumEntry, DecodedPodium } from '../../../domain/sharing/podiumCodec'
+import type { ServerPodiumImageRendererPort } from '../../../application/ports/serverSharing.js'
+import { PODIUM_SCENARIO_LABELS } from '../../../domain/sharing/lightweightCatalog.js'
+import type { DecodedPodiumEntry, DecodedPodium } from '../../../domain/sharing/podiumCodec.js'
 
 const URL_AFFICHAGE = 'comparateur-programmes-2027.balivernologie.info/qui-veut-etre-mon-president'
 

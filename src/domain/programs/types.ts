@@ -1,4 +1,4 @@
-import type { CandidateId, ExecutionScenario, MeasureNotice, SourceId } from '../shared/types'
+import type { CandidateId, ExecutionScenario, MeasureNotice, SourceId } from '../shared/types.js'
 
 /** Types purs du comparatif thématique des programmes (zéro dépendance DOM/React). */
 

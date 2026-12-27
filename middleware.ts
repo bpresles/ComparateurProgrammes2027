@@ -1,11 +1,11 @@
 import { next, rewrite } from '@vercel/functions'
-import { createEdgeContainer } from './src/composition/edge'
+import { createEdgeContainer } from './src/composition/edge.js'
 
 export {
   prefersMarkdown,
   resolveCanonicalFromMarkdown,
   resolveMarkdownMirror,
-} from './src/domain/navigation/contentNegotiation'
+} from './src/domain/navigation/contentNegotiation.js'
 
 const { negocierContenuMarkdown } = createEdgeContainer()
 

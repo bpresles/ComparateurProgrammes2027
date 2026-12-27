@@ -1,4 +1,4 @@
-import { createPodiumPageContainer } from '../src/composition/serverlessPodium'
+import { createPodiumPageContainer } from '../src/composition/serverlessPodium.js'
 
 const { preparerPagePodium } = createPodiumPageContainer()
 
