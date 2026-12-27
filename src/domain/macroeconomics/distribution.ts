@@ -260,43 +260,54 @@ export function createDistributionModule(cal: DistributionCalibration) {
     return classQuantiles([...moyennes].sort((a, b) => a - b), 0.5)
   }
 
-  function classQuantilePoints(revenusTries: readonly number[]): {
-    p: number[]
-    v: number[]
-  } {
-    const n = revenusTries.length
-    return {
-      p: [0, ...Array.from({ length: n }, (_, i) => (i + 0.5) / n), 1],
-      v: [revenusTries[0], ...revenusTries, revenusTries[n - 1]],
-    }
-  }
-
   /** Intégrales de Q(p) et pQ(p), exactes pour l'interpolation linéaire par morceaux. */
   function quantileIntegrals(revenusTries: readonly number[]): {
     average: number
     momentP: number
   } {
-    const { p, v } = classQuantilePoints(revenusTries)
-    let moyenne = 0
-    let momentP = 0
-    for (let i = 0; i < p.length - 1; i++) {
-      const h = p[i + 1] - p[i]
-      const v0 = v[i]
-      const v1 = v[i + 1]
+    const n = revenusTries.length
+    const first = revenusTries[0]
+    const last = revenusTries[n - 1]
+    const pFirst = 0.5 / n
+    const pLast = (n - 0.5) / n
+
+    // Segment initial [0, 0.5/n] : v0 = v1 = first
+    let moyenne = pFirst * first
+    let momentP = (pFirst * pFirst * first) / 2
+
+    // Segments intérieurs [(i + 0.5)/n, (i + 1.5)/n]
+    let p0 = pFirst
+    for (let i = 0; i < n - 1; i++) {
+      const p1 = (i + 1.5) / n
+      const h = p1 - p0
+      const v0 = revenusTries[i]
+      const v1 = revenusTries[i + 1]
       moyenne += (h * (v0 + v1)) / 2
-      momentP += (h * (p[i] * (2 * v0 + v1) + p[i + 1] * (v0 + 2 * v1))) / 6
+      momentP += (h * (p0 * (2 * v0 + v1) + p1 * (v0 + 2 * v1))) / 6
+      p0 = p1
     }
+
+    // Segment terminal [(n - 0.5)/n, 1] : v0 = v1 = last
+    const hLast = 1 - pLast
+    moyenne += hLast * last
+    momentP += (hLast * (pLast * (3 * last) + 3 * last)) / 6
+
     return { average: moyenne, momentP }
   }
 
   /** FGT0 : aire sous Q(p) inférieure au seuil, avec interpolation linéaire. */
   function rateBelowThreshold(revenusTries: readonly number[], seuil: number): number {
-    const { p, v } = classQuantilePoints(revenusTries)
-    let aire = 0
-    for (let i = 0; i < p.length - 1; i++) {
-      const h = p[i + 1] - p[i]
-      const v0 = v[i]
-      const v1 = v[i + 1]
+    const n = revenusTries.length
+    const pFirst = 0.5 / n
+    const pLast = (n - 0.5) / n
+    let aire = revenusTries[0] < seuil ? pFirst : 0
+
+    let p0 = pFirst
+    for (let i = 0; i < n - 1; i++) {
+      const p1 = (i + 1.5) / n
+      const h = p1 - p0
+      const v0 = revenusTries[i]
+      const v1 = revenusTries[i + 1]
       const bas0 = v0 < seuil
       const bas1 = v1 < seuil
       if (bas0 && bas1) {
@@ -305,11 +316,31 @@ export function createDistributionModule(cal: DistributionCalibration) {
         const fractionCroisement = clamp((seuil - v0) / (v1 - v0), 0, 1)
         aire += h * (bas0 ? fractionCroisement : 1 - fractionCroisement)
       }
+      p0 = p1
+    }
+
+    if (revenusTries[n - 1] < seuil) {
+      aire += 1 - pLast
     }
     return clamp(100 * aire, 0, 100)
   }
 
+  function computeDistributionIndicatorsFromSorted(
+    revenus: readonly number[],
+    medianReference: number,
+  ): DistributionIndicators {
+    const { average, momentP } = quantileIntegrals(revenus)
+    const gini = average > 0 ? clamp((2 * momentP) / average - 1, 0, 1) : 0
+    const median = classQuantiles(revenus, 0.5)
+    const povertyRate = rateBelowThreshold(revenus, 0.6 * median)
 
+    return {
+      livingStandardGini: gini,
+      povertyRate,
+      realMedianLivingStandard: median,
+      medianPurchasingPower: median > 0 ? (100 * median) / medianReference : 0,
+    }
+  }
 
   /**
    * Calcule Gini, médian et pauvreté FGT0 sur la MÊME distribution reclassée.
@@ -328,17 +359,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
       throw new Error('Distribution invalide : au moins deux revenus finis et positifs sont requis')
     }
     const revenus = [...moyennes].sort((a, b) => a - b)
-    const { average, momentP } = quantileIntegrals(revenus)
-    const gini = average > 0 ? clamp((2 * momentP) / average - 1, 0, 1) : 0
-    const médian = classQuantiles(revenus, 0.5)
-    const tauxPauvrete = rateBelowThreshold(revenus, 0.6 * médian)
-
-    return {
-      livingStandardGini: gini,
-      povertyRate: tauxPauvrete,
-      realMedianLivingStandard: médian,
-      medianPurchasingPower: médian > 0 ? (100 * médian) / medianReference : 0,
-    }
+    return computeDistributionIndicatorsFromSorted(revenus, medianReference)
   }
 
   const DISTRIBUTION_2024 = buildInitialDistribution()
@@ -413,6 +434,36 @@ export function createDistributionModule(cal: DistributionCalibration) {
     )
   }
 
+  const flowNormalizedWeightsCache = new Map<string, Float64Array | null>()
+
+  /** Vecteur pré-normalisé `(n * poids_i) / total` mis en cache par `(component, min, max)`. */
+  function getNormalizedFlowWeights(
+    flux: Pick<DistributionFlow, 'component' | 'minPercentile' | 'maxPercentile'>,
+  ): Float64Array | null {
+    const key = `${flux.component}|${flux.minPercentile}|${flux.maxPercentile}`
+    const cached = flowNormalizedWeightsCache.get(key)
+    if (cached !== undefined) return cached
+
+    const n = DISTRIBUTION_CLASSES_COUNT
+    const bruts = new Float64Array(n)
+    let total = 0
+    for (let i = 0; i < n; i++) {
+      const w = flowWeight(flux, (i + 0.5) / n)
+      bruts[i] = w
+      total += w
+    }
+    if (total <= 0) {
+      flowNormalizedWeightsCache.set(key, null)
+      return null
+    }
+    const scale = n / total
+    for (let i = 0; i < n; i++) {
+      bruts[i] *= scale
+    }
+    flowNormalizedWeightsCache.set(key, bruts)
+    return bruts
+  }
+
   /**
    * Répartit un montant en Md€ constants 2026 entre les classes, en euros par UC.
    * Le total UC est déduit du tableau ERFS 2021 puis prolongé au taux d'UC retenu. Les classes
@@ -425,13 +476,19 @@ export function createDistributionModule(cal: DistributionCalibration) {
     croissanceUc: number,
   ): number[] {
     const n = DISTRIBUTION_CLASSES_COUNT
-    const bruts = Array.from({ length: n }, (_, i) => flowWeight(flux, (i + 0.5) / n))
-    const total = bruts.reduce((s, v) => s + v, 0)
-    if (total <= 0) return Array.from({ length: n }, () => 0)
+    const normWeights = getNormalizedFlowWeights(flux)
+    const result = new Array<number>(n)
+    if (!normWeights) {
+      result.fill(0)
+      return result
+    }
 
     const nombreUcM = ERFS_2021_CU_SCOPE_M * Math.pow(1 + croissanceUc, annee - 2021)
     const montantMoyenParUc = (flux.incomeAmountBnConst * 1_000) / nombreUcM
-    return bruts.map((poids) => (montantMoyenParUc * n * poids) / total)
+    for (let i = 0; i < n; i++) {
+      result[i] = montantMoyenParUc * normWeights[i]
+    }
+    return result
   }
 
   /** Courbe d'élasticité du revenu au SMIC, interpolée linéairement entre les estimations de Dube. */
@@ -448,13 +505,73 @@ export function createDistributionModule(cal: DistributionCalibration) {
     return 0
   }
 
+  const UNIT_FACTORS: readonly number[] = new Array<number>(DISTRIBUTION_CLASSES_COUNT).fill(1)
+  const DISTRIBUTION_2026_TOTAL_WEIGHT = DISTRIBUTION_2026.averages.reduce((s, v) => s + v, 0)
+  const DECILE_AVERAGES_TOTAL_WEIGHT = DECILE_AVERAGES_2024.reduce((s, v) => s + v, 0)
+
+  const MASSE_SALARIALE_2026 = (() => {
+    const n = DISTRIBUTION_CLASSES_COUNT
+    let sum = 0
+    for (let i = 0; i < n; i++) {
+      sum += DISTRIBUTION_2026.averages[i] * componentShare('salaires', (i + 0.5) / n)
+    }
+    return sum / n
+  })()
+
+  const UNEMPLOYMENT_BASE_WEIGHTS = (() => {
+    const n = DISTRIBUTION_CLASSES_COUNT
+    const weights = new Float64Array(n)
+    let total = 0
+    for (let i = 0; i < n; i++) {
+      const w = DISTRIBUTION_2026.averages[i] * componentShare('allocations_chomage', (i + 0.5) / n)
+      weights[i] = w
+      total += w
+    }
+    return { weights, total }
+  })()
+
+  const MIN_WAGE_ELASTICITIES = (() => {
+    const n = DISTRIBUTION_CLASSES_COUNT
+    const arr = new Float64Array(n)
+    for (let i = 0; i < n; i++) {
+      arr[i] = minWageElasticity((i + 0.5) / n)
+    }
+    return arr
+  })()
+
+  const energySensitivitiesCache = new Map<
+    number,
+    { deciles: readonly number[]; classes: Float64Array }
+  >()
+
+  function getEnergySensitivityEntry(ratioBasHaut: number): {
+    deciles: readonly number[]
+    classes: Float64Array
+  } {
+    const cached = energySensitivitiesCache.get(ratioBasHaut)
+    if (cached) return cached
+
+    const brutes = Array.from(
+      { length: 10 },
+      (_, d) => ratioBasHaut + (1 - ratioBasHaut) * (d / 9),
+    )
+    const moyenne =
+      brutes.reduce((s, v, d) => s + v * DECILE_AVERAGES_2024[d], 0) / DECILE_AVERAGES_TOTAL_WEIGHT
+    const deciles = brutes.map((v) => v / moyenne)
+
+    const n = DISTRIBUTION_CLASSES_COUNT
+    const classes = new Float64Array(n)
+    for (let i = 0; i < n; i++) {
+      classes[i] = interpolateDeciles(deciles, (i + 0.5) / n)
+    }
+    const entry = { deciles, classes }
+    energySensitivitiesCache.set(ratioBasHaut, entry)
+    return entry
+  }
+
   /** Sensibilités énergie normalisées par les revenus moyens des déciles (proxy des poids de consommation). */
   function energySensitivities(ratioBasHaut: number): readonly number[] {
-    const brutes = Array.from({ length: 10 }, (_, d) => ratioBasHaut + (1 - ratioBasHaut) * (d / 9))
-    const poidsTotal = DECILE_AVERAGES_2024.reduce((s, v) => s + v, 0)
-    const moyenne =
-      brutes.reduce((s, v, d) => s + v * DECILE_AVERAGES_2024[d], 0) / poidsTotal
-    return brutes.map((v) => v / moyenne)
+    return getEnergySensitivityEntry(ratioBasHaut).deciles
   }
 
   /**
@@ -466,17 +583,23 @@ export function createDistributionModule(cal: DistributionCalibration) {
     ratioBasHaut: number,
   ): readonly number[] {
     const choc = Math.max(0.01, chocEnergie)
-    const sensibilites = energySensitivities(ratioBasHaut)
+    if (Math.abs(choc - 1) < 1e-12) return UNIT_FACTORS
+
+    const { classes: sensibilitesClasses } = getEnergySensitivityEntry(ratioBasHaut)
     const n = DISTRIBUTION_CLASSES_COUNT
-    const bruts = Array.from({ length: n }, (_, i) => {
-      const q = (i + 0.5) / n
-      const sensibilite = interpolateDeciles(sensibilites, q)
-      return Math.pow(choc, -(sensibilite - 1))
-    })
-    const poidsTotal = DISTRIBUTION_2026.averages.reduce((s, v) => s + v, 0)
-    const moyennePonderee =
-      bruts.reduce((s, v, i) => s + v * DISTRIBUTION_2026.averages[i], 0) / poidsTotal
-    return bruts.map((v) => v / moyennePonderee)
+    const baseAverages = DISTRIBUTION_2026.averages
+    const bruts = new Array<number>(n)
+    let weightedSum = 0
+    for (let i = 0; i < n; i++) {
+      const v = Math.pow(choc, -(sensibilitesClasses[i] - 1))
+      bruts[i] = v
+      weightedSum += v * baseAverages[i]
+    }
+    const invMoyennePonderee = DISTRIBUTION_2026_TOTAL_WEIGHT / weightedSum
+    for (let i = 0; i < n; i++) {
+      bruts[i] *= invMoyennePonderee
+    }
+    return bruts
   }
 
 
@@ -601,7 +724,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
 
   /**
    * Décompose les effets des canaux distributionnels par classe AVANT le reclassement final (.sort()).
-   * Utilisé à la fois par `classesDistributionAuPoint` et par le simulateur individuel de foyer.
+   * Utilisé par le simulateur individuel de foyer.
    */
   function decomposeDistributionAtPoint({
     point,
@@ -633,61 +756,86 @@ export function createDistributionModule(cal: DistributionCalibration) {
       Math.max(0.01, cumulativeEnergyShockIndex),
       parametres.energyInflationLowHighRatio,
     )
+    const isUnitEnergy = facteursEnergie === UNIT_FACTORS
 
-    const moyennes = DISTRIBUTION_2026.averages.map(
-      (valeur, i) => valeur * facteurCommun * facteursEnergie[i],
-    )
-
-    const chocChomageParUc: number[] = Array.from({ length: n }, () => 0)
-    const deltaChomage = point.iloUnemployment - base.iloUnemployment
-    if (Math.abs(deltaChomage) > 1e-12) {
-      const masseSalariale2026 =
-        DISTRIBUTION_2026.averages.reduce((s, valeur, i) => {
-          const q = (i + 0.5) / n
-          return s + valeur * componentShare('salaires', q)
-        }, 0) / n
-      const poidsChomage = DISTRIBUTION_2026.averages.map((valeur, i) => {
-        const q = (i + 0.5) / n
-        return valeur * componentShare('allocations_chomage', q) * facteursEnergie[i]
-      })
-      const totalPoidsChomage = poidsChomage.reduce((s, v) => s + v, 0)
-      const perteMoyenneNette =
-        (deltaChomage / 100) *
-        masseSalariale2026 *
-        indiceRevenuBase *
-        ratioPotentiel *
-        ratioPrix *
-        (1 - parametres.unemploymentShockAbsorption)
-
+    const baseAverages = DISTRIBUTION_2026.averages
+    const moyennes = new Array<number>(n)
+    if (isUnitEnergy) {
+      for (let i = 0; i < n; i++) moyennes[i] = baseAverages[i] * facteurCommun
+    } else {
       for (let i = 0; i < n; i++) {
-        const choc =
-          totalPoidsChomage > 0
-            ? -perteMoyenneNette * n * (poidsChomage[i] / totalPoidsChomage)
-            : 0
-        chocChomageParUc[i] = choc
-        moyennes[i] += choc
+        moyennes[i] = baseAverages[i] * facteurCommun * facteursEnergie[i]
       }
     }
 
-    const facteursSmic: number[] = Array.from({ length: n }, () => 1)
+    const chocChomageParUc = new Array<number>(n).fill(0)
+    const deltaChomage = point.iloUnemployment - base.iloUnemployment
+    if (Math.abs(deltaChomage) > 1e-12) {
+      const baseWeights = UNEMPLOYMENT_BASE_WEIGHTS.weights
+      let totalPoidsChomage = UNEMPLOYMENT_BASE_WEIGHTS.total
+      if (!isUnitEnergy) {
+        totalPoidsChomage = 0
+        for (let i = 0; i < n; i++) totalPoidsChomage += baseWeights[i] * facteursEnergie[i]
+      }
+      if (totalPoidsChomage > 0) {
+        const perteMoyenneNette =
+          (deltaChomage / 100) *
+          MASSE_SALARIALE_2026 *
+          indiceRevenuBase *
+          ratioPotentiel *
+          ratioPrix *
+          (1 - parametres.unemploymentShockAbsorption)
+        const coef = (-perteMoyenneNette * n) / totalPoidsChomage
+        if (isUnitEnergy) {
+          for (let i = 0; i < n; i++) {
+            const choc = coef * baseWeights[i]
+            chocChomageParUc[i] = choc
+            moyennes[i] += choc
+          }
+        } else {
+          for (let i = 0; i < n; i++) {
+            const choc = coef * baseWeights[i] * facteursEnergie[i]
+            chocChomageParUc[i] = choc
+            moyennes[i] += choc
+          }
+        }
+      }
+    }
+
+    const facteursSmic = new Array<number>(n).fill(1)
     if (Math.abs(targetMinWagePct) > 1e-12) {
-      const deltaLogSmic = Math.log1p(targetMinWagePct / 100)
+      const scaleLogSmic = parametres.minWageIncidenceScale * Math.log1p(targetMinWagePct / 100)
       for (let i = 0; i < n; i++) {
-        const q = (i + 0.5) / n
-        const facteur = Math.exp(
-          parametres.minWageIncidenceScale * minWageElasticity(q) * deltaLogSmic,
-        )
+        const facteur = Math.exp(scaleLogSmic * MIN_WAGE_ELASTICITIES[i])
         facteursSmic[i] = facteur
         moyennes[i] *= facteur
       }
     }
 
     const fluxAjouts: number[][] = []
-    for (const flux of distributionFlows) {
-      if (Math.abs(flux.incomeAmountBnConst) < 1e-12) continue
-      const ajout = amountBreakdown(flux, point.year, parametres.cuGrowth)
-      fluxAjouts.push(ajout)
-      for (let i = 0; i < n; i++) moyennes[i] += ajout[i]
+    if (distributionFlows.length > 0) {
+      const nombreUcM = ERFS_2021_CU_SCOPE_M * Math.pow(1 + parametres.cuGrowth, point.year - 2021)
+      const invNombreUcM = 1_000 / nombreUcM
+      for (const flux of distributionFlows) {
+        if (Math.abs(flux.incomeAmountBnConst) < 1e-12) continue
+        const normWeights = getNormalizedFlowWeights(flux)
+        const ajout = new Array<number>(n)
+        if (!normWeights) {
+          ajout.fill(0)
+        } else {
+          const montantMoyenParUc = flux.incomeAmountBnConst * invNombreUcM
+          for (let i = 0; i < n; i++) {
+            const v = montantMoyenParUc * normWeights[i]
+            ajout[i] = v
+            moyennes[i] += v
+          }
+        }
+        fluxAjouts.push(ajout)
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      if (moyennes[i] < 0) moyennes[i] = 0
     }
 
     return {
@@ -699,17 +847,106 @@ export function createDistributionModule(cal: DistributionCalibration) {
       unemploymentShockPerCu: chocChomageParUc,
       minWageFactors: facteursSmic,
       addedFlows: fluxAjouts,
-      finalAverages: moyennes.map((valeur) => Math.max(0, valeur)),
+      finalAverages: moyennes,
     }
   }
 
   /**
-   * Applique les écarts candidat/baseline à la distribution 2026 et retourne les classes reclassées.
-   * Les mesures sont des niveaux annuels contrefactuels : elles ne sont jamais cumulées une seconde fois.
+   * Chemin rapide sans allocations intermédiaires (`addedFlows`, `chocChomageParUc`, `facteursSmic`)
+   * produisant exactement les mêmes classes reclassées que `decomposeDistributionAtPoint`.
    */
-  function distributionClassesAtPoint(contexte: PointDistributionContext): number[] {
-    const { finalAverages } = decomposeDistributionAtPoint(contexte)
-    return [...finalAverages].sort((a, b) => a - b)
+  function distributionClassesAtPoint({
+    point,
+    base,
+    base2026,
+    distributionFlows = [],
+    targetMinWagePct = 0,
+    cumulativeEnergyShockIndex = 1,
+    options,
+  }: PointDistributionContext): number[] {
+    const parametres: DistributionParameters = {
+      ...CENTRAL_DISTRIBUTION_PARAMS,
+      ...options?.distribution,
+    }
+    const n = DISTRIBUTION_CLASSES_COUNT
+    const anneesDepuis2026 = point.year - base2026.year
+    const indiceUc = Math.pow(1 + parametres.cuGrowth, anneesDepuis2026)
+    const indiceRevenuBase = base.realGdp / base2026.realGdp / indiceUc
+    const ratioPotentiel = Math.pow(
+      point.potentialGdp / base.potentialGdp,
+      parametres.potentialPassThrough,
+    )
+    const ratioPrix = Math.pow(
+      base.cpiIndex / point.cpiIndex,
+      1 - parametres.priceDeviationIndexation,
+    )
+    const facteurCommun = indiceRevenuBase * ratioPotentiel * ratioPrix
+    const facteursEnergie = normalizedEnergyFactors(
+      Math.max(0.01, cumulativeEnergyShockIndex),
+      parametres.energyInflationLowHighRatio,
+    )
+    const isUnitEnergy = facteursEnergie === UNIT_FACTORS
+
+    const baseAverages = DISTRIBUTION_2026.averages
+    const moyennes = new Array<number>(n)
+    if (isUnitEnergy) {
+      for (let i = 0; i < n; i++) moyennes[i] = baseAverages[i] * facteurCommun
+    } else {
+      for (let i = 0; i < n; i++) {
+        moyennes[i] = baseAverages[i] * facteurCommun * facteursEnergie[i]
+      }
+    }
+
+    const deltaChomage = point.iloUnemployment - base.iloUnemployment
+    if (Math.abs(deltaChomage) > 1e-12) {
+      const baseWeights = UNEMPLOYMENT_BASE_WEIGHTS.weights
+      let totalPoidsChomage = UNEMPLOYMENT_BASE_WEIGHTS.total
+      if (!isUnitEnergy) {
+        totalPoidsChomage = 0
+        for (let i = 0; i < n; i++) totalPoidsChomage += baseWeights[i] * facteursEnergie[i]
+      }
+      if (totalPoidsChomage > 0) {
+        const perteMoyenneNette =
+          (deltaChomage / 100) *
+          MASSE_SALARIALE_2026 *
+          indiceRevenuBase *
+          ratioPotentiel *
+          ratioPrix *
+          (1 - parametres.unemploymentShockAbsorption)
+        const coef = (-perteMoyenneNette * n) / totalPoidsChomage
+        if (isUnitEnergy) {
+          for (let i = 0; i < n; i++) moyennes[i] += coef * baseWeights[i]
+        } else {
+          for (let i = 0; i < n; i++) moyennes[i] += coef * baseWeights[i] * facteursEnergie[i]
+        }
+      }
+    }
+
+    if (Math.abs(targetMinWagePct) > 1e-12) {
+      const scaleLogSmic = parametres.minWageIncidenceScale * Math.log1p(targetMinWagePct / 100)
+      for (let i = 0; i < n; i++) {
+        moyennes[i] *= Math.exp(scaleLogSmic * MIN_WAGE_ELASTICITIES[i])
+      }
+    }
+
+    if (distributionFlows.length > 0) {
+      const nombreUcM = ERFS_2021_CU_SCOPE_M * Math.pow(1 + parametres.cuGrowth, point.year - 2021)
+      const invNombreUcM = 1_000 / nombreUcM
+      for (const flux of distributionFlows) {
+        if (Math.abs(flux.incomeAmountBnConst) < 1e-12) continue
+        const normWeights = getNormalizedFlowWeights(flux)
+        if (!normWeights) continue
+        const montantMoyenParUc = flux.incomeAmountBnConst * invNombreUcM
+        for (let i = 0; i < n; i++) {
+          moyennes[i] += montantMoyenParUc * normWeights[i]
+        }
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      if (moyennes[i] < 0) moyennes[i] = 0
+    }
+    return moyennes.sort((a, b) => a - b)
   }
 
   /** Applique les canaux puis calcule les indicateurs sur les classes reclassées. */
@@ -719,7 +956,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const classes = distributionClassesAtPoint(contexte)
     return {
       ...contexte.point,
-      ...computeDistributionIndicators(classes, MEDIAN_REEL_2026),
+      ...computeDistributionIndicatorsFromSorted(classes, MEDIAN_REEL_2026),
     }
   }
 
