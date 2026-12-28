@@ -42,6 +42,9 @@ describe('En-têtes de sécurité déployés (vercel.json / index.html)', () => 
     )
     expect(directives.get('default-src')).toBe("'self'")
     expect(directives.get('script-src')).toBe("'self'")
+    expect(directives.get('style-src-elem')).toBe("'self'")
+    expect(directives.get('style-src-attr')).toBe("'unsafe-inline'")
+    expect(directives.has('style-src')).toBe(false)
     expect(directives.get('object-src')).toBe("'none'")
     expect(directives.get('base-uri')).toBe("'self'")
     expect(directives.get('frame-ancestors')).toBe("'none'")
@@ -59,6 +62,7 @@ describe('En-têtes de sécurité déployés (vercel.json / index.html)', () => 
     const maxAge = /max-age=(\d+)/.exec(hsts!)
     expect(maxAge).not.toBeNull()
     expect(Number(maxAge![1])).toBeGreaterThanOrEqual(31_536_000)
+    expect(hsts).toContain('includeSubDomains')
     expect(hsts).not.toContain('preload')
   })
 
