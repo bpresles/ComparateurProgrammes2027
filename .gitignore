@@ -1,6 +1,7 @@
 node_modules
 dist
 *.local
+.tokensave
 .vercel
 .DS_Store
 *.tsbuildinfo
