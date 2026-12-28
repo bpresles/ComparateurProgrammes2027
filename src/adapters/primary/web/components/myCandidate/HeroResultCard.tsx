@@ -4,6 +4,7 @@ import { useAppContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
 import type { MyCandidateRankingRow, MyCandidateResult } from '../../../../../domain/myCandidate/orchestration'
 import type { CandidateId } from '../../../../../domain/shared/types'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import { candidateUrl, programCategoryUrl } from '../../../../../domain/navigation/routes'
 import { useRovingFocus } from '../../hooks/useRovingFocus'
 import { InternalLink } from '../ui/InternalLink'
@@ -146,8 +147,7 @@ export function HeroResultCard({
           <div className="flex items-center justify-center gap-1.5">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 shrink-0 rounded-full"
-              style={{ backgroundColor: cand.colorVar }}
+              className={`h-2.5 w-2.5 shrink-0 rounded-full ${seriesBackgroundClass(cand.candidateId)}`}
             />
             <span className={`truncate text-ink ${tailleTitre}`}>{cand.name}</span>
           </div>
@@ -220,8 +220,7 @@ export function HeroResultCard({
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 rounded-full"
-              style={{ backgroundColor: candidatActif.colorVar }}
+              className={`h-4 w-4 shrink-0 rounded-full ${seriesBackgroundClass(candidatActif.candidateId)}`}
             />
             <h2 id={titreId} className="text-xl font-extrabold text-ink sm:text-2xl">
               {candidatActif.name}
@@ -367,8 +366,7 @@ export function HeroResultCard({
                   >
                     <span
                       aria-hidden="true"
-                      className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/50"
-                      style={{ backgroundColor: cand.colorVar }}
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/50 ${seriesBackgroundClass(cand.candidateId)}`}
                     />
                     <span className="nombre">#{cand.rank}</span>
                     <span>{cand.lastName}</span>

@@ -1,6 +1,7 @@
 import { AlertTriangle, Building2, ChevronDown, ChevronUp, Clock } from 'lucide-react'
 import { useId, useState } from 'react'
 import { formatNumber } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { HouseholdProfile } from '../../../../../domain/myCandidate/householdTax'
 import { AVAILABLE_HORIZONS, type ImpactHorizon } from '../../../../../domain/myCandidate/householdImpact'
 import type { MyCandidateResult } from '../../../../../domain/myCandidate/orchestration'
@@ -154,8 +155,7 @@ export function HouseholdImpactCard({
             >
               <span
                 aria-hidden="true"
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: l.colorVar }}
+                className={`h-2.5 w-2.5 rounded-full ${seriesBackgroundClass(l.candidateId)}`}
               />
               <span>
                 #{l.rank} {l.lastName}

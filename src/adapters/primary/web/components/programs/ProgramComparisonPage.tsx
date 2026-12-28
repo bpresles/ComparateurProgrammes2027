@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useContentContainer } from '../../context/AppContainerContext'
 import { formatNumber, degreeGradeLabel } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
 import { indexById } from '../../../../../domain/shared/indexing'
 import type {
@@ -492,8 +493,7 @@ export function ProgramComparisonPage({
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: cand.colorVar }}
+                    className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${seriesBackgroundClass(cand.id)}`}
                   />
                   <span>{cand.shortName}</span>
                 </button>
@@ -714,8 +714,7 @@ export function ProgramComparisonPage({
                         <div className="mb-1 flex items-center gap-1.5 px-1 md:hidden">
                           <span
                             aria-hidden="true"
-                            className="inline-block h-2.5 w-2.5 rounded-full"
-                            style={{ backgroundColor: cand.colorVar }}
+                            className={`inline-block h-2.5 w-2.5 rounded-full ${seriesBackgroundClass(cand.id)}`}
                           />
                           <span className="text-xs font-bold text-ink">{cand.name}</span>
                         </div>
@@ -800,8 +799,7 @@ export function ProgramComparisonPage({
                       >
                         <span
                           aria-hidden="true"
-                          className="inline-block h-2 w-2 shrink-0 rounded-full"
-                          style={{ backgroundColor: ligne.colorVar }}
+                          className={`inline-block h-2 w-2 shrink-0 rounded-full ${seriesBackgroundClass(ligne.id)}`}
                         />
                         <span>{ligne.name}</span>
                       </InternalLink>

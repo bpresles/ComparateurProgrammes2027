@@ -1,9 +1,11 @@
 import { AlertTriangle } from 'lucide-react'
 import { useId } from 'react'
 import { formatNumber, scoreBarWidth } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { MyCandidateResult } from '../../../../../domain/myCandidate/orchestration'
 import type { CandidateId } from '../../../../../domain/shared/types'
 import { OutOfBoundsLabel } from '../ui/OutOfBoundsLabel'
+import { ProgressBar } from '../ui/ProgressBar'
 
 interface Props {
   result: MyCandidateResult
@@ -48,6 +50,18 @@ export function PersonalizedRanking({
           const partSoc =
             ligne.societyScore !== null ? result.gamma * Math.max(0, ligne.societyScore) : 0
           const sommeParts = Math.max(1e-6, partFoyer + partPrio + partSoc)
+          const segments = [
+            { fillWidthPct: largeurTotale * (partFoyer / sommeParts), fillClass: 'fill-brand' },
+            { fillWidthPct: largeurTotale * (partPrio / sommeParts), fillClass: 'fill-info' },
+            ...(result.pillarCActive
+              ? [
+                  {
+                    fillWidthPct: largeurTotale * (partSoc / sommeParts),
+                    fillClass: 'fill-mention-vert',
+                  },
+                ]
+              : []),
+          ]
 
           return (
             <li
@@ -65,8 +79,7 @@ export function PersonalizedRanking({
                   </span>
                   <span
                     aria-hidden="true"
-                    className="h-3 w-3 shrink-0 rounded-full"
-                    style={{ backgroundColor: ligne.colorVar }}
+                    className={`h-3 w-3 shrink-0 rounded-full ${seriesBackgroundClass(ligne.candidateId)}`}
                   />
                   <span className="truncate text-sm font-bold text-ink">{ligne.name}</span>
                   {ligne.partialScope && (
@@ -90,27 +103,7 @@ export function PersonalizedRanking({
               </div>
 
               {/* Barre empilée par pilier */}
-              <div
-                className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full bg-neutre-soft"
-                aria-hidden="true"
-              >
-                <div className="flex h-full overflow-hidden" style={{ width: `${largeurTotale}%` }}>
-                  <div
-                    className="h-full bg-brand"
-                    style={{ width: `${(partFoyer / sommeParts) * 100}%` }}
-                  />
-                  <div
-                    className="h-full bg-info"
-                    style={{ width: `${(partPrio / sommeParts) * 100}%` }}
-                  />
-                  {result.pillarCActive && (
-                    <div
-                      className="h-full bg-mention-vert"
-                      style={{ width: `${(partSoc / sommeParts) * 100}%` }}
-                    />
-                  )}
-                </div>
-              </div>
+              <ProgressBar className="mt-2" aria-hidden="true" segments={segments} />
             </li>
           )
         })}

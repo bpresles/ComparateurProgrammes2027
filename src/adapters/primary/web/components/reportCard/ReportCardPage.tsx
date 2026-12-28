@@ -2,6 +2,7 @@ import { ArrowLeft, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useAppContainer, useContentContainer } from '../../context/AppContainerContext'
 import { useMemo } from 'react'
 import { formatNumber, type DegreeGrade } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { DomainReportCard, ReportCardPoint } from '../../../../../domain/programs/reportCard'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
 import type { EvaluationMode } from '../../../../../domain/programs/types'
@@ -20,11 +21,6 @@ export interface ReportCardPageProps {
   onNavigate: (href: string) => void
 }
 
-/** Écriture « stylo rouge de correcteur ». */
-const STYLO = {
-  fontFamily: '"Segoe Script", "Bradley Hand", "Comic Sans MS", "Brush Script MT", cursive',
-} as const
-
 /** Libellé de mention : « Très bien » également à partir de 18/20 (les félicitations sont signalées sous la note). */
 function gradeLabel(mention: DegreeGrade): string {
   return mention.level === 'felicitations' ? 'Très bien' : mention.short
@@ -34,7 +30,7 @@ function gradeLabel(mention: DegreeGrade): string {
 function Congratulations({ notice }: { notice: DegreeGrade }) {
   if (notice.level !== 'felicitations') return null
   return (
-    <div style={STYLO} className="mt-1 text-center text-xs font-semibold text-mention-rouge">
+    <div className="handwriting mt-1 text-center text-xs font-semibold text-mention-rouge">
       {notice.short}
     </div>
   )
@@ -43,8 +39,7 @@ function Congratulations({ notice }: { notice: DegreeGrade }) {
 function RedScore({ scoreOutOf20, large = false }: { scoreOutOf20: number; large?: boolean }) {
   return (
     <div
-      style={STYLO}
-      className={`inline-flex -rotate-3 items-baseline font-bold leading-none text-mention-rouge ${
+      className={`handwriting inline-flex -rotate-3 items-baseline font-bold leading-none text-mention-rouge ${
         large ? 'text-6xl sm:text-7xl' : 'text-3xl'
       }`}
       aria-label={`Note : ${formatNumber(scoreOutOf20, 1)} sur 20`}
@@ -137,10 +132,7 @@ function DomainCard({
           </div>
         </div>
 
-        <blockquote
-          style={STYLO}
-          className="mt-3 rounded-lg border-l-4 border-mention-rouge bg-surface-alt px-4 py-3 text-sm leading-relaxed text-mention-rouge"
-        >
+        <blockquote className="handwriting mt-3 rounded-lg border-l-4 border-mention-rouge bg-surface-alt px-4 py-3 text-sm leading-relaxed text-mention-rouge">
           {domain.reportCard}
         </blockquote>
       </div>
@@ -237,8 +229,7 @@ export function ReportCardPage({
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="inline-block h-3.5 w-3.5 shrink-0 rounded-full"
-                style={{ backgroundColor: bulletin.colorVar }}
+                className={`inline-block h-3.5 w-3.5 shrink-0 rounded-full ${seriesBackgroundClass(bulletin.candidateId)}`}
               />
               <h1 className="text-2xl font-extrabold text-ink sm:text-3xl">
                 {bulletin.name}{' '}
@@ -267,7 +258,7 @@ export function ReportCardPage({
             <h2 className="text-xs font-extrabold uppercase tracking-wide text-ink-soft">
               Appréciation générale de Balivernologie
             </h2>
-            <p style={STYLO} className="mt-2 text-base leading-relaxed text-mention-rouge sm:text-lg">
+            <p className="handwriting mt-2 text-base leading-relaxed text-mention-rouge sm:text-lg">
               {bulletin.reportCard}
             </p>
           </div>
@@ -307,8 +298,7 @@ export function ReportCardPage({
             >
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: c.colorVar }}
+                className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${seriesBackgroundClass(c.id)}`}
               />
               <span>{c.name}</span>
             </InternalLink>

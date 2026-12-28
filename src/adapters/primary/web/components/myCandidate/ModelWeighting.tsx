@@ -2,6 +2,7 @@ import { useId } from 'react'
 import type { MyCandidateResult } from '../../../../../domain/myCandidate/orchestration'
 import type { CandidateId } from '../../../../../domain/shared/types'
 import { useAppContainer } from '../../context/AppContainerContext'
+import { ProgressBar } from '../ui/ProgressBar'
 
 interface Props {
   result: MyCandidateResult
@@ -40,16 +41,17 @@ export function ModelWeighting({ result }: Props) {
           {poidsFoyerEff} % Impact foyer · {poidsPrioEff} % Priorités (18 domaines)
           {result.pillarCActive ? ` · ${poidsSocieteEff} % Choix de société` : ''}
         </p>
-        <div
-          className="mt-2 flex h-2.5 w-full overflow-hidden rounded-full bg-neutre-soft"
+        <ProgressBar
+          className="mt-2"
           aria-hidden="true"
-        >
-          <div className="h-full bg-brand" style={{ width: `${poidsFoyerEff}%` }} />
-          <div className="h-full bg-info" style={{ width: `${poidsPrioEff}%` }} />
-          {result.pillarCActive && (
-            <div className="h-full bg-mention-vert" style={{ width: `${poidsSocieteEff}%` }} />
-          )}
-        </div>
+          segments={[
+            { fillWidthPct: poidsFoyerEff, fillClass: 'fill-brand' },
+            { fillWidthPct: poidsPrioEff, fillClass: 'fill-info' },
+            ...(result.pillarCActive
+              ? [{ fillWidthPct: poidsSocieteEff, fillClass: 'fill-mention-vert' }]
+              : []),
+          ]}
+        />
       </div>
     </section>
   )

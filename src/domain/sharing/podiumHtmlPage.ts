@@ -47,7 +47,7 @@ export function buildOgPodiumDocument({
     ? decoded.podium
         .map(
           (p) =>
-            `<li style="margin:6px 0;font-size:16px;"><strong>#${p.rank} ${escapeHtml(p.meta.name)}</strong> — ${escapeHtml(p.scoreText)}</li>`,
+            `<li class="podium-item"><strong>#${p.rank} ${escapeHtml(p.meta.name)}</strong> — ${escapeHtml(p.scoreText)}</li>`,
         )
         .join('')
     : ''
@@ -60,6 +60,7 @@ export function buildOgPodiumDocument({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(titre)} | ${siteName}</title>
+    <link rel="stylesheet" href="/podium.css" />
     <meta name="description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
     <meta name="robots" content="noindex, follow" />
@@ -86,13 +87,13 @@ export function buildOgPodiumDocument({
     <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />
   </head>
-  <body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#091326;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding:24px;">
-    <main style="max-width:760px;width:100%;background:#0f172a;border:1px solid rgba(148,163,184,0.25);border-radius:16px;padding:28px;text-align:center;">
-      <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(imageAlt)}" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(148,163,184,0.25);margin:0 0 18px;display:block;" />
-      <p style="margin:0 0 8px;color:#38bdf8;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Présidentielle 2027 · Simulation anonyme</p>
-      <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;">${escapeHtml(titre)}</h1>
-      ${lignesFallback ? `<ul style="list-style:none;padding:0;margin:0 0 20px;color:#e2e8f0;">${lignesFallback}</ul>` : `<p style="margin:0 0 20px;color:#cbd5e1;font-size:15px;">${escapeHtml(description)}</p>`}
-      <a href="${CHEMIN_SIMULATEUR}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 20px;border-radius:10px;">Faire ma simulation 2027 →</a>
+  <body class="podium-body">
+    <main class="podium-main">
+      <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(imageAlt)}" width="1200" height="630" class="podium-image" />
+      <p class="podium-kicker">Présidentielle 2027 · Simulation anonyme</p>
+      <h1 class="podium-title">${escapeHtml(titre)}</h1>
+      ${lignesFallback ? `<ul class="podium-list">${lignesFallback}</ul>` : `<p class="podium-description">${escapeHtml(description)}</p>`}
+      <a class="podium-cta" href="${CHEMIN_SIMULATEUR}">Faire ma simulation 2027 →</a>
     </main>
   </body>
 </html>`

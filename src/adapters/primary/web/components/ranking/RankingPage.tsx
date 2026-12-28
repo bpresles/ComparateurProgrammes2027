@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useContentContainer } from '../../context/AppContainerContext'
 import { formatNumber, formatPts, scoreBarWidth } from '../../formatting/format'
+import { seriesBackgroundClass, seriesFillClass } from '../../formatting/seriesColors'
 import {
   RANKING_CRITERIA,
   RANKING_HORIZONS,
@@ -44,6 +45,7 @@ import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
 import { OutOfBoundsLabel } from '../ui/OutOfBoundsLabel'
 import { PROGRAM_CATEGORY_ICONS } from '../programCategoryIcons'
 import { GradeBadge, GradeStamp } from './GradeStamp'
+import { ProgressBar } from '../ui/ProgressBar'
 
 export interface RankingPageProps {
   comparison: FullComparison
@@ -203,8 +205,7 @@ function MacroRowCard({
             <div className="flex flex-wrap items-center gap-2">
               <span
                 aria-hidden="true"
-                className="inline-block h-3 w-3 shrink-0 rounded-full"
-                style={{ backgroundColor: row.colorVar }}
+                className={`inline-block h-3 w-3 shrink-0 rounded-full ${seriesBackgroundClass(row.id)}`}
               />
               <h3 className="text-base font-extrabold text-ink sm:text-lg">{row.name}</h3>
               {!estRef && (
@@ -270,18 +271,16 @@ function MacroRowCard({
         </div>
       </div>
 
-      <div className="mt-3.5" aria-hidden="true">
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutre-soft">
-          <div
-            className="h-full rounded-full transition-all duration-300"
-            style={{
-              width: `${largeurBarre}%`,
-              backgroundColor: row.colorVar,
-              opacity: estRef ? 0.65 : 1,
-            }}
-          />
-        </div>
-      </div>
+      <ProgressBar
+        className="mt-3.5"
+        aria-hidden="true"
+        segments={[
+          {
+            fillWidthPct: largeurBarre,
+            fillClass: `${seriesFillClass(row.id)} ${estRef ? 'opacity-[0.65]' : ''}`.trim(),
+          },
+        ]}
+      />
 
       <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-7">
         {CRITERES_MACRO_DETAIL.map((item) => (
@@ -604,8 +603,7 @@ export function RankingPage({
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="inline-block h-3 w-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: ligne.colorVar }}
+                          className={`inline-block h-3 w-3 shrink-0 rounded-full ${seriesBackgroundClass(ligne.id)}`}
                         />
                         <h3 className="text-base font-extrabold text-ink sm:text-lg">
                           {ligne.name}
@@ -649,17 +647,16 @@ export function RankingPage({
                   </div>
                 </div>
 
-                <div className="mt-3.5" aria-hidden="true">
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutre-soft">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: `${scoreBarWidth(ligne.exactScore)}%`,
-                        backgroundColor: ligne.colorVar,
-                      }}
-                    />
-                  </div>
-                </div>
+                <ProgressBar
+                  className="mt-3.5"
+                  aria-hidden="true"
+                  segments={[
+                    {
+                      fillWidthPct: scoreBarWidth(ligne.exactScore),
+                      fillClass: seriesFillClass(ligne.id),
+                    },
+                  ]}
+                />
 
                 {/* Détail cliquable des domaines */}
                 <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -712,8 +709,7 @@ export function RankingPage({
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="inline-block h-3 w-3 shrink-0 rounded-full"
-                          style={{ backgroundColor: ligne.colorVar }}
+                          className={`inline-block h-3 w-3 shrink-0 rounded-full ${seriesBackgroundClass(ligne.id)}`}
                         />
                         <h3 className="text-base font-extrabold text-ink sm:text-lg">
                           {ligne.name}
@@ -767,17 +763,16 @@ export function RankingPage({
                   </div>
                 </div>
 
-                <div className="mt-3.5" aria-hidden="true">
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutre-soft">
-                    <div
-                      className="h-full rounded-full transition-all duration-300"
-                      style={{
-                        width: `${scoreBarWidth(ligne.exactScore)}%`,
-                        backgroundColor: ligne.colorVar,
-                      }}
-                    />
-                  </div>
-                </div>
+                <ProgressBar
+                  className="mt-3.5"
+                  aria-hidden="true"
+                  segments={[
+                    {
+                      fillWidthPct: scoreBarWidth(ligne.exactScore),
+                      fillClass: seriesFillClass(ligne.id),
+                    },
+                  ]}
+                />
 
                 {/* Détail des dimensions de fond ou des 3 piliers formels */}
                 {evaluationMode === 'fond' ? (

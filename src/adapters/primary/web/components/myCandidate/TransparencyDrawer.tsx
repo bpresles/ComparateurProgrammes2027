@@ -3,6 +3,7 @@ import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
 import { useId, useMemo, useState } from 'react'
 import { useAppContainer, useMyCandidateContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import { isValidHttpUrl } from '../../../../../domain/shared/urlValidation'
 import {
   CANDIDATE_STABILIZATION_THRESHOLD,
@@ -190,8 +191,7 @@ export function TransparencyDrawer({
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-0.5 font-bold text-ink">
                               <span
                                 aria-hidden="true"
-                                className="inline-block h-2 w-2 rounded-full"
-                                style={{ backgroundColor: cand.colorVar }}
+                                className={`inline-block h-2 w-2 rounded-full ${seriesBackgroundClass(cand.id)}`}
                               />
                               <span>{cand.name}</span>
                             </span>

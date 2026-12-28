@@ -25,6 +25,8 @@ describe('buildOgPodiumDocument', () => {
     expect(html).toContain('<meta name="bingbot" content="noindex, follow" />')
     expect(html).toContain('<meta name="GPTBot" content="noindex, follow" />')
     expect(html).toContain('🥇')
+    expect(html).toContain('<link rel="stylesheet" href="/podium.css" />')
+    expect(html).not.toMatch(/\sstyle=/)
   })
 
   it('conserve noindex, follow générique et par bot sans podium décodé', () => {
@@ -34,5 +36,6 @@ describe('buildOgPodiumDocument', () => {
     expect(html).toContain('<meta name="googlebot" content="noindex, follow" />')
     expect(html).toContain('<meta name="ClaudeBot" content="noindex, follow" />')
     expect(html).toContain(`${ORIGIN}/og-image.png`)
+    expect(html).not.toMatch(/\sstyle=/)
   })
 })

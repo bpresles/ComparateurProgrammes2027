@@ -9,6 +9,7 @@ import {
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useAppContainer, useMyCandidateContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
+import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect'
 import type { ProgramCategoryId } from '../../../../../domain/programs/types'
 import { PROGRAM_CATEGORY_ICONS } from '../programCategoryIcons'
 
@@ -86,6 +87,7 @@ export function PrioritySelector({ priorities, onChange }: Props) {
   const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const titreId = useId()
   const olRef = useRef<HTMLOListElement | null>(null)
+  const ghostRef = useRef<HTMLDivElement | null>(null)
   const [dragActif, setDragActif] = useState<EtatDragActif | null>(null)
   const [annonce, setAnnonce] = useState('')
 
@@ -393,6 +395,15 @@ export function PrioritySelector({ priorities, onChange }: Props) {
     : 0
   const poidsFlottant = POIDS_PRIORITES[rangFlottant] ?? 0
 
+  // Aperçu de glisser client-only : positions et largeur mutées via CSSOM (aucun attribut style SSR).
+  useIsomorphicLayoutEffect(() => {
+    const el = ghostRef.current
+    if (!el || !dragActif) return
+    el.style.top = `${dragActif.clientY - dragActif.offsetY}px`
+    el.style.left = `${dragActif.left}px`
+    el.style.width = `${dragActif.width}px`
+  }, [dragActif])
+
   return (
     <section
       aria-labelledby={titreId}
@@ -522,12 +533,8 @@ export function PrioritySelector({ priorities, onChange }: Props) {
       {/* Aperçu flottant fixe suivant clientY pendant le glisser */}
       {dragActif && catFlottante && (
         <div
+          ref={ghostRef}
           aria-hidden="true"
-          style={{
-            top: dragActif.clientY - dragActif.offsetY,
-            left: dragActif.left,
-            width: dragActif.width,
-          }}
           className="pointer-events-none fixed z-50 flex items-center justify-between gap-2 rounded-lg border border-brand bg-surface px-2.5 py-2 text-xs shadow-lg ring-2 ring-brand sm:px-3"
         >
           <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">

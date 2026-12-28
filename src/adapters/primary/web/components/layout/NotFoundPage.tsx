@@ -8,6 +8,7 @@ import {
   methodologyUrl,
 } from '../../../../../domain/navigation/routes'
 import { InternalLink } from '../ui/InternalLink'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 
 interface Props {
   onNavigate: (href: string) => void
@@ -70,8 +71,7 @@ export function NotFoundPage({ onNavigate }: Props) {
             >
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: c.colorVar }}
+                className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${seriesBackgroundClass(c.id)}`}
               />
               <span className="truncate">{c.name}</span>
             </InternalLink>

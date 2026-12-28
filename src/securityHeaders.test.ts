@@ -24,7 +24,7 @@ function enTetesGlobaux(): Map<string, string> {
 }
 
 describe('En-têtes de sécurité déployés (vercel.json / index.html)', () => {
-  it('applique une CSP en enforcing (plus de Report-Only) sans unsafe-inline sur les scripts', () => {
+  it('applique une CSP en enforcing (plus de Report-Only) sans aucun unsafe-inline', () => {
     const entetes = enTetesGlobaux()
     expect(entetes.has('Content-Security-Policy-Report-Only')).toBe(false)
 
@@ -42,9 +42,10 @@ describe('En-têtes de sécurité déployés (vercel.json / index.html)', () => 
     )
     expect(directives.get('default-src')).toBe("'self'")
     expect(directives.get('script-src')).toBe("'self'")
-    expect(directives.get('style-src-elem')).toBe("'self'")
-    expect(directives.get('style-src-attr')).toBe("'unsafe-inline'")
-    expect(directives.has('style-src')).toBe(false)
+    expect(directives.get('style-src')).toBe("'self'")
+    expect(directives.has('style-src-elem')).toBe(false)
+    expect(directives.has('style-src-attr')).toBe(false)
+    expect(csp).not.toContain('unsafe-inline')
     expect(directives.get('object-src')).toBe("'none'")
     expect(directives.get('base-uri')).toBe("'self'")
     expect(directives.get('frame-ancestors')).toBe("'none'")
@@ -56,14 +57,14 @@ describe('En-têtes de sécurité déployés (vercel.json / index.html)', () => 
     expect(csp).not.toContain('unsafe-eval')
   })
 
-  it('active un HSTS d’au moins un an', () => {
+  it('active un HSTS d’au moins un an, avec includeSubDomains et preload', () => {
     const hsts = enTetesGlobaux().get('Strict-Transport-Security')
     expect(hsts).toBeDefined()
     const maxAge = /max-age=(\d+)/.exec(hsts!)
     expect(maxAge).not.toBeNull()
     expect(Number(maxAge![1])).toBeGreaterThanOrEqual(31_536_000)
     expect(hsts).toContain('includeSubDomains')
-    expect(hsts).not.toContain('preload')
+    expect(hsts).toContain('preload')
   })
 
   it('ne contient aucun script inline exécutable dans le gabarit index.html', () => {

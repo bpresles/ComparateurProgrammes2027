@@ -3,6 +3,7 @@ import { useAppContainer } from '../../context/AppContainerContext'
 import { AlertTriangle, ChevronDown, ChevronUp, FileText, Scale, X } from 'lucide-react'
 import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
 import { formatNumber, scoreBarWidth } from '../../formatting/format'
+import { seriesBackgroundClass, seriesFillClass } from '../../formatting/seriesColors'
 import type {
   CategoryEvaluation,
   EvaluationMode,
@@ -13,6 +14,7 @@ import { candidateUrl } from '../../../../../domain/navigation/routes'
 import { InternalLink } from '../ui/InternalLink'
 import { OutOfBoundsLabel } from '../ui/OutOfBoundsLabel'
 import { PrecedentBadges } from './PrecedentBadges'
+import { ProgressBar } from '../ui/ProgressBar'
 
 interface Props {
   evaluation: CategoryEvaluation
@@ -83,8 +85,7 @@ export function CategoryScoreCard({
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <span
               aria-hidden="true"
-              className="inline-block h-3 w-3 shrink-0 rounded-full"
-              style={{ backgroundColor: candidat.colorVar }}
+              className={`inline-block h-3 w-3 shrink-0 rounded-full ${seriesBackgroundClass(candidat.id)}`}
             />
             {estClient ? (
               <>
@@ -208,17 +209,12 @@ export function CategoryScoreCard({
           )}
         </div>
 
-        <div className="mt-1.5" aria-hidden="true">
-          <div className="h-2 w-full overflow-hidden rounded-full bg-neutre-soft">
-            <div
-              className="h-full rounded-full transition-all duration-300"
-              style={{
-                width: `${largeurBarre}%`,
-                backgroundColor: candidat.colorVar,
-              }}
-            />
-          </div>
-        </div>
+        <ProgressBar
+          className="mt-1.5"
+          heightClass="h-2"
+          aria-hidden="true"
+          segments={[{ fillWidthPct: largeurBarre, fillClass: seriesFillClass(candidat.id) }]}
+        />
       </div>
 
       <div className="mt-3 border-t border-line/70 pt-2">

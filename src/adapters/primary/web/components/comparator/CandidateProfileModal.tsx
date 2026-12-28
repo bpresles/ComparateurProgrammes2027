@@ -3,6 +3,7 @@ import { useAppContainer } from '../../context/AppContainerContext'
 import { X } from 'lucide-react'
 import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
 import { formatBn } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { CandidateId, CandidateProgram } from '../../../../../domain/shared/types'
 import { candidateUrl } from '../../../../../domain/navigation/routes'
 import { InternalLink } from '../ui/InternalLink'
@@ -41,8 +42,7 @@ export function UnderstandProgramsSection({
               <div className="flex w-full items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-3 w-3 shrink-0 rounded-full"
-                  style={{ backgroundColor: c.colorVar }}
+                  className={`inline-block h-3 w-3 shrink-0 rounded-full ${seriesBackgroundClass(c.id)}`}
                 />
                 <span className="font-bold text-ink">{c.name}</span>
               </div>
@@ -272,8 +272,7 @@ export function CandidateProfileModal({
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="inline-block h-4 w-4 shrink-0 rounded-full"
-              style={{ backgroundColor: candidat.colorVar }}
+              className={`inline-block h-4 w-4 shrink-0 rounded-full ${seriesBackgroundClass(candidat.id)}`}
             />
             <div>
               <h2 id={titreId} tabIndex={-1} className="text-lg font-extrabold text-ink focus:outline-none">

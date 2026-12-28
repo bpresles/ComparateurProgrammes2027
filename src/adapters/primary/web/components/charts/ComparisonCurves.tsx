@@ -1,11 +1,14 @@
-import { memo, useId, type PointerEvent } from 'react'
+import { memo, useId, useRef, type PointerEvent } from 'react'
 import { formatNumber } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import { useContainerWidth } from '../../hooks/useContainerWidth'
+import { useIsomorphicLayoutEffect } from '../../hooks/useIsomorphicLayoutEffect'
+import type { SeriesId } from '../../../../../domain/shared/types'
 import { DataTable } from '../ui/DataTable'
 import { computeBounds, computeScale, computeTicks, resolveYCollisions } from './scale'
 
 export interface ChartSeries {
-  id: string
+  id: SeriesId
   name: string
   shortName: string
   color: string
@@ -98,6 +101,23 @@ export const ComparisonCurves = memo(function ComparisonCurves({
 
   const xCurseur = survolActif ? x(years[idxSurvol]!) : 0
   const tooltipADroite = survolActif && xCurseur <= (L + (W - R)) / 2
+  const tooltipOffset = tooltipADroite
+    ? Math.min(Math.max(8, xCurseur + 10), Math.max(8, W - 184))
+    : Math.min(Math.max(8, W - xCurseur + 10), Math.max(8, W - 184))
+  const tooltipRef = useRef<HTMLDivElement | null>(null)
+
+  // Positionnement client-only via CSSOM : aucune largeur/position dépendant d'un attribut style SSR.
+  useIsomorphicLayoutEffect(() => {
+    const el = tooltipRef.current
+    if (!el || !survolActif) return
+    if (tooltipADroite) {
+      el.style.left = `${tooltipOffset}px`
+      el.style.right = ''
+    } else {
+      el.style.right = `${tooltipOffset}px`
+      el.style.left = ''
+    }
+  }, [survolActif, tooltipADroite, tooltipOffset])
 
   return (
     <figure className="min-w-0">
@@ -243,14 +263,10 @@ export const ComparisonCurves = memo(function ComparisonCurves({
 
         {survolActif && series.length > 0 && (
           <div
+            ref={tooltipRef}
             role="status"
             aria-live="off"
             className="pointer-events-none absolute top-2 z-10 w-44 rounded-lg border border-line bg-surface/95 px-2.5 py-2 text-xs shadow-md backdrop-blur-xs"
-            style={
-              tooltipADroite
-                ? { left: `${Math.min(Math.max(8, xCurseur + 10), Math.max(8, W - 184))}px` }
-                : { right: `${Math.min(Math.max(8, W - xCurseur + 10), Math.max(8, W - 184))}px` }
-            }
           >
             <p className="mb-1 border-b border-line pb-0.5 font-bold text-ink">
               Année {years[idxSurvol]}
@@ -260,8 +276,7 @@ export const ComparisonCurves = memo(function ComparisonCurves({
                 <li key={s.id} className="flex items-center justify-between gap-2">
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span
-                      className="inline-block h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: s.color }}
+                      className={`inline-block h-2 w-2 shrink-0 rounded-full ${seriesBackgroundClass(s.id)}`}
                     />
                     <span className="truncate text-ink-soft">{s.shortName}</span>
                   </span>

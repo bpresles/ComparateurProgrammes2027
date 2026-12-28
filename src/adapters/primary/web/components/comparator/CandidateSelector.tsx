@@ -1,6 +1,7 @@
 import { Info } from 'lucide-react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import type { CandidateId, SeriesId } from '../../../../../domain/shared/types'
+import { seriesBackgroundClass, seriesBorderClass } from '../../formatting/seriesColors'
 
 interface Props {
   activeSeries: readonly SeriesId[]
@@ -73,12 +74,9 @@ export function CandidateSelector({
               >
                 <span
                   aria-hidden="true"
-                  className="inline-block h-3 w-3 rounded-full border border-black/10"
-                  style={{
-                    backgroundColor: actif ? c.colorVar : 'transparent',
-                    borderColor: c.colorVar,
-                    borderWidth: 2,
-                  }}
+                  className={`inline-block h-3 w-3 rounded-full border-2 ${seriesBorderClass(c.id)} ${
+                    actif ? seriesBackgroundClass(c.id) : 'bg-transparent'
+                  }`}
                 />
                 <span>{c.shortName}</span>
               </button>

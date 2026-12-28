@@ -18,6 +18,7 @@ import type {
 import type { ProgramCategoryId } from '../../../../../domain/programs/types'
 import { useAppContainer, useMyCandidateContainer } from '../../context/AppContainerContext'
 import { useRovingFocus } from '../../hooks/useRovingFocus'
+import { ProgressBar } from '../ui/ProgressBar'
 
 interface Props {
   priorities: readonly ProgramCategoryId[]
@@ -219,19 +220,16 @@ export function SocietyChoicesSection({
             )}
           </div>
         </div>
-        <div
-          className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-neutre-soft"
+        <ProgressBar
+          className="mt-1.5"
+          heightClass="h-2"
           role="progressbar"
           aria-valuenow={nbExplorees}
           aria-valuemin={0}
           aria-valuemax={totalPropositions}
           aria-label={`Progression des ${totalPropositions} propositions explorées`}
-        >
-          <div
-            className="h-full rounded-full bg-brand transition-all"
-            style={{ width: `${pctProgression}%` }}
-          />
-        </div>
+          segments={[{ fillWidthPct: pctProgression, fillClass: 'fill-brand' }]}
+        />
       </div>
 
       {/* Navigateur compact cliquable des 18 domaines */}

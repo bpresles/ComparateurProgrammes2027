@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
+import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
 import type { SeriesId } from '../../../../../domain/shared/types'
 import type { SummaryYear } from '../../hooks/useComparatorController'
@@ -127,8 +128,7 @@ export function SummaryTable({
                       <span className="inline-flex items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: meta.colorVar }}
+                          className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${seriesBackgroundClass(meta.id)}`}
                         />
                         <span>{meta.name}</span>
                       </span>

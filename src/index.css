@@ -55,6 +55,10 @@
 
 .nombre { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
+.handwriting {
+  font-family: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', 'Brush Script MT', cursive;
+}
+
 .icone-lien-externe {
   display: inline-block;
   flex-shrink: 0;
