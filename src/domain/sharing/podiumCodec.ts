@@ -144,23 +144,29 @@ export function decodePodiumToken(tokenBrut: string | null | undefined): Decoded
 
   const segsPodium = segments.slice(0, idxMeta)
   const segMeta = segments[idxMeta]
+  if (segMeta === undefined) return null
   const segsApres = segments.slice(idxMeta + 1)
   if (segsApres.length > 1) return null
 
-  const scenario = SCENARIO_PAR_CODE[segMeta[0]]
+  const scenarioCode = segMeta[0]
+  if (scenarioCode === undefined) return null
+  const scenario = SCENARIO_PAR_CODE[scenarioCode]
   const horizon = HORIZON_PAR_CODE[segMeta.slice(1)]
   if (!scenario || !horizon) return null
 
   const vusCandidats = new Set<string>()
   const podium: DecodedPodiumEntry[] = []
-  for (let i = 0; i < segsPodium.length; i++) {
-    const m = /^([a-z]{2})(n?\d{1,4})$/.exec(segsPodium[i])
+  for (const [i, seg] of segsPodium.entries()) {
+    const m = /^([a-z]{2})(n?\d{1,4})$/.exec(seg)
     if (!m) return null
-    const meta = CANDIDAT_PAR_CODE.get(m[1])
+    const code = m[1]
+    if (code === undefined) return null
+    const meta = CANDIDAT_PAR_CODE.get(code)
     if (!meta || vusCandidats.has(meta.id)) return null
     vusCandidats.add(meta.id)
 
     const brutScore = m[2]
+    if (brutScore === undefined) return null
     const negatif = brutScore.startsWith('n')
     const absDixiemes = Number(negatif ? brutScore.slice(1) : brutScore)
     if (!Number.isInteger(absDixiemes)) return null
@@ -181,7 +187,7 @@ export function decodePodiumToken(tokenBrut: string | null | undefined): Decoded
   const prioritesTop5: PodiumCategoryMeta[] = []
   if (segsApres.length === 1) {
     const segPrio = segsApres[0]
-    if (segPrio.length === 0 || segPrio.length > 10 || segPrio.length % 2 !== 0) return null
+    if (!segPrio || segPrio.length > 10 || segPrio.length % 2 !== 0) return null
     const vusCats = new Set<string>()
     for (let i = 0; i < segPrio.length; i += 2) {
       const code = segPrio.slice(i, i + 2)

@@ -1,9 +1,11 @@
+import { useRef } from 'react'
 import { BookOpen, Columns3, Compass, Info, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import type { ExecutionScenario } from '../../../../../domain/shared/types'
 import { homeUrl, rankingUrl, comparatorUrl, methodologyUrl, myCandidateUrl } from '../../../../../domain/navigation/routes'
 import type { AppView } from '../../hooks/useComparatorController'
 import type { Theme } from '../../hooks/useTheme'
+import { useRovingFocus } from '../../hooks/useRovingFocus'
 import { InternalLink } from '../ui/InternalLink'
 
 interface Props {
@@ -33,6 +35,24 @@ export function Header({
   const { executionScenarios: EXECUTION_SCENARIOS, scenarioMeta: SCENARIO_META } =
     repositories.macro.getMacroContext().modelParameters
   const libelleTheme = theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'
+  const scenarioIndex = EXECUTION_SCENARIOS.findIndex((opt) => opt.id === scenario)
+  const disabledScenarioIndices = scenarioLocked
+    ? EXECUTION_SCENARIOS.map((_, index) => index).filter(
+        (index) => EXECUTION_SCENARIOS[index]?.id !== scenario,
+      )
+    : []
+  const scenarioGroupRef = useRef<HTMLDivElement>(null)
+  const scenarioRoving = useRovingFocus<HTMLDivElement>({
+    containerRef: scenarioGroupRef,
+    count: EXECUTION_SCENARIOS.length,
+    activeIndex: scenarioIndex,
+    onSelect: (index) => {
+      const option = EXECUTION_SCENARIOS[index]
+      if (option) onChangeScenario(option.id)
+    },
+    orientation: 'both',
+    disabledIndices: disabledScenarioIndices,
+  })
 
   return (
     <header className="bg-entete text-white shadow-sm">
@@ -149,6 +169,7 @@ export function Header({
               </span>
               {!scenarioLocked && (
                 <span
+                  role="img"
                   title={SCENARIO_META[scenario].tooltip}
                   aria-label={SCENARIO_META[scenario].tooltip}
                   className="inline-flex cursor-help items-center text-white/75 hover:text-white"
@@ -163,11 +184,12 @@ export function Header({
           </div>
 
           <div
+            ref={scenarioGroupRef}
             role="radiogroup"
             aria-label="Hypothèse d’exécution des programmes"
             className="mt-2.5 inline-flex max-w-full flex-wrap gap-1 rounded-lg bg-black/20 p-1 lg:mt-0 lg:shrink-0"
           >
-            {EXECUTION_SCENARIOS.map((opt) => {
+            {EXECUTION_SCENARIOS.map((opt, index) => {
               const actif = scenario === opt.id
               const desactive = scenarioLocked && !actif
               return (
@@ -176,6 +198,8 @@ export function Header({
                   type="button"
                   role="radio"
                   aria-checked={actif}
+                  tabIndex={index === scenarioRoving.tabbableIndex ? 0 : -1}
+                  data-roving-index={index}
                   disabled={desactive}
                   title={
                     desactive
@@ -183,6 +207,7 @@ export function Header({
                       : `${opt.legend} — ${opt.tooltip}`
                   }
                   onClick={() => onChangeScenario(opt.id)}
+                  onKeyDown={(event) => scenarioRoving.handleKeyDown(event, index)}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
                     actif
                       ? 'bg-white text-[#17212e] shadow-xs'

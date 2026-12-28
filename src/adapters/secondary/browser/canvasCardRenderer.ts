@@ -433,7 +433,7 @@ async function drawCardPng(contenu: ShareCardContent): Promise<Blob | null> {
   const yPilule = 512
   const hPilule = 34
   contenu.top5Priorities.forEach((p, idx) => {
-    const w = Math.floor(largeursPilules[idx] * echellePilule)
+    const w = Math.floor(largeursPilules[idx]! * echellePilule)
     drawPill(
       ctx,
       curX,

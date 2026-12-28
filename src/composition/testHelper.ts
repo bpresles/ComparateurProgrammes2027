@@ -1,7 +1,7 @@
 /** Assistant de composition synchrone pour les tests unitaires, d’intégration et SSR. */
 import { createElement, type ReactNode } from 'react'
 import {
-  AppContainerProvider,
+  ContentContainerProvider,
   MethodologyContainerProvider,
   MyCandidateContainerProvider,
   type AppContainer,
@@ -47,7 +47,7 @@ export interface WebTestContainer {
 export function createWebTestContainer(): WebTestContainer {
   const ssr = createSsrContainer()
   const wrap = (children: ReactNode): ReactNode =>
-    createElement(AppContainerProvider, {
+    createElement(ContentContainerProvider, {
       container: ssr.app,
       children: createElement(MyCandidateContainerProvider, {
         container: ssr.myCandidateContainer,
@@ -78,10 +78,15 @@ export function createTestModules() {
   const contexteMacro = macro.getMacroContext()
   const contexteProgrammes = buildProgramsContext({ candidates: candidats, programs: programmes })
   const metaRubriques = programmes.getCategoryMetadata()
-  const simuler = new SimulateComparison({ candidates: candidats, macro })
   const distribution = createDistributionModule(contexteMacro.distributionCalibration)
   const moteur = createMacroEngine(contexteMacro, distribution)
-  const validation = createValidationModule(contexteMacro)
+  const simuler = new SimulateComparison({
+    candidates: candidats,
+    macro,
+    distribution,
+    engine: moteur,
+  })
+  const validation = createValidationModule(contexteMacro, moteur)
   const classement = createRankingModule(contexteProgrammes.allSeries)
   const classementDomaines = createDomainRankingModule(contexteProgrammes)
   const evaluationFond = createSubstanceEvaluationModule(contexteProgrammes)
@@ -89,13 +94,14 @@ export function createTestModules() {
   const appreciation = createReportCardModule(contexteProgrammes)
   const fiscaliteFoyer = createHouseholdTaxModule({
     taxation: fiscalite.getTaxData(),
-    taxSchedules: candidats.getTaxSchedules(),
+    taxSchedules: fiscalite.getTaxSchedules(),
     distributionCalibration: contexteMacro.distributionCalibration,
+    distribution,
   })
   const impactFoyer = createHouseholdImpactModule({
     macroContext: contexteMacro,
     taxation: fiscalite.getTaxData(),
-    taxSchedules: candidats.getTaxSchedules(),
+    taxSchedules: fiscalite.getTaxSchedules(),
     distribution,
     engine: moteur,
     taxModule: fiscaliteFoyer,
@@ -103,7 +109,7 @@ export function createTestModules() {
   const servicesPublicsFoyer = createHouseholdPublicServicesModule({
     programsContext: contexteProgrammes,
     taxation: fiscalite.getTaxData(),
-    taxSchedules: candidats.getTaxSchedules(),
+    taxSchedules: fiscalite.getTaxSchedules(),
     distributionCalibration: contexteMacro.distributionCalibration,
     taxModule: fiscaliteFoyer,
   })
@@ -116,7 +122,7 @@ export function createTestModules() {
     macroContext: contexteMacro,
     programsContext: contexteProgrammes,
     taxation: fiscalite.getTaxData(),
-    taxSchedules: candidats.getTaxSchedules(),
+    taxSchedules: fiscalite.getTaxSchedules(),
     societyChoicesConfig: propositions.getSocietyChoicesConfig(),
     proposalDictionary: propositions.getDictionary(),
     getComparison: (scenario: ExecutionScenario) => simuler.execute(scenario),

@@ -2,6 +2,7 @@
 import {
   computeDictionarySummary,
   buildProposalDictionary,
+  splitProposalDictionary,
   type DictionarySyncSummary,
   type RegistryDataByPair,
 } from '../../../domain/ingestion/proposalDictionary'
@@ -135,7 +136,22 @@ export class SyncProposalDictionary {
       reformulation: this.reformulation,
     })
 
+    const { index, fragments } = splitProposalDictionary(dictionnaire)
+    const directory = params.outputPath.slice(0, Math.max(0, params.outputPath.lastIndexOf('/')))
+    const detailsDirectory = joinPath(directory, 'proposalDictionaryDetails')
+
     await this.files.write(params.outputPath, JSON.stringify(dictionnaire))
+    await this.files.write(
+      joinPath(directory, 'proposalDictionaryIndex.json'),
+      JSON.stringify(index),
+    )
+    await this.files.empty(detailsDirectory)
+    for (const fragment of fragments) {
+      await this.files.write(
+        joinPath(detailsDirectory, `${fragment.group}.json`),
+        JSON.stringify(fragment),
+      )
+    }
     return computeDictionarySummary(dictionnaire, domaines, params.candidateIds, totalCatalogue)
   }
 }

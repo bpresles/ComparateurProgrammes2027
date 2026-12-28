@@ -45,7 +45,14 @@ bun run registry:export <dossier-données> # Republier le registre des mesures (
 bun run proposals:sync # Synchroniser le dictionnaire Pilier C (proposalDictionary.json)
 bun run watch          # Vérifier si les sites / PDFs des 7 candidats ont évolué
 bun run watch:update   # Mettre à jour veille/snapshots.json après intégration des nouveautés
+bun run indexnow       # Soumettre les URLs canoniques à IndexNow (clé via INDEXNOW_KEY)
 ```
+
+### Variables d’environnement
+
+- `SITE_URL` / `VITE_SITE_URL` : URL canonique du site (défaut `DEFAULT_SITE_URL` dans `src/domain/publication/siteConstants.ts`, sans slash final).
+- `INDEXNOW_KEY` : clé IndexNow (défaut : clé publiée dans `public/<clé>.txt`).
+- `REGISTRE_DIR` : dossier source pour `bun run registry:export` (sinon 1er argument CLI).
 
 ## Veille automatique des programmes
 
@@ -69,7 +76,7 @@ Pour les republier après complément du recensement : `bun run registry:export 
 
 Le projet suit une **architecture hexagonale (Ports & Adapters)** avec séparation stricte des couches, garantie automatiquement par `eslint.config.js` (`no-restricted-imports`) et `src/architecture.test.ts` :
 
-- `src/domain/` : cœur métier 100 % pur (zéro dépendance externe, zéro DOM/Node/env, zéro cache global mutable).
+- `src/domain/` : cœur métier pur (zéro dépendance externe, zéro DOM/Node/env, zéro I/O, zéro aléa). Seuls des caches déterministes de formateurs (`Intl.NumberFormat`) sont autorisés ; aucun état mutable partagé entre requêtes ou utilisateurs.
   - `shared/` : types transverses, contrats de données injectables, indexation et formatage pur.
   - `macroeconomics/` : moteur macroéconomique, distribution ERFS, barèmes, comparateur, validation H1–H11 et export CSV.
   - `programs/` : notation objective sur 100, évaluation fond/forme, classements et bulletins candidats.
@@ -79,11 +86,28 @@ Le projet suit une **architecture hexagonale (Ports & Adapters)** avec séparati
   - `navigation/` : slugs, routes canoniques, état URL et négociation Markdown RFC 9110.
   - `publication/` : constantes de site, métadonnées SEO/JSON-LD, exports IA (`llms*.txt`, Markdown, JSON) et pré-rendu.
   - `ingestion/` & `monitoring/` : reformulation hors ligne des propositions, IndexNow, politique par hôte et analyse de sitemaps/HTML/PDF.
-- `src/application/` : cas d’usage et ports (`ports/` et `use-cases/`), dépendant uniquement de `src/domain/`.
-- `src/adapters/primary/web/` : adaptateur primaire React (`App.tsx`, contexte de conteneurs, hooks contrôleurs, formatage UI et composants).
+- `src/application/` : cas d’usage et ports (`ports/` et `use-cases/`), dépendant uniquement de `src/domain/`. Les ports sont consommés sans façade : `ThemePort` et `MyCandidateDraftStoragePort` sont injectés directement dans les hooks/conteneurs.
+- `src/adapters/primary/web/` : adaptateur primaire React (`App.tsx`, contexte de conteneurs, hooks contrôleurs fins, composants UI dont les fallbacks de chargement paresseux `LazyViewFallback`, formatage UI).
 - `src/adapters/secondary/` : adaptateurs secondaires implémentant les ports (`static/` dont les référentiels et `static/data/`, `http/`, `browser/`, `server/`).
-- `src/composition/` : racines d’assemblage par runtime (`browser.ts`, `myCandidate.ts`, `methodology.ts`, `lazyViews.ts`, `ssr.ts`, `serverlessPodium.ts`, `serverlessOgPodium.ts`, `edge.ts`, `cli.ts`, `testHelper.ts`).
+- `src/composition/` : racines d’assemblage par runtime. `container.ts` est une fabrique commune sans import navigateur/Node qui reçoit tous les adaptateurs variables en paramètres ; `browser.ts` (léger, catalogue + sources résumées, dépôt complet chargé à la demande par `lazyViews.ts`), `ssr.ts` (synchrone, dépôts complets), `testHelper.ts` la réutilisent. Sous-compositions paresseuses : `myCandidate.ts`, `methodology.ts` (réutilise le dépôt de sources du conteneur de base). Autres racines : `serverlessPodium.ts`, `serverlessOgPodium.ts`, `edge.ts`, `cli.ts`.
+- Contrôleurs d’interface : les transitions d’état sont des réducteurs purs sans React (`src/domain/navigation/comparatorController.ts`, `src/domain/myCandidate/controller.ts`) testés par table ; les hooks React (`useComparatorController`, `useMyCandidateController`) ne font qu’adapter le DOM et les ports.
 - `api/`, `middleware.ts`, `scripts/` : points d’entrée minces Vercel Serverless, Vercel Edge et CLI.
+
+### Accessibilité
+
+- Lien d’évitement « Aller au contenu principal », repères `header`/`main`/`footer` et titres hiérarchisés.
+- Modales (`ModalDialog`) : focus initial, piège clavier (`Tab`/`Shift+Tab`), fermeture par `Échap`, restitution du focus au déclencheur.
+- Groupes de radios (scénarios, priorités) et onglets (podium) : navigation aux flèches via `useRovingFocus`.
+- Fallbacks de chargement paresseux : `role="status"` pour « Chargement… », `role="alert"` + bouton « Réessayer » en cas d’échec.
+- Vérification automatisée Playwright + axe (violations `serious`/`critical` bloquantes) sur les parcours clés.
+
+## Déploiement et sécurité
+
+- **En-têtes HTTP** (`vercel.json`) : CSP en **enforcing** (`default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`) et HSTS `max-age=31536000` (sans `includeSubDomains` ni `preload`, à valider explicitement avant d’aller plus loin). `style-src 'unsafe-inline'` reste nécessaire pour les attributs `style` React/SSR et la page podium ; `font-src data:` et `img-src data:` couvrent les petites polices inlinées par Vite et le SVG `data:` du `mask-image` CSS. Les scripts (thème dans `public/theme.js`, application) sont tous externes et servis par l’origine.
+- **Limitation de débit** des fonctions Open Graph via le SDK Vercel Firewall (`@vercel/firewall`). Créer dans Vercel (**Firewall → Configure → + New Rule**, condition `@vercel/firewall`, action Rate Limit → `429`, puis **Publish**) deux règles d’au plus 60 requêtes par minute et par IP :
+  - ID `og-podium-rate-limit` vérifiée par `/api/og-podium` (et `/og/podium/:token/card.png`) ;
+  - ID `podium-page-rate-limit` vérifiée par `/api/podium` (et `/p/:token`, `/qui-veut-etre-mon-president/:token`).
+  Hors Vercel (`VERCEL!=1`) ou si une règle est absente/indisponible, la vérification échoue ouverte (rendu servi normalement). Les réponses limitées sont `429` avec `Retry-After: 60` et `Cache-Control: no-store`.
 
 ## Indépendance et sources
 

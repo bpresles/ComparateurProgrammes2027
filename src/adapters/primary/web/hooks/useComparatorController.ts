@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react'
 import type {
   SummaryYear,
   NavRankingDomain,
@@ -8,6 +8,14 @@ import type {
   InitialUrl,
   AppView,
 } from '../../../../domain/navigation/navigationState'
+import {
+  comparatorReducer,
+  comparatorStateFromRoute,
+  comparatorStateToUrlState,
+  type ComparatorAction,
+  type ComparatorReducerDeps,
+  type ComparatorState,
+} from '../../../../domain/navigation/comparatorController'
 import { normalizePathname } from '../../../../domain/navigation/slugs'
 import type { ProgramCategoryId, EvaluationMode } from '../../../../domain/programs/types'
 import type { CandidateId, ExecutionScenario, SeriesId } from '../../../../domain/shared/types'
@@ -22,146 +30,95 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
     () => [...repositories.candidates.listCandidates().map((c) => c.id), 'baseline'],
     [repositories.candidates],
   )
+  const deps = useMemo<ComparatorReducerDeps>(
+    () => ({
+      readRoute: (pathname, search) => resolveNavigation.readRoute(pathname, search),
+      toggleComparedCandidate: (prev, id, maxColumns) =>
+        resolveNavigation.toggleComparedCandidate(prev, id, maxColumns),
+      replaceComparedCandidate: (prev, index, candidateId) =>
+        resolveNavigation.replaceComparedCandidate(prev, index, candidateId),
+      addComparedCandidate: (prev, maxColumns) =>
+        resolveNavigation.addComparedCandidate(prev, maxColumns),
+      showAllComparedCandidates: (maxColumns) =>
+        resolveNavigation.showAllComparedCandidates(maxColumns),
+      removeComparedCandidate: (prev, index) =>
+        resolveNavigation.removeComparedCandidate(prev, index),
+    }),
+    [resolveNavigation],
+  )
 
-  const initial = useMemo(() => {
+  const initialState = useMemo<ComparatorState>(() => {
     if (urlInitiale) {
-      return resolveNavigation.readRoute(urlInitiale.pathname, urlInitiale.search)
+      return comparatorStateFromRoute(
+        resolveNavigation.readRoute(urlInitiale.pathname, urlInitiale.search),
+      )
     }
     const loc = history.readLocation()
     if (loc) {
-      return resolveNavigation.readRoute(loc.pathname, loc.search)
+      return comparatorStateFromRoute(resolveNavigation.readRoute(loc.pathname, loc.search))
     }
-    return resolveNavigation.readRoute('/', '')
+    return comparatorStateFromRoute(resolveNavigation.readRoute('/', ''))
   }, [urlInitiale, resolveNavigation, history])
 
-  const [vue, setVue] = useState<AppView>(initial.view)
-  const [scenario, setScenario] = useState<ExecutionScenario>(initial.scenario)
-  const [seriesActives, setSeriesActives] = useState<SeriesId[]>(initial.activeSeries)
-  const [anneeTableau, setAnneeTableau] = useState<SummaryYear>(initial.tableYear)
-  const [domaineClassement, setDomaineClassement] = useState<NavRankingDomain>(
-    initial.rankingDomain,
+  const [state, dispatch] = useReducer(
+    (current: ComparatorState, action: ComparatorAction) =>
+      comparatorReducer(current, action, deps),
+    initialState,
   )
-  const [critereClassement, setCritereClassement] = useState<NavEconomySubView>(
-    initial.rankingCriterion,
-  )
-  const [horizonClassement, setHorizonClassement] = useState<NavRankingHorizon>(
-    initial.rankingHorizon,
-  )
-  const [categorieProgramme, setCategorieProgramme] = useState<ProgramCategoryId>(
-    initial.programCategory,
-  )
-  const [modeEvaluation, setModeEvaluation] = useState<EvaluationMode>(initial.evaluationMode)
-  const [candidatsCompares, setCandidatsCompares] = useState<CandidateId[]>(
-    initial.comparedCandidates,
-  )
-  const [candidatAppreciation, setCandidatAppreciation] = useState<CandidateId>(
-    initial.reportCardCandidate,
-  )
-  const [anneeSurvolee, setAnneeSurvolee] = useState<number | null>(null)
-  const [candidatFicheId, setCandidatFicheId] = useState<CandidateId | null>(null)
 
-  const { scenario: effectiveScenario, locked } =
-    resolveNavigation.resolveEffectiveScenario(
-      scenario,
-      modeEvaluation,
-      vue,
-      domaineClassement,
-      critereClassement,
-    )
+  const { scenario: effectiveScenario, locked } = resolveNavigation.resolveEffectiveScenario(
+    state.scenario,
+    state.evaluationMode,
+    state.view,
+    state.rankingDomain,
+    state.rankingCriterion,
+  )
   const comparaison = useMemo(
     () => simulateComparison.execute(effectiveScenario),
     [simulateComparison, effectiveScenario],
   )
 
-  const basculerSerie = useCallback((id: SeriesId) => {
-    setSeriesActives((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    )
-  }, [])
-
-  const toutAfficher = useCallback(() => {
-    setSeriesActives([...seriesParDefaut])
-  }, [seriesParDefaut])
-
-  const afficherUniquementReference = useCallback(() => {
-    setSeriesActives(['baseline'])
-  }, [])
+  const basculerSerie = useCallback(
+    (series: SeriesId) => dispatch({ type: 'toggleSeries', series }),
+    [],
+  )
+  const toutAfficher = useCallback(
+    () => dispatch({ type: 'showAllSeries', allSeries: seriesParDefaut }),
+    [seriesParDefaut],
+  )
+  const afficherUniquementReference = useCallback(
+    () => dispatch({ type: 'showBaselineOnly' }),
+    [],
+  )
 
   const basculerCandidatCompare = useCallback(
-    (id: CandidateId, maxColonnes = maxCandidats) => {
-      setCandidatsCompares((prev) =>
-        resolveNavigation.toggleComparedCandidate(prev, id, maxColonnes),
-      )
-    },
-    [resolveNavigation, maxCandidats],
+    (candidateId: CandidateId, maxColumns = maxCandidats) =>
+      dispatch({ type: 'toggleComparedCandidate', candidateId, maxColumns }),
+    [maxCandidats],
   )
-
   const remplacerCandidatCompare = useCallback(
-    (index: number, nouveauId: CandidateId) => {
-      setCandidatsCompares((prev) =>
-        resolveNavigation.replaceComparedCandidate(prev, index, nouveauId),
-      )
-    },
-    [resolveNavigation],
+    (index: number, candidateId: CandidateId) =>
+      dispatch({ type: 'replaceComparedCandidate', index, candidateId }),
+    [],
   )
-
   const ajouterCandidatCompare = useCallback(
-    (maxColonnes = maxCandidats) => {
-      setCandidatsCompares((prev) =>
-        resolveNavigation.addComparedCandidate(prev, maxColonnes),
-      )
-    },
-    [resolveNavigation, maxCandidats],
+    (maxColumns = maxCandidats) => dispatch({ type: 'addComparedCandidate', maxColumns }),
+    [maxCandidats],
   )
-
   const afficherTousCandidatsCompares = useCallback(
-    (maxColonnes = maxCandidats) => {
-      setCandidatsCompares(resolveNavigation.showAllComparedCandidates(maxColonnes))
-    },
-    [resolveNavigation, maxCandidats],
+    (maxColumns = maxCandidats) =>
+      dispatch({ type: 'showAllComparedCandidates', maxColumns }),
+    [maxCandidats],
   )
-
   const retirerCandidatCompare = useCallback(
-    (index: number) => {
-      setCandidatsCompares((prev) => resolveNavigation.removeComparedCandidate(prev, index))
-    },
-    [resolveNavigation],
+    (index: number) => dispatch({ type: 'removeComparedCandidate', index }),
+    [],
   )
 
   const naviguerVers = useCallback(
     (href: string, options?: { scrollTop?: boolean }) => {
-      const idxQuery = href.indexOf('?')
-      const pathname = idxQuery === -1 ? href : href.slice(0, idxQuery)
-      const search = idxQuery === -1 ? '' : href.slice(idxQuery)
-      const cible = resolveNavigation.readRoute(pathname, search)
-      const q = new URLSearchParams(search)
-
-      setVue(cible.view)
-      if (cible.view === 'programmes') setCategorieProgramme(cible.programCategory)
-      if (cible.view === 'classement') {
-        setDomaineClassement(cible.rankingDomain)
-        setCritereClassement(cible.rankingCriterion)
-      }
-      if (cible.view === 'appreciation') setCandidatAppreciation(cible.reportCardCandidate)
-      if (q.has('scenario')) setScenario(cible.scenario)
-      if (q.has('modeEval')) setModeEvaluation(cible.evaluationMode)
-      if (q.has('horizon')) setHorizonClassement(cible.rankingHorizon)
-      if (q.has('compare')) setCandidatsCompares(cible.comparedCandidates)
-      if (q.has('candidats') || q.has('reference')) setSeriesActives(cible.activeSeries)
-      if (q.has('annee')) setAnneeTableau(cible.tableYear)
-
-      if (options?.scrollTop) {
-        history.scrollToTop()
-      }
-    },
-    [resolveNavigation, history],
-  )
-
-  const ouvrirAppreciation = useCallback(
-    (id: CandidateId) => {
-      setCandidatAppreciation(id)
-      setVue('appreciation')
-      history.scrollToTop()
+      dispatch({ type: 'navigate', href })
+      if (options?.scrollTop) history.scrollToTop()
     },
     [history],
   )
@@ -175,50 +132,15 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
       const loc = history.readLocation()
       if (!loc) return
       depuisPopstateRef.current = true
-      const prochain = resolveNavigation.readRoute(loc.pathname, loc.search)
-      setVue(prochain.view)
-      setScenario(prochain.scenario)
-      setModeEvaluation(prochain.evaluationMode)
-      setSeriesActives(prochain.activeSeries)
-      setAnneeTableau(prochain.tableYear)
-      setDomaineClassement(prochain.rankingDomain)
-      setCritereClassement(prochain.rankingCriterion)
-      setHorizonClassement(prochain.rankingHorizon)
-      setCategorieProgramme(prochain.programCategory)
-      setCandidatsCompares(prochain.comparedCandidates)
-      setCandidatAppreciation(prochain.reportCardCandidate)
+      dispatch({
+        type: 'applyRoute',
+        route: resolveNavigation.readRoute(loc.pathname, loc.search),
+      })
     }
     return history.subscribePopstate(surPopstate)
   }, [history, resolveNavigation])
 
-  const etatUrl = useMemo<ComparatorUrlState>(
-    () => ({
-      view: vue,
-      scenario,
-      evaluationMode: modeEvaluation,
-      activeSeries: seriesActives,
-      tableYear: anneeTableau,
-      rankingDomain: domaineClassement,
-      rankingCriterion: critereClassement,
-      rankingHorizon: horizonClassement,
-      programCategory: categorieProgramme,
-      comparedCandidates: candidatsCompares,
-      reportCardCandidate: candidatAppreciation,
-    }),
-    [
-      vue,
-      scenario,
-      modeEvaluation,
-      seriesActives,
-      anneeTableau,
-      domaineClassement,
-      critereClassement,
-      horizonClassement,
-      categorieProgramme,
-      candidatsCompares,
-      candidatAppreciation,
-    ],
-  )
+  const etatUrl = useMemo<ComparatorUrlState>(() => comparatorStateToUrlState(state), [state])
 
   useEffect(() => {
     const loc = history.readLocation()
@@ -250,7 +172,7 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
     const idxQ = nouvelleUrl.indexOf('?')
     const nouveauPath = idxQ === -1 ? nouvelleUrl : nouvelleUrl.slice(0, idxQ)
 
-    if (minuteur.current !== undefined) clearTimeout(minuteur.current)
+    clearTimeout(minuteur.current)
     if (pathCourant !== nouveauPath) {
       history.push(nouvelleUrl)
       return
@@ -261,47 +183,50 @@ export function useComparatorController(urlInitiale?: InitialUrl) {
     }, 150)
 
     return () => {
-      if (minuteur.current !== undefined) clearTimeout(minuteur.current)
+      clearTimeout(minuteur.current)
     }
   }, [etatUrl, history, resolveNavigation])
 
   return {
     etatUrl,
-    view: vue,
-    setVue,
+    view: state.view,
+    setVue: (view: AppView) => dispatch({ type: 'setView', view }),
     naviguerVers,
-    scenario,
+    scenario: state.scenario,
     effectiveScenario,
     scenarioLocked: locked,
-    setScenario,
-    evaluationMode: modeEvaluation,
-    setModeEvaluation,
-    activeSeries: seriesActives,
+    setScenario: (scenario: ExecutionScenario) => dispatch({ type: 'setScenario', scenario }),
+    evaluationMode: state.evaluationMode,
+    setModeEvaluation: (evaluationMode: EvaluationMode) =>
+      dispatch({ type: 'setEvaluationMode', evaluationMode }),
+    activeSeries: state.activeSeries,
     basculerSerie,
     toutAfficher,
     afficherUniquementReference,
-    tableYear: anneeTableau,
-    setAnneeTableau,
-    rankingDomain: domaineClassement,
-    setDomaineClassement,
-    rankingCriterion: critereClassement,
-    setCritereClassement,
-    rankingHorizon: horizonClassement,
-    setHorizonClassement,
-    programCategory: categorieProgramme,
-    setCategorieProgramme,
-    comparedCandidates: candidatsCompares,
+    tableYear: state.tableYear,
+    setAnneeTableau: (tableYear: SummaryYear) => dispatch({ type: 'setTableYear', tableYear }),
+    rankingDomain: state.rankingDomain,
+    setDomaineClassement: (rankingDomain: NavRankingDomain) =>
+      dispatch({ type: 'setRankingDomain', rankingDomain }),
+    rankingCriterion: state.rankingCriterion,
+    setCritereClassement: (rankingCriterion: NavEconomySubView) =>
+      dispatch({ type: 'setRankingCriterion', rankingCriterion }),
+    rankingHorizon: state.rankingHorizon,
+    setHorizonClassement: (rankingHorizon: NavRankingHorizon) =>
+      dispatch({ type: 'setRankingHorizon', rankingHorizon }),
+    programCategory: state.programCategory,
+    setCategorieProgramme: (programCategory: ProgramCategoryId) =>
+      dispatch({ type: 'setProgramCategory', programCategory }),
+    comparedCandidates: state.comparedCandidates,
     toggleComparedCandidate: basculerCandidatCompare,
     replaceComparedCandidate: remplacerCandidatCompare,
     addComparedCandidate: ajouterCandidatCompare,
     showAllComparedCandidates: afficherTousCandidatsCompares,
     removeComparedCandidate: retirerCandidatCompare,
-    hoveredYear: anneeSurvolee,
-    setAnneeSurvolee,
-    reportCardCandidate: candidatAppreciation,
-    ouvrirAppreciation,
-    candidatFicheId,
-    setCandidatFicheId,
+    reportCardCandidate: state.reportCardCandidate,
+    candidatFicheId: state.profileCandidateId,
+    setCandidatFicheId: (profileCandidateId: CandidateId | null) =>
+      dispatch({ type: 'setProfileCandidateId', profileCandidateId }),
     comparison: comparaison,
   }
 }

@@ -45,6 +45,7 @@ export function TransparencyDrawer({
   } = generateSocietyDraw.getDrawMetadata()
 
   const titreId = useId()
+  const panneauId = useId()
   const [ouvert, setOuvert] = useState(initiallyOpen)
   const diag = result.diagnosis
 
@@ -57,24 +58,35 @@ export function TransparencyDrawer({
       aria-labelledby={titreId}
       className="rounded-xl border border-line bg-surface p-4 shadow-xs"
     >
-      <button
-        type="button"
-        aria-expanded={ouvert}
-        onClick={() => setOuvert((v) => !v)}
-        className="flex w-full items-center justify-between gap-2 text-left"
-      >
+      <div className="flex w-full items-center justify-between gap-2">
         <h2 id={titreId} className="text-sm font-bold text-ink">
           Transparence du calcul, hypothèses &amp; limites
         </h2>
-        {ouvert ? (
-          <ChevronUp aria-hidden="true" className="h-4 w-4 text-ink-soft" />
-        ) : (
-          <ChevronDown aria-hidden="true" className="h-4 w-4 text-ink-soft" />
-        )}
-      </button>
+        <button
+          type="button"
+          aria-expanded={ouvert}
+          aria-controls={panneauId}
+          aria-label={
+            ouvert
+              ? 'Masquer la transparence du calcul'
+              : 'Afficher la transparence du calcul'
+          }
+          onClick={() => setOuvert((v) => !v)}
+          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-ink-soft hover:bg-neutre-soft hover:text-ink"
+        >
+          {ouvert ? (
+            <ChevronUp aria-hidden="true" className="h-4 w-4" />
+          ) : (
+            <ChevronDown aria-hidden="true" className="h-4 w-4" />
+          )}
+        </button>
+      </div>
 
-      {ouvert && (
-        <div className="mt-3 space-y-4 border-t border-line pt-3 text-xs text-ink-soft">
+      <div
+        id={panneauId}
+        hidden={!ouvert}
+        className="mt-3 space-y-4 border-t border-line pt-3 text-xs text-ink-soft"
+      >
           {/* Paramètres fiscaux détectés */}
           <div>
             <h3 className="font-bold text-ink">1. Paramètres socio-fiscaux retenus (socle 2026)</h3>
@@ -226,7 +238,6 @@ export function TransparencyDrawer({
             </div>
           )}
         </div>
-      )}
     </section>
   )
 }

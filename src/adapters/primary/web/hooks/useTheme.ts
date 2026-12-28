@@ -3,18 +3,18 @@ import { useAppContainer } from '../context/AppContainerContext'
 
 export type { Theme } from '../../../../application/ports/browser'
 
-/** Hook React mince déléguant la persistance et l’application du thème au cas d’usage `GererTheme`. */
+/** Hook React mince déléguant le thème clair/sombre à l’adaptateur injecté `ThemePort`. */
 export function useTheme() {
-  const { manageTheme } = useAppContainer()
+  const { theme: themePort } = useAppContainer()
   const theme = useSyncExternalStore(
-    manageTheme.subscribe,
-    manageTheme.readClientSnapshot,
-    manageTheme.readServerSnapshot,
+    themePort.subscribe,
+    themePort.readClientSnapshot,
+    themePort.readServerSnapshot,
   )
 
   useEffect(() => {
-    manageTheme.apply(theme)
-  }, [manageTheme, theme])
+    themePort.apply(theme)
+  }, [themePort, theme])
 
-  return { theme, toggle: manageTheme.toggle }
+  return { theme, toggle: themePort.toggle }
 }

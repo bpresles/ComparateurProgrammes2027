@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useId } from 'react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import { X } from 'lucide-react'
 import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
@@ -7,6 +7,7 @@ import type { CandidateId, CandidateProgram } from '../../../../../domain/shared
 import { candidateUrl } from '../../../../../domain/navigation/routes'
 import { InternalLink } from '../ui/InternalLink'
 import { DisputedAmount } from '../ui/DisputedAmount'
+import { ModalDialog } from '../ui/ModalDialog'
 import { CoverageRate } from '../registry/CoverageRate'
 import { TaxBracketTable } from './TaxBracketTable'
 
@@ -80,7 +81,6 @@ export function CandidateCostingDetails({
 }) {
   const { repositories } = useAppContainer()
   const CATEGORY_DIRECTION = repositories.macro.getMacroContext().modelParameters.categoryDirection
-  const SOURCES = repositories.sources.getSources()
   const Titre = headingLevel
   const depenses = candidate.measures.filter(
     (m) => !m.internalGovTransfer && CATEGORY_DIRECTION[m.category] === 'depense',
@@ -225,7 +225,7 @@ export function CandidateCostingDetails({
         <Titre className="text-sm font-bold text-ink">Sources consultées</Titre>
         <ul className="mt-2 space-y-1.5 text-xs">
           {candidate.primaryRefs.map((refId) => {
-            const s = SOURCES[refId]
+            const s = repositories.sources.getSource(refId)
             return (
               <li key={s.id} className="flex items-start justify-between gap-2">
                 <span className="text-ink-soft">
@@ -261,30 +261,13 @@ export function CandidateProfileModal({
   const { repositories } = useAppContainer()
   const CANDIDATES = repositories.candidates.listCandidates()
   const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
+  const titreId = useId()
   const candidat = candidateId ? CANDIDATES.find((c) => c.id === candidateId) ?? null : null
-
-  useEffect(() => {
-    if (!candidat) return
-    const surTouche = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', surTouche)
-    return () => window.removeEventListener('keydown', surTouche)
-  }, [candidat, onClose])
 
   if (!candidat) return null
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="titre-fiche-candidat"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
-    >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-xl sm:p-6">
+    <ModalDialog labelledBy={titreId} onClose={onClose}>
         <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
           <div className="flex items-center gap-2.5">
             <span
@@ -293,7 +276,7 @@ export function CandidateProfileModal({
               style={{ backgroundColor: candidat.colorVar }}
             />
             <div>
-              <h2 id="titre-fiche-candidat" className="text-lg font-extrabold text-ink">
+              <h2 id={titreId} tabIndex={-1} className="text-lg font-extrabold text-ink focus:outline-none">
                 {candidat.name}
               </h2>
               <p className="text-xs text-ink-soft">{candidat.party} — Chiffrage année pleine (euros 2026)</p>
@@ -326,7 +309,6 @@ export function CandidateProfileModal({
             <span>Consulter le bulletin complet ({CATEGORIES_COUNT} domaines) →</span>
           </InternalLink>
         </div>
-      </div>
-    </div>
+    </ModalDialog>
   )
 }

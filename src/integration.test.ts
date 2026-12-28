@@ -5,6 +5,11 @@ import {
   buildProposalDictionary,
   type RegistryDataByPair,
 } from '../scripts/sync-society-proposals'
+import { splitProposalDictionary } from './domain/ingestion/proposalDictionary'
+import {
+  isProposalDictionaryFragment,
+  isProposalDictionaryIndex,
+} from './domain/myCandidate/contracts'
 import { PROPOSAL_DICTIONARY } from './adapters/secondary/static/data/proposalDictionary'
 import { PROGRAM_CATEGORIES } from './adapters/secondary/static/data/thematicPrograms/categories'
 import { createRegistryExportContainer } from './composition/cli'
@@ -54,6 +59,29 @@ describe('Intégration multi-couches (registre, dictionnaire Pilier C et socle d
     })
 
     expect(PROPOSAL_DICTIONARY).toEqual(attendu)
+  })
+
+  it('maintient l’index compact et les fragments de détails strictement synchronisés avec le dictionnaire complet', () => {
+    const dataDir = join(import.meta.dir, 'adapters', 'secondary', 'static', 'data')
+    const expected = splitProposalDictionary(PROPOSAL_DICTIONARY)
+
+    const rawIndex: unknown = JSON.parse(
+      readFileSync(join(dataDir, 'proposalDictionaryIndex.json'), 'utf8'),
+    )
+    expect(isProposalDictionaryIndex(rawIndex)).toBe(true)
+    expect(rawIndex).toEqual(expected.index)
+
+    const fragmentFiles = expected.fragments.map((fragment) => {
+      const rawFragment: unknown = JSON.parse(
+        readFileSync(
+          join(dataDir, 'proposalDictionaryDetails', `${fragment.group}.json`),
+          'utf8',
+        ),
+      )
+      expect(isProposalDictionaryFragment(rawFragment, fragment.group)).toBe(true)
+      return rawFragment
+    })
+    expect(fragmentFiles).toEqual(Array.from(expected.fragments))
   })
 
   it('garantit zéro reformulation dynamique dans src/domain/myCandidate/societyChoices.ts (aucun import de proposalReformulation ni reformulationLexicons)', () => {

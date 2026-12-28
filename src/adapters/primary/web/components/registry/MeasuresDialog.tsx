@@ -1,10 +1,11 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback } from 'react'
 import { X } from 'lucide-react'
 import type { MeasuresRequest } from '../../../../../application/use-cases/registry/queryRegistry'
 import { useAppContainer } from '../../context/AppContainerContext'
 import { MeasureList } from './MeasureList'
 import { CoverageRate } from './CoverageRate'
 import { useAsyncLoad } from '../../hooks/useAsyncLoad'
+import { ModalDialog } from '../ui/ModalDialog'
 
 export interface MeasuresDialogProps extends MeasuresRequest {
   candidateName: string
@@ -27,25 +28,12 @@ export function MeasuresDialog({
   )
   const etat = useAsyncLoad(charger)
 
-  useEffect(() => {
-    const surTouche = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', surTouche)
-    return () => window.removeEventListener('keydown', surTouche)
-  }, [onClose])
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Mesures recensées — ${candidateName} — ${axisLabel}`}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
+    <ModalDialog
+      label={`Mesures recensées — ${candidateName} — ${axisLabel}`}
+      onClose={onClose}
+      panelClassName="space-y-3 text-left"
     >
-      <div className="max-h-[90vh] w-full max-w-2xl space-y-3 overflow-y-auto rounded-2xl border border-line bg-surface p-5 text-left shadow-xl sm:p-6">
         <div className="flex items-start justify-between gap-3 border-b border-line pb-3">
           <div>
             <h2 className="text-base font-extrabold text-ink">Mesures recensées — {candidateName}</h2>
@@ -53,7 +41,6 @@ export function MeasuresDialog({
           </div>
           <button
             type="button"
-            autoFocus
             onClick={onClose}
             aria-label="Fermer la liste des mesures"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line text-ink-soft hover:bg-neutre-soft hover:text-ink"
@@ -63,7 +50,6 @@ export function MeasuresDialog({
         </div>
         <CoverageRate candidateId={candidateId} />
         <MeasureList state={etat} />
-      </div>
-    </div>
+    </ModalDialog>
   )
 }

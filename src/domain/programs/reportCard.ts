@@ -221,10 +221,10 @@ export function createReportCardModule(ctx: ProgramsContext) {
   ): string {
     const parties = [ouverture]
     if (positifs.length > 0) {
-      parties.push(`Point fort : ${lowercase(positifs[0].title).replace(/\.$/, '')}.`)
+      parties.push(`Point fort : ${lowercase(positifs[0]!.title).replace(/\.$/, '')}.`)
     }
     if (negatifs.length > 0) {
-      parties.push(`À corriger : ${lowercase(negatifs[0].title).replace(/\.$/, '')}.`)
+      parties.push(`À corriger : ${lowercase(negatifs[0]!.title).replace(/\.$/, '')}.`)
     }
     parties.push(CONSEIL[mention.level])
     return parties.join(' ')

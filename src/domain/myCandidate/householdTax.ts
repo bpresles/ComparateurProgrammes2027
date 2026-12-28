@@ -3,6 +3,13 @@ import type { TaxSchedulesByCandidate } from '../macroeconomics/taxBrackets'
 import { createDistributionModule, type DistributionModule } from '../macroeconomics/distribution'
 import type { DistributionCalibration } from '../shared/dataContracts'
 import type { ReferenceTaxationData, ReferenceAgeBracket } from './contracts'
+import {
+  HOUSEHOLD_LIMITS,
+  isBoxLEligible,
+  isEmploymentStatus,
+  isHouseholdHousing,
+  isWealthExposure,
+} from './householdProfile'
 
 export type FamilyStatus = 'celibataire' | 'couple' | 'parent_isole' | 'veuf'
 
@@ -126,16 +133,37 @@ export function createHouseholdTaxModule(deps: {
     highEnergySpending: boolean
   } {
     const revenuNetImposable = Number.isFinite(profil.taxableNetIncome)
-      ? clamp(profil.taxableNetIncome, 0, 1_000_000)
-      : 0
-    const age = Number.isFinite(profil.age) ? clamp(Math.round(profil.age), 18, 95) : 40
-    const rawEnfants = Number.isFinite(profil.childCount) ? clamp(Math.round(profil.childCount), 0, 8) : 0
-    const nbEnfants = profil.familyStatus === 'parent_isole' ? Math.max(1, rawEnfants) : rawEnfants
-    const nbEnfants14Plus = clamp(Math.round(profil.children14PlusCount ?? 0), 0, nbEnfants)
-    const statutPro: EmploymentStatus = profil.employmentStatus ?? (age >= 65 ? 'retraite' : 'salarie_prive')
-    const caseLEligible =
-      (profil.familyStatus === 'celibataire' || profil.familyStatus === 'veuf') &&
-      nbEnfants === 0
+      ? clamp(
+          profil.taxableNetIncome,
+          HOUSEHOLD_LIMITS.taxableNetIncome.min,
+          HOUSEHOLD_LIMITS.taxableNetIncome.max,
+        )
+      : HOUSEHOLD_LIMITS.taxableNetIncome.min
+    const age = Number.isFinite(profil.age)
+      ? clamp(Math.round(profil.age), HOUSEHOLD_LIMITS.age.min, HOUSEHOLD_LIMITS.age.max)
+      : 40
+    const rawEnfants = Number.isFinite(profil.childCount)
+      ? clamp(
+          Math.round(profil.childCount),
+          HOUSEHOLD_LIMITS.childCount.min,
+          HOUSEHOLD_LIMITS.childCount.max,
+        )
+      : HOUSEHOLD_LIMITS.childCount.min
+    const nbEnfants =
+      profil.familyStatus === 'parent_isole'
+        ? Math.max(HOUSEHOLD_LIMITS.parentIsoleMinChildCount, rawEnfants)
+        : rawEnfants
+    const nbEnfants14Plus = clamp(
+      Math.round(profil.children14PlusCount ?? 0),
+      HOUSEHOLD_LIMITS.children14PlusCount.min,
+      nbEnfants,
+    )
+    const statutPro: EmploymentStatus = isEmploymentStatus(profil.employmentStatus)
+      ? profil.employmentStatus
+      : age >= 65
+        ? 'retraite'
+        : 'salarie_prive'
+    const caseLEligible = isBoxLEligible(profil.familyStatus, nbEnfants)
 
     return {
       taxableNetIncome: revenuNetImposable,
@@ -147,8 +175,8 @@ export function createHouseholdTaxModule(deps: {
       children14PlusCount: nbEnfants14Plus,
       boxL: caseLEligible && Boolean(profil.boxL),
       hadThreeOrMoreChildren: Boolean(profil.hadThreeOrMoreChildren),
-      housing: profil.housing ?? 'non_precise',
-      wealthExposure: profil.wealthExposure ?? 'standard',
+      housing: isHouseholdHousing(profil.housing) ? profil.housing : 'non_precise',
+      wealthExposure: isWealthExposure(profil.wealthExposure) ? profil.wealthExposure : 'standard',
       highEnergySpending: Boolean(profil.highEnergySpending),
     }
   }
@@ -163,8 +191,17 @@ export function createHouseholdTaxModule(deps: {
   function computeTaxShares(
     profil: Pick<HouseholdProfile, 'familyStatus' | 'childCount' | 'boxL'>,
   ): number {
-    const n = Number.isFinite(profil.childCount) ? clamp(Math.round(profil.childCount), 0, 8) : 0
-    const nbEnfants = profil.familyStatus === 'parent_isole' ? Math.max(1, n) : n
+    const n = Number.isFinite(profil.childCount)
+      ? clamp(
+          Math.round(profil.childCount),
+          HOUSEHOLD_LIMITS.childCount.min,
+          HOUSEHOLD_LIMITS.childCount.max,
+        )
+      : HOUSEHOLD_LIMITS.childCount.min
+    const nbEnfants =
+      profil.familyStatus === 'parent_isole'
+        ? Math.max(HOUSEHOLD_LIMITS.parentIsoleMinChildCount, n)
+        : n
 
     let parts =
       profil.familyStatus === 'couple' ||
@@ -196,9 +233,22 @@ export function createHouseholdTaxModule(deps: {
   function computeConsumptionUnits(
     profil: Pick<HouseholdProfile, 'familyStatus' | 'childCount' | 'children14PlusCount'>,
   ): number {
-    const rawN = Number.isFinite(profil.childCount) ? clamp(Math.round(profil.childCount), 0, 8) : 0
-    const n = profil.familyStatus === 'parent_isole' ? Math.max(1, rawN) : rawN
-    const n14Plus = clamp(Math.round(profil.children14PlusCount ?? 0), 0, n)
+    const rawN = Number.isFinite(profil.childCount)
+      ? clamp(
+          Math.round(profil.childCount),
+          HOUSEHOLD_LIMITS.childCount.min,
+          HOUSEHOLD_LIMITS.childCount.max,
+        )
+      : HOUSEHOLD_LIMITS.childCount.min
+    const n =
+      profil.familyStatus === 'parent_isole'
+        ? Math.max(HOUSEHOLD_LIMITS.parentIsoleMinChildCount, rawN)
+        : rawN
+    const n14Plus = clamp(
+      Math.round(profil.children14PlusCount ?? 0),
+      HOUSEHOLD_LIMITS.children14PlusCount.min,
+      n,
+    )
     const nMoins14 = n - n14Plus
     const couple = profil.familyStatus === 'couple' ? 1 : 0
     return 1.0 + 0.5 * couple + 0.3 * nMoins14 + 0.5 * n14Plus
@@ -295,10 +345,10 @@ export function createHouseholdTaxModule(deps: {
 
     for (let i = 0; i < bareme.thresholds.length; i++) {
       const plancher = bareme.thresholds[i]
-      const plafond = i + 1 < bareme.thresholds.length ? bareme.thresholds[i + 1] : Number.POSITIVE_INFINITY
-      if (r <= plancher) break
+      const plafond = i + 1 < bareme.thresholds.length ? bareme.thresholds[i + 1]! : Number.POSITIVE_INFINITY
+      if (plancher === undefined || r <= plancher) break
       const baseTranche = Math.min(r, plafond) - plancher
-      impot += baseTranche * (bareme.rate[i] / 100)
+      impot += baseTranche * ((bareme.rate[i] ?? 0) / 100)
     }
     return impot
   }
@@ -386,12 +436,13 @@ export function createHouseholdTaxModule(deps: {
     if (nbEnfants < 2) return 0
     const enfSupp = Math.max(0, nbEnfants - 2)
     const tranches = BENEFIT_SCHEDULES_2026.familyAllowances.brackets
-    const tranche = tranches.find((t) => revenuNetImposable <= t.baseCeiling + enfSupp * t.bonusPerExtraChild)
-      ?? tranches[tranches.length - 1]
+    if (tranches.length === 0) return 0
+    const tranche = (tranches.find((t) => revenuNetImposable <= t.baseCeiling + enfSupp * t.bonusPerExtraChild)
+      ?? tranches[tranches.length - 1])!
     const mensuelBase =
       tranche.monthlyAmount2Children + enfSupp * tranche.monthlyAmountPerExtraChild
     const nbMajorables = Math.min(nbEnfants14Plus, nbEnfants - (nbEnfants === 2 ? 1 : 0))
-    const coefTranche = tranche.monthlyAmount2Children / tranches[0].monthlyAmount2Children
+    const coefTranche = tranche.monthlyAmount2Children / tranches[0]!.monthlyAmount2Children
     const majorationMensuelle =
       nbMajorables * BENEFIT_SCHEDULES_2026.familyAllowances.monthlyAge14Bonus * coefTranche
     return (mensuelBase + majorationMensuelle) * 12
@@ -440,12 +491,13 @@ export function createHouseholdTaxModule(deps: {
   } {
     const { bounds } = erfs2026Distribution()
     const n = bounds.length - 1
+    if (n <= 0) return { initialClass: 0, quantile: 0.5, decile: 1 }
     const val = Math.max(0, niveauVieParUc)
     let bas = 0
     let haut = n - 1
     while (bas < haut) {
       const milieu = (bas + haut + 1) >> 1
-      if (bounds[milieu] <= val) bas = milieu
+      if (bounds[milieu]! <= val) bas = milieu
       else haut = milieu - 1
     }
     const classeInitiale = clamp(bas, 0, n - 1)

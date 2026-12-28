@@ -1,10 +1,11 @@
 import { AlertTriangle, ArrowRight } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
 import type { MyCandidateRankingRow, MyCandidateResult } from '../../../../../domain/myCandidate/orchestration'
 import type { CandidateId } from '../../../../../domain/shared/types'
 import { candidateUrl, programCategoryUrl } from '../../../../../domain/navigation/routes'
+import { useRovingFocus } from '../../hooks/useRovingFocus'
 import { InternalLink } from '../ui/InternalLink'
 import { AnonymousShareButton } from './AnonymousShareButton'
 
@@ -18,7 +19,7 @@ export function togglePodiumSelection(
 ): CandidateId[] {
   if (selection.includes(id)) return selection.filter((x) => x !== id)
   if (selection.length < 2) return [...selection, id]
-  return [selection[0], id]
+  return [selection[0]!, id]
 }
 
 interface Props {
@@ -48,6 +49,7 @@ export function HeroResultCard({
   const { repositories } = useAppContainer()
   const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const titreId = useId()
+  const tabsBaseId = useId()
   const top3 = result.ranking.slice(0, 3)
   const cleTop3 = top3.map((c) => c.candidateId).join(',')
   const [indexPodiumActif, setIndexPodiumActif] = useState<0 | 1 | 2>(initialPodiumIndex)
@@ -62,9 +64,26 @@ export function HeroResultCard({
   }
 
   const leader = result.ranking[0]
+  const indexValide: 0 | 1 | 2 = top3[indexPodiumActif] ? indexPodiumActif : 0
+  const tabId = (index: 0 | 1 | 2) => `${tabsBaseId}-tab-${index}`
+  const panelId = `${tabsBaseId}-panel`
+  const selectionnerMarche = (idx: 0 | 1 | 2, cand: MyCandidateRankingRow) => {
+    setIndexPodiumActif(idx)
+    onSelectCandidate?.(cand.candidateId)
+  }
+  const tabsRef = useRef<HTMLDivElement>(null)
+  const tabs = useRovingFocus<HTMLDivElement>({
+    containerRef: tabsRef,
+    count: top3.length,
+    activeIndex: indexValide,
+    onSelect: (index) => {
+      const cand = top3[index]
+      if (cand) selectionnerMarche(index as 0 | 1 | 2, cand)
+    },
+    orientation: 'horizontal',
+  })
   if (!leader) return null
 
-  const indexValide: 0 | 1 | 2 = top3[indexPodiumActif] ? indexPodiumActif : 0
   const candidatActif = top3[indexValide] ?? leader
 
   const badgeLeader =
@@ -93,11 +112,6 @@ export function HeroResultCard({
   const nomSel1 =
     top3.find((c) => c.candidateId === selectionCompare[1])?.lastName ?? ''
 
-  const selectionnerMarche = (idx: 0 | 1 | 2, cand: MyCandidateRankingRow) => {
-    setIndexPodiumActif(idx)
-    onSelectCandidate?.(cand.candidateId)
-  }
-
   const renderStep = (
     cand: MyCandidateRankingRow | undefined,
     idx: 0 | 1 | 2,
@@ -113,8 +127,13 @@ export function HeroResultCard({
       <button
         type="button"
         role="tab"
+        id={tabId(idx)}
         aria-selected={estActif}
+        aria-controls={panelId}
+        tabIndex={idx === tabs.tabbableIndex ? 0 : -1}
+        data-roving-index={idx}
         onClick={() => selectionnerMarche(idx, cand)}
+        onKeyDown={(event) => tabs.handleKeyDown(event, idx)}
         className="group flex w-full cursor-pointer flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         <div
@@ -189,6 +208,13 @@ export function HeroResultCard({
         )}
       </div>
 
+      <div
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={tabId(indexValide)}
+        tabIndex={0}
+        className="focus:outline-none"
+      >
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
@@ -273,9 +299,11 @@ export function HeroResultCard({
           </li>
         )}
       </ul>
+      </div>
 
       {/* Podium visuel olympique interactif en 3 marches : 2e | 1er | 3e */}
       <div
+        ref={tabsRef}
         role="tablist"
         aria-label="Podium des trois premiers candidats"
         className="mt-5 grid grid-cols-3 items-end gap-2 sm:gap-4"

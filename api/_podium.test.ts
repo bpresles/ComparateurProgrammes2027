@@ -52,9 +52,9 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     expect(decoded!.scenario).toBe('rupture')
     expect(decoded!.horizon).toBe(2035)
     expect(decoded!.podium.map((p) => p.meta.id)).toEqual(['melenchon', 'glucksmann', 'polony'])
-    expect(decoded!.podium[0].scoreText).toBe('68,4 %')
-    expect(decoded!.podium[2].scoreGlobal).toBe(-4.5)
-    expect(decoded!.podium[2].scoreText).toBe('-4,5 %')
+    expect(decoded!.podium[0]!.scoreText).toBe('68,4 %')
+    expect(decoded!.podium[2]!.scoreGlobal).toBe(-4.5)
+    expect(decoded!.podium[2]!.scoreText).toBe('-4,5 %')
     expect(decoded!.top5Priorities.map((c) => c.id)).toEqual([
       'education',
       'sante',
@@ -90,11 +90,12 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       top5Priorities: ['education', 'sante', 'economie', 'famille', 'ecologie'],
     })
 
-    const res = getPodium(
+    const res = await getPodium(
       new Request(`https://comparateur-programmes-2027.balivernologie.info/api/podium?r=${token}`),
     )
     expect(res.status).toBe(200)
     expect(res.headers.get('Content-Type')).toContain('text/html')
+    expect(res.headers.get('X-Robots-Tag')).toBe('noindex, follow')
 
     const html = await res.text()
     expect(html).toContain(
@@ -106,7 +107,7 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     expect(html).toContain('name="OAI-SearchBot" content="noindex, follow"')
     expect(html).toContain('name="ClaudeBot" content="noindex, follow"')
     expect(html).toContain('name="PerplexityBot" content="noindex, follow"')
-    expect(html).not.toContain('name="robots" content="noindex')
+    expect(html).toContain('name="robots" content="noindex, follow"')
     expect(html).toContain('name="twitter:card" content="summary_large_image"')
     expect(html).toContain(
       `property="og:image" content="https://comparateur-programmes-2027.balivernologie.info/og/podium/${token}/card.png"`,
@@ -127,18 +128,19 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     expect(html).toContain('href="/qui-veut-etre-mon-president"')
     expect(Number(res.headers.get('Content-Length'))).toBeGreaterThan(500)
 
-    const resHead = headPodium(
+    const resHead = await headPodium(
       new Request(`https://comparateur-programmes-2027.balivernologie.info/api/podium?r=${token}`, {
         method: 'HEAD',
       }),
     )
     expect(resHead.status).toBe(200)
     expect(resHead.headers.get('Content-Type')).toContain('text/html')
+    expect(resHead.headers.get('X-Robots-Tag')).toBe('noindex, follow')
     expect(Number(resHead.headers.get('Content-Length'))).toBeGreaterThan(500)
     expect((await resHead.arrayBuffer()).byteLength).toBe(0)
 
     // Fallback propre si token invalide
-    const resInvalide = getPodium(
+    const resInvalide = await getPodium(
       new Request('https://comparateur-programmes-2027.balivernologie.info/api/podium?r=invalide'),
     )
     expect(resInvalide.status).toBe(200)
@@ -167,7 +169,7 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
       'emploi',
     ])
 
-    const res = getPodium(new Request(`http://localhost:5173/api/podium?r=${token}`))
+    const res = await getPodium(new Request(`http://localhost:5173/api/podium?r=${token}`))
     expect(res.status).toBe(200)
     expect(res.headers.get('Cache-Control')).toBe(
       'public, s-maxage=86400, stale-while-revalidate=604800',
@@ -212,7 +214,8 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     // Signature magique PNG : 0x89 0x50 0x4E 0x47
     expect(Array.from(bytes.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
 
-    const resHeadOg = headOgPodium()
+    const validOgUrl = `https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=${token}`
+    const resHeadOg = await headOgPodium(new Request(validOgUrl, { method: 'HEAD' }))
     expect(resHeadOg.status).toBe(200)
     expect(resHeadOg.headers.get('Content-Type')).toContain('image/png')
     expect(resHeadOg.headers.get('Access-Control-Allow-Origin')).toBe('*')
@@ -221,14 +224,29 @@ describe('Open Graph dynamique du podium (/api/podium & /api/og-podium)', () => 
     )
     expect((await resHeadOg.arrayBuffer()).byteLength).toBe(0)
 
-    // Fallback générique si token absent ou invalide
-    const resFallback = await getOgPodium(
-      new Request('https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=invalide'),
-    )
-    expect(resFallback.status).toBe(200)
-    expect(resFallback.headers.get('Content-Type')).toContain('image/png')
-    const bytesFallback = new Uint8Array(await resFallback.arrayBuffer())
-    expect(bytesFallback.length).toBeGreaterThan(5_000)
-    expect(Array.from(bytesFallback.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
+    // Jeton absent, malformé ou invalide : redirection immédiate vers l'image statique,
+    // sans rendu Satori/WASM, et HEAD aligné sur GET.
+    for (const query of [
+      'https://comparateur-programmes-2027.balivernologie.info/api/og-podium',
+      'https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=',
+      'https://comparateur-programmes-2027.balivernologie.info/api/og-podium?r=invalide',
+    ]) {
+      const resFallback = await getOgPodium(new Request(query))
+      expect(resFallback.status).toBe(302)
+      expect(resFallback.headers.get('Location')).toBe('/og-image.png')
+      expect(resFallback.headers.get('Access-Control-Allow-Origin')).toBe('*')
+      expect(resFallback.headers.get('Cache-Control')).toBe(
+        'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
+      )
+      expect((await resFallback.arrayBuffer()).byteLength).toBe(0)
+
+      const resHeadFallback = await headOgPodium(new Request(query, { method: 'HEAD' }))
+      expect(resHeadFallback.status).toBe(302)
+      expect(resHeadFallback.headers.get('Location')).toBe('/og-image.png')
+      expect(resHeadFallback.headers.get('Cache-Control')).toBe(
+        'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
+      )
+      expect((await resHeadFallback.arrayBuffer()).byteLength).toBe(0)
+    }
   })
 })

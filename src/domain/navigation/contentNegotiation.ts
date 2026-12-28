@@ -53,7 +53,9 @@ export function prefersMarkdown(acceptHeader: string | null): boolean {
     let q = 1
     let qInvalide = false
     for (let i = 1; i < parts.length; i++) {
-      const m = /^q\s*=\s*(.+)$/i.exec(parts[i])
+      const part = parts[i]
+      if (part === undefined) continue
+      const m = /^q\s*=\s*(.+)$/i.exec(part)
       if (!m) continue
       const parsed = Number(m[1])
       if (!Number.isFinite(parsed) || parsed < 0 || parsed > 1) {

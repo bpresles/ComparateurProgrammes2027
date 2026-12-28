@@ -1,5 +1,5 @@
 /** Adaptateur secondaire lisant la configuration du site depuis `process.env` / `import.meta.env`. */
-import type { SourceRepositoryPort } from '../../../application/ports/repositories'
+import type { SourceMetadataRepositoryPort } from '../../../application/ports/repositories'
 import type { SiteConfigPort } from '../../../application/ports/system'
 import {
   convertFrDateToIso,
@@ -8,7 +8,7 @@ import {
 } from '../../../domain/publication/siteConstants'
 
 export function createEnvSiteConfig(
-  sourcesPort?: SourceRepositoryPort,
+  sourcesPort?: Pick<SourceMetadataRepositoryPort, 'getVerificationDate'>,
   dateVerificationFallback = '',
 ): SiteConfigPort {
   return {

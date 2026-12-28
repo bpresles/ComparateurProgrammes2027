@@ -1,26 +1,39 @@
-/** Hook contrôleur mince de « Qui veut être mon président ? » déléguant aux cas d’usage injectés. */
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+/** Hook contrôleur mince de « Qui veut être mon président ? » : adaptateur React du réducteur pur. */
+import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from 'react'
 import type {
-  SeedsByDomain,
+  SocietyChoiceDraw,
   SocietyChoiceResponses,
 } from '../../../../domain/myCandidate/societyChoices'
 import type { ReferenceSampleProfile, LikertResponse } from '../../../../domain/myCandidate/contracts'
 import type { HouseholdProfile } from '../../../../domain/myCandidate/householdTax'
-import { DEFAULT_HORIZON, type ImpactHorizon } from '../../../../domain/myCandidate/householdImpact'
+import type { ImpactHorizon } from '../../../../domain/myCandidate/householdImpact'
 import {
   DEFAULT_ALPHA,
   DEFAULT_GAMMA,
+  type MyCandidateResult,
   type PreRetirementSnapshot,
 } from '../../../../domain/myCandidate/orchestration'
 import {
-  computeEffectiveStep,
+  createInitialMyCandidateState,
+  deriveDraft,
+  myCandidateReducer,
+  type MyCandidateAction,
+  type MyCandidateControllerDeps,
+  type MyCandidateControllerState,
+  type MyCandidateTransition,
+} from '../../../../domain/myCandidate/controller'
+import {
   buildProgressBarSteps,
+  computeEffectiveStep,
   type MyCandidateStep,
 } from '../../../../domain/myCandidate/journey'
-import { EMPTY_HOUSEHOLD_INPUT, type HouseholdInput } from '../../../../domain/myCandidate/householdProfile'
+import type { HouseholdInput } from '../../../../domain/myCandidate/householdProfile'
+import type { PersistedMyCandidateState } from '../../../../domain/myCandidate/draft'
 import type { ProgramCategoryId } from '../../../../domain/programs/types'
 import type { CandidateId, ExecutionScenario } from '../../../../domain/shared/types'
 import { useAppContainer, useMyCandidateContainer } from '../context/AppContainerContext'
+
+const BROUILLON_DEBOUNCE_MS = 250
 
 export function useMyCandidateController(scenario: ExecutionScenario) {
   const { history } = useAppContainer()
@@ -28,348 +41,233 @@ export function useMyCandidateController(scenario: ExecutionScenario) {
     diagnoseHousehold,
     generateSocietyDraw,
     computeMyCandidateResult,
-    manageDraft,
+    draftStorage,
   } = useMyCandidateContainer()
 
   const graineDefaut = generateSocietyDraw.getDefaultSeed()
+  const prioritesDefaut = computeMyCandidateResult.getDefaultPriorityOrder()
 
   const etatSauvegarde = useSyncExternalStore(
-    manageDraft.subscribe,
-    manageDraft.readClientSnapshot,
-    manageDraft.readServerSnapshot,
+    draftStorage.subscribe,
+    draftStorage.readClientSnapshot,
+    draftStorage.readServerSnapshot,
   )
-  const [aRestaure, setARestaure] = useState(false)
 
-  const [etape, setEtape] = useState<MyCandidateStep>(1)
-  const [profilActifId, setProfilActifId] = useState<string | null>(null)
-  const [saisieFoyer, setSaisieFoyer] = useState<HouseholdInput>(EMPTY_HOUSEHOLD_INPUT)
-  const [priorites, setPriorites] = useState<ProgramCategoryId[]>(() => [
-    ...computeMyCandidateResult.getDefaultPriorityOrder(),
-  ])
-  const [etape2Confirmee, setEtape2Confirmee] = useState(false)
-  const [graineTirage, setGraineTirage] = useState<number>(graineDefaut)
-  const [grainesParDomaine, setGrainesParDomaine] = useState<SeedsByDomain>({})
-  const [tirageInitialise, setTirageInitialise] = useState(false)
-  const [reponsesSociete, setReponsesSociete] = useState<SocietyChoiceResponses>({})
-  const [indexDomaineSociete, setIndexDomaineSociete] = useState(0)
-  const [horizon, setHorizon] = useState<ImpactHorizon>(DEFAULT_HORIZON)
-  const [masquerPerimetrePartiel, setMasquerPerimetrePartiel] = useState(false)
-  const [candidatDetailId, setCandidatDetailId] = useState<CandidateId | null>(null)
-  const [snapshotAvantRetraite, setSnapshotAvantRetraite] = useState<PreRetirementSnapshot | null>(
-    null,
+  const deps = useMemo<MyCandidateControllerDeps>(
+    () => ({
+      defaultDrawSeed: graineDefaut,
+      defaultPriorityOrder: prioritesDefaut,
+      newSeed: () => generateSocietyDraw.newSeed(),
+      arePrioritiesComplete: (priorities) =>
+        computeMyCandidateResult.arePrioritiesComplete(priorities),
+      buildProfile: (input) => diagnoseHousehold.buildProfile(input),
+      inputFromProfile: (profile) => diagnoseHousehold.inputFromProfile(profile),
+      deriveDomainSeed: (seed, domain) => generateSocietyDraw.deriveDomainSeed(seed, domain),
+      orderDomainSteps: (draw, priorities) =>
+        generateSocietyDraw.orderSteps(draw as SocietyChoiceDraw, priorities),
+      isSituationExplored: (response) => generateSocietyDraw.isSituationExplored(response),
+      adjustProfileChildren: (profile, delta) =>
+        computeMyCandidateResult.adjustProfileChildren(profile, delta),
+      adjustProfileIncome: (profile, direction) =>
+        computeMyCandidateResult.adjustProfileIncome(profile, direction),
+      toggleRetirementTransition: (profile, snapshot) =>
+        computeMyCandidateResult.toggleRetirementTransition(profile, snapshot),
+      generateDraw: (seed, seedsByDomain) =>
+        generateSocietyDraw.generateDraw(seed, seedsByDomain),
+    }),
+    [graineDefaut, prioritesDefaut, generateSocietyDraw, computeMyCandidateResult, diagnoseHousehold],
   )
-  const [resetKey, setResetKey] = useState(0)
 
-  if (etatSauvegarde !== null && !aRestaure) {
-    setARestaure(true)
-    setEtape(etatSauvegarde.step)
-    setProfilActifId(etatSauvegarde.activeProfileId)
-    setSaisieFoyer(etatSauvegarde.householdInput)
-    setPriorites([...etatSauvegarde.priorities])
-    setEtape2Confirmee(etatSauvegarde.step2Confirmed)
-    setGraineTirage(etatSauvegarde.drawSeed)
-    setGrainesParDomaine(etatSauvegarde.seedsByDomain ?? {})
-    setTirageInitialise(true)
-    setReponsesSociete(etatSauvegarde.societyResponses)
-    setHorizon(etatSauvegarde.horizon)
-    setMasquerPerimetrePartiel(etatSauvegarde.hidePartialScope)
-    setSnapshotAvantRetraite(etatSauvegarde.preRetirementSnapshot)
+  const initialState = useMemo(() => createInitialMyCandidateState(deps), [deps])
+
+  const [state, dispatch] = useReducer(
+    (current: MyCandidateControllerState, action: MyCandidateAction) =>
+      myCandidateReducer(current, action, deps).state,
+    initialState,
+  )
+
+  /** Calcule la transition depuis l’état du rendu courant, sans effet de bord. */
+  const transition = (action: MyCandidateAction): MyCandidateTransition => {
+    const next = myCandidateReducer(state, action, deps)
+    if (next.state !== state) dispatch(action)
+    return next
   }
 
+  // Restauration initiale d’un brouillon : déclenchée dès qu’un état persisté existe
+  // et n’a pas encore été repris (une seule fois, avant tout événement utilisateur).
+  const doitRestaurer = etatSauvegarde !== null && !state.restored
+  useEffect(() => {
+    if (doitRestaurer && etatSauvegarde) {
+      dispatch({ type: 'restore', draft: etatSauvegarde })
+    }
+  }, [doitRestaurer, etatSauvegarde])
+  const aRestaure = state.restored
+
   const profil = useMemo(
-    () => diagnoseHousehold.buildProfile(saisieFoyer),
-    [diagnoseHousehold, saisieFoyer],
+    () => diagnoseHousehold.buildProfile(state.householdInput),
+    [diagnoseHousehold, state.householdInput],
   )
   const champsManquants = useMemo(
-    () => diagnoseHousehold.listMissingFields(saisieFoyer),
-    [diagnoseHousehold, saisieFoyer],
+    () => diagnoseHousehold.listMissingFields(state.householdInput),
+    [diagnoseHousehold, state.householdInput],
   )
   const diagnostic = useMemo(
     () => (profil ? diagnoseHousehold.diagnose(profil) : null),
     [diagnoseHousehold, profil],
   )
 
-  const tirage = useMemo(
-    () => generateSocietyDraw.generateDraw(graineTirage, grainesParDomaine),
-    [generateSocietyDraw, graineTirage, grainesParDomaine],
+  const [detailsVersion, setDetailsVersion] = useState(0)
+
+  useEffect(
+    () => generateSocietyDraw.subscribeDetails(() => setDetailsVersion((version) => version + 1)),
+    [generateSocietyDraw],
   )
+
+  const tirage = useMemo(() => {
+    // Référencer la version force un nouveau tirage enrichi dès qu’un fragment arrive.
+    void detailsVersion
+    return generateSocietyDraw.generateDraw(state.drawSeed, state.seedsByDomain)
+  }, [generateSocietyDraw, state.drawSeed, state.seedsByDomain, detailsVersion])
   const etapesSociete = useMemo(
-    () => generateSocietyDraw.orderSteps(tirage, priorites),
-    [generateSocietyDraw, tirage, priorites],
+    () => generateSocietyDraw.orderSteps(tirage, state.priorities),
+    [generateSocietyDraw, tirage, state.priorities],
   )
   const nbExplorees = useMemo(
     () =>
       tirage.proposals.filter((p) =>
-        generateSocietyDraw.isSituationExplored(reponsesSociete[p.id]),
+        generateSocietyDraw.isSituationExplored(state.societyResponses[p.id]),
       ).length,
-    [generateSocietyDraw, tirage.proposals, reponsesSociete],
+    [generateSocietyDraw, tirage.proposals, state.societyResponses],
   )
 
   const etape1Valide = profil !== null
-  const etape2Valide = computeMyCandidateResult.arePrioritiesComplete(priorites)
-  const etape2Completee = etape1Valide && etape2Valide && etape2Confirmee
+  const etape2Valide = computeMyCandidateResult.arePrioritiesComplete(state.priorities)
+  const etape2Completee = etape1Valide && etape2Valide && state.step2Confirmed
   const etape3Valide = nbExplorees === tirage.proposals.length
 
   const etapeEffective = computeEffectiveStep({
-    step: etape,
+    step: state.step,
     step1Valid: etape1Valide,
     step2Completed: etape2Completee,
     step3Valid: etape3Valide,
   })
 
-  const resultat = useMemo(() => {
+  const indexDomaineEffectif = Math.max(
+    0,
+    Math.min(state.societyDomainIndex, Math.max(0, etapesSociete.length - 1)),
+  )
+  const domaineActif = etapesSociete[indexDomaineEffectif]?.domain
+
+  useEffect(() => {
+    if (etapeEffective === 3 && domaineActif) {
+      void generateSocietyDraw.loadDomainDetails(domaineActif).catch(() => {})
+    } else if (etapeEffective === 4) {
+      void generateSocietyDraw.loadAllDomainDetails().catch(() => {})
+    }
+  }, [etapeEffective, domaineActif, generateSocietyDraw])
+
+  const etatBrouillon = useMemo<PersistedMyCandidateState | null>(
+    () => deriveDraft(state, deps),
+    [state, deps],
+  )
+
+  const resultat = useMemo<MyCandidateResult | null>(() => {
     if (
       etapeEffective !== 4 ||
       !profil ||
-      !computeMyCandidateResult.arePrioritiesComplete(priorites) ||
+      !computeMyCandidateResult.arePrioritiesComplete(state.priorities) ||
       !etape3Valide
     ) {
       return null
     }
     return computeMyCandidateResult.execute({
       profile: profil,
-      priorities: priorites,
+      priorities: state.priorities,
       scenario,
       evaluationMode: 'fond',
       alpha: DEFAULT_ALPHA,
       gamma: DEFAULT_GAMMA,
-      horizon,
-      hidePartialScope: masquerPerimetrePartiel,
-      societyResponses: reponsesSociete,
+      horizon: state.horizon,
+      hidePartialScope: state.hidePartialScope,
+      societyResponses: state.societyResponses,
       societyProposals: tirage.proposals,
-      societyDrawSeed: graineTirage,
+      societyDrawSeed: state.drawSeed,
     })
   }, [
     etapeEffective,
     profil,
-    priorites,
+    state.priorities,
     etape3Valide,
     computeMyCandidateResult,
     scenario,
-    horizon,
-    masquerPerimetrePartiel,
-    reponsesSociete,
+    state.horizon,
+    state.hidePartialScope,
+    state.societyResponses,
     tirage.proposals,
-    graineTirage,
+    state.drawSeed,
   ])
 
   useEffect(() => {
-    if (etapeEffective === 4 && resultat !== null && profil !== null) {
-      manageDraft.save({
-        version: 4,
-        step: 4,
-        activeProfileId: profilActifId,
-        householdInput: saisieFoyer,
-        priorities: priorites,
-        step2Confirmed: etape2Confirmee,
-        drawSeed: graineTirage,
-        ...(Object.keys(grainesParDomaine).length > 0 ? { seedsByDomain: grainesParDomaine } : {}),
-        societyResponses: reponsesSociete,
-        horizon,
-        hidePartialScope: masquerPerimetrePartiel,
-        preRetirementSnapshot: snapshotAvantRetraite,
-      })
-    }
-  }, [
-    manageDraft,
-    etapeEffective,
-    resultat,
-    profil,
-    profilActifId,
-    saisieFoyer,
-    priorites,
-    etape2Confirmee,
-    graineTirage,
-    grainesParDomaine,
-    reponsesSociete,
-    horizon,
-    masquerPerimetrePartiel,
-    snapshotAvantRetraite,
-  ])
+    if (etatBrouillon === null) return
+    const minuteur = setTimeout(() => {
+      draftStorage.save(etatBrouillon)
+    }, BROUILLON_DEBOUNCE_MS)
+    return () => clearTimeout(minuteur)
+  }, [etatBrouillon, draftStorage])
 
-  const allerEtape = (cible: MyCandidateStep) => {
-    if (cible === 2 && !etape1Valide) return
-    if (cible === 3 && !etape2Completee) return
-    if (cible === 4 && !(etape2Completee && etape3Valide)) return
-    setARestaure(true)
-    if (cible === 3 && !tirageInitialise) {
-      setGraineTirage(generateSocietyDraw.newSeed())
-      setGrainesParDomaine({})
-      setTirageInitialise(true)
-    }
-    setEtape(cible)
+  const allerEtape = (target: MyCandidateStep) => {
+    const next = transition({ type: 'gotoStep', target, seed: generateSocietyDraw.newSeed() })
+    if (next.state === state) return
+    if (next.draft) draftStorage.save(next.draft)
     history.scrollToTop()
   }
 
   const confirmerEtape2EtContinuer = () => {
-    if (!etape1Valide || !etape2Valide) return
-    setARestaure(true)
-    setEtape2Confirmee(true)
-    if (!tirageInitialise) {
-      setGraineTirage(generateSocietyDraw.newSeed())
-      setGrainesParDomaine({})
-      setTirageInitialise(true)
-    }
-    setEtape(3)
+    const next = transition({ type: 'confirmStep2', seed: generateSocietyDraw.newSeed() })
+    if (next.state === state) return
+    if (next.draft) draftStorage.save(next.draft)
     history.scrollToTop()
   }
-
-  const reinitialiserChoixSociete = () => {
-    setReponsesSociete({})
-    setIndexDomaineSociete(0)
-  }
-
-  const modifierSaisieFoyer = (s: HouseholdInput) => {
-    setARestaure(true)
-    setProfilActifId(null)
-    setSnapshotAvantRetraite(null)
-    setSaisieFoyer(s)
-  }
-
-  const allerDomaineIncomplet = () => {
-    const idx = etapesSociete.findIndex((e) =>
-      e.proposals.some((p) => !generateSocietyDraw.isSituationExplored(reponsesSociete[p.id])),
-    )
-    if (idx !== -1) setIndexDomaineSociete(idx)
-  }
-
-  const appliquerProfilType = (p: ReferenceSampleProfile) => {
-    setARestaure(true)
-    setProfilActifId(p.id)
-    setSnapshotAvantRetraite(null)
-    setSaisieFoyer({
-      taxableNetIncome: p.taxableNetIncome,
-      familyStatus: p.familyStatus,
-      childCount: p.childCount,
-      children14PlusCount: p.children14PlusCount,
-      hasChildUnder3: p.hasChildUnder3,
-      age: p.age,
-      employmentStatus: p.employmentStatus,
-      housing: p.housing,
-      highEnergySpending: p.highEnergySpending,
-    })
-    setPriorites([...p.priorities])
-    setResetKey((k) => k + 1)
-  }
-
-  const appliquerVarianteProfil = (nouveauProfil: HouseholdProfile) => {
-    setProfilActifId(null)
-    setSaisieFoyer(diagnoseHousehold.inputFromProfile(nouveauProfil))
-    setResetKey((k) => k + 1)
-  }
-
-  const gererAjustementEnfants = (delta: -1 | 1) => {
-    if (!profil) return
-    appliquerVarianteProfil(computeMyCandidateResult.adjustProfileChildren(profil, delta))
-  }
-
-  const gererAjustementRevenu = (direction: 'hausse' | 'baisse') => {
-    if (!profil) return
-    appliquerVarianteProfil(computeMyCandidateResult.adjustProfileIncome(profil, direction))
-  }
-
-  const gererBasculeRetraite = () => {
-    if (!profil) return
-    const suivant = computeMyCandidateResult.toggleRetirementTransition(
-      profil,
-      snapshotAvantRetraite,
-    )
-    setSnapshotAvantRetraite(suivant.snapshot)
-    appliquerVarianteProfil(suivant.profile)
-  }
-
-  const effacerFoyer = () => {
-    setProfilActifId(null)
-    setSnapshotAvantRetraite(null)
-    setSaisieFoyer(EMPTY_HOUSEHOLD_INPUT)
-    setResetKey((k) => k + 1)
-  }
-
-  const recommencerTout = () => {
-    manageDraft.clear()
-    setARestaure(true)
-    setProfilActifId(null)
-    setSnapshotAvantRetraite(null)
-    setSaisieFoyer(EMPTY_HOUSEHOLD_INPUT)
-    setPriorites([...computeMyCandidateResult.getDefaultPriorityOrder()])
-    setEtape2Confirmee(false)
-    setTirageInitialise(false)
-    setGraineTirage(graineDefaut)
-    setGrainesParDomaine({})
-    setReponsesSociete({})
-    setIndexDomaineSociete(0)
-    setHorizon(DEFAULT_HORIZON)
-    setMasquerPerimetrePartiel(false)
-    setCandidatDetailId(null)
-    setResetKey((k) => k + 1)
-    setEtape(1)
-    history.scrollToTop()
-  }
-
-  const repondreSociete = (propositionId: string, rep: LikertResponse) => {
-    setARestaure(true)
-    setReponsesSociete((prev) => ({ ...prev, [propositionId]: rep }))
-  }
-
-  const gererNouveauTirageDomaine = (domaine: ProgramCategoryId) => {
-    setARestaure(true)
-    const anciensIds = new Set((tirage.byDomain[domaine] ?? []).map((p) => p.id))
-    const precedente =
-      grainesParDomaine[domaine] ??
-      generateSocietyDraw.deriveDomainSeed(graineTirage, domaine)
-    const brute = generateSocietyDraw.newSeed()
-    const suivante = brute === precedente ? ((brute + 1) >>> 0) || 1 : brute
-    setGrainesParDomaine((prev) => ({ ...prev, [domaine]: suivante }))
-    setTirageInitialise(true)
-    setReponsesSociete((prev) => {
-      const filtre: SocietyChoiceResponses = {}
-      for (const [id, rep] of Object.entries(prev)) {
-        if (!anciensIds.has(id) && rep !== undefined) {
-          filtre[id] = rep
-        }
-      }
-      return filtre
-    })
-  }
-
-  const etapesChemin = buildProgressBarSteps({
-    step1Valid: etape1Valide,
-    step2Completed: etape2Completee,
-    step3Valid: etape3Valide,
-    step4Completed: etapeEffective === 4 && resultat !== null,
-  })
 
   return {
     etatSauvegarde,
     aRestaure,
-    setARestaure,
+    setARestaure: (value: boolean) => {
+      void value
+    },
     etapeEffective,
-    etapesChemin,
-    activeProfileId: profilActifId,
-    setProfilActifId,
-    householdInput: saisieFoyer,
-    setSaisieFoyer,
+    etapesChemin: buildProgressBarSteps({
+      step1Valid: etape1Valide,
+      step2Completed: etape2Completee,
+      step3Valid: etape3Valide,
+      step4Completed: etapeEffective === 4 && resultat !== null,
+    }),
+    activeProfileId: state.activeProfileId,
+    householdInput: state.householdInput,
     profile: profil,
     champsManquants,
     diagnosis: diagnostic,
-    priorities: priorites,
-    setPriorites,
-    step2Confirmed: etape2Confirmee,
-    setEtape2Confirmee,
+    priorities: state.priorities,
+    setPriorites: (priorities: readonly ProgramCategoryId[]) =>
+      transition({ type: 'setPriorities', priorities }),
+    step2Confirmed: state.step2Confirmed,
     draw: tirage,
     etapesSociete,
     nbExplorees,
-    societyResponses: reponsesSociete,
-    indexDomaineSociete,
-    setIndexDomaineSociete,
-    horizon,
-    setHorizon,
-    hidePartialScope: masquerPerimetrePartiel,
-    setMasquerPerimetrePartiel,
-    candidatDetailId,
-    setCandidatDetailId,
-    preRetirementSnapshot: snapshotAvantRetraite,
-    resetKey,
+    societyResponses: state.societyResponses,
+    indexDomaineSociete: state.societyDomainIndex,
+    setIndexDomaineSociete: (index: number) =>
+      transition({ type: 'setSocietyDomainIndex', index }),
+    horizon: state.horizon,
+    setHorizon: (horizon: ImpactHorizon) => transition({ type: 'setHorizon', horizon }),
+    hidePartialScope: state.hidePartialScope,
+    setMasquerPerimetrePartiel: (hide: boolean) =>
+      transition({ type: 'setHidePartialScope', hide }),
+    candidatDetailId: state.candidateDetailId,
+    setCandidatDetailId: (candidateId: CandidateId | null) =>
+      transition({ type: 'setCandidateDetailId', candidateId }),
+    preRetirementSnapshot: state.retirementSnapshot,
+    resetKey: state.resetKey,
     step1Valid: etape1Valide,
     etape2Valide,
     step2Completed: etape2Completee,
@@ -377,16 +275,39 @@ export function useMyCandidateController(scenario: ExecutionScenario) {
     result: resultat,
     allerEtape,
     confirmerEtape2EtContinuer,
-    reinitialiserChoixSociete,
-    modifierSaisieFoyer,
-    allerDomaineIncomplet,
-    appliquerProfilType,
-    gererAjustementEnfants,
-    gererAjustementRevenu,
-    gererBasculeRetraite,
-    effacerFoyer,
-    recommencerTout,
-    repondreSociete,
-    gererNouveauTirageDomaine,
+    reinitialiserChoixSociete: () => void transition({ type: 'resetSocietyChoices' }),
+    modifierSaisieFoyer: (input: HouseholdInput) => {
+      void transition({ type: 'setHouseholdInput', input })
+    },
+    allerDomaineIncomplet: () => void transition({ type: 'goToIncompleteDomain' }),
+    appliquerProfilType: (profile: ReferenceSampleProfile) => {
+      void transition({ type: 'applySampleProfile', profile })
+    },
+    gererAjustementEnfants: (delta: -1 | 1) => {
+      void transition({ type: 'adjustChildren', delta })
+    },
+    gererAjustementRevenu: (direction: 'hausse' | 'baisse') => {
+      void transition({ type: 'adjustIncome', direction })
+    },
+    gererBasculeRetraite: () => {
+      void transition({ type: 'toggleRetirement' })
+    },
+    effacerFoyer: () => {
+      void transition({ type: 'clearHousehold' })
+    },
+    recommencerTout: () => {
+      draftStorage.clear()
+      void transition({ type: 'restart' })
+      history.scrollToTop()
+    },
+    repondreSociete: (proposalId: string, response: LikertResponse) => {
+      void transition({ type: 'answerSociety', proposalId, response })
+    },
+    gererNouveauTirageDomaine: (domain: ProgramCategoryId) => {
+      void transition({ type: 'redrawDomain', domain, seed: generateSocietyDraw.newSeed() })
+    },
   }
 }
+
+export type MyCandidateController = ReturnType<typeof useMyCandidateController>
+export type { HouseholdProfile, PreRetirementSnapshot, SocietyChoiceResponses }

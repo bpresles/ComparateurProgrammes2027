@@ -745,6 +745,9 @@ export interface SourceReference {
   precision?: string
 }
 
+/** Vue allégée d’une source pour les écrans qui n’affichent que le lien bibliographique. */
+export type SourceSummary = Pick<SourceReference, 'id' | 'author' | 'title' | 'date' | 'url'>
+
 /** Composantes observées du niveau de vie utilisées pour répartir une mesure entre les quantiles. */
 export type DistributionComponent =
   | 'salaires'

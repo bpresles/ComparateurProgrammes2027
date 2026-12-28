@@ -2,7 +2,7 @@
 import { indexById } from '../shared/indexing'
 import type { MacroContext } from '../shared/dataContracts'
 import type { SeriesMetadata, CandidateProgram, SimulationResult, ExecutionScenario, SeriesId } from '../shared/types'
-import { createMacroEngine } from './engine'
+import { createMacroEngine, type MacroEngine } from './engine'
 
 export interface FullComparison {
   scenario: ExecutionScenario
@@ -17,18 +17,21 @@ export function computeComparison(
     baselineSeries: SeriesMetadata
     candidates: readonly CandidateProgram[]
     macroContext: MacroContext
-    engine?: ReturnType<typeof createMacroEngine>
+    engine?: MacroEngine
   },
 ): FullComparison {
   const moteur = deps.engine ?? createMacroEngine(deps.macroContext)
+  const baselinePoints = moteur.computeBaselineTrajectory()
   const baseline: SimulationResult = {
     id: deps.baselineSeries.id,
     name: deps.baselineSeries.name,
     scenario,
-    points: moteur.computeBaselineTrajectory(),
+    points: baselinePoints,
   }
 
-  const candidats = deps.candidates.map((candidat) => moteur.simulateProgram(candidat, scenario))
+  const candidats = deps.candidates.map((candidat) =>
+    moteur.simulateProgramFromBaseline(candidat, scenario, baselinePoints),
+  )
   const idsAttendus: SeriesId[] = [deps.baselineSeries.id, ...deps.candidates.map((c) => c.id)]
   const parId = indexById([baseline, ...candidats], (resultat) => resultat.id, idsAttendus)
 

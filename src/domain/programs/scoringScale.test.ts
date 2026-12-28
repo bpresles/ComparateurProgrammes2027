@@ -23,7 +23,7 @@ describe('noterSurEchelle', () => {
     const pas = cent - zero
     expect(computeScale.zeroBenchmark).toBe(zero)
     expect(computeScale.hundredBenchmark).toBe(cent)
-    for (const [fraction, note] of [[-0.5, -50], [0, 0], [0.5, 50], [1, 100], [1.5, 150]]) {
+    for (const [fraction, note] of [[-0.5, -50], [0, 0], [0.5, 50], [1, 100], [1.5, 150]] as const) {
       expect(scoreOnScale(zero + fraction * pas, computeScale)).toBeCloseTo(note, 10)
     }
   })

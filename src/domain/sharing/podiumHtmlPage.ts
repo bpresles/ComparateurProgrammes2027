@@ -26,12 +26,14 @@ export function buildOgPodiumDocument({
     ? `Mon podium 2027 : ${decoded.podium.map((p) => `#${p.rank} ${p.meta.lastName}`).join(' · ')}`
     : 'Qui veut être mon président ? — Simulation 2027'
 
-  const description = decoded
-    ? `🥇 ${decoded.podium[0].meta.name} (${decoded.podium[0].scoreText})` +
-      (decoded.podium[1] ? ` · 🥈 ${decoded.podium[1].meta.name} (${decoded.podium[1].scoreText})` : '') +
-      (decoded.podium[2] ? ` · 🥉 ${decoded.podium[2].meta.name} (${decoded.podium[2].scoreText})` : '') +
-      ` — ${PODIUM_SCENARIO_LABELS[decoded.scenario]}, horizon ${decoded.horizon}. Simulation 100 % anonyme.`
-    : 'Simulez gratuitement et anonymement quel programme de la présidentielle 2027 correspond le mieux à votre foyer et vos 18 priorités.'
+  const [premier, deuxieme, troisieme] = decoded?.podium ?? []
+  const description =
+    decoded && premier
+      ? `🥇 ${premier.meta.name} (${premier.scoreText})` +
+        (deuxieme ? ` · 🥈 ${deuxieme.meta.name} (${deuxieme.scoreText})` : '') +
+        (troisieme ? ` · 🥉 ${troisieme.meta.name} (${troisieme.scoreText})` : '') +
+        ` — ${PODIUM_SCENARIO_LABELS[decoded.scenario]}, horizon ${decoded.horizon}. Simulation 100 % anonyme.`
+      : 'Simulez gratuitement et anonymement quel programme de la présidentielle 2027 correspond le mieux à votre foyer et vos 18 priorités.'
 
   const pageUrl = decoded ? `${origin}/p/${decoded.token}` : `${origin}${CHEMIN_SIMULATEUR}`
   const imageUrl = decoded
@@ -60,6 +62,7 @@ export function buildOgPodiumDocument({
     <title>${escapeHtml(titre)} | ${siteName}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <meta name="robots" content="noindex, follow" />
     <meta name="googlebot" content="noindex, follow" />
     <meta name="bingbot" content="noindex, follow" />
     <meta name="GPTBot" content="noindex, follow" />

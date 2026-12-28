@@ -16,11 +16,19 @@ async function bootstrap() {
     window.location.search,
   )
 
+  const peutHydrater =
+    rootEl.hasChildNodes() &&
+    window.location.search === '' &&
+    ((routePrerendue !== undefined && routePrerendue === pathNormalise) ||
+      (routePrerendue === '/404' && etatActuel.view === 'introuvable'))
+
   let preloadReussi = true
-  try {
-    await preloadView(etatActuel.view)
-  } catch {
-    preloadReussi = false
+  if (peutHydrater) {
+    try {
+      await preloadView(etatActuel.view)
+    } catch {
+      preloadReussi = false
+    }
   }
 
   const app = (
@@ -31,14 +39,7 @@ async function bootstrap() {
     </StrictMode>
   )
 
-  const peutHydrater =
-    preloadReussi &&
-    rootEl.hasChildNodes() &&
-    window.location.search === '' &&
-    ((routePrerendue !== undefined && routePrerendue === pathNormalise) ||
-      (routePrerendue === '/404' && etatActuel.view === 'introuvable'))
-
-  if (peutHydrater) {
+  if (peutHydrater && preloadReussi) {
     hydrateRoot(rootEl, app)
   } else {
     createRoot(rootEl).render(app)

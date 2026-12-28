@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './adapters/primary/web/App.tsx'
-import { AppContainerProvider } from './adapters/primary/web/context/AppContainerContext'
+import { ContentContainerProvider } from './adapters/primary/web/context/AppContainerContext'
 import { createSsrContainer } from './composition/ssr'
 import type { StaticRoute } from './domain/navigation/routes'
 import type { AiExportJsonData } from './domain/publication/aiExports'
@@ -29,9 +29,9 @@ export function renderStaticPage(
   const headHtml = ssr.app.buildPageMetadata.serializeHead(meta)
   const html = renderToString(
     <StrictMode>
-      <AppContainerProvider container={ssr.app}>
+      <ContentContainerProvider container={ssr.app}>
         <App initialUrl={{ pathname, search: '' }} />
-      </AppContainerProvider>
+      </ContentContainerProvider>
     </StrictMode>,
   )
   return { headHtml, html }

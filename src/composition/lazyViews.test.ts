@@ -3,18 +3,35 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
   AppContainerProvider,
+  useContentContainer,
   useMethodologyContainer,
   useMyCandidateContainer,
   type AppContainer,
   type MethodologyContainer,
   type MyCandidateContainer,
 } from '../adapters/primary/web/context/AppContainerContext'
-import type { ProposalRepositoryPort } from '../application/ports/repositories'
-import type { ProposalDictionary } from '../domain/myCandidate/contracts'
-import { createLazyWebViews, type LazyViewLoaders } from './lazyViews'
+import type {
+  CandidateRepositoryPort,
+  ProgramRepositoryPort,
+  ProposalRepositoryPort,
+  SourceRepositoryPort,
+} from '../application/ports/repositories'
+import { createLazyWebViews, type LazyViewLoaders, type ProgramUseCasesModule } from './lazyViews'
 
 function makeFakeBase(label: string): AppContainer {
   return { label } as unknown as AppContainer
+}
+
+function makeFakeContentBase(label: string) {
+  const attachHeavy = mock(() => {})
+  const base = {
+    label,
+    repositories: {
+      candidates: {} as CandidateRepositoryPort,
+    },
+    buildPageMetadata: { attachHeavy },
+  } as unknown as AppContainer
+  return { base, attachHeavy }
 }
 
 function makeFakeLoaders(overrides?: Partial<LazyViewLoaders>): {
@@ -41,7 +58,45 @@ function makeFakeLoaders(overrides?: Partial<LazyViewLoaders>): {
     return createElement('div', { 'data-view': 'mon-candidat', 'data-container': ctx.tag })
   }
 
+  const FakeRankingPage = () => {
+    const ctx = useContentContainer()
+    const label = (ctx as unknown as { label: string }).label
+    return createElement('div', { 'data-view': 'classement', 'data-container': label })
+  }
+
+  const FakeReportCardPage = () => {
+    const ctx = useContentContainer()
+    const label = (ctx as unknown as { label: string }).label
+    return createElement('div', { 'data-view': 'appreciation', 'data-container': label })
+  }
+
+  const FakeProgramComparisonPage = () => {
+    const ctx = useContentContainer()
+    const label = (ctx as unknown as { label: string }).label
+    return createElement('div', { 'data-view': 'programmes', 'data-container': label })
+  }
+
+  const fakePrograms = { tag: 'programs' } as unknown as ProgramRepositoryPort
+  const fakeSources = { tag: 'sources' } as unknown as SourceRepositoryPort
+  const fakeUseCases = {
+    EvaluateDomainPrograms: class {},
+    GetRanking: class {},
+    GetCandidateReportCard: class {},
+  } as unknown as ProgramUseCasesModule
+
   const loaders: LazyViewLoaders = {
+    loadRankingPage: mock(async () => ({ RankingPage: FakeRankingPage })),
+    loadReportCardPage: mock(async () => ({ ReportCardPage: FakeReportCardPage })),
+    loadProgramComparisonPage: mock(async () => ({
+      ProgramComparisonPage: FakeProgramComparisonPage,
+    })),
+    loadProgramRepository: mock(async () => ({
+      createStaticProgramRepository: () => fakePrograms,
+    })),
+    loadSourceRepository: mock(async () => ({
+      createStaticSourceRepository: () => fakeSources,
+    })),
+    loadProgramUseCases: mock(async () => fakeUseCases),
     loadMethodologyPage: mock(async () => ({ MethodologyPage: FakeMethodologyPage })),
     loadSourcesPage: mock(async () => ({ SourcesPage: FakeSourcesPage })),
     loadMethodologyContainer: mock(async () => ({
@@ -59,10 +114,7 @@ function makeFakeLoaders(overrides?: Partial<LazyViewLoaders>): {
         return { tag: `cand:${label}` } as unknown as MyCandidateContainer
       },
     })),
-    loadProposalDictionary: mock(async () => ({ sources: [], byDomain: {} }) as unknown as ProposalDictionary),
-    loadProposalRepositoryFactory: mock(async () => ({
-      createProposalRepositoryFromDictionary: () => ({}) as ProposalRepositoryPort,
-    })),
+    loadProposalRepository: mock(async () => ({}) as ProposalRepositoryPort),
     ...overrides,
   }
 
@@ -181,12 +233,12 @@ describe('createLazyWebViews', () => {
   })
 
   it('nettoie la promesse rejetée et permet la reprise après échec réseau sur mon-candidat', async () => {
-    let dictCalls = 0
+    let repositoryCalls = 0
     const { loaders, seenBases } = makeFakeLoaders({
-      loadProposalDictionary: mock(async () => {
-        dictCalls += 1
-        if (dictCalls === 1) throw new Error('Erreur réseau simulée (mon-candidat)')
-        return { sources: [], byDomain: {} } as unknown as ProposalDictionary
+      loadProposalRepository: mock(async () => {
+        repositoryCalls += 1
+        if (repositoryCalls === 1) throw new Error('Erreur réseau simulée (mon-candidat)')
+        return {} as ProposalRepositoryPort
       }),
     })
     const { preloadView, lazyViews } = createLazyWebViews(loaders)
@@ -198,7 +250,7 @@ describe('createLazyWebViews', () => {
     expect(seenBases).toEqual([])
 
     await preloadView('mon-candidat', base)
-    expect(dictCalls).toBe(2)
+    expect(repositoryCalls).toBe(2)
     expect(seenBases).toEqual(['cand:retry-cand'])
 
     const html = renderToStaticMarkup(
@@ -224,5 +276,49 @@ describe('createLazyWebViews', () => {
     await Promise.all([preloadView('methode', base), preloadView('methode', base)])
     expect(loaders.loadMethodologyPage).toHaveBeenCalledTimes(1)
     expect(loaders.loadMethodologyContainer).toHaveBeenCalledTimes(1)
+  })
+
+  it('charge la famille classement avec le sous-conteneur complet et reprend après échec réseau', async () => {
+    let calls = 0
+    const { base, attachHeavy } = makeFakeContentBase('content-retry')
+    const FakeRankingAfterRetry = () => {
+      useContentContainer()
+      return createElement('div', { 'data-view': 'classement-ok' })
+    }
+    const { loaders } = makeFakeLoaders({
+      loadRankingPage: mock(async () => {
+        calls += 1
+        if (calls === 1) throw new Error('Erreur réseau simulée (classement)')
+        return { RankingPage: FakeRankingAfterRetry }
+      }),
+    })
+    const { preloadView, lazyViews } = createLazyWebViews(loaders)
+
+    await expect(preloadView('classement', base)).rejects.toThrow(
+      'Erreur réseau simulée (classement)',
+    )
+    await preloadView('classement', base)
+    expect(calls).toBe(2)
+    expect(loaders.loadProgramRepository).toHaveBeenCalledTimes(1)
+    expect(loaders.loadSourceRepository).toHaveBeenCalledTimes(1)
+    expect(attachHeavy).toHaveBeenCalledTimes(1)
+
+    const html = renderToStaticMarkup(
+      createElement(AppContainerProvider, {
+        container: base,
+        children: createElement(lazyViews.RankingView, {
+          comparison: {} as never,
+          domain: 'global-domaines',
+          criterion: 'programme',
+          horizon: '2027-2035',
+          onChangeHorizon: () => {},
+          evaluationMode: 'fond',
+          onChangeEvaluationMode: () => {},
+          onOpenProfile: () => {},
+          onNavigate: () => {},
+        }),
+      }),
+    )
+    expect(html).toContain('data-view="classement-ok"')
   })
 })

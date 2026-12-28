@@ -78,7 +78,7 @@ export function createMonitoringAnalyzer(sha256: (content: string | Uint8Array) 
     for (const block of blocks) {
       const mLoc = block.match(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+?)(?:\]\]>)?\s*<\/loc>/i)
       if (!mLoc) continue
-      const loc = decodeHtmlEntities(mLoc[1].trim())
+      const loc = decodeHtmlEntities(mLoc[1]!.trim())
       if (!loc) continue
       if (filterRegex && !filterRegex.test(loc)) continue
 
@@ -141,17 +141,19 @@ export function createMonitoringAnalyzer(sha256: (content: string | Uint8Array) 
       .replace(/<(script|style|noscript|svg|template|iframe|form)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
 
     const mMain = cleaned.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)
-    if (mMain && mMain[1].replace(/<[^>]+>/g, '').trim().length >= 200) {
-      return mMain[1]
+    const mainContent = mMain?.[1]
+    if (mainContent && mainContent.replace(/<[^>]+>/g, '').trim().length >= 200) {
+      return mainContent
     }
 
     const mArticle = cleaned.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)
-    if (mArticle && mArticle[1].replace(/<[^>]+>/g, '').trim().length >= 200) {
-      return mArticle[1]
+    const articleContent = mArticle?.[1]
+    if (articleContent && articleContent.replace(/<[^>]+>/g, '').trim().length >= 200) {
+      return articleContent
     }
 
     const mBody = cleaned.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)
-    const body = mBody ? mBody[1] : cleaned
+    const body = mBody?.[1] ?? cleaned
     return body.replace(/<(header|footer|nav|aside)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
   }
 
@@ -191,7 +193,8 @@ export function createMonitoringAnalyzer(sha256: (content: string | Uint8Array) 
     fingerprint: string
   } {
     const mTitle = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)
-    const title = mTitle ? decodeHtmlEntities(mTitle[1].replace(/\s+/g, ' ').trim()) : ''
+    const rawTitle = mTitle?.[1]
+    const title = rawTitle ? decodeHtmlEntities(rawTitle.replace(/\s+/g, ' ').trim()) : ''
 
     const area = extractMainHtmlArea(html)
     const textWithBreaks = area

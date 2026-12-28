@@ -43,6 +43,7 @@ export function createLocalStorageDraftStorage(
       }
       if (raw === lastRawCache) return lastStateCache
       lastRawCache = raw
+      // JSON corrompu ou version inconnue : `null` déterministe, sans supprimer le snapshot brut.
       lastStateCache = parseMyCandidateDraft(raw, validationContext)
       return lastStateCache
     },
@@ -50,6 +51,7 @@ export function createLocalStorageDraftStorage(
       const storage = getStorage()
       if (!storage) return null
       try {
+        // Ne supprime jamais la clé : un brouillon valide ou rejeté reste intact jusqu’à un save/clear explicite.
         return parseMyCandidateDraft(storage.getItem(MY_CANDIDATE_STORAGE_KEY), validationContext)
       } catch {
         return null

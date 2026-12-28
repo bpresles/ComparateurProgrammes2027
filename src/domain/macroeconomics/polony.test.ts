@@ -44,7 +44,7 @@ describe('Intégration documentaire de Natacha Polony', () => {
     expect(criteres['edu-c6']).toContain('bâti scolaire')
 
     const ret9 = POLONY_PENSIONS_MEASURES.find((m) => m.axisId === 'ret-9')!
-    expect(ret9.substanceImpacts?.[0].dimensionId).toBe('ret-d1')
+    expect(ret9.substanceImpacts?.[0]?.dimensionId).toBe('ret-d1')
   })
 
   it('retient les cibles officielles sans les transformer en coûts acquis', () => {
@@ -67,9 +67,9 @@ describe('Intégration documentaire de Natacha Polony', () => {
     expect(fam2.refs).toContain('POLONY_FESP_2026')
     expect(fam2.refs).toContain('COUR_COMPTES_SAP_2024')
     expect(fam2.refs).toContain('CARBONNIER_SAP_2009')
-    expect(fam2.substanceImpacts?.[0].evidenceLevel).toBe('debat-academique')
-    expect(fam2.substanceImpacts?.[0].theses?.favorableThesis.length).toBeGreaterThan(20)
-    expect(fam2.substanceImpacts?.[0].theses?.riskOrCritique.length).toBeGreaterThan(20)
+    expect(fam2.substanceImpacts?.[0]?.evidenceLevel).toBe('debat-academique')
+    expect(fam2.substanceImpacts?.[0]?.theses?.favorableThesis.length).toBeGreaterThan(20)
+    expect(fam2.substanceImpacts?.[0]?.theses?.riskOrCritique.length).toBeGreaterThan(20)
 
     const def6 = POLONY_DEFENSE_MEASURES.find((m) => m.axisId === 'def-6')!
     expect(def6.precisionLevel).toBe('mesure-concrete')
@@ -84,7 +84,7 @@ describe('Intégration documentaire de Natacha Polony', () => {
 
     const soc11 = THEMATIC_PROGRAMS.societe.measuresByCandidate.polony.find((m) => m.axisId === 'soc-11')!
     expect(soc11.precisionLevel).toBe('mesure-concrete')
-    expect(soc11.substanceImpacts?.[0].dimensionId).toBe('soc-d1')
-    expect(soc11.substanceImpacts?.[0].refs).toContain('DREES_NRPA_2026')
+    expect(soc11.substanceImpacts?.[0]?.dimensionId).toBe('soc-d1')
+    expect(soc11.substanceImpacts?.[0]?.refs).toContain('DREES_NRPA_2026')
   })
 })

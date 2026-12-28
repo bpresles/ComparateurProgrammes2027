@@ -1,6 +1,5 @@
-/** Adaptateur secondaire statique pour les candidats, la série de référence et les barèmes. */
+/** Adaptateur secondaire statique pour les candidats et la série de référence. */
 import type { CandidateRepositoryPort } from '../../../application/ports/repositories'
-import { TAX_SCHEDULES } from './data/taxBrackets'
 import {
   BASELINE_SERIES,
   CANDIDATES,
@@ -25,6 +24,5 @@ export function createStaticCandidateRepository(): CandidateRepositoryPort {
     getSpectrumOrder: () => LEFT_TO_RIGHT_SPECTRUM_ORDER,
     listCandidatesSpectrum: () => CANDIDATES_SPECTRUM,
     sortLeftToRight: (ids) => sortCandidatesLeftToRight(ids),
-    getTaxSchedules: () => TAX_SCHEDULES,
   }
 }

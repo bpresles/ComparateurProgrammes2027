@@ -3,31 +3,17 @@ import {
   ArrowRight,
   Award,
   BookOpen,
-  Briefcase,
   Columns3,
-  Factory,
-  GraduationCap,
   HeartPulse,
-  Hourglass,
   Info,
   Landmark,
-  Leaf,
   LineChart,
-  Palette,
   Scale,
-  Shield,
-  Globe,
-  Map,
-  House,
-  Baby,
-  Stamp,
-  Gavel,
-  ShieldAlert,
   TrendingUp,
   Users,
   Wallet,
 } from 'lucide-react'
-import { useAppContainer } from '../../context/AppContainerContext'
+import { useContentContainer } from '../../context/AppContainerContext'
 import { formatNumber, formatPts, scoreBarWidth } from '../../formatting/format'
 import {
   RANKING_CRITERIA,
@@ -42,7 +28,7 @@ import type {
   EconomyRankingSubView,
 } from '../../../../../domain/programs/domainRanking'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
-import type { ProgramCategoryIcon, EvaluationMode } from '../../../../../domain/programs/types'
+import type { EvaluationMode } from '../../../../../domain/programs/types'
 import type { CandidateId } from '../../../../../domain/shared/types'
 import {
   candidateUrl,
@@ -56,9 +42,10 @@ import {
 import { InternalLink } from '../ui/InternalLink'
 import { ExternalLinkIcon } from '../ui/ExternalLinkIcon'
 import { OutOfBoundsLabel } from '../ui/OutOfBoundsLabel'
+import { PROGRAM_CATEGORY_ICONS } from '../programCategoryIcons'
 import { GradeBadge, GradeStamp } from './GradeStamp'
 
-interface Props {
+export interface RankingPageProps {
   comparison: FullComparison
   domain: RankingDomain
   criterion: EconomyRankingSubView
@@ -68,27 +55,6 @@ interface Props {
   onChangeEvaluationMode: (m: EvaluationMode) => void
   onOpenProfile: (id: CandidateId) => void
   onNavigate: (href: string) => void
-}
-
-const ICONES_CATEGORIES: Record<ProgramCategoryIcon, typeof Factory> = {
-  Factory,
-  Briefcase,
-  Leaf,
-  GraduationCap,
-  HeartPulse,
-  Hourglass,
-  Scale,
-  Landmark,
-  Palette,
-  Shield,
-  Globe,
-  Map,
-  House,
-  Baby,
-  Stamp,
-  Gavel,
-  ShieldAlert,
-  Users,
 }
 
 const ICONES_CRITERES_MACRO = {
@@ -342,8 +308,8 @@ export function RankingPage({
   onChangeEvaluationMode,
   onOpenProfile,
   onNavigate,
-}: Props) {
-  const { repositories, getRanking } = useAppContainer()
+}: RankingPageProps) {
+  const { repositories, getRanking } = useContentContainer()
   const PROGRAM_CATEGORIES = repositories.programs.listCategories()
   const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
   const {
@@ -351,7 +317,6 @@ export function RankingPage({
     domainWeightLabel: DOMAIN_WEIGHT_LABEL,
     categoriesCount: CATEGORIES_COUNT,
   } = repositories.programs.getCategoryMetadata()
-  const SOURCES = repositories.sources.getSources()
 
   const estVueMacro = domain === 'economie' && criterion !== 'programme'
   const critereMacroActif: RankingCriterion | null =
@@ -496,7 +461,7 @@ export function RankingPage({
 
           {PROGRAM_CATEGORIES.map((cat) => {
             const actif = domain === cat.id
-            const Icone = ICONES_CATEGORIES[cat.icon]
+            const Icone = PROGRAM_CATEGORY_ICONS[cat.icon]
             return (
               <InternalLink
                 key={cat.id}
@@ -590,7 +555,7 @@ export function RankingPage({
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="font-semibold text-ink-soft">Référentiels :</span>
               {classementDomaine.categoryDef.institutionalFrameworks.map((refId) => {
-                const s = SOURCES[refId]
+                const s = repositories.sources.getSource(refId)
                 return (
                   <a
                     key={refId}
@@ -600,7 +565,7 @@ export function RankingPage({
                     title={`${s.author} — ${s.title}`}
                     className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand-soft"
                   >
-                    <span>{s.author.split('(')[0].split('/')[0].trim()}</span>
+                    <span>{(s.author.split('(')[0]?.split('/')[0] ?? '').trim()}</span>
                     <ExternalLinkIcon className="h-2.5 w-2.5" />
                   </a>
                 )

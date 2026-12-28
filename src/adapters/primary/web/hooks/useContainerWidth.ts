@@ -9,7 +9,9 @@ export function useContainerWidth<T extends HTMLElement>(defaut = 560): [RefObje
     const el = ref.current
     if (!el) return
     const obs = new ResizeObserver((entries) => {
-      const w = Math.floor(entries[0].contentRect.width)
+      const entry = entries[0]
+      if (!entry) return
+      const w = Math.floor(entry.contentRect.width)
       if (w > 0) setLargeur(w)
     })
     obs.observe(el)

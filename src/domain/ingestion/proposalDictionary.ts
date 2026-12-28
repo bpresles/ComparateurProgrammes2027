@@ -1,7 +1,13 @@
 /** Construction pure du dictionnaire pré-reformulé des propositions (offline CLI uniquement). */
 import type {
   ProposalDictionary,
+  ProposalDictionaryDetailsEntry,
   ProposalDictionaryEntry,
+  ProposalDictionaryFragment,
+  ProposalDictionaryIndex,
+  ProposalDictionaryIndexEntry,
+  ProposalIndexByCandidate,
+  ProposalDetailsByCandidate,
 } from '../myCandidate/contracts'
 import type { ProgramCategoryId } from '../programs/types'
 import type { MeasuresByAxis } from '../registry/registry'
@@ -31,6 +37,63 @@ export interface DictionarySyncSummary {
   readonly sourcesTotal: number
   readonly minPair: number
   readonly maxPair: number
+}
+
+/** Un fragment de détails regroupe ce nombre de domaines pour limiter les requêtes. */
+export const PROPOSAL_DICTIONARY_GROUP_SIZE = 3
+
+export interface ProposalDictionarySplit {
+  readonly index: ProposalDictionaryIndex
+  readonly fragments: readonly ProposalDictionaryFragment[]
+}
+
+/**
+ * Découpe déterministe du dictionnaire complet en index de tirage + fragments de détails.
+ * L’ordre des domaines et des entrées est préservé pour garantir des tirages identiques.
+ */
+export function splitProposalDictionary(
+  dictionary: ProposalDictionary,
+): ProposalDictionarySplit {
+  const domains = Object.keys(dictionary.byDomain) as ProgramCategoryId[]
+  const groups = {} as Record<ProgramCategoryId, string>
+  const indexByDomain = {} as Record<ProgramCategoryId, ProposalIndexByCandidate>
+  const fragmentsByGroup = new Map<
+    string,
+    Record<ProgramCategoryId, ProposalDetailsByCandidate>
+  >()
+
+  domains.forEach((domain, domainIndex) => {
+    const group = `group-${Math.floor(domainIndex / PROPOSAL_DICTIONARY_GROUP_SIZE) + 1}`
+    groups[domain] = group
+    const byCandidate = dictionary.byDomain[domain]
+    const indexCandidates = {} as Record<CandidateId, ProposalDictionaryIndexEntry[]>
+    const detailsCandidates = {} as Record<CandidateId, ProposalDictionaryDetailsEntry[]>
+
+    for (const [candidateId, entries] of Object.entries(byCandidate)) {
+      const candidate = candidateId as CandidateId
+      indexCandidates[candidate] = entries.map(
+        ({ id, axisId, statement, sourceIdx }) => ({ id, axisId, statement, sourceIdx }),
+      )
+      detailsCandidates[candidate] = entries.map(
+        ({ id, explanation, originalMeasure }) => ({ id, explanation, originalMeasure }),
+      )
+    }
+
+    indexByDomain[domain] = indexCandidates
+    const groupDomains =
+      fragmentsByGroup.get(group) ??
+      ({} as Record<ProgramCategoryId, ProposalDetailsByCandidate>)
+    groupDomains[domain] = detailsCandidates
+    fragmentsByGroup.set(group, groupDomains)
+  })
+
+  return {
+    index: { sources: [...dictionary.sources], groups, byDomain: indexByDomain },
+    fragments: [...fragmentsByGroup.entries()].map(([group, domainsMap]) => ({
+      group,
+      domains: domainsMap,
+    })),
+  }
 }
 
 /** Hash FNV-1a 32 bits déterministe pour répartir les variantes d’amorce à la 1re personne. */

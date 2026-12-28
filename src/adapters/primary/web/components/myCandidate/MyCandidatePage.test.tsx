@@ -3,6 +3,7 @@ import { renderToStaticMarkup as renderRaw } from 'react-dom/server'
 import type { ReactNode } from 'react'
 import { createWebTestContainer, createTestModules } from '../../../../../composition/testHelper'
 import { programCategoryUrl } from '../../../../../domain/navigation/routes'
+import { HOUSEHOLD_LIMITS } from '../../../../../domain/myCandidate/householdProfile'
 import { Header } from '../layout/Header'
 import { togglePodiumSelection, HeroResultCard } from './HeroResultCard'
 import { PersonalizedRanking } from './PersonalizedRanking'
@@ -120,13 +121,18 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     )
     expect(html).toContain('A eu 3 enfants ou plus')
     expect(html).toMatch(/aria-checked="true"[^>]*>50–64 ans</)
+
+    // Roving tabindex : un seul radio tabbable par groupe (3 groupes dans le formulaire)
+    const radios = html.match(/<button[^>]*role="radio"[^>]*>/g) ?? []
+    expect(radios.filter((bouton) => bouton.includes('tabindex="0"')).length).toBe(3)
+    expect(radios.filter((bouton) => bouton.includes('tabindex="-1"')).length).toBeGreaterThan(0)
   })
 
   it('rend SectionChoixSociete avec 18 domaines, 7 propositions empilées (1 par candidat) et les 5 boutons Likert à droite (Pas du tout d’accord, Pas d’avis en dernier)', () => {
     const tirage = generateSocietyDraw(DEFAULT_DRAW_SEED)
     const html = renderToStaticMarkup(
       <SocietyChoicesSection
-        priorities={SAMPLE_PROFILES[2].priorities}
+        priorities={SAMPLE_PROFILES[2]!.priorities}
         draw={tirage}
         responses={{}}
         onAnswer={noop}
@@ -166,7 +172,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     const propositionsTextes = [
       ...html.matchAll(/<p id="[^"]+"[^>]*>([\s\S]*?)<\/p>/g),
     ]
-      .map((m) => m[1])
+      .map((m) => m[1]!)
       .filter((t) => t.includes('font-bold text-ink-soft'))
     expect(propositionsTextes.length).toBe(7)
     for (const p of propositionsTextes) {
@@ -177,8 +183,8 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).not.toContain('anonymisées et reformulées')
 
     // Vérification du rendu des explications sous les 7 propositions du domaine actif
-    const premierDomaine = SAMPLE_PROFILES[2].priorities[0]
-    for (const p of tirage.byDomain[premierDomaine]) {
+    const premierDomaine = SAMPLE_PROFILES[2]!.priorities[0]!
+    for (const p of tirage.byDomain[premierDomaine]!) {
       expect(p.explanation.length).toBeGreaterThanOrEqual(60)
       expect(html).toContain(
         p.explanation.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
@@ -196,7 +202,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(interdits.test(texte)).toBe(false)
 
     const radios = [...html.matchAll(/<button[^>]*role="radio"[^>]*>([\s\S]*?)<\/button>/g)].map(
-      (m) => m[1].replace(/<[^>]+>/g, ' ').trim(),
+      (m) => m[1]!.replace(/<[^>]+>/g, ' ').trim(),
     )
     expect(radios.length).toBe(35)
     for (let i = 0; i < 7; i++) {
@@ -212,11 +218,11 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
 
   it('rend TiroirTransparence en SSR avec l’effet miroir a posteriori et la source d’origine', () => {
     const tirage = generateSocietyDraw(DEFAULT_DRAW_SEED)
-    const prop = tirage.proposals.find((p) => Boolean(p.sourceUrl)) ?? tirage.proposals[0]
+    const prop = tirage.proposals.find((p) => Boolean(p.sourceUrl)) ?? tirage.proposals[0]!
     const reponses = { [prop.id]: 'totalement_d_accord' as const }
     const resultat = computeMyCandidate({
-      profile: SAMPLE_PROFILES[2],
-      priorities: SAMPLE_PROFILES[2].priorities,
+      profile: SAMPLE_PROFILES[2]!,
+      priorities: SAMPLE_PROFILES[2]!.priorities,
       scenario: 'median',
       societyResponses: reponses,
       societyProposals: tirage.proposals,
@@ -233,6 +239,9 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     )
 
     expect(html).toContain('Effet miroir — Origine réelle des propositions évaluées (1)')
+    // Le titre reste en dehors du bouton de bascule (HTML valide)
+    expect(html).not.toMatch(/<button[^>]*>(?:(?!<\/button>)[\s\S])*<h2\b/)
+    expect(html).toMatch(/<button[^>]*aria-expanded="true"[^>]*aria-controls="[^"]+"/)
     expect(html).toContain('126')
     expect(html).toContain('propositions par')
     const cand = CANDIDATES.find((c) => c.id === prop.candidateId)!
@@ -268,6 +277,43 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(htmlXss).not.toContain('>Source<')
   })
 
+  it('aligne les attributs min/max du formulaire foyer sur les bornes canoniques', () => {
+    const html = renderToStaticMarkup(
+      <HouseholdForm
+        input={{
+          taxableNetIncome: 35_000,
+          familyStatus: 'couple',
+          childCount: 2,
+          age: 41,
+          children14PlusCount: 1,
+        }}
+        diagnosis={null}
+        onChange={noop}
+        onClear={noop}
+      />,
+    )
+    expect(html).toContain(`min="${HOUSEHOLD_LIMITS.taxableNetIncome.min}"`)
+    expect(html).toContain(`max="${HOUSEHOLD_LIMITS.taxableNetIncome.max}"`)
+    expect(html).toContain(
+      `min="${HOUSEHOLD_LIMITS.children14PlusCount.min}" max="2"`,
+    )
+
+    const htmlParentIsole = renderToStaticMarkup(
+      <HouseholdForm
+        input={{
+          taxableNetIncome: 20_000,
+          familyStatus: 'parent_isole',
+          childCount: 0,
+          age: 32,
+        }}
+        diagnosis={null}
+        onChange={noop}
+        onClear={noop}
+      />,
+    )
+    expect(htmlParentIsole).toMatch(/disabled=""[^>]*>[^<]*0<\/button>/)
+  })
+
   it('valide construireProfilFoyer (null si vide, 0 € valide, parent_isole 0 enfant invalide)', () => {
     expect(buildHouseholdProfile(EMPTY_HOUSEHOLD_INPUT)).toBeNull()
 
@@ -292,8 +338,8 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
 
   it('rend PonderationModele et ClassementPersonnalise sans sélecteur de scénario ni curseur range', () => {
     const resultat = computeMyCandidate({
-      profile: SAMPLE_PROFILES[2],
-      priorities: SAMPLE_PROFILES[2].priorities,
+      profile: SAMPLE_PROFILES[2]!,
+      priorities: SAMPLE_PROFILES[2]!.priorities,
       scenario: 'median',
     })
     const htmlPond = renderToStaticMarkup(<ModelWeighting result={resultat} />)
@@ -328,8 +374,8 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(togglePodiumSelection(['philippe'], 'lepen')).toEqual(['philippe', 'lepen'])
 
     const resultat = computeMyCandidate({
-      profile: SAMPLE_PROFILES[2],
-      priorities: SAMPLE_PROFILES[2].priorities,
+      profile: SAMPLE_PROFILES[2]!,
+      priorities: SAMPLE_PROFILES[2]!.priorities,
       scenario: 'median',
     })
 
@@ -346,13 +392,30 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html1).toContain('h-11')
     expect(html1).toContain('h-7')
 
+    // Motif ARIA tabs complet : roving tabindex, aria-controls et panneau lié
+    const onglets = [...html1.matchAll(/<button[^>]*role="tab"[^>]*>/g)].map((m) => m[0])
+    expect(onglets.length).toBe(3)
+    expect(onglets.filter((onglet) => onglet.includes('tabindex="0"')).length).toBe(1)
+    const panneau = /<div[^>]*role="tabpanel"[^>]*>/.exec(html1)?.[0]
+    expect(panneau).toBeDefined()
+    const panneauId = /id="([^"]+)"/.exec(panneau!)?.[1]
+    const panneauLabel = /aria-labelledby="([^"]+)"/.exec(panneau!)?.[1]
+    expect(panneauId).toBeTruthy()
+    expect(panneauLabel).toBeTruthy()
+    for (const onglet of onglets) {
+      expect(onglet).toContain(`aria-controls="${panneauId}"`)
+    }
+    expect(html1).toContain(`id="${panneauLabel}"`)
+    const idsHero = [...html1.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])
+    expect(idsHero.length).toBe(new Set(idsHero).size)
+
     const pressedTrue = html1.match(/aria-pressed="true"/g) ?? []
     const pressedFalse = html1.match(/aria-pressed="false"/g) ?? []
     expect(pressedTrue.length).toBe(2)
     expect(pressedFalse.length).toBe(1)
 
-    const id1 = resultat.ranking[0].candidateId
-    const id2 = resultat.ranking[1].candidateId
+    const id1 = resultat.ranking[0]!.candidateId
+    const id2 = resultat.ranking[1]!.candidateId
     expect(html1).toContain(`href="/?compare=${id1},${id2}"`)
     expect(html1).toContain(`href="/?compare=${id1},${id2}" rel="nofollow"`)
     expect(html1).not.toContain('/programmes/')
@@ -380,7 +443,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
       <HeroResultCard result={resultat} onNavigate={noop} initialPodiumIndex={1} />,
     )
     expect(html2).toContain('2ème candidat le plus favorable à votre profil et vos priorités')
-    expect(html2).toContain(`Bulletin de ${resultat.ranking[1].lastName}`)
+    expect(html2).toContain(`Bulletin de ${resultat.ranking[1]!.lastName}`)
     expect(html2).toContain('Avance de +')
     expect(html2).toContain('pt vs #1')
 
@@ -389,7 +452,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
       <HeroResultCard result={resultat} onNavigate={noop} initialPodiumIndex={2} />,
     )
     expect(html3).toContain('3ème candidat le plus favorable à votre profil et vos priorités')
-    expect(html3).toContain(`Bulletin de ${resultat.ranking[2].lastName}`)
+    expect(html3).toContain(`Bulletin de ${resultat.ranking[2]!.lastName}`)
     expect(html3).toContain('Avance de +')
     expect(html3).toContain('pt vs #1')
   })
@@ -421,7 +484,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
   })
 
   it('rend EncartImpactFoyer avec les services publics adaptés, le titre contestation renommé et SimulateurVariantesVie', () => {
-    const profil = SAMPLE_PROFILES[2]
+    const profil = SAMPLE_PROFILES[2]!
     const resultat = computeMyCandidate({
       profile: profil,
       priorities: profil.priorities,
@@ -462,7 +525,7 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
 
     const htmlRetraite = renderToStaticMarkup(
       <LifeVariantSimulator
-        profile={SAMPLE_PROFILES[4]}
+        profile={SAMPLE_PROFILES[4]!}
         simulatedRetirementActive={false}
         onAdjustChildren={noop}
         onAdjustIncome={noop}
@@ -474,8 +537,8 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
 
   it('rend MatricePriorites sans la bannière bleue choix de société et RadarPrioritesSvg (5 vs 18 branches, Top 3 vs 7, légende interactive)', () => {
     const resultat = computeMyCandidate({
-      profile: SAMPLE_PROFILES[2],
-      priorities: SAMPLE_PROFILES[2].priorities,
+      profile: SAMPLE_PROFILES[2]!,
+      priorities: SAMPLE_PROFILES[2]!.priorities,
       scenario: 'median',
     })
 
@@ -534,5 +597,13 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
     expect(html).toContain('href="/qui-veut-etre-mon-president"')
     expect(html).toContain('Qui veut être mon président ?')
     expect(html).toContain('aria-current="page"')
+
+    // Scénarios radio : navigation roving (un seul onglet tabbable dans le groupe)
+    const scenarios = html.match(/<button[^>]*role="radio"[^>]*>/g) ?? []
+    expect(scenarios.length).toBeGreaterThan(1)
+    expect(scenarios.filter((bouton) => bouton.includes('tabindex="0"')).length).toBe(1)
+    expect(scenarios.filter((bouton) => bouton.includes('tabindex="-1"')).length).toBe(
+      scenarios.length - 1,
+    )
   })
 })

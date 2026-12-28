@@ -11,19 +11,21 @@ const TITRES = {
 
 function SourceLinks({ refs }: { refs: readonly SourceId[] }) {
   const { repositories } = useAppContainer()
-  const SOURCES = repositories.sources.getSources()
-  return refs.map((id) => (
-    <a
-      key={id}
-      href={SOURCES[id].url}
-      target="_blank"
-      rel="noreferrer"
-      className="ml-1.5 inline-flex items-center gap-0.5 font-semibold text-brand hover:underline"
-    >
-      {SOURCES[id].author}
-      <ExternalLinkIcon className="h-2.5 w-2.5" />
-    </a>
-  ))
+  return refs.map((id) => {
+    const source = repositories.sources.getSource(id)
+    return (
+      <a
+        key={id}
+        href={source.url}
+        target="_blank"
+        rel="noreferrer"
+        className="ml-1.5 inline-flex items-center gap-0.5 font-semibold text-brand hover:underline"
+      >
+        {source.author}
+        <ExternalLinkIcon className="h-2.5 w-2.5" />
+      </a>
+    )
+  })
 }
 
 /** Précision sourcée sur une mesure, sans effet sur la simulation. */

@@ -8,6 +8,7 @@ import { MeasuresDialog } from './MeasuresDialog'
 import { MeasureList } from './MeasureList'
 import { RecordedMeasures } from './RecordedMeasures'
 import { CoverageRate, CoverageText } from './CoverageRate'
+import { ModalDialog } from '../ui/ModalDialog'
 
 afterEach(() => mock.restore())
 
@@ -130,17 +131,13 @@ const props = { ...demande, candidateName: 'Nom', axisLabel: 'Thème' }
 function preparer(etat: asyncLoadModule.AsyncLoadState<unknown>, ouvert = false) {
   const chargeurs: (() => Promise<unknown>)[] = []
   const setOuvert = mock<(ouvert: boolean) => void>(() => {})
-  const effets: (() => () => void)[] = []
   spyOn(React, 'useCallback').mockImplementation(((f: unknown) => f) as never)
   spyOn(React, 'useState').mockImplementation((() => [ouvert, setOuvert]) as never)
-  spyOn(React, 'useEffect').mockImplementation(((effet: () => () => void) => {
-    effets.push(effet)
-  }) as never)
   spyOn(asyncLoadModule, 'useAsyncLoad').mockImplementation(((charger: () => Promise<unknown>) => {
     chargeurs.push(charger)
     return etat
   }) as never)
-  return { chargeurs, setOuvert, effets }
+  return { chargeurs, setOuvert }
 }
 
 describe('MesuresRecensees', () => {
@@ -153,25 +150,30 @@ describe('MesuresRecensees', () => {
     expect(renderToStaticMarkup(RecordedMeasures(props) as ReactElementNode)).toContain(texte)
   })
 
-  it('n’affiche rien pendant le chargement', () => {
+  it('réserve la hauteur du bouton pendant le chargement sans annoncer de contenu', () => {
     mockContainer()
     preparer({ status: 'chargement' })
-    expect(RecordedMeasures(props)).toBeNull()
+    const html = renderToStaticMarkup(RecordedMeasures(props) as ReactElementNode)
+    expect(html).toContain('min-h-4')
+    expect(html).toContain('leading-4')
+    expect(html).toContain('aria-hidden="true"')
+    expect(html).not.toContain('Voir les mesures recensées')
   })
 
   it('compte les mesures et ouvre puis ferme la liste', async () => {
     mockContainer()
     const compter = spyOn(composition.countAxisMeasures, 'execute').mockResolvedValue(3)
     const { chargeurs, setOuvert } = preparer({ status: 'pret', value: 3 }, true)
-    const [, bouton, dialogue] = elements(RecordedMeasures(props))
+    const [, zone, bouton, dialogue] = elements(RecordedMeasures(props))
 
-    expect(await chargeurs[0]()).toBe(3)
+    expect(await chargeurs[0]!()).toBe(3)
     expect(compter).toHaveBeenCalledTimes(1)
     expect(compter).toHaveBeenCalledWith({ candidateId: 'lepen', axisId: 'san-1' })
-    expect(bouton.props.children).toEqual(['Voir les mesures recensées (', 3, ')'])
-    expect(dialogue.type).toBe(MeasuresDialog)
-    ;(bouton.props.onClick as () => void)()
-    ;(dialogue.props.onClose as () => void)()
+    expect(renderToStaticMarkup(zone)).toContain('min-h-4')
+    expect(bouton!.props.children).toEqual(['Voir les mesures recensées (', 3, ')'])
+    expect(dialogue!.type).toBe(MeasuresDialog)
+    ;(bouton!.props.onClick as () => void)()
+    ;(dialogue!.props.onClose as () => void)()
     expect(setOuvert.mock.calls).toEqual([[true], [false]])
   })
 })
@@ -182,7 +184,7 @@ describe('TauxCouverture', () => {
     const mesurer = spyOn(composition.measureCoverage, 'execute').mockResolvedValue(null as never)
     const { chargeurs } = preparer({ status: 'chargement' })
     const rendu = CoverageRate({ candidateId: 'polony' })
-    await chargeurs[0]()
+    await chargeurs[0]!()
     expect(rendu.type).toBe(CoverageText)
     expect(mesurer).toHaveBeenCalledTimes(1)
     expect(mesurer).toHaveBeenCalledWith('polony')
@@ -190,38 +192,27 @@ describe('TauxCouverture', () => {
 })
 
 describe('DialogueMesures', () => {
-  it('consulte les mesures et se ferme au bouton, au fond et à la touche Échap', async () => {
+  it('consulte les mesures et délègue fermeture et confinement à ModalDialog', async () => {
     mockContainer()
     const consulter = spyOn(composition.queryAxisMeasures, 'execute').mockResolvedValue([])
-    const { chargeurs, effets } = preparer({ status: 'chargement' })
+    const { chargeurs } = preparer({ status: 'chargement' })
     const onFermer = mock(() => {})
-    const ecouteurs = new Map<string, (e: { key: string }) => void>()
-    const retirer = mock(() => {})
-    const fenetre = globalThis.window
-    globalThis.window = {
-      addEventListener: (type: string, f: (e: { key: string }) => void) => ecouteurs.set(type, f),
-      removeEventListener: retirer,
-    } as never
-    try {
-      const [fond, ...reste] = elements(MeasuresDialog({ ...props, onClose: onFermer }))
-      await chargeurs[0]()
-      expect(consulter).toHaveBeenCalledTimes(1)
-      expect(consulter).toHaveBeenCalledWith(demande)
+    const rendu = MeasuresDialog({ ...props, onClose: onFermer }) as ReactElementNode
+    await chargeurs[0]!()
+    expect(consulter).toHaveBeenCalledTimes(1)
+    expect(consulter).toHaveBeenCalledWith(demande)
+    expect(rendu.type).toBe(ModalDialog)
+    expect(rendu.props.label).toBe('Mesures recensées — Nom — Thème')
+    expect(rendu.props.onClose).toBe(onFermer)
+    expect(rendu.props.panelClassName).toBe('space-y-3 text-left')
 
-      const nettoyer = effets[0]()
-      const touche = ecouteurs.get('keydown')!
-      touche({ key: 'a' })
-      expect(onFermer).toHaveBeenCalledTimes(0)
-      touche({ key: 'Escape' })
-      const clic = fond.props.onClick as (e: unknown) => void
-      clic({ target: 1, currentTarget: 2 })
-      clic({ target: 1, currentTarget: 1 })
-      ;(reste.find((e) => e.type === 'button')!.props.onClick as () => void)()
-      expect(onFermer).toHaveBeenCalledTimes(3)
-      nettoyer()
-      expect(retirer).toHaveBeenCalledWith('keydown', touche)
-    } finally {
-      globalThis.window = fenetre
-    }
+    const fermer = elements(rendu).find(
+      (element) =>
+        element.type === 'button' &&
+        element.props['aria-label'] === 'Fermer la liste des mesures',
+    )
+    expect(fermer).toBeDefined()
+    ;(fermer!.props.onClick as () => void)()
+    expect(onFermer).toHaveBeenCalledTimes(1)
   })
 })

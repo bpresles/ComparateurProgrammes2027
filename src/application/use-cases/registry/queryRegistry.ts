@@ -15,6 +15,13 @@ export interface MeasuresRequest {
   axisId: string
 }
 
+export class UnknownCategoryError extends Error {
+  constructor(categoryId: ProgramCategoryId) {
+    super(`Catégorie inconnue dans le registre des mesures : ${categoryId}`)
+    this.name = 'UnknownCategoryError'
+  }
+}
+
 export class QueryAxisMeasures {
   private readonly options: {
     registry: RegistrySourcePort
@@ -26,7 +33,9 @@ export class QueryAxisMeasures {
   }
 
   async execute({ candidateId, categoryId, axisId }: MeasuresRequest): Promise<readonly RecordedMeasure[]> {
-    if (!this.options.axesByCategory[categoryId].axes.some((a) => a.id === axisId)) {
+    const category = this.options.axesByCategory[categoryId]
+    if (!category) throw new UnknownCategoryError(categoryId)
+    if (!category.axes.some((a) => a.id === axisId)) {
       throw new UnknownAxisError(axisId, categoryId)
     }
     const parAxe = await this.options.registry.readMeasures(candidateId, categoryId)

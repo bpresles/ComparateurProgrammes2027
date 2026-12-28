@@ -1,12 +1,15 @@
 /** Racine de composition SSR complète (synchrone, pour `entry-server.tsx` et pré-rendu). */
 import { createElement } from 'react'
+import { RankingPage } from '../adapters/primary/web/components/ranking/RankingPage'
+import { ReportCardPage } from '../adapters/primary/web/components/reportCard/ReportCardPage'
+import { ProgramComparisonPage } from '../adapters/primary/web/components/programs/ProgramComparisonPage'
 import { MethodologyPage } from '../adapters/primary/web/components/methodology/MethodologyPage'
 import { SourcesPage } from '../adapters/primary/web/components/methodology/SourcesPage'
 import { MyCandidatePage } from '../adapters/primary/web/components/myCandidate/MyCandidatePage'
 import {
   MethodologyContainerProvider,
   MyCandidateContainerProvider,
-  type AppContainer,
+  type ContentContainer,
   type MethodologyContainer,
   type MyCandidateContainer,
   type WebLazyViews,
@@ -23,36 +26,25 @@ import { createStaticCandidateRepository } from '../adapters/secondary/static/st
 import { createStaticMacroRepository } from '../adapters/secondary/static/staticMacroRepository'
 import { createStaticProgramRepository } from '../adapters/secondary/static/staticProgramRepository'
 import { createStaticProposalRepository } from '../adapters/secondary/static/staticProposalRepository'
+import { createStaticSectoralPrecedentsRepository } from '../adapters/secondary/static/staticSectoralPrecedentsRepository'
 import { createStaticSourceRepository } from '../adapters/secondary/static/staticSourceRepository'
-import {
-  ExportComparisonCsv,
-  SimulateComparison,
-} from '../application/use-cases/macroeconomics/macroeconomics'
-import {
-  BuildPageMetadata,
-  ManageTheme,
-  ResolveNavigation,
-} from '../application/use-cases/navigation/navigation'
-import {
-  GetCandidateReportCard,
-  GetRanking,
-  EvaluateDomainPrograms,
-} from '../application/use-cases/programs/programs'
+import { createStaticTaxRepository } from '../adapters/secondary/static/staticTaxRepository'
 import { GenerateAiExports } from '../application/use-cases/publication/publication'
-import {
-  CountAxisMeasures,
-  QueryAxisMeasures,
-  MeasureCoverage,
-} from '../application/use-cases/registry/queryRegistry'
 import { candidateEntries } from '../domain/registry/registry'
-import { createMethodologyContainer } from './methodology'
-import { createMyCandidateContainer } from './myCandidate'
+import {
+  createContentContainer,
+  createMethodologyContainer,
+  createMyCandidateContainer,
+} from './container'
 
 function createSyncWebViews(containers: {
   readonly methodology: MethodologyContainer
   readonly myCandidate: MyCandidateContainer
 }): WebLazyViews {
   return {
+    RankingView: (props) => createElement(RankingPage, props),
+    ReportCardView: (props) => createElement(ReportCardPage, props),
+    ProgramComparisonView: (props) => createElement(ProgramComparisonPage, props),
     MethodologyView: (props) =>
       createElement(MethodologyContainerProvider, {
         container: containers.methodology,
@@ -72,6 +64,9 @@ function createSyncWebViews(containers: {
 }
 
 const SYNC_VIEWS_PLACEHOLDER: WebLazyViews = {
+  RankingView: () => null,
+  ReportCardView: () => null,
+  ProgramComparisonView: () => null,
   MethodologyView: () => null,
   SourcesView: () => null,
   MyCandidateView: () => null,
@@ -82,67 +77,71 @@ export function createSsrContainer() {
   const macro = createStaticMacroRepository()
   const programmes = createStaticProgramRepository()
   const sources = createStaticSourceRepository()
+  const fiscalite = createStaticTaxRepository()
   const configSite = createEnvSiteConfig(sources)
 
-  const simulerComparaison = new SimulateComparison({ candidates: candidats, macro })
-  const resoudreNavigation = new ResolveNavigation({ candidates: candidats, programs: programmes, macro })
-  const buildPageMetadata = new BuildPageMetadata({
-    macro,
-    candidates: candidats,
-    programs: programmes,
-    sources,
-    siteConfig: configSite,
-  })
+  const base = createContentContainer(
+    {
+      candidates: candidats,
+      macro,
+      catalog: programmes,
+      fullPrograms: programmes,
+      sources,
+      taxation: fiscalite,
+      siteConfig: configSite,
+      registry: createNoopRegistry(),
+      theme: createStaticLightTheme(),
+      history: createNoopHistory(),
+      metaDocument: createNoopDocumentMeta(),
+      fileExport: createNoopFileExport(),
+      lazyViews: SYNC_VIEWS_PLACEHOLDER,
+    },
+    {
+      coverageEntries: (candidatId) => candidateEntries(programmes.getThematicPrograms(), candidatId),
+      heavy: { programs: programmes, sources },
+    },
+  )
+
   const generateAiExports = new GenerateAiExports({
     macro,
     candidates: candidats,
     programs: programmes,
     sources,
-    simulate: simulerComparaison,
+    simulate: base.simulateComparison,
     siteConfig: configSite,
   })
 
-  const registre = createNoopRegistry()
-  const baseWithoutLazy = {
-    repositories: { candidates: candidats, macro, programs: programmes, sources },
-    simulateComparison: simulerComparaison,
-    exportComparisonCsv: new ExportComparisonCsv({
-      candidates: candidats,
-      macro,
-      fileExport: createNoopFileExport(),
-    }),
-    evaluateDomainPrograms: new EvaluateDomainPrograms({ candidates: candidats, programs: programmes }),
-    getRanking: new GetRanking({ candidates: candidats, programs: programmes }),
-    getCandidateReportCard: new GetCandidateReportCard({ candidates: candidats, programs: programmes }),
-    queryAxisMeasures: new QueryAxisMeasures({
-      registry: registre,
-      axesByCategory: programmes.getCategoriesById(),
-    }),
-    countAxisMeasures: new CountAxisMeasures({ registry: registre }),
-    measureCoverage: new MeasureCoverage({
-      registry: registre,
-      entries: (candidatId) =>
-        candidateEntries(programmes.getThematicPrograms(), candidatId),
-    }),
-    resolveNavigation: resoudreNavigation,
-    buildPageMetadata,
-    manageTheme: new ManageTheme(createStaticLightTheme()),
-    history: createNoopHistory(),
-    metaDocument: createNoopDocumentMeta(),
-    siteConfig: configSite,
-  }
+  const conteneurMonCandidat = createMyCandidateContainer(base, {
+    proposals: createStaticProposalRepository(),
+    entropy: { generateUint32Seed: () => 1 },
+    fileExport: createNoopFileExport(),
+    clipboard: {
+      copyText: async () => false,
+      copyImage: async () => false,
+    },
+    cardRenderer: { generatePng: async () => null },
+    socialShare: {
+      openExternalUrl: () => {},
+      isMobile: () => false,
+      shareNativeFile: async () => 'unsupported',
+    },
+    draftStorage: {
+      readClientSnapshot: () => null,
+      readServerSnapshot: () => null,
+      load: () => null,
+      save: () => {},
+      clear: () => {},
+      subscribe: () => () => {},
+    },
+  })
 
-  const appBootstrap: AppContainer = {
-    ...baseWithoutLazy,
-    lazyViews: SYNC_VIEWS_PLACEHOLDER,
-  }
-  const conteneurMonCandidat = createMyCandidateContainer(
-    appBootstrap,
-    createStaticProposalRepository(),
+  const conteneurMethodologie = createMethodologyContainer(
+    base,
+    createStaticSectoralPrecedentsRepository(),
   )
-  const conteneurMethodologie = createMethodologyContainer(appBootstrap)
-  const app: AppContainer = {
-    ...baseWithoutLazy,
+
+  const app: ContentContainer = {
+    ...base,
     lazyViews: createSyncWebViews({
       methodology: conteneurMethodologie,
       myCandidate: conteneurMonCandidat,

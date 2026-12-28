@@ -1,7 +1,12 @@
 import { describe, expect, it, mock } from 'bun:test'
 import { UnknownAxisError, type RecordedMeasure } from '../../../domain/registry/registry'
 import type { ProgramCategoryId } from '../../../domain/programs/types'
-import { CountAxisMeasures, QueryAxisMeasures, MeasureCoverage } from './queryRegistry'
+import {
+  CountAxisMeasures,
+  MeasureCoverage,
+  QueryAxisMeasures,
+  UnknownCategoryError,
+} from './queryRegistry'
 
 const mesure: RecordedMeasure = {
   measure: 'M',
@@ -37,6 +42,19 @@ describe('ConsulterMesuresAxe', () => {
     const port = registre()
     const cas = new QueryAxisMeasures({ registry: port, axesByCategory: axesParCategorie })
     await expect(cas.execute({ candidateId: 'lepen', categoryId: 'sante', axisId: 'eco-1' })).rejects.toThrow(UnknownAxisError)
+    expect(port.readMeasures).not.toHaveBeenCalled()
+  })
+
+  it('refuse explicitement une catégorie absente du catalogue avant toute lecture', async () => {
+    const port = registre()
+    const cas = new QueryAxisMeasures({ registry: port, axesByCategory: axesParCategorie })
+    await expect(
+      cas.execute({
+        candidateId: 'lepen',
+        categoryId: 'culture' as ProgramCategoryId,
+        axisId: 'san-1',
+      }),
+    ).rejects.toThrow(UnknownCategoryError)
     expect(port.readMeasures).not.toHaveBeenCalled()
   })
 })

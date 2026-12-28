@@ -322,13 +322,13 @@ export function createAiExportsModule(ctx: AiExportsContext) {
   }
 
   function avgGrowth27_35(points: readonly AnnualPoint[]): number {
-    const p2026 = points[0]
-    const p2035 = points[points.length - 1]
+    const p2026 = points[0]!
+    const p2035 = points[points.length - 1]!
     return (Math.pow(p2035.realGdp / p2026.realGdp, 1 / 9) - 1) * 100
   }
 
   function yearPoint(points: readonly AnnualPoint[], year: number): AnnualPoint {
-    return points.find((p) => p.year === year) ?? points[points.length - 1]
+    return (points.find((p) => p.year === year) ?? points[points.length - 1])!
   }
 
   function nb(v: number, dec = 1, sign = false): string {
@@ -450,7 +450,6 @@ export function createAiExportsModule(ctx: AiExportsContext) {
 
   function scenarioTrajectoriesMarkdownBlock(comparison: FullComparison): string[] {
     const scMeta = EXECUTION_SCENARIOS.find((s) => s.id === comparison.scenario)!
-    const targetYears = [2026, 2027, 2030, 2032, 2035] as const
     const series = [comparison.baseline, ...comparison.candidates]
 
     const lines: string[] = [
@@ -463,7 +462,13 @@ export function createAiExportsModule(ctx: AiExportsContext) {
     ]
 
     for (const s of series) {
-      const pts = Object.fromEntries(targetYears.map((a) => [a, yearPoint(s.points, a)]))
+      const pts = {
+        2026: yearPoint(s.points, 2026),
+        2027: yearPoint(s.points, 2027),
+        2030: yearPoint(s.points, 2030),
+        2032: yearPoint(s.points, 2032),
+        2035: yearPoint(s.points, 2035),
+      }
       const avgGrowth = avgGrowth27_35(s.points)
       lines.push(
         `| ${escapeCell(s.name)} | ${pct(avgGrowth, 2, true)} | ${pct(pts[2026].realGrowth, 1, true)} | ${pct(pts[2027].realGrowth, 1, true)} | ${pct(pts[2030].realGrowth, 1, true)} | ${pct(pts[2032].realGrowth, 1, true)} | ${pct(pts[2035].realGrowth, 1, true)} | ${pct(pts[2032].iloUnemployment, 1)} | ${pct(pts[2032].deficitPct, 1)} | ${pct(pts[2032].debtPct, 1)} | ${pct(pts[2035].debtPct, 1)} | ${nb(pts[2032].livingStandardGini, 3)} | ${pct(pts[2032].povertyRate, 1)} | ${nb(pts[2032].medianPurchasingPower, 1)} | ${nb(pts[2035].medianPurchasingPower, 1)} |`,
@@ -691,8 +696,8 @@ export function createAiExportsModule(ctx: AiExportsContext) {
     ]
 
     for (let i = 0; i < rSubst.domains.length; i++) {
-      const df = rSubst.domains[i]
-      const dfo = rForm.domains[i]
+      const df = rSubst.domains[i]!
+      const dfo = rForm.domains[i]!
       lines.push(
         `| ${escapeCell(df.label)} | ${nb(df.scoreOutOf20, 1)}/20 | ${nb(dfo.scoreOutOf20, 1)}/20 | ${escapeCell(df.notice.short)} | ${base}/registre/${candidateId}/${df.id}.json |`,
       )

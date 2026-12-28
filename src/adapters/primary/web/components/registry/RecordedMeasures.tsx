@@ -1,8 +1,17 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import type { MeasuresRequest } from '../../../../../application/use-cases/registry/queryRegistry'
 import { useAppContainer } from '../../context/AppContainerContext'
 import { MeasuresDialog } from './MeasuresDialog'
 import { useAsyncLoad } from '../../hooks/useAsyncLoad'
+
+/** Zone de hauteur stable réservée sous une mesure, quel que soit l’état du compteur. */
+function MeasuresSlot({ hidden = false, children }: { hidden?: boolean; children?: ReactNode }) {
+  return (
+    <div className="mt-2 min-h-4 text-[11px] leading-4" aria-hidden={hidden || undefined}>
+      {children}
+    </div>
+  )
+}
 
 /** Accès, depuis une fiche, aux mesures du registre qu’elle couvre. */
 export function RecordedMeasures(props: MeasuresRequest & { candidateName: string; axisLabel: string }) {
@@ -16,23 +25,33 @@ export function RecordedMeasures(props: MeasuresRequest & { candidateName: strin
   const nombre = useAsyncLoad(charger)
   const fermer = useCallback(() => setOuvert(false), [])
 
-  if (nombre.status === 'chargement') return null
+  if (nombre.status === 'chargement') return <MeasuresSlot hidden />
   if (nombre.status === 'erreur') {
-    return <p className="mt-2 text-[11px] text-ink-soft">Registre des mesures indisponible.</p>
+    return (
+      <MeasuresSlot>
+        <p className="text-ink-soft">Registre des mesures indisponible.</p>
+      </MeasuresSlot>
+    )
   }
   if (nombre.value === 0) {
-    return <p className="mt-2 text-[11px] text-ink-soft">Aucune mesure recensée à ce jour pour ce thème.</p>
+    return (
+      <MeasuresSlot>
+        <p className="text-ink-soft">Aucune mesure recensée à ce jour pour ce thème.</p>
+      </MeasuresSlot>
+    )
   }
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOuvert(true)}
-        aria-haspopup="dialog"
-        className="mt-2 self-start text-[11px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
-      >
-        Voir les mesures recensées ({nombre.value})
-      </button>
+      <MeasuresSlot>
+        <button
+          type="button"
+          onClick={() => setOuvert(true)}
+          aria-haspopup="dialog"
+          className="text-left font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+        >
+          Voir les mesures recensées ({nombre.value})
+        </button>
+      </MeasuresSlot>
       {ouvert && <MeasuresDialog {...props} onClose={fermer} />}
     </>
   )

@@ -221,6 +221,125 @@ export function isProposalDictionary(value: unknown): value is ProposalDictionar
   return true
 }
 
+/** Entrée minimale d’index : strict nécessaire au tirage déterministe et à l’affichage de l’énoncé. */
+export interface ProposalDictionaryIndexEntry {
+  readonly id: string
+  readonly axisId: string
+  readonly statement: string
+  readonly sourceIdx: number
+}
+
+export type ProposalIndexByCandidate = Readonly<
+  Record<CandidateId, readonly ProposalDictionaryIndexEntry[]>
+>
+
+/** Index compact chargé en premier : sources, mapping domaine → fragment et énoncés de tirage. */
+export interface ProposalDictionaryIndex {
+  readonly sources: readonly string[]
+  readonly groups: Readonly<Record<ProgramCategoryId, string>>
+  readonly byDomain: Readonly<Record<ProgramCategoryId, ProposalIndexByCandidate>>
+}
+
+/** Détails lourds d’une proposition (explication et mesure d’origine), chargés à la demande. */
+export interface ProposalDictionaryDetailsEntry {
+  readonly id: string
+  readonly explanation: string
+  readonly originalMeasure: string
+}
+
+export type ProposalDetailsByCandidate = Readonly<
+  Record<CandidateId, readonly ProposalDictionaryDetailsEntry[]>
+>
+
+/** Fragment de détails regroupant plusieurs domaines d’un même lot généré. */
+export interface ProposalDictionaryFragment {
+  readonly group: string
+  readonly domains: Readonly<Record<ProgramCategoryId, ProposalDetailsByCandidate>>
+}
+
+function isProposalDictionaryIndexEntry(
+  value: unknown,
+  sourcesCount: number,
+): value is ProposalDictionaryIndexEntry {
+  if (!isPlainObject(value)) return false
+  return (
+    typeof value.id === 'string' &&
+    typeof value.axisId === 'string' &&
+    typeof value.statement === 'string' &&
+    typeof value.sourceIdx === 'number' &&
+    Number.isInteger(value.sourceIdx) &&
+    value.sourceIdx >= 0 &&
+    value.sourceIdx < sourcesCount
+  )
+}
+
+export function isProposalDictionaryIndex(
+  value: unknown,
+): value is ProposalDictionaryIndex {
+  if (!isPlainObject(value)) return false
+  if (!Array.isArray(value.sources)) return false
+  if (!value.sources.every((s) => typeof s === 'string')) return false
+  if (!isPlainObject(value.groups)) return false
+  if (!isPlainObject(value.byDomain)) return false
+
+  const sourcesCount = value.sources.length
+  const domains = Object.keys(value.byDomain)
+  if (domains.length === 0) return false
+
+  for (const domain of domains) {
+    if (typeof value.groups[domain] !== 'string' || value.groups[domain].length === 0) {
+      return false
+    }
+    const byCandidate = value.byDomain[domain]
+    if (!isPlainObject(byCandidate)) return false
+    const candidateEntries = Object.values(byCandidate)
+    if (candidateEntries.length === 0) return false
+    for (const entries of candidateEntries) {
+      if (!Array.isArray(entries)) return false
+      if (!entries.every((entry) => isProposalDictionaryIndexEntry(entry, sourcesCount))) {
+        return false
+      }
+    }
+  }
+  return true
+}
+
+function isProposalDictionaryDetailsEntry(
+  value: unknown,
+): value is ProposalDictionaryDetailsEntry {
+  if (!isPlainObject(value)) return false
+  return (
+    typeof value.id === 'string' &&
+    typeof value.explanation === 'string' &&
+    typeof value.originalMeasure === 'string'
+  )
+}
+
+export function isProposalDictionaryFragment(
+  value: unknown,
+  expectedGroup?: string,
+): value is ProposalDictionaryFragment {
+  if (!isPlainObject(value)) return false
+  if (typeof value.group !== 'string' || value.group.length === 0) return false
+  if (expectedGroup !== undefined && value.group !== expectedGroup) return false
+  if (!isPlainObject(value.domains)) return false
+  const domainEntries = Object.values(value.domains)
+  if (domainEntries.length === 0) return false
+
+  for (const byCandidate of domainEntries) {
+    if (!isPlainObject(byCandidate)) return false
+    const candidateEntries = Object.values(byCandidate)
+    if (candidateEntries.length === 0) return false
+    for (const entries of candidateEntries) {
+      if (!Array.isArray(entries)) return false
+      if (!entries.every((entry) => isProposalDictionaryDetailsEntry(entry))) {
+        return false
+      }
+    }
+  }
+  return true
+}
+
 export interface SocietyChoicesConfig {
   readonly likertOptions: readonly LikertOption[]
   readonly proposalsPerDomainCount: number

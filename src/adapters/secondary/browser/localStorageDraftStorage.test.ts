@@ -67,7 +67,7 @@ describe('localStorageDraftStorage', () => {
     step2Confirmed: true,
     drawSeed: DEFAULT_DRAW_SEED,
     societyResponses: {
-      [defaultDraw.proposals[0].id]: 'totalement_d_accord',
+      [defaultDraw.proposals[0]!.id]: 'totalement_d_accord',
     },
     horizon: 2032,
     hidePartialScope: false,
@@ -95,7 +95,7 @@ describe('localStorageDraftStorage', () => {
       ...validState,
       seedsByDomain: { sante: healthSeed },
       societyResponses: {
-        [overriddenDraw.byDomain.sante[0].id]: 'plutot_d_accord',
+        [overriddenDraw.byDomain.sante[0]!.id]: 'plutot_d_accord',
       },
     }
     saveDraft(overriddenState, storage)
@@ -103,6 +103,43 @@ describe('localStorageDraftStorage', () => {
 
     clearDraft(storage)
     expect(loadDraft(storage)).toBeNull()
+    expect(storage.getItem(MY_CANDIDATE_STORAGE_KEY)).toBeNull()
+  })
+
+  it('recharge le brouillon à chacune des étapes 1 à 4 avec l’étape réellement persistée', () => {
+    const storage = createMemoryStorage()
+    for (const step of [1, 2, 3, 4] as const) {
+      const state: PersistedMyCandidateState = {
+        ...validState,
+        step,
+        step2Confirmed: step >= 3,
+        societyResponses: step >= 3 ? validState.societyResponses : {},
+      }
+      saveDraft(state, storage)
+      const raw = JSON.parse(storage.getItem(MY_CANDIDATE_STORAGE_KEY) ?? '{}') as {
+        etape?: number
+      }
+      expect(raw.etape).toBe(step)
+      expect(loadDraft(storage)).toEqual(state)
+    }
+  })
+
+  it('traite un brouillon corrompu ou d’une version inconnue sans supprimer le snapshot brut', () => {
+    const storage = createMemoryStorage()
+    const validWire = JSON.parse(serializeMyCandidateDraft(validState)) as Record<string, unknown>
+    const ancienSnapshot = JSON.stringify({ ...validWire, version: 3 })
+    storage.setItem(MY_CANDIDATE_STORAGE_KEY, ancienSnapshot)
+    expect(loadDraft(storage)).toBeNull()
+    expect(storage.getItem(MY_CANDIDATE_STORAGE_KEY)).toBe(ancienSnapshot)
+
+    const corrompu = '{json-invalide'
+    storage.setItem(MY_CANDIDATE_STORAGE_KEY, corrompu)
+    expect(loadDraft(storage)).toBeNull()
+    expect(storage.getItem(MY_CANDIDATE_STORAGE_KEY)).toBe(corrompu)
+
+    // Un snapshot v4 valide reste ensuite restaurable sans altération.
+    saveDraft(validState, storage)
+    expect(loadDraft(storage)).toEqual(validState)
   })
 
   it('rejette les données corrompues, incompatibles ou hors bornes', () => {

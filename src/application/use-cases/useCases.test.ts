@@ -1,24 +1,36 @@
 import { describe, expect, it, mock } from 'bun:test'
-import { createTestModules } from '../../composition/testHelper'
+import { createTestModules, createWebTestContainer } from '../../composition/testHelper'
+import type { MacroEngine } from '../../domain/macroeconomics/engine'
 import { DEFAULT_SITE_URL } from '../../domain/publication/siteConstants'
+import { encodePodiumToken } from '../../domain/sharing/podiumCodec'
 import type { FileSystemPort } from '../ports/cli'
-import type { MyCandidateDraftStoragePort, ThemePort } from '../ports/browser'
 import type {
   FileExportPort,
   SocialSharePort,
   ClipboardPort,
   ClientCardImageRendererPort,
 } from '../ports/sharing'
+import type { ServerRateLimitPort } from '../ports/serverSharing'
 import type { SiteConfigPort } from '../ports/system'
 import { RunStaticPrerender, type SsrRendererModulePort } from './cli/prerenderCli'
-import { ExportComparisonCsv, SimulateComparison } from './macroeconomics/macroeconomics'
 import {
-  ManageMyCandidateDraft,
-  ShareAnonymousPodium,
-} from './myCandidate/myCandidate'
-import { ManageTheme } from './navigation/navigation'
+  ExportComparisonCsv,
+  GetBaselineTrajectory,
+  SimulateComparison,
+} from './macroeconomics/macroeconomics'
+import { ShareAnonymousPodium } from './myCandidate/myCandidate'
 import { NegotiateMarkdownContent } from './publication/negotiateMarkdownContent'
-import { PrepareOgPodiumPage } from './publication/prepareOgPodiumPage'
+import {
+  CACHE_CONTROL_OG_PODIUM,
+  CACHE_CONTROL_OG_PODIUM_FALLBACK,
+  OG_FALLBACK_IMAGE_PATH,
+  OG_PODIUM_RATE_LIMIT_ID,
+  PrepareOgPodiumCard,
+} from './publication/prepareOgPodiumCard'
+import {
+  PODIUM_PAGE_RATE_LIMIT_ID,
+  PrepareOgPodiumPage,
+} from './publication/prepareOgPodiumPage'
 
 describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
   const modules = createTestModules()
@@ -35,6 +47,90 @@ describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
     expect(r1).not.toBe(r3)
     expect(r1.scenario).toBe('median')
     expect(r3.scenario).toBe('median')
+  })
+
+  it('ne calcule qu’une baseline par scénario et exactement trois pour getAll()', () => {
+    const countingEngine = (): { engine: MacroEngine; baselines: () => number } => {
+      let baselines = 0
+      return {
+        engine: {
+          ...modules.engine,
+          computeBaselineTrajectory: (options) => {
+            baselines += 1
+            return modules.engine.computeBaselineTrajectory(options)
+          },
+        },
+        baselines: () => baselines,
+      }
+    }
+
+    const median = countingEngine()
+    const medianUseCase = new SimulateComparison({
+      candidates: modules.candidates,
+      macro: modules.macro,
+      distribution: modules.distribution,
+      engine: median.engine,
+    })
+    medianUseCase.execute('median')
+    medianUseCase.execute('median')
+    expect(median.baselines()).toBe(1)
+
+    const all = countingEngine()
+    const allUseCase = new SimulateComparison({
+      candidates: modules.candidates,
+      macro: modules.macro,
+      distribution: modules.distribution,
+      engine: all.engine,
+    })
+    const comparaisons = allUseCase.getAll()
+    expect(comparaisons.median.scenario).toBe('median')
+    expect(comparaisons.rupture.scenario).toBe('rupture')
+    expect(comparaisons['100'].scenario).toBe('100')
+    expect(all.baselines()).toBe(3)
+  })
+
+  it('GetBaselineTrajectory réutilise le moteur et la distribution fournis', () => {
+    let baselineCalls = 0
+    const engine: MacroEngine = {
+      ...modules.engine,
+      computeBaselineTrajectory: (options) => {
+        baselineCalls += 1
+        return modules.engine.computeBaselineTrajectory(options)
+      },
+    }
+    const useCase = new GetBaselineTrajectory(modules.macro, {
+      engine,
+      distribution: modules.distribution,
+    })
+    const trajectoire = useCase.execute()
+
+    expect(baselineCalls).toBe(1)
+    expect(trajectoire.points).toHaveLength(10)
+    expect(trajectoire.medianNowcast2026).toBe(modules.distribution.medianReelNowcast2026())
+  })
+
+  it('GetMethodology du conteneur partage le moteur et la distribution du SimulateComparison existant', () => {
+    const conteneur = createWebTestContainer()
+    const engine = conteneur.app.simulateComparison.engine
+    const distribution = conteneur.app.simulateComparison.distribution
+    let baselineCalls = 0
+    let nowcastCalls = 0
+    const originalBaseline = engine.computeBaselineTrajectory
+    const originalNowcast = distribution.medianReelNowcast2026
+    engine.computeBaselineTrajectory = (options) => {
+      baselineCalls += 1
+      return originalBaseline(options)
+    }
+    distribution.medianReelNowcast2026 = () => {
+      nowcastCalls += 1
+      return originalNowcast()
+    }
+
+    const methodologie = conteneur.methodology.getMethodology.execute()
+
+    expect(baselineCalls).toBe(1)
+    expect(nowcastCalls).toBe(1)
+    expect(methodologie.trajectoireBase.points).toHaveLength(10)
   })
 
   it('ExporterComparaisonCsv délègue le téléchargement texte au port ExportFichierPort', () => {
@@ -56,73 +152,6 @@ describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
     expect(res.content.length).toBeGreaterThan(100)
     expect(telechargerTexte).toHaveBeenCalledTimes(1)
     expect(telechargerTexte).toHaveBeenCalledWith(res.fileName, res.content)
-  })
-
-  it('GererTheme délègue lecture, application, bascule et abonnement au ThemePort', () => {
-    let courant: 'light' | 'dark' = 'light'
-    const cb = () => {}
-    const desabonner = () => {}
-    const port: ThemePort = {
-      readClientSnapshot: () => courant,
-      readServerSnapshot: () => 'light',
-      apply: (t) => {
-        courant = t
-      },
-      toggle: () => {
-        courant = courant === 'light' ? 'dark' : 'light'
-      },
-      subscribe: mock(() => desabonner),
-    }
-
-    const useCase = new ManageTheme(port)
-    expect(useCase.readServerSnapshot()).toBe('light')
-    expect(useCase.readClientSnapshot()).toBe('light')
-    useCase.toggle()
-    expect(useCase.readClientSnapshot()).toBe('dark')
-    useCase.apply('light')
-    expect(useCase.readClientSnapshot()).toBe('light')
-    expect(useCase.subscribe(cb)).toBe(desabonner)
-  })
-
-  it('GererBrouillonMonCandidat délègue charger, sauvegarder, effacer et sabonner', () => {
-    let mem: unknown = null
-    const desabonner = () => {}
-    const port: MyCandidateDraftStoragePort = {
-      readClientSnapshot: () => mem as never,
-      readServerSnapshot: () => null,
-      load: () => mem as never,
-      save: (etat) => {
-        mem = etat
-      },
-      clear: () => {
-        mem = null
-      },
-      subscribe: () => desabonner,
-    }
-
-    const useCase = new ManageMyCandidateDraft(port)
-    const etat = {
-      version: 4 as const,
-      step: 1 as const,
-      activeProfileId: null,
-      householdInput: { taxableNetIncome: null, familyStatus: null, childCount: null, age: null },
-      priorities: [...modules.myCandidate.DEFAULT_PRIORITY_ORDER],
-      step2Confirmed: false,
-      drawSeed: 1,
-      societyResponses: {},
-      horizon: 2032 as const,
-      hidePartialScope: false,
-      preRetirementSnapshot: null,
-    }
-
-    expect(useCase.load()).toBeNull()
-    useCase.save(etat)
-    expect(useCase.load()).toEqual(etat)
-    expect(useCase.readClientSnapshot()).toEqual(etat)
-    expect(useCase.readServerSnapshot()).toBeNull()
-    useCase.clear()
-    expect(useCase.load()).toBeNull()
-    expect(useCase.subscribe(() => {})).toBe(desabonner)
   })
 
   it('PartagerPodiumAnonyme respecte l’anonymat, X/Bluesky sans canvas, et Instagram natif vs fallback', async () => {
@@ -202,13 +231,120 @@ describe('Cas d’usage applicatifs (ports simulés en mémoire)', () => {
     expect(ouvrirUrlExterne).toHaveBeenCalledTimes(2)
   })
 
-  it('PrepareOgPodiumPage et NegotiateMarkdownContent produisent les réponses attendues', () => {
+  it('PrepareOgPodiumCard court-circuite le rendu pour un jeton invalide et conserve le PNG pour un jeton valide', async () => {
+    let appelsRendu = 0
+    const useCase = new PrepareOgPodiumCard({
+      generatePng: async () => {
+        appelsRendu += 1
+        return new Uint8Array([0x89, 0x50, 0x4e, 0x47]).buffer
+      },
+    })
+
+    const urlsInvalides = [
+      'https://exemple.fr/api/og-podium',
+      'https://exemple.fr/api/og-podium?r=',
+      'https://exemple.fr/api/og-podium?r=invalide',
+      'https://exemple.fr/api/og-podium?r=me684-me612-ph500-m32',
+    ]
+    for (const url of urlsInvalides) {
+      const res = await useCase.execute(new Request(url))
+      expect(res.status).toBe(302)
+      expect(res.body).toBeNull()
+      expect(res.headers['Location']).toBe(OG_FALLBACK_IMAGE_PATH)
+      expect(res.headers['Access-Control-Allow-Origin']).toBe('*')
+      expect(res.headers['Cache-Control']).toBe(CACHE_CONTROL_OG_PODIUM_FALLBACK)
+
+      const head = await useCase.head(new Request(url))
+      expect(head.status).toBe(302)
+      expect(head.headers).toEqual(res.headers)
+    }
+    expect(appelsRendu).toBe(0)
+
+    const token = encodePodiumToken({
+      podium: [
+        { id: 'melenchon', scoreGlobal: 68.4 },
+        { id: 'glucksmann', scoreGlobal: 61.2 },
+        { id: 'polony', scoreGlobal: -4.5 },
+      ],
+      scenario: 'rupture',
+      horizon: 2035,
+      top5Priorities: ['education', 'sante', 'economie', 'famille', 'ecologie'],
+    })
+    const urlValide = `https://exemple.fr/api/og-podium?r=${token}`
+    const resValide = await useCase.execute(new Request(urlValide))
+    expect(appelsRendu).toBe(1)
+    expect(resValide.status).toBe(200)
+    expect(resValide.body?.byteLength).toBe(4)
+    expect(resValide.headers['Content-Type']).toBe('image/png')
+    expect(resValide.headers['Content-Length']).toBe('4')
+    expect(resValide.headers['Access-Control-Allow-Origin']).toBe('*')
+    expect(resValide.headers['Cache-Control']).toBe(CACHE_CONTROL_OG_PODIUM)
+    expect(resValide.headers['Location']).toBeUndefined()
+
+    const headValide = await useCase.head(new Request(urlValide))
+    expect(appelsRendu).toBe(1)
+    expect(headValide.status).toBe(200)
+    expect(headValide.headers['Content-Type']).toBe('image/png')
+    expect(headValide.headers['Access-Control-Allow-Origin']).toBe('*')
+    expect(headValide.headers['Cache-Control']).toBe(CACHE_CONTROL_OG_PODIUM)
+    expect(headValide.headers['Location']).toBeUndefined()
+  })
+
+  it('PrepareOgPodiumCard et PrepareOgPodiumPage répondent 429 quand la limitation de débit est active', async () => {
+    const appels: string[] = []
+    const limiteur: ServerRateLimitPort = {
+      isRateLimited: async (rateLimitId) => {
+        appels.push(rateLimitId)
+        return true
+      },
+    }
+    let appelsRendu = 0
+    const card = new PrepareOgPodiumCard(
+      {
+        generatePng: async () => {
+          appelsRendu += 1
+          return new Uint8Array([0x89, 0x50, 0x4e, 0x47]).buffer
+        },
+      },
+      limiteur,
+    )
+    const req = new Request('https://exemple.fr/api/og-podium?r=invalide')
+    const resCard = await card.execute(req)
+    expect(resCard.status).toBe(429)
+    expect(resCard.body).toBeNull()
+    expect(resCard.headers['Retry-After']).toBe('60')
+    expect(resCard.headers['Cache-Control']).toBe('no-store')
+    const headCard = await card.head(req)
+    expect(headCard.status).toBe(429)
+    expect(headCard.headers['Retry-After']).toBe('60')
+    expect(appelsRendu).toBe(0)
+    expect(appels).toEqual([OG_PODIUM_RATE_LIMIT_ID, OG_PODIUM_RATE_LIMIT_ID])
+
+    const page = new PrepareOgPodiumPage(undefined, limiteur)
+    const resPage = await page.execute(new Request('https://exemple.fr/api/podium?r=invalide'))
+    expect(resPage.status).toBe(429)
+    expect(resPage.headers['Retry-After']).toBe('60')
+    expect(resPage.headers['Cache-Control']).toBe('no-store')
+    expect(resPage.headers['X-Robots-Tag']).toBe('noindex, follow')
+    expect(new TextDecoder().decode(resPage.body)).toContain('Trop de requêtes')
+    expect(appels).toEqual([
+      OG_PODIUM_RATE_LIMIT_ID,
+      OG_PODIUM_RATE_LIMIT_ID,
+      PODIUM_PAGE_RATE_LIMIT_ID,
+    ])
+  })
+
+  it('PrepareOgPodiumPage et NegotiateMarkdownContent produisent les réponses attendues', async () => {
     const og = new PrepareOgPodiumPage()
-    const page = og.execute('https://comparateur-programmes-2027.balivernologie.info/api/podium?r=invalide')
+    const page = await og.execute(
+      new Request('https://comparateur-programmes-2027.balivernologie.info/api/podium?r=invalide'),
+    )
     expect(page.status).toBe(200)
     expect(page.headers['Content-Type']).toContain('text/html')
+    expect(page.headers['X-Robots-Tag']).toBe('noindex, follow')
     const html = new TextDecoder().decode(page.body)
     expect(html).toContain('/og-image.png')
+    expect(html).toContain('<meta name="robots" content="noindex, follow" />')
 
     const nego = new NegotiateMarkdownContent()
     const dMd = nego.execute({

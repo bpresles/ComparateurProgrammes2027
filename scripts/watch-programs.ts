@@ -69,12 +69,20 @@ interface CliOptions {
   jsonPath?: string
   candidateFilter?: string
   timeoutMs: number
+  maxBytesByType: Partial<Record<MonitoringSourceType, number>>
+}
+
+const MAX_BYTES_FLAGS: Readonly<Record<string, MonitoringSourceType>> = {
+  '--max-html-bytes': 'html',
+  '--max-sitemap-bytes': 'sitemap',
+  '--max-pdf-bytes': 'pdf',
 }
 
 function parseArgs(argv: readonly string[]): CliOptions {
-  const opts: CliOptions = { updateSnapshots: false, timeoutMs: 15000 }
+  const opts: CliOptions = { updateSnapshots: false, timeoutMs: 15000, maxBytesByType: {} }
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
+    if (arg === undefined) continue
     if (arg === '--update-snapshots' || arg === '--init') {
       opts.updateSnapshots = true
     } else if (arg === '--rapport' && argv[i + 1]) {
@@ -86,6 +94,12 @@ function parseArgs(argv: readonly string[]): CliOptions {
     } else if (arg === '--timeout' && argv[i + 1]) {
       const n = Number(argv[++i])
       if (Number.isFinite(n) && n >= 1000) opts.timeoutMs = n
+    } else {
+      const type = MAX_BYTES_FLAGS[arg]
+      if (type !== undefined && argv[i + 1] !== undefined) {
+        const n = Number(argv[++i])
+        if (Number.isInteger(n) && n > 0) opts.maxBytesByType[type] = n
+      }
     }
   }
   return opts
@@ -104,6 +118,7 @@ async function runMonitoring(): Promise<void> {
     jsonPath: opts.jsonPath ? resolve(root, opts.jsonPath) : undefined,
     candidateFilter: opts.candidateFilter,
     timeoutMs: opts.timeoutMs,
+    maxBytesByType: opts.maxBytesByType,
   })
 
   if (opts.updateSnapshots && savedSnapshotsCount !== undefined) {

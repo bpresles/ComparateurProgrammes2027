@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { createFetchHttpClient } from '../src/adapters/secondary/http/fetchHttpClient'
+import { FileNotFoundError, type FileSystemPort, type HttpClientPort, type HttpResponse } from '../src/application/ports/cli'
+import type { ClockPort, CryptoHashPort } from '../src/application/ports/system'
+import {
+  DEFAULT_MONITORING_MAX_BYTES,
+  RunProgramMonitoring,
+} from '../src/application/use-cases/cli/publicationCli'
 import {
   computeHtmlDiff,
   computeSitemapDiff,
@@ -250,5 +257,289 @@ describe('Veille automatique des programmes', () => {
         reason: `Non interrogée : HTTP ${httpStatus} reçu sur a.fr`,
       })
     }
+  })
+})
+
+interface TestSourceSpec {
+  id: string
+  type: 'html' | 'sitemap' | 'pdf'
+  url: string
+}
+
+function manifestFor(sources: readonly TestSourceSpec[]): string {
+  return JSON.stringify({
+    description: 'test',
+    sources: sources.map((s) => ({
+      id: s.id,
+      candidatId: 'x',
+      candidatNom: 'X',
+      libelle: s.id,
+      type: s.type,
+      url: s.url,
+    })),
+  })
+}
+
+function memoryFiles(entries: Record<string, string | undefined>) {
+  const store = new Map<string, string>()
+  for (const [key, value] of Object.entries(entries)) {
+    if (value !== undefined) store.set(key, value)
+  }
+  const writes: Array<{ path: string; content: string }> = []
+  const files: FileSystemPort = {
+    list: async () => [...store.keys()],
+    read: async (path) => {
+      const content = store.get(path)
+      if (content === undefined) throw new FileNotFoundError(path)
+      return content
+    },
+    write: async (path, content) => {
+      store.set(path, content)
+      writes.push({ path, content })
+    },
+    empty: async () => {
+      store.clear()
+    },
+  }
+  return { files, store, writes }
+}
+
+function textResponse(text: string, url: string): HttpResponse {
+  return {
+    ok: true,
+    status: 200,
+    statusText: 'OK',
+    url,
+    headers: new Headers(),
+    text: async () => text,
+    arrayBuffer: async () => new TextEncoder().encode(text).buffer,
+  }
+}
+
+function createMonitoring(options: { files: FileSystemPort; http?: HttpClientPort }) {
+  const http: HttpClientPort = options.http ?? {
+    execute: async (url) =>
+      textResponse(
+        '<html><title>Programme</title><body><main><p>Mesure stable pour les tests</p></main></body></html>',
+        String(url),
+      ),
+  }
+  const clock: ClockPort = {
+    nowIso: () => '2026-12-28T07:00:00.000Z',
+    wait: async () => {},
+  }
+  const crypto: CryptoHashPort = {
+    sha256: (content) => {
+      const text = typeof content === 'string' ? content : new TextDecoder().decode(content)
+      return `hash:${text}`
+    },
+  }
+  return new RunProgramMonitoring({ files: options.files, http, clock, crypto })
+}
+
+const htmlSource: TestSourceSpec = {
+  id: 'source-html',
+  type: 'html',
+  url: 'https://exemple.fr/programme',
+}
+
+describe('RunProgramMonitoring — snapshots et plafonds', () => {
+  it('initialise des snapshots vides quand le fichier est absent (ENOENT)', async () => {
+    const { files, writes } = memoryFiles({ '/sources.json': manifestFor([htmlSource]) })
+    const useCase = createMonitoring({ files })
+
+    const result = await useCase.execute({
+      sourcesPath: '/sources.json',
+      snapshotsPath: '/snapshots.json',
+      updateSnapshots: false,
+      timeoutMs: 1000,
+    })
+
+    expect(result.overallResult.newItems.map((r) => r.source.id)).toEqual(['source-html'])
+    expect(result.overallResult.changesDetected).toBe(true)
+    expect(writes).toEqual([])
+  })
+
+  it('n’écrit les snapshots qu’après réussite et conserve le flux nominal', async () => {
+    const { files, writes } = memoryFiles({ '/sources.json': manifestFor([htmlSource]) })
+    const useCase = createMonitoring({ files })
+
+    const first = await useCase.execute({
+      sourcesPath: '/sources.json',
+      snapshotsPath: '/snapshots.json',
+      updateSnapshots: true,
+      timeoutMs: 1000,
+    })
+    expect(first.savedSnapshotsCount).toBe(1)
+    expect(writes.map((w) => w.path)).toEqual(['/snapshots.json'])
+    const saved = JSON.parse(writes[0]!.content) as { version: number }
+    expect(saved.version).toBe(1)
+
+    const second = await useCase.execute({
+      sourcesPath: '/sources.json',
+      snapshotsPath: '/snapshots.json',
+      updateSnapshots: false,
+      timeoutMs: 1000,
+    })
+    expect(second.overallResult.unchanged.map((r) => r.source.id)).toEqual(['source-html'])
+    expect(second.overallResult.changesDetected).toBe(false)
+  })
+
+  it('échoue sans réécrire les snapshots quand le JSON est corrompu', async () => {
+    const { files, writes } = memoryFiles({
+      '/sources.json': manifestFor([htmlSource]),
+      '/snapshots.json': '{"version":1,"misAJourLe":"x","snapshots":{',
+    })
+    let httpCalls = 0
+    const http: HttpClientPort = {
+      execute: async () => {
+        httpCalls += 1
+        throw new Error('appel inattendu')
+      },
+    }
+    const useCase = createMonitoring({ files, http })
+
+    await expect(
+      useCase.execute({
+        sourcesPath: '/sources.json',
+        snapshotsPath: '/snapshots.json',
+        updateSnapshots: true,
+        timeoutMs: 1000,
+      }),
+    ).rejects.toThrow(/Snapshots corrompus/)
+    expect(httpCalls).toBe(0)
+    expect(writes).toEqual([])
+  })
+
+  it('échoue quand le schéma des snapshots est invalide', async () => {
+    const invalid = JSON.stringify({
+      version: 1,
+      misAJourLe: '2026-12-01T00:00:00Z',
+      snapshots: {
+        'source-html': {
+          id: 'source-html',
+          url: htmlSource.url,
+          type: 'html',
+          verifieLe: '2026-12-01T00:00:00Z',
+        },
+      },
+    })
+    const { files, writes } = memoryFiles({
+      '/sources.json': manifestFor([htmlSource]),
+      '/snapshots.json': invalid,
+    })
+    const useCase = createMonitoring({ files })
+
+    await expect(
+      useCase.execute({
+        sourcesPath: '/sources.json',
+        snapshotsPath: '/snapshots.json',
+        updateSnapshots: true,
+        timeoutMs: 1000,
+      }),
+    ).rejects.toThrow(/Snapshots invalides.*empreinte/)
+    expect(writes).toEqual([])
+  })
+
+  it('échoue quand un fichier snapshots existant est illisible', async () => {
+    const { files, writes } = memoryFiles({ '/sources.json': manifestFor([htmlSource]) })
+    const originalRead = files.read
+    const unreadable: FileSystemPort = {
+      list: files.list,
+      read: async (path) => {
+        if (path === '/snapshots.json') throw new Error('EACCES')
+        return originalRead(path)
+      },
+      write: files.write,
+      empty: files.empty,
+    }
+    const useCase = createMonitoring({ files: unreadable })
+
+    await expect(
+      useCase.execute({
+        sourcesPath: '/sources.json',
+        snapshotsPath: '/snapshots.json',
+        updateSnapshots: true,
+        timeoutMs: 1000,
+      }),
+    ).rejects.toThrow(/Impossible de lire les snapshots.*EACCES/)
+    expect(writes).toEqual([])
+  })
+
+  it('applique les plafonds maxBytes par défaut selon le type de source', async () => {
+    const sources: TestSourceSpec[] = [
+      { id: 'html-src', type: 'html', url: 'https://html.exemple.fr/page' },
+      { id: 'sitemap-src', type: 'sitemap', url: 'https://sitemap.exemple.fr/sitemap.xml' },
+      { id: 'pdf-src', type: 'pdf', url: 'https://pdf.exemple.fr/programme.pdf' },
+    ]
+    const { files } = memoryFiles({ '/sources.json': manifestFor(sources) })
+    const seen = new Map<string, number | undefined>()
+    const http: HttpClientPort = {
+      execute: async (url, options) => {
+        const href = String(url)
+        seen.set(href, options?.maxBytes)
+        if (href.endsWith('.xml')) {
+          return textResponse(
+            '<urlset><url><loc>https://sitemap.exemple.fr/a</loc></url></urlset>',
+            href,
+          )
+        }
+        if (href.endsWith('.pdf')) {
+          return {
+            ok: true,
+            status: 200,
+            statusText: 'OK',
+            url: href,
+            headers: new Headers(),
+            text: async () => '',
+            arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer,
+          }
+        }
+        return textResponse(
+          '<html><title>T</title><body><main><p>Programme</p></main></body></html>',
+          href,
+        )
+      },
+    }
+    const useCase = createMonitoring({ files, http })
+
+    await useCase.execute({
+      sourcesPath: '/sources.json',
+      snapshotsPath: '/snapshots.json',
+      updateSnapshots: false,
+      timeoutMs: 1000,
+      pauseMs: 0,
+    })
+
+    expect(seen.get('https://html.exemple.fr/page')).toBe(DEFAULT_MONITORING_MAX_BYTES.html)
+    expect(seen.get('https://sitemap.exemple.fr/sitemap.xml')).toBe(
+      DEFAULT_MONITORING_MAX_BYTES.sitemap,
+    )
+    expect(seen.get('https://pdf.exemple.fr/programme.pdf')).toBe(
+      DEFAULT_MONITORING_MAX_BYTES.pdf,
+    )
+  })
+
+  it('rejette une réponse au-delà du plafond avec source, type et limite', async () => {
+    const { files, writes } = memoryFiles({ '/sources.json': manifestFor([htmlSource]) })
+    const http = createFetchHttpClient(
+      async () => new Response('x'.repeat(64), { status: 200, headers: { 'content-length': '64' } }),
+    )
+    const useCase = createMonitoring({ files, http })
+
+    const result = await useCase.execute({
+      sourcesPath: '/sources.json',
+      snapshotsPath: '/snapshots.json',
+      updateSnapshots: false,
+      timeoutMs: 1000,
+      maxBytesByType: { html: 16 },
+    })
+
+    expect(result.overallResult.unexpectedUnreachables).toHaveLength(1)
+    const reason = result.overallResult.unexpectedUnreachables[0]!.unreachableReason ?? ''
+    expect(reason).toContain('source-html')
+    expect(reason).toContain('html')
+    expect(reason).toContain('16 octets')
+    expect(writes).toEqual([])
   })
 })

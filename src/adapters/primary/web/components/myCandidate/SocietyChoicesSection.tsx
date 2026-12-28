@@ -9,7 +9,7 @@ import {
   Shuffle,
   Smile,
 } from 'lucide-react'
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import type { LikertResponse } from '../../../../../domain/myCandidate/contracts'
 import type {
   SocietyChoiceResponses,
@@ -17,6 +17,7 @@ import type {
 } from '../../../../../domain/myCandidate/societyChoices'
 import type { ProgramCategoryId } from '../../../../../domain/programs/types'
 import { useAppContainer, useMyCandidateContainer } from '../../context/AppContainerContext'
+import { useRovingFocus } from '../../hooks/useRovingFocus'
 
 interface Props {
   priorities: readonly ProgramCategoryId[]
@@ -35,6 +36,71 @@ const SMILEYS_LIKERT: Record<LikertResponse, { Icon: typeof Laugh; colorClass: s
   plutot_pas_d_accord: { Icon: Frown, colorClass: 'text-mention-orange' },
   pas_du_tout_d_accord: { Icon: Angry, colorClass: 'text-mention-rouge' },
   pas_d_avis: { Icon: Meh, colorClass: 'text-ink-soft' },
+}
+
+interface LikertOption {
+  readonly id: LikertResponse
+  readonly label: string
+}
+
+function LikertRadioGroup({
+  options,
+  labelId,
+  value,
+  onSelect,
+}: {
+  options: readonly LikertOption[]
+  labelId: string
+  value: LikertResponse | undefined
+  onSelect: (reponse: LikertResponse) => void
+}) {
+  const groupRef = useRef<HTMLDivElement>(null)
+  const selectedIndex = options.findIndex((option) => option.id === value)
+  const roving = useRovingFocus<HTMLDivElement>({
+    containerRef: groupRef,
+    count: options.length,
+    activeIndex: selectedIndex,
+    onSelect: (index) => {
+      const option = options[index]
+      if (option) onSelect(option.id)
+    },
+    orientation: 'both',
+  })
+
+  return (
+    <div
+      ref={groupRef}
+      role="radiogroup"
+      aria-labelledby={labelId}
+      className="grid grid-cols-2 gap-1.5 sm:grid-cols-5 md:w-[470px] md:shrink-0 lg:w-[530px]"
+    >
+      {options.map((opt, optIdx) => {
+        const actif = value === opt.id
+        const estPasDAvis = opt.id === 'pas_d_avis'
+        return (
+          <button
+            key={opt.id}
+            type="button"
+            role="radio"
+            aria-checked={actif}
+            tabIndex={optIdx === roving.tabbableIndex ? 0 : -1}
+            data-roving-index={optIdx}
+            onClick={() => onSelect(opt.id)}
+            onKeyDown={(event) => roving.handleKeyDown(event, optIdx)}
+            className={`min-h-[44px] rounded-lg border px-2 py-1.5 text-center text-[11px] leading-tight font-semibold transition-colors ${
+              estPasDAvis ? 'col-span-2 sm:col-span-1' : ''
+            } ${
+              actif
+                ? 'border-brand bg-brand-soft text-ink'
+                : 'border-line bg-surface-alt text-ink hover:border-brand/60'
+            }`}
+          >
+            {opt.label}
+          </button>
+        )
+      })}
+    </div>
+  )
 }
 
 export function SocietyChoicesSection({
@@ -279,8 +345,6 @@ export function SocietyChoicesSection({
               const valeurActuelle = responses[prop.id]
               const estRepondue = generateSocietyDraw.isSituationExplored(valeurActuelle)
               const propLabelId = `${basePropId}-${prop.id}`
-              const indexSelection = LIKERT_OPTIONS.findIndex((o) => o.id === valeurActuelle)
-              const indexTabbable = indexSelection >= 0 ? indexSelection : 0
               return (
                 <li
                   key={prop.id}
@@ -304,55 +368,12 @@ export function SocietyChoicesSection({
                     )}
                   </div>
 
-                  <div
-                    role="radiogroup"
-                    aria-labelledby={propLabelId}
-                    className="grid grid-cols-2 gap-1.5 sm:grid-cols-5 md:w-[470px] md:shrink-0 lg:w-[530px]"
-                  >
-                    {LIKERT_OPTIONS.map((opt, optIdx) => {
-                      const actif = valeurActuelle === opt.id
-                      const estPasDAvis = opt.id === 'pas_d_avis'
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={actif}
-                          tabIndex={optIdx === indexTabbable ? 0 : -1}
-                          onClick={() => onAnswer(prop.id, opt.id)}
-                          onKeyDown={(e) => {
-                            let cible: number | null = null
-                            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                              cible = (optIdx + 1) % LIKERT_OPTIONS.length
-                            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                              cible = (optIdx - 1 + LIKERT_OPTIONS.length) % LIKERT_OPTIONS.length
-                            } else if (e.key === 'Home') {
-                              cible = 0
-                            } else if (e.key === 'End') {
-                              cible = LIKERT_OPTIONS.length - 1
-                            }
-                            if (cible === null) return
-                            e.preventDefault()
-                            onAnswer(prop.id, LIKERT_OPTIONS[cible].id)
-                            const boutons =
-                              e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
-                                '[role="radio"]',
-                              )
-                            boutons?.[cible]?.focus()
-                          }}
-                          className={`min-h-[44px] rounded-lg border px-2 py-1.5 text-center text-[11px] leading-tight font-semibold transition-colors ${
-                            estPasDAvis ? 'col-span-2 sm:col-span-1' : ''
-                          } ${
-                            actif
-                              ? 'border-brand bg-brand-soft text-ink'
-                              : 'border-line bg-surface-alt text-ink hover:border-brand/60'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      )
-                    })}
-                  </div>
+                  <LikertRadioGroup
+                    options={LIKERT_OPTIONS}
+                    labelId={propLabelId}
+                    value={valeurActuelle}
+                    onSelect={(reponse) => onAnswer(prop.id, reponse)}
+                  />
                 </li>
               )
             })}

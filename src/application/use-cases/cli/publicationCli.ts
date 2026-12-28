@@ -11,17 +11,42 @@ import {
   parseWireSnapshotsFile,
   parseWireSourcesManifest,
   serializeWireSnapshotsFile,
+  type MonitoringSourceType,
   type SnapshotsFile,
   type FetchOutcome,
   type MonitoringSourceResult,
   type MonitoringResult,
+  type SitemapEntry,
   type SourceSnapshot,
   type MonitoringSource,
   type WireMonitoringSourcesManifest,
   type WireSnapshotsFile,
+  type WireSourceSnapshot,
 } from '../../../domain/monitoring/types'
-import type { HttpClientPort, FileSystemPort } from '../../ports/cli'
+import {
+  FileNotFoundError,
+  HttpTimeoutError,
+  ResponseTooLargeError,
+  type HttpClientPort,
+  type FileSystemPort,
+  type HttpResponse,
+} from '../../ports/cli'
 import type { CryptoHashPort, ClockPort } from '../../ports/system'
+
+/** Timeout HTTP par défaut pour IndexNow (aligné sur la veille des programmes : 15 s). */
+export const INDEXNOW_TIMEOUT_MS = 15_000
+
+/**
+ * Plafonds de taille par type de source (octets).
+ * Relevé sur veille/snapshots.json : max HTML ~139 Ko, max sitemap ~273 Ko,
+ * PDF représenté par ses métadonnées (~400 octets). Les plafonds laissent une marge
+ * confortable sans permettre d'allouer une réponse arbitrairement grande.
+ */
+export const DEFAULT_MONITORING_MAX_BYTES: Readonly<Record<MonitoringSourceType, number>> = {
+  html: 5 * 1024 * 1024,
+  sitemap: 5 * 1024 * 1024,
+  pdf: 25 * 1024 * 1024,
+}
 
 export interface IndexNowResult {
   dryRun: boolean
@@ -36,11 +61,32 @@ export class SubmitIndexNow {
     this.http = http
   }
 
+  private async postPayload(payload: IndexNowPayload, timeoutMs: number): Promise<HttpResponse> {
+    try {
+      return await this.http.execute(INDEXNOW_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(payload),
+        timeoutMs,
+      })
+    } catch (err) {
+      if (
+        err instanceof HttpTimeoutError ||
+        (err instanceof Error &&
+          (err.name === 'AbortError' || err.message.startsWith('Timeout (')))
+      ) {
+        throw new Error(`IndexNow : délai dépassé (${timeoutMs} ms)`, { cause: err })
+      }
+      throw err
+    }
+  }
+
   async execute(params: {
     siteUrl: string
     key: string
     urls: readonly string[]
     dryRun?: boolean
+    timeoutMs?: number
   }): Promise<IndexNowResult> {
     const payload = buildIndexNowPayload({
       siteUrl: params.siteUrl,
@@ -56,11 +102,8 @@ export class SubmitIndexNow {
       return { dryRun: true, status: null, payload }
     }
 
-    const res = await this.http.execute(INDEXNOW_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(payload),
-    })
+    const timeoutMs = params.timeoutMs ?? INDEXNOW_TIMEOUT_MS
+    const res = await this.postPayload(payload, timeoutMs)
 
     if (res.status !== 200 && res.status !== 202) {
       const details = await res.text().catch(() => '')
@@ -91,6 +134,149 @@ export class SubmitIndexNow {
 const USER_AGENT_MONITORING =
   'ComparateurProgrammes2027-Veille/1.0 (+https://github.com/bpresles/ComparateurProgrammes2027)'
 
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isMonitoringSourceType(value: unknown): value is MonitoringSourceType {
+  return value === 'html' || value === 'sitemap' || value === 'pdf'
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((entry) => typeof entry === 'string')
+}
+
+function isSitemapEntry(value: unknown): value is SitemapEntry {
+  return (
+    isPlainRecord(value) &&
+    typeof value.loc === 'string' &&
+    (value.lastmod === undefined || typeof value.lastmod === 'string')
+  )
+}
+
+function assertOptionalString(value: unknown, key: string, field: string): void {
+  if (value !== undefined && typeof value !== 'string') {
+    throw new Error(`snapshot "${key}" invalide : champ "${field}" invalide`)
+  }
+}
+
+function assertOptionalStringArray(value: unknown, key: string, field: string): void {
+  if (value !== undefined && !isStringArray(value)) {
+    throw new Error(`snapshot "${key}" invalide : champ "${field}" invalide`)
+  }
+}
+
+function validateWireSourceSnapshot(raw: unknown, key: string): WireSourceSnapshot {
+  if (!isPlainRecord(raw)) {
+    throw new Error(`snapshot "${key}" invalide : objet attendu`)
+  }
+  for (const field of ['id', 'url', 'empreinte', 'verifieLe'] as const) {
+    if (typeof raw[field] !== 'string') {
+      throw new Error(`snapshot "${key}" invalide : champ "${field}" manquant ou invalide`)
+    }
+  }
+  if (!isMonitoringSourceType(raw.type)) {
+    throw new Error(`snapshot "${key}" invalide : champ "type" inconnu`)
+  }
+  assertOptionalString(raw.titre, key, 'titre')
+  assertOptionalString(raw.lastModified, key, 'lastModified')
+  assertOptionalString(raw.etag, key, 'etag')
+  assertOptionalStringArray(raw.lignesHtml, key, 'lignesHtml')
+  assertOptionalStringArray(raw.liensProgrammes, key, 'liensProgrammes')
+  if (
+    raw.tailleOctets !== undefined &&
+    (typeof raw.tailleOctets !== 'number' ||
+      !Number.isFinite(raw.tailleOctets) ||
+      raw.tailleOctets < 0)
+  ) {
+    throw new Error(`snapshot "${key}" invalide : champ "tailleOctets" invalide`)
+  }
+  if (
+    raw.entreesSitemap !== undefined &&
+    (!Array.isArray(raw.entreesSitemap) || !raw.entreesSitemap.every(isSitemapEntry))
+  ) {
+    throw new Error(`snapshot "${key}" invalide : champ "entreesSitemap" invalide`)
+  }
+  return raw as unknown as WireSourceSnapshot
+}
+
+function assertWireSnapshotsFile(raw: unknown): WireSnapshotsFile {
+  if (!isPlainRecord(raw)) {
+    throw new Error('objet JSON attendu')
+  }
+  if (raw.version !== 1) {
+    throw new Error('champ "version" doit valoir 1')
+  }
+  if (typeof raw.misAJourLe !== 'string') {
+    throw new Error('champ "misAJourLe" manquant ou invalide')
+  }
+  if (!isPlainRecord(raw.snapshots)) {
+    throw new Error('champ "snapshots" manquant ou invalide')
+  }
+  const snapshots: Record<string, WireSourceSnapshot> = {}
+  for (const [key, entry] of Object.entries(raw.snapshots)) {
+    snapshots[key] = validateWireSourceSnapshot(entry, key)
+  }
+  return { version: 1, misAJourLe: raw.misAJourLe, snapshots }
+}
+
+function errorMessage(err: unknown): string {
+  return err instanceof Error ? err.message : String(err)
+}
+
+async function loadSnapshotsFile(files: FileSystemPort, path: string): Promise<SnapshotsFile> {
+  let text: string
+  try {
+    text = await files.read(path)
+  } catch (err) {
+    if (err instanceof FileNotFoundError) {
+      return { version: 1, updatedAt: '', snapshots: {} }
+    }
+    throw new Error(`Impossible de lire les snapshots "${path}" : ${errorMessage(err)}`, {
+      cause: err,
+    })
+  }
+
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(text)
+  } catch (err) {
+    throw new Error(
+      `Snapshots corrompus dans "${path}" : JSON invalide (${errorMessage(err)})`,
+      { cause: err },
+    )
+  }
+
+  try {
+    return parseWireSnapshotsFile(assertWireSnapshotsFile(parsed))
+  } catch (err) {
+    throw new Error(`Snapshots invalides dans "${path}" : ${errorMessage(err)}`, { cause: err })
+  }
+}
+
+function resolveMaxBytes(
+  type: MonitoringSourceType,
+  overrides?: Partial<Record<MonitoringSourceType, number>>,
+): number {
+  const override = overrides?.[type]
+  return override !== undefined && Number.isFinite(override) && override > 0
+    ? Math.floor(override)
+    : DEFAULT_MONITORING_MAX_BYTES[type]
+}
+
+function formatFetchError(source: MonitoringSource, err: unknown, timeoutMs: number): string {
+  if (err instanceof ResponseTooLargeError) {
+    return `Source ${source.id} (${source.type}) : ${err.message}`
+  }
+  if (
+    err instanceof HttpTimeoutError ||
+    (err instanceof Error && (err.name === 'AbortError' || err.message.startsWith('Timeout (')))
+  ) {
+    return `Timeout (${timeoutMs} ms)`
+  }
+  return errorMessage(err)
+}
+
 export class RunProgramMonitoring {
   private readonly files: FileSystemPort
   private readonly http: HttpClientPort
@@ -115,10 +301,12 @@ export class RunProgramMonitoring {
     source: MonitoringSource,
     dateIso: string,
     timeoutMs: number,
+    maxBytes: number,
   ): Promise<FetchOutcome> {
     try {
       const response = await this.http.execute(source.url, {
         timeoutMs,
+        maxBytes,
         redirect: 'follow',
         headers: {
           'User-Agent': USER_AGENT_MONITORING,
@@ -198,14 +386,7 @@ export class RunProgramMonitoring {
         },
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      return {
-        ok: false,
-        reason:
-          err instanceof Error && (err.name === 'AbortError' || msg.includes('AbortError'))
-            ? `Timeout (${timeoutMs} ms)`
-            : msg,
-      }
+      return { ok: false, reason: formatFetchError(source, err, timeoutMs) }
     }
   }
 
@@ -218,21 +399,13 @@ export class RunProgramMonitoring {
     candidateFilter?: string
     timeoutMs: number
     pauseMs?: number
+    maxBytesByType?: Partial<Record<MonitoringSourceType, number>>
   }): Promise<{ overallResult: MonitoringResult; report: string; savedSnapshotsCount?: number }> {
     const rawManifest = JSON.parse(
       await this.files.read(opts.sourcesPath),
     ) as WireMonitoringSourcesManifest
     const manifest = parseWireSourcesManifest(rawManifest)
-
-    let snapshotsFile: SnapshotsFile
-    try {
-      const rawSnapshots = JSON.parse(
-        await this.files.read(opts.snapshotsPath),
-      ) as WireSnapshotsFile
-      snapshotsFile = parseWireSnapshotsFile(rawSnapshots)
-    } catch {
-      snapshotsFile = { version: 1, updatedAt: '', snapshots: {} }
-    }
+    const snapshotsFile = await loadSnapshotsFile(this.files, opts.snapshotsPath)
 
     const dateIso = this.clock.nowIso()
     const targetSources = opts.candidateFilter
@@ -241,13 +414,19 @@ export class RunProgramMonitoring {
 
     const outcomes = await fetchByHost(
       targetSources,
-      (source) => this.fetchSource(source, dateIso, opts.timeoutMs),
+      (source) =>
+        this.fetchSource(
+          source,
+          dateIso,
+          opts.timeoutMs,
+          resolveMaxBytes(source.type, opts.maxBytesByType),
+        ),
       (ms) => this.clock.wait(ms),
       opts.pauseMs ?? SAME_HOST_DELAY_MS,
     )
 
     const results: MonitoringSourceResult[] = targetSources.map((source, index) => {
-      const res = outcomes[index]
+      const res = outcomes[index]!
       if (!res.ok) {
         return {
           source,

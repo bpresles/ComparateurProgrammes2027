@@ -25,15 +25,15 @@ describe('Classement des programmes économiques', () => {
       const refs = res.rows.filter((l) => l.isBaseline)
       expect(candidats).toHaveLength(7)
       expect(refs).toHaveLength(1)
-      expect(refs[0].rank).toBeNull()
-      expect(refs[0].id).toBe('baseline')
+      expect(refs[0]!.rank).toBeNull()
+      expect(refs[0]!.id).toBe('baseline')
 
       // Rangs candidats compris entre 1 et 7 et non décroissants
       for (let i = 0; i < candidats.length; i++) {
-        expect(candidats[i].rank).toBeGreaterThanOrEqual(1)
-        expect(candidats[i].rank).toBeLessThanOrEqual(7)
+        expect(candidats[i]!.rank).toBeGreaterThanOrEqual(1)
+        expect(candidats[i]!.rank).toBeLessThanOrEqual(7)
         if (i > 0) {
-          expect(candidats[i].rank!).toBeGreaterThanOrEqual(candidats[i - 1].rank!)
+          expect(candidats[i]!.rank!).toBeGreaterThanOrEqual(candidats[i - 1]!.rank!)
         }
       }
     }
@@ -46,8 +46,8 @@ describe('Classement des programmes économiques', () => {
         for (const crit of RANKING_CRITERIA) {
           const res = computeRanking(cmp, crit.id, horizon.id)
           for (let i = 1; i < res.rows.length; i++) {
-            const prec = res.rows[i - 1].primaryValue
-            const cour = res.rows[i].primaryValue
+            const prec = res.rows[i - 1]!.primaryValue
+            const cour = res.rows[i]!.primaryValue
             if (crit.higherIsBetter) {
               expect(prec).toBeGreaterThanOrEqual(cour - 1e-6)
             } else {
@@ -125,7 +125,7 @@ describe('Classement des programmes économiques', () => {
           expect(resDom.mode).toBe(mode)
           expect(resDom.rows).toHaveLength(7)
           for (let i = 0; i < resDom.rows.length; i++) {
-            const l = resDom.rows[i]
+            const l = resDom.rows[i]!
             expect(l.exactScore).toBeGreaterThan(0)
             expect(l.exactScore).toBeLessThan(100)
             expect(l.exactSubstanceScore).toBeGreaterThan(0)
@@ -133,7 +133,7 @@ describe('Classement des programmes économiques', () => {
             expect(l.rank).toBeGreaterThanOrEqual(1)
             expect(l.rank).toBeLessThanOrEqual(7)
             if (i > 0) {
-              expect(resDom.rows[i - 1].exactScore).toBeGreaterThanOrEqual(l.exactScore - 1e-6)
+              expect(resDom.rows[i - 1]!.exactScore).toBeGreaterThanOrEqual(l.exactScore - 1e-6)
             }
           }
         }
@@ -142,7 +142,7 @@ describe('Classement des programmes économiques', () => {
         expect(resGlob.mode).toBe(mode)
         expect(resGlob.rows).toHaveLength(7)
         for (let i = 0; i < resGlob.rows.length; i++) {
-          const l = resGlob.rows[i]
+          const l = resGlob.rows[i]!
           const moyenneAttendue =
             PROGRAM_CATEGORIES.reduce(
               (s, c) =>
@@ -156,7 +156,7 @@ describe('Classement des programmes économiques', () => {
           expect(l.exactScore).toBeGreaterThan(0)
           expect(l.exactScore).toBeLessThan(100)
           if (i > 0) {
-            expect(resGlob.rows[i - 1].exactScore).toBeGreaterThanOrEqual(l.exactScore - 1e-6)
+            expect(resGlob.rows[i - 1]!.exactScore).toBeGreaterThanOrEqual(l.exactScore - 1e-6)
           }
         }
       }
@@ -197,15 +197,15 @@ describe('Classement des programmes économiques', () => {
     const [d1, , d3] = dims(cmp)
 
     expect(dims(cmp).map((d) => d.max)).toEqual([35, 25, 20, 20])
-    expect((d1.macroDetail ?? []).some((c) => c.label.includes('Pouvoir d’achat'))).toBe(false)
-    expect(d3.macroDetail).toHaveLength(1)
-    expect(d3.macroDetail![0].max).toBe(10)
-    expect(d3.macroDetail![0].label).toContain('Pouvoir d’achat')
-    expect(d3.appliedImpacts.length).toBeGreaterThan(0)
+    expect((d1!.macroDetail ?? []).some((c) => c.label.includes('Pouvoir d’achat'))).toBe(false)
+    expect(d3!.macroDetail).toHaveLength(1)
+    expect(d3!.macroDetail![0]!.max).toBe(10)
+    expect(d3!.macroDetail![0]!.label).toContain('Pouvoir d’achat')
+    expect(d3!.appliedImpacts.length).toBeGreaterThan(0)
 
     // Monotonie : seul l’indice final de pouvoir d’achat du candidat est relevé.
     const points = cmp.candidates.find((c) => c.id === 'melenchon')!.points
-    const dernier = points[points.length - 1]
+    const dernier = points[points.length - 1]!
     const avec = (indice: number) =>
       dims({
         ...cmp,
@@ -214,7 +214,7 @@ describe('Classement des programmes économiques', () => {
             ? { ...c, points: [...points.slice(0, -1), { ...dernier, medianPurchasingPower: indice }] }
             : c,
         ),
-      })[2].score
+      })[2]!.score
     expect(avec(105)).toBeGreaterThan(avec(95))
     expect(avec(105) - avec(95)).toBeCloseTo(5, 8)
   })

@@ -82,7 +82,8 @@ describe('SEO — routes canoniques, métadonnées et données structurées', ()
         /<script id="seo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/,
       )
       expect(matchJsonLd).not.toBeNull()
-      const parsed = JSON.parse(matchJsonLd![1]) as {
+      const jsonLd = matchJsonLd![1]!
+      const parsed = JSON.parse(jsonLd) as {
         '@context': string
         '@graph': Array<Record<string, unknown>>
       }

@@ -22,6 +22,7 @@ import type {
   CandidateProgram,
   SourceId,
   SourceReference,
+  SourceSummary,
 } from '../../domain/shared/types'
 
 export interface CandidateRepositoryPort {
@@ -32,7 +33,6 @@ export interface CandidateRepositoryPort {
   getSpectrumOrder(): readonly CandidateId[]
   listCandidatesSpectrum(): readonly CandidateProgram[]
   sortLeftToRight(ids: readonly CandidateId[]): CandidateId[]
-  getTaxSchedules(): TaxSchedulesByCandidate
 }
 
 export interface MacroRepositoryPort {
@@ -48,30 +48,57 @@ export interface CategoryMetadata {
   readonly categoriesCount: number
 }
 
-export interface ProgramRepositoryPort {
+export interface ProgramCatalogRepositoryPort {
   listCategories(): readonly CategoryDefinition[]
   getCategoriesById(): Readonly<Record<ProgramCategoryId, CategoryDefinition>>
-  getThematicPrograms(): Readonly<Record<ProgramCategoryId, ProgramCategoryData>>
   getCategoryMetadata(): CategoryMetadata
+}
+
+export interface SectoralPrecedentsRepositoryPort {
   listSectoralPrecedents(): readonly SectoralPrecedent[]
+}
+
+export interface ProgramRepositoryPort
+  extends ProgramCatalogRepositoryPort,
+    SectoralPrecedentsRepositoryPort {
+  getThematicPrograms(): Readonly<Record<ProgramCategoryId, ProgramCategoryData>>
 }
 
 export interface TaxRepositoryPort {
   getTaxData(): ReferenceTaxationData
   listAgeBrackets(): readonly ReferenceAgeBracket[]
   listSampleProfiles(): readonly ReferenceSampleProfile[]
+  getTaxSchedules(): TaxSchedulesByCandidate
 }
 
-/** Port séparé pour préserver le code-splitting de `proposalDictionary.json`. */
+/** Port séparé pour préserver le code-splitting du dictionnaire des propositions. */
 export interface ProposalRepositoryPort {
   getDictionary(): ProposalDictionary
   getSocietyChoicesConfig(): SocietyChoicesConfig
+  /** Charge à la demande les explications et mesures d’origine d’un domaine (no-op en statique). */
+  loadDomainDetails(domain: ProgramCategoryId): Promise<void>
+  /** Charge tous les fragments de détails (no-op en statique). */
+  loadAllDomainDetails(): Promise<void>
+  /** Abonnement aux chargements de fragments (pour re-rendre les propositions enrichies). */
+  subscribeDetails(listener: () => void): () => void
 }
 
-export interface SourceRepositoryPort {
-  getSources(): Readonly<Record<SourceId, SourceReference>>
+export interface SourceLookupRepositoryPort {
+  getSource(id: SourceId): SourceSummary
+}
+
+export interface SourceMetadataRepositoryPort {
   getCategoryLabels(): Readonly<Record<SourceReference['category'], string>>
   getVerificationDate(): string
+  getSourceCount(): number
+}
+
+export interface SourceSummaryRepositoryPort
+  extends SourceLookupRepositoryPort,
+    SourceMetadataRepositoryPort {}
+
+export interface SourceRepositoryPort extends SourceSummaryRepositoryPort {
+  getSources(): Readonly<Record<SourceId, SourceReference>>
 }
 
 /** Port offline CLI uniquement (ne doit jamais être câblé dans le bundle navigateur). */

@@ -114,16 +114,16 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const a = [
       -3.969683002770376e1, 2.209460984245205e2, -2.759285104469687e2,
       1.38357751867269e2, -3.066479806614716e1, 2.506628277459239,
-    ]
+    ] as const
     const b = [
       -5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2,
       6.680131188771972e1, -1.328068155288572e1,
-    ]
+    ] as const
     const c = [
       -7.784894002430293e-3, -0.3223964580411365, -2.400758277161838,
       -2.549732539343734, 4.374664141464968, 2.938163982698783,
-    ]
-    const d = [7.784695709041462e-3, 0.3224671290700398, 2.445134137142996, 3.754408661907416]
+    ] as const
+    const d = [7.784695709041462e-3, 0.3224671290700398, 2.445134137142996, 3.754408661907416] as const
     const pLow = 0.02425
     const pHigh = 1 - pLow
 
@@ -160,6 +160,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const a = decile === 0 ? 0 : DECILE_THRESHOLDS_2024[decile - 1]
     const b = DECILE_THRESHOLDS_2024[decile]
     const moyenne = DECILE_AVERAGES_2024[decile]
+    if (a === undefined || b === undefined || moyenne === undefined) {
+      throw new Error(`Calibration incomplète pour le décile ${decile + 1}`)
+    }
     const r = (moyenne - a) / (b - a)
     if (r <= 0 || r >= 1) {
       throw new Error(`Calibration impossible pour le décile ${decile + 1} : ratio ${r}`)
@@ -169,8 +172,12 @@ export function createDistributionModule(cal: DistributionCalibration) {
 
   const PARAMETRES_QUEUE_SUPERIEURE = (() => {
     const d9 = DECILE_THRESHOLDS_2024[8]
+    const moyenneD9 = DECILE_AVERAGES_2024[9]
+    if (d9 === undefined || moyenneD9 === undefined) {
+      throw new Error('Calibration incomplète des déciles 9 et 10')
+    }
     const alpha = LIVING_STANDARD_P95_2024 - d9
-    const ratioMoyenne = (DECILE_AVERAGES_2024[9] - d9) / alpha
+    const ratioMoyenne = (moyenneD9 - d9) / alpha
     return {
       d9,
       mu: Math.log(alpha),
@@ -244,15 +251,20 @@ export function createDistributionModule(cal: DistributionCalibration) {
   /** Quantile interpolé entre les moyennes de classes, toutes de même poids de population. */
   function classQuantiles(revenusTries: readonly number[], p: number): number {
     const n = revenusTries.length
-    if (n === 0) throw new Error('Distribution vide')
-    if (p <= 0) return revenusTries[0]
-    if (p >= 1) return revenusTries[n - 1]
+    const first = revenusTries[0]
+    const last = revenusTries[n - 1]
+    if (first === undefined || last === undefined) throw new Error('Distribution vide')
+    if (p <= 0) return first
+    if (p >= 1) return last
     const x = p * n - 0.5
-    if (x <= 0) return revenusTries[0]
-    if (x >= n - 1) return revenusTries[n - 1]
+    if (x <= 0) return first
+    if (x >= n - 1) return last
     const i = Math.floor(x)
     const f = x - i
-    return revenusTries[i] + (revenusTries[i + 1] - revenusTries[i]) * f
+    const v0 = revenusTries[i]
+    const v1 = revenusTries[i + 1]
+    if (v0 === undefined || v1 === undefined) throw new Error('Distribution invalide')
+    return v0 + (v1 - v0) * f
   }
 
   /** Médiane de la représentation discrète utilisée par tous les indicateurs simulés. */
@@ -268,6 +280,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const n = revenusTries.length
     const first = revenusTries[0]
     const last = revenusTries[n - 1]
+    if (first === undefined || last === undefined) throw new Error('Distribution vide')
     const pFirst = 0.5 / n
     const pLast = (n - 0.5) / n
 
@@ -282,6 +295,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
       const h = p1 - p0
       const v0 = revenusTries[i]
       const v1 = revenusTries[i + 1]
+      if (v0 === undefined || v1 === undefined) throw new Error('Distribution invalide')
       moyenne += (h * (v0 + v1)) / 2
       momentP += (h * (p0 * (2 * v0 + v1) + p1 * (v0 + 2 * v1))) / 6
       p0 = p1
@@ -298,9 +312,12 @@ export function createDistributionModule(cal: DistributionCalibration) {
   /** FGT0 : aire sous Q(p) inférieure au seuil, avec interpolation linéaire. */
   function rateBelowThreshold(revenusTries: readonly number[], seuil: number): number {
     const n = revenusTries.length
+    const first = revenusTries[0]
+    const last = revenusTries[n - 1]
+    if (first === undefined || last === undefined) throw new Error('Distribution vide')
     const pFirst = 0.5 / n
     const pLast = (n - 0.5) / n
-    let aire = revenusTries[0] < seuil ? pFirst : 0
+    let aire = first < seuil ? pFirst : 0
 
     let p0 = pFirst
     for (let i = 0; i < n - 1; i++) {
@@ -308,6 +325,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
       const h = p1 - p0
       const v0 = revenusTries[i]
       const v1 = revenusTries[i + 1]
+      if (v0 === undefined || v1 === undefined) throw new Error('Distribution invalide')
       const bas0 = v0 < seuil
       const bas1 = v1 < seuil
       if (bas0 && bas1) {
@@ -319,7 +337,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
       p0 = p1
     }
 
-    if (revenusTries[n - 1] < seuil) {
+    if (last < seuil) {
       aire += 1 - pLast
     }
     return clamp(100 * aire, 0, 100)
@@ -369,11 +387,17 @@ export function createDistributionModule(cal: DistributionCalibration) {
   /** Interpolation continue entre les centres de déciles, sans saut artificiel à D1/D2, etc. */
   function interpolateDeciles(valeurs: readonly number[], q: number): number {
     const x = clamp(q, 0, 1) * 10 - 0.5
-    if (x <= 0) return valeurs[0]
-    if (x >= valeurs.length - 1) return valeurs[valeurs.length - 1]
+    const first = valeurs[0]
+    const last = valeurs[valeurs.length - 1]
+    if (first === undefined || last === undefined) throw new Error('Déciles vides')
+    if (x <= 0) return first
+    if (x >= valeurs.length - 1) return last
     const i = Math.floor(x)
     const f = x - i
-    return valeurs[i] + (valeurs[i + 1] - valeurs[i]) * f
+    const v0 = valeurs[i]
+    const v1 = valeurs[i + 1]
+    if (v0 === undefined || v1 === undefined) throw new Error('Déciles invalides')
+    return v0 + (v1 - v0) * f
   }
 
   function componentShare(composante: DistributionComponent, q: number): number {
@@ -458,7 +482,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     }
     const scale = n / total
     for (let i = 0; i < n; i++) {
-      bruts[i] *= scale
+      bruts[i] = (bruts[i] ?? 0) * scale
     }
     flowNormalizedWeightsCache.set(key, bruts)
     return bruts
@@ -486,7 +510,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const nombreUcM = ERFS_2021_CU_SCOPE_M * Math.pow(1 + croissanceUc, annee - 2021)
     const montantMoyenParUc = (flux.incomeAmountBnConst * 1_000) / nombreUcM
     for (let i = 0; i < n; i++) {
-      result[i] = montantMoyenParUc * normWeights[i]
+      result[i] = montantMoyenParUc * (normWeights[i] ?? 0)
     }
     return result
   }
@@ -497,6 +521,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     for (let i = 0; i < courbe.length - 1; i++) {
       const gauche = courbe[i]
       const droite = courbe[i + 1]
+      if (gauche === undefined || droite === undefined) break
       if (q <= droite.q) {
         const part = (q - gauche.q) / (droite.q - gauche.q)
         return gauche.elasticity + (droite.elasticity - gauche.elasticity) * clamp(part, 0, 1)
@@ -513,7 +538,7 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const n = DISTRIBUTION_CLASSES_COUNT
     let sum = 0
     for (let i = 0; i < n; i++) {
-      sum += DISTRIBUTION_2026.averages[i] * componentShare('salaires', (i + 0.5) / n)
+      sum += (DISTRIBUTION_2026.averages[i] ?? 0) * componentShare('salaires', (i + 0.5) / n)
     }
     return sum / n
   })()
@@ -523,7 +548,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const weights = new Float64Array(n)
     let total = 0
     for (let i = 0; i < n; i++) {
-      const w = DISTRIBUTION_2026.averages[i] * componentShare('allocations_chomage', (i + 0.5) / n)
+      const w =
+        (DISTRIBUTION_2026.averages[i] ?? 0) *
+        componentShare('allocations_chomage', (i + 0.5) / n)
       weights[i] = w
       total += w
     }
@@ -556,7 +583,8 @@ export function createDistributionModule(cal: DistributionCalibration) {
       (_, d) => ratioBasHaut + (1 - ratioBasHaut) * (d / 9),
     )
     const moyenne =
-      brutes.reduce((s, v, d) => s + v * DECILE_AVERAGES_2024[d], 0) / DECILE_AVERAGES_TOTAL_WEIGHT
+      brutes.reduce((s, v, d) => s + v * (DECILE_AVERAGES_2024[d] ?? 0), 0) /
+      DECILE_AVERAGES_TOTAL_WEIGHT
     const deciles = brutes.map((v) => v / moyenne)
 
     const n = DISTRIBUTION_CLASSES_COUNT
@@ -591,13 +619,13 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const bruts = new Array<number>(n)
     let weightedSum = 0
     for (let i = 0; i < n; i++) {
-      const v = Math.pow(choc, -(sensibilitesClasses[i] - 1))
+      const v = Math.pow(choc, -((sensibilitesClasses[i] ?? 1) - 1))
       bruts[i] = v
-      weightedSum += v * baseAverages[i]
+      weightedSum += v * (baseAverages[i] ?? 0)
     }
     const invMoyennePonderee = DISTRIBUTION_2026_TOTAL_WEIGHT / weightedSum
     for (let i = 0; i < n; i++) {
-      bruts[i] *= invMoyennePonderee
+      bruts[i] = (bruts[i] ?? 0) * invMoyennePonderee
     }
     return bruts
   }
@@ -761,10 +789,11 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const baseAverages = DISTRIBUTION_2026.averages
     const moyennes = new Array<number>(n)
     if (isUnitEnergy) {
-      for (let i = 0; i < n; i++) moyennes[i] = baseAverages[i] * facteurCommun
+      for (let i = 0; i < n; i++) moyennes[i] = (baseAverages[i] ?? 0) * facteurCommun
     } else {
       for (let i = 0; i < n; i++) {
-        moyennes[i] = baseAverages[i] * facteurCommun * facteursEnergie[i]
+        moyennes[i] =
+          (baseAverages[i] ?? 0) * facteurCommun * (facteursEnergie[i] ?? 1)
       }
     }
 
@@ -775,7 +804,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
       let totalPoidsChomage = UNEMPLOYMENT_BASE_WEIGHTS.total
       if (!isUnitEnergy) {
         totalPoidsChomage = 0
-        for (let i = 0; i < n; i++) totalPoidsChomage += baseWeights[i] * facteursEnergie[i]
+        for (let i = 0; i < n; i++) {
+          totalPoidsChomage += (baseWeights[i] ?? 0) * (facteursEnergie[i] ?? 1)
+        }
       }
       if (totalPoidsChomage > 0) {
         const perteMoyenneNette =
@@ -788,15 +819,15 @@ export function createDistributionModule(cal: DistributionCalibration) {
         const coef = (-perteMoyenneNette * n) / totalPoidsChomage
         if (isUnitEnergy) {
           for (let i = 0; i < n; i++) {
-            const choc = coef * baseWeights[i]
+            const choc = coef * (baseWeights[i] ?? 0)
             chocChomageParUc[i] = choc
-            moyennes[i] += choc
+            moyennes[i] = (moyennes[i] ?? 0) + choc
           }
         } else {
           for (let i = 0; i < n; i++) {
-            const choc = coef * baseWeights[i] * facteursEnergie[i]
+            const choc = coef * (baseWeights[i] ?? 0) * (facteursEnergie[i] ?? 1)
             chocChomageParUc[i] = choc
-            moyennes[i] += choc
+            moyennes[i] = (moyennes[i] ?? 0) + choc
           }
         }
       }
@@ -806,9 +837,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
     if (Math.abs(targetMinWagePct) > 1e-12) {
       const scaleLogSmic = parametres.minWageIncidenceScale * Math.log1p(targetMinWagePct / 100)
       for (let i = 0; i < n; i++) {
-        const facteur = Math.exp(scaleLogSmic * MIN_WAGE_ELASTICITIES[i])
+        const facteur = Math.exp(scaleLogSmic * (MIN_WAGE_ELASTICITIES[i] ?? 0))
         facteursSmic[i] = facteur
-        moyennes[i] *= facteur
+        moyennes[i] = (moyennes[i] ?? 0) * facteur
       }
     }
 
@@ -825,9 +856,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
         } else {
           const montantMoyenParUc = flux.incomeAmountBnConst * invNombreUcM
           for (let i = 0; i < n; i++) {
-            const v = montantMoyenParUc * normWeights[i]
+            const v = montantMoyenParUc * (normWeights[i] ?? 0)
             ajout[i] = v
-            moyennes[i] += v
+            moyennes[i] = (moyennes[i] ?? 0) + v
           }
         }
         fluxAjouts.push(ajout)
@@ -835,7 +866,8 @@ export function createDistributionModule(cal: DistributionCalibration) {
     }
 
     for (let i = 0; i < n; i++) {
-      if (moyennes[i] < 0) moyennes[i] = 0
+      const m = moyennes[i]
+      if (m !== undefined && m < 0) moyennes[i] = 0
     }
 
     return {
@@ -890,10 +922,11 @@ export function createDistributionModule(cal: DistributionCalibration) {
     const baseAverages = DISTRIBUTION_2026.averages
     const moyennes = new Array<number>(n)
     if (isUnitEnergy) {
-      for (let i = 0; i < n; i++) moyennes[i] = baseAverages[i] * facteurCommun
+      for (let i = 0; i < n; i++) moyennes[i] = (baseAverages[i] ?? 0) * facteurCommun
     } else {
       for (let i = 0; i < n; i++) {
-        moyennes[i] = baseAverages[i] * facteurCommun * facteursEnergie[i]
+        moyennes[i] =
+          (baseAverages[i] ?? 0) * facteurCommun * (facteursEnergie[i] ?? 1)
       }
     }
 
@@ -903,7 +936,9 @@ export function createDistributionModule(cal: DistributionCalibration) {
       let totalPoidsChomage = UNEMPLOYMENT_BASE_WEIGHTS.total
       if (!isUnitEnergy) {
         totalPoidsChomage = 0
-        for (let i = 0; i < n; i++) totalPoidsChomage += baseWeights[i] * facteursEnergie[i]
+        for (let i = 0; i < n; i++) {
+          totalPoidsChomage += (baseWeights[i] ?? 0) * (facteursEnergie[i] ?? 1)
+        }
       }
       if (totalPoidsChomage > 0) {
         const perteMoyenneNette =
@@ -915,9 +950,15 @@ export function createDistributionModule(cal: DistributionCalibration) {
           (1 - parametres.unemploymentShockAbsorption)
         const coef = (-perteMoyenneNette * n) / totalPoidsChomage
         if (isUnitEnergy) {
-          for (let i = 0; i < n; i++) moyennes[i] += coef * baseWeights[i]
+          for (let i = 0; i < n; i++) {
+            moyennes[i] = (moyennes[i] ?? 0) + coef * (baseWeights[i] ?? 0)
+          }
         } else {
-          for (let i = 0; i < n; i++) moyennes[i] += coef * baseWeights[i] * facteursEnergie[i]
+          for (let i = 0; i < n; i++) {
+            moyennes[i] =
+              (moyennes[i] ?? 0) +
+              coef * (baseWeights[i] ?? 0) * (facteursEnergie[i] ?? 1)
+          }
         }
       }
     }
@@ -925,7 +966,8 @@ export function createDistributionModule(cal: DistributionCalibration) {
     if (Math.abs(targetMinWagePct) > 1e-12) {
       const scaleLogSmic = parametres.minWageIncidenceScale * Math.log1p(targetMinWagePct / 100)
       for (let i = 0; i < n; i++) {
-        moyennes[i] *= Math.exp(scaleLogSmic * MIN_WAGE_ELASTICITIES[i])
+        moyennes[i] =
+          (moyennes[i] ?? 0) * Math.exp(scaleLogSmic * (MIN_WAGE_ELASTICITIES[i] ?? 0))
       }
     }
 
@@ -938,13 +980,14 @@ export function createDistributionModule(cal: DistributionCalibration) {
         if (!normWeights) continue
         const montantMoyenParUc = flux.incomeAmountBnConst * invNombreUcM
         for (let i = 0; i < n; i++) {
-          moyennes[i] += montantMoyenParUc * normWeights[i]
+          moyennes[i] = (moyennes[i] ?? 0) + montantMoyenParUc * (normWeights[i] ?? 0)
         }
       }
     }
 
     for (let i = 0; i < n; i++) {
-      if (moyennes[i] < 0) moyennes[i] = 0
+      const m = moyennes[i]
+      if (m !== undefined && m < 0) moyennes[i] = 0
     }
     return moyennes.sort((a, b) => a - b)
   }

@@ -1,4 +1,4 @@
-import { useId, type PointerEvent } from 'react'
+import { memo, useId, type PointerEvent } from 'react'
 import { formatNumber } from '../../formatting/format'
 import { useContainerWidth } from '../../hooks/useContainerWidth'
 import { DataTable } from '../ui/DataTable'
@@ -31,7 +31,7 @@ const L = 44
 const T = 20
 const B = 28
 
-export function ComparisonCurves({
+export const ComparisonCurves = memo(function ComparisonCurves({
   title,
   description,
   years,
@@ -53,11 +53,11 @@ export function ComparisonCurves({
   if (zeroLine) toutes.push(0)
 
   const [lo, hi] = computeBounds(toutes, 0.12)
-  const x = computeScale(years[0], years[years.length - 1], L, W - R)
+  const x = computeScale(years[0]!, years[years.length - 1]!, L, W - R)
   const y = computeScale(lo, hi, H - B, T)
   const ticks = computeTicks(lo, hi, 5)
   const decTicksBase =
-    ticks.length > 1 && !Number.isInteger(Math.round((ticks[1] - ticks[0]) * 1e9) / 1e9) ? 1 : 0
+    ticks.length > 1 && !Number.isInteger(Math.round((ticks[1]! - ticks[0]!) * 1e9) / 1e9) ? 1 : 0
   // Au-delà d'une décimale (notamment pour le Gini), conserver la précision de l'indicateur
   // sur les graduations : un arrondi à une décimale afficherait plusieurs fois le même libellé.
   const decTicks = decimals > 1 ? Math.max(decimals, decTicksBase) : decTicksBase
@@ -67,7 +67,7 @@ export function ComparisonCurves({
 
   const etiquettePlacees = etiquettesDirectes
     ? resolveYCollisions(
-        series.map((s) => ({ item: s, y: y(s.values[s.values.length - 1]) })),
+        series.map((s) => ({ item: s, y: y(s.values[s.values.length - 1]!) })),
         13,
         T + 4,
         H - B - 4,
@@ -82,7 +82,7 @@ export function ComparisonCurves({
       onHoverYear(null)
       return
     }
-    let meilleureAnnee = years[0]
+    let meilleureAnnee = years[0]!
     let distMin = Infinity
     for (const a of years) {
       const d = Math.abs(x(a) - posX)
@@ -96,7 +96,7 @@ export function ComparisonCurves({
 
   const anneesAxe = W < 400 ? years.filter((a) => a === 2026 || a === 2029 || a === 2032 || a === 2035) : years
 
-  const xCurseur = survolActif ? x(years[idxSurvol]) : 0
+  const xCurseur = survolActif ? x(years[idxSurvol]!) : 0
   const tooltipADroite = survolActif && xCurseur <= (L + (W - R)) / 2
 
   return (
@@ -176,7 +176,7 @@ export function ComparisonCurves({
 
           {series.map((s) => {
             const pts = s.values
-              .map((v, i) => `${x(years[i]).toFixed(1)},${y(v).toFixed(1)}`)
+              .map((v, i) => `${x(years[i]!).toFixed(1)},${y(v).toFixed(1)}`)
               .join(' ')
             return (
               <g key={s.id}>
@@ -192,7 +192,7 @@ export function ComparisonCurves({
                 {survolActif ? (
                   <circle
                     cx={xCurseur}
-                    cy={y(s.values[idxSurvol])}
+                    cy={y(s.values[idxSurvol]!)}
                     r={4.2}
                     fill={s.color}
                     stroke="var(--color-surface)"
@@ -200,8 +200,8 @@ export function ComparisonCurves({
                   />
                 ) : (
                   <circle
-                    cx={x(years[years.length - 1])}
-                    cy={y(s.values[s.values.length - 1])}
+                    cx={x(years[years.length - 1]!)}
+                    cy={y(s.values[s.values.length - 1]!)}
                     r={2.8}
                     fill={s.color}
                   />
@@ -211,7 +211,7 @@ export function ComparisonCurves({
           })}
 
           {etiquettePlacees.map(({ item, targetY, displayedY }) => {
-            const xFin = x(years[years.length - 1])
+            const xFin = x(years[years.length - 1]!)
             return (
               <g key={item.id}>
                 <line
@@ -266,7 +266,7 @@ export function ComparisonCurves({
                     <span className="truncate text-ink-soft">{s.shortName}</span>
                   </span>
                   <span className="nombre shrink-0 font-semibold text-ink">
-                    {formatNumber(s.values[idxSurvol], decimals)}
+                    {formatNumber(s.values[idxSurvol]!, decimals)}
                   </span>
                 </li>
               ))}
@@ -299,11 +299,13 @@ export function ComparisonCurves({
       {series.length > 0 ? (
         <DataTable
           legend={title}
-          columns={['Année', ...series.map((s) => s.shortName)]}
-          rows={years.map((a, i) => [
-            String(a),
-            ...series.map((s) => formatNumber(s.values[i], decimals)),
-          ])}
+          content={() => ({
+            columns: ['Année', ...series.map((s) => s.shortName)],
+            rows: years.map((a, i) => [
+              String(a),
+              ...series.map((s) => formatNumber(s.values[i]!, decimals)),
+            ]),
+          })}
         />
       ) : (
         <p className="mt-2 text-xs text-ink-soft">
@@ -312,4 +314,4 @@ export function ComparisonCurves({
       )}
     </figure>
   )
-}
+})

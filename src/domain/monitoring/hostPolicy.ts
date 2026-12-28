@@ -39,7 +39,7 @@ export async function fetchByHost(
           continue
         }
         if (rang > 0) await attendre(pauseMs)
-        const res = await recuperer(sources[index])
+        const res = await recuperer(sources[index]!)
         resultats[index] = res
         if (!res.ok && (res.httpStatus === 403 || res.httpStatus === 429)) blocage = res.httpStatus
       }

@@ -58,9 +58,9 @@ export const EXECUTION_SCENARIOS: readonly {
 ] as const
 
 export const SCENARIO_META: Record<ExecutionScenario, (typeof EXECUTION_SCENARIOS)[number]> = {
-  median: EXECUTION_SCENARIOS[0],
-  rupture: EXECUTION_SCENARIOS[1],
-  '100': EXECUTION_SCENARIOS[2],
+  median: EXECUTION_SCENARIOS[0]!,
+  rupture: EXECUTION_SCENARIOS[1]!,
+  '100': EXECUTION_SCENARIOS[2]!,
 }
 
 export const CATEGORY_DIRECTION: Record<InstrumentCategory, InstrumentDirection> = {

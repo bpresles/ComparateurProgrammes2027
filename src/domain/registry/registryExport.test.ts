@@ -66,7 +66,7 @@ describe('prepareExport', () => {
     expect(result.excluded).toBe(1)
     expect(result.index).toEqual({ lepen: { 'san-2': 2 } })
     expect(Object.keys(result.files)).toEqual(['lepen/sante', 'lepen/culture'])
-    expect(result.files['lepen/sante']['san-2']).toEqual([publishMeasure(raw), publishMeasure(raw)])
+    expect(result.files['lepen/sante']!['san-2']).toEqual([publishMeasure(raw), publishMeasure(raw)])
     expect(result.files['lepen/culture']).toEqual({})
   })
 

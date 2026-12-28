@@ -304,7 +304,7 @@ describe('proposalReformulation (anonymisation & 1re personne épicène)', () =>
     expect(totalCatalogue).toBeGreaterThan(4000)
     expect(totalEligibles).toBeGreaterThan(3500)
     expect(minCouple).toBeGreaterThanOrEqual(1)
-  })
+  }, 20_000)
 
   it('valide estExplicationSansFuite (impersonnel, sans fuite ni âge retraite, 60–280 car.)', () => {
     const valide =

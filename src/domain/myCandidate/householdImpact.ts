@@ -594,9 +594,9 @@ export function createHouseholdImpactModule(deps: {
     const base = options.base ?? computeBaselineTrajectory(options.engineOptions)
     const sim = options.simulation ?? simulateProgram(programme, scenario, options.engineOptions)
 
-    const pointBase = base.find((pt) => pt.year === horizon) ?? base[base.length - 1]
-    const pointBase2026 = base[0]
-    const pointSim = sim.points.find((pt) => pt.year === horizon) ?? sim.points[sim.points.length - 1]
+    const pointBase = (base.find((pt) => pt.year === horizon) ?? base[base.length - 1])!
+    const pointBase2026 = base[0]!
+    const pointSim = (sim.points.find((pt) => pt.year === horizon) ?? sim.points[sim.points.length - 1])!
 
     const ctxDist = computeYearDistributionContext(programme, scenario, horizon)
     const decomp = decomposeDistributionAtPoint({
@@ -618,7 +618,7 @@ export function createHouseholdImpactModule(deps: {
     }
 
     // Facteur énergie : +30 % de sensibilité si forte dépense énergie/carburant
-    let facteurEnergie = decomp.energyFactors[i0]
+    let facteurEnergie = decomp.energyFactors[i0]!
     if (profilNorm.highEnergySpending) {
       const sensibs = energySensitivities(parametresDist.energyInflationLowHighRatio)
       const sensibBase = interpolateDeciles(sensibs, q0)
@@ -638,10 +638,10 @@ export function createHouseholdImpactModule(deps: {
       profilNorm.employmentStatus !== 'fonctionnaire' &&
       profilNorm.employmentStatus !== 'retraite' &&
       profilNorm.employmentStatus !== 'etudiant_jeune'
-    const deltaChomage = chomageEligible ? decomp.unemploymentShockPerCu[i0] * uc : 0
+    const deltaChomage = chomageEligible ? decomp.unemploymentShockPerCu[i0]! * uc : 0
 
     const smicEligible = profilNorm.employmentStatus === 'salarie_prive' && q0 < 0.4
-    const deltaSmic = smicEligible ? rDispBaseHorizon * facteurRel * (decomp.minWageFactors[i0] - 1) : 0
+    const deltaSmic = smicEligible ? rDispBaseHorizon * facteurRel * (decomp.minWageFactors[i0]! - 1) : 0
 
     const deltaMacroPrix = deltaPotentielPrix + deltaChomage + deltaSmic
 
@@ -708,7 +708,7 @@ export function createHouseholdImpactModule(deps: {
           maxPercentile: regle.incomeFlows.maxPercentile,
           incomeAmountBnConst: montantEff * regle.incomeFlows.disposableIncomeShare * sensRevenu,
         }
-        const montantClasseUc = amountBreakdown(flux, horizon, parametresDist.cuGrowth)[i0]
+        const montantClasseUc = amountBreakdown(flux, horizon, parametresDist.cuGrowth)[i0]!
         if (Math.abs(montantClasseUc) > 1e-9) {
           deltaResiduel += montantClasseUc * uc * poids
           if (m.dispute) {

@@ -1,6 +1,4 @@
-import { useMemo } from 'react'
-import { ReportCardPage } from './components/reportCard/ReportCardPage'
-import { RankingPage } from './components/ranking/RankingPage'
+import { useSyncExternalStore } from 'react'
 import { CandidateProfileModal, UnderstandProgramsSection } from './components/comparator/CandidateProfileModal'
 import { IndicatorGrid } from './components/comparator/IndicatorGrid'
 import { CandidateSelector } from './components/comparator/CandidateSelector'
@@ -10,7 +8,6 @@ import { Breadcrumbs } from './components/layout/Breadcrumbs'
 import { NotFoundPage } from './components/layout/NotFoundPage'
 import { Footer } from './components/layout/Footer'
 import { LegalNoticePage } from './components/legal/LegalNoticePage'
-import { ProgramComparisonPage } from './components/programs/ProgramComparisonPage'
 import { useAppContainer } from './context/AppContainerContext'
 import { useComparatorController, type InitialUrl } from './hooks/useComparatorController'
 import { useDocumentMeta } from './hooks/useDocumentMeta'
@@ -22,14 +19,23 @@ interface Props {
 
 export default function App({ initialUrl }: Props) {
   const { buildPageMetadata, lazyViews } = useAppContainer()
-  const { MethodologyView, SourcesView, MyCandidateView } = lazyViews
+  const {
+    RankingView,
+    ReportCardView,
+    ProgramComparisonView,
+    MethodologyView,
+    SourcesView,
+    MyCandidateView,
+  } = lazyViews
   const etat = useComparatorController(initialUrl)
   const { theme, toggle } = useTheme()
 
-  const meta = useMemo(
-    () => buildPageMetadata.execute(etat.etatUrl, etat.comparison),
-    [buildPageMetadata, etat.etatUrl, etat.comparison],
+  useSyncExternalStore(
+    (onStoreChange) => buildPageMetadata.subscribe(onStoreChange),
+    () => buildPageMetadata.getSnapshot(),
+    () => buildPageMetadata.getSnapshot(),
   )
+  const meta = buildPageMetadata.execute(etat.etatUrl, etat.comparison)
   useDocumentMeta(meta)
 
   const naviguerAvecScroll = (href: string) => {
@@ -62,7 +68,7 @@ export default function App({ initialUrl }: Props) {
         <Breadcrumbs breadcrumbs={meta.breadcrumbs} onNavigate={naviguerAvecScroll} />
 
         {etat.view === 'classement' ? (
-          <RankingPage
+          <RankingView
             comparison={etat.comparison}
             domain={etat.rankingDomain}
             criterion={etat.rankingCriterion}
@@ -74,7 +80,7 @@ export default function App({ initialUrl }: Props) {
             onNavigate={(href) => etat.naviguerVers(href)}
           />
         ) : etat.view === 'appreciation' ? (
-          <ReportCardPage
+          <ReportCardView
             comparison={etat.comparison}
             candidateId={etat.reportCardCandidate}
             evaluationMode={etat.evaluationMode}
@@ -95,7 +101,7 @@ export default function App({ initialUrl }: Props) {
         ) : etat.view === 'introuvable' ? (
           <NotFoundPage onNavigate={naviguerAvecScroll} />
         ) : etat.view === 'programmes' ? (
-          <ProgramComparisonPage
+          <ProgramComparisonView
             comparison={etat.comparison}
             category={etat.programCategory}
             evaluationMode={etat.evaluationMode}
@@ -131,12 +137,7 @@ export default function App({ initialUrl }: Props) {
               onOpenProfile={etat.setCandidatFicheId}
             />
 
-            <IndicatorGrid
-              comparison={etat.comparison}
-              activeSeries={etat.activeSeries}
-              hoveredYear={etat.hoveredYear}
-              onHoverYear={etat.setAnneeSurvolee}
-            />
+            <IndicatorGrid comparison={etat.comparison} activeSeries={etat.activeSeries} />
 
             <SummaryTable
               comparison={etat.comparison}

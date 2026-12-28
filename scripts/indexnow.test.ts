@@ -91,4 +91,24 @@ describe('IndexNow — clé statique et soumission des URLs', () => {
       }),
     ).rejects.toThrow('HTTP 422')
   })
+
+  it('échoue avec une erreur claire quand IndexNow dépasse le timeout', async () => {
+    const hangingFetch = (async (_input: string | URL | Request, init?: RequestInit) => {
+      return new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => {
+          reject(new DOMException('The operation was aborted.', 'AbortError'))
+        })
+      })
+    }) as unknown as typeof fetch
+
+    await expect(
+      submitIndexNow({
+        siteUrl: DEFAULT_SITE_URL,
+        key: INDEXNOW_KEY,
+        urls: [`${DEFAULT_SITE_URL}/`],
+        timeoutMs: 15,
+        fetchImpl: hangingFetch,
+      }),
+    ).rejects.toThrow('IndexNow : délai dépassé (15 ms)')
+  })
 })

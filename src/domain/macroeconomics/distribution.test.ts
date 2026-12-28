@@ -32,7 +32,7 @@ const {
 } = _t.distribution
 
 const BASE = computeBaselineTrajectory()
-const POINT_2026 = BASE[0]
+const POINT_2026 = BASE[0]!
 const CONTEXTE_2026 = {
   point: POINT_2026,
   base: POINT_2026,
@@ -63,7 +63,7 @@ const attendreClassesTriees = (classes: readonly number[]): void => {
   for (let i = 0; i < classes.length; i++) {
     expect(Number.isFinite(classes[i])).toBe(true)
     expect(classes[i]).toBeGreaterThanOrEqual(0)
-    if (i > 0) expect(classes[i]).toBeGreaterThanOrEqual(classes[i - 1])
+    if (i > 0) expect(classes[i]).toBeGreaterThanOrEqual(classes[i - 1]!)
   }
 }
 
@@ -81,9 +81,9 @@ describe('Module distributionnel — calibration et invariants', () => {
 
     for (let d = 0; d < 10; d++) {
       const classes = distribution.averages.slice(d * 100, (d + 1) * 100)
-      expect(moyenne(classes)).toBeCloseTo(DECILE_AVERAGES_2024[d], 6)
+      expect(moyenne(classes)).toBeCloseTo(DECILE_AVERAGES_2024[d]!, 6)
       if (d < 9) {
-        expect(distribution2024Quantile((d + 1) / 10)).toBeCloseTo(DECILE_THRESHOLDS_2024[d], 6)
+        expect(distribution2024Quantile((d + 1) / 10)).toBeCloseTo(DECILE_THRESHOLDS_2024[d]!, 6)
       }
     }
 
@@ -95,7 +95,7 @@ describe('Module distributionnel — calibration et invariants', () => {
         100,
     )
     const cibles = [8.4, 21.9, 30.1, 61.2, 75.1]
-    parts.forEach((part, i) => expect(part).toBeCloseTo(cibles[i], 1))
+    parts.forEach((part, i) => expect(part).toBeCloseTo(cibles[i]!, 1))
   })
 
   it('valide les allers-retours de la normale et le dénominateur UC déduit de ERFS', () => {
@@ -216,10 +216,10 @@ describe('Module distributionnel — calibration et invariants', () => {
     for (const choc of [0.9, 1, 1.1]) {
       const facteurs = normalizedEnergyFactors(choc, 2.5)
       const moyennePonderee =
-        facteurs.reduce((s, v, i) => s + v * distribution.averages[i], 0) / poidsTotal
+        facteurs.reduce((s, v, i) => s + v * distribution.averages[i]!, 0) / poidsTotal
       expect(moyennePonderee).toBeCloseTo(1, 10)
-      if (choc < 1) expect(facteurs[0]).toBeGreaterThan(facteurs[facteurs.length - 1])
-      if (choc > 1) expect(facteurs[0]).toBeLessThan(facteurs[facteurs.length - 1])
+      if (choc < 1) expect(facteurs[0]).toBeGreaterThan(facteurs[facteurs.length - 1]!)
+      if (choc > 1) expect(facteurs[0]).toBeLessThan(facteurs[facteurs.length - 1]!)
 
       const classes = distributionClassesAtPoint({
         ...CONTEXTE_2026,
@@ -258,7 +258,7 @@ describe('Module distributionnel — calibration et invariants', () => {
           'realMedianLivingStandard',
           'medianPurchasingPower',
         ] as const) {
-          expect(simulation.points[i][cle]).toBeCloseTo(reference[i][cle], 8)
+          expect(simulation.points[i]![cle]).toBeCloseTo(reference[i]![cle], 8)
         }
       }
 
@@ -281,10 +281,10 @@ describe('Module distributionnel — calibration et invariants', () => {
 
   it('retrouve les directions attendues pour redistribution et consolidation en scénario médian', () => {
     const comparaison = computeComparison('median')
-    const base = comparaison.baseline.points[9]
-    const melenchon = comparaison.byId.melenchon.points[9]
-    const lisnard = comparaison.byId.lisnard.points[9]
-    const retailleau = comparaison.byId.retailleau.points[9]
+    const base = comparaison.baseline.points[9]!
+    const melenchon = comparaison.byId.melenchon.points[9]!
+    const lisnard = comparaison.byId.lisnard.points[9]!
+    const retailleau = comparaison.byId.retailleau.points[9]!
     expect(melenchon.livingStandardGini).toBeLessThan(base.livingStandardGini)
     expect(melenchon.povertyRate).toBeLessThan(base.povertyRate)
     expect(lisnard.livingStandardGini).toBeGreaterThan(base.livingStandardGini)

@@ -2,44 +2,25 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps 
 import {
   ArrowLeftRight,
   BookOpen,
-  Briefcase,
-  Factory,
-  GraduationCap,
-  HeartPulse,
-  Hourglass,
   Info,
-  Landmark,
-  Leaf,
   LineChart,
-  Palette,
   Plus,
-  Scale,
   Search,
-  Shield,
-  Globe,
-  Map,
-  House,
-  Users,
-  Baby,
-  Stamp,
-  Gavel,
-  ShieldAlert,
   Trophy,
   X,
 } from 'lucide-react'
-import { useAppContainer } from '../../context/AppContainerContext'
+import { useContentContainer } from '../../context/AppContainerContext'
 import { formatNumber, degreeGradeLabel } from '../../formatting/format'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
 import { indexById } from '../../../../../domain/shared/indexing'
 import type {
   ProgramCategoryId,
-  ProgramCategoryIcon,
   ThematicMeasure,
   EvaluationMode,
   SubstanceEvidenceLevel,
   PrecisionLevel,
 } from '../../../../../domain/programs/types'
-import type { CandidateId, ProgramMeasure, SourceId, SourceReference } from '../../../../../domain/shared/types'
+import type { CandidateId, ProgramMeasure, SourceId, SourceSummary } from '../../../../../domain/shared/types'
 import {
   candidateUrl,
   programCategoryUrl,
@@ -53,8 +34,9 @@ import { DisputedAmounts, MeasureNoticeBadge } from '../ui/DisputedAmount'
 import { RecordedMeasures } from '../registry/RecordedMeasures'
 import { CategoryScoreCard } from './CategoryScoreCard'
 import { PrecedentBadges } from './PrecedentBadges'
+import { PROGRAM_CATEGORY_ICONS } from '../programCategoryIcons'
 
-interface Props {
+export interface ProgramComparisonPageProps {
   comparison: FullComparison
   category: ProgramCategoryId
   evaluationMode: EvaluationMode
@@ -70,27 +52,6 @@ interface Props {
 }
 
 type MeasureFilter = 'toutes' | 'chiffrees'
-
-const ICONES_CATEGORIES: Record<ProgramCategoryIcon, typeof Factory> = {
-  Factory,
-  Briefcase,
-  Leaf,
-  GraduationCap,
-  HeartPulse,
-  Hourglass,
-  Scale,
-  Landmark,
-  Palette,
-  Shield,
-  Globe,
-  Map,
-  House,
-  Users,
-  Baby,
-  Stamp,
-  Gavel,
-  ShieldAlert,
-}
 
 const STATUT_BADGES: Record<
   PrecisionLevel,
@@ -138,12 +99,12 @@ function MeasureCell({
   measure,
   modelMeasures,
   registry,
-  sources,
+  getSource,
 }: {
   measure: ThematicMeasure
   modelMeasures: readonly ProgramMeasure[]
   registry: ComponentProps<typeof RecordedMeasures>
-  sources: Readonly<Record<SourceId, SourceReference>>
+  getSource: (id: SourceId) => SourceSummary
 }) {
   const estVide = measure.precisionLevel === 'non-precise'
   const statut = STATUT_BADGES[measure.precisionLevel]
@@ -230,7 +191,7 @@ function MeasureCell({
 
       <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-line/60 pt-2">
         {measure.refs.map((refId) => {
-          const s = sources[refId]
+          const s = getSource(refId)
           return (
             <a
               key={refId}
@@ -240,7 +201,7 @@ function MeasureCell({
               title={`${s.author} — ${s.title} (${s.date})`}
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
             >
-              <span>{s.author.split('/')[0].trim()}</span>
+              <span>{(s.author.split('/')[0] ?? '').trim()}</span>
               <ExternalLinkIcon className="h-3 w-3" />
             </a>
           )
@@ -263,8 +224,8 @@ export function ProgramComparisonPage({
   onRemoveCandidate,
   onOpenProfile,
   onNavigate,
-}: Props) {
-  const { repositories, evaluateDomainPrograms, getRanking } = useAppContainer()
+}: ProgramComparisonPageProps) {
+  const { repositories, evaluateDomainPrograms, getRanking } = useContentContainer()
   const CANDIDATES = repositories.candidates.listCandidates()
   const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
   const MAX_CANDIDATS_COMPARES = CANDIDATES.length
@@ -287,7 +248,6 @@ export function ProgramComparisonPage({
     categoriesCount: CATEGORIES_COUNT,
   } = repositories.programs.getCategoryMetadata()
   const SECTORAL_PRECEDENTS = repositories.programs.listSectoralPrecedents()
-  const SOURCES = repositories.sources.getSources()
 
   const [filtreMesures, setFiltreMesures] = useState<MeasureFilter>('toutes')
   const [masquerSansMesure, setMasquerSansMesure] = useState(false)
@@ -462,7 +422,7 @@ export function ProgramComparisonPage({
         >
           {PROGRAM_CATEGORIES.map((cat) => {
             const actif = cat.id === category
-            const Icone = ICONES_CATEGORIES[cat.icon]
+            const Icone = PROGRAM_CATEGORY_ICONS[cat.icon]
             return (
               <InternalLink
                 key={cat.id}
@@ -490,7 +450,7 @@ export function ProgramComparisonPage({
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="font-semibold text-ink-soft">Référentiels :</span>
             {rubrique.institutionalFrameworks.map((refId) => {
-              const s = SOURCES[refId]
+              const s = repositories.sources.getSource(refId)
               return (
                 <a
                   key={refId}
@@ -500,7 +460,7 @@ export function ProgramComparisonPage({
                   title={`${s.author} — ${s.title}`}
                   className="inline-flex items-center gap-0.5 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand-soft"
                 >
-                  <span>{s.author.split('(')[0].split('/')[0].trim()}</span>
+                  <span>{(s.author.split('(')[0]?.split('/')[0] ?? '').trim()}</span>
                   <ExternalLinkIcon className="h-2.5 w-2.5" />
                 </a>
               )
@@ -624,7 +584,7 @@ export function ProgramComparisonPage({
                 type="button"
                 onClick={() => setRecherche('')}
                 aria-label="Effacer la recherche"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink"
+                className="absolute right-1 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-ink-soft hover:bg-neutre-soft hover:text-ink"
               >
                 <X aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
@@ -746,7 +706,9 @@ export function ProgramComparisonPage({
 
                   {/* Colonnes candidats */}
                   {measures.map((mesure, idx) => {
-                    const cand = CANDIDATS_PAR_ID[comparedCandidates[idx]]
+                    const candId = comparedCandidates[idx]
+                    const cand = candId === undefined ? undefined : CANDIDATS_PAR_ID[candId]
+                    if (!cand) return null
                     return (
                       <div key={`${axe.id}-${cand.id}-${idx}`} className="flex flex-col">
                         <div className="mb-1 flex items-center gap-1.5 px-1 md:hidden">
@@ -760,7 +722,7 @@ export function ProgramComparisonPage({
                         <MeasureCell
                           measure={mesure}
                           modelMeasures={cand.measures}
-                          sources={SOURCES}
+                          getSource={repositories.sources.getSource}
                           registry={{
                             candidateId: cand.id,
                             candidateName: cand.name,

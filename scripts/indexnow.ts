@@ -22,6 +22,7 @@ export async function submitIndexNow(params: {
   key: string
   urls: readonly string[]
   dryRun?: boolean
+  timeoutMs?: number
   fetchImpl?: (input: string | URL | Request, init?: RequestInit) => Promise<Response>
 }): Promise<IndexNowResult> {
   const { soumettreIndexNow } = createIndexNowContainer({ fetchImpl: params.fetchImpl })
@@ -30,6 +31,7 @@ export async function submitIndexNow(params: {
     key: params.key,
     urls: params.urls,
     dryRun: params.dryRun,
+    timeoutMs: params.timeoutMs,
   })
 }
 

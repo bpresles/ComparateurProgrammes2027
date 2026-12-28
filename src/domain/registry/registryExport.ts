@@ -65,7 +65,7 @@ function assignedAxis(
 ): string | null {
   const axis = assignment[id]
   if (axis?.startsWith('hors:')) return null
-  if (!domainByAxis.has(axis)) {
+  if (axis === undefined || !domainByAxis.has(axis)) {
     throw new Error(`Mesure sans axe connu : ${id} (${axis ?? 'non affectée'})`)
   }
   return axis
@@ -87,7 +87,7 @@ export function prepareExport({ registries, assignment, domains }: ExportInput):
         continue
       }
       counts[axis] = (counts[axis] ?? 0) + 1
-      const domain = byDomain[domainByAxis.get(axis)!]
+      const domain = byDomain[domainByAxis.get(axis)!]!
       domain[axis] = [...(domain[axis] ?? []), publishMeasure(raw)]
     }
     result.index[candidate as CandidateId] = counts

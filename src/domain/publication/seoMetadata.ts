@@ -16,12 +16,33 @@ import {
   myCandidateUrl,
   sourcesUrl,
 } from '../navigation/routes'
-import { createReportCardModule } from '../programs/reportCard'
-import { createRankingModule, RANKING_CRITERIA } from '../programs/ranking'
-import { createDomainRankingModule } from '../programs/domainRanking'
+import { createReportCardModule, type CandidateReportCard } from '../programs/reportCard'
+import {
+  createRankingModule,
+  RANKING_CRITERIA,
+  type RankingCriterion,
+  type RankingHorizon,
+  type RankingResult,
+} from '../programs/ranking'
+import {
+  createDomainRankingModule,
+  type DomainRankingResult,
+  type GlobalDomainRankingResult,
+} from '../programs/domainRanking'
+import type {
+  ProgramCategoryId,
+  CategoryDefinition,
+  EvaluationMode,
+} from '../programs/types'
 import type { MacroContext, ProgramsContext } from '../shared/dataContracts'
 import { formatNumber, formatPct } from '../shared/formatting'
-import type { SourceId, SourceReference } from '../shared/types'
+import type {
+  CandidateId,
+  CandidateProgram,
+  SeriesMetadata,
+  SourceId,
+  SourceSummary,
+} from '../shared/types'
 import {
   CONTACT_EMAIL,
   convertFrDateToIso,
@@ -52,15 +73,30 @@ export interface PageMetadata {
   jsonLd: Record<string, unknown>
 }
 
+export interface SeoProgramsContext {
+  readonly candidates: readonly CandidateProgram[]
+  readonly allSeries: readonly SeriesMetadata[]
+  readonly categories: readonly CategoryDefinition[]
+  readonly categoriesById: Readonly<Record<ProgramCategoryId, CategoryDefinition>>
+}
+
+export interface SeoHeavyContext {
+  readonly programsContext: ProgramsContext
+}
+
 export interface SeoMetadataContext {
   readonly macroContext: MacroContext
-  readonly programsContext: ProgramsContext
-  readonly sources: Readonly<Record<SourceId, SourceReference>>
+  readonly programsContext: SeoProgramsContext
+  readonly sources?: Readonly<Partial<Record<SourceId, SourceSummary>>>
+  readonly sourceLookup?: (id: SourceId) => SourceSummary
+  readonly sourceCount?: number
   readonly verificationDate: string
   readonly axesPerCategoryLabel: string
   readonly dimensionsPerCategoryLabel: string
   readonly totalAxesCount: number
   readonly categoriesCount: number
+  /** Contexte complet résolu à la demande pour les seules routes classement/bulletin. */
+  readonly resolveHeavyContext?: () => SeoHeavyContext | null
 }
 
 export function createSeoMetadataModule(ctx: SeoMetadataContext) {
@@ -72,13 +108,62 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
   const DIMENSIONS_PER_CATEGORY_LABEL = ctx.dimensionsPerCategoryLabel
   const TOTAL_AXES_COUNT = ctx.totalAxesCount
   const CATEGORIES_COUNT = ctx.categoriesCount
-  const SOURCES = ctx.sources
+  const SOURCE_COUNT = ctx.sourceCount ?? (ctx.sources ? Object.keys(ctx.sources).length : 0)
   const obtenirDateModificationIso = () => convertFrDateToIso(ctx.verificationDate)
 
-  const { buildReportCard } = createReportCardModule(ctx.programsContext)
-  const { computeRanking } = createRankingModule(ctx.programsContext.allSeries)
-  const { computeDomainRanking, computeGlobalDomainRanking } =
-    createDomainRankingModule(ctx.programsContext)
+  function getSource(id: SourceId): SourceSummary {
+    if (ctx.sourceLookup) return ctx.sourceLookup(id)
+    const source = ctx.sources?.[id]
+    if (!source) throw new Error(`Source inconnue : ${id}`)
+    return source
+  }
+
+  type HeavyModules = {
+    readonly programsContext: ProgramsContext
+    readonly buildReportCard: (
+      comparaison: FullComparison,
+      candidatId: CandidateId,
+      mode?: EvaluationMode,
+    ) => CandidateReportCard
+    readonly computeRanking: (
+      comparaison: FullComparison,
+      critere: RankingCriterion,
+      horizon?: RankingHorizon,
+    ) => RankingResult
+    readonly computeDomainRanking: (
+      comparaison: FullComparison,
+      domaine: ProgramCategoryId,
+      mode?: EvaluationMode,
+    ) => DomainRankingResult
+    readonly computeGlobalDomainRanking: (
+      comparaison: FullComparison,
+      mode?: EvaluationMode,
+    ) => GlobalDomainRankingResult
+  }
+
+  let heavyModules: HeavyModules | null = null
+
+  function getHeavyModules(): HeavyModules | null {
+    const programsContext = ctx.resolveHeavyContext
+      ? ctx.resolveHeavyContext()?.programsContext ?? null
+      : 'thematicPrograms' in ctx.programsContext
+        ? (ctx.programsContext as ProgramsContext)
+        : null
+    if (!programsContext) return null
+    if (heavyModules?.programsContext === programsContext) return heavyModules
+    const { buildReportCard } = createReportCardModule(programsContext)
+    const { computeRanking } = createRankingModule(programsContext.allSeries)
+    const { computeDomainRanking, computeGlobalDomainRanking } =
+      createDomainRankingModule(programsContext)
+    heavyModules = {
+      programsContext,
+      buildReportCard,
+      computeRanking,
+      computeDomainRanking,
+      computeGlobalDomainRanking,
+    }
+    return heavyModules
+  }
 
 
 
@@ -387,25 +472,26 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
       })
     } else if (etat.view === 'classement') {
       markdownAlternateUrl = `${base}/llms/classement.md`
+      const heavy = getHeavyModules()
       if (etat.rankingDomain === 'global-domaines') {
         canonicalPath = rankingUrl()
         const canonicalUrl = absoluteUrl(base, canonicalPath)
-        const res = computeGlobalDomainRanking(comparaison, 'fond')
         title = `Classement général des programmes 2027 | ${SITE_NAME}`
         description =
           `Classement objectif des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur la moyenne des ${CATEGORIES_COUNT} domaines : impact sur le fond, qualité formelle et mentions.`
-        graph.push(
-          {
-            '@type': 'CollectionPage',
-            name: title,
-            description,
-            url: canonicalUrl,
-            datePublished: PUBLICATION_DATE_ISO,
-            dateModified: dateModif,
-            inLanguage: 'fr-FR',
-            isPartOf: { '@id': `${base}/#website` },
-          },
-          {
+        graph.push({
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: canonicalUrl,
+          datePublished: PUBLICATION_DATE_ISO,
+          dateModified: dateModif,
+          inLanguage: 'fr-FR',
+          isPartOf: { '@id': `${base}/#website` },
+        })
+        if (heavy) {
+          const res = heavy.computeGlobalDomainRanking(comparaison, 'fond')
+          graph.push({
             '@type': 'ItemList',
             name: `Classement général des programmes 2027 (moyenne des ${CATEGORIES_COUNT} domaines)`,
             itemListOrder: 'https://schema.org/ItemListOrderDescending',
@@ -416,28 +502,30 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
               name: `${l.name} (${l.party}) — ${formatNumber(l.exactScore / 5, 1)}/20`,
               url: absoluteUrl(base, candidateUrl(l.id)),
             })),
-          },
-        )
+          })
+        }
       } else if (etat.rankingDomain === 'economie' && etat.rankingCriterion !== 'programme') {
         canonicalPath = macroRankingUrl(etat.rankingCriterion)
         const canonicalUrl = absoluteUrl(base, canonicalPath)
-        const res = computeRanking(comparaison, etat.rankingCriterion, '2027-2035')
-        const metaCrit = res.criterionMeta
+        const res = heavy?.computeRanking(comparaison, etat.rankingCriterion, '2027-2035') ?? null
+        const metaCrit =
+          res?.criterionMeta ??
+          RANKING_CRITERIA.find((c) => c.id === etat.rankingCriterion)!
         title = `Classement 2027 — ${metaCrit.label} (2027–2035) | ${SITE_NAME}`
         description = `Classement macro-économique des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur le critère ${metaCrit.label} (2027–2035) : ${metaCrit.description}`
-        const candidatsClasses = res.rows.filter((l) => !l.isBaseline && l.rank !== null)
-        graph.push(
-          {
-            '@type': 'CollectionPage',
-            name: title,
-            description,
-            url: canonicalUrl,
-            datePublished: PUBLICATION_DATE_ISO,
-            dateModified: dateModif,
-            inLanguage: 'fr-FR',
-            isPartOf: { '@id': `${base}/#website` },
-          },
-          {
+        graph.push({
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: canonicalUrl,
+          datePublished: PUBLICATION_DATE_ISO,
+          dateModified: dateModif,
+          inLanguage: 'fr-FR',
+          isPartOf: { '@id': `${base}/#website` },
+        })
+        if (res) {
+          const candidatsClasses = res.rows.filter((l) => !l.isBaseline && l.rank !== null)
+          graph.push({
             '@type': 'ItemList',
             name: `Classement 2027 par ${metaCrit.label} (2027–2035)`,
             itemListOrder: metaCrit.higherIsBetter
@@ -450,27 +538,31 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
               name: `${l.name} (${l.party})`,
               url: absoluteUrl(base, candidateUrl(l.id as (typeof CANDIDATES)[number]['id'])),
             })),
-          },
-        )
+          })
+        }
       } else {
         canonicalPath = domainRankingUrl(etat.rankingDomain)
         const canonicalUrl = absoluteUrl(base, canonicalPath)
-        const res = computeDomainRanking(comparaison, etat.rankingDomain, 'fond')
-        const titreLong = `Classement ${res.categoryDef.label} — Programmes 2027 | ${SITE_NAME}`
-        title = titreLong.length <= 75 ? titreLong : titreLong.replace(res.categoryDef.label, res.categoryDef.shortLabel)
-        description = `Classement comparatif des ${NB_CANDIDATS} candidats de la présidentielle 2027 en ${res.categoryDef.label} : notes d’impact sur le fond, qualité formelle et mentions.`
-        graph.push(
-          {
-            '@type': 'CollectionPage',
-            name: title,
-            description,
-            url: canonicalUrl,
-            datePublished: PUBLICATION_DATE_ISO,
-            dateModified: dateModif,
-            inLanguage: 'fr-FR',
-            isPartOf: { '@id': `${base}/#website` },
-          },
-          {
+        const res = heavy?.computeDomainRanking(comparaison, etat.rankingDomain, 'fond') ?? null
+        const categoryDef = res?.categoryDef ?? PROGRAM_CATEGORIES_BY_ID[etat.rankingDomain]
+        const titreLong = `Classement ${categoryDef.label} — Programmes 2027 | ${SITE_NAME}`
+        title =
+          titreLong.length <= 75
+            ? titreLong
+            : titreLong.replace(categoryDef.label, categoryDef.shortLabel)
+        description = `Classement comparatif des ${NB_CANDIDATS} candidats de la présidentielle 2027 en ${categoryDef.label} : notes d’impact sur le fond, qualité formelle et mentions.`
+        graph.push({
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: canonicalUrl,
+          datePublished: PUBLICATION_DATE_ISO,
+          dateModified: dateModif,
+          inLanguage: 'fr-FR',
+          isPartOf: { '@id': `${base}/#website` },
+        })
+        if (res) {
+          graph.push({
             '@type': 'ItemList',
             name: `Classement des programmes 2027 — ${res.categoryDef.label}`,
             itemListOrder: 'https://schema.org/ItemListOrderDescending',
@@ -481,19 +573,24 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
               name: `${l.name} (${l.party}) — ${formatNumber(l.exactScore / 5, 1)}/20`,
               url: absoluteUrl(base, candidateUrl(l.id)),
             })),
-          },
-        )
+          })
+        }
       }
     } else if (etat.view === 'appreciation') {
       const cand = CANDIDATES.find((c) => c.id === etat.reportCardCandidate)!
-      const bulletin = buildReportCard(comparaison, cand.id, 'fond')
+      const heavy = getHeavyModules()
+      const bulletin = heavy?.buildReportCard(comparaison, cand.id, 'fond') ?? null
       canonicalPath = candidateUrl(cand.id)
       markdownAlternateUrl = `${base}/llms/candidats/${SLUG_BY_CANDIDATE[cand.id]}.md`
       const canonicalUrl = absoluteUrl(base, canonicalPath)
       ogType = 'article'
       ogImageAlt = `${cand.name} (${cand.party}) — Bulletin et analyse économique 2027 | ${SITE_NAME}`
-      title = `${cand.name} — Programme 2027 (${formatNumber(bulletin.scoreOutOf20, 1)}/20) | ${SITE_NAME}`
-      description = `Bulletin et chiffrage du programme de ${cand.name} (${cand.party}) pour 2027 : ${formatNumber(bulletin.scoreOutOf20, 1)}/20 (${bulletin.notice.short}), points forts/faibles sur ${CATEGORIES_COUNT} thèmes et sources.`
+      title = bulletin
+        ? `${cand.name} — Programme 2027 (${formatNumber(bulletin.scoreOutOf20, 1)}/20) | ${SITE_NAME}`
+        : `${cand.name} — Programme 2027 | ${SITE_NAME}`
+      description = bulletin
+        ? `Bulletin et chiffrage du programme de ${cand.name} (${cand.party}) pour 2027 : ${formatNumber(bulletin.scoreOutOf20, 1)}/20 (${bulletin.notice.short}), points forts/faibles sur ${CATEGORIES_COUNT} thèmes et sources.`
+        : `Bulletin et chiffrage du programme de ${cand.name} (${cand.party}) pour 2027 : points forts/faibles sur ${CATEGORIES_COUNT} thèmes et sources.`
 
       graph.push({
         '@type': 'Article',
@@ -519,7 +616,7 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
             name: cand.party,
           },
         },
-        citation: cand.primaryRefs.map((refId) => SOURCES[refId].url),
+        citation: cand.primaryRefs.map((refId) => getSource(refId).url),
       })
     } else if (etat.view === 'methode') {
       canonicalPath = methodologyUrl()
@@ -580,7 +677,7 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
         },
       )
     } else if (etat.view === 'sources') {
-      const nbSources = Object.keys(SOURCES).length
+      const nbSources = SOURCE_COUNT
       canonicalPath = sourcesUrl()
       markdownAlternateUrl = `${base}/llms/sources.md`
       const canonicalUrl = absoluteUrl(base, canonicalPath)

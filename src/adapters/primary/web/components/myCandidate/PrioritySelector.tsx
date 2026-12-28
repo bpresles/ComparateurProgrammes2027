@@ -1,54 +1,16 @@
 import {
   ArrowDown,
   ArrowUp,
-  Baby,
-  Briefcase,
   ChevronsUp,
   Factory,
-  Gavel,
-  Globe,
-  GraduationCap,
   GripVertical,
-  HeartPulse,
-  Hourglass,
-  House,
-  Landmark,
-  Leaf,
-  Map,
-  Palette,
   RotateCcw,
-  Scale,
-  Shield,
-  ShieldAlert,
-  Stamp,
-  Users,
-  type LucideIcon,
 } from 'lucide-react'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useAppContainer, useMyCandidateContainer } from '../../context/AppContainerContext'
 import { formatNumber } from '../../formatting/format'
 import type { ProgramCategoryId } from '../../../../../domain/programs/types'
-
-const ICONES_PAR_NOM: Readonly<Record<string, LucideIcon>> = {
-  Factory,
-  Briefcase,
-  Leaf,
-  GraduationCap,
-  HeartPulse,
-  Hourglass,
-  Scale,
-  Landmark,
-  Palette,
-  Shield,
-  ShieldAlert,
-  Gavel,
-  Stamp,
-  Baby,
-  Users,
-  House,
-  Map,
-  Globe,
-}
+import { PROGRAM_CATEGORY_ICONS } from '../programCategoryIcons'
 
 const SEUIL_SOURIS_PX = 4
 const SEUIL_ANNULATION_TACTILE_PX = 8
@@ -147,6 +109,7 @@ export function PrioritySelector({ priorities, onChange }: Props) {
         versIndex,
       )
       const idDeplace = priorities[deIndex]
+      if (idDeplace === undefined) return
       const label = PROGRAM_CATEGORIES_BY_ID[idDeplace]?.label ?? idDeplace
       const poidsPct = formatNumber((POIDS_PRIORITES[versIndex] ?? 0) * 100, 1)
       onChange(nouvelleListe)
@@ -178,7 +141,7 @@ export function PrioritySelector({ priorities, onChange }: Props) {
     if (!ol) return prioritesRef.current.length
     const items = ol.querySelectorAll<HTMLLIElement>(':scope > li[data-prio-id]')
     for (let i = 0; i < items.length; i++) {
-      const rect = items[i].getBoundingClientRect()
+      const rect = items[i]!.getBoundingClientRect()
       const milieu = rect.top + rect.height / 2
       if (clientY < milieu) return i
     }
@@ -424,7 +387,7 @@ export function PrioritySelector({ priorities, onChange }: Props) {
   }
 
   const catFlottante = dragActif ? PROGRAM_CATEGORIES_BY_ID[dragActif.id] : undefined
-  const IconeFlottante = catFlottante ? (ICONES_PAR_NOM[catFlottante.icon] ?? Factory) : Factory
+  const IconeFlottante = catFlottante ? PROGRAM_CATEGORY_ICONS[catFlottante.icon] : Factory
   const rangFlottant = dragActif
     ? computeInsertionTargetIndex(dragActif.fromIdx, dragActif.insertIndex, priorities.length)
     : 0
@@ -472,7 +435,7 @@ export function PrioritySelector({ priorities, onChange }: Props) {
           {priorities.map((id, idx) => {
             const cat = PROGRAM_CATEGORIES_BY_ID[id]
             if (!cat) return null
-            const Icone = ICONES_PAR_NOM[cat.icon] ?? Factory
+            const Icone = PROGRAM_CATEGORY_ICONS[cat.icon]
             const poids = POIDS_PRIORITES[idx] ?? 0
             const estEnCoursDrag = dragActif?.id === id
             const afficherBarreAvant = dragActif !== null && dragActif.insertIndex === idx

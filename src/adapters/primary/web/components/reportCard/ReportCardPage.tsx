@@ -1,5 +1,5 @@
 import { ArrowLeft, ThumbsDown, ThumbsUp } from 'lucide-react'
-import { useAppContainer } from '../../context/AppContainerContext'
+import { useAppContainer, useContentContainer } from '../../context/AppContainerContext'
 import { useMemo } from 'react'
 import { formatNumber, type DegreeGrade } from '../../formatting/format'
 import type { DomainReportCard, ReportCardPoint } from '../../../../../domain/programs/reportCard'
@@ -12,7 +12,7 @@ import { CandidateCostingDetails } from '../comparator/CandidateProfileModal'
 import { InternalLink } from '../ui/InternalLink'
 import { PassStamp } from './PassStamp'
 
-interface Props {
+export interface ReportCardPageProps {
   comparison: FullComparison
   candidateId: CandidateId
   evaluationMode: EvaluationMode
@@ -160,8 +160,8 @@ export function ReportCardPage({
   evaluationMode,
   onChangeEvaluationMode,
   onNavigate,
-}: Props) {
-  const { repositories, getCandidateReportCard } = useAppContainer()
+}: ReportCardPageProps) {
+  const { repositories, getCandidateReportCard } = useContentContainer()
   const CANDIDATES = repositories.candidates.listCandidates()
   const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
   const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount

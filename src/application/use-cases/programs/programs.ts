@@ -1,5 +1,7 @@
 /** Cas d’usage des programmes thématiques, classements, bulletins, méthodologie et sources. */
 import type { FullComparison } from '../../../domain/macroeconomics/comparator'
+import type { DistributionModule } from '../../../domain/macroeconomics/distribution'
+import type { MacroEngine } from '../../../domain/macroeconomics/engine'
 import {
   createReportCardModule,
   type CandidateReportCard,
@@ -31,7 +33,9 @@ import type {
 import type {
   CandidateRepositoryPort,
   MacroRepositoryPort,
+  ProgramCatalogRepositoryPort,
   ProgramRepositoryPort,
+  SectoralPrecedentsRepositoryPort,
   SourceRepositoryPort,
 } from '../../ports/repositories'
 import { GetBaselineTrajectory, type BaselineTrajectory } from '../macroeconomics/macroeconomics'
@@ -150,6 +154,18 @@ export const SOURCE_CATEGORY_ORDER: readonly SourceCategory[] = [
   'academique-prix-marches',
 ]
 
+export class UnknownSourceCategoryError extends Error {
+  readonly category: string
+  readonly sourceId: string
+
+  constructor(category: string, sourceId: string) {
+    super(`Catégorie de source inconnue « ${category} » pour la source ${sourceId}`)
+    this.name = 'UnknownSourceCategoryError'
+    this.category = category
+    this.sourceId = sourceId
+  }
+}
+
 export class GetSourceRegistry {
   private readonly sources: SourceRepositoryPort
   private readonly candidates: CandidateRepositoryPort
@@ -166,7 +182,11 @@ export class GetSourceRegistry {
     const toutes = Object.values(this.sources.getSources())
     const parCategorie = new Map<SourceCategory, SourceReference[]>()
     for (const cat of SOURCE_CATEGORY_ORDER) parCategorie.set(cat, [])
-    for (const src of toutes) parCategorie.get(src.category)?.push(src)
+    for (const src of toutes) {
+      const entries = parCategorie.get(src.category)
+      if (!entries) throw new UnknownSourceCategoryError(src.category, src.id)
+      entries.push(src)
+    }
 
     return {
       total: toutes.length,
@@ -181,7 +201,7 @@ export class GetSourceRegistry {
 
 export class GetMethodology {
   private readonly macro: MacroRepositoryPort
-  private readonly programs: ProgramRepositoryPort
+  private readonly programs: ProgramCatalogRepositoryPort & SectoralPrecedentsRepositoryPort
   private readonly candidates: CandidateRepositoryPort
   private readonly sourceRegistry: GetSourceRegistry
   private readonly consulterTrajectoire: GetBaselineTrajectory
@@ -189,15 +209,20 @@ export class GetMethodology {
 
   constructor(deps: {
     macro: MacroRepositoryPort
-    programs: ProgramRepositoryPort
+    programs: ProgramCatalogRepositoryPort & SectoralPrecedentsRepositoryPort
     candidates: CandidateRepositoryPort
     sourceRegistry: GetSourceRegistry
+    distribution?: DistributionModule
+    engine?: MacroEngine
   }) {
     this.macro = deps.macro
     this.programs = deps.programs
     this.candidates = deps.candidates
     this.sourceRegistry = deps.sourceRegistry
-    this.consulterTrajectoire = new GetBaselineTrajectory(deps.macro)
+    this.consulterTrajectoire = new GetBaselineTrajectory(deps.macro, {
+      distribution: deps.distribution,
+      engine: deps.engine,
+    })
   }
 
   execute() {

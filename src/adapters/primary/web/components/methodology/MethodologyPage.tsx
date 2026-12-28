@@ -41,12 +41,12 @@ export function MethodologyPage({ onNavigate }: Props) {
     taxHikePassthrough: TAX_HIKE_PASSTHROUGH,
   } = distributionCalibration
   const TRAJECTOIRE_BASE = trajectoireBase.points
-  const BASE_2027 = TRAJECTOIRE_BASE[1]
-  const BASE_2028 = TRAJECTOIRE_BASE[2]
-  const BASE_2029 = TRAJECTOIRE_BASE[3]
-  const BASE_2030 = TRAJECTOIRE_BASE[4]
-  const BASE_2032 = TRAJECTOIRE_BASE[6]
-  const BASE_2035 = TRAJECTOIRE_BASE[9]
+  const BASE_2027 = TRAJECTOIRE_BASE[1]!
+  const BASE_2028 = TRAJECTOIRE_BASE[2]!
+  const BASE_2029 = TRAJECTOIRE_BASE[3]!
+  const BASE_2030 = TRAJECTOIRE_BASE[4]!
+  const BASE_2032 = TRAJECTOIRE_BASE[6]!
+  const BASE_2035 = TRAJECTOIRE_BASE[9]!
   const CROISSANCE_MOY_BASE_27_35 = trajectoireBase.avgGrowth27_35
   const MEDIAN_NOWCAST_2026 = trajectoireBase.medianNowcast2026
 

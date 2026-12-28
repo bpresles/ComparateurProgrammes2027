@@ -21,14 +21,16 @@ import {
   createSeoMetadataModule,
   type PageMetadata,
 } from '../../../domain/publication/seoMetadata'
+import type { ProgramsContext } from '../../../domain/shared/dataContracts'
 import type { EvaluationMode } from '../../../domain/programs/types'
 import type { CandidateId, ExecutionScenario } from '../../../domain/shared/types'
-import type { Theme, ThemePort } from '../../ports/browser'
 import type {
   CandidateRepositoryPort,
   MacroRepositoryPort,
+  ProgramCatalogRepositoryPort,
   ProgramRepositoryPort,
   SourceRepositoryPort,
+  SourceSummaryRepositoryPort,
 } from '../../ports/repositories'
 import type { SiteConfigPort } from '../../ports/system'
 import { buildProgramsContext } from '../programs/programsContext'
@@ -39,7 +41,7 @@ export class ResolveNavigation {
 
   constructor(deps: {
     candidates: CandidateRepositoryPort
-    programs: ProgramRepositoryPort
+    programs: ProgramCatalogRepositoryPort
     macro: MacroRepositoryPort
   }) {
     this.candidates = deps.candidates
@@ -126,29 +128,80 @@ export class ResolveNavigation {
 export class BuildPageMetadata {
   private readonly moduleMeta: ReturnType<typeof createSeoMetadataModule>
   private readonly siteConfig: SiteConfigPort
+  private readonly candidates: CandidateRepositoryPort
+  private readonly listeners = new Set<() => void>()
+  private sourceRepository: SourceSummaryRepositoryPort
+  private heavyContext: ProgramsContext | null = null
+  private revision = 0
+  private cache: {
+    readonly etat: ComparatorUrlState
+    readonly comparaison: FullComparison
+    readonly siteUrl: string
+    readonly heavyContext: ProgramsContext | null
+    readonly result: PageMetadata
+  } | null = null
 
   constructor(deps: {
     macro: MacroRepositoryPort
     candidates: CandidateRepositoryPort
-    programs: ProgramRepositoryPort
-    sources: SourceRepositoryPort
+    programs: ProgramCatalogRepositoryPort
+    sources: SourceSummaryRepositoryPort
     siteConfig: SiteConfigPort
+    heavy?: { programs: ProgramRepositoryPort; sources: SourceRepositoryPort }
   }) {
     const metaRubriques = deps.programs.getCategoryMetadata()
     this.siteConfig = deps.siteConfig
+    this.candidates = deps.candidates
+    this.sourceRepository = deps.sources
     this.moduleMeta = createSeoMetadataModule({
       macroContext: deps.macro.getMacroContext(),
-      programsContext: buildProgramsContext({
-        candidates: deps.candidates,
-        programs: deps.programs,
-      }),
-      sources: deps.sources.getSources(),
+      programsContext: {
+        candidates: deps.candidates.listCandidates(),
+        allSeries: deps.candidates.listAllSeries(),
+        categories: deps.programs.listCategories(),
+        categoriesById: deps.programs.getCategoriesById(),
+      },
+      sourceLookup: (id) => this.sourceRepository.getSource(id),
+      sourceCount: deps.sources.getSourceCount(),
       verificationDate: deps.sources.getVerificationDate(),
       axesPerCategoryLabel: metaRubriques.axesPerCategoryLabel,
       dimensionsPerCategoryLabel: metaRubriques.dimensionsPerCategoryLabel,
       totalAxesCount: metaRubriques.totalAxesCount,
       categoriesCount: metaRubriques.categoriesCount,
+      resolveHeavyContext: () =>
+        this.heavyContext ? { programsContext: this.heavyContext } : null,
     })
+    if (deps.heavy) this.setHeavy(deps.heavy)
+  }
+
+  private setHeavy(deps: {
+    programs: ProgramRepositoryPort
+    sources: SourceRepositoryPort
+  }): void {
+    this.sourceRepository = deps.sources
+    this.heavyContext = buildProgramsContext({
+      candidates: this.candidates,
+      programs: deps.programs,
+    })
+  }
+
+  /** Branche le contexte complet une fois les données thématiques chargées côté navigateur. */
+  attachHeavy(deps: { programs: ProgramRepositoryPort; sources: SourceRepositoryPort }): void {
+    if (this.heavyContext) return
+    this.setHeavy(deps)
+    this.revision += 1
+    for (const listener of this.listeners) listener()
+  }
+
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+
+  getSnapshot(): number {
+    return this.revision
   }
 
   execute(
@@ -156,24 +209,27 @@ export class BuildPageMetadata {
     comparaison: FullComparison,
     siteUrl = this.siteConfig.getSiteUrl(),
   ): PageMetadata {
-    return this.moduleMeta.buildPageMetadata(etat, comparaison, siteUrl)
+    if (
+      this.cache &&
+      this.cache.etat === etat &&
+      this.cache.comparaison === comparaison &&
+      this.cache.siteUrl === siteUrl &&
+      this.cache.heavyContext === this.heavyContext
+    ) {
+      return this.cache.result
+    }
+    const result = this.moduleMeta.buildPageMetadata(etat, comparaison, siteUrl)
+    this.cache = {
+      etat,
+      comparaison,
+      siteUrl,
+      heavyContext: this.heavyContext,
+      result,
+    }
+    return result
   }
 
   serializeHead(meta: PageMetadata): string {
     return this.moduleMeta.serializeHeadHtml(meta)
   }
-}
-
-export class ManageTheme {
-  private readonly theme: ThemePort
-
-  constructor(theme: ThemePort) {
-    this.theme = theme
-  }
-
-  readClientSnapshot = (): Theme => this.theme.readClientSnapshot()
-  readServerSnapshot = (): Theme => this.theme.readServerSnapshot()
-  apply = (t: Theme): void => this.theme.apply(t)
-  toggle = (): void => this.theme.toggle()
-  subscribe = (cb: () => void): (() => void) => this.theme.subscribe(cb)
 }

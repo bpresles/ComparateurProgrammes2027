@@ -21,7 +21,7 @@ function rangsDecroissants(scores: readonly number[]): number[] {
 
 function correlationSpearman(rangsA: readonly number[], rangsB: readonly number[]): number {
   const n = rangsA.length
-  const sommeD2 = rangsA.reduce((s, r, i) => s + (r - rangsB[i]) ** 2, 0)
+  const sommeD2 = rangsA.reduce((s, r, i) => s + (r - rangsB[i]!) ** 2, 0)
   return 1 - (6 * sommeD2) / (n * (n * n - 1))
 }
 
@@ -77,7 +77,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
       }
 
       // L'ajout d'une mesure neutre (amplitude 0) sur D1 lève la pénalité d'inaction assumée sur D1 -> 50 %
-      const dim1 = cat.substanceDimensions[0]
+      const dim1 = cat.substanceDimensions[0]!
       const mesuresAvecD1: ThematicMeasure[] = mesuresInactionAssumee.map((m) =>
         m.axisId === dim1.axisIds[0]
           ? {
@@ -101,8 +101,8 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
           : m,
       )
       const fondD1 = evaluateSubstanceOnMeasures(cat.id, mesuresAvecD1, 'median')
-      expect(fondD1.dimensions[0].inactionPenaltyApplied).toBe(false)
-      expect(fondD1.dimensions[0].score).toBeCloseTo(dim1.weight * 0.5, 8)
+      expect(fondD1.dimensions[0]!.inactionPenaltyApplied).toBe(false)
+      expect(fondD1.dimensions[0]!.score).toBeCloseTo(dim1.weight * 0.5, 8)
       expect(fondD1.exactSum).toBeCloseTo(40 + dim1.weight * 0.1, 8)
 
       // Programme synthétique entièrement négatif (< 35) vs entièrement positif (> 55)
@@ -194,7 +194,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
 
   it('3. Monotonie de faisabilité médian vs 100 % sur le fond et la forme', () => {
     const cat = PROGRAM_CATEGORIES.find((c) => !c.isMacro)!
-    const dim1 = cat.substanceDimensions[0]
+    const dim1 = cat.substanceDimensions[0]!
     const mesuresContraintes: ThematicMeasure[] = cat.axes.map((axe, i) => ({
       axisId: axe.id,
       title: i === 0 ? 'Mesure positive à contrainte UE et capacitaire' : 'Non précisé à ce stade',
@@ -222,8 +222,8 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     const fMedSynth = evaluateSubstanceOnMeasures(cat.id, mesuresContraintes, 'median')
     const fRupSynth = evaluateSubstanceOnMeasures(cat.id, mesuresContraintes, 'rupture')
     const f100Synth = evaluateSubstanceOnMeasures(cat.id, mesuresContraintes, '100')
-    expect(fRupSynth.dimensions[0].score).toBeGreaterThan(fMedSynth.dimensions[0].score)
-    expect(f100Synth.dimensions[0].score).toBeGreaterThan(fRupSynth.dimensions[0].score)
+    expect(fRupSynth.dimensions[0]!.score).toBeGreaterThan(fMedSynth.dimensions[0]!.score)
+    expect(f100Synth.dimensions[0]!.score).toBeGreaterThan(fRupSynth.dimensions[0]!.score)
 
     for (const c of PROGRAM_CATEGORIES) {
       if (c.isMacro) continue
@@ -234,15 +234,15 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
         const formMed = computeMeasuresFormalEvaluation(mesures, 'median').formalEvaluation
         const form100 = computeMeasuresFormalEvaluation(mesures, '100').formalEvaluation
 
-        expect(form100.pillars[2].score).toBeGreaterThanOrEqual(formMed.pillars[2].score - 1e-9)
+        expect(form100.pillars[2]!.score).toBeGreaterThanOrEqual(formMed.pillars[2]!.score - 1e-9)
 
         for (let i = 0; i < fondMed.dimensions.length; i++) {
-          const dMed = fondMed.dimensions[i]
-          const d100 = fond100.dimensions[i]
+          const dMed = fondMed.dimensions[i]!
+          const d100 = fond100.dimensions[i]!
           expect(d100.appliedImpacts).toHaveLength(dMed.appliedImpacts.length)
           for (let j = 0; j < dMed.appliedImpacts.length; j++) {
-            const impMed = dMed.appliedImpacts[j]
-            const imp100 = d100.appliedImpacts[j]
+            const impMed = dMed.appliedImpacts[j]!
+            const imp100 = d100.appliedImpacts[j]!
             if (impMed.amplitude > 0) {
               expect(imp100.realizationCoeff).toBeGreaterThanOrEqual(impMed.realizationCoeff - 1e-9)
             } else if (impMed.amplitude < 0 && impMed.euLegalRisk) {

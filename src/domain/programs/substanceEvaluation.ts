@@ -57,8 +57,8 @@ export function createSubstanceEvaluationModule(
   function scoreEconomy({ dim, candidateId, comparison, row }: ContexteDimensionMacro): ScoreDimensionMacro {
     const ptsCand = comparison.byId[candidateId].points
     const ptsBase = comparison.baseline.points
-    const p2035 = ptsCand[ptsCand.length - 1]
-    const base2035 = ptsBase[ptsBase.length - 1]
+    const p2035 = ptsCand[ptsCand.length - 1]!
+    const base2035 = ptsBase[ptsBase.length - 1]!
     const gainPibPotentielPct = (p2035.potentialGdp / base2035.potentialGdp - 1) * 100
     const scoreCroiss = row.subScores.growth
     const scorePotentiel = scoreOnScale(gainPibPotentielPct, POTENTIAL_GDP_SCALE)
@@ -183,8 +183,8 @@ export function createSubstanceEvaluationModule(
 
   function scoreEmployment({ candidateId, comparison, row }: ContexteDimensionMacro): ScoreDimensionMacro {
     const ptsCand = comparison.byId[candidateId].points
-    const p2026 = ptsCand[0]
-    const p2035 = ptsCand[ptsCand.length - 1]
+    const p2026 = ptsCand[0]!
+    const p2035 = ptsCand[ptsCand.length - 1]!
     const scoreChom = row.subScores.unemployment * 0.2
     const deltaChomage = p2035.iloUnemployment - p2026.iloUnemployment
     const scoreBaisse = (scoreOnScale(deltaChomage, UNEMPLOYMENT_CHANGE_SCALE) / 100) * 15

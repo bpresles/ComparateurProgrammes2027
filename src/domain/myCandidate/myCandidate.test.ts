@@ -22,7 +22,7 @@ const {
 } = _t.myCandidate
 
 describe('monCandidat', () => {
-  const profilRef = SAMPLE_PROFILES[2] // Famille classe moyenne
+  const profilRef = SAMPLE_PROFILES[2]! // Famille classe moyenne
 
   it('respecte la monotonie de alpha (alpha = 0 => priorités, alpha = 1 => foyer) (Invariant 4)', () => {
     const resZero = computeMyCandidate({
@@ -32,8 +32,8 @@ describe('monCandidat', () => {
       alpha: 0,
     })
     for (let i = 1; i < resZero.ranking.length; i++) {
-      expect(resZero.ranking[i - 1].priorityScore).toBeGreaterThanOrEqual(
-        resZero.ranking[i].priorityScore - 1e-6,
+      expect(resZero.ranking[i - 1]!.priorityScore).toBeGreaterThanOrEqual(
+        resZero.ranking[i]!.priorityScore - 1e-6,
       )
     }
 
@@ -44,8 +44,8 @@ describe('monCandidat', () => {
       alpha: 1,
     })
     for (let i = 1; i < resUn.ranking.length; i++) {
-      expect(resUn.ranking[i - 1].householdScore).toBeGreaterThanOrEqual(
-        resUn.ranking[i].householdScore - 1e-6,
+      expect(resUn.ranking[i - 1]!.householdScore).toBeGreaterThanOrEqual(
+        resUn.ranking[i]!.householdScore - 1e-6,
       )
     }
   })
@@ -59,9 +59,9 @@ describe('monCandidat', () => {
       scenario: 'median',
       programs: [gluck, clone],
     })
-    expect(res.ranking[0].rank).toBe(1)
-    expect(res.ranking[1].rank).toBe(1)
-    expect(res.ranking[0].scoreGlobal).toBeCloseTo(res.ranking[1].scoreGlobal, 6)
+    expect(res.ranking[0]!.rank).toBe(1)
+    expect(res.ranking[1]!.rank).toBe(1)
+    expect(res.ranking[0]!.scoreGlobal).toBeCloseTo(res.ranking[1]!.scoreGlobal, 6)
   })
 
   it('verrouille le scénario à 100 % en mode forme (Invariant 8)', () => {
@@ -126,11 +126,11 @@ describe('monCandidat', () => {
     const variantes = simulateLifeVariants(source)
     expect(JSON.stringify(source)).toBe(copieAvant)
     expect(variantes.length).toBe(3)
-    expect(variantes[0].profile.childCount).toBe(1)
-    expect(variantes[0].profile.familyStatus).toBe('parent_isole')
-    expect(variantes[1].profile.taxableNetIncome).toBe(50_500)
-    expect(variantes[2].profile.employmentStatus).toBe('retraite')
-    expect(variantes[2].profile.age).toBe(65)
+    expect(variantes[0]!.profile.childCount).toBe(1)
+    expect(variantes[0]!.profile.familyStatus).toBe('parent_isole')
+    expect(variantes[1]!.profile.taxableNetIncome).toBe(50_500)
+    expect(variantes[2]!.profile.employmentStatus).toBe('retraite')
+    expect(variantes[2]!.profile.age).toBe(65)
   })
 
   it('met en cache calculerComparaisonCachee par scénario avec référence stable (Major 3)', () => {
@@ -149,13 +149,13 @@ describe('monCandidat', () => {
     const somme = POIDS_PRIORITES.reduce((s, w) => s + w, 0)
     expect(somme).toBeCloseTo(1, 10)
     for (let i = 1; i < POIDS_PRIORITES.length; i++) {
-      expect(POIDS_PRIORITES[i - 1]).toBeGreaterThan(POIDS_PRIORITES[i])
+      expect(POIDS_PRIORITES[i - 1]!).toBeGreaterThan(POIDS_PRIORITES[i]!)
     }
 
     expect(arePrioritiesComplete(DEFAULT_PRIORITY_ORDER)).toBe(true)
     expect(arePrioritiesComplete(DEFAULT_PRIORITY_ORDER.slice(0, 5))).toBe(false)
     const avecDoublon = [...DEFAULT_PRIORITY_ORDER]
-    avecDoublon[17] = avecDoublon[0]
+    avecDoublon[17] = avecDoublon[0]!
     expect(arePrioritiesComplete(avecDoublon)).toBe(false)
 
     const custom = buildPriorityOrder(['sante', 'ecologie', 'sante'])

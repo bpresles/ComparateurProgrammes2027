@@ -8,6 +8,7 @@ const {
   tauxExecutionMesure: measureExecutionRate,
   computeBaselineTrajectory,
   simulateProgram,
+  simulateProgramFromBaseline,
 } = createTestModules().engine
 
 describe('Moteur macroéconomique — invariants et socle', () => {
@@ -15,7 +16,7 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     const base = computeBaselineTrajectory()
     expect(base).toHaveLength(10)
 
-    const p2026 = base[0]
+    const p2026 = base[0]!
     expect(p2026.year).toBe(2026)
     expect(p2026.realGrowth).toBeCloseTo(0.1, 6)
     expect(p2026.iloUnemployment).toBeCloseTo(8.2, 6)
@@ -66,14 +67,26 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     for (const scenario of ['median', 'rupture', '100'] as const) {
       const res = simulateProgram({ id: 'vide', name: 'Vide', measures: [], levers: {} }, scenario)
       for (let i = 0; i < base.length; i++) {
-        expect(Math.abs(res.points[i].realGrowth - base[i].realGrowth)).toBeLessThan(1e-12)
-        expect(Math.abs(res.points[i].iloUnemployment - base[i].iloUnemployment)).toBeLessThan(1e-12)
-        expect(Math.abs(res.points[i].revenuePct - base[i].revenuePct)).toBeLessThan(1e-12)
-        expect(Math.abs(res.points[i].spendingPct - base[i].spendingPct)).toBeLessThan(1e-12)
-        expect(Math.abs(res.points[i].deficitPct - base[i].deficitPct)).toBeLessThan(1e-12)
-        expect(Math.abs(res.points[i].debtPct - base[i].debtPct)).toBeLessThan(1e-12)
+        expect(Math.abs(res.points[i]!.realGrowth - base[i]!.realGrowth)).toBeLessThan(1e-12)
+        expect(Math.abs(res.points[i]!.iloUnemployment - base[i]!.iloUnemployment)).toBeLessThan(1e-12)
+        expect(Math.abs(res.points[i]!.revenuePct - base[i]!.revenuePct)).toBeLessThan(1e-12)
+        expect(Math.abs(res.points[i]!.spendingPct - base[i]!.spendingPct)).toBeLessThan(1e-12)
+        expect(Math.abs(res.points[i]!.deficitPct - base[i]!.deficitPct)).toBeLessThan(1e-12)
+        expect(Math.abs(res.points[i]!.debtPct - base[i]!.debtPct)).toBeLessThan(1e-12)
       }
     }
+  })
+
+  it('simule depuis une baseline partagée sans muter ses points et sans recalcul', () => {
+    const base = computeBaselineTrajectory()
+    const empreinte = JSON.stringify(base)
+    const vide = { id: 'vide', name: 'Vide', measures: [], levers: {} }
+    for (const scenario of ['median', 'rupture', '100'] as const) {
+      expect(simulateProgramFromBaseline(vide, scenario, base)).toEqual(
+        simulateProgram(vide, scenario),
+      )
+    }
+    expect(JSON.stringify(base)).toBe(empreinte)
   })
 
   it('vérifie exactement Déficit = Dépenses - Recettes et Dette_t = Dette_{t-1} + Def_t (< 1e-9) dans les 3 scénarios', () => {
@@ -81,11 +94,11 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       for (const scenario of ['median', 'rupture', '100'] as const) {
         const res = simulateProgram(candidat, scenario)
         for (let i = 0; i < res.points.length; i++) {
-          const p = res.points[i]
+          const p = res.points[i]!
           expect(Math.abs(p.deficitPct - (p.spendingPct - p.revenuePct))).toBeLessThan(1e-9)
           expect(Math.abs(p.deficitBn - (p.totalSpendingBn - p.revenueBn))).toBeLessThan(1e-9)
           if (i > 0) {
-            const prev = res.points[i - 1]
+            const prev = res.points[i - 1]!
             expect(Math.abs(p.debtBn - (prev.debtBn + p.deficitBn + p.equityPurchasesBn))).toBeLessThan(1e-9)
           }
         }
@@ -130,10 +143,10 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       const avec = simulateProgram(MELENCHON_PROGRAM, sc)
       const sans = simulateProgram(sansCades, sc)
       for (let i = 0; i < avec.points.length; i++) {
-        expect(Math.abs(avec.points[i].revenueBn - sans.points[i].revenueBn)).toBeLessThan(1e-12)
-        expect(Math.abs(avec.points[i].deficitBn - sans.points[i].deficitBn)).toBeLessThan(1e-12)
-        expect(Math.abs(avec.points[i].debtBn - sans.points[i].debtBn)).toBeLessThan(1e-12)
-        expect(Math.abs(avec.points[i].realGdp - sans.points[i].realGdp)).toBeLessThan(1e-12)
+        expect(Math.abs(avec.points[i]!.revenueBn - sans.points[i]!.revenueBn)).toBeLessThan(1e-12)
+        expect(Math.abs(avec.points[i]!.deficitBn - sans.points[i]!.deficitBn)).toBeLessThan(1e-12)
+        expect(Math.abs(avec.points[i]!.debtBn - sans.points[i]!.debtBn)).toBeLessThan(1e-12)
+        expect(Math.abs(avec.points[i]!.realGdp - sans.points[i]!.realGdp)).toBeLessThan(1e-12)
       }
     }
   })
@@ -176,12 +189,12 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     }
     const base = computeBaselineTrajectory()
     const med = simulateProgram(gelSeul, 'median')
-    expect(med.points[9].interestExpenseBn).toBeCloseTo(base[9].interestExpenseBn, 9)
+    expect(med.points[9]!.interestExpenseBn).toBeCloseTo(base[9]!.interestExpenseBn, 9)
 
     for (const sc of ['rupture', '100'] as const) {
       const sim = simulateProgram(gelSeul, sc)
-      const econ2030 = base[4].interestExpenseBn - sim.points[4].interestExpenseBn
-      const econ2035 = base[9].interestExpenseBn - sim.points[9].interestExpenseBn
+      const econ2030 = base[4]!.interestExpenseBn - sim.points[4]!.interestExpenseBn
+      const econ2035 = base[9]!.interestExpenseBn - sim.points[9]!.interestExpenseBn
       expect(econ2030).toBeGreaterThan(8)
       expect(econ2035).toBeLessThan(econ2030)
     }
@@ -198,10 +211,10 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       },
       'median',
     )
-    expect(rachat.points[2].equityPurchasesBn).toBe(48)
-    expect(rachat.points[2].interestExpenseBn).toBeGreaterThan(base[2].interestExpenseBn + 0.5)
-    expect(rachat.points[3].interestExpenseBn).toBeGreaterThan(base[3].interestExpenseBn + 1.5)
-    expect(rachat.points[9].debtBn).toBeGreaterThan(base[9].debtBn + 55)
+    expect(rachat.points[2]!.equityPurchasesBn).toBe(48)
+    expect(rachat.points[2]!.interestExpenseBn).toBeGreaterThan(base[2]!.interestExpenseBn + 0.5)
+    expect(rachat.points[3]!.interestExpenseBn).toBeGreaterThan(base[3]!.interestExpenseBn + 1.5)
+    expect(rachat.points[9]!.debtBn).toBeGreaterThan(base[9]!.debtBn + 55)
   })
 
   it('applique uniformément la frontière investissement productif vs pure substitution (Pisani-Ferry & Mahfouz / DG Trésor)', () => {
@@ -247,10 +260,12 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       'median',
     )
     // Pure substitution : rendement net strictement nul sur le PIB potentiel
-    expect(substitutionPure.points[9].potentialGdp).toBeCloseTo(base[9].potentialGdp, 6)
+    expect(substitutionPure.points[9]!.potentialGdp).toBeCloseTo(base[9]!.potentialGdp, 6)
     // Ajout capacitaire net : hausse durable du PIB potentiel (~2 %/an net sur 240 Md€ cumulés ≈ +0,14 %)
-    expect(ajoutProductif.points[9].potentialGdp).toBeGreaterThan(base[9].potentialGdp * 1.001)
-    expect(ajoutProductif.points[9].potentialGdp).toBeGreaterThan(substitutionPure.points[9].potentialGdp)
+    expect(ajoutProductif.points[9]!.potentialGdp).toBeGreaterThan(base[9]!.potentialGdp * 1.001)
+    expect(ajoutProductif.points[9]!.potentialGdp).toBeGreaterThan(
+      substitutionPure.points[9]!.potentialGdp,
+    )
   })
 
   it('applique la fuite commerciale FBCF sur surchauffe d’investissement et la symétrie des primes de risque OAT en Scénario médian', () => {
@@ -286,7 +301,7 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       },
       'median',
     )
-    expect(chocUe.points[1].sovereignSpread).toBeCloseTo(0.35, 3)
+    expect(chocUe.points[1]!.sovereignSpread).toBeCloseTo(0.35, 3)
     const chocUeRupture = simulateProgram(
       {
         id: 'choc-ue-rupture',
@@ -296,7 +311,7 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       },
       'rupture',
     )
-    expect(chocUeRupture.points[1].sovereignSpread).toBeCloseTo(0, 6)
+    expect(chocUeRupture.points[1]!.sovereignSpread).toBeCloseTo(0, 6)
   })
 
   it('respecte la monotonie budgétaire élémentaire (plus de dépenses publiques accroît la croissance à court terme)', () => {
@@ -320,8 +335,8 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       },
       'median',
     )
-    expect(relance.points[1].realGrowth).toBeGreaterThan(base[1].realGrowth)
-    expect(relance.points[1].iloUnemployment).toBeLessThan(base[1].iloUnemployment)
+    expect(relance.points[1]!.realGrowth).toBeGreaterThan(base[1]!.realGrowth)
+    expect(relance.points[1]!.iloUnemployment).toBeLessThan(base[1]!.iloUnemployment)
   })
 
   it('applique la transmission asymétrique des baisses de TVA (Benzarti & Carloni 2019), la pondération TTF et la semi-élasticité ~0,57', () => {
@@ -365,8 +380,8 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       },
       '100',
     )
-    const impactHausse = Math.abs(hausseTva.points[2].realGdp - base[2].realGdp)
-    const impactBaisse = Math.abs(baisseTva.points[2].realGdp - base[2].realGdp)
+    const impactHausse = Math.abs(hausseTva.points[2]!.realGdp - base[2]!.realGdp)
+    const impactBaisse = Math.abs(baisseTva.points[2]!.realGdp - base[2]!.realGdp)
     expect(impactBaisse).toBeLessThan(impactHausse)
 
     // Semi-élasticité du solde public au PIB : pour +1 pt de PIB réel induit (via investissement hors APU neutre en dépense),
@@ -387,8 +402,8 @@ describe('Moteur macroéconomique — invariants et socle', () => {
       },
       '100',
     )
-    const deltaPibPct = ((chocPibPur.points[1].realGdp / base[1].realGdp) - 1) * 100
-    const deltaDeficitPct = base[1].deficitPct - chocPibPur.points[1].deficitPct
+    const deltaPibPct = ((chocPibPur.points[1]!.realGdp / base[1]!.realGdp) - 1) * 100
+    const deltaDeficitPct = base[1]!.deficitPct - chocPibPur.points[1]!.deficitPct
     const semiElasticite = deltaDeficitPct / deltaPibPct
     expect(semiElasticite).toBeGreaterThan(0.54)
     expect(semiElasticite).toBeLessThan(0.64)
@@ -443,21 +458,21 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     )
 
     // Symétrie stricte sur le PIB potentiel (Ortega & Peri 2014 ; FMI Jaumotte et al. 2016 ; d'Albis et al. 2018)
-    const ecartNeg = (restriction.points[9].potentialGdp / base[9].potentialGdp - 1) * 100
-    const ecartPos = (apport.points[9].potentialGdp / base[9].potentialGdp - 1) * 100
+    const ecartNeg = (restriction.points[9]!.potentialGdp / base[9]!.potentialGdp - 1) * 100
+    const ecartPos = (apport.points[9]!.potentialGdp / base[9]!.potentialGdp - 1) * 100
     expect(ecartNeg).toBeLessThan(-1.0)
     expect(ecartPos).toBeGreaterThan(1.0)
     expect(Math.abs(ecartNeg + ecartPos)).toBeLessThan(1e-9)
 
     // Apport migratoire : pas de hausse du chômage agrégé (d'Albis et al. 2018–2019) ;
     // Restriction migratoire : léger frottement d'appariement sur le NAIRU et les prix (East et al. JOLE 2023 ; Clemens et al. AER 2018)
-    expect(Math.abs(apport.points[9].iloUnemployment - base[9].iloUnemployment)).toBeLessThan(0.05)
-    expect(restriction.points[9].iloUnemployment).toBeGreaterThan(base[9].iloUnemployment + 0.05)
-    expect(restriction.points[9].iloUnemployment).toBeLessThan(base[9].iloUnemployment + 0.30)
-    expect(restriction.points[9].inflation).toBeGreaterThan(base[9].inflation)
+    expect(Math.abs(apport.points[9]!.iloUnemployment - base[9]!.iloUnemployment)).toBeLessThan(0.05)
+    expect(restriction.points[9]!.iloUnemployment).toBeGreaterThan(base[9]!.iloUnemployment + 0.05)
+    expect(restriction.points[9]!.iloUnemployment).toBeLessThan(base[9]!.iloUnemployment + 0.30)
+    expect(restriction.points[9]!.inflation).toBeGreaterThan(base[9]!.inflation)
     // Effet budgétaire induit via stabilisateurs automatiques : moins de PIB potentiel dégrade le déficit/PIB
-    expect(restriction.points[9].deficitPct).toBeGreaterThan(base[9].deficitPct)
-    expect(apport.points[9].deficitPct).toBeLessThan(base[9].deficitPct)
+    expect(restriction.points[9]!.deficitPct).toBeGreaterThan(base[9]!.deficitPct)
+    expect(apport.points[9]!.deficitPct).toBeLessThan(base[9]!.deficitPct)
 
     // Pondération empirique commune économies immigration (35 % Médian/Rupture, 0 % Palier D en Médian, 100 % en 100 %)
     expect(measureExecutionRate('fraude_efficience', 'economies_immigration', 'median', -14, 'A')).toBe(0.35)

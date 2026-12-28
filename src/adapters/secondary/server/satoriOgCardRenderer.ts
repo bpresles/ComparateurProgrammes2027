@@ -569,83 +569,13 @@ function renderPodiumCard(decoded: DecodedPodium): ReactElement {
   )
 }
 
-function renderGenericCard(): ReactElement {
-  return h(
-    'div',
-    {
-      style: {
-        width: 1200,
-        height: 630,
-        display: 'flex',
-        flexDirection: 'column',
-        backgroundImage: 'linear-gradient(135deg, #091326 0%, #0f1f3d 55%, #111827 100%)',
-      },
-    },
-    h(
-      'div',
-      { style: { display: 'flex', width: '100%', height: 6 } },
-      h('div', { style: { flex: 1, backgroundColor: '#2563eb', display: 'flex' } }),
-      h('div', { style: { flex: 1, backgroundColor: '#f8fafc', display: 'flex' } }),
-      h('div', { style: { flex: 1, backgroundColor: '#ef4444', display: 'flex' } }),
-    ),
-    h(
-      'div',
-      {
-        style: {
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flex: 1,
-          margin: '32px 48px',
-          padding: 48,
-          borderRadius: 24,
-          backgroundColor: 'rgba(15,23,42,0.78)',
-          border: '1.5px solid rgba(148,163,184,0.22)',
-          gap: 18,
-        },
-      },
-      h(
-        'div',
-        {
-          style: {
-            display: 'flex',
-            padding: '6px 16px',
-            borderRadius: 999,
-            backgroundColor: 'rgba(56,189,248,0.14)',
-            border: '1px solid rgba(56,189,248,0.42)',
-            color: '#38bdf8',
-            fontSize: 14,
-            fontWeight: 700,
-            letterSpacing: '0.06em',
-          },
-        },
-        'PRÉSIDENTIELLE 2027 · COMPARATEUR INDÉPENDANT',
-      ),
-      h(
-        'span',
-        { style: { color: '#ffffff', fontSize: 52, fontWeight: 700, textAlign: 'center' } },
-        'Qui veut être mon président ?',
-      ),
-      h(
-        'span',
-        { style: { color: '#cbd5e1', fontSize: 22, textAlign: 'center', maxWidth: 860 } },
-        'Simulez votre podium parmi 7 programmes sur 18 domaines, l’impact estimé sur votre foyer et vos choix de société.',
-      ),
-      h(
-        'span',
-        { style: { color: '#38bdf8', fontSize: 18, fontWeight: 700, marginTop: 12 } },
-        DISPLAY_URL,
-      ),
-    ),
-  )
-}
-
 export function createSatoriOgCardRenderer(): ServerPodiumImageRendererPort {
   return {
     generatePng: async (decoded) => {
-      const arbre = decoded ? renderPodiumCard(decoded) : renderGenericCard()
-      const imageResponse = new ImageResponse(arbre, { width: 1200, height: 630 })
+      const imageResponse = new ImageResponse(renderPodiumCard(decoded), {
+        width: 1200,
+        height: 630,
+      })
       return imageResponse.arrayBuffer()
     },
   }

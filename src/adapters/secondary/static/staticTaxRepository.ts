@@ -1,5 +1,6 @@
 /** Adaptateur secondaire statique pour les données socio-fiscales de référence. */
 import type { TaxRepositoryPort } from '../../../application/ports/repositories'
+import { TAX_SCHEDULES } from './data/taxBrackets'
 import {
   BENEFIT_SCHEDULES_2026,
   INCOME_TAX_SCHEDULE_2026,
@@ -28,5 +29,6 @@ export function createStaticTaxRepository(): TaxRepositoryPort {
     getTaxData: () => DONNEES_FISCALITE_STATIQUE,
     listAgeBrackets: () => AGE_BRACKETS,
     listSampleProfiles: () => SAMPLE_PROFILES,
+    getTaxSchedules: () => TAX_SCHEDULES,
   }
 }

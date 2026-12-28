@@ -250,6 +250,7 @@ export function createMyCandidateModule(deps: {
     if (source === cible) return [...list]
     const copie = [...list]
     const [element] = copie.splice(source, 1)
+    if (element === undefined) return [...list]
     copie.splice(cible, 0, element)
     return copie
   }
@@ -293,11 +294,13 @@ export function createMyCandidateModule(deps: {
 
     const resultat: (T & { rank: number })[] = []
     for (let i = 0; i < triees.length; i++) {
+      const courant = triees[i]!
+      const precedent = i > 0 ? triees[i - 1]! : undefined
       const rang =
-        i > 0 && Math.abs(triees[i - 1].scoreGlobal - triees[i].scoreGlobal) <= TIE_THRESHOLD
-          ? resultat[i - 1].rank
+        precedent !== undefined && Math.abs(precedent.scoreGlobal - courant.scoreGlobal) <= TIE_THRESHOLD
+          ? resultat[i - 1]!.rank
           : i + 1
-      resultat.push({ ...triees[i], rank: rang })
+      resultat.push({ ...courant, rank: rang })
     }
     return resultat
   }
@@ -366,7 +369,7 @@ export function createMyCandidateModule(deps: {
         return {
           categoryId: catId,
           rank: idx + 1,
-          weight: POIDS_PRIORITES[idx],
+          weight: POIDS_PRIORITES[idx]!,
           score,
         }
       })
@@ -455,7 +458,7 @@ export function createMyCandidateModule(deps: {
     const gamma = pillarCActive ? gammaDemande : 0
 
     const ecartTop2 =
-      ranking.length >= 2 ? ranking[0].scoreGlobal - ranking[1].scoreGlobal : 0
+      ranking.length >= 2 ? ranking[0]!.scoreGlobal - ranking[1]!.scoreGlobal : 0
     const niveauEcart: GapLevel =
       ecartTop2 < 3 ? 'tres-serre' : ecartTop2 < 6 ? 'serre' : 'avance-nette'
 

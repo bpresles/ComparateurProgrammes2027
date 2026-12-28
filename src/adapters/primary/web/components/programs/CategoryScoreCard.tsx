@@ -58,7 +58,6 @@ export function CategoryScoreCard({
   const { repositories } = useAppContainer()
   const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
   const PROGRAM_CATEGORIES_BY_ID = repositories.programs.getCategoriesById()
-  const SOURCES = repositories.sources.getSources()
   const [detailOuvert, setDetailOuvert] = useState(false)
   const estClient = useSyncExternalStore(
     () => () => {},
@@ -351,7 +350,7 @@ export function CategoryScoreCard({
                             {imp.refs.length > 0 && (
                               <div className="mt-1 flex flex-wrap gap-1.5">
                                 {imp.refs.map((refId) => {
-                                  const s = SOURCES[refId]
+                                  const s = repositories.sources.getSource(refId)
                                   return (
                                     <a
                                       key={refId}
@@ -361,7 +360,7 @@ export function CategoryScoreCard({
                                       title={`${s.author} — ${s.title}`}
                                       className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-brand underline underline-offset-2 hover:opacity-80"
                                     >
-                                      <span>{s.author.split('/')[0].trim()}</span>
+                                      <span>{(s.author.split('/')[0] ?? '').trim()}</span>
                                       <ExternalLinkIcon className="h-2.5 w-2.5" />
                                     </a>
                                   )

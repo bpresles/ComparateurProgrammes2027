@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp, Info, Minus, Plus, RotateCcw } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type {
   HouseholdTaxDiagnosis,
   WealthExposure,
@@ -11,9 +11,12 @@ import {
   buildHouseholdProfile,
   listMissingHouseholdFields,
   EMPTY_HOUSEHOLD_INPUT,
+  HOUSEHOLD_LIMITS,
+  isBoxLEligible,
   type HouseholdInput,
 } from '../../../../../domain/myCandidate/householdProfile'
 import { useMyCandidateContainer } from '../../context/AppContainerContext'
+import { useRovingFocus } from '../../hooks/useRovingFocus'
 import { formatNumber } from '../../formatting/format'
 
 export { buildHouseholdProfile, listMissingHouseholdFields, EMPTY_HOUSEHOLD_INPUT }
@@ -73,9 +76,7 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
   }
   const [affinerOuvert, setAffinerOuvert] = useState(true)
 
-  const caseLEligible =
-    (input.familyStatus === 'celibataire' || input.familyStatus === 'veuf') &&
-    input.childCount === 0
+  const caseLEligible = isBoxLEligible(input.familyStatus, input.childCount)
 
   const trancheActive = diagnoseHousehold.ageBracketFromAge(input.age)
 
@@ -84,13 +85,12 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
 
   const majSituation = (situationFamiliale: FamilyStatus) => {
     const nbEnfants =
-      situationFamiliale === 'parent_isole' && (input.childCount === null || input.childCount === 0)
-        ? 1
+      situationFamiliale === 'parent_isole' &&
+      (input.childCount === null ||
+        input.childCount < HOUSEHOLD_LIMITS.parentIsoleMinChildCount)
+        ? HOUSEHOLD_LIMITS.parentIsoleMinChildCount
         : input.childCount
-    const caseL =
-      (situationFamiliale === 'celibataire' || situationFamiliale === 'veuf') && nbEnfants === 0
-        ? Boolean(input.boxL)
-        : false
+    const caseL = isBoxLEligible(situationFamiliale, nbEnfants) ? Boolean(input.boxL) : false
     onChange({
       ...input,
       familyStatus: situationFamiliale,
@@ -100,8 +100,14 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
   }
 
   const choisirNbEnfants = (n: number) => {
-    const nbEnfants = Math.max(0, Math.min(8, n))
-    const nbEnfants14Plus = Math.min(input.children14PlusCount ?? 0, nbEnfants)
+    const nbEnfants = Math.max(
+      HOUSEHOLD_LIMITS.childCount.min,
+      Math.min(HOUSEHOLD_LIMITS.childCount.max, n),
+    )
+    const nbEnfants14Plus = Math.min(
+      input.children14PlusCount ?? HOUSEHOLD_LIMITS.children14PlusCount.min,
+      nbEnfants,
+    )
     onChange({
       ...input,
       childCount: nbEnfants,
@@ -126,12 +132,60 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
         ),
       )
       const annuel = Math.round(Math.max(0, brutAnnuel - abattement) / 500) * 500
-      onChange({ ...input, taxableNetIncome: Math.min(1_000_000, Math.max(0, annuel)) })
+      onChange({
+        ...input,
+        taxableNetIncome: Math.min(
+          HOUSEHOLD_LIMITS.taxableNetIncome.max,
+          Math.max(HOUSEHOLD_LIMITS.taxableNetIncome.min, annuel),
+        ),
+      })
     }
   }
 
   const statutParDefaut: EmploymentStatus =
     input.employmentStatus ?? (input.age !== null && input.age >= 65 ? 'retraite' : 'salarie_prive')
+
+  const situationGroupRef = useRef<HTMLDivElement>(null)
+  const childGroupRef = useRef<HTMLDivElement>(null)
+  const ageGroupRef = useRef<HTMLDivElement>(null)
+  const situationIndex = SITUATIONS.findIndex((sit) => sit.id === input.familyStatus)
+  const situationRoving = useRovingFocus<HTMLDivElement>({
+    containerRef: situationGroupRef,
+    count: SITUATIONS.length,
+    activeIndex: situationIndex,
+    onSelect: (index) => {
+      const sit = SITUATIONS[index]
+      if (sit) majSituation(sit.id)
+    },
+    orientation: 'both',
+  })
+
+  const childIndex = input.childCount === null ? -1 : Math.min(4, input.childCount)
+  const childDisabledIndices = input.familyStatus === 'parent_isole' ? [0] : []
+  const childRoving = useRovingFocus<HTMLDivElement>({
+    containerRef: childGroupRef,
+    count: CHOIX_ENFANTS.length,
+    activeIndex: childIndex,
+    onSelect: (index) => {
+      const n = CHOIX_ENFANTS[index]
+      if (n === undefined) return
+      choisirNbEnfants(n === 4 ? Math.max(4, input.childCount ?? 4) : n)
+    },
+    orientation: 'both',
+    disabledIndices: childDisabledIndices,
+  })
+
+  const ageIndex = AGE_BRACKETS.findIndex((tranche) => tranche.id === trancheActive?.id)
+  const ageRoving = useRovingFocus<HTMLDivElement>({
+    containerRef: ageGroupRef,
+    count: AGE_BRACKETS.length,
+    activeIndex: ageIndex,
+    onSelect: (index) => {
+      const tranche = AGE_BRACKETS[index]
+      if (tranche) onChange({ ...input, age: tranche.representativeAge })
+    },
+    orientation: 'both',
+  })
 
   return (
     <section
@@ -169,8 +223,8 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
           <input
             id={`${baseId}-revenu-imposable`}
             type="number"
-            min={0}
-            max={1_000_000}
+            min={HOUSEHOLD_LIMITS.taxableNetIncome.min}
+            max={HOUSEHOLD_LIMITS.taxableNetIncome.max}
             step={500}
             required
             placeholder="Ex. 32 000"
@@ -183,7 +237,13 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
               }
               const v = Number(brut)
               if (Number.isFinite(v)) {
-                onChange({ ...input, taxableNetIncome: Math.min(1_000_000, Math.max(0, v)) })
+                onChange({
+                  ...input,
+                  taxableNetIncome: Math.min(
+                    HOUSEHOLD_LIMITS.taxableNetIncome.max,
+                    Math.max(HOUSEHOLD_LIMITS.taxableNetIncome.min, v),
+                  ),
+                })
               }
             }}
             className="nombre mt-1.5 w-full rounded-lg border border-line bg-surface-alt px-3 py-2 text-sm font-semibold text-ink"
@@ -191,7 +251,7 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
           <input
             type="range"
             aria-label="Curseur du revenu net imposable annuel"
-            min={0}
+            min={HOUSEHOLD_LIMITS.taxableNetIncome.min}
             max={250_000}
             step={500}
             value={Math.min(250_000, input.taxableNetIncome ?? 0)}
@@ -242,11 +302,12 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
             Situation familiale <span aria-hidden="true">*</span>
           </span>
           <div
+            ref={situationGroupRef}
             role="radiogroup"
             aria-label="Situation familiale"
             className="mt-1.5 grid grid-cols-2 gap-1.5"
           >
-            {SITUATIONS.map((sit) => {
+            {SITUATIONS.map((sit, index) => {
               const actif = input.familyStatus === sit.id
               return (
                 <button
@@ -254,7 +315,10 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
                   type="button"
                   role="radio"
                   aria-checked={actif}
+                  tabIndex={index === situationRoving.tabbableIndex ? 0 : -1}
+                  data-roving-index={index}
                   onClick={() => majSituation(sit.id)}
+                  onKeyDown={(event) => situationRoving.handleKeyDown(event, index)}
                   className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                     actif
                       ? 'border-brand bg-brand text-on-brand'
@@ -281,11 +345,12 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
             Enfants à charge <span aria-hidden="true">*</span>
           </span>
           <div
+            ref={childGroupRef}
             role="radiogroup"
             aria-label="Nombre d’enfants à charge"
             className="mt-1.5 grid grid-cols-5 gap-1.5"
           >
-            {CHOIX_ENFANTS.map((n) => {
+            {CHOIX_ENFANTS.map((n, index) => {
               const est4Plus = n === 4
               const actif =
                 input.childCount !== null &&
@@ -297,8 +362,11 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
                   type="button"
                   role="radio"
                   aria-checked={actif}
+                  tabIndex={index === childRoving.tabbableIndex ? 0 : -1}
+                  data-roving-index={index}
                   disabled={desactive}
                   onClick={() => choisirNbEnfants(est4Plus ? Math.max(4, input.childCount ?? 4) : n)}
+                  onKeyDown={(event) => childRoving.handleKeyDown(event, index)}
                   className={`nombre rounded-lg border py-2 text-xs font-bold transition-colors ${
                     actif
                       ? 'border-brand bg-brand text-on-brand'
@@ -323,13 +391,20 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
                 <Minus aria-hidden="true" className="h-3.5 w-3.5" />
               </button>
               <span className="nombre text-xs font-bold text-ink">
-                {input.childCount === 8 ? '8+' : input.childCount} enfants
+                {input.childCount === HOUSEHOLD_LIMITS.childCount.max
+                  ? `${HOUSEHOLD_LIMITS.childCount.max}+`
+                  : input.childCount}{' '}
+                enfants
               </span>
               <button
                 type="button"
                 aria-label="Ajouter un enfant à charge"
-                onClick={() => choisirNbEnfants(Math.min(8, (input.childCount ?? 4) + 1))}
-                disabled={input.childCount >= 8}
+                onClick={() =>
+                  choisirNbEnfants(
+                    Math.min(HOUSEHOLD_LIMITS.childCount.max, (input.childCount ?? 4) + 1),
+                  )
+                }
+                disabled={input.childCount >= HOUSEHOLD_LIMITS.childCount.max}
                 className="flex h-7 w-7 items-center justify-center rounded-md bg-surface text-ink hover:bg-neutre-soft disabled:opacity-40"
               >
                 <Plus aria-hidden="true" className="h-3.5 w-3.5" />
@@ -343,11 +418,12 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
             Tranche d’âge (déclarant principal) <span aria-hidden="true">*</span>
           </span>
           <div
+            ref={ageGroupRef}
             role="radiogroup"
             aria-label="Tranche d’âge (déclarant principal)"
             className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3"
           >
-            {AGE_BRACKETS.map((tranche) => {
+            {AGE_BRACKETS.map((tranche, index) => {
               const actif = trancheActive?.id === tranche.id
               return (
                 <button
@@ -355,7 +431,10 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
                   type="button"
                   role="radio"
                   aria-checked={actif}
+                  tabIndex={index === ageRoving.tabbableIndex ? 0 : -1}
+                  data-roving-index={index}
                   onClick={() => onChange({ ...input, age: tranche.representativeAge })}
+                  onKeyDown={(event) => ageRoving.handleKeyDown(event, index)}
                   className={`nombre rounded-lg border px-2 py-2 text-xs font-semibold transition-colors ${
                     actif
                       ? 'border-brand bg-brand text-on-brand'
@@ -457,16 +536,19 @@ export function HouseholdForm({ input, diagnosis, resetKey = 0, onChange, onClea
                   <input
                     id={`${baseId}-nb-enfants-14`}
                     type="number"
-                    min={0}
+                    min={HOUSEHOLD_LIMITS.children14PlusCount.min}
                     max={input.childCount}
-                    value={Math.min(input.children14PlusCount ?? 0, input.childCount)}
+                    value={Math.min(
+                      input.children14PlusCount ?? HOUSEHOLD_LIMITS.children14PlusCount.min,
+                      input.childCount,
+                    )}
                     onChange={(e) => {
                       const val = Number(e.target.value)
                       if (Number.isFinite(val)) {
                         onChange({
                           ...input,
                           children14PlusCount: Math.max(
-                            0,
+                            HOUSEHOLD_LIMITS.children14PlusCount.min,
                             Math.min(input.childCount ?? 0, Math.round(val)),
                           ),
                         })

@@ -3,21 +3,46 @@
  * Placé dans `src/composition/` afin que `src/adapters/primary/` n’importe jamais `composition/`.
  * Chaque appel à `createLazyWebViews()` encapsule son propre état (aucun singleton global mutable).
  */
-import { createElement, useEffect, useState, type ComponentType } from 'react'
+import { createElement, type ComponentType } from 'react'
 import {
+  ContentContainerProvider,
   MethodologyContainerProvider,
   MyCandidateContainerProvider,
   useAppContainer,
   type AppContainer,
+  type ContentContainer,
   type MethodologyContainer,
   type MyCandidateContainer,
+  type ProgramsContainer,
   type WebLazyViews,
 } from '../adapters/primary/web/context/AppContainerContext'
-import type { ProposalRepositoryPort } from '../application/ports/repositories'
-import type { ProposalDictionary } from '../domain/myCandidate/contracts'
+import {
+  ErrorFallback,
+  LoadingFallback,
+  useLazyViewLoader,
+  type LazyViewName,
+} from '../adapters/primary/web/components/ui/LazyViewFallback'
+import type {
+  CandidateRepositoryPort,
+  ProgramRepositoryPort,
+  ProposalRepositoryPort,
+  SourceRepositoryPort,
+} from '../application/ports/repositories'
+import type {
+  EvaluateDomainPrograms,
+  GetCandidateReportCard,
+  GetRanking,
+} from '../application/use-cases/programs/programs'
+
 import type { AppView } from '../domain/navigation/navigationState'
 import type { ExecutionScenario } from '../domain/shared/types'
+import type { RankingPageProps } from '../adapters/primary/web/components/ranking/RankingPage'
+import type { ReportCardPageProps } from '../adapters/primary/web/components/reportCard/ReportCardPage'
+import type { ProgramComparisonPageProps } from '../adapters/primary/web/components/programs/ProgramComparisonPage'
 
+export type RankingPageComponent = ComponentType<RankingPageProps>
+export type ReportCardPageComponent = ComponentType<ReportCardPageProps>
+export type ProgramComparisonPageComponent = ComponentType<ProgramComparisonPageProps>
 export type MethodologyPageComponent = ComponentType<{ onNavigate: (href: string) => void }>
 export type SourcesPageComponent = ComponentType<{ onNavigate: (href: string) => void }>
 export type MyCandidatePageComponent = ComponentType<{
@@ -25,9 +50,34 @@ export type MyCandidatePageComponent = ComponentType<{
   onNavigate: (href: string) => void
 }>
 
-type LazyViewName = 'methode' | 'sources' | 'mon-candidat'
+export interface ProgramUseCasesModule {
+  readonly EvaluateDomainPrograms: new (deps: {
+    candidates: CandidateRepositoryPort
+    programs: ProgramRepositoryPort
+  }) => EvaluateDomainPrograms
+  readonly GetRanking: new (deps: {
+    candidates: CandidateRepositoryPort
+    programs: ProgramRepositoryPort
+  }) => GetRanking
+  readonly GetCandidateReportCard: new (deps: {
+    candidates: CandidateRepositoryPort
+    programs: ProgramRepositoryPort
+  }) => GetCandidateReportCard
+}
 
 export interface LazyViewLoaders {
+  loadRankingPage: () => Promise<{ RankingPage: RankingPageComponent }>
+  loadReportCardPage: () => Promise<{ ReportCardPage: ReportCardPageComponent }>
+  loadProgramComparisonPage: () => Promise<{
+    ProgramComparisonPage: ProgramComparisonPageComponent
+  }>
+  loadProgramRepository: () => Promise<{
+    createStaticProgramRepository: () => ProgramRepositoryPort
+  }>
+  loadSourceRepository: () => Promise<{
+    createStaticSourceRepository: () => SourceRepositoryPort
+  }>
+  loadProgramUseCases: () => Promise<ProgramUseCasesModule>
   loadMethodologyPage: () => Promise<{ MethodologyPage: MethodologyPageComponent }>
   loadSourcesPage: () => Promise<{ SourcesPage: SourcesPageComponent }>
   loadMethodologyContainer: () => Promise<{
@@ -36,27 +86,39 @@ export interface LazyViewLoaders {
   loadMyCandidatePage: () => Promise<{ MyCandidatePage: MyCandidatePageComponent }>
   loadMyCandidateContainer: () => Promise<{
     createMyCandidateContainer: (
-      base: AppContainer,
+      base: ProgramsContainer,
       proposals: ProposalRepositoryPort,
     ) => MyCandidateContainer
   }>
-  loadProposalDictionary: () => Promise<ProposalDictionary>
-  loadProposalRepositoryFactory: () => Promise<{
-    createProposalRepositoryFromDictionary: (
-      dictionary: ProposalDictionary,
-    ) => ProposalRepositoryPort
-  }>
+  loadProposalRepository: () => Promise<ProposalRepositoryPort>
 }
 
 interface LoadedState {
+  RankingPage: RankingPageComponent | null
+  ReportCardPage: ReportCardPageComponent | null
+  ProgramComparisonPage: ProgramComparisonPageComponent | null
   MethodologyPage: MethodologyPageComponent | null
   SourcesPage: SourcesPageComponent | null
   MyCandidatePage: MyCandidatePageComponent | null
   myCandidateContainer: MyCandidateContainer | null
   methodologyContainer: MethodologyContainer | null
+  programsContainer: ProgramsContainer | null
+  contentContainer: ContentContainer | null
 }
 
 const DEFAULT_LOADERS: LazyViewLoaders = {
+  loadRankingPage: () =>
+    import('../adapters/primary/web/components/ranking/RankingPage'),
+  loadReportCardPage: () =>
+    import('../adapters/primary/web/components/reportCard/ReportCardPage'),
+  loadProgramComparisonPage: () =>
+    import('../adapters/primary/web/components/programs/ProgramComparisonPage'),
+  loadProgramRepository: () =>
+    import('../adapters/secondary/static/staticProgramRepository'),
+  loadSourceRepository: () =>
+    import('../adapters/secondary/static/staticSourceRepository'),
+  loadProgramUseCases: () =>
+    import('../application/use-cases/programs/programs'),
   loadMethodologyPage: () =>
     import('../adapters/primary/web/components/methodology/MethodologyPage'),
   loadSourcesPage: () =>
@@ -65,83 +127,16 @@ const DEFAULT_LOADERS: LazyViewLoaders = {
   loadMyCandidatePage: () =>
     import('../adapters/primary/web/components/myCandidate/MyCandidatePage'),
   loadMyCandidateContainer: () => import('./myCandidate'),
-  loadProposalDictionary: () =>
-    import('../adapters/secondary/http/httpProposalDictionary').then((m) =>
-      m.loadProposalDictionary(),
-    ),
-  loadProposalRepositoryFactory: () =>
-    import('../adapters/secondary/static/proposalRepositoryFactory'),
-}
-
-const ERROR_MESSAGES: Record<LazyViewName, string> = {
-  methode: 'Impossible de charger la page Méthode. Vérifiez votre connexion puis réessayez.',
-  sources: 'Impossible de charger la page Sources. Vérifiez votre connexion puis réessayez.',
-  'mon-candidat':
-    'Impossible de charger le simulateur. Vérifiez votre connexion puis réessayez.',
-}
-
-function LoadingFallback() {
-  return createElement(
-    'p',
-    { role: 'status', className: 'py-12 text-center text-sm text-ink-soft' },
-    'Chargement…',
-  )
-}
-
-function ErrorFallback({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return createElement(
-    'div',
-    { role: 'alert', className: 'py-12 text-center text-sm text-ink-soft space-y-3' },
-    createElement('p', null, message),
-    createElement(
-      'button',
-      {
-        type: 'button',
-        onClick: onRetry,
-        className:
-          'rounded-lg border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-alt',
-      },
-      'Réessayer',
-    ),
-  )
-}
-
-function useLazyViewLoader(
-  isReady: boolean,
-  view: LazyViewName,
-  base: AppContainer,
-  preloadView: (view: AppView, base: AppContainer) => Promise<void>,
-): { error: string | null; retry: () => void } {
-  const [, setVersion] = useState(0)
-  const [error, setError] = useState<string | null>(null)
-  const [attempt, setAttempt] = useState(0)
-
-  useEffect(() => {
-    if (isReady) return
-    let active = true
-    void preloadView(view, base)
-      .then(() => {
-        if (active) {
-          setError(null)
-          setVersion((v) => v + 1)
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setError(ERROR_MESSAGES[view])
-        }
-      })
-    return () => {
-      active = false
-    }
-  }, [isReady, view, base, preloadView, attempt])
-
-  const retry = () => {
-    setError(null)
-    setAttempt((t) => t + 1)
-  }
-
-  return { error, retry }
+  loadProposalRepository: async () => {
+    const [http, factory] = await Promise.all([
+      import('../adapters/secondary/http/httpProposalDictionary'),
+      import('../adapters/secondary/static/proposalRepositoryFactory'),
+    ])
+    const index = await http.proposalDictionarySource.loadIndex()
+    return factory.createProposalRepositoryFromIndex(index, (groupId) =>
+      http.proposalDictionarySource.loadGroup(groupId),
+    )
+  },
 }
 
 /**
@@ -155,17 +150,41 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
   const loaders: LazyViewLoaders = { ...DEFAULT_LOADERS, ...customLoaders }
 
   const state: LoadedState = {
+    RankingPage: null,
+    ReportCardPage: null,
+    ProgramComparisonPage: null,
     MethodologyPage: null,
     SourcesPage: null,
     MyCandidatePage: null,
     myCandidateContainer: null,
     methodologyContainer: null,
+    programsContainer: null,
+    contentContainer: null,
   }
 
   const inFlight: Partial<Record<LazyViewName, Promise<void>>> = {}
   let methodologyContainerModulePromise:
     | Promise<{ createMethodologyContainer: (base: AppContainer) => MethodologyContainer }>
     | null = null
+  let programsContainerPromise: Promise<ProgramsContainer> | null = null
+  let contentContainerPromise: Promise<ContentContainer> | null = null
+  let methodologyBasePromise: Promise<AppContainer> | null = null
+
+  /** Base munie du dépôt de sources complet, réutilisée par la sous-composition Méthode/Sources. */
+  function loadMethodologyBase(base: AppContainer): Promise<AppContainer> {
+    if (!methodologyBasePromise) {
+      methodologyBasePromise = loaders
+        .loadSourceRepository()
+        .then((mod) => ({
+          ...base,
+          repositories: { ...base.repositories, sources: mod.createStaticSourceRepository() },
+        }))
+        .finally(() => {
+          methodologyBasePromise = null
+        })
+    }
+    return methodologyBasePromise
+  }
 
   function loadMethodologyContainerModule(): Promise<{
     createMethodologyContainer: (base: AppContainer) => MethodologyContainer
@@ -181,6 +200,65 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
     return methodologyContainerModulePromise
   }
 
+  function loadProgramsContainer(base: AppContainer): Promise<ProgramsContainer> {
+    if (state.programsContainer) return Promise.resolve(state.programsContainer)
+    if (!programsContainerPromise) {
+      programsContainerPromise = loaders
+        .loadProgramRepository()
+        .then((mod) => {
+          const container: ProgramsContainer = {
+            ...base,
+            repositories: {
+              ...base.repositories,
+              programs: mod.createStaticProgramRepository(),
+            },
+          }
+          state.programsContainer = container
+          return container
+        })
+        .finally(() => {
+          programsContainerPromise = null
+        })
+    }
+    return programsContainerPromise
+  }
+
+  function loadContentContainer(base: AppContainer): Promise<ContentContainer> {
+    if (state.contentContainer) return Promise.resolve(state.contentContainer)
+    if (!contentContainerPromise) {
+      contentContainerPromise = Promise.all([
+        loadProgramsContainer(base),
+        loaders.loadSourceRepository(),
+        loaders.loadProgramUseCases(),
+      ])
+        .then(([programsContainer, modSources, modUseCases]) => {
+          const sources = modSources.createStaticSourceRepository()
+          const programs = programsContainer.repositories.programs
+          const candidates = base.repositories.candidates
+          const container: ContentContainer = {
+            ...programsContainer,
+            repositories: { ...programsContainer.repositories, sources },
+            evaluateDomainPrograms: new modUseCases.EvaluateDomainPrograms({
+              candidates,
+              programs,
+            }),
+            getRanking: new modUseCases.GetRanking({ candidates, programs }),
+            getCandidateReportCard: new modUseCases.GetCandidateReportCard({
+              candidates,
+              programs,
+            }),
+          }
+          base.buildPageMetadata.attachHeavy({ programs, sources })
+          state.contentContainer = container
+          return container
+        })
+        .finally(() => {
+          contentContainerPromise = null
+        })
+    }
+    return contentContainerPromise
+  }
+
   async function preloadView(view: AppView, base: AppContainer): Promise<void> {
     if (view === 'mon-candidat') {
       if (state.MyCandidatePage && state.myCandidateContainer) return
@@ -188,14 +266,14 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
         inFlight['mon-candidat'] = Promise.all([
           loaders.loadMyCandidatePage(),
           loaders.loadMyCandidateContainer(),
-          loaders.loadProposalDictionary(),
-          loaders.loadProposalRepositoryFactory(),
+          loaders.loadProposalRepository(),
+          loadProgramsContainer(base),
         ])
-          .then(([modPage, modComp, dictionary, modFactory]) => {
+          .then(([modPage, modComp, proposals, programsContainer]) => {
             state.MyCandidatePage = modPage.MyCandidatePage
             state.myCandidateContainer = modComp.createMyCandidateContainer(
-              base,
-              modFactory.createProposalRepositoryFromDictionary(dictionary),
+              programsContainer,
+              proposals,
             )
           })
           .finally(() => {
@@ -211,11 +289,12 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
         inFlight.methode = Promise.all([
           loaders.loadMethodologyPage(),
           loadMethodologyContainerModule(),
+          loadMethodologyBase(base),
         ])
-          .then(([modPage, modComp]) => {
+          .then(([modPage, modComp, methodologyBase]) => {
             state.MethodologyPage = modPage.MethodologyPage
             if (modComp && !state.methodologyContainer) {
-              state.methodologyContainer = modComp.createMethodologyContainer(base)
+              state.methodologyContainer = modComp.createMethodologyContainer(methodologyBase)
             }
           })
           .finally(() => {
@@ -231,11 +310,12 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
         inFlight.sources = Promise.all([
           loaders.loadSourcesPage(),
           loadMethodologyContainerModule(),
+          loadMethodologyBase(base),
         ])
-          .then(([modPage, modComp]) => {
+          .then(([modPage, modComp, methodologyBase]) => {
             state.SourcesPage = modPage.SourcesPage
             if (modComp && !state.methodologyContainer) {
-              state.methodologyContainer = modComp.createMethodologyContainer(base)
+              state.methodologyContainer = modComp.createMethodologyContainer(methodologyBase)
             }
           })
           .finally(() => {
@@ -244,6 +324,99 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
       }
       return inFlight.sources
     }
+
+    if (view === 'classement') {
+      if (state.RankingPage && state.contentContainer) return
+      if (!inFlight.classement) {
+        inFlight.classement = Promise.all([
+          loaders.loadRankingPage(),
+          loadContentContainer(base),
+        ])
+          .then(([modPage]) => {
+            state.RankingPage = modPage.RankingPage
+          })
+          .finally(() => {
+            delete inFlight.classement
+          })
+      }
+      return inFlight.classement
+    }
+
+    if (view === 'programmes') {
+      if (state.ProgramComparisonPage && state.contentContainer) return
+      if (!inFlight.programmes) {
+        inFlight.programmes = Promise.all([
+          loaders.loadProgramComparisonPage(),
+          loadContentContainer(base),
+        ])
+          .then(([modPage]) => {
+            state.ProgramComparisonPage = modPage.ProgramComparisonPage
+          })
+          .finally(() => {
+            delete inFlight.programmes
+          })
+      }
+      return inFlight.programmes
+    }
+
+    if (view === 'appreciation') {
+      if (state.ReportCardPage && state.contentContainer) return
+      if (!inFlight.appreciation) {
+        inFlight.appreciation = Promise.all([
+          loaders.loadReportCardPage(),
+          loadContentContainer(base),
+        ])
+          .then(([modPage]) => {
+            state.ReportCardPage = modPage.ReportCardPage
+          })
+          .finally(() => {
+            delete inFlight.appreciation
+          })
+      }
+      return inFlight.appreciation
+    }
+  }
+
+  function LazyRankingView(props: RankingPageProps) {
+    const base = useAppContainer()
+    const ready = Boolean(state.RankingPage && state.contentContainer)
+    const { error, retry } = useLazyViewLoader(ready, 'classement', base, preloadView)
+
+    if (error) return createElement(ErrorFallback, { message: error, onRetry: retry })
+    if (!state.RankingPage || !state.contentContainer) return LoadingFallback()
+
+    return createElement(ContentContainerProvider, {
+      container: state.contentContainer,
+      children: createElement(state.RankingPage, props),
+    })
+  }
+
+  function LazyReportCardView(props: ReportCardPageProps) {
+    const base = useAppContainer()
+    const ready = Boolean(state.ReportCardPage && state.contentContainer)
+    const { error, retry } = useLazyViewLoader(ready, 'appreciation', base, preloadView)
+
+    if (error) return createElement(ErrorFallback, { message: error, onRetry: retry })
+    if (!state.ReportCardPage || !state.contentContainer) return LoadingFallback()
+
+    return createElement(ContentContainerProvider, {
+      container: state.contentContainer,
+      children: createElement(state.ReportCardPage, props),
+    })
+  }
+
+  function LazyProgramComparisonView(props: ProgramComparisonPageProps) {
+    const base = useAppContainer()
+    const ready = Boolean(state.ProgramComparisonPage && state.contentContainer)
+    const { error, retry } = useLazyViewLoader(ready, 'programmes', base, preloadView)
+
+    if (error) return createElement(ErrorFallback, { message: error, onRetry: retry })
+    if (!state.ProgramComparisonPage || !state.contentContainer) return LoadingFallback()
+
+    return createElement(ContentContainerProvider, {
+      container: state.contentContainer,
+      children: createElement(state.ProgramComparisonPage, props),
+    })
   }
 
   function LazyMethodologyView(props: { onNavigate: (href: string) => void }) {
@@ -293,6 +466,9 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
 
   return {
     lazyViews: {
+      RankingView: LazyRankingView,
+      ReportCardView: LazyReportCardView,
+      ProgramComparisonView: LazyProgramComparisonView,
       MethodologyView: LazyMethodologyView,
       SourcesView: LazySourcesView,
       MyCandidateView: LazyMyCandidateView,

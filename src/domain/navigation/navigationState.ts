@@ -217,7 +217,7 @@ function readLegacyQueryState(q: URLSearchParams, cfg: NavigationConfig): Compar
   const candidatAppreciation: CandidateId =
     appParam && idsCandidats.has(appParam as CandidateId)
       ? (appParam as CandidateId)
-      : cfg.spectrumOrder[0]
+      : cfg.spectrumOrder[0]!
 
   return {
     view: vue,
@@ -245,7 +245,7 @@ export function readComparatorRoute(
     rankingDomain: 'global-domaines',
     rankingCriterion: 'programme',
     programCategory: 'economie',
-    reportCardCandidate: cfg.spectrumOrder[0],
+    reportCardCandidate: cfg.spectrumOrder[0]!,
   }
 
   if (path === '/') {
@@ -449,7 +449,7 @@ export function replaceComparedCandidatePure(
 ): CandidateId[] {
   if (index < 0 || index >= prev.length) return [...prev]
   const copie = [...prev]
-  const ancienId = copie[index]
+  const ancienId = copie[index]!
   if (ancienId === nouveauId) return [...prev]
   const idxExistant = copie.indexOf(nouveauId)
   if (idxExistant !== -1) {

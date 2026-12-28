@@ -73,26 +73,26 @@ describe('societyChoices (Pilier C — 18 domaines × 7 propositions réelles st
         for (let a = 0; a < props.length; a++) {
           for (let b = a + 1; b < props.length; b++) {
             const sim = computeJaccardSimilarity(
-              tokenizeForJaccard(props[a].statement),
-              tokenizeForJaccard(props[b].statement),
+              tokenizeForJaccard(props[a]!.statement),
+              tokenizeForJaccard(props[b]!.statement),
             )
             if (sim >= JACCARD_SIMILARITY_THRESHOLD) {
               // Vérifier qu'il s'agissait bien d'un filet de sécurité palier 3
-              const entreesCandA = PROPOSAL_DICTIONARY.byDomain[cat.id][props[a].candidateId]
-              const entreesCandB = PROPOSAL_DICTIONARY.byDomain[cat.id][props[b].candidateId]
+              const entreesCandA = PROPOSAL_DICTIONARY.byDomain[cat.id][props[a]!.candidateId]
+              const entreesCandB = PROPOSAL_DICTIONARY.byDomain[cat.id][props[b]!.candidateId]
               const aucunePaireSousSeuil =
                 entreesCandA.every(
                   (e) =>
                     computeJaccardSimilarity(
                       tokenizeForJaccard(e.statement),
-                      tokenizeForJaccard(props[b].statement),
+                      tokenizeForJaccard(props[b]!.statement),
                     ) >= JACCARD_SIMILARITY_THRESHOLD,
                 ) ||
                 entreesCandB.every(
                   (e) =>
                     computeJaccardSimilarity(
                       tokenizeForJaccard(e.statement),
-                      tokenizeForJaccard(props[a].statement),
+                      tokenizeForJaccard(props[a]!.statement),
                     ) >= JACCARD_SIMILARITY_THRESHOLD,
                 )
               expect(aucunePaireSousSeuil).toBe(true)
@@ -177,7 +177,7 @@ describe('societyChoices (Pilier C — 18 domaines × 7 propositions réelles st
     const tirage = generateSocietyDraw(DEFAULT_DRAW_SEED)
     expect(computeSocietyChoiceScore({}, tirage.proposals)).toBeNull()
     expect(
-      computeSocietyChoiceScore({ [tirage.proposals[0].id]: 'pas_d_avis' }, tirage.proposals),
+      computeSocietyChoiceScore({ [tirage.proposals[0]!.id]: 'pas_d_avis' }, tirage.proposals),
     ).toBeNull()
 
     // Tests unitaires synthétiques de stabilisation à 3 avis
@@ -247,5 +247,39 @@ describe('societyChoices (Pilier C — 18 domaines × 7 propositions réelles st
     expect(res3.responseCountByCandidate.glucksmann).toBe(3)
     expect(res3.scores.glucksmann).toBeCloseTo((100 + 75 + 25) / 3, 8)
     expect(res3.scores.lepen).toBeCloseTo(50, 8)
+  })
+
+  it('caractérise les tirages historiques (parité stricte avant/après fragmentation)', () => {
+    const fnv1a = (value: string): string => {
+      let hash = 2166136261
+      for (let i = 0; i < value.length; i++) {
+        hash ^= value.charCodeAt(i)
+        hash = Math.imul(hash, 16777619)
+      }
+      return (hash >>> 0).toString(16)
+    }
+    const attendus: readonly [number, string][] = [
+      [202705, 'a42f887e'],
+      [210624, '1128b8c1'],
+      [1, 'f07f4d00'],
+      [42, '3e5f3c7a'],
+      [4294967295, 'ece0debc'],
+    ]
+
+    for (const [seed, hashAttendu] of attendus) {
+      const tirage = generateSocietyDraw(seed)
+      expect(fnv1a(tirage.proposals.map((p) => p.id).join('|'))).toBe(hashAttendu)
+    }
+
+    const tirageDefaut = generateSocietyDraw(DEFAULT_DRAW_SEED)
+    expect(tirageDefaut.byDomain.economie.map((p) => p.id)).toEqual([
+      'prop-economie-lepen-eco-2-4',
+      'prop-economie-lisnard-eco-12-8',
+      'prop-economie-philippe-eco-9-2',
+      'prop-economie-retailleau-eco-16-0',
+      'prop-economie-glucksmann-eco-13-2',
+      'prop-economie-polony-eco-4-3',
+      'prop-economie-melenchon-eco-11-5',
+    ])
   })
 })

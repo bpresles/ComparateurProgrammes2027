@@ -13,7 +13,7 @@ export function extractSitemapUrls(xml: string): string[] {
   const regex = /<loc>([^<]+)<\/loc>/g
   let match: RegExpExecArray | null
   while ((match = regex.exec(xml)) !== null) {
-    const url = match[1].trim()
+    const url = match[1]!.trim()
     if (url) urls.push(url)
   }
   return Array.from(new Set(urls))

@@ -3,12 +3,20 @@
  * Zéro import vers `src/composition/` ou `src/adapters/secondary/`.
  */
 import { createContext, useContext, type ComponentType, type ReactNode } from 'react'
-import type { BrowserHistoryPort, DocumentMetaPort } from '../../../../application/ports/browser'
+import type {
+  BrowserHistoryPort,
+  DocumentMetaPort,
+  MyCandidateDraftStoragePort,
+  ThemePort,
+} from '../../../../application/ports/browser'
 import type {
   CandidateRepositoryPort,
   MacroRepositoryPort,
+  ProgramCatalogRepositoryPort,
   ProgramRepositoryPort,
   SourceRepositoryPort,
+  SourceSummaryRepositoryPort,
+  TaxRepositoryPort,
 } from '../../../../application/ports/repositories'
 import type { SiteConfigPort } from '../../../../application/ports/system'
 import type {
@@ -19,12 +27,10 @@ import type {
   ComputeMyCandidateResult,
   DiagnoseHousehold,
   GenerateSocietyDraw,
-  ManageMyCandidateDraft,
   ShareAnonymousPodium,
 } from '../../../../application/use-cases/myCandidate/myCandidate'
 import type {
   BuildPageMetadata,
-  ManageTheme,
   ResolveNavigation,
 } from '../../../../application/use-cases/navigation/navigation'
 import type {
@@ -40,12 +46,15 @@ import type {
   MeasureCoverage,
 } from '../../../../application/use-cases/registry/queryRegistry'
 import type { ExecutionScenario } from '../../../../domain/shared/types'
+import type { RankingPageProps } from '../components/ranking/RankingPage'
+import type { ReportCardPageProps } from '../components/reportCard/ReportCardPage'
+import type { ProgramComparisonPageProps } from '../components/programs/ProgramComparisonPage'
 
 export interface MyCandidateContainer {
   readonly diagnoseHousehold: DiagnoseHousehold
   readonly generateSocietyDraw: GenerateSocietyDraw
   readonly computeMyCandidateResult: ComputeMyCandidateResult
-  readonly manageDraft: ManageMyCandidateDraft
+  readonly draftStorage: MyCandidateDraftStoragePort
   readonly shareAnonymousPodium: ShareAnonymousPodium
 }
 
@@ -55,6 +64,9 @@ export interface MethodologyContainer {
 }
 
 export interface WebLazyViews {
+  readonly RankingView: ComponentType<RankingPageProps>
+  readonly ReportCardView: ComponentType<ReportCardPageProps>
+  readonly ProgramComparisonView: ComponentType<ProgramComparisonPageProps>
   readonly MethodologyView: ComponentType<{ onNavigate: (href: string) => void }>
   readonly SourcesView: ComponentType<{ onNavigate: (href: string) => void }>
   readonly MyCandidateView: ComponentType<{
@@ -63,31 +75,53 @@ export interface WebLazyViews {
   }>
 }
 
+export interface WebRepositories {
+  readonly candidates: CandidateRepositoryPort
+  readonly macro: MacroRepositoryPort
+  readonly programs: ProgramCatalogRepositoryPort
+  readonly sources: SourceSummaryRepositoryPort
+  readonly taxation: TaxRepositoryPort
+}
+
+export interface FullProgramsRepositories extends WebRepositories {
+  readonly programs: ProgramRepositoryPort
+}
+
+export interface ContentRepositories extends FullProgramsRepositories {
+  readonly sources: SourceRepositoryPort
+}
+
 export interface AppContainer {
-  readonly repositories: {
-    readonly candidates: CandidateRepositoryPort
-    readonly macro: MacroRepositoryPort
-    readonly programs: ProgramRepositoryPort
-    readonly sources: SourceRepositoryPort
-  }
+  readonly repositories: WebRepositories
   readonly simulateComparison: SimulateComparison
   readonly exportComparisonCsv: ExportComparisonCsv
-  readonly evaluateDomainPrograms: EvaluateDomainPrograms
-  readonly getRanking: GetRanking
-  readonly getCandidateReportCard: GetCandidateReportCard
   readonly queryAxisMeasures: QueryAxisMeasures
   readonly countAxisMeasures: CountAxisMeasures
   readonly measureCoverage: MeasureCoverage
   readonly resolveNavigation: ResolveNavigation
   readonly buildPageMetadata: BuildPageMetadata
-  readonly manageTheme: ManageTheme
+  readonly theme: ThemePort
   readonly history: BrowserHistoryPort
   readonly metaDocument: DocumentMetaPort
   readonly siteConfig: SiteConfigPort
   readonly lazyViews: WebLazyViews
 }
 
+/** Conteneur complet pour les routes qui manipulent les programmes thématiques. */
+export interface ProgramsContainer extends Omit<AppContainer, 'repositories'> {
+  readonly repositories: FullProgramsRepositories
+}
+
+/** Conteneur complet pour les routes classement/programmes/bulletins (+ sources complètes). */
+export interface ContentContainer extends Omit<ProgramsContainer, 'repositories'> {
+  readonly repositories: ContentRepositories
+  readonly evaluateDomainPrograms: EvaluateDomainPrograms
+  readonly getRanking: GetRanking
+  readonly getCandidateReportCard: GetCandidateReportCard
+}
+
 const AppContainerContext = createContext<AppContainer | null>(null)
+const ContentContainerContext = createContext<ContentContainer | null>(null)
 const MyCandidateContainerContext = createContext<MyCandidateContainer | null>(null)
 const MethodologyContainerContext = createContext<MethodologyContainer | null>(null)
 
@@ -100,6 +134,22 @@ export function AppContainerProvider({
 }) {
   return (
     <AppContainerContext.Provider value={container}>{children}</AppContainerContext.Provider>
+  )
+}
+
+export function ContentContainerProvider({
+  container,
+  children,
+}: {
+  container: ContentContainer
+  children: ReactNode
+}) {
+  return (
+    <AppContainerContext.Provider value={container}>
+      <ContentContainerContext.Provider value={container}>
+        {children}
+      </ContentContainerContext.Provider>
+    </AppContainerContext.Provider>
   )
 }
 
@@ -135,6 +185,14 @@ export function useAppContainer(): AppContainer {
   const ctx = useContext(AppContainerContext)
   if (!ctx) {
     throw new Error('useAppContainer doit être utilisé à l’intérieur de <AppContainerProvider>.')
+  }
+  return ctx
+}
+
+export function useContentContainer(): ContentContainer {
+  const ctx = useContext(ContentContainerContext)
+  if (!ctx) {
+    throw new Error('useContentContainer doit être utilisé à l’intérieur de <ContentContainerProvider>.')
   }
   return ctx
 }

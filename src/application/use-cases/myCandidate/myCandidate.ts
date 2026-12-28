@@ -1,5 +1,4 @@
 /** Cas d’usage de « Qui veut être mon président ? » (foyer, Pilier C, calcul 3 piliers, brouillon, partage anonyme). */
-import type { PersistedMyCandidateState } from '../../../domain/myCandidate/draft'
 import {
   createSocietyChoicesModule,
   type SeedsByDomain,
@@ -36,7 +35,6 @@ import {
   type SocialSharePlatform,
 } from '../../../domain/sharing/shareCard'
 import type { ProgramCategoryId } from '../../../domain/programs/types'
-import type { MyCandidateDraftStoragePort } from '../../ports/browser'
 import type {
   FileExportPort,
   SocialSharePort,
@@ -66,7 +64,7 @@ export class DiagnoseHousehold {
     this.taxation = deps.taxation
     this.taxModule = createHouseholdTaxModule({
       taxation: deps.taxation.getTaxData(),
-      taxSchedules: deps.candidates.getTaxSchedules(),
+      taxSchedules: deps.taxation.getTaxSchedules(),
       distributionCalibration: deps.macro.getMacroContext().distributionCalibration,
     })
   }
@@ -145,6 +143,18 @@ export class GenerateSocietyDraw {
     }
   }
 
+  loadDomainDetails(domain: ProgramCategoryId): Promise<void> {
+    return this.proposals.loadDomainDetails(domain)
+  }
+
+  loadAllDomainDetails(): Promise<void> {
+    return this.proposals.loadAllDomainDetails()
+  }
+
+  subscribeDetails(listener: () => void): () => void {
+    return this.proposals.subscribeDetails(listener)
+  }
+
   newSeed(): number {
     return this.entropy.generateUint32Seed()
   }
@@ -221,7 +231,7 @@ export class ComputeMyCandidateResult {
         programs: deps.programs,
       }),
       taxation: deps.taxation.getTaxData(),
-      taxSchedules: deps.candidates.getTaxSchedules(),
+      taxSchedules: deps.taxation.getTaxSchedules(),
       societyChoicesConfig: deps.proposals.getSocietyChoicesConfig(),
       proposalDictionary: deps.proposals.getDictionary(),
       getComparison: (scenario) => deps.simulate.execute(scenario),
@@ -278,21 +288,6 @@ export class ComputeMyCandidateResult {
   execute(entree: MyCandidateInput): MyCandidateResult {
     return this.module.computeMyCandidate(entree)
   }
-}
-
-export class ManageMyCandidateDraft {
-  private readonly stockage: MyCandidateDraftStoragePort
-
-  constructor(stockage: MyCandidateDraftStoragePort) {
-    this.stockage = stockage
-  }
-
-  readClientSnapshot = (): PersistedMyCandidateState | null => this.stockage.readClientSnapshot()
-  readServerSnapshot = (): PersistedMyCandidateState | null => this.stockage.readServerSnapshot()
-  load = (): PersistedMyCandidateState | null => this.stockage.load()
-  save = (etat: PersistedMyCandidateState): void => this.stockage.save(etat)
-  clear = (): void => this.stockage.clear()
-  subscribe = (cb: () => void): (() => void) => this.stockage.subscribe(cb)
 }
 
 export class ShareAnonymousPodium {

@@ -1,8 +1,13 @@
 /**
  * Racine de composition principale navigateur (légère).
- * N’importe jamais `createStaticProposalRepository` ni `proposalDictionary.json`.
+ * N’importe jamais `createStaticProposalRepository`, `createStaticProgramRepository`
+ * ni `proposalDictionary.json` : le dépôt complet des programmes et des sources est
+ * chargé paresseusement par `lazyViews`.
  */
-import type { AppContainer, WebLazyViews } from '../adapters/primary/web/context/AppContainerContext'
+import type {
+  AppContainer,
+  WebLazyViews,
+} from '../adapters/primary/web/context/AppContainerContext'
 import type { AppView } from '../domain/navigation/navigationState'
 import { createHttpRegistry } from '../adapters/secondary/http/httpRegistry'
 import { createEnvSiteConfig } from '../adapters/secondary/config/envSiteConfig'
@@ -12,85 +17,43 @@ import { createDomDocumentMeta } from '../adapters/secondary/browser/domDocument
 import { createLocalStorageDomTheme } from '../adapters/secondary/browser/localStorageDomTheme'
 import { createStaticCandidateRepository } from '../adapters/secondary/static/staticCandidateRepository'
 import { createStaticMacroRepository } from '../adapters/secondary/static/staticMacroRepository'
-import { createStaticProgramRepository } from '../adapters/secondary/static/staticProgramRepository'
-import { createStaticSourceRepository } from '../adapters/secondary/static/staticSourceRepository'
-import {
-  ExportComparisonCsv,
-  SimulateComparison,
-} from '../application/use-cases/macroeconomics/macroeconomics'
-import {
-  BuildPageMetadata,
-  ManageTheme,
-  ResolveNavigation,
-} from '../application/use-cases/navigation/navigation'
-import {
-  GetCandidateReportCard,
-  GetRanking,
-  EvaluateDomainPrograms,
-} from '../application/use-cases/programs/programs'
-import {
-  CountAxisMeasures,
-  QueryAxisMeasures,
-  MeasureCoverage,
-} from '../application/use-cases/registry/queryRegistry'
-import { candidateEntries } from '../domain/registry/registry'
+import { createStaticProgramCatalogRepository } from '../adapters/secondary/static/staticProgramCatalogRepository'
+import { createStaticSourceSummaryRepository } from '../adapters/secondary/static/staticSourceSummaryRepository'
+import { createStaticTaxRepository } from '../adapters/secondary/static/staticTaxRepository'
+import { DOCUMENTED_AXIS_IDS_BY_CANDIDATE } from '../adapters/secondary/static/data/coverageEntries'
+import { createAppContainer } from './container'
 import { createLazyWebViews } from './lazyViews'
 
 function buildBrowserContainer(lazyViews: WebLazyViews): AppContainer {
   const candidats = createStaticCandidateRepository()
   const macro = createStaticMacroRepository()
-  const programmes = createStaticProgramRepository()
-  const sources = createStaticSourceRepository()
-  const configSite = createEnvSiteConfig(sources)
-  const registre = createHttpRegistry({ base: '/', requestFn: (url) => fetch(url) })
+  const programmes = createStaticProgramCatalogRepository()
+  const sources = createStaticSourceSummaryRepository()
+  const fiscalite = createStaticTaxRepository()
 
-  const simulerComparaison = new SimulateComparison({ candidates: candidats, macro })
-  const exporterComparaisonCsv = new ExportComparisonCsv({
-    candidates: candidats,
-    macro,
-    fileExport: createDomFileExport(),
-  })
-  const evaluerProgrammesDomaine = new EvaluateDomainPrograms({ candidates: candidats, programs: programmes })
-  const consulterClassement = new GetRanking({ candidates: candidats, programs: programmes })
-  const consulterBulletinCandidat = new GetCandidateReportCard({ candidates: candidats, programs: programmes })
-  const consulterMesuresAxe = new QueryAxisMeasures({
-    registry: registre,
-    axesByCategory: programmes.getCategoriesById(),
-  })
-  const compterMesuresAxe = new CountAxisMeasures({ registry: registre })
-  const mesurerCouverture = new MeasureCoverage({
-    registry: registre,
-    entries: (candidatId) =>
-      candidateEntries(programmes.getThematicPrograms(), candidatId),
-  })
-  const resoudreNavigation = new ResolveNavigation({ candidates: candidats, programs: programmes, macro })
-  const buildPageMetadata = new BuildPageMetadata({
-    macro,
-    candidates: candidats,
-    programs: programmes,
-    sources,
-    siteConfig: configSite,
-  })
-  const gererTheme = new ManageTheme(createLocalStorageDomTheme())
-
-  return {
-    repositories: { candidates: candidats, macro, programs: programmes, sources },
-    simulateComparison: simulerComparaison,
-    exportComparisonCsv: exporterComparaisonCsv,
-    evaluateDomainPrograms: evaluerProgrammesDomaine,
-    getRanking: consulterClassement,
-    getCandidateReportCard: consulterBulletinCandidat,
-    queryAxisMeasures: consulterMesuresAxe,
-    countAxisMeasures: compterMesuresAxe,
-    measureCoverage: mesurerCouverture,
-    resolveNavigation: resoudreNavigation,
-    buildPageMetadata,
-    manageTheme: gererTheme,
-    history: createWindowHistory(),
-    metaDocument: createDomDocumentMeta(),
-    siteConfig: configSite,
-    lazyViews,
-  }
+  return createAppContainer(
+    {
+      candidates: candidats,
+      macro,
+      catalog: programmes,
+      sources,
+      taxation: fiscalite,
+      siteConfig: createEnvSiteConfig(sources),
+      registry: createHttpRegistry({ base: '/', requestFn: (url) => fetch(url) }),
+      theme: createLocalStorageDomTheme(),
+      history: createWindowHistory(),
+      metaDocument: createDomDocumentMeta(),
+      fileExport: createDomFileExport(),
+      lazyViews,
+    },
+    {
+      coverageEntries: (candidatId) =>
+        (DOCUMENTED_AXIS_IDS_BY_CANDIDATE[candidatId] ?? []).map((axisId) => ({
+          axisId,
+          precisionLevel: 'mesure-concrete' as const,
+        })),
+    },
+  )
 }
 
 export function createBrowserContainer(): AppContainer {

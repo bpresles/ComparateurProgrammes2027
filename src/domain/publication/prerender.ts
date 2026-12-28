@@ -82,10 +82,10 @@ export function injectHtml(
   appHtml: string,
   routeAttribut: string,
 ): string {
-  const avecHead = template.replace(HEAD_MARKER_REGEX, headHtml)
+  const avecHead = template.replace(HEAD_MARKER_REGEX, () => headHtml)
   return avecHead.replace(
     ROOT_MARKER,
-    `<div id="root" data-prerendered="${routeAttribut}">${appHtml}</div>`,
+    () => `<div id="root" data-prerendered="${routeAttribut}">${appHtml}</div>`,
   )
 }
 
@@ -101,7 +101,7 @@ export function validatePrerenderedPage(routePath: string, documentComplet: stri
     throw new Error(`Script JSON-LD manquant sur la route ${routePath}`)
   }
   try {
-    const parsed = JSON.parse(matchJsonLd[1]) as { '@context'?: string; '@graph'?: unknown[] }
+    const parsed = JSON.parse(matchJsonLd[1]!) as { '@context'?: string; '@graph'?: unknown[] }
     if (parsed['@context'] !== 'https://schema.org' || !Array.isArray(parsed['@graph'])) {
       throw new Error('Structure JSON-LD invalide')
     }

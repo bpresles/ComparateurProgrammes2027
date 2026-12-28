@@ -61,7 +61,7 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
       // Heuristique : h + voyelle est muet sauf liste `MOTS_H_ASPIRE`
       return VOYELLES_MINUSCULES.test(lower.slice(1))
     }
-    return VOYELLES_TOUTES.test(trimmed[0])
+    return VOYELLES_TOUTES.test(trimmed.charAt(0))
   }
 
   /** Joint `de` avec la suite en gérant `d’`, `du`, `des` et le `h` aspiré. */
@@ -86,7 +86,8 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
     if (!trimmed) return ''
     const m = trimmed.match(/^([^\s’',:;()]+)(.*)$/)
     if (!m) return trimmed
-    const [, premier, reste] = m
+    const premier = m[1]!
+    const reste = m[2]!
     if (isAcronym(premier)) return trimmed
     if (PRESERVED_PROPER_NOUNS.has(premier)) {
       return trimmed
@@ -703,12 +704,13 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
     suite: string,
   ): string {
     const n = tournures.length
+    if (n === 0) return ''
     const base = ((indexVariante % n) + n) % n
     for (let offset = 0; offset < n; offset++) {
-      const candidate = tournures[(base + offset) % n]
+      const candidate = tournures[(base + offset) % n]!
       if (!repeatsPhrasingStem(candidate, suite)) return candidate
     }
-    return tournures[base]
+    return tournures[base]!
   }
 
   function applyInfinitivePhrasing(suite: string, tournure: string): string {
@@ -794,7 +796,7 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
   function containsCoordinatedInfinitive(suite: string): boolean {
     if (suite.includes(';')) return true
     for (const m of suite.matchAll(/,?\s+(?:et|mais)\s+([^\s’',:;()]+)/gi)) {
-      if (isValidInfinitive(m[1])) return true
+      if (isValidInfinitive(m[1]!)) return true
     }
     return false
   }
@@ -820,7 +822,8 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
     // Branche A : s'opposer à/au/aux
     const matchA = decap.match(/^s’opposer\s+(à|au|aux)\s+(.+)$/i)
     if (matchA) {
-      const [, prep, suite] = matchA
+      const prep = matchA[1]!
+      const suite = matchA[2]!
       if (containsCoordinatedInfinitive(suite)) {
         const tournure = v % 2 === 0 ? 'Je pense qu’il faut ' : 'J’estime nécessaire de '
         return polishTypography(applyInfinitivePhrasing(decap, tournure))
@@ -836,7 +839,8 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
     // Branche B : négation (`ne pas`, `ne plus`, `ne ... aucun/ni/jamais`)
     const matchBNegSimple = decap.match(/^ne\s+(pas|plus)\s+(.+)$/i)
     if (matchBNegSimple) {
-      const [, adv, suite] = matchBNegSimple
+      const adv = matchBNegSimple[1]!
+      const suite = matchBNegSimple[2]!
       if (containsCoordinatedInfinitive(suite)) {
         const tournure = v % 2 === 0 ? 'Je pense qu’il faut ' : 'J’estime nécessaire de '
         return polishTypography(applyInfinitivePhrasing(decap, tournure))
@@ -848,8 +852,9 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
       return polishTypography(resultat)
     }
     const matchBAutre = decap.match(/^(?:ne\s+|n’)(.+)$/i)
-    if (matchBAutre && /\b(?:aucun|aucune|ni|jamais)\b/i.test(matchBAutre[1])) {
-      const debut = /^n’/i.test(decap) ? `n’${matchBAutre[1]}` : `ne ${matchBAutre[1]}`
+    if (matchBAutre && /\b(?:aucun|aucune|ni|jamais)\b/i.test(matchBAutre[1]!)) {
+      const suite = matchBAutre[1]!
+      const debut = /^n’/i.test(decap) ? `n’${suite}` : `ne ${suite}`
       const resultat =
         v % 2 === 0 ? `Je souhaite ${debut}` : `Je pense qu’il faut ${debut}`
       return polishTypography(resultat)
@@ -858,16 +863,17 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
     // Branche C : pronominal (`se ...` / `s’...`)
     const matchC = decap.match(/^(se\s+|s’)(.+)$/i)
     if (matchC) {
-      const [, pronom, suite] = matchC
+      const pronom = matchC[1]!
+      const suite = matchC[2]!
       const verbePron = `${pronom.toLowerCase()}${suite}`
-      const tournure = TOURNURES_REFLEXIVES[v % TOURNURES_REFLEXIVES.length]
+      const tournure = TOURNURES_REFLEXIVES[v % TOURNURES_REFLEXIVES.length]!
       return polishTypography(applyInfinitivePhrasing(verbePron, tournure))
     }
 
     // Branche D : `rejeter` / `refuser` (si suite ne commence pas par `de`/`d’`)
     const matchD = decap.match(/^(?:rejeter|refuser)\s+(.+)$/i)
-    if (matchD && !/^(?:de\s+|d’)/i.test(matchD[1])) {
-      const suite = matchD[1]
+    if (matchD && !/^(?:de\s+|d’)/i.test(matchD[1]!)) {
+      const suite = matchD[1]!
       if (containsCoordinatedInfinitive(suite)) {
         const tournure = v % 2 === 0 ? 'Je pense qu’il faut ' : 'J’estime nécessaire de '
         return polishTypography(applyInfinitivePhrasing(decap, tournure))
@@ -884,13 +890,14 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
       /^((?:en cas d(?:e\s+|’)|à (?:court|moyen|long) terme|en contrepartie(?:\s+d(?:e\s+|’))?)[^,]+),\s*(.+)$/i,
     )
     if (matchE2) {
-      const [, circ, reste] = matchE2
+      const circ = matchE2[1]!
+      const reste = matchE2[2]!
       const resteDecap = decapitalizeStart(reste)
       const premierMotReste = resteDecap.split(/[\s’',:;()]+/)[0] ?? ''
       if (/^ne\s+(?:pas|plus)\s+/i.test(resteDecap)) {
         const mNeg = resteDecap.match(/^ne\s+(pas|plus)\s+(.+)$/i)!
         return polishTypography(
-          `Je pense qu’il ne faut ${mNeg[1].toLowerCase()}, ${circ}, ${mNeg[2]}`,
+          `Je pense qu’il ne faut ${mNeg[1]!.toLowerCase()}, ${circ}, ${mNeg[2]!}`,
         )
       }
       if (isValidInfinitive(premierMotReste)) {
@@ -909,8 +916,8 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
       return polishTypography(applyInfinitivePhrasing(decap, tournure))
     }
     const matchMieux = decap.match(/^mieux\s+([^\s’',:;()]+)(.*)$/i)
-    if (matchMieux && isValidInfinitive(matchMieux[1])) {
-      const tournure = pickPhrasingWithoutDuplicate(TOURNURES_INFINITIF, v, matchMieux[1])
+    if (matchMieux && isValidInfinitive(matchMieux[1]!)) {
+      const tournure = pickPhrasingWithoutDuplicate(TOURNURES_INFINITIF, v, matchMieux[1]!)
       return polishTypography(applyInfinitivePhrasing(decap, tournure))
     }
 
@@ -940,7 +947,9 @@ export function createReformulationModule(lexiques: ReformulationLexicons) {
     // F2 : plus / moins / davantage de
     const matchF2 = decap.match(/^(plus|moins|davantage)\s+(de\s+|d’)(.+)$/i)
     if (matchF2) {
-      const [, qte, prep, suite] = matchF2
+      const qte = matchF2[1]!
+      const prep = matchF2[2]!
+      const suite = matchF2[3]!
       const gn = `${qte.toLowerCase()} ${prep.toLowerCase()}${suite}`
       return polishTypography(
         v % 2 === 0 ? `Je souhaite ${gn}` : `Je suis favorable à ${gn}`,

@@ -33,16 +33,17 @@ function resolveApiTarget(req: IncomingMessage): ApiTarget | null {
   const incoming = new URL(req.url ?? '/', origin)
 
   const matchPodium = REGEX_ROUTE_PODIUM.exec(incoming.pathname)
-  if (matchPodium) {
+  const podiumToken = matchPodium?.[1]
+  if (podiumToken !== undefined) {
     const targetUrl = new URL('/api/podium', origin)
     incoming.searchParams.forEach((value, key) => {
       targetUrl.searchParams.append(key, value)
     })
     let token: string
     try {
-      token = decodeURIComponent(matchPodium[1])
+      token = decodeURIComponent(podiumToken)
     } catch {
-      token = matchPodium[1]
+      token = podiumToken
     }
     targetUrl.searchParams.set('r', token)
     return {
@@ -53,13 +54,14 @@ function resolveApiTarget(req: IncomingMessage): ApiTarget | null {
   }
 
   const matchOgPng = REGEX_ROUTE_OG_PNG.exec(incoming.pathname)
-  if (matchOgPng) {
+  const ogPngToken = matchOgPng?.[1]
+  if (ogPngToken !== undefined) {
     const targetUrl = new URL('/api/og-podium', origin)
     let token: string
     try {
-      token = decodeURIComponent(matchOgPng[1])
+      token = decodeURIComponent(ogPngToken)
     } catch {
-      token = matchOgPng[1]
+      token = ogPngToken
     }
     targetUrl.searchParams.set('r', token)
     return {
@@ -181,8 +183,13 @@ export default defineConfig(({ isSsrBuild }) => ({
                   priority: 30,
                 },
                 {
+                  name: 'data-categories',
+                  test: /thematicPrograms[\\/]categories\.ts$/,
+                  priority: 25,
+                },
+                {
                   name: 'data-programs-economy',
-                  test: /thematicPrograms[\\/](?:polony[\\/])?(?:categories|shared|economy|employment|publicFinances|pensions)\.ts$/,
+                  test: /thematicPrograms[\\/](?:polony[\\/])?(?:shared|economy|employment|publicFinances|pensions)\.ts$/,
                   priority: 20,
                 },
                 {
@@ -196,8 +203,18 @@ export default defineConfig(({ isSsrBuild }) => ({
                   priority: 20,
                 },
                 {
+                  name: 'data-sources',
+                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/]sources\.ts$/,
+                  priority: 20,
+                },
+                {
+                  name: 'data-precedents',
+                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/]sectoralPrecedents\.ts$/,
+                  priority: 20,
+                },
+                {
                   name: 'data-references',
-                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/](?:sources|disputes|taxBrackets|sectoralPrecedents|historicalPrecedents|baseline|distribution|modelParameters)\.ts$|adapters[\\/]secondary[\\/]static[\\/]data[\\/]candidates[\\/]/,
+                  test: /adapters[\\/]secondary[\\/]static[\\/]data[\\/](?:disputes|taxBrackets|historicalPrecedents|baseline|distribution|modelParameters|referenceTaxation)\.ts$|adapters[\\/]secondary[\\/]static[\\/]data[\\/]candidates[\\/]/,
                   priority: 20,
                 },
               ],

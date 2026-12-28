@@ -28,5 +28,11 @@ export interface TaxBracket {
 }
 
 export function scheduleBrackets({ thresholds, rate }: Pick<ProgressiveTaxSchedule, 'thresholds' | 'rate'>): TaxBracket[] {
-  return thresholds.map((from, i) => ({ from, to: thresholds[i + 1] ?? null, rate: rate[i] }))
+  return thresholds.map((from, i) => {
+    const taux = rate[i]
+    if (taux === undefined) {
+      throw new Error(`Taux manquant pour la tranche ${i + 1} du barème`)
+    }
+    return { from, to: thresholds[i + 1] ?? null, rate: taux }
+  })
 }

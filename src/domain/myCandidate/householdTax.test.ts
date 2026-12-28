@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { INCOME_TAX_SCHEDULE_2026 } from '../../adapters/secondary/static/data/referenceTaxation'
 import { createTestModules } from '../../composition/testHelper'
+import { HOUSEHOLD_LIMITS } from './householdProfile'
 
 const {
   computeMelenchonIncomeTax,
@@ -8,6 +9,7 @@ const {
   computeTaxShares,
   computeConsumptionUnits,
   diagnoseHouseholdTax,
+  normalizeHouseholdProfile,
 } = createTestModules().fiscaliteFoyer
 
 describe('fiscaliteFoyer', () => {
@@ -60,6 +62,38 @@ describe('fiscaliteFoyer', () => {
     const irBase = computeReferenceIncomeTax(42_000, 1, 'celibataire', 0, false).netIncomeTax
     const irMelenchon = computeMelenchonIncomeTax(42_000, 1, 'celibataire', 0, false, 3_500)
     expect(irMelenchon - irBase).toBeLessThanOrEqual(0)
+  })
+
+  it('normalise le foyer avec les mêmes bornes et invariants que la validation canonique', () => {
+    const norm = normalizeHouseholdProfile({
+      taxableNetIncome: 2_000_000,
+      familyStatus: 'parent_isole',
+      childCount: 0,
+      age: 120,
+      children14PlusCount: 9,
+      hasChildUnder3: true,
+      boxL: true,
+    })
+    expect(norm.taxableNetIncome).toBe(HOUSEHOLD_LIMITS.taxableNetIncome.max)
+    expect(norm.age).toBe(HOUSEHOLD_LIMITS.age.max)
+    expect(norm.childCount).toBe(HOUSEHOLD_LIMITS.parentIsoleMinChildCount)
+    expect(norm.children14PlusCount).toBe(HOUSEHOLD_LIMITS.parentIsoleMinChildCount)
+    expect(norm.hasChildUnder3).toBe(true)
+    expect(norm.boxL).toBe(false)
+
+    const normBasse = normalizeHouseholdProfile({
+      taxableNetIncome: -50,
+      familyStatus: 'couple',
+      childCount: 99,
+      age: 10,
+      children14PlusCount: 20,
+      boxL: true,
+    })
+    expect(normBasse.taxableNetIncome).toBe(HOUSEHOLD_LIMITS.taxableNetIncome.min)
+    expect(normBasse.age).toBe(HOUSEHOLD_LIMITS.age.min)
+    expect(normBasse.childCount).toBe(HOUSEHOLD_LIMITS.childCount.max)
+    expect(normBasse.children14PlusCount).toBe(HOUSEHOLD_LIMITS.childCount.max)
+    expect(normBasse.boxL).toBe(false)
   })
 
   it('produit des valeurs finies aux bornes extrêmes (Invariant 3)', () => {

@@ -65,7 +65,7 @@ describe('wire mappers', () => {
         },
       ],
     })
-    expect(serializeWireRecordedMeasure(parsed['san-1'][0])).toEqual(wire['san-1'][0])
+    expect(serializeWireRecordedMeasure(parsed['san-1']![0]!)).toEqual(wire['san-1']![0]!)
   })
 })
 

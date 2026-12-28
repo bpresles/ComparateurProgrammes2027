@@ -45,7 +45,7 @@ function TableView(props: { title: string; taxBase: string; schedule: Progressiv
 
 function SourceLink({ sourceId }: { sourceId: SourceId }) {
   const { repositories } = useAppContainer()
-  const s = repositories.sources.getSources()[sourceId]
+  const s = repositories.sources.getSource(sourceId)
   return (
     <p className="text-xs text-ink-soft">
       Source : {s.author}, {s.title} ({s.date}).{' '}
@@ -64,7 +64,7 @@ function SourceLink({ sourceId }: { sourceId: SourceId }) {
 
 export function TaxBracketTable({ candidateId, headingLevel }: { candidateId: CandidateId; headingLevel: 'h3' | 'h4' }) {
   const { repositories } = useAppContainer()
-  const schedule = repositories.candidates.getTaxSchedules()[candidateId]
+  const schedule = repositories.taxation.getTaxSchedules()[candidateId]
   if (!schedule) return null
   const Heading = headingLevel
   return (

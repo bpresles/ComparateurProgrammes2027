@@ -11,12 +11,23 @@ import type {
 import type { ImpactHorizon } from './householdImpact'
 import type { PreRetirementSnapshot } from './orchestration'
 import type { MyCandidateStep } from './journey'
-import type { HouseholdInput } from './householdProfile'
+import {
+  HOUSEHOLD_LIMITS,
+  isEmploymentStatus,
+  isFamilyStatus,
+  isHouseholdHousing,
+  isWealthExposure,
+  validateHouseholdInput,
+  type HouseholdInput,
+} from './householdProfile'
 
 export const MY_CANDIDATE_STORAGE_KEY = 'comparateur2027:mon-candidat:v1'
 
+/** Version courante du format wire localStorage (inchangée pour préserver les brouillons v4). */
+export const MY_CANDIDATE_DRAFT_VERSION = 4 as const
+
 export interface PersistedMyCandidateState {
-  readonly version: 4
+  readonly version: typeof MY_CANDIDATE_DRAFT_VERSION
   readonly step: MyCandidateStep
   readonly activeProfileId: string | null
   readonly householdInput: HouseholdInput
@@ -54,7 +65,7 @@ interface WirePreRetirementSnapshot {
 }
 
 interface WirePersistedMyCandidateState {
-  version: 4
+  version: typeof MY_CANDIDATE_DRAFT_VERSION
   etape: MyCandidateStep
   profilActifId: string | null
   saisieFoyer: WireHouseholdInput
@@ -69,32 +80,6 @@ interface WirePersistedMyCandidateState {
 }
 
 const VALID_STEPS = new Set<number>([1, 2, 3, 4])
-const VALID_FAMILY_STATUSES = new Set<FamilyStatus>([
-  'celibataire',
-  'couple',
-  'parent_isole',
-  'veuf',
-])
-const VALID_EMPLOYMENT_STATUSES = new Set<EmploymentStatus>([
-  'salarie_prive',
-  'fonctionnaire',
-  'independant',
-  'retraite',
-  'etudiant_jeune',
-  'sans_emploi',
-])
-const VALID_HOUSING = new Set<HouseholdHousing>([
-  'non_precise',
-  'locataire_prive',
-  'locataire_hlm',
-  'proprietaire',
-])
-const VALID_WEALTH = new Set<WealthExposure>([
-  'standard',
-  'patrimoine_sup_1_3m',
-  'patrimoine_sup_100m',
-  'succession_en_vue',
-])
 const VALID_HORIZONS = new Set<number>([2028, 2032, 2035])
 
 function isPlainObject(val: unknown): val is Record<string, unknown> {
@@ -107,6 +92,10 @@ function isBoundedFiniteNumber(val: unknown, min: number, max: number): val is n
 
 function isBoundedInteger(val: unknown, min: number, max: number): val is number {
   return typeof val === 'number' && Number.isInteger(val) && val >= min && val <= max
+}
+
+function isNumberOrNull(value: unknown): value is number | null {
+  return value === null || typeof value === 'number'
 }
 
 function parseHouseholdInput(raw: unknown): HouseholdInput | null {
@@ -127,59 +116,43 @@ function parseHouseholdInput(raw: unknown): HouseholdInput | null {
     forteDepenseEnergie,
   } = raw
 
-  if (revenuNetImposable !== null && !isBoundedFiniteNumber(revenuNetImposable, 0, 1_000_000)) {
-    return null
-  }
-  if (
-    situationFamiliale !== null &&
-    (typeof situationFamiliale !== 'string' ||
-      !VALID_FAMILY_STATUSES.has(situationFamiliale as FamilyStatus))
-  ) {
-    return null
-  }
-  if (nbEnfants !== null && !isBoundedInteger(nbEnfants, 0, 8)) return null
-  if (age !== null && !isBoundedInteger(age, 18, 95)) return null
-  if (
-    statutPro !== undefined &&
-    (typeof statutPro !== 'string' || !VALID_EMPLOYMENT_STATUSES.has(statutPro as EmploymentStatus))
-  ) {
-    return null
-  }
+  // Les 4 champs obligatoires doivent être présents (null autorisé pour un brouillon partiel).
+  if (!isNumberOrNull(revenuNetImposable)) return null
+  if (!(situationFamiliale === null || isFamilyStatus(situationFamiliale))) return null
+  if (!isNumberOrNull(nbEnfants)) return null
+  if (!isNumberOrNull(age)) return null
+  if (statutPro !== undefined && !isEmploymentStatus(statutPro)) return null
   if (aEnfantMoins3Ans !== undefined && typeof aEnfantMoins3Ans !== 'boolean') return null
-  if (nbEnfants14Plus !== undefined && !isBoundedInteger(nbEnfants14Plus, 0, 8)) return null
+  if (nbEnfants14Plus !== undefined && typeof nbEnfants14Plus !== 'number') return null
   if (caseL !== undefined && typeof caseL !== 'boolean') return null
   if (aEuTroisEnfantsOuPlus !== undefined && typeof aEuTroisEnfantsOuPlus !== 'boolean') return null
-  if (
-    logement !== undefined &&
-    (typeof logement !== 'string' || !VALID_HOUSING.has(logement as HouseholdHousing))
-  ) {
-    return null
-  }
-  if (
-    expositionPatrimoine !== undefined &&
-    (typeof expositionPatrimoine !== 'string' ||
-      !VALID_WEALTH.has(expositionPatrimoine as WealthExposure))
-  ) {
-    return null
-  }
+  if (logement !== undefined && !isHouseholdHousing(logement)) return null
+  if (expositionPatrimoine !== undefined && !isWealthExposure(expositionPatrimoine)) return null
   if (forteDepenseEnergie !== undefined && typeof forteDepenseEnergie !== 'boolean') return null
 
-  return {
-    taxableNetIncome: revenuNetImposable as number | null,
-    familyStatus: situationFamiliale as FamilyStatus | null,
-    childCount: nbEnfants as number | null,
-    age: age as number | null,
-    ...(statutPro !== undefined ? { employmentStatus: statutPro as EmploymentStatus } : {}),
+  const saisie: HouseholdInput = {
+    taxableNetIncome: revenuNetImposable,
+    familyStatus: situationFamiliale,
+    childCount: nbEnfants,
+    age,
+    ...(statutPro !== undefined ? { employmentStatus: statutPro } : {}),
     ...(aEnfantMoins3Ans !== undefined ? { hasChildUnder3: aEnfantMoins3Ans } : {}),
     ...(nbEnfants14Plus !== undefined ? { children14PlusCount: nbEnfants14Plus } : {}),
     ...(caseL !== undefined ? { boxL: caseL } : {}),
-    ...(aEuTroisEnfantsOuPlus !== undefined ? { hadThreeOrMoreChildren: aEuTroisEnfantsOuPlus } : {}),
-    ...(logement !== undefined ? { housing: logement as HouseholdHousing } : {}),
-    ...(expositionPatrimoine !== undefined
-      ? { wealthExposure: expositionPatrimoine as WealthExposure }
+    ...(aEuTroisEnfantsOuPlus !== undefined
+      ? { hadThreeOrMoreChildren: aEuTroisEnfantsOuPlus }
       : {}),
+    ...(logement !== undefined ? { housing: logement } : {}),
+    ...(expositionPatrimoine !== undefined ? { wealthExposure: expositionPatrimoine } : {}),
     ...(forteDepenseEnergie !== undefined ? { highEnergySpending: forteDepenseEnergie } : {}),
   }
+
+  // Réutilise la validation canonique : seuls les champs encore manquants sont tolérés.
+  const validation = validateHouseholdInput(saisie)
+  if (!validation.ok && validation.errors.some((error) => error.code !== 'missing')) {
+    return null
+  }
+  return saisie
 }
 
 function validateSeedsByDomain(
@@ -216,15 +189,32 @@ function parseRetirementSnapshot(raw: unknown): PreRetirementSnapshot | null | u
   if (raw === null) return null
   if (!isPlainObject(raw)) return undefined
   const { statutPro, age, revenuAvant, revenuApres } = raw
+  if (statutPro !== undefined && !isEmploymentStatus(statutPro)) {
+    return undefined
+  }
   if (
-    statutPro !== undefined &&
-    (typeof statutPro !== 'string' || !VALID_EMPLOYMENT_STATUSES.has(statutPro as EmploymentStatus))
+    !isBoundedInteger(age, HOUSEHOLD_LIMITS.age.min, HOUSEHOLD_LIMITS.age.max)
   ) {
     return undefined
   }
-  if (!isBoundedInteger(age, 18, 95)) return undefined
-  if (!isBoundedFiniteNumber(revenuAvant, 0, 1_000_000)) return undefined
-  if (!isBoundedFiniteNumber(revenuApres, 0, 1_000_000)) return undefined
+  if (
+    !isBoundedFiniteNumber(
+      revenuAvant,
+      HOUSEHOLD_LIMITS.taxableNetIncome.min,
+      HOUSEHOLD_LIMITS.taxableNetIncome.max,
+    )
+  ) {
+    return undefined
+  }
+  if (
+    !isBoundedFiniteNumber(
+      revenuApres,
+      HOUSEHOLD_LIMITS.taxableNetIncome.min,
+      HOUSEHOLD_LIMITS.taxableNetIncome.max,
+    )
+  ) {
+    return undefined
+  }
   return {
     ...(statutPro !== undefined ? { employmentStatus: statutPro as EmploymentStatus } : {}),
     age,
@@ -273,7 +263,7 @@ export function serializeMyCandidateDraft(state: PersistedMyCandidateState): str
     : null
 
   const wire: WirePersistedMyCandidateState = {
-    version: 4,
+    version: MY_CANDIDATE_DRAFT_VERSION,
     etape: state.step,
     profilActifId: state.activeProfileId,
     saisieFoyer,
@@ -292,6 +282,24 @@ export function serializeMyCandidateDraft(state: PersistedMyCandidateState): str
   return JSON.stringify(wire)
 }
 
+/**
+ * Migration explicite du format wire localStorage.
+ * - v4 : format courant, conservé tel quel (aucune perte d’un brouillon valide).
+ * - versions antérieures/inconnues ou JSON corrompu : rejet déterministe (`null`),
+ *   le snapshot brut reste en place jusqu’à ce que l’utilisateur déclenche une
+ *   nouvelle sauvegarde (aucun effacement silencieux côté stockage).
+ * Les anciens brouillons v4 devenus incohérents avec les invariants du foyer sont
+ * également rejetés de façon déterministe plutôt que réinterprétés silencieusement.
+ */
+function migrateWireDraft(parsed: Record<string, unknown>): Record<string, unknown> | null {
+  switch (parsed.version) {
+    case MY_CANDIDATE_DRAFT_VERSION:
+      return parsed
+    default:
+      return null
+  }
+}
+
 export function parseMyCandidateDraft(
   raw: string | null,
   ctx: DraftValidationContext,
@@ -304,50 +312,51 @@ export function parseMyCandidateDraft(
     return null
   }
   if (!isPlainObject(parsed)) return null
-  if (parsed.version !== 4) return null
-  if (typeof parsed.etape !== 'number' || !VALID_STEPS.has(parsed.etape)) return null
-  if (parsed.profilActifId !== null && typeof parsed.profilActifId !== 'string') return null
+  const wire = migrateWireDraft(parsed)
+  if (!wire) return null
+  if (typeof wire.etape !== 'number' || !VALID_STEPS.has(wire.etape)) return null
+  if (wire.profilActifId !== null && typeof wire.profilActifId !== 'string') return null
 
-  const householdInput = parseHouseholdInput(parsed.saisieFoyer)
+  const householdInput = parseHouseholdInput(wire.saisieFoyer)
   if (!householdInput) return null
 
-  if (!Array.isArray(parsed.priorites)) return null
-  const priorities = parsed.priorites as ProgramCategoryId[]
+  if (!Array.isArray(wire.priorites)) return null
+  const priorities = wire.priorites as ProgramCategoryId[]
   if (!ctx.arePrioritiesComplete(priorities)) return null
 
-  if (typeof parsed.etape2Confirmee !== 'boolean') return null
+  if (typeof wire.etape2Confirmee !== 'boolean') return null
 
-  if (!isBoundedInteger(parsed.graineTirage, 1, 0xffffffff)) return null
-  const drawSeed = parsed.graineTirage
-  const seedsByDomain = validateSeedsByDomain(parsed.grainesParDomaine, ctx.validDomains)
+  if (!isBoundedInteger(wire.graineTirage, 1, 0xffffffff)) return null
+  const drawSeed = wire.graineTirage
+  const seedsByDomain = validateSeedsByDomain(wire.grainesParDomaine, ctx.validDomains)
   if (!seedsByDomain) return null
   const validIds = ctx.proposalIdsForDraw(drawSeed, seedsByDomain)
 
   const societyResponses = validateSocietyResponses(
-    parsed.reponsesSociete,
+    wire.reponsesSociete,
     validIds,
     ctx.validLikert,
   )
   if (!societyResponses) return null
 
-  if (typeof parsed.horizon !== 'number' || !VALID_HORIZONS.has(parsed.horizon)) return null
-  if (typeof parsed.masquerPerimetrePartiel !== 'boolean') return null
+  if (typeof wire.horizon !== 'number' || !VALID_HORIZONS.has(wire.horizon)) return null
+  if (typeof wire.masquerPerimetrePartiel !== 'boolean') return null
 
-  const preRetirementSnapshot = parseRetirementSnapshot(parsed.snapshotAvantRetraite)
+  const preRetirementSnapshot = parseRetirementSnapshot(wire.snapshotAvantRetraite)
   if (preRetirementSnapshot === undefined) return null
 
   return {
-    version: 4,
-    step: parsed.etape as MyCandidateStep,
-    activeProfileId: parsed.profilActifId,
+    version: MY_CANDIDATE_DRAFT_VERSION,
+    step: wire.etape as MyCandidateStep,
+    activeProfileId: wire.profilActifId,
     householdInput,
     priorities: [...priorities],
-    step2Confirmed: parsed.etape2Confirmee,
+    step2Confirmed: wire.etape2Confirmee,
     drawSeed,
     ...(Object.keys(seedsByDomain).length > 0 ? { seedsByDomain } : {}),
     societyResponses,
-    horizon: parsed.horizon as ImpactHorizon,
-    hidePartialScope: parsed.masquerPerimetrePartiel,
+    horizon: wire.horizon as ImpactHorizon,
+    hidePartialScope: wire.masquerPerimetrePartiel,
     preRetirementSnapshot,
   }
 }

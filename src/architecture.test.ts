@@ -3,7 +3,14 @@ import path from 'node:path'
 import { describe, expect, it } from 'bun:test'
 import ts from 'typescript'
 import { CANDIDATES } from './adapters/secondary/static/data/candidates'
+import { DOCUMENTED_AXIS_IDS_BY_CANDIDATE } from './adapters/secondary/static/data/coverageEntries'
+import { SOURCE_COUNT } from './adapters/secondary/static/data/sourceMetadata'
+import { SOURCE_SUMMARIES } from './adapters/secondary/static/data/sourceSummaries'
+import { SOURCES } from './adapters/secondary/static/data/sources'
+import { TAX_SCHEDULES } from './adapters/secondary/static/data/taxBrackets'
 import { PROGRAM_CATEGORIES } from './adapters/secondary/static/data/thematicPrograms/categories'
+import { THEMATIC_PROGRAMS } from './adapters/secondary/static/data/thematicPrograms'
+import type { SourceId } from './domain/shared/types'
 import { CANDIDATE_SLUGS_SET, PROGRAM_SLUGS_SET } from './domain/navigation/slugs'
 import { PODIUM_CANDIDATES_META, PODIUM_CATEGORIES_META } from './domain/sharing/lightweightCatalog'
 
@@ -97,13 +104,14 @@ function extractImportsAst(filePath: string, source: string): ExtractedImports {
       }
     } else if (
       ts.isCallExpression(node) &&
-      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
-      node.arguments.length > 0 &&
-      ts.isStringLiteralLike(node.arguments[0])
+      node.expression.kind === ts.SyntaxKind.ImportKeyword
     ) {
-      const spec = node.arguments[0].text
-      all.push(spec)
-      runtime.push(spec)
+      const specNode = node.arguments[0]
+      if (specNode !== undefined && ts.isStringLiteralLike(specNode)) {
+        const spec = specNode.text
+        all.push(spec)
+        runtime.push(spec)
+      }
     }
     ts.forEachChild(node, visit)
   }
@@ -114,7 +122,7 @@ function extractImportsAst(filePath: string, source: string): ExtractedImports {
 
 function resolveRelative(fichierAbs: string, spec: string): string | null {
   if (!spec.startsWith('.')) return null
-  const specSansQuery = spec.split('?')[0]
+  const specSansQuery = spec.split('?')[0] ?? spec
   const specSansJs = specSansQuery.replace(/\.js$/, '')
   const base = path.resolve(path.dirname(fichierAbs), specSansQuery)
   const baseSansJs = path.resolve(path.dirname(fichierAbs), specSansJs)
@@ -305,24 +313,20 @@ describe('Garde-fous d’architecture hexagonale', () => {
     expect(violations).toEqual([])
   })
 
-  it('ne contient aucun cycle de dépendances traversant une frontière de couche', () => {
-    const cyclesInterCouches: string[] = []
+  function findCycles(graphe: Map<string, string[]>): string[][] {
     const etat = new Map<string, 0 | 1 | 2>()
     const pile: string[] = []
+    const cycles: string[][] = []
 
     function dfs(noeud: string): void {
       etat.set(noeud, 1)
       pile.push(noeud)
-      for (const voisin of grapheRel.get(noeud) ?? []) {
-        if (!grapheRel.has(voisin)) continue
+      for (const voisin of graphe.get(noeud) ?? []) {
+        if (!graphe.has(voisin)) continue
         const st = etat.get(voisin) ?? 0
         if (st === 1) {
           const idx = pile.indexOf(voisin)
-          const cycle = pile.slice(idx)
-          const couches = new Set(cycle.map(layerOf))
-          if (couches.size > 1) {
-            cyclesInterCouches.push([...cycle, voisin].join(' -> '))
-          }
+          cycles.push(pile.slice(idx))
         } else if (st === 0) {
           dfs(voisin)
         }
@@ -331,10 +335,26 @@ describe('Garde-fous d’architecture hexagonale', () => {
       etat.set(noeud, 2)
     }
 
-    for (const noeud of grapheRel.keys()) {
+    for (const noeud of graphe.keys()) {
       if ((etat.get(noeud) ?? 0) === 0) dfs(noeud)
     }
+    return cycles
+  }
+
+  it('ne contient aucun cycle de dépendances traversant une frontière de couche', () => {
+    const cyclesInterCouches = findCycles(grapheRel)
+      .filter((cycle) => new Set(cycle.map(layerOf)).size > 1)
+      .map((cycle) => [...cycle, cycle[0]].join(' -> '))
     expect(cyclesInterCouches).toEqual([])
+  })
+
+  it('ne contient aucun cycle de modules, y compris intra-couche (imports runtime)', () => {
+    // Les imports de types (effacés à la compilation) sont exclus : certains contrats React
+    // (props de pages ↔ contexte) et domaines forment des cycles de types légitimes.
+    const cycles = findCycles(grapheRuntime)
+      .map((cycle) => [...cycle, cycle[0]].join(' -> '))
+      .sort()
+    expect(cycles).toEqual([])
   })
 
   it('interdit les globaux navigateur/Node/env dans src/domain/ et src/application/', () => {
@@ -394,6 +414,43 @@ describe('Garde-fous d’architecture hexagonale', () => {
       }
     }
     expect(violations).toEqual([])
+  })
+
+  it('maintient la synchronisation des données légères avec les référentiels complets', () => {
+    expect(SOURCE_COUNT).toBe(Object.keys(SOURCES).length)
+
+    const referenced = new Set<SourceId>()
+    for (const candidate of CANDIDATES) {
+      for (const ref of candidate.primaryRefs) referenced.add(ref)
+      for (const measure of candidate.measures) {
+        for (const ref of measure.notice?.refs ?? []) referenced.add(ref)
+        for (const ref of measure.dispute?.refs ?? []) referenced.add(ref)
+      }
+    }
+    for (const schedule of Object.values(TAX_SCHEDULES)) {
+      if (!schedule) continue
+      referenced.add(schedule.incomeTax.sourceId)
+      referenced.add(schedule.csg.sourceId)
+    }
+    for (const id of referenced) {
+      const full = SOURCES[id]
+      expect(full).toBeDefined()
+      expect(SOURCE_SUMMARIES[id]).toEqual({
+        id: full.id,
+        author: full.author,
+        title: full.title,
+        date: full.date,
+        url: full.url,
+      })
+    }
+
+    for (const candidate of CANDIDATES) {
+      const documented = Object.values(THEMATIC_PROGRAMS)
+        .flatMap((category) => category.measuresByCandidate[candidate.id])
+        .filter((measure) => measure.precisionLevel !== 'non-precise')
+        .map((measure) => measure.axisId)
+      expect(DOCUMENTED_AXIS_IDS_BY_CANDIDATE[candidate.id]).toEqual(documented)
+    }
   })
 
   it('maintient une synchronisation 1-à-1 entre catalogue léger / slugs et référentiels complets', () => {

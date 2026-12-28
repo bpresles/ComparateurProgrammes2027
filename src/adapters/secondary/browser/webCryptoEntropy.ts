@@ -12,7 +12,7 @@ export function createWebCryptoEntropy(): EntropyGeneratorPort {
       if (typeof globalThis.crypto?.getRandomValues === 'function') {
         const buf = new Uint32Array(1)
         globalThis.crypto.getRandomValues(buf)
-        return normalizeUint32(buf[0])
+        return normalizeUint32(buf[0]!)
       }
       const mix = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0
       return normalizeUint32(mix)

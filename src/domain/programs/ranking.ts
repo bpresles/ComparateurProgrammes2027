@@ -217,11 +217,11 @@ function extractMetrics(
   points: readonly AnnualPoint[],
   horizon: RankingHorizon,
 ): RankingSeriesMetrics {
-  const p2026 = points[0]
+  const p2026 = points[0]!
 
   if (horizon === '2027-2035') {
     const periode = points.filter((p) => p.year >= 2027)
-    const pFin = points[points.length - 1]
+    const pFin = points[points.length - 1]!
     const nbAnnees = periode.length
     const croissance = (Math.pow(pFin.realGdp / p2026.realGdp, 1 / nbAnnees) - 1) * 100
     const chomage = periode.reduce((s, p) => s + p.iloUnemployment, 0) / nbAnnees
@@ -233,7 +233,7 @@ function extractMetrics(
     return { growth: croissance, unemployment: chomage, deficit, debt: dette, gini, poverty: pauvrete, purchasingPower: pouvoirAchat }
   }
 
-  const pCible = points.find((p) => p.year === horizon) ?? points[points.length - 1]
+  const pCible = (points.find((p) => p.year === horizon) ?? points[points.length - 1])!
   const nbAnnees = pCible.year - p2026.year
   const croissance = (Math.pow(pCible.realGdp / p2026.realGdp, 1 / nbAnnees) - 1) * 100
   return {
@@ -279,9 +279,9 @@ export function createRankingModule(toutesSeries: readonly SeriesMetadata[]) {
     horizon: RankingHorizon = '2027-2035',
   ): RankingResult {
     const metaCritere =
-      RANKING_CRITERIA.find((c) => c.id === critere) ?? RANKING_CRITERIA[0]
+      (RANKING_CRITERIA.find((c) => c.id === critere) ?? RANKING_CRITERIA[0])!
     const metaHorizon =
-      RANKING_HORIZONS.find((h) => h.id === horizon) ?? RANKING_HORIZONS[0]
+      (RANKING_HORIZONS.find((h) => h.id === horizon) ?? RANKING_HORIZONS[0])!
 
     const toutesSeries = [...comparaison.candidates, comparaison.baseline]
     const metriquesParId = new Map<SeriesId, RankingSeriesMetrics>()

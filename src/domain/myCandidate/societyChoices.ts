@@ -106,8 +106,8 @@ export function createSocietyChoicesModule(deps: {
     const copie = [...elements]
     for (let i = copie.length - 1; i > 0; i--) {
       const j = Math.floor(rng() * (i + 1))
-      const tmp = copie[i]
-      copie[i] = copie[j]
+      const tmp = copie[i]!
+      copie[i] = copie[j]!
       copie[j] = tmp
     }
     return copie
@@ -223,6 +223,7 @@ export function createSocietyChoicesModule(deps: {
       const amorcesInedites = pool.filter((e) => !amorcesUtilisees.has(extractLead(e.statement)))
       const poolFinal = amorcesInedites.length > 0 ? amorcesInedites : pool
       const choisie = poolFinal[Math.floor(rng() * poolFinal.length)]
+      if (choisie === undefined) continue
 
       axesUtilises.add(choisie.axisId)
       amorcesUtilisees.add(extractLead(choisie.statement))

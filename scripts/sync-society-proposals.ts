@@ -1,6 +1,8 @@
 /**
  * Synchronise le dictionnaire pré-reformulé des propositions du Pilier C
- * depuis `public/registre/` vers `src/adapters/secondary/static/data/proposalDictionary.json`.
+ * depuis `public/registre/` vers `src/adapters/secondary/static/data/proposalDictionary.json`,
+ * ainsi que l’index compact (`proposalDictionaryIndex.json`) et les fragments de détails
+ * (`proposalDictionaryDetails/group-*.json`) utilisés par le navigateur.
  * Usage : bun scripts/sync-society-proposals.ts (ou `bun run proposals:sync`).
  */
 import { join } from 'node:path'

@@ -1,8 +1,8 @@
+import { useMemo, useState } from 'react'
 import { Info } from 'lucide-react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
 import type { KeyIndicator, SeriesId } from '../../../../../domain/shared/types'
-import type { ChartSeries } from '../charts/ComparisonCurves'
 import { IndicatorCard } from './IndicatorCard'
 
 interface ConfigIndicateur {
@@ -81,22 +81,34 @@ const INDICATEURS: readonly ConfigIndicateur[] = [
 interface Props {
   comparison: FullComparison
   activeSeries: readonly SeriesId[]
-  hoveredYear: number | null
-  onHoverYear: (annee: number | null) => void
 }
 
-export function IndicatorGrid({
-  comparison,
-  activeSeries,
-  hoveredYear,
-  onHoverYear,
-}: Props) {
+export function IndicatorGrid({ comparison, activeSeries }: Props) {
   const { repositories } = useAppContainer()
+  const [hoveredYear, setHoveredYear] = useState<number | null>(null)
   const ALL_SERIES = repositories.candidates.listAllSeries()
   const { years: YEARS, modelParameters } = repositories.macro.getMacroContext()
   const SCENARIO_META = modelParameters.scenarioMeta
-  const metasActives = ALL_SERIES.filter((m) => activeSeries.includes(m.id))
+  const metasActives = useMemo(
+    () => ALL_SERIES.filter((m) => activeSeries.includes(m.id)),
+    [ALL_SERIES, activeSeries],
+  )
   const metaScenario = SCENARIO_META[comparison.scenario]
+  const cartes = useMemo(
+    () =>
+      INDICATEURS.map((ind) => ({
+        config: ind,
+        series: metasActives.map((meta) => ({
+          id: meta.id,
+          name: meta.name,
+          shortName: meta.shortName,
+          color: meta.colorVar,
+          dashed: meta.dashed,
+          values: comparison.byId[meta.id].points.map((p) => p[ind.key]),
+        })),
+      })),
+    [comparison, metasActives],
+  )
 
   return (
     <section aria-label="Trajectoires des neuf indicateurs économiques de 2026 à 2035" className="space-y-3">
@@ -120,16 +132,7 @@ export function IndicatorGrid({
         <strong className="text-ink">Indicateurs 7 à 9 — module distributionnel simplifié :</strong> nowcast 2026 recalé sur ERFS 2024, puis estimations conditionnelles 2026–2035. Ce ne sont ni des prévisions officielles ni une microsimulation EUROMOD. La pauvreté utilise un seuil relatif mobile ; une inflation uniforme ne change ni le Gini ni ce taux de pauvreté.
       </p>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-        {INDICATEURS.map((ind) => {
-          const series: ChartSeries[] = metasActives.map((meta) => ({
-            id: meta.id,
-            name: meta.name,
-            shortName: meta.shortName,
-            color: meta.colorVar,
-            dashed: meta.dashed,
-            values: comparison.byId[meta.id].points.map((p) => p[ind.key]),
-          }))
-
+        {cartes.map(({ config: ind, series }) => {
           const ptsBase = comparison.baseline.points
           return (
             <IndicatorCard
@@ -140,12 +143,12 @@ export function IndicatorGrid({
               decimals={ind.decimals}
               years={YEARS}
               series={series}
-              value2026={ptsBase[0][ind.key]}
-              baselineValue2035={ptsBase[ptsBase.length - 1][ind.key]}
+              value2026={ptsBase[0]![ind.key]}
+              baselineValue2035={ptsBase[ptsBase.length - 1]![ind.key]}
               benchmark={ind.benchmark}
               zeroLine={ind.zeroLine}
               hoveredYear={hoveredYear}
-              onHoverYear={onHoverYear}
+              onHoverYear={setHoveredYear}
             />
           )
         })}

@@ -3,25 +3,19 @@ import type {
   AppContainer,
   MethodologyContainer,
 } from '../adapters/primary/web/context/AppContainerContext'
-import { createStaticSourceRepository } from '../adapters/secondary/static/staticSourceRepository'
+import { createStaticSectoralPrecedentsRepository } from '../adapters/secondary/static/staticSectoralPrecedentsRepository'
 import {
-  GetMethodology,
-  GetSourceRegistry,
-} from '../application/use-cases/programs/programs'
+  createMethodologyContainer as createMethodologyFromBase,
+  type MethodologyContainerBase,
+} from './container'
 
+/**
+ * Reçoit une base munie du dépôt de sources complet (SSR, ou base enrichie par
+ * `lazyViews`) et réutilise ce dépôt au lieu d’en recréer un.
+ */
 export function createMethodologyContainer(base: AppContainer): MethodologyContainer {
-  const sources = createStaticSourceRepository()
-  const getSourceRegistry = new GetSourceRegistry({
-    sources,
-    candidates: base.repositories.candidates,
-  })
-  return {
-    getMethodology: new GetMethodology({
-      macro: base.repositories.macro,
-      programs: base.repositories.programs,
-      candidates: base.repositories.candidates,
-      sourceRegistry: getSourceRegistry,
-    }),
-    getSourceRegistry,
-  }
+  return createMethodologyFromBase(
+    base as unknown as MethodologyContainerBase,
+    createStaticSectoralPrecedentsRepository(),
+  )
 }

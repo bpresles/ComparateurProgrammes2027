@@ -67,18 +67,22 @@ export function resolveYCollisions<T>(
 
   // Passe descendante : garantit un écart minimal entre chaque étiquette
   for (let i = 1; i < triees.length; i++) {
-    if (triees[i].displayedY < triees[i - 1].displayedY + ecartMin) {
-      triees[i].displayedY = triees[i - 1].displayedY + ecartMin
+    const courante = triees[i]!
+    const precedente = triees[i - 1]!
+    if (courante.displayedY < precedente.displayedY + ecartMin) {
+      courante.displayedY = precedente.displayedY + ecartMin
     }
   }
 
   // Si la dernière déborde en bas, on remonte en cascade
-  const derniere = triees[triees.length - 1]
+  const derniere = triees[triees.length - 1]!
   if (derniere.displayedY > maxY) {
     derniere.displayedY = maxY
     for (let i = triees.length - 2; i >= 0; i--) {
-      if (triees[i].displayedY > triees[i + 1].displayedY - ecartMin) {
-        triees[i].displayedY = Math.max(minY, triees[i + 1].displayedY - ecartMin)
+      const courante = triees[i]!
+      const suivante = triees[i + 1]!
+      if (courante.displayedY > suivante.displayedY - ecartMin) {
+        courante.displayedY = Math.max(minY, suivante.displayedY - ecartMin)
       }
     }
   }

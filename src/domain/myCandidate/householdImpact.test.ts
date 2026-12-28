@@ -203,8 +203,8 @@ describe('impactFoyer', () => {
     }
     const echantillon = [-1000, -35, -10, 0, 5, 10, 20, 109, 1000]
     for (let i = 1; i < echantillon.length; i++) {
-      expect(convertDeltaPctToHouseholdScore(echantillon[i])).toBeGreaterThanOrEqual(
-        convertDeltaPctToHouseholdScore(echantillon[i - 1]),
+      expect(convertDeltaPctToHouseholdScore(echantillon[i]!)).toBeGreaterThanOrEqual(
+        convertDeltaPctToHouseholdScore(echantillon[i - 1]!),
       )
     }
     expect(convertDeltaPctToHouseholdScore(-1000)).toBeGreaterThanOrEqual(0)
