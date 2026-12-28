@@ -57,14 +57,14 @@ describe('En-têtes de sécurité déployés (vercel.json / index.html)', () => 
     expect(csp).not.toContain('unsafe-eval')
   })
 
-  it('active un HSTS d’au moins un an, avec includeSubDomains et preload', () => {
+  it('active un HSTS d’au moins un an avec includeSubDomains (sans preload : sous-domaine refusé)', () => {
     const hsts = enTetesGlobaux().get('Strict-Transport-Security')
     expect(hsts).toBeDefined()
     const maxAge = /max-age=(\d+)/.exec(hsts!)
     expect(maxAge).not.toBeNull()
     expect(Number(maxAge![1])).toBeGreaterThanOrEqual(31_536_000)
     expect(hsts).toContain('includeSubDomains')
-    expect(hsts).toContain('preload')
+    expect(hsts).not.toContain('preload')
   })
 
   it('ne contient aucun script inline exécutable dans le gabarit index.html', () => {
