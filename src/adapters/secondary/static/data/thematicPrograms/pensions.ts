@@ -343,7 +343,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             horizon: 'court-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-RET-3'],
-            justification: 'Cible directement les travailleurs manuels entrés tôt, cohérent avec les écarts d’EVSI documentés par la DREES.',
+            justification: 'Elle cible directement les travailleurs manuels entrés tôt sur le marché du travail, ce qui est cohérent avec les écarts d’espérance de vie sans incapacité documentés par la DREES.',
             refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
           },
         ],
@@ -397,7 +397,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification: 'Retour vers 60–62 ans chiffré par le RN à 9,5 Md€ en 2031 (18,6 Md€ bruts en 2032), jugé sous-évalué par des tiers ; les économies censées le couvrir sont peu détaillées.',
-            mitigatedBy: 'mise en œuvre législative progressive subordonnée à l’état des comptes publics',
+            mitigatedBy: 'une mise en œuvre législative progressive, subordonnée à l’état des comptes publics',
             refs: ['COR_RAPPORT', 'MONTAIGNE'],
           },
         ],
@@ -753,7 +753,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             amplitude: 1,
             horizon: 'court-terme',
             evidenceLevel: 'evaluation-institutionnelle',
-            justification: 'Porter la pension d’une carrière complète au SMIC et le minimum vieillesse au seuil de pauvreté relève le revenu des retraités modestes ; coût non chiffré.',
+            justification: 'Porter la pension d’une carrière complète au niveau du SMIC et le minimum vieillesse au seuil de pauvreté relève le revenu des retraités modestes, même si le coût n’en est pas chiffré.',
             refs: ['IPP_RETRAITES_2023'],
           },
         ],
@@ -872,7 +872,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification: 'L’abaissement à 60 ans alourdit durablement la dépense et n’est chiffré que pour le premier pas (9 Md€) ; la réaffectation de la Cades est un transfert interne sans effet sur le déficit consolidé.',
-            mitigatedBy: 'ajustement automatique des recettes par contribution sur les revenus financiers',
+            mitigatedBy: 'un ajustement automatique des recettes via une contribution sur les revenus financiers',
             refs: ['COR_RAPPORT', 'LFI_S6'],
           },
         ],
@@ -940,7 +940,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-RET-3'],
             justification: 'Le passage à 65 ans et 45 annuités avec des mesures pénibilité encore générales expose à un report de 20–30 % des seniors usés vers l’invalidité et le chômage (DREES).',
-            mitigatedBy: 'Âges maintenus pour handicap, incapacité et invalidité, carrières longues et pénibilité négociée.',
+            mitigatedBy: 'le maintien des âges de départ pour handicap, incapacité, invalidité et carrières longues, complété par une prise en compte négociée de la pénibilité',
             refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
           },
         ],
@@ -1169,7 +1169,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-RET-1'],
             justification: 'Partir avant 65 ans coûte environ 7 % de pension par an, ce qui pèse surtout sur les assurés usés ou précaires qui ne peuvent pas attendre.',
-            mitigatedBy: 'Départ à taux plein maintenu à 62 ans pour les inaptes et invalides, dès 55 ans pour les travailleurs handicapés, et aménagements de branche.',
+            mitigatedBy: 'le maintien du taux plein à 62 ans pour les personnes inaptes ou invalides, dès 55 ans pour les travailleurs handicapés, ainsi que des aménagements de branche',
             refs: ['DREES_EVSI_2025', 'IPP_RETRAITES_2023'],
           },
         ],
@@ -1205,7 +1205,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
             justification:
               'La capitalisation ajoute une cotisation et expose au risque de marché ; la baisse des autres cotisations, financée par des économies, limite le double financement.',
             mitigatedBy:
-              'Baisse de 30 Md€ d’autres cotisations et plafonnement de la cotisation au plafond de la Sécurité sociale.',
+              'la baisse de 30 Md€ d’autres cotisations et le plafonnement de cette cotisation au plafond de la Sécurité sociale',
             theses: {
               favorableThesis:
                 'Un étage capitalisé diversifie le financement et donne un capital aux actifs.',
@@ -1389,7 +1389,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
         {
           criterionId: 'ret-c1',
           score: 0.25,
-          justification: 'Aucun coût ni financement officiel du retour à 62 ans ; des pistes (cotisants, assiette IA) sans montant.',
+          justification: 'Aucun coût ni financement officiel du retour à 62 ans n’est publié ; les pistes évoquées (élargissement des cotisants, assiette liée à l’intelligence artificielle) restent sans montant.',
           refs: ['GLUCK_ACTE1', 'GLUCK_DEBAT_RETRAITES'],
         },
         {
@@ -1417,7 +1417,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
         {
           criterionId: 'ret-c1',
           score: 0.5,
-          justification: 'Coût et solde publiés par le RN (déficit réduit de moitié d’ici 2032), mais chiffrage jugé sous-évalué et économies peu détaillées.',
+          justification: 'Le RN publie un coût et un solde prévoyant de réduire le déficit de moitié d’ici 2032, mais ce chiffrage est jugé sous-évalué et les économies censées le couvrir restent peu détaillées.',
           refs: ['RN_RETRAITES_2027', 'RN_EVAL_IDEP_2026'],
         },
         {
@@ -1446,7 +1446,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
           criterionId: 'ret-c1',
           score: 0.5,
           justification:
-            'Âge de 65 ans et 43,5 années annoncés, mais solde des régimes non publié et manque d’environ 30 Md€ reconnu.',
+            'Le recul à 65 ans et à 43,5 annuités est annoncé, mais le solde global des régimes n’est pas publié et un besoin de financement résiduel d’environ 30 Md€ est reconnu.',
           refs: ['LISN_BFM', 'COR_RAPPORT'],
         },
         {
@@ -1477,7 +1477,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
         {
           criterionId: 'ret-c1',
           score: 0.25,
-          justification: 'Pistes de recettes (cotisation élargie au capital, exonérations, CADES) sans solde des régimes chiffré à l’horizon 2030–2040 ; seuls 9 Md€ de dépense sont publiés.',
+          justification: 'Des pistes de recettes sont avancées (cotisation élargie au capital, fin d’exonérations, CADES), mais aucun solde des régimes n’est chiffré à l’horizon 2030–2040 et seuls 9 Md€ de dépenses sont publiés.',
           refs: ['LFI_S1', 'LFI_AEC_2027', 'COR_RAPPORT'],
         },
         {
@@ -1506,7 +1506,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
           criterionId: 'ret-c1',
           score: 0.75,
           justification:
-            '30 Md€ d’économies par an à terme et équilibre annoncé en fin de quinquennat, sans évaluation indépendante.',
+            'Le programme annonce 30 Md€ d’économies annuelles à terme et un retour à l’équilibre en fin de quinquennat, sans évaluation indépendante.',
           refs: ['PHIL_ACTU_AFER', 'COR_RAPPORT'],
         },
         {
@@ -1535,7 +1535,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
     polony: POLONY_PENSIONS_FRAMEWORK,
     retailleau: {
       criteria: [
-        { criterionId: 'ret-c1', score: 0.75, justification: 'Chiffrage détaillé de 42 Md€, dont 18 Md€ de recettes de placement et de capitalisation au caractère consolidable discutable.', refs: ['RET_PROG', 'COR_RAPPORT'] },
+        { criterionId: 'ret-c1', score: 0.75, justification: 'Un chiffrage détaillé de 42 Md€ est présenté, dont 18 Md€ reposent toutefois sur des recettes de placement et de capitalisation au caractère consolidable discutable.', refs: ['RET_PROG', 'COR_RAPPORT'] },
         { criterionId: 'ret-c2', score: 0.25, justification: 'Taux plein à 65 ans sans décote de durée, mais aucun minimum de pension nouveau.', refs: ['RET_THEME_2026'] },
         { criterionId: 'ret-c3', score: 0.75, justification: 'Pénibilité par branche, départs pour inaptitude à 62 ans et taux plein à 63 ans après 43 années cotisées.', refs: ['RET_THEME_2026'] },
         { criterionId: 'ret-c4', score: 0.75, justification: 'Coût de la cotisation de capitalisation chiffré (6 Md€) et barème de transition jusqu’en 2031 publié.', refs: ['RET_PROG', 'RET_THEME_2026'] },

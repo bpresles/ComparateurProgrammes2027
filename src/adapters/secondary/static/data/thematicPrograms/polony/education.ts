@@ -65,7 +65,7 @@ export const POLONY_EDUCATION_MEASURES: readonly ThematicMeasure[] = [
         horizon: 'court-terme',
         evidenceLevel: 'consensus-empirique',
         justification:
-          'Les synthèses et essais sur le phonics systématique montrent des gains en lecture, notamment pour les élèves en difficulté ; cette conclusion ne couvre pas l’ensemble des certifications ou des pratiques pédagogiques citées.',
+          'Les synthèses et essais sur l’enseignement phonique systématique montrent des gains en lecture, notamment pour les élèves en difficulté ; cette conclusion ne couvre pas l’ensemble des certifications ou des pratiques pédagogiques citées.',
         refs: ['EHRI_NRP_2001', 'CASTLES_RASTLE_NATION_2018'],
       },
     ],

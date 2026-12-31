@@ -886,7 +886,7 @@ export const EMPLOYMENT_DATA: ProgramCategoryData = {
             amplitude: 0.5,
             horizon: 'moyen-terme',
             evidenceLevel: 'debat-academique',
-            justification: 'La durée maximale de 12 mois incite à une reprise d’emploi plus rapide, effet faible en récession.',
+            justification: 'Une durée maximale d’indemnisation de 12 mois incite à une reprise d’emploi plus rapide, mais cet effet reste faible en période de récession.',
             theses: {
               favorableThesis: 'Une indemnisation plus courte ou plus stricte accélère la reprise d’emploi.',
               riskOrCritique: 'Une indemnisation réduite dégrade l’appariement et reporte des personnes vers les minima.',
@@ -1080,7 +1080,7 @@ export const EMPLOYMENT_DATA: ProgramCategoryData = {
             amplitude: 0.5,
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
-            justification: 'La baisse des cotisations patronales réduit le coût du travail, mais elle porte sur toute l’échelle des salaires sans ciblage : son effet sur l’emploi est faible au-dessus des bas salaires (Bozio & Wasmer, 2024), d’où la moitié du poids d’un allègement ciblé.',
+            justification: 'La baisse des cotisations patronales réduit le coût du travail, mais son absence de ciblage en limite l’effet sur l’emploi au-dessus des bas salaires (Bozio & Wasmer, 2024).',
             refs: ['BOZIO_WASMER_2024'],
           },
         ],

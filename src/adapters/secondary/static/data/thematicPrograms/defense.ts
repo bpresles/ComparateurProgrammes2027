@@ -1001,7 +1001,7 @@ export const DEFENSE_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification:
-              'Réponse directe à l’un des principaux points noirs capacitaires identifiés par la Cour des comptes et le Sénat sur les munitions.',
+              'Elle apporte une réponse directe à l’un des principaux points noirs capacitaires identifiés par la Cour des comptes et le Sénat en matière de munitions.',
             refs: ['SENAT_DEFENSE_2026', 'LPM_2030'],
           },
         ],

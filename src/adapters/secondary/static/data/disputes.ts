@@ -11,7 +11,7 @@ export const DISPUTES = {
     central: 32,
     high: 50,
     confidence: 'basse',
-    explanation: 'Aucune évaluation directe. Selon l’ampleur de l’érosion de l’assiette, le rendement d’un impôt de cette nature va du simple au triple.',
+    explanation: 'Aucune évaluation directe n’est disponible : selon l’ampleur de l’érosion de l’assiette, le rendement d’un impôt de cette nature peut varier du simple au triple.',
     refs: ['CAE_FOCUS147_2026', 'OFCE_WP2026_6'],
   },
   'gluck-heritages': {
@@ -29,7 +29,7 @@ export const DISPUTES = {
     central: 20,
     high: 22.3,
     confidence: 'moyenne',
-    explanation: 'Calcul du comparateur sur le barème du simulateur du candidat : environ 17 Md€ pour le privé et 5 Md€ pour le public (effectif supposé), soit 20 Md€ après environ 10 % de retour d’impôt sur le revenu (hypothèse). Le privé seul donne environ 14,5 Md€ : les 15 Md€ annoncés ne se retrouvent que si la mesure exclut le public, ce qu’aucun texte lu ne prévoit.',
+    explanation: 'Selon le calcul du comparateur appliqué au barème du simulateur du candidat, le coût atteint environ 17 Md€ pour le secteur privé et 5 Md€ pour le secteur public, soit environ 20 Md€ après retour d’impôt sur le revenu. Le secteur privé seul représente environ 14,5 Md€ : les 15 Md€ annoncés ne se retrouvent donc que si le secteur public est exclu, ce qu’aucun texte publié ne prévoit.',
     refs: ['GLUCK_SIMULATEUR', 'INSEE_SALAIRES_PRIVE_2024', 'DGAFP_REMU_2026'],
     credibleAmount: -20,
   },
@@ -105,7 +105,7 @@ export const DISPUTES = {
     central: 5,
     high: 10,
     confidence: 'basse',
-    explanation: 'Hypothèse du comparateur, aucun taux ni montant n’étant publié : 5 Md€ au lieu de 19. La même base, les dividendes des ménages, est déjà taxée par la fin du prélèvement forfaitaire, comptée à part.',
+    explanation: 'En l’absence de taux ou de montant publié, le comparateur retient une hypothèse prudente de 5 Md€ au lieu de 19 : la même assiette (les dividendes des ménages) est déjà taxée par la fin du prélèvement forfaitaire, comptée à part.',
     refs: ['CAE_FOCUS147_2026', 'IPP_NOTE46_2019'],
   },
   'lfi-ap-ir-csg': {
@@ -114,7 +114,7 @@ export const DISPUTES = {
     central: 3,
     high: 6,
     confidence: 'basse',
-    explanation: 'Fourchette du solde entre hausses et baisses. LFI annonçait 5,2 Md€ pour la version d’octobre 2025, aux mêmes taux (amendement I-1648) ; l’amendement n° 141 de décembre 2026 évoque « plusieurs milliards d’euros ». La CSG progressive n’est pas chiffrée, faute de barème 2027.',
+    explanation: 'Le montant retenu correspond à une fourchette du solde entre hausses et baisses : LFI annonçait 5,2 Md€ pour la version d’octobre 2025 aux mêmes taux (amendement I-1648), tandis que l’amendement n° 141 de décembre 2026 évoque « plusieurs milliards d’euros ». La CSG progressive n’est pas chiffrée, faute de barème 2027.',
     refs: ['LFI_AMDT_IR14_1648_2025', 'LFI_AMDT_IR14_141_2026'],
   },
   'lfi-conso-ap': {
@@ -132,7 +132,7 @@ export const DISPUTES = {
     central: 18,
     high: 32,
     confidence: 'basse',
-    explanation: 'Aucune liste de niches publiée ; la part jugée inefficace représente environ 20 Md€.',
+    explanation: 'Aucune liste de niches fiscales n’est publiée, tandis que la part jugée inefficace représente environ 20 Md€.',
     refs: ['GUILLAUME_IGF_2011', 'CAE_FOCUS147_2026'],
   },
   'rn-fraude-soc': {
@@ -161,7 +161,7 @@ export const DISPUTES = {
     central: 5,
     high: 13,
     confidence: 'basse',
-    explanation: 'Montant non corrigé : deux évaluations de l’audit divergent (maximum crédible de 11 puis 13 Md€). La baisse d’un tarif de réseau n’est pas une recette publique et le dividende d’EDF attendu est bien inférieur au supplément annoncé.',
+    explanation: 'Deux évaluations indépendantes divergent sur le plafond crédible (11 puis 13 Md€), mais convergent sur le fond : la baisse d’un tarif de réseau n’est pas une recette publique et le dividende attendu d’EDF reste bien inférieur au supplément annoncé.',
     refs: ['RN_EVAL_IDEP_2026'],
   },
   'rn-rachats-actions': {
@@ -230,7 +230,7 @@ export const DISPUTES = {
     central: 0.5,
     high: 2,
     confidence: 'basse',
-    explanation: 'Rendement jugé non chiffrable à l’avance.',
+    explanation: 'Le rendement attendu est jugé non chiffrable à l’avance.',
     refs: ['RN_EVAL_IDEP_2026'],
     credibleAmount: -2,
   },
@@ -267,7 +267,7 @@ export const DISPUTES = {
     central: 0,
     high: 2,
     confidence: 'haute',
-    explanation: 'Aucun mécanisme ne relie un prix national de l’électricité à une baisse de dépense publique ; sans effet en Médian (traités), retenu en Rupture.',
+    explanation: 'Aucun mécanisme ne relie un prix national de l’électricité à une baisse de dépense publique ; la mesure est sans effet en scénario médian à traités constants et n’est retenue qu’en scénario de rupture.',
     refs: ['RN_EVAL_IDEP_2026'],
     credibleAmount: 0,
   },
@@ -297,7 +297,7 @@ export const DISPUTES = {
     central: 40,
     high: 63,
     confidence: 'basse',
-    explanation: 'Économies de postes et d’agences très supérieures aux ordres de grandeur documentés.',
+    explanation: 'Les économies affichées sur les postes et les agences dépassent très largement les ordres de grandeur documentés.',
     refs: ['CDC_MASSE_SALARIALE_2026', 'SENAT_AGENCES_2025'],
   },
   'lisn-aides-ent': {
@@ -315,7 +315,7 @@ export const DISPUTES = {
     central: 13,
     high: 24,
     confidence: 'basse',
-    explanation: 'Paramètres non publiés ; une partie des économies est reprise par les comportements.',
+    explanation: 'Les paramètres exacts ne sont pas publiés, et une partie des économies attendues est absorbée par les réactions comportementales.',
     refs: ['CAE_NOTE090_2026'],
   },
   'lisn-retraites': {
@@ -378,7 +378,7 @@ export const DISPUTES = {
     central: 55.3,
     high: 87.2,
     confidence: 'basse',
-    explanation: 'Total très supérieur aux précédents français ; les économies britanniques et suédoises ne permettent pas de le juger impossible.',
+    explanation: 'Le total affiché est très supérieur aux précédents français, même si les expériences britannique et suédoise ne permettent pas de le juger impossible.',
     refs: ['CDC_MASSE_SALARIALE_2026', 'SENAT_AGENCES_2025'],
   },
   'ret-etat-agences': {

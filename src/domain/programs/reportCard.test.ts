@@ -172,6 +172,41 @@ describe('Qualité linguistique, typographique et factuelle des bulletins', () =
             if (/maîtrisés|pèsent le plus|Le jury précise enfin|— «[^»]+» :|les retraites \([^)]*retraites\)|l’équilibre des régimes\./.test(texte)) {
               fautes.push(`${label}: tournure grammaticale ou stylistique régressive`)
             }
+            // Vérification des atténuations : tout syntagme nominal doit débuter par un déterminant
+            for (const att of texte.matchAll(/partiellement atténué par un élément du programme : ([^.]+)\./g)) {
+              if (!/^(?:le |la |l’|les |un |une |des )/.test(att[1]!)) {
+                fautes.push(`${label}: atténuation sans article « ${att[1]} »`)
+              }
+            }
+            if (texte.includes('retrait nucléaire')) {
+              fautes.push(`${label}: « retrait nucléaire » au lieu de « retrait du nucléaire »`)
+            }
+            if (/une mesure suppose [^—.,]+(?:des évolutions possibles|autant de préalables)/.test(texte)) {
+              fautes.push(`${label}: accord juridique pluriel sur une seule mesure`)
+            }
+            if (/(?:S’y ajoute|On relève également|Le programme comporte aussi) la mesure «[^»]+»\.\s*Cette même mesure/.test(texte)) {
+              fautes.push(`${label}: pronom ambigu « Cette même mesure »`)
+            }
+            if (/niveau de détail encore inégal\)\.\s*En revanche/.test(texte)) {
+              fautes.push(`${label}: connecteur « En revanche » contradictoire en mode forme`)
+            }
+            const tournuresProscrites = [
+              'tient la route',
+              'ressort autour de',
+              'd’où la moitié du poids',
+              'par cette note',
+              'reste à finir',
+              'corpus ancien',
+              'aucun crédit pour la natalité',
+              'moyenne supérieure',
+              'coûts réseaux/stockage',
+              'documentaire/fiction',
+            ]
+            for (const tp of tournuresProscrites) {
+              if (texte.includes(tp)) {
+                fautes.push(`${label}: tournure proscrite « ${tp} »`)
+              }
+            }
             // Esperluette interdite hors citations d'auteurs (« Bozio & Wasmer »)
             const esperluettes = [...texte.matchAll(/(.{0,20}) & (.{0,20})/g)]
             for (const m of esperluettes) {

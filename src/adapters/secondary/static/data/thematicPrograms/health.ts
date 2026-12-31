@@ -1072,7 +1072,7 @@ export const HEALTH_DATA: ProgramCategoryData = {
             horizon: 'court-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-SAN-1'],
-            justification: 'Levier opérationnel mobilisant rapidement du temps médical en zones sous-dotées, sous réserve d’organisation conventionnelle avec la profession.',
+            justification: 'Ce levier opérationnel peut mobiliser rapidement du temps médical dans les zones sous-dotées, sous réserve d’une organisation conventionnelle avec la profession.',
             refs: ['PHIL_SANTE', 'BEDARFSPLANUNG_DE'],
           },
         ],
@@ -1361,7 +1361,7 @@ export const HEALTH_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification:
-              'Principe de régulation cohérent avec les recommandations de la Cour des comptes et la planification allemande, mais sans périmètre ni modalités.',
+              'Ce principe de régulation rejoint les recommandations de la Cour des comptes et l’exemple de la planification allemande, mais reste dépourvu de périmètre et de modalités précises.',
             refs: ['BEDARFSPLANUNG_DE', 'RET_FAQ'],
           },
         ],

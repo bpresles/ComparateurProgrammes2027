@@ -257,7 +257,7 @@ export const FOREIGN_AFFAIRS_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'consensus-empirique',
             precedentIds: ['P-AFF-2'],
-            justification: 'Revue de nombreuses études : relation forte entre casques bleus et paix.',
+            justification: 'Les synthèses empiriques établissent une relation solide entre le déploiement de casques bleus et le maintien de la paix.',
             label: 'Casques bleus sur les sites nucléaires ukrainiens',
             refs: ['WALTER_2021'],
           },

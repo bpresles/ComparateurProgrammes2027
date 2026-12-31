@@ -869,7 +869,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-ECO-1'],
             justification: 'Le rétablissement de la CVAE (+3 Md€) alourdit un impôt de production reconnu par le CAE comme pénalisant pour les chaînes industrielles.',
-            mitigatedBy: 'plans d’investissement par filière et crédit fléché du pôle public bancaire',
+            mitigatedBy: 'les plans d’investissement par filière et le crédit fléché du pôle public bancaire',
             refs: ['MARTIN_TRANNOY_2019', 'LFI_S1'],
           },
         ],
@@ -965,7 +965,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-FIN-3'],
             justification: 'Les prélèvements sur le capital et les successions (54 Md€ au budget 2027 du programme) exposent à une érosion d’assiette et à la mobilité fiscale (Kleven, Norvège).',
-            mitigatedBy: 'exit tax renforcée et impôt universel contre l’évasion fiscale (programme « Faire la révolution fiscale »), renforcement du contrôle fiscal ; le dispositif de l’exit tax n’est pas détaillé',
+            mitigatedBy: 'l’exit tax renforcée, l’impôt universel contre l’évasion fiscale (programme « Faire la révolution fiscale ») et le renforcement du contrôle fiscal, même si le dispositif de l’exit tax n’est pas détaillé',
             refs: ['KLEVEN_2020', 'SSB_NORVEGE', 'IPP_FISCALITE'],
           },
           {
@@ -974,7 +974,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'debat-academique',
             label: 'Exit tax renforcée et impôt universel contre l’évasion fiscale',
-            justification: 'Kleven et al. (2020) : les réponses de mobilité dépendent de la conception de l’impôt ; une exit tax et un impôt universel visent à les limiter, sans effet chiffré.',
+            justification: 'Selon Kleven et al. (2020), les réponses de mobilité fiscale dépendent de la conception de l’impôt ; une exit tax et un impôt universel visent à les limiter, sans effet chiffré à ce stade.',
             theses: {
               favorableThesis: 'Renchérir le départ et taxer selon l’activité réelle en France réduit l’intérêt de l’exil fiscal et du transfert de bénéfices, et protège le rendement des prélèvements sur les hauts patrimoines.',
               riskOrCritique: 'Le programme ne précise ni les conditions, ni la durée, ni le périmètre de l’exit tax : son efficacité et sa compatibilité avec le droit européen restent à établir, et l’impôt universel (5 Md€ sur les multinationales) ne couvre pas à lui seul l’érosion potentielle des prélèvements sur le capital.',
@@ -1001,7 +1001,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
             evidenceLevel: 'debat-academique',
             precedentIds: ['P-ECO-4'],
             justification: 'Efficace sur l’énergie régulée (mécanisme ibérique), mais un blocage élargi au carburant et aux produits alimentaires comporte des risques de distorsions d’offre.',
-            mitigatedBy: 'prix planchers agricoles couvrant les coûts de production, qui protègent l’offre amont',
+            mitigatedBy: 'des prix planchers agricoles couvrant les coûts de production, qui protègent l’offre amont',
             theses: {
               favorableThesis: 'Protège rapidement les ménages modestes contre les chocs de prix énergétiques et les hausses de marges concentrées.',
               riskOrCritique: 'Les précédents de blocage administratif large sur des marchés concurrentiels et les carburants provoquent ruptures d’approvisionnement, subventions coûteuses ou rattrapages ultérieurs (DGCCRF).',

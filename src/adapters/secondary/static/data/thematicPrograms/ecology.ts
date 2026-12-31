@@ -381,7 +381,7 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-ECO-CLIM-4'],
             justification: 'La levée des obligations liées au DPE ralentit la résorption des passoires thermiques (CAE / I4CE ; HCC) ; un prêt à taux zéro facultatif ne garantit pas les rénovations globales.',
-            mitigatedBy: 'prêt à taux zéro « 100 % Rénov’ » pour financer les travaux',
+            mitigatedBy: 'le prêt à taux zéro « 100 % Rénov’ » destiné à financer les travaux',
             refs: ['CAE_I4CE_RENOVATION', 'HCC_SNBC3'],
           },
         ],
@@ -460,7 +460,7 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
             horizon: 'court-terme',
             evidenceLevel: 'debat-academique',
             justification: 'La rebudgétisation des certificats d’économies d’énergie (8 Md€) réduit le financement disponible pour les travaux d’efficacité, sauf à recréer un prélèvement.',
-            mitigatedBy: 'prêt à taux zéro « 100 % Rénov’ » (5,1 Md€)',
+            mitigatedBy: 'le prêt à taux zéro « 100 % Rénov’ » (5,1 Md€)',
             theses: {
               favorableThesis: 'Le budget de l’État reprend la maîtrise d’un prélèvement répercuté sur les factures d’énergie.',
               riskOrCritique: 'Le gain n’existe que si les programmes financés par les CEE disparaissent (Institut de l’Entreprise).',
@@ -598,7 +598,7 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
             horizon: 'long-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification:
-              'Soutien au socle nucléaire pilotable décarboné, indispensable selon RTE 2050 pour limiter les coûts de flexibilité.',
+              'Elle soutient le socle nucléaire pilotable et décarboné, jugé indispensable par RTE (2050) pour limiter les coûts de flexibilité du système électrique.',
             refs: ['RTE_2050'],
           },
         ],
@@ -850,8 +850,8 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
             evidenceLevel: 'consensus-empirique',
             precedentIds: ['P-ECO-CLIM-1'],
             justification:
-              'Selon RTE 2050 et Jarvis et al. (2022), la sortie du nucléaire et l’abandon des EPR-2 et SMR accroissent nettement les coûts réseaux/stockage et le risque de tensions ou de recours fossile transitoire.',
-            mitigatedBy: 'déploiement massif des énergies renouvelables et marines, censé compenser le retrait nucléaire',
+              'Selon RTE 2050 et Jarvis et al. (2022), la sortie du nucléaire et l’abandon des EPR-2 et SMR accroissent nettement les coûts de réseaux et de stockage et le risque de tensions ou de recours fossile transitoire.',
+            mitigatedBy: 'le déploiement massif des énergies renouvelables et marines, censé compenser le retrait du nucléaire',
             refs: ['JARVIS_2022_NUKE', 'RTE_2050'],
           },
         ],
@@ -1168,7 +1168,7 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
             evidenceLevel: 'evaluation-institutionnelle',
             precedentIds: ['P-ECO-CLIM-2'],
             justification:
-              'Relance nucléaire d’ampleur (+8 EPR2 soit 14 au total) garantissant le socle électrique décarboné à long terme, mais exposée aux risques de coûts et délais documentés par la Cour des comptes (2025).',
+              'Cette relance nucléaire d’ampleur (+8 EPR2, soit 14 au total) conforte le socle électrique décarboné à long terme, tout en restant exposée aux risques de coûts et de délais documentés par la Cour des comptes (2025).',
             refs: ['RTE_2050', 'COUR_COMPTES_EPR2_2025'],
           },
         ],
@@ -1356,7 +1356,7 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
             justification:
               'Soustraire l’industrie au zéro artificialisation nette affaiblit la protection des sols et puits de carbone.',
             mitigatedBy:
-              'Plantations en ville et protection des mangroves et coraux.',
+              'les plantations en ville ainsi que la protection des mangroves et des coraux',
             refs: ['HCC_SNBC3'],
           },
         ],

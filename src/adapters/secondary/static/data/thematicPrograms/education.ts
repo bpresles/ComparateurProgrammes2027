@@ -152,7 +152,7 @@ export const EDUCATION_DATA: ProgramCategoryData = {
             amplitude: 1,
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
-            justification: 'Investissement structurant sur la rénovation thermique et la résilience canicule du bâti scolaire, identifié comme un retard majeur par la Cour des comptes.',
+            justification: 'Il s’agit d’un investissement structurant en faveur de la rénovation thermique et de la résilience aux canicules du bâti scolaire, un retard majeur identifié par la Cour des comptes.',
             refs: ['COUR_COMPTES', 'GLUCK_PLAN_ECO'],
           },
         ],
@@ -299,7 +299,7 @@ export const EDUCATION_DATA: ProgramCategoryData = {
             amplitude: 0.5,
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
-            justification: 'Priorité aux savoirs fondamentaux cohérente avec le recul observé en mathématiques et en lecture dans PISA 2025.',
+            justification: 'Cette priorité donnée aux savoirs fondamentaux répond au recul observé en mathématiques et en lecture dans l’enquête PISA 2025.',
             refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
           },
         ],
@@ -555,7 +555,7 @@ export const EDUCATION_DATA: ProgramCategoryData = {
             horizon: 'moyen-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification:
-              'Orientation ciblant le recul des compétences de base documenté en France par PISA 2025, avec des évaluations régulières.',
+              'Cette orientation cible le recul des compétences de base documenté en France par l’enquête PISA 2025, en s’appuyant sur des évaluations régulières.',
             refs: ['OCDE_PISA_2025', 'DEPP_RERS'],
           },
         ],
@@ -980,7 +980,7 @@ export const EDUCATION_DATA: ProgramCategoryData = {
             horizon: 'court-terme',
             evidenceLevel: 'evaluation-institutionnelle',
             justification:
-              'Transfert social chiffré ciblant directement la précarité alimentaire et matérielle des étudiants, réduisant la nécessité du travail salarié concurrent des études.',
+              'Ce transfert social chiffré cible directement la précarité alimentaire et matérielle des étudiants et réduit la nécessité d’exercer un travail salarié en parallèle des études.',
             refs: ['DEPP_RERS'],
           },
         ],
@@ -1518,7 +1518,7 @@ export const EDUCATION_DATA: ProgramCategoryData = {
             precedentIds: ['P-EDU-3'],
             justification: 'Des droits de 1 000 à 2 500 € sans prêt contingent au revenu annoncé peuvent freiner l’accès ; la baisse du nombre d’étudiants étrangers pèse sur la recherche.',
             mitigatedBy:
-              'refonte du barème des bourses vers les classes moyennes, en contrepartie de l’instauration des frais, non chiffrée',
+              'la refonte du barème des bourses en faveur des classes moyennes, prévue en contrepartie de l’instauration de frais mais non chiffrée',
             theses: {
               favorableThesis: 'Des droits plus élevés financent l’encadrement universitaire.',
               riskOrCritique: 'Sans prêts contingents, ils peuvent dissuader les étudiants modestes.',

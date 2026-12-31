@@ -136,7 +136,7 @@ const OUVERTURE_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
   'assez-bien': [
     'Chapitre honnête : l’essentiel tient debout, mais les effets documentés restent contrastés d’un point à l’autre.',
     'Ensemble convenable, quoique inégal : des pistes intéressantes côtoient des choix plus discutables.',
-    'Chapitre de qualité moyenne supérieure : la copie comporte de vrais atouts, tempérés par plusieurs réserves.',
+    'Chapitre d’un niveau satisfaisant dans l’ensemble : la copie comporte de vrais atouts, tempérés par plusieurs réserves.',
   ],
   passable: [
     'Chapitre juste passable : les effets favorables et les réserves s’équilibrent à peine.',
@@ -583,7 +583,6 @@ const DEBUTS_NOMINAUX = [
   /^aides en hausse(?=$|[\s,;:.)’])/i,
   /^non-recours massif(?=$|[\s,;:.)’])/i,
   /^estimations corrigées(?=$|[\s,;:.)’])/i,
-  /^aucune évaluation directe(?=$|[\s,;:.)’])/i,
   /^paramètres non publiés(?=$|[\s,;:.)’])/i,
   /^rendement jugé(?=$|[\s,;:.)’])/i,
   /^fourchette du solde(?=$|[\s,;:.)’])/i,
@@ -649,11 +648,7 @@ function joindreJustification(
 function formulerDetailCor(detailBrut: string): string {
   const propre = sansRepetitionSure(detailBrut)
   if (!propre) return ''
-  // Phrase complète avec sujet + verbe (ex. « Les principes de financement sont affirmés… »)
-  if (/^(?:Les |Le |La |L’|Un |Une |Des )/.test(propre) && /\b(?:est|sont|reste|restent|demeure|demeurent)\b/.test(propre)) {
-    return `Concernant l’équilibre des régimes (COR), ${decapitaliserSurement(avecPoint(propre))}`
-  }
-  return `Concernant l’équilibre des régimes (COR) : ${decapitaliserSurement(avecPoint(propre))}`
+  return `Au regard du cadre d’évaluation du COR, ${decapitaliserSurement(avecPoint(propre))}`
 }
 
 /** Raccorde la nuance `mitigatedBy` sans rupture syntaxique ni faute de majuscule. */
@@ -667,7 +662,7 @@ function formulerAttenuation(mitigatedBy: string | undefined): string | null {
   if (/^(?:Le |La |L’|Les )/.test(propre)) {
     return `En contrepoint, ${decapitaliserSurement(avecPoint(propre))}`
   }
-  return `Ce risque est toutefois partiellement atténué par un autre élément du programme : ${decapitaliserSurement(avecPoint(propre))}`
+  return `Ce risque est toutefois partiellement atténué par un élément du programme : ${decapitaliserSurement(avecPoint(propre))}`
 }
 
 /** Formule en clair un sous-critère macroéconomique avec la valeur simulée exacte. */
@@ -1044,15 +1039,23 @@ export function createReportCardModule(ctx: ProgramsContext) {
     }
     const phrases: string[] = []
     if (verrous.size > 0) {
+      const totalMesuresVerrou = [...verrous.values()].reduce((a, n) => a + n, 0)
       const plusForts = [...verrous.entries()]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 2)
         .map(([libelle, n]) => formulerVerrou(libelle, n))
-      const modeles = [
-        `Sur le plan juridique, ${list(plusForts)} — des évolutions possibles, mais qui devront être formellement obtenues avant toute mise en œuvre.`,
-        `Côté faisabilité juridique, ${list(plusForts)}, autant de préalables à sécuriser pour rendre le dispositif effectif.`,
-        `La mise en œuvre reste conditionnée sur le plan juridique (${list(plusForts)}), un cadre évolutif mais non acquis d’avance.`,
-      ]
+      const modeles =
+        totalMesuresVerrou === 1
+          ? [
+              `Sur le plan juridique, ${list(plusForts)} — une évolution possible, mais qui devra être formellement obtenue avant toute mise en œuvre.`,
+              `Côté faisabilité juridique, ${list(plusForts)}, un préalable à sécuriser pour rendre le dispositif effectif.`,
+              `La mise en œuvre reste conditionnée sur le plan juridique (${list(plusForts)}), un cadre évolutif mais non acquis d’avance.`,
+            ]
+          : [
+              `Sur le plan juridique, ${list(plusForts)} — des évolutions possibles, mais qui devront être formellement obtenues avant toute mise en œuvre.`,
+              `Côté faisabilité juridique, ${list(plusForts)}, autant de préalables à sécuriser pour rendre le dispositif effectif.`,
+              `La mise en œuvre reste conditionnée sur le plan juridique (${list(plusForts)}), un cadre évolutif mais non acquis d’avance.`,
+            ]
       phrases.push(choisir(modeles, variante))
     }
     if (contrainteMajeure >= 3) {
@@ -1127,6 +1130,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
     const premierPositif = richPositives[0]
     const premierNegatif = richNegative[0]
     let aEnoncePositif = false
+    let aAjouteDeuxiemePositif = false
 
     if (premierPositif) {
       aEnoncePositif = true
@@ -1166,7 +1170,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
               [
                 `On relève positivement la mesure ${titre}.`,
                 `La mesure ${titre} apporte un élément favorable.`,
-                `Un point positif ressort autour de la mesure ${titre}.`,
+                `À l’actif du programme figure la mesure ${titre}.`,
               ],
               variante,
             )
@@ -1182,17 +1186,19 @@ export function createReportCardModule(ctx: ProgramsContext) {
         deuxiemePositif.point.title !== premierNegatif?.point.title
       ) {
         if (deuxiemePositif.kind === 'macro') {
+          aAjouteDeuxiemePositif = true
           phrases.push(
             `La trajectoire est également favorable sur ${formulerPointMacro(deuxiemePositif)}.`,
           )
         } else {
+          aAjouteDeuxiemePositif = true
           const titre2 = citerTitre(deuxiemePositif.point.title)
           phrases.push(
             choisir(
               [
-                `On peut également relever la mesure ${titre2}.`,
-                `La mesure ${titre2} va aussi dans le bon sens.`,
+                `On relève également la mesure ${titre2}.`,
                 `S’y ajoute la mesure ${titre2}.`,
+                `Le programme comporte aussi la mesure ${titre2}.`,
               ],
               variante,
             ),
@@ -1248,9 +1254,13 @@ export function createReportCardModule(ctx: ProgramsContext) {
 
         let phraseNeg: string
         if (memeTitreQuePremierPositif) {
-          const intro = volet
-            ? `Cette même mesure comporte toutefois un revers sur le volet ${volet}.`
-            : 'Cette même mesure comporte toutefois un revers documenté.'
+          const intro = aAjouteDeuxiemePositif
+            ? volet
+              ? `La mesure ${titre}, déjà relevée plus haut, comporte toutefois un revers sur le volet ${volet}.`
+              : `La mesure ${titre}, déjà relevée plus haut, comporte toutefois un revers documenté.`
+            : volet
+              ? `Cette même mesure comporte toutefois un revers sur le volet ${volet}.`
+              : 'Cette même mesure comporte toutefois un revers documenté.'
           phraseNeg = joindreJustification(intro, premierNegatif.rawJustification, 'Elle')
         } else if (presentDansPositifs) {
           const intro = volet
@@ -1342,9 +1352,9 @@ export function createReportCardModule(ctx: ProgramsContext) {
     // F1 : couverture et précision
     let f1Favorable = false
     if (nbDoc === nbAxes) {
-      f1Favorable = ratioF1 >= 0.55
+      f1Favorable = ratioF1 >= 0.7
       phrases.push(
-        ratioF1 >= 0.7
+        f1Favorable
           ? `Les ${nbAxes} axes du thème sont tous couverts avec un bon niveau de précision.`
           : `Les ${nbAxes} axes du thème sont documentés, même si plusieurs restent formulés à un stade encore général.`,
       )
@@ -1357,14 +1367,13 @@ export function createReportCardModule(ctx: ProgramsContext) {
         `Seul 1 axe sur ${nbAxes} est documenté dans les sources publiques consultées.`,
       )
     } else {
-      f1Favorable = ratioF1 >= 0.6
+      f1Favorable = ratioF1 >= 0.7
       const manquants = nbAxes - nbDoc
-      const precision =
-        ratioF1 >= 0.7
-          ? 'avec des mesures généralement précises'
-          : manquants >= Math.ceil(nbAxes / 3)
-            ? `laissant ${manquants} axes sans proposition identifiée`
-            : 'avec un niveau de détail encore inégal'
+      const precision = f1Favorable
+        ? 'avec des mesures généralement précises'
+        : manquants >= Math.ceil(nbAxes / 3)
+          ? `laissant ${manquants} axes sans proposition identifiée`
+          : 'avec un niveau de détail encore inégal'
       phrases.push(`${nbDoc} axes sur ${nbAxes} sont documentés (${precision}).`)
     }
 
@@ -1382,7 +1391,9 @@ export function createReportCardModule(ctx: ProgramsContext) {
           `${amorce} 1 axe sur ${nbBudgetaires} à incidence budgétaire est chiffré.`,
         )
       } else if (f2Ratio >= 0.7) {
-        const amorce = f1Favorable ? 'Le chiffrage est également solide :' : 'En revanche, le chiffrage tient la route :'
+        const amorce = f1Favorable
+          ? 'Le chiffrage est également solide :'
+          : 'En revanche, l’effort de chiffrage est solide :'
         phrases.push(`${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés.`)
       } else {
         const amorce = f1Favorable ? 'En revanche, le chiffrage demeure incomplet :' : 'Le chiffrage demeure lui aussi partiel :'
