@@ -17,23 +17,38 @@ export function computeMeasuresFormalEvaluation(
   scenario: ExecutionScenario,
 ): { formalEvaluation: FormalEvaluation; ratios: ReturnType<typeof computeMeasureRatios> } {
   const ratios = computeMeasureRatios(mesures, scenario)
+  const nbBudgetaires = mesures.filter((m) => m.costingLevel !== 'sans-objet').length
+  const f1Description =
+    ratios.documentedAxes === 0
+      ? `Aucun axe documenté sur ${mesures.length} dans les sources publiques.`
+      : ratios.documentedAxes === 1
+        ? `1 axe sur ${mesures.length} documenté dans les sources publiques.`
+        : `${ratios.documentedAxes} axes sur ${mesures.length} documentés dans les sources publiques.`
+  const f2Description =
+    nbBudgetaires === 0
+      ? 'Aucun axe à incidence budgétaire dans ce domaine.'
+      : ratios.costedAxes === 0
+        ? `Aucun axe chiffré sur ${nbBudgetaires} à incidence budgétaire.`
+        : ratios.costedAxes === 1
+          ? `1 axe chiffré sur ${nbBudgetaires} à incidence budgétaire.`
+          : `${ratios.costedAxes} axes chiffrés sur ${nbBudgetaires} à incidence budgétaire.`
   const f1: FormalPillarSubScore = {
     id: 'F1',
-    title: `Précision & couverture des ${mesures.length} axes`,
-    description: `${ratios.documentedAxes} / ${mesures.length} axes documentés dans les sources publiques.`,
+    title: `Précision et couverture des ${mesures.length} axes`,
+    description: f1Description,
     score: 40 * ratios.precision,
     max: 40,
   }
   const f2: FormalPillarSubScore = {
     id: 'F2',
     title: 'Rigueur du chiffrage budgétaire',
-    description: `${ratios.costedAxes} axes chiffrés sur les axes à incidence budgétaire.`,
+    description: f2Description,
     score: 30 * ratios.costing,
     max: 30,
   }
   const f3: FormalPillarSubScore = {
     id: 'F3',
-    title: 'Faisabilité juridique & exécution',
+    title: 'Faisabilité juridique et exécution',
     description:
       scenario === 'median'
         ? 'Vecteur juridique (60 %) et capacités RH/industrielles (40 %) en scénario médian.'

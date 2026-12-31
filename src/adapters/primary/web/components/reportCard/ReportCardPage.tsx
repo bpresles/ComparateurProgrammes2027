@@ -184,9 +184,8 @@ export function ReportCardPage({
         </InternalLink>
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <p className="text-xs text-ink-soft">
-            Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · classé{' '}
-            {bulletin.rank}
-            {bulletin.rank === 1 ? 'er' : 'e'} sur {CANDIDATES.length}
+            Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · rang{' '}
+            {bulletin.rank} sur {CANDIDATES.length}
           </p>
           <div
             role="group"

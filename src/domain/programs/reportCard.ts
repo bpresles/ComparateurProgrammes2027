@@ -47,130 +47,11 @@ export interface CandidateReportCard {
   domains: readonly DomainReportCard[]
 }
 
-// --- Barèmes de l’épreuve : formulations graduées selon la mention --------------------------------------
-
-/** Appréciation d’ouverture d’un domaine, selon la note obtenue. */
-const OUVERTURE: Record<GradeLevel, string> = {
-  felicitations: 'Chapitre remarquable, salué par le jury : il mérite les félicitations.',
-  'tres-bien':
-    'Chapitre solide et bien maîtrisé : le candidat démontre une bonne compréhension du sujet et propose des réponses précises et cohérentes.',
-  bien: 'Chapitre sérieux dans l’ensemble : le candidat a bien compris les problématiques posées et ses propositions sont globalement étayées.',
-  'assez-bien':
-    'Chapitre honnête : l’essentiel est traité correctement, mais l’ensemble reste inégal d’un point à l’autre.',
-  passable:
-    'Chapitre tout juste passable : le niveau minimum est atteint, sans plus ; les grandes questions sont abordées, mais des lacunes notables subsistent.',
-  insuffisant:
-    'Chapitre insuffisant : trop d’aspects du sujet demeurent lacunaires pour valider le niveau attendu.',
-  'tres-insuffisant':
-    'Chapitre très insuffisant : les problématiques du sujet n’y sont quasiment pas traitées.',
-}
-
-const OUVERTURE_CHIFFRES_SIMULES =
-  'Chapitre très insuffisant : la trajectoire simulée à partir des mesures proposées conduit à des résultats très éloignés du niveau attendu.'
-
-/** Consigne de fin de chapitre, lorsque le domaine est bien noté. */
-const ATTENDUS_FORT: Record<GradeLevel, string> = {
-  felicitations: 'Peu de choses à ajouter, sous réserve que ces engagements soient tenus dans la durée.',
-  'tres-bien': 'Il manque peu de choses à ce chapitre pour atteindre l’excellence.',
-  bien: 'Quelques précisions supplémentaires lui permettraient de viser plus haut.',
-  'assez-bien':
-    'Une rigueur et une précision accrues permettraient à ce chapitre de progresser nettement.',
-  passable: 'Un travail d’approfondissement serait nécessaire pour convaincre pleinement.',
-  insuffisant: 'Le raisonnement doit être repris sur ce point avant de prétendre à la moyenne.',
-  'tres-insuffisant': 'Ce chapitre doit être entièrement repris.',
-}
-
-/** Consigne de fin de chapitre, lorsque le domaine est mal noté. */
-const ATTENDUS_FAIBLE: Record<GradeLevel, string> = {
-  felicitations: 'La vigilance reste de mise sur les quelques réserves formulées ci-dessous.',
-  'tres-bien': 'Quelques réserves ponctuelles méritent toutefois d’être levées.',
-  bien: 'Des réserves restent à lever sur les aspects signalés ci-dessous.',
-  'assez-bien': 'Les faiblesses relevées demanderaient à être corrigées sans attendre.',
-  passable: 'Ce chapitre appelle des corrections importantes.',
-  insuffisant: 'Ce chapitre demande une reprise en profondeur.',
-  'tres-insuffisant': 'Ce chapitre est à reprendre depuis le début.',
-}
+// --- Registre éditorial : voix, accords et formulations de domaines ---------------------------------------
 
 /**
- * Conclusion de l’appréciation générale : le marqueur `%c` est remplacé par « le candidat » ou
- * « la candidate » selon le registre, afin que l’accord reste juste pour tous les candidats.
- */
-const ATTENDUS_GENERAL: Record<GradeLevel, string> = {
-  felicitations:
-    'Le jury adresse ses félicitations à %c ; il lui appartiendra désormais de tenir ces engagements dans la durée.',
-  'tres-bien':
-    'Le jury encourage vivement %c à poursuivre dans cette voie et espère voir ces quelques réserves levées d’ici la fin de la campagne.',
-  bien: 'Le jury espère voir cette copie gagner en précision et en rigueur pour viser l’excellence.',
-  'assez-bien':
-    '%C devra fournir un effort supplémentaire de rigueur et de précision pour combler les lacunes relevées.',
-  passable:
-    'Le jury invite %c à un travail de fond afin de rendre son programme plus abouti et mieux chiffré.',
-  insuffisant: 'L’ensemble du raisonnement doit être repris avant de prétendre à la moyenne.',
-  'tres-insuffisant': 'La copie doit être reprise intégralement, chapitre après chapitre.',
-}
-
-/** Verdict global, formulé une seule fois par mention (l’ouverture d’un domaine ne se répète pas mot pour mot). */
-const VERDICT_GLOBAL: Record<GradeLevel, string> = {
-  felicitations: 'remarquable, qui mérite les félicitations du jury.',
-  'tres-bien': 'très solide : précise, cohérente et régulièrement étayée.',
-  bien: 'bonne : sérieuse dans l’ensemble, quoique inégale selon les domaines.',
-  'assez-bien': 'honnête, mais encore inégale d’un domaine à l’autre.',
-  passable: 'juste passable : le minimum est atteint, sans plus.',
-  insuffisant: 'insuffisante : trop de domaines demeurent lacunaires.',
-  'tres-insuffisant': 'très insuffisante : le sujet n’y est quasiment pas traité.',
-}
-
-/**
- * Formulation rédigée des sous-critères chiffrés de la trajectoire simulée. Le bulletin ne cite jamais
- * le libellé du graphique (« Croissance réelle moy. 2027–2035 ») : il nomme l’objet économique en clair.
- * Clé : identifiant du sous-critère (`CriterionSubScore.id`), valeur : groupe nominal précédé de l’article
- * qui convient à la phrase (« la croissance sur la période 2027–2035 »).
- */
-const CRITERES_MACRO: Readonly<Record<string, string>> = {
-  'eco-f-m1': 'la croissance 2027–2035',
-  'eco-f-m2': 'la capacité de production (PIB potentiel) en 2035',
-  'eco-f-m3': 'le chômage 2027–2035',
-  'eco-f-m4': 'le déficit public 2027–2035',
-  'eco-f-m5': 'la dette publique en 2035',
-  'eco-f-m6': 'les inégalités de niveau de vie (indice de Gini)',
-  'eco-f-m7': 'le taux de pauvreté relative',
-  'eco-f-pa': 'le pouvoir d’achat médian à l’horizon 2035',
-  'fin-f-m1': 'le déficit public 2027–2035',
-  'fin-f-m2': 'la dette publique en 2035',
-  'emp-f-m1': 'le chômage 2027–2035',
-  'emp-f-m2': 'la baisse du chômage entre 2026 et 2035',
-  'ret-f-m1': 'la soutenabilité budgétaire du régime de retraite',
-  'ret-f-m2': 'l’équilibre financier des régimes de retraite 2030–2040',
-}
-
-// --- Avertissements réglementaires -----------------------------------------------------------------------
-
-/**
- * Verrous juridiques, nommés sans rejeter la réglementation en vigueur : celle-ci n’est pas figée et
- * peut évoluer, mais ces conditions doivent être réunies explicitement pour que la mesure s’applique.
- */
-const LIBELLES_VECTEUR: Record<string, string> = {
-  'revision-constitution': 'une révision de la Constitution',
-  'accord-ue-ou-traite': 'un accord européen ou une révision des traités',
-  'accord-social-ou-lo': 'une négociation avec les partenaires sociaux ou une loi organique',
-}
-
-// --- Helpers de composition -------------------------------------------------------------------------------
-
-/** Énumération avec « et » final, sans virgule de trop. */
-function list(items: readonly string[]): string {
-  if (items.length <= 1) return items[0] ?? ''
-  return `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`
-}
-
-function lowercase(texte: string): string {
-  return texte.charAt(0).toLowerCase() + texte.slice(1)
-}
-
-/**
- * Civilité de chaque candidat. Table explicite plutôt que déduite du prénom : une heuristique sur
- * la première lettre se tromperait (« Marine » → « M. »). Typée par `CandidateId`, elle devient
- * obligatoire dès qu’un candidat est ajouté au catalogue.
+ * Civilité de chaque candidat. Table explicite plutôt que déduite du prénom : typée par
+ * `CandidateId`, elle impose un choix explicite dès qu’un candidat rejoint le catalogue.
  */
 const CIVILITE: Readonly<Record<CandidateId, 'M.' | 'Mme'>> = {
   glucksmann: 'M.',
@@ -182,83 +63,422 @@ const CIVILITE: Readonly<Record<CandidateId, 'M.' | 'Mme'>> = {
   retailleau: 'M.',
 }
 
-/** Registre du correcteur pour un candidat : civilité, reprise pronominale et nom commun accordé. */
+/** Registre du correcteur pour un candidat : civilité, reprise pronominale, nom commun et ordinal. */
 interface Voix {
-  /** « M. Jean-Luc Mélenchon » : toujours le nom complet, jamais le prénom seul. */
+  /** « M. Jean-Luc Mélenchon » : toujours le nom complet. */
   readonly candidat: string
   /** Pronom sujet de reprise : « il » ou « elle ». */
   readonly il: string
   /** Nom commun accordé : « le candidat » ou « la candidate ». */
   readonly nom: string
+  /** Premier rang accordé : « 1er » ou « 1re ». */
+  readonly premier: string
 }
 
-/** Registre du correcteur pour un candidat donné, accords compris. */
 function voixDe(candidatId: CandidateId, nomComplet: string): Voix {
-  const civilite = CIVILITE[candidatId]
-  if (civilite === 'Mme') {
-    return { candidat: `Mme ${nomComplet}`, il: 'elle', nom: 'la candidate' }
+  if (CIVILITE[candidatId] === 'Mme') {
+    return { candidat: `Mme ${nomComplet}`, il: 'elle', nom: 'la candidate', premier: '1re' }
   }
-  return { candidat: `M. ${nomComplet}`, il: 'il', nom: 'le candidat' }
+  return { candidat: `M. ${nomComplet}`, il: 'il', nom: 'le candidat', premier: '1er' }
 }
 
-/** Remplit les marqueurs `%c` / `%C` d’une formule par le nom commun accordé. */
+/** Remplit `%c` (nom commun), `%C` (majuscule) et `%p` (pronom sujet) selon la voix du candidat. */
 function accorder(modele: string, voix: Voix): string {
   return modele
     .replace(/%c/g, voix.nom)
     .replace(/%C/g, voix.nom.charAt(0).toUpperCase() + voix.nom.slice(1))
+    .replace(/%p/g, voix.il)
 }
 
-/** Retire le nom entre parenthèses d’un titre de mesure pour le réutiliser tel quel. */
-function nettoyageTitre(titre: string): string {
-  return titre.replace(/\s*\([^)]*\)\s*$/, '').trim()
+/** Formulation grammaticalement juste de chaque domaine dans une phrase. */
+const PHRASING_DOMAINE: Readonly<Record<ProgramCategoryId, string>> = {
+  economie: 'l’économie',
+  emploi: 'l’emploi',
+  ecologie: 'l’écologie',
+  education: 'l’éducation',
+  sante: 'la santé',
+  retraite: 'les retraites',
+  democratie: 'la démocratie',
+  finances_publiques: 'les finances publiques',
+  culture: 'la culture',
+  defense: 'la défense',
+  securite: 'la sécurité',
+  justice: 'la justice',
+  immigration: 'l’immigration',
+  famille: 'la famille',
+  societe: 'la société',
+  logement: 'le logement',
+  territoires: 'les territoires',
+  affaires_etrangeres: 'les affaires étrangères et la diplomatie',
+}
+
+// --- Barèmes de l’épreuve : formulations graduées et variées selon la mention -----------------------------
+
+const OUVERTURE_CHIFFRES_SIMULES =
+  'Chapitre très insuffisant : la trajectoire simulée à partir des mesures proposées conduit à des résultats très éloignés du niveau attendu.'
+
+const OUVERTURE_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: [
+    'Chapitre remarquable, salué par le jury : %c maîtrise son sujet et mérite les félicitations.',
+    'Très grande maîtrise dans ce chapitre : les choix retenus sont solides, cohérents et solidement étayés.',
+    'Chapitre d’une qualité rare : les effets documentés vont largement dans le sens attendu.',
+  ],
+  'tres-bien': [
+    'Chapitre solide et bien maîtrisé : %c propose des réponses précises et globalement très cohérentes.',
+    'Très bon chapitre sur le fond : les orientations retenues reposent sur des effets bien documentés.',
+    'Chapitre de très bonne tenue : la plupart des leviers mobilisés produisent des effets convaincants.',
+  ],
+  bien: [
+    'Chapitre sérieux dans l’ensemble : les propositions retenues sont globalement étayées et cohérentes.',
+    'Bon niveau d’ensemble : les effets attendus sont majoritairement favorables, malgré quelques réserves ponctuelles.',
+    'Chapitre convaincant sur l’essentiel : la direction proposée s’appuie sur des constats empiriques solides.',
+  ],
+  'assez-bien': [
+    'Chapitre honnête : l’essentiel tient debout, mais les effets documentés restent contrastés d’un point à l’autre.',
+    'Ensemble convenable, quoique inégal : des pistes intéressantes côtoient des choix plus discutables.',
+    'Chapitre de qualité moyenne supérieure : la copie comporte de vrais atouts, tempérés par plusieurs réserves.',
+  ],
+  passable: [
+    'Chapitre juste passable : les effets favorables et les réserves s’équilibrent à peine.',
+    'Résultat tout juste à la moyenne : quelques mesures pertinentes ne suffisent pas à dégager une dynamique nette.',
+    'Chapitre encore fragile : le minimum est atteint, sans que les choix retenus emportent pleinement la conviction.',
+  ],
+  insuffisant: [
+    'Chapitre insuffisant : les effets défavorables ou les risques documentés l’emportent nettement.',
+    'Niveau insuffisant sur le fond : trop de choix retenus produisent des effets contestés ou contre-productifs.',
+    'Chapitre en retrait : l’évaluation fait apparaître des fragilités marquées qui empêchent d’atteindre la moyenne.',
+  ],
+  'tres-insuffisant': [
+    'Chapitre très insuffisant : les effets attendus sont très éloignés du niveau requis.',
+    'Résultat très insuffisant : la copie accumule des réserves lourdes sans contrepoids suffisant.',
+    'Chapitre très en deçà des attentes : l’évaluation ne permet pas de valider les choix présentés.',
+  ],
+}
+
+const CONCLUSION_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: [
+    'Peu de marges d’amélioration, sous réserve de tenir ces engagements dans la durée.',
+    'Une copie de référence, à condition d’en assurer la constance dans l’exécution.',
+  ],
+  'tres-bien': [
+    'Il manque peu de choses à ce chapitre pour atteindre l’excellence.',
+    'La direction est convaincante ; lever ces quelques réserves consoliderait encore le bilan.',
+  ],
+  bien: [
+    'Des ajustements ciblés permettraient de viser plus haut.',
+    'Quelques arbitrages supplémentaires renforceraient encore la solidité de ce chapitre.',
+  ],
+  'assez-bien': [
+    'Corriger les points faibles relevés permettrait une progression sensible.',
+    'Un rééquilibrage des mesures les plus fragiles est attendu pour convaincre pleinement.',
+  ],
+  passable: [
+    'Un approfondissement sérieux s’impose pour consolider ce chapitre.',
+    'Des choix plus nets et mieux étayés seraient nécessaires pour dépasser ce seuil.',
+  ],
+  insuffisant: [
+    'Une révision substantielle de ces orientations paraît indispensable.',
+    'Il convient de revoir en profondeur l’équilibre de ce chapitre avant de prétendre à la moyenne.',
+  ],
+  'tres-insuffisant': [
+    'Ce chapitre appelle une refonte complète.',
+    'L’ensemble des choix présentés dans ce domaine doit être repris à la base.',
+  ],
+}
+
+const OUVERTURE_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: [
+    'Présentation exemplaire : les axes sont documentés, chiffrés et adossés à des leviers réalistes.',
+    'Qualité formelle remarquable : la rigueur de rédaction et de chiffrage mérite les félicitations.',
+  ],
+  'tres-bien': [
+    'Chapitre très bien documenté : le niveau de précision et de faisabilité répond aux exigences.',
+    'Solide qualité formelle : %c appuie son propos sur des mesures précises et largement chiffrées.',
+  ],
+  bien: [
+    'Présentation sérieuse dans l’ensemble : la plupart des mesures sont précisées et exploitables.',
+    'Bonne tenue formelle : la copie est structurée, même si certains chiffrages restent à affiner.',
+  ],
+  'assez-bien': [
+    'Qualité formelle honnête, mais inégale entre couverture des sujets, chiffrage et faisabilité.',
+    'Présentation convenable dans les grandes lignes, avec encore des manques de précision ou de chiffrage.',
+  ],
+  passable: [
+    'Présentation tout juste passable : plusieurs axes restent trop vagues ou insuffisamment chiffrés.',
+    'Qualité formelle au minimum attendu : l’effort de documentation demeure inachevé.',
+  ],
+  insuffisant: [
+    'Présentation insuffisante : les lacunes de chiffrage ou de documentation nuisent à la crédibilité du chapitre.',
+    'Qualité formelle insuffisante : trop d’orientations restent dépourvues de calendrier, de coût ou de moyen d’action.',
+  ],
+  'tres-insuffisant': [
+    'Présentation très insuffisante : ce chapitre n’est quasiment pas documenté ni chiffré.',
+    'Qualité formelle très faible : la quasi-totalité des attentes de précision et de chiffrage fait défaut.',
+  ],
+}
+
+const CONCLUSION_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: [
+    'Rien d’essentiel ne manque sur le plan méthodologique.',
+    'Le niveau d’exigence formelle est pleinement tenu.',
+  ],
+  'tres-bien': [
+    'Quelques compléments de chiffrage suffiraient à parfaire l’ensemble.',
+    'L’architecture formelle est solide ; seuls des détails restent à préciser.',
+  ],
+  bien: [
+    'Affiner les chiffrages manquants permettrait d’atteindre le niveau supérieur.',
+    'La base documentaire est sérieuse ; elle gagnerait à être entièrement bouclée.',
+  ],
+  'assez-bien': [
+    'Un effort ciblé sur le chiffrage et la précision des modalités s’impose.',
+    'Compléter les axes restés sommaires renforcerait nettement la portée du chapitre.',
+  ],
+  passable: [
+    'Les mesures annoncées doivent être chiffrées et détaillées plus rigoureusement.',
+    'Un travail de mise en forme budgétaire et juridique reste nécessaire.',
+  ],
+  insuffisant: [
+    'Le chapitre doit être documenté et chiffré beaucoup plus sérieusement.',
+    'Sans calendrier ni chiffrage précis, ces propositions demeurent difficilement évaluables.',
+  ],
+  'tres-insuffisant': [
+    'Toute la documentation de ce chapitre reste à produire.',
+    'La copie doit être entièrement reprise sur le plan de la précision et du chiffrage.',
+  ],
+}
+
+const VERDICT_GLOBAL_FOND: Readonly<Record<GradeLevel, string>> = {
+  felicitations: 'remarquable sur le fond, qui mérite les félicitations du jury.',
+  'tres-bien': 'très solide sur le fond : cohérente, étayée et convaincante.',
+  bien: 'bonne sur le fond : sérieuse dans l’ensemble, malgré des résultats inégaux selon les domaines.',
+  'assez-bien': 'honnête sur le fond, mais contrastée d’un domaine à l’autre.',
+  passable: 'juste passable sur le fond : les atouts compensent à peine les fragilités relevées.',
+  insuffisant:
+    'insuffisante sur le fond : plusieurs fragilités macroéconomiques ou réserves documentées tirent la moyenne vers le bas.',
+  'tres-insuffisant':
+    'très insuffisante sur le fond : les effets documentés et simulés sont très éloignés du niveau attendu.',
+}
+
+const VERDICT_GLOBAL_FORME: Readonly<Record<GradeLevel, string>> = {
+  felicitations: 'remarquable sur la forme, alliant précision, chiffrage et réalisme juridique.',
+  'tres-bien': 'très solide sur la forme : précise, chiffrée et régulièrement étayée.',
+  bien: 'bonne sur la forme : sérieuse dans l’ensemble, quoique inégalement documentée selon les thèmes.',
+  'assez-bien': 'honnête sur la forme, mais inégale entre couverture des axes et rigueur du chiffrage.',
+  passable: 'juste passable sur la forme : le niveau minimum de précision est atteint, sans plus.',
+  insuffisant:
+    'insuffisante sur la forme : trop d’axes restent sommaires, non chiffrés ou juridiquement fragiles.',
+  'tres-insuffisant':
+    'très insuffisante sur la forme : la documentation et le chiffrage font largement défaut.',
+}
+
+const ATTENDUS_GENERAL_FOND: Readonly<Record<GradeLevel, string>> = {
+  felicitations:
+    'Le jury adresse ses félicitations à %c ; il lui appartiendra désormais de tenir ces engagements dans la durée.',
+  'tres-bien':
+    'Le jury encourage %c à maintenir ce niveau d’exigence et à lever les quelques réserves signalées d’ici l’échéance.',
+  bien: 'Des arbitrages ciblés sur les chapitres les moins bien notés permettraient à %c de viser plus haut.',
+  'assez-bien':
+    '%C gagnerait à corriger les fragilités macroéconomiques ou sectorielles relevées pour consolider l’ensemble du projet.',
+  passable:
+    'Le jury invite %c à retravailler les chapitres pénalisés afin de dégager une trajectoire plus cohérente et mieux étayée.',
+  insuffisant:
+    'Des révisions substantielles sur les principaux points de fragilité s’imposent avant de prétendre à la moyenne.',
+  'tres-insuffisant':
+    'L’ensemble des orientations évaluées appelle une reprise de fond, chapitre après chapitre.',
+}
+
+const ATTENDUS_GENERAL_FORME: Readonly<Record<GradeLevel, string>> = {
+  felicitations:
+    'Le jury salue la rigueur formelle de %c ; cette discipline de présentation devrait rester un standard tout au long de la campagne.',
+  'tres-bien':
+    'Le jury encourage %c à compléter les quelques chiffrages encore manquants pour atteindre un niveau d’exigence exemplaire.',
+  bien: 'Compléter le chiffrage des domaines encore partiellement documentés permettrait à %c de franchir un palier.',
+  'assez-bien':
+    '%C devra fournir un effort supplémentaire de précision, de chiffrage et de sécurisation juridique pour combler les lacunes relevées.',
+  passable:
+    'Le jury invite %c à un travail de fond sur la forme afin de rendre le programme plus précis, mieux chiffré et plus opérationnel.',
+  insuffisant:
+    'Un effort important de documentation, de chiffrage budgétaire et de cadrage juridique est requis avant d’atteindre la moyenne.',
+  'tres-insuffisant':
+    'La copie doit être entièrement documentée et chiffrée pour devenir réellement évaluable.',
+}
+
+/** Rappel synthétique des sous-critères macroéconomiques dans l’appréciation générale. */
+const CRITERES_MACRO_COURT: Readonly<Record<string, string>> = {
+  'eco-f-m1': 'la croissance 2027–2035',
+  'eco-f-m2': 'le PIB potentiel en 2035',
+  'eco-f-m3': 'le chômage 2027–2035',
+  'eco-f-m4': 'le déficit public 2027–2035',
+  'eco-f-m5': 'la dette publique en 2035',
+  'eco-f-m6': 'les inégalités (indice de Gini)',
+  'eco-f-m7': 'la pauvreté relative',
+  'eco-f-pa': 'le pouvoir d’achat médian en 2035',
+  'fin-f-m1': 'le déficit public 2027–2035',
+  'fin-f-m2': 'la dette publique en 2035',
+  'emp-f-m1': 'le chômage 2027–2035',
+  'emp-f-m2': 'l’évolution du chômage 2026–2035',
+  'ret-f-m1': 'leur soutenabilité budgétaire',
+  'ret-f-m2': 'leur équilibre financier à l’horizon 2030–2040',
+}
+
+// --- Avertissements juridiques ----------------------------------------------------------------------------
+
+const LIBELLES_VECTEUR: Readonly<Record<string, string>> = {
+  'revision-constitution': 'une révision de la Constitution',
+  'accord-ue-ou-traite': 'un accord européen ou une révision des traités',
+  'accord-social-ou-lo': 'une négociation avec les partenaires sociaux ou une loi organique',
+}
+
+// --- Helpers typographiques et syntaxiques ----------------------------------------------------------------
+
+/** Énumération française avec « et » final, sans virgule surnuméraire. */
+function list(items: readonly string[]): string {
+  if (items.length <= 1) return items[0] ?? ''
+  return `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`
+}
+
+/** Normalise la typographie française sans altérer le sens ni les identifiants de plages (ex. 2019-2022). */
+function normaliserTypographie(texte: string): string {
+  return texte
+    .replace(/'/g, '’')
+    .replace(/\bOeuvre/g, 'Œuvre')
+    .replace(/\boeuvre/g, 'œuvre')
+    .replace(/(?<=[\s(])-(?=\d)/g, '−')
+    .replace(/[\u00A0 ]+/g, ' ')
+    .trim()
+}
+
+/** Termine une phrase par un point si nécessaire, sans doubler la ponctuation finale. */
+function avecPoint(texte: string): string {
+  const propre = texte.trim()
+  if (!propre) return ''
+  if (propre.endsWith('…')) return propre
+  return /[.!?]$/.test(propre) ? propre : `${propre}.`
 }
 
 /**
- * Cite un titre entre guillemets sans jamais les doubler : un titre déjà guillemeté dans les données
- * (« 100 % Sécu ») est repris tel quel. Réservé aux noms de chiffrages rappelés dans la note globale.
+ * Cite un titre de mesure entre guillemets français sans jamais doubler les guillemets ni
+ * tronquer d’éventuelles parenthèses utiles (montants, horizons).
  */
-function citer(titre: string): string {
-  const propre = nettoyageTitre(titre)
-  return /^[«“"]/.test(propre) ? propre : `« ${propre} »`
+function citerTitre(titre: string): string {
+  const propre = normaliserTypographie(titre)
+  // Si le titre entier forme déjà une unique citation « … », on la conserve telle quelle.
+  const estUniqueCitation =
+    propre.startsWith('«') && propre.endsWith('»') && propre.indexOf('»') === propre.length - 1
+  if (estUniqueCitation) return propre
+
+  const interne = propre
+    .replace(/«\s*/g, '“')
+    .replace(/\s*»/g, '”')
+  // Wrap in `« ${interne} »`.
+  return `« ${interne} »`
+}
+
+/** Cite un intitulé de dimension en remplaçant toute esperluette par « et ». */
+function citerVolet(label: string): string {
+  return citerTitre(label.replace(/\s+&\s+/g, ' et '))
+}
+
+const NOMS_PROPRES_INITIAUX = new Set([
+  'Insee',
+  'Inserm',
+  'France',
+  'Europe',
+  'Espagne',
+  'Allemagne',
+  'Danemark',
+  'Bordeaux',
+  'Paris',
+  'Strasbourg',
+  'Cour',
+  'État',
+  'Sénat',
+  'Parlement',
+  'Constitution',
+  'Sécurité',
+  'Parcoursup',
+  'MaPrimeRénov’',
+  'Visale',
+  'Airbnb',
+  'Kleven',
+  'Piketty',
+  'Schmieder',
+  'Bozio',
+  'Fack',
+  'Cagé',
+  'Lijphart',
+  'Keller',
+  'Barr',
+  'Cahuc',
+  'Jarvis',
+  'Douenne',
+  'Pisani-Ferry',
+  'Collinson',
+  'Kholodilin',
+  'Martin',
+  'Dabla-Norris',
+  'Haavelmo',
+  'Pollak',
+  'Or',
+  'Juhász',
+  'Benhamou',
+  'Evin-Stefanini',
+  'Autorité',
+  'Outre-mer',
+  'Union',
+  'Européenne',
+  'Convention',
+  'République',
+  'Conseil',
+  'EnR',
+  'Enr',
+  'Pisa',
+  'Paje',
+  'Crois',
+])
+
+/**
+ * Décapitalise l’initiale uniquement lorsqu’il ne s’agit ni d’un sigle ni d’un nom propre.
+ * Si le mot commence par un article élidé (`L’`, `D’`), seul l’article est mis en minuscule.
+ */
+function peutDecapitaliser(texte: string): boolean {
+  const propre = texte.trim()
+  if (!propre) return false
+  if (/^[«“"\d−+-]/.test(propre)) return false
+  if (/^[LD]’/.test(propre)) return true
+  const premierMot = propre.split(/[\s,;:()]/)[0] ?? ''
+  if (!premierMot) return false
+  if (NOMS_PROPRES_INITIAUX.has(premierMot)) return false
+  // Sigle : au moins 2 majuscules dans le premier mot (ex. SMIC, AAH, IR/CSG, PPE3, RE2020).
+  const nbMajuscules = (premierMot.match(/[A-ZÀ-ÖØ-Þ]/g) ?? []).length
+  if (nbMajuscules >= 2) return false
+  return true
+}
+
+function decapitaliserSurement(texte: string): string {
+  if (!peutDecapitaliser(texte)) return texte
+  return texte.charAt(0).toLowerCase() + texte.slice(1)
 }
 
 /**
- * Cite un titre sans jamais le poser comme sujet entre guillemets : la proposition est désignée par
- * « la proposition sur … » (titre déjà déterminé : « sur l’ISF climatique, fin de la flat tax ») ou
- * « la proposition de … » (titre en verbe à l’infinitif ou en groupe nominal nu : « de relancer le
- * nucléaire », « d’instaurer des peines plancher »).
+ * Découpe une explication en phrases sans jamais couper sur une abréviation (`et al.`, `M.`,
+ * `Mme.`, `p.`, `cf.`, `art.`, `n°`) ni sur une décimale (`49.3`).
  */
-function propositionEnPhrase(titre: string): string {
-  const brute = nettoyageTitre(titre).replace(/\s+/g, ' ')
-  const commenceParDeterminant =
-    /^(?:l['’]|le |la |les |un |une |des |du |de la |de l['’]|ce |cet |cette |ces |son |sa |ses |mon |ma |mes |notre |nos |votre |vos |leur |leurs |tout |toute |tous |toutes |plusieurs |aucun|aucune |chaque |quelques )/i
-  const phrase = brute.charAt(0).toLowerCase() + brute.slice(1)
-  if (commenceParDeterminant) return `la proposition sur ${phrase}`
-  const elision = /^[aeiouyàâäéèêëîïôöùûüh]/i.test(phrase) ? 'd’' : 'de '
-  return `la proposition ${elision}${phrase}`
-}
-
-/**
- * Libellés de domaine qui appellent un article défini pluriel dans une phrase
- * (« sur les finances publiques », « en affaires étrangères et diplomatie »).
- */
-const LABELS_PLURIELS = new Set(['Finances publiques', 'Affaires étrangères et diplomatie'])
-
-/** Libellé de domaine prêt à être inséré dans une phrase, article compris s’il en faut un. */
-function labelDansPhrase(label: string): string {
-  const base = lowercase(label)
-  return LABELS_PLURIELS.has(label) ? `les ${base}` : base
-}
-
-/** Extrait l’incise chiffrée d’un détail (« … 50 Md€ … ») pour l’ajouter au rappel factuel. */
-function inciseChiffree(detail: string | undefined): string | null {
-  const m = detail?.match(/(\d[\d.,]*(?:\s?Md€|\s?M€)|\d[\d.,]*\s?%)/)
-  return m ? m[1]!.replace(/\s+/g, ' ').trim() : null
+function decouperPhrases(texte: string): string[] {
+  const marqueur = '\u0000'
+  const protege = texte
+    .replace(/\b(et\s+al|cf|art|p|pp|M|Mme|MM|Dr|Pr|st|St)\./g, `$1${marqueur}`)
+    .replace(/(\d)\.(\d)/g, `$1${marqueur}$2`)
+  return protege
+    .split(/(?<=[.!?])\s+/)
+    .map((p) => p.replaceAll(marqueur, '.').trim())
+    .filter(Boolean)
 }
 
 /** Supprime les phrases rigoureusement identiques qui se suivent dans une explication. */
-function sansRepetition(texte: string): string {
-  const phrases = texte.replace(/\s+/g, ' ').trim().split(/(?<=\.)\s+/)
+function sansRepetitionSure(texte: string): string {
+  const phrases = decouperPhrases(normaliserTypographie(texte))
   const gardees: string[] = []
   for (const phrase of phrases) {
     if (gardees.length > 0 && gardees[gardees.length - 1] === phrase) continue
@@ -267,32 +487,296 @@ function sansRepetition(texte: string): string {
   return gardees.join(' ')
 }
 
-/**
- * Condense un détail factuel en une clause courte, lisible au fil du paragraphe. La coupe se fait
- * toujours sur une frontière de mot ou de ponctuation : jamais au milieu d’un mot.
- */
-function resumeClause(detail: string | undefined, max = 130): string | undefined {
-  if (!detail) return undefined
-  const segments = sansRepetition(detail).split(/(?<=\.)\s+/)
-  let texte = segments.shift() ?? ''
-  while (texte.length < Math.min(max - 20, 45) && segments.length > 0) texte += ` ${segments.shift()}`
-  if (texte.length <= max) return texte.replace(/[.;,]\s*$/, '')
+/** Verbes conjugués à la 3e personne employés sans sujet explicite en tête de justification. */
+const VERBES_SANS_SUJET = new Set([
+  'adosse',
+  'agit',
+  'ajoute',
+  'allège',
+  'améliore',
+  'ancre',
+  'apporte',
+  'augmente',
+  'cible',
+  'comble',
+  'comporte',
+  'conforte',
+  'corrige',
+  'crée',
+  'dégrade',
+  'diminue',
+  'donne',
+  'élargit',
+  'encadre',
+  'entraîne',
+  'étend',
+  'expose',
+  'favorise',
+  'freine',
+  'garantit',
+  'génère',
+  'impose',
+  'introduit',
+  'laisse',
+  'limite',
+  'maintient',
+  'met',
+  'modère',
+  'offre',
+  'oriente',
+  'ouvre',
+  'permet',
+  'pèse',
+  'plafonne',
+  'préserve',
+  'prive',
+  'protège',
+  'ralentit',
+  'réaffecte',
+  'recentre',
+  'réduit',
+  'régule',
+  'rejoint',
+  'remplace',
+  'renchérit',
+  'renforce',
+  'répare',
+  'répond',
+  'retire',
+  'risque',
+  'sécurise',
+  'simplifie',
+  'soutient',
+  'stimule',
+  'suit',
+  'supprime',
+  'transfère',
+  'vise',
+])
 
-  const coupe = texte.slice(0, max)
-  const finDePhrase = Math.max(coupe.lastIndexOf('. '), coupe.lastIndexOf('; '))
-  if (finDePhrase > max * 0.6) return `${coupe.slice(0, finDePhrase).replace(/[,;:]\s*$/, '')}…`
-  const finDeClause = coupe.lastIndexOf(',')
-  if (finDeClause > max * 0.6) return `${coupe.slice(0, finDeClause)}…`
-  // À défaut, on recule jusqu’au dernier espace pour ne pas tronquer un mot.
-  const finDeMot = coupe.lastIndexOf(' ')
-  return `${coupe.slice(0, finDeMot > 0 ? finDeMot : max).replace(/[,;:—]\s*$/, '')}…`
+/** Débuts de syntagmes nominaux sans verbe conjugué principal, à raccorder par `:` ou `—`. */
+const DEBUTS_NOMINAUX = [
+  /^transfert social(?=$|[\s,;:.)’])/i,
+  /^investissements? structurants?(?=$|[\s,;:.)’])/i,
+  /^allègement d’impôts(?=$|[\s,;:.)’])/i,
+  /^priorité aux savoirs(?=$|[\s,;:.)’])/i,
+  /^recentrage disciplinaire(?=$|[\s,;:.)’])/i,
+  /^soutien au socle(?=$|[\s,;:.)’])/i,
+  /^réponse directe(?=$|[\s,;:.)’])/i,
+  /^report modal(?=$|[\s,;:.)’])/i,
+  /^consolidation des moyens(?=$|[\s,;:.)’])/i,
+  /^encadrement combiné(?=$|[\s,;:.)’])/i,
+  /^orientation ciblant(?=$|[\s,;:.)’])/i,
+  /^principe de régulation(?=$|[\s,;:.)’])/i,
+  /^levier opérationnel(?=$|[\s,;:.)’])/i,
+  /^relance nucléaire(?=$|[\s,;:.)’])/i,
+  /^trajectoire conforme(?=$|[\s,;:.)’])/i,
+  /^coût d’environ(?=$|[\s,;:.)’])/i,
+  /^retour vers(?=$|[\s,;:.)’])/i,
+  /^effets? (?:favorable|positif|sanitaires?|d’aubaine|réel)(?=$|[\s,;:.)’])/i,
+  /^gain quantitatif(?=$|[\s,;:.)’])/i,
+  /^réduction modeste(?=$|[\s,;:.)’])/i,
+  /^forte hausse(?=$|[\s,;:.)’])/i,
+  /^carences documentées(?=$|[\s,;:.)’])/i,
+  /^dispositif qui(?=$|[\s,;:.)’])/i,
+  /^délais et complexité(?=$|[\s,;:.)’])/i,
+  /^aides en hausse(?=$|[\s,;:.)’])/i,
+  /^non-recours massif(?=$|[\s,;:.)’])/i,
+  /^estimations corrigées(?=$|[\s,;:.)’])/i,
+  /^aucune évaluation directe(?=$|[\s,;:.)’])/i,
+  /^paramètres non publiés(?=$|[\s,;:.)’])/i,
+  /^rendement jugé(?=$|[\s,;:.)’])/i,
+  /^fourchette du solde(?=$|[\s,;:.)’])/i,
+  /^total très supérieur(?=$|[\s,;:.)’])/i,
+  /^économies de postes(?=$|[\s,;:.)’])/i,
+  /^montant non corrigé(?=$|[\s,;:.)’])/i,
+  /^recommandations parlementaires(?=$|[\s,;:.)’])/i,
+  /^impact du programme(?=$|[\s,;:.)’])/i,
+  /^hausse modeste(?=$|[\s,;:.)’])/i,
+  /^revue de nombreuses études(?=$|[\s,;:.)’])/i,
+  /^risque d’accentuer(?=$|[\s,;:.)’])/i,
+  /^pistes de recettes(?=$|[\s,;:.)’])/i,
+  /^coût et solde publiés(?=$|[\s,;:.)’])/i,
+  /^âge de 65 ans(?=$|[\s,;:.)’])/i,
+  /^chiffrage détaillé de(?=$|[\s,;:.)’])/i,
+  /^aucun coût ni financement(?=$|[\s,;:.)’])/i,
+]
+
+function joindreJustification(
+  phrasePrincipale: string,
+  justificationBrute: string | undefined,
+  pronomSujet: 'Elle' | 'Il' = 'Elle',
+): string {
+  const base = avecPoint(phrasePrincipale)
+  if (!justificationBrute) return base
+  let propre = sansRepetitionSure(justificationBrute)
+  if (!propre) return base
+
+  // Évite « La mesure « … ». La mesure reprend… » en remplaçant la reprise nominale par « Elle ».
+  if (
+    pronomSujet === 'Elle' &&
+    /^La mesure\s+/i.test(propre) &&
+    /\bla mesure\b/i.test(phrasePrincipale)
+  ) {
+    propre = propre.replace(/^La mesure\s+/i, 'Elle ')
+    return `${base} ${avecPoint(propre)}`
+  }
+
+  const premierMot = (propre.split(/[\s,;:()]/)[0] ?? '').toLowerCase()
+  const estVerbeSansSujet = VERBES_SANS_SUJET.has(premierMot)
+  if (estVerbeSansSujet) {
+    return `${base} ${pronomSujet} ${decapitaliserSurement(avecPoint(propre))}`
+  }
+
+  const estNominal = DEBUTS_NOMINAUX.some((re) => re.test(propre))
+  if (estNominal) {
+    const sansPointFinal = phrasePrincipale.trim().replace(/[.!?]+$/, '')
+    const aDeuxPoints = sansPointFinal.includes(':') || propre.includes(':')
+    const debutMinuscule = peutDecapitaliser(propre)
+    if (!aDeuxPoints && debutMinuscule) {
+      return `${sansPointFinal} : ${decapitaliserSurement(avecPoint(propre))}`
+    }
+    if (debutMinuscule) {
+      return `${sansPointFinal} — ${decapitaliserSurement(avecPoint(propre))}`
+    }
+    return `${base} ${avecPoint(propre)}`
+  }
+
+  return `${base} ${avecPoint(propre)}`
 }
 
-/** Termine une explication par un point, sans en ajouter un second ni doubler les points de suspension. */
-function avecPoint(texte: string): string {
-  const propre = texte.trim()
-  if (propre.endsWith('…')) return propre
-  return /[.!?]$/.test(propre) ? propre : `${propre}.`
+/** Raccorde la justification COR (`ret-f-m2`) avec virgule ou deux-points selon sa structure. */
+function formulerDetailCor(detailBrut: string): string {
+  const propre = sansRepetitionSure(detailBrut)
+  if (!propre) return ''
+  // Phrase complète avec sujet + verbe (ex. « Les principes de financement sont affirmés… »)
+  if (/^(?:Les |Le |La |L’|Un |Une |Des )/.test(propre) && /\b(?:est|sont|reste|restent|demeure|demeurent)\b/.test(propre)) {
+    return `Concernant l’équilibre des régimes (COR), ${decapitaliserSurement(avecPoint(propre))}`
+  }
+  return `Concernant l’équilibre des régimes (COR) : ${decapitaliserSurement(avecPoint(propre))}`
+}
+
+/** Raccorde la nuance `mitigatedBy` sans rupture syntaxique ni faute de majuscule. */
+function formulerAttenuation(mitigatedBy: string | undefined): string | null {
+  if (!mitigatedBy) return null
+  const propre = normaliserTypographie(mitigatedBy).replace(/\.\s*$/, '')
+  if (!propre) return null
+  if (/^[a-zà-ÿ]/.test(propre)) {
+    return `Ce risque est toutefois partiellement atténué par un élément du programme : ${avecPoint(propre)}`
+  }
+  if (/^(?:Le |La |L’|Les )/.test(propre)) {
+    return `En contrepoint, ${decapitaliserSurement(avecPoint(propre))}`
+  }
+  return `Ce risque est toutefois partiellement atténué par un autre élément du programme : ${decapitaliserSurement(avecPoint(propre))}`
+}
+
+/** Formule en clair un sous-critère macroéconomique avec la valeur simulée exacte. */
+function formulerCritereMacro(criterionId: string, rawLabel: string): string {
+  const label = normaliserTypographie(rawLabel)
+  const extraireParenthese = () => label.match(/\(([^)]+)\)/)?.[1]?.trim() ?? ''
+
+  switch (criterionId) {
+    case 'eco-f-m1': {
+      const val = extraireParenthese().replace('/an', ' par an')
+      return val ? `la croissance moyenne 2027–2035 (${val})` : 'la croissance moyenne 2027–2035'
+    }
+    case 'eco-f-m2': {
+      const val = label.match(/:\s*([+−-]?\d[\d.,]*\s*%)/)?.[1]?.trim() ?? ''
+      return val
+        ? `le PIB potentiel en 2035 (${val} par rapport à la trajectoire sans réforme)`
+        : 'le PIB potentiel en 2035'
+    }
+    case 'eco-f-m3':
+    case 'emp-f-m1': {
+      const val = extraireParenthese()
+      return val
+        ? `le taux de chômage moyen 2027–2035 (${val})`
+        : 'le taux de chômage moyen 2027–2035'
+    }
+    case 'eco-f-m4':
+    case 'fin-f-m1': {
+      const val = extraireParenthese()
+      return val
+        ? `le déficit public moyen 2027–2035 (${val} du PIB)`
+        : 'le déficit public moyen 2027–2035'
+    }
+    case 'eco-f-m5':
+    case 'fin-f-m2': {
+      const val = extraireParenthese()
+      return val ? `la dette publique en 2035 (${val} du PIB)` : 'la dette publique en 2035'
+    }
+    case 'eco-f-m6': {
+      const val = extraireParenthese()
+      return val
+        ? `les inégalités de niveau de vie (indice de Gini à ${val})`
+        : 'les inégalités de niveau de vie'
+    }
+    case 'eco-f-m7': {
+      const val = extraireParenthese()
+      return val ? `le taux de pauvreté relative (${val})` : 'le taux de pauvreté relative'
+    }
+    case 'eco-f-pa': {
+      const val = extraireParenthese().match(/^(\d[\d.,]*)/)?.[1] ?? ''
+      return val
+        ? `le pouvoir d’achat médian à l’horizon 2035 (indice ${val}, base 100 en 2026)`
+        : 'le pouvoir d’achat médian à l’horizon 2035'
+    }
+    case 'emp-f-m2': {
+      const m = extraireParenthese().match(/([+−-]?\d[\d.,]*)\s*pts?/)
+      if (!m) return 'l’évolution du chômage entre 2026 et 2035'
+      const brut = m[1]!
+      const absVal = Number.parseFloat(brut.replace('−', '-').replace(',', '.'))
+      const unite = Math.abs(absVal) < 2 ? 'point' : 'points'
+      return `l’évolution du chômage entre 2026 et 2035 (${brut} ${unite})`
+    }
+    case 'ret-f-m1': {
+      const val = extraireParenthese()
+        .replace('déficit moy.', 'déficit moyen de')
+        .replace(/(\d[\d.,]*\s*%)\s*,/, '$1 du PIB,')
+        .replace('dette 2035', 'dette à')
+      const enrichi = val.includes('dette à') ? `${val} du PIB en 2035` : val
+      return enrichi
+        ? `la soutenabilité macro-budgétaire (${enrichi})`
+        : 'la soutenabilité macro-budgétaire'
+    }
+    case 'ret-f-m2':
+      return 'l’équilibre financier des régimes de retraite à l’horizon 2030–2040'
+    default:
+      return CRITERES_MACRO_COURT[criterionId] ?? decapitaliserSurement(label)
+  }
+}
+
+/** Formulation singulier/pluriel des mesures partageant un verrou juridique. */
+function formulerVerrou(libelle: string, n: number): string {
+  return n > 1 ? `${n} mesures supposent ${libelle}` : `une mesure suppose ${libelle}`
+}
+
+/** Sélection déterministe d’une variante éditoriale. */
+function choisir<T>(liste: readonly T[], index: number): T {
+  return liste[Math.abs(index) % liste.length]!
+}
+
+// --- Structure interne riche (sépare l’affichage en puces de la rédaction du paragraphe) ------------------
+
+type PointKind = 'measure' | 'macro' | 'inaction' | 'pillar' | 'missing-axes'
+
+interface RichPoint {
+  readonly point: ReportCardPoint
+  readonly weight: number
+  readonly kind: PointKind
+  readonly rawJustification?: string
+  readonly mitigatedBy?: string
+  readonly dimensionLabel?: string
+  readonly amplitude?: number
+  readonly macroRawLabel?: string
+  readonly macroDetailText?: string
+}
+
+interface DomainAudit {
+  readonly id: string
+  readonly label: string
+  readonly explication: string
+  readonly verdict: AmountDispute['verdict']
 }
 
 export function createReportCardModule(ctx: ProgramsContext) {
@@ -304,27 +788,23 @@ export function createReportCardModule(ctx: ProgramsContext) {
   const { computeGlobalDomainRanking } = createDomainRankingModule(ctx)
 
   const MAX_POINTS = 6
-  /** Au-dessus de ce ratio score/max, un sous-critère compte comme favorable ; en dessous de SEUIL_BAS, défavorable. */
   const SEUIL_HAUT = 0.6
   const SEUIL_BAS = 0.4
-
-  /** Plafond des montants contestés rappelés dans l’appréciation générale (lisibilité du bulletin). */
   const MAX_AUDITS_GENERAUX = 3
-  /** Nombre minimal de mesures partageant un même verrou pour qu’il soit rappelé dans l’appréciation générale. */
   const SEUIL_VERROU_GENERAL = 8
 
   // --- Extraction des points forts / faibles d’un domaine -------------------------------------------------
 
-  /**
-   * Extrait les éléments qui ont fait monter ou descendre la note d’un domaine, selon le mode actif :
-   * - « fond » : mesures à impact documenté (positif / négatif), sous-critères macro, inaction pénalisée ;
-   * - « forme » : précision, chiffrage et faisabilité (F1/F2/F3) et axes non documentés.
-   */
   function extractPoints(
     ev: CategoryEvaluation,
     mode: EvaluationMode,
-  ): { positives: ReportCardPoint[]; negative: ReportCardPoint[] } {
-    type Entree = { p: ReportCardPoint; weight: number; isMeasured?: boolean; alwaysShown?: boolean }
+  ): {
+    positives: ReportCardPoint[]
+    negative: ReportCardPoint[]
+    richPositives: RichPoint[]
+    richNegative: RichPoint[]
+  } {
+    type Entree = RichPoint & { readonly alwaysShown?: boolean }
     const positifs: Entree[] = []
     const negatifs: Entree[] = []
 
@@ -332,88 +812,126 @@ export function createReportCardModule(ctx: ProgramsContext) {
       for (const dim of ev.substanceEvaluation.dimensions) {
         for (const imp of dim.appliedImpacts) {
           if (imp.weightedContribution === 0) continue
-          const point = {
-            title: imp.label ?? imp.measureTitle,
+          const title = imp.label ?? imp.measureTitle
+          const point: ReportCardPoint = {
+            title,
             detail: `${imp.justification}${
               imp.weightedContribution < 0 && imp.mitigatedBy ? ` Atténué par : ${imp.mitigatedBy}.` : ''
             } (${dim.label})`,
           }
           const cible = imp.weightedContribution > 0 ? positifs : negatifs
-          cible.push({ p: point, weight: Math.abs(imp.weightedContribution), isMeasured: true })
+          cible.push({
+            point,
+            weight: Math.abs(imp.weightedContribution),
+            kind: 'measure',
+            rawJustification: imp.justification,
+            mitigatedBy: imp.weightedContribution < 0 ? imp.mitigatedBy : undefined,
+            dimensionLabel: dim.label,
+            amplitude: imp.amplitude,
+          })
         }
-        // Dimension mixte (ni entièrement simulée, ni entièrement fondée sur les mesures) : la ligne simulée
-        // figure toujours au bulletin, à côté des mesures, du côté où la place sa note.
         const mixte = !dim.isMacro && dim.macroDetail !== undefined
         for (const m of dim.macroDetail ?? []) {
           if (mixte) {
             const cible = m.score >= m.max / 2 ? positifs : negatifs
             cible.push({
-              p: {
+              point: {
                 title: m.label,
                 detail: `${formatNumber(m.score, 1)}/${m.max} points. ${m.detail} (${dim.label})`,
                 criterionId: m.id,
               },
               weight: Math.max(m.score, m.max - m.score),
+              kind: 'macro',
+              macroRawLabel: m.label,
+              macroDetailText: m.detail,
+              dimensionLabel: dim.label,
               alwaysShown: true,
             })
             continue
           }
           const ratio = m.max > 0 ? m.score / m.max : 0.5
-          if (ratio >= SEUIL_HAUT)
-            positifs.push({ p: { title: m.label, criterionId: m.id }, weight: ratio * m.max })
-          else if (ratio <= SEUIL_BAS)
-            negatifs.push({ p: { title: m.label, criterionId: m.id }, weight: (1 - ratio) * m.max })
+          if (ratio >= SEUIL_HAUT) {
+            positifs.push({
+              point: { title: m.label, criterionId: m.id },
+              weight: ratio * m.max,
+              kind: 'macro',
+              macroRawLabel: m.label,
+              macroDetailText: m.detail,
+              dimensionLabel: dim.label,
+            })
+          } else if (ratio <= SEUIL_BAS) {
+            negatifs.push({
+              point: { title: m.label, criterionId: m.id },
+              weight: (1 - ratio) * m.max,
+              kind: 'macro',
+              macroRawLabel: m.label,
+              macroDetailText: m.detail,
+              dimensionLabel: dim.label,
+            })
+          }
         }
         if (dim.inactionPenaltyApplied) {
           negatifs.push({
-            p: {
+            point: {
               title: `Statu quo assumé sur « ${dim.label} »`,
               detail:
                 'Une pénalité d’inaction (−10 %) s’applique face à un problème structurel non traité par choix programmatique.',
             },
             weight: 0.5,
+            kind: 'inaction',
+            dimensionLabel: dim.label,
           })
         }
       }
     } else {
       for (const pilier of ev.formalEvaluation.pillars) {
         const ratio = pilier.score / pilier.max
-        const point = { title: pilier.title, detail: pilier.description }
-        if (ratio >= SEUIL_HAUT) positifs.push({ p: point, weight: ratio })
-        else if (ratio <= SEUIL_BAS) negatifs.push({ p: point, weight: 1 - ratio })
+        const point: ReportCardPoint = { title: pilier.title, detail: pilier.description }
+        if (ratio >= SEUIL_HAUT) {
+          positifs.push({ point, weight: ratio, kind: 'pillar' })
+        } else if (ratio <= SEUIL_BAS) {
+          negatifs.push({ point, weight: 1 - ratio, kind: 'pillar' })
+        }
       }
       const nbAxes = PROGRAM_CATEGORIES_BY_ID[ev.categoryId].axes.length
       const manquants = nbAxes - ev.ratios.documentedAxes
       if (manquants > 0) {
         negatifs.push({
-          p: {
+          point: {
             title: `${manquants} axe${manquants > 1 ? 's' : ''} sur ${nbAxes} non documenté${manquants > 1 ? 's' : ''}`,
             detail: 'Aucune proposition retrouvée dans les sources publiques.',
           },
           weight: manquants / nbAxes,
+          kind: 'missing-axes',
         })
       }
     }
 
-    const trier = (l: Entree[]) => {
-      const tries = [...l].sort((a, b) => b.weight - a.weight)
-      // Préserver les mesures concrètes dans le bulletin : au plus quatre places leur sont réservées,
-      // le solde allant aux signaux macro/inaction. Les nouveaux détails distributionnels ne doivent
-      // pas évincer silencieusement une mesure comme l'exit tax.
-      const mesures = tries.filter((x) => x.isMeasured).slice(0, 4)
+    const trier = (liste: Entree[]): Entree[] => {
+      const tries = [...liste].sort((a, b) => b.weight - a.weight)
+      // Au plus 4 places réservées aux mesures concrètes pour ne pas laisser les détails macro
+      // évincer silencieusement une mesure structurante comme l’exit tax.
+      const mesures = tries.filter((x) => x.kind === 'measure').slice(0, 4)
       const autres = tries
-        .filter((x) => !x.isMeasured)
+        .filter((x) => x.kind !== 'measure')
         .sort((a, b) => Number(b.alwaysShown ?? false) - Number(a.alwaysShown ?? false))
         .slice(0, MAX_POINTS - mesures.length)
       return [...mesures, ...autres]
         .sort((a, b) => b.weight - a.weight)
         .slice(0, MAX_POINTS)
-        .map((x) => x.p)
     }
-    return { positives: trier(positifs), negative: trier(negatifs) }
+
+    const richPositives = trier(positifs)
+    const richNegative = trier(negatifs)
+    return {
+      positives: richPositives.map((x) => x.point),
+      negative: richNegative.map((x) => x.point),
+      richPositives,
+      richNegative,
+    }
   }
 
-  /** Vrai si la note vient des chiffres simulés : hors dimensions calculées sur la trajectoire (en tout ou partie), les mesures évaluées ne sont pas elles-mêmes « très insuffisantes ». */
+  /** Vrai si la note vient des chiffres simulés : hors dimensions calculées sur la trajectoire, les mesures évaluées ne sont pas elles-mêmes « très insuffisantes ». */
   function isLoweredBySimulatedNumbers(dimensions: readonly SubstanceDimensionSubScore[]): boolean {
     const mesures = dimensions.filter((d) => d.macroDetail === undefined)
     if (mesures.length === dimensions.length) return false
@@ -423,10 +941,14 @@ export function createReportCardModule(ctx: ProgramsContext) {
     return degreeGradeLabel(note).level !== 'tres-insuffisant'
   }
 
-  function domainOpening(mention: DegreeGrade, simulee: boolean): string {
-    return mention.level === 'tres-insuffisant' && simulee
-      ? OUVERTURE_CHIFFRES_SIMULES
-      : OUVERTURE[mention.level]
+  function domainOpeningFond(
+    mention: DegreeGrade,
+    simulee: boolean,
+    voix: Voix,
+    variante: number,
+  ): string {
+    if (mention.level === 'tres-insuffisant' && simulee) return OUVERTURE_CHIFFRES_SIMULES
+    return accorder(choisir(OUVERTURE_FOND[mention.level], variante), voix)
   }
 
   // --- Accès aux mesures documentées et aux audits --------------------------------------------------------
@@ -438,24 +960,77 @@ export function createReportCardModule(ctx: ProgramsContext) {
     return ctx.thematicPrograms[categoryId]?.measuresByCandidate[candidatId] ?? []
   }
 
-  /** Audits de crédibilité des chiffrages du candidat, indexés par identifiant de mesure du modèle. */
-  function auditsDuCandidat(candidatId: CandidateId): ReadonlyMap<string, AmountDispute> {
-    const index = new Map<string, AmountDispute>()
+  /** Audits de crédibilité contestés ou hors fourchette du candidat (jamais les annonces confirmées). */
+  function auditsDuCandidat(
+    candidatId: CandidateId,
+  ): ReadonlyMap<string, { label: string; dispute: AmountDispute }> {
+    const index = new Map<string, { label: string; dispute: AmountDispute }>()
     const candidat = CANDIDATES.find((c) => c.id === candidatId)
     for (const mesure of candidat?.measures ?? []) {
-      if (mesure.dispute) index.set(mesure.id, mesure.dispute)
+      if (mesure.dispute && mesure.dispute.verdict !== 'annonce-confirmee') {
+        index.set(mesure.id, { label: mesure.label, dispute: mesure.dispute })
+      }
     }
     return index
   }
 
-  // --- Avertissements du domaine : réglementation, capacités, audits ---------------------------------------
+  /** Audits rattachés au domaine, dédoublonnés par mesure du modèle et triés par gravité. */
+  function auditsDuDomaine(
+    categoryId: ProgramCategoryId,
+    candidatId: CandidateId,
+  ): readonly DomainAudit[] {
+    const audits = auditsDuCandidat(candidatId)
+    if (audits.size === 0) return []
+    const vus = new Set<string>()
+    const res: DomainAudit[] = []
+    for (const m of mesuresDuDomaine(categoryId, candidatId)) {
+      for (const id of m.modelMeasures ?? []) {
+        if (vus.has(id)) continue
+        const entree = audits.get(id)
+        if (!entree) continue
+        vus.add(id)
+        res.push({
+          id,
+          label: entree.label,
+          explication: entree.dispute.explanation,
+          verdict: entree.dispute.verdict,
+        })
+      }
+    }
+    return res.sort(
+      (a, b) => Number(b.verdict === 'hors-fourchette') - Number(a.verdict === 'hors-fourchette'),
+    )
+  }
 
-  /**
-   * Relève les freins réglementaires et de mise en oeuvre d’un domaine. La réglementation existante n’est
-   * pas rejetée — elle n’est pas figée et peut évoluer — mais les verrous (Constitution, traités européens,
-   * négociation sociale) et les difficultés matérielles sont signalés franchement.
-   */
-  function alerteReglementaire(ev: CategoryEvaluation): string | null {
+  function formulerAuditDomaine(audit: DomainAudit): string {
+    const amorce =
+      audit.verdict === 'hors-fourchette'
+        ? `Sur le plan budgétaire, l’audit de crédibilité juge le chiffrage de ${citerTitre(audit.label)} hors de la fourchette plausible.`
+        : `S’agissant du chiffrage, l’audit de crédibilité relève des incertitudes sur ${citerTitre(audit.label)}.`
+    return joindreJustification(amorce, audit.explication, 'Il')
+  }
+
+  /** Chiffrages « hors fourchette » uniques du candidat, lus directement sur le référentiel modèle. */
+  function auditsGravesGeneraux(candidatId: CandidateId): {
+    total: number
+    exemples: readonly string[]
+  } {
+    const candidat = CANDIDATES.find((c) => c.id === candidatId)
+    const graves = (candidat?.measures ?? []).filter(
+      (m) => m.dispute?.verdict === 'hors-fourchette',
+    )
+    return {
+      total: graves.length,
+      exemples: graves.slice(0, MAX_AUDITS_GENERAUX).map((m) => m.label),
+    }
+  }
+
+  // --- Contraintes juridiques et capacités de mise en œuvre -----------------------------------------------
+
+  function alerteReglementaire(
+    ev: CategoryEvaluation,
+    variante: number,
+  ): string | null {
     const mesures = mesuresDuDomaine(ev.categoryId, ev.candidateId)
     if (mesures.length === 0) return null
     const verrous = new Map<string, number>()
@@ -472,145 +1047,360 @@ export function createReportCardModule(ctx: ProgramsContext) {
       const plusForts = [...verrous.entries()]
         .sort((a, b) => b[1] - a[1])
         .slice(0, 2)
-        .map(([libelle, n]) =>
-          n > 1 ? `${n} mesures supposent ${libelle}` : `une mesure suppose ${libelle}`,
-        )
-      phrases.push(
-        `Sur le plan réglementaire, ${list(plusForts)}. Le droit en vigueur n’est pas figé et peut évoluer, mais ces conditions devront être réunies explicitement avant toute mise en oeuvre crédible.`,
-      )
+        .map(([libelle, n]) => formulerVerrou(libelle, n))
+      const modeles = [
+        `Sur le plan juridique, ${list(plusForts)} — des évolutions possibles, mais qui devront être formellement obtenues avant toute mise en œuvre.`,
+        `Côté faisabilité juridique, ${list(plusForts)}, autant de préalables à sécuriser pour rendre le dispositif effectif.`,
+        `La mise en œuvre reste conditionnée sur le plan juridique (${list(plusForts)}), un cadre évolutif mais non acquis d’avance.`,
+      ]
+      phrases.push(choisir(modeles, variante))
     }
-    if (contrainteMajeure >= 3 || tensionCapacite >= Math.ceil(mesures.length * 0.6)) {
-      const motif =
-        contrainteMajeure >= 3
-          ? 'des capacités administratives et industrielles limitées'
-          : 'des tensions de montée en charge (recrutements, formations, chaînes industrielles)'
+    if (contrainteMajeure >= 3) {
       phrases.push(
-        `Plusieurs mesures se heurteront par ailleurs à ${motif}, difficulté que le jury invite à ne pas sous-estimer.`,
+        choisir(
+          [
+            'Des contraintes administratives et industrielles majeures pèseront également sur l’exécution.',
+            'L’exécution se heurtera par ailleurs à des capacités administratives et industrielles fortement limitées.',
+          ],
+          variante,
+        ),
+      )
+    } else if (tensionCapacite >= Math.ceil(mesures.length * 0.6)) {
+      phrases.push(
+        choisir(
+          [
+            'Des tensions de montée en charge (recrutements, formations, filières industrielles) sont aussi à anticiper.',
+            'Le déploiement exigera de lever des tensions notables de capacité (recrutements, formations, chaînes industrielles).',
+          ],
+          variante,
+        ),
       )
     }
     return phrases.length > 0 ? phrases.join(' ') : null
   }
 
-  /** Audits de crédibilité attachés aux mesures chiffrées du domaine (montants contestés, hors fourchette). */
-  function auditsDuDomaine(
-    categoryId: ProgramCategoryId,
-    candidatId: CandidateId,
-  ): readonly { titre: string; explication: string; verdict: string }[] {
-    const audits = auditsDuCandidat(candidatId)
-    if (audits.size === 0) return []
-    const vues: { titre: string; explication: string; verdict: string }[] = []
-    for (const m of mesuresDuDomaine(categoryId, candidatId)) {
-      for (const id of m.modelMeasures ?? []) {
-        const audit = audits.get(id)
-        if (!audit) continue
-        vues.push({
-          titre: nettoyageTitre(m.title),
-          explication: audit.explanation,
-          verdict: audit.verdict,
-        })
+  // --- Appréciation d’un domaine : mode « fond » ----------------------------------------------------------
+
+  function formulerPointMacro(rp: RichPoint): string {
+    const id = rp.point.criterionId ?? ''
+    return formulerCritereMacro(id, rp.macroRawLabel ?? rp.point.title)
+  }
+
+  function domainAssessmentFond(args: {
+    ouverture: string
+    scoreOutOf100: number
+    mention: DegreeGrade
+    richPositives: readonly RichPoint[]
+    richNegative: readonly RichPoint[]
+    reglementaire: string | null
+    audits: readonly DomainAudit[]
+    variante: number
+  }): string {
+    const {
+      ouverture,
+      scoreOutOf100,
+      mention,
+      richPositives,
+      richNegative,
+      reglementaire,
+      audits,
+      variante,
+    } = args
+    const phrases: string[] = [ouverture]
+
+    if (richPositives.length === 0 && richNegative.length === 0) {
+      const neutralPhrases: string[] = [
+        mention.level === 'passable'
+          ? 'Chapitre neutre sur le fond : aucune mesure documentée dans ce domaine n’emporte d’effet positif ou négatif clairement établi par les références retenues ; la note demeure ainsi proche du niveau tendanciel de référence.'
+          : `${ouverture} Aucune mesure documentée dans ce domaine n’emporte d’effet positif ou négatif clairement établi par les références retenues.`,
+      ]
+      if (audits.length > 0) neutralPhrases.push(formulerAuditDomaine(audits[0]!))
+      if (reglementaire) neutralPhrases.push(reglementaire)
+      neutralPhrases.push(
+        mention.level === 'passable'
+          ? 'Des éléments plus précis et documentés permettraient de faire évoluer cette évaluation.'
+          : choisir(CONCLUSION_FOND[mention.level], variante),
+      )
+      return neutralPhrases.join(' ')
+    }
+
+    const premierPositif = richPositives[0]
+    const premierNegatif = richNegative[0]
+    let aEnoncePositif = false
+
+    if (premierPositif) {
+      aEnoncePositif = true
+      const deuxiemePositif = richPositives[1]
+
+      if (premierPositif.kind === 'macro' && deuxiemePositif?.kind === 'macro') {
+        const qualif = scoreOutOf100 >= 65 ? 'solides' : 'favorables'
+        phrases.push(
+          `Les résultats simulés sont ${qualif} sur ${formulerPointMacro(premierPositif)} ainsi que sur ${formulerPointMacro(deuxiemePositif)}.`,
+        )
+        const cor = [premierPositif, deuxiemePositif].find(
+          (p) => p.point.criterionId === 'ret-f-m2' && p.macroDetailText,
+        )
+        if (cor?.macroDetailText) {
+          phrases.push(formulerDetailCor(cor.macroDetailText))
+        }
+      } else if (premierPositif.kind === 'macro') {
+        phrases.push(
+          `Les résultats simulés sont favorables sur ${formulerPointMacro(premierPositif)}.`,
+        )
+        if (premierPositif.point.criterionId === 'ret-f-m2' && premierPositif.macroDetailText) {
+          phrases.push(formulerDetailCor(premierPositif.macroDetailText))
+        }
+      } else {
+        const titre = citerTitre(premierPositif.point.title)
+        const fort = scoreOutOf100 >= 60 && (premierPositif.amplitude ?? 0) >= 1
+        const intro = fort
+          ? choisir(
+              [
+                `On retient favorablement la mesure ${titre}.`,
+                `Le bilan s’appuie notamment sur la mesure ${titre}.`,
+                `La mesure ${titre} constitue un point d’appui solide.`,
+              ],
+              variante,
+            )
+          : choisir(
+              [
+                `On relève positivement la mesure ${titre}.`,
+                `La mesure ${titre} apporte un élément favorable.`,
+                `Un point positif ressort autour de la mesure ${titre}.`,
+              ],
+              variante,
+            )
+        phrases.push(joindreJustification(intro, premierPositif.rawJustification, 'Elle'))
+      }
+
+      // 2e positif uniquement s’il n’est pas déjà fusionné en macro et s’il a un titre distinct
+      // du 1er positif ET du 1er négatif (pour éviter toute contradiction sur les mesures ambivalentes).
+      if (
+        !(premierPositif.kind === 'macro' && deuxiemePositif?.kind === 'macro') &&
+        deuxiemePositif &&
+        deuxiemePositif.point.title !== premierPositif.point.title &&
+        deuxiemePositif.point.title !== premierNegatif?.point.title
+      ) {
+        if (deuxiemePositif.kind === 'macro') {
+          phrases.push(
+            `La trajectoire est également favorable sur ${formulerPointMacro(deuxiemePositif)}.`,
+          )
+        } else {
+          const titre2 = citerTitre(deuxiemePositif.point.title)
+          phrases.push(
+            choisir(
+              [
+                `On peut également relever la mesure ${titre2}.`,
+                `La mesure ${titre2} va aussi dans le bon sens.`,
+                `S’y ajoute la mesure ${titre2}.`,
+              ],
+              variante,
+            ),
+          )
+        }
       }
     }
-    return vues.sort(
-      (a, b) => Number(b.verdict === 'hors-fourchette') - Number(a.verdict === 'hors-fourchette'),
-    )
+
+    if (premierNegatif) {
+      const connecteur = aEnoncePositif
+        ? choisir(['En revanche,', 'À l’inverse,', 'Toutefois,'], variante)
+        : null
+      const deuxiemeNegatif = richNegative[1]
+
+      if (premierNegatif.kind === 'macro' && deuxiemeNegatif?.kind === 'macro') {
+        const amorce = connecteur
+          ? `${connecteur} la trajectoire simulée reste pénalisée sur`
+          : 'La trajectoire simulée reste pénalisée sur'
+        phrases.push(
+          `${amorce} ${formulerPointMacro(premierNegatif)} ainsi que sur ${formulerPointMacro(deuxiemeNegatif)}.`,
+        )
+        const cor = [premierNegatif, deuxiemeNegatif].find(
+          (p) => p.point.criterionId === 'ret-f-m2' && p.macroDetailText,
+        )
+        if (cor?.macroDetailText) {
+          phrases.push(formulerDetailCor(cor.macroDetailText))
+        }
+      } else if (premierNegatif.kind === 'macro') {
+        const amorce = connecteur
+          ? `${connecteur} la trajectoire simulée accuse un retrait sur`
+          : 'La trajectoire simulée accuse un retrait sur'
+        phrases.push(`${amorce} ${formulerPointMacro(premierNegatif)}.`)
+        if (premierNegatif.point.criterionId === 'ret-f-m2' && premierNegatif.macroDetailText) {
+          phrases.push(formulerDetailCor(premierNegatif.macroDetailText))
+        }
+      } else if (premierNegatif.kind === 'inaction') {
+        const volet = citerVolet(premierNegatif.dimensionLabel ?? '')
+        const amorce = connecteur ? `${connecteur} le` : 'Le'
+        phrases.push(
+          `${amorce} statu quo assumé sur le volet ${volet} est pénalisé (−10 %), faute de réponse à un problème structurel identifié.`,
+        )
+      } else {
+        const memeTitreQuePremierPositif =
+          premierPositif !== undefined &&
+          premierNegatif.point.title === premierPositif.point.title
+        const presentDansPositifs = richPositives.some(
+          (p) => p.point.title === premierNegatif.point.title,
+        )
+        const titre = citerTitre(premierNegatif.point.title)
+        const volet = premierNegatif.dimensionLabel
+          ? citerVolet(premierNegatif.dimensionLabel)
+          : null
+
+        let phraseNeg: string
+        if (memeTitreQuePremierPositif) {
+          const intro = volet
+            ? `Cette même mesure comporte toutefois un revers sur le volet ${volet}.`
+            : 'Cette même mesure comporte toutefois un revers documenté.'
+          phraseNeg = joindreJustification(intro, premierNegatif.rawJustification, 'Elle')
+        } else if (presentDansPositifs) {
+          const intro = volet
+            ? `La mesure ${titre} présente un bilan ambivalent : favorable sur un premier plan, elle appelle en revanche des réserves sur le volet ${volet}.`
+            : `La mesure ${titre} présente un bilan ambivalent et appelle des réserves.`
+          phraseNeg = joindreJustification(intro, premierNegatif.rawJustification, 'Elle')
+        } else if (connecteur) {
+          const intro = choisir(
+            [
+              `${connecteur} la mesure ${titre} suscite des réserves.`,
+              `${connecteur} le bilan est fragilisé par la mesure ${titre}.`,
+              `${connecteur} la mesure ${titre} pèse sur l’évaluation.`,
+            ],
+            variante,
+          )
+          phraseNeg = joindreJustification(intro, premierNegatif.rawJustification, 'Elle')
+        } else {
+          const intro = choisir(
+            [
+              `Les principales réserves portent sur la mesure ${titre}.`,
+              `Le bilan est principalement pénalisé par la mesure ${titre}.`,
+              `La mesure ${titre} pèse directement sur la note.`,
+            ],
+            variante,
+          )
+          phraseNeg = joindreJustification(intro, premierNegatif.rawJustification, 'Elle')
+        }
+        phrases.push(phraseNeg)
+        const attenuation = formulerAttenuation(premierNegatif.mitigatedBy)
+        if (attenuation) phrases.push(attenuation)
+      }
+
+      if (
+        !(premierNegatif.kind === 'macro' && deuxiemeNegatif?.kind === 'macro') &&
+        deuxiemeNegatif &&
+        deuxiemeNegatif.point.title !== premierNegatif.point.title
+      ) {
+        if (deuxiemeNegatif.kind === 'macro') {
+          phrases.push(
+            `La trajectoire simulée accuse aussi un retrait sur ${formulerPointMacro(deuxiemeNegatif)}.`,
+          )
+        } else if (deuxiemeNegatif.kind === 'inaction') {
+          const volet2 = citerVolet(deuxiemeNegatif.dimensionLabel ?? '')
+          phrases.push(`Le statu quo assumé sur le volet ${volet2} pèse également sur la note.`)
+        } else {
+          const titre2 = citerTitre(deuxiemeNegatif.point.title)
+          phrases.push(
+            choisir(
+              [
+                `La mesure ${titre2} appelle également des réserves.`,
+                `Le choix ${titre2} pèse par ailleurs sur la note.`,
+              ],
+              variante,
+            ),
+          )
+        }
+      }
+    }
+
+    if (audits.length > 0) phrases.push(formulerAuditDomaine(audits[0]!))
+    if (reglementaire) phrases.push(reglementaire)
+    phrases.push(choisir(CONCLUSION_FOND[mention.level], variante))
+    return phrases.join(' ')
   }
 
-  // --- Appréciation d’un domaine ---------------------------------------------------------------------------
+  // --- Appréciation d’un domaine : mode « forme » ---------------------------------------------------------
 
-  /**
-   * Désignation d’un point dans une phrase : objet économique en clair pour un critère chiffré,
-   * proposition mise en phrase (« la proposition sur … ») sinon — jamais un intitulé cité comme sujet.
-   */
-  function designation(point: ReportCardPoint): { quoi: string; estMacro: boolean } {
-    const macro = point.criterionId ? CRITERES_MACRO[point.criterionId] : undefined
-    if (macro) return { quoi: macro, estMacro: true }
-    return { quoi: propositionEnPhrase(point.title), estMacro: false }
-  }
-
-  function domainAssessment(args: {
-    ouverture: string
+  function domainAssessmentForme(args: {
+    ev: CategoryEvaluation
     voix: Voix
     mention: DegreeGrade
-    positifs: readonly ReportCardPoint[]
-    negatifs: readonly ReportCardPoint[]
+    audits: readonly DomainAudit[]
     reglementaire: string | null
-    audits: readonly { titre: string; explication: string; verdict: string }[]
+    variante: number
   }): string {
-    const { ouverture, voix, mention, positifs, negatifs, reglementaire, audits } = args
-    const phrases = [ouverture]
-    const nomMajuscule = voix.nom.charAt(0).toUpperCase() + voix.nom.slice(1)
+    const { ev, voix, mention, audits, reglementaire, variante } = args
+    const phrases: string[] = [accorder(choisir(OUVERTURE_FORME[mention.level], variante), voix)]
 
-    if (positifs.length > 0) {
-      const premier = positifs[0]!
-      const { quoi, estMacro } = designation(premier)
-      const clause = resumeClause(premier.detail)
-      if (estMacro) {
-        // Critère chiffré de la trajectoire simulée : on nomme l’objet économique, sans citer le graphique.
-        const badge = inciseChiffree(premier.detail)
+    const mesures = mesuresDuDomaine(ev.categoryId, ev.candidateId)
+    const nbAxes = PROGRAM_CATEGORIES_BY_ID[ev.categoryId].axes.length
+    const nbDoc = ev.ratios.documentedAxes
+    const nbBudgetaires = mesures.filter((m) => m.costingLevel !== 'sans-objet').length
+    const nbChiffres = ev.ratios.costedAxes
+    const f1 = ev.formalEvaluation.pillars[0]
+    const f3 = ev.formalEvaluation.pillars[2]
+    const ratioF1 = f1 && f1.max > 0 ? f1.score / f1.max : 0
+    const ratioF3 = f3 && f3.max > 0 ? f3.score / f3.max : 0
+
+    // F1 : couverture et précision
+    let f1Favorable = false
+    if (nbDoc === nbAxes) {
+      f1Favorable = ratioF1 >= 0.55
+      phrases.push(
+        ratioF1 >= 0.7
+          ? `Les ${nbAxes} axes du thème sont tous couverts avec un bon niveau de précision.`
+          : `Les ${nbAxes} axes du thème sont documentés, même si plusieurs restent formulés à un stade encore général.`,
+      )
+    } else if (nbDoc === 0) {
+      phrases.push(
+        `Aucun des ${nbAxes} axes du thème n’est documenté dans les sources publiques consultées.`,
+      )
+    } else if (nbDoc === 1) {
+      phrases.push(
+        `Seul 1 axe sur ${nbAxes} est documenté dans les sources publiques consultées.`,
+      )
+    } else {
+      f1Favorable = ratioF1 >= 0.6
+      const manquants = nbAxes - nbDoc
+      const precision =
+        ratioF1 >= 0.7
+          ? 'avec des mesures généralement précises'
+          : manquants >= Math.ceil(nbAxes / 3)
+            ? `laissant ${manquants} axes sans proposition identifiée`
+            : 'avec un niveau de détail encore inégal'
+      phrases.push(`${nbDoc} axes sur ${nbAxes} sont documentés (${precision}).`)
+    }
+
+    // F2 : chiffrage budgétaire
+    if (nbBudgetaires > 0) {
+      const f2Ratio = nbChiffres / nbBudgetaires
+      if (nbChiffres === 0) {
+        const amorce = f1Favorable ? 'En revanche, aucun' : 'De plus, aucun'
         phrases.push(
-          `On retient très favorablement les résultats obtenus sur ${quoi}${badge ? ` (${badge})` : ''}.`,
+          `${amorce} des ${nbBudgetaires} axes à incidence budgétaire ne comporte de chiffrage.`,
         )
+      } else if (nbChiffres === 1) {
+        const amorce = f1Favorable ? 'En revanche, seul' : 'Par ailleurs, seul'
+        phrases.push(
+          `${amorce} 1 axe sur ${nbBudgetaires} à incidence budgétaire est chiffré.`,
+        )
+      } else if (f2Ratio >= 0.7) {
+        const amorce = f1Favorable ? 'Le chiffrage est également solide :' : 'En revanche, le chiffrage tient la route :'
+        phrases.push(`${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés.`)
       } else {
-        const badge = inciseChiffree(premier.detail)
-        const rappel = badge ? `${quoi} (${badge})` : quoi
-        phrases.push(
-          clause
-            ? `On retient très favorablement ${rappel} : ${avecPoint(clause)}`
-            : `On retient très favorablement ${rappel}.`,
-        )
-      }
-      if (positifs.length > 1) {
-        const autre = positifs[1]!
-        const design = designation(autre)
-        phrases.push(
-          design.estMacro
-            ? `Les résultats sont également solides sur ${design.quoi}.`
-            : `${nomMajuscule} traite également correctement ${design.quoi}.`,
-        )
+        const amorce = f1Favorable ? 'En revanche, le chiffrage demeure incomplet :' : 'Le chiffrage demeure lui aussi partiel :'
+        phrases.push(`${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés.`)
       }
     }
 
-    if (negatifs.length > 0) {
-      const premier = negatifs[0]!
-      const { quoi, estMacro } = designation(premier)
-      const clause = resumeClause(premier.detail)
-      if (estMacro) {
-        phrases.push(`En revanche, la copie souffre de lacunes notables sur ${quoi}.`)
-      } else {
-        phrases.push(
-          clause
-            ? `En revanche, la copie souffre d’un déficit notable sur ${quoi} : ${avecPoint(clause)}`
-            : `En revanche, la copie souffre d’un déficit notable sur ${quoi}.`,
-        )
-      }
-      if (negatifs.length > 1) {
-        const autre = negatifs[1]!
-        const design = designation(autre)
-        phrases.push(
-          design.estMacro
-            ? `Le décalage est également marqué sur ${design.quoi}.`
-            : `Le correcteur relève de surcroît ${design.quoi}, qui aurait dû être traité avec davantage de précision.`,
-        )
-      }
+    // F3 : faisabilité juridique et exécution
+    if (reglementaire) {
+      phrases.push(reglementaire)
+    } else if (nbDoc > 0 && ratioF3 >= 0.7) {
+      phrases.push(
+        'Les mesures documentées s’appuient majoritairement sur des leviers législatifs ou réglementaires directs.',
+      )
     }
 
-    if (audits.length > 0) {
-      const grave = audits.find((a) => a.verdict === 'hors-fourchette') ?? audits[0]!
-      const amorce =
-        grave.verdict === 'hors-fourchette'
-          ? 'L’audit de crédibilité juge enfin ce montant hors de la fourchette plausible'
-          : 'L’audit de crédibilité discute enfin ce montant'
-      phrases.push(`${amorce} : ${citer(grave.titre)} — ${avecPoint(grave.explication)}`)
-    }
-
-    if (reglementaire) phrases.push(reglementaire)
-
-    const fort =
-      mention.level === 'felicitations' ||
-      mention.level === 'tres-bien' ||
-      mention.level === 'bien' ||
-      mention.level === 'assez-bien'
-    phrases.push(fort ? ATTENDUS_FORT[mention.level] : ATTENDUS_FAIBLE[mention.level])
+    if (audits.length > 0) phrases.push(formulerAuditDomaine(audits[0]!))
+    phrases.push(choisir(CONCLUSION_FORME[mention.level], variante))
     return phrases.join(' ')
   }
 
@@ -631,86 +1421,164 @@ export function createReportCardModule(ctx: ProgramsContext) {
     if (total === 0) return null
     const [plusFreinant, nombre] = [...verrous.entries()].sort((a, b) => b[1] - a[1])[0]!
     if (nombre < SEUIL_VERROU_GENERAL) return null
-    return `Le jury attire l’attention sur un point de méthode : ${nombre} des mesures recensées supposent ${plusFreinant}. Ce cadre juridique n’est pas figé et peut évoluer, mais son évolution conditionne une part importante du programme : elle devra être conduite avec constance et ne peut être tenue pour acquise.`
+    return `Sur le plan de la méthode, ${nombre} mesures recensées supposent ${plusFreinant}. Ce cadre juridique n’est pas figé et peut évoluer, mais il conditionne une part importante du programme et ne peut être tenu pour acquis.`
   }
 
-  /** Audits « hors fourchette » du candidat (chiffrages phares fragiles), plafonnés. */
-  function auditsGravesGeneraux(candidatId: CandidateId): readonly { titre: string }[] {
-    const audits = auditsDuCandidat(candidatId)
-    if (audits.size === 0) return []
-    const vues: { titre: string; grave: boolean }[] = []
-    for (const cat of PROGRAM_CATEGORIES) {
-      for (const m of mesuresDuDomaine(cat.id, candidatId)) {
-        for (const id of m.modelMeasures ?? []) {
-          const audit = audits.get(id)
-          if (!audit) continue
-          vues.push({ titre: nettoyageTitre(m.title), grave: audit.verdict === 'hors-fourchette' })
-        }
-      }
+  /** Décrit la faiblesse ou la force formelle dominante d’un ensemble de domaines (mode « forme »). */
+  function qualifierCauseForme(
+    domaines: readonly DomainReportCard[],
+    evalParDomaine: ReadonlyMap<ProgramCategoryId, CategoryEvaluation>,
+    cote: 'fort' | 'faible',
+  ): string {
+    const compteurs = { F1: 0, F2: 0, F3: 0 }
+    for (const d of domaines) {
+      const ev = evalParDomaine.get(d.id)
+      if (!ev) continue
+      const piliers = [...ev.formalEvaluation.pillars].map((p) => ({
+        id: p.id,
+        ratio: p.max > 0 ? p.score / p.max : 0,
+      }))
+      piliers.sort((a, b) => (cote === 'fort' ? b.ratio - a.ratio : a.ratio - b.ratio))
+      const top = piliers[0]
+      if (top) compteurs[top.id] += 1
     }
-    return vues.filter((v) => v.grave).slice(0, MAX_AUDITS_GENERAUX)
+    const actifs = (['F1', 'F2', 'F3'] as const).filter((id) => compteurs[id] > 0)
+    if (cote === 'fort') {
+      const libelles: Record<'F1' | 'F2' | 'F3', string> = {
+        F1: 'la précision et la couverture des axes',
+        F2: 'la rigueur du chiffrage budgétaire',
+        F3: 'la faisabilité juridique et opérationnelle',
+      }
+      return actifs.length > 0
+        ? `où la copie se distingue par ${list(actifs.map((id) => libelles[id]))}`
+        : 'où la présentation d’ensemble est la plus aboutie'
+    }
+    const libelles: Record<'F1' | 'F2' | 'F3', string> = {
+      F1: 'la précision et la couverture des axes',
+      F2: 'le chiffrage budgétaire',
+      F3: 'la faisabilité juridique et opérationnelle',
+    }
+    if (actifs.length === 0) return 'où la documentation demeure insuffisante'
+    if (actifs.length === 1 && actifs[0] !== 'F1') {
+      return `où ${libelles[actifs[0]!]} fait le plus défaut`
+    }
+    return `où ${list(actifs.map((id) => libelles[id]))} font le plus défaut`
   }
 
-  /**
-   * Appréciation générale, composée de paragraphes séparés par une ligne vide : chaque changement de
-   * contexte (verdict, points forts, points faibles, audit, méthode, attentes) forme son paragraphe.
-   */
   function overallAssessment(args: {
     candidatId: CandidateId
     nom: string
+    mode: EvaluationMode
     rang: number
     mention: DegreeGrade
     meilleurs: readonly DomainReportCard[]
     faibles: readonly DomainReportCard[]
-    auditsGraves: readonly { titre: string }[]
+    evalParDomaine: ReadonlyMap<ProgramCategoryId, CategoryEvaluation>
+    auditsGraves: { total: number; exemples: readonly string[] }
     reglementaireGenerale: string | null
   }): string {
-    const { candidatId, nom, rang, mention, meilleurs, faibles, auditsGraves, reglementaireGenerale } = args
+    const {
+      candidatId,
+      nom,
+      mode,
+      rang,
+      mention,
+      meilleurs,
+      faibles,
+      evalParDomaine,
+      auditsGraves,
+      reglementaireGenerale,
+    } = args
     const voix = voixDe(candidatId, nom)
-    const paragraphes = [
-      `Après lecture attentive du programme sur l’ensemble des domaines, ${voix.candidat} termine ${
-        rang === 1 ? '1er' : `${rang}e`
-      } sur ${CANDIDATES.length}, avec une note globale ${VERDICT_GLOBAL[mention.level]}`,
-    ]
+    const nbDomaines = PROGRAM_CATEGORIES.length
+    const verdict =
+      mode === 'fond' ? VERDICT_GLOBAL_FOND[mention.level] : VERDICT_GLOBAL_FORME[mention.level]
+    const rangTexte = rang === 1 ? voix.premier : `${rang}e`
+    const ouverture =
+      mode === 'fond'
+        ? `Après examen des ${nbDomaines} domaines évalués, ${voix.candidat} se classe ${rangTexte} sur ${CANDIDATES.length}, avec une note globale ${verdict}`
+        : `Au regard de la qualité formelle des ${nbDomaines} domaines examinés, ${voix.candidat} se classe ${rangTexte} sur ${CANDIDATES.length}, avec une note globale ${verdict}`
 
-    /**
-     * Rappel d’un domaine et de son point saillant, sans répéter « notamment » à chaque élément de
-     * l’énumération : « en écologie (« … ») et en logement (« … ») ».
-     */
-    const rappel = (d: DomainReportCard): string => {
-      const point = d.highlights[0]
-      if (!point) return labelDansPhrase(d.label)
-      const macro = point.criterionId ? CRITERES_MACRO[point.criterionId] : undefined
-      // Critère chiffré : on nomme l’objet économique en clair, jamais le libellé du graphique.
-      return macro
-        ? `${labelDansPhrase(d.label)} (${macro})`
-        : `${labelDansPhrase(d.label)} (${citer(point.title)})`
+    const paragraphes: string[] = [ouverture]
+
+    const rappelPoint = (point: ReportCardPoint | undefined): string | null => {
+      if (!point) return null
+      const macro = point.criterionId ? CRITERES_MACRO_COURT[point.criterionId] : undefined
+      return macro ?? citerTitre(point.title)
+    }
+
+    const rappelDomaine = (d: DomainReportCard, cote: 'fort' | 'faible'): string => {
+      const nomDomaine = PHRASING_DOMAINE[d.id]
+      if (mode === 'forme') return nomDomaine
+      // En mode fond, un domaine fort rappelle son 1er point positif, un domaine faible son 1er point négatif.
+      const point = cote === 'fort' ? d.positives[0] : d.negative[0]
+      const detail = rappelPoint(point)
+      return detail ? `${nomDomaine} (${detail})` : nomDomaine
     }
 
     if (meilleurs.length > 0) {
+      const sujet =
+        meilleurs.length === 1 ? 'Le meilleur résultat porte sur' : 'Les meilleurs résultats portent sur'
+      const fin =
+        mode === 'forme'
+          ? `, ${qualifierCauseForme(meilleurs, evalParDomaine, 'fort')}.`
+          : `, où ${voix.il} obtient ses évaluations les plus solides.`
       paragraphes.push(
-        `Les meilleures notes se trouvent en ${list(meilleurs.map(rappel))}, là où ${voix.il} maîtrise le mieux son sujet.`,
+        `${sujet} ${list(meilleurs.map((d) => rappelDomaine(d, 'fort')))}${fin}`,
       )
     }
+
     if (faibles.length > 0) {
-      paragraphes.push(
-        `En revanche, la copie demeure nettement plus fragile sur ${list(
-          faibles.map(rappel),
-        )}, où le chiffrage et la complétude des réponses laissent à désirer.`,
-      )
+      const amorce =
+        meilleurs.length > 0
+          ? faibles.length === 1
+            ? 'En revanche, le point le plus fragile porte sur'
+            : 'En revanche, les résultats les plus fragiles portent sur'
+          : faibles.length === 1
+            ? 'Sur l’ensemble, le point le plus fragile porte sur'
+            : 'Sur l’ensemble, les résultats les plus fragiles portent sur'
+      const fin =
+        mode === 'forme'
+          ? `, ${qualifierCauseForme(faibles, evalParDomaine, 'faible')}.`
+          : ', où les effets attendus ou la trajectoire simulée appellent des réserves majeures.'
+      paragraphes.push(`${amorce} ${list(faibles.map((d) => rappelDomaine(d, 'faible')))}${fin}`)
     }
-    if (auditsGraves.length > 0) {
-      const citations = auditsGraves.map((a) => citer(a.titre)).join(', ')
-      paragraphes.push(
-        `L’audit de crédibilité retient par ailleurs plusieurs chiffrages phares — ainsi ${citations} — comme sortant de la fourchette plausible : l’ambition affichée devra être confrontée aux moyens réellement disponibles.`,
-      )
+
+    if (auditsGraves.total > 0) {
+      const { total, exemples } = auditsGraves
+      const citations = list(exemples.map(citerTitre))
+      if (total === 1) {
+        paragraphes.push(
+          `Par ailleurs, l’audit de crédibilité budgétaire écarte un chiffrage phare jugé hors de la fourchette plausible (${citations}). L’ambition affichée devra être confrontée aux ordres de grandeur documentés.`,
+        )
+      } else if (total <= MAX_AUDITS_GENERAUX) {
+        paragraphes.push(
+          `Par ailleurs, l’audit de crédibilité budgétaire écarte ${total} chiffrages phares jugés hors de la fourchette plausible (${citations}). L’ambition affichée devra être confrontée aux ordres de grandeur documentés.`,
+        )
+      } else {
+        paragraphes.push(
+          `Par ailleurs, l’audit de crédibilité budgétaire écarte ${total} chiffrages jugés hors de la fourchette plausible (notamment ${citations}). L’ambition affichée devra être confrontée aux ordres de grandeur documentés.`,
+        )
+      }
     }
+
     if (reglementaireGenerale) paragraphes.push(reglementaireGenerale)
-    paragraphes.push(accorder(ATTENDUS_GENERAL[mention.level], voix))
+
+    if (candidatId === 'polony') {
+      paragraphes.push(
+        'Le jury précise que le programme intégralement chiffré et son bouclage budgétaire n’étant pas encore publiés, la présente évaluation repose sur un périmètre documentaire partiel.',
+      )
+    }
+
+    const conclusion =
+      mode === 'fond'
+        ? ATTENDUS_GENERAL_FOND[mention.level]
+        : ATTENDUS_GENERAL_FORME[mention.level]
+    paragraphes.push(accorder(conclusion, voix))
     return paragraphes.join('\n\n')
   }
 
-  /** Points saillants d’un domaine, repris en simple rappel dans l’appréciation générale. */
+  /** Points saillants d’un domaine (un point fort et un point faible au plus). */
   function buildHighlights(
     positives: readonly ReportCardPoint[],
     negative: readonly ReportCardPoint[],
@@ -731,34 +1599,56 @@ export function createReportCardModule(ctx: ProgramsContext) {
     const ligne = classement.rows.find((l) => l.id === candidatId)
     if (!ligne) throw new Error(`Candidat inconnu : ${candidatId}`)
 
-    const candidat = CANDIDATES.find((c) => c.id === candidatId)
+    const candidatIndex = CANDIDATES.findIndex((c) => c.id === candidatId)
+    const candidat = CANDIDATES[candidatIndex]
     if (!candidat) throw new Error(`Candidat inconnu : ${candidatId}`)
 
-    const domaines: DomainReportCard[] = PROGRAM_CATEGORIES.map((cat) => {
+    const voix = voixDe(candidatId, candidat.name)
+    const evalParDomaine = new Map<ProgramCategoryId, CategoryEvaluation>()
+
+    const domaines: DomainReportCard[] = PROGRAM_CATEGORIES.map((cat, categoryIndex) => {
       const ev = ligne.byCategory[cat.id]
+      evalParDomaine.set(cat.id, ev)
       const noteSur100 =
         mode === 'fond' ? ev.substanceEvaluation.exactSum : ev.formalEvaluation.exactSum
       const mention = degreeGradeLabel(noteSur100)
-      const { positives, negative } = extractPoints(ev, mode)
+      const { positives, negative, richPositives, richNegative } = extractPoints(ev, mode)
       const simulee = mode === 'fond' && isLoweredBySimulatedNumbers(ev.substanceEvaluation.dimensions)
+      const variante = categoryIndex + candidatIndex
+      const audits = auditsDuDomaine(cat.id, candidatId)
+      const reglementaire = alerteReglementaire(ev, variante)
+
+      const reportCard =
+        mode === 'fond'
+          ? domainAssessmentFond({
+              ouverture: domainOpeningFond(mention, simulee, voix, variante),
+              scoreOutOf100: noteSur100,
+              mention,
+              richPositives,
+              richNegative,
+              reglementaire,
+              audits,
+              variante,
+            })
+          : domainAssessmentForme({
+              ev,
+              voix,
+              mention,
+              audits,
+              reglementaire,
+              variante,
+            })
+
       return {
         id: cat.id,
         label: cat.label,
         scoreOutOf100: noteSur100,
         scoreOutOf20: noteSur100 / 5,
         notice: mention,
-        positives: positives,
-        negative: negative,
+        positives,
+        negative,
         highlights: buildHighlights(positives, negative),
-        reportCard: domainAssessment({
-          ouverture: domainOpening(mention, simulee),
-          voix: voixDe(candidatId, candidat.name),
-          mention,
-          positifs: positives,
-          negatifs: negative,
-          reglementaire: alerteReglementaire(ev),
-          audits: auditsDuDomaine(cat.id, candidatId),
-        }),
+        reportCard,
       }
     })
 
@@ -783,10 +1673,12 @@ export function createReportCardModule(ctx: ProgramsContext) {
       reportCard: overallAssessment({
         candidatId: candidatId,
         nom: ligne.name,
+        mode,
         rang: ligne.rank,
         mention,
         meilleurs,
         faibles,
+        evalParDomaine,
         auditsGraves: auditsGravesGeneraux(candidatId),
         reglementaireGenerale: alerteReglementaireGenerale(candidatId),
       }),
@@ -796,6 +1688,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
 
   return {
     estBasseParChiffresSimules: isLoweredBySimulatedNumbers,
-    buildReportCard: buildReportCard,
+    buildReportCard,
   }
 }
