@@ -89,6 +89,9 @@ describe('Bulletin de notes par candidat', () => {
 })
 
 describe('Ouverture d’un domaine très insuffisant', () => {
+  const OUVERTURE_CHIFFRES_SIMULES_ATTENDUE =
+    'Chapitre très insuffisant : la trajectoire simulée à partir des mesures proposées conduit à des résultats très éloignés du niveau attendu.'
+
   const dim = (score: number, max: number, simulee = false) =>
     ({ score, max, macroDetail: simulee ? [] : undefined }) as unknown as SubstanceDimensionSubScore
 
@@ -105,9 +108,7 @@ describe('Ouverture d’un domaine très insuffisant', () => {
     const cmp = computeComparison('median')
     const domaine = buildReportCard(cmp, 'lisnard').domains.find((d) => d.id === 'finances_publiques')!
     expect(domaine.notice.level).toBe('tres-insuffisant')
-    expect(domaine.reportCard).toStartWith(
-      'Programme très insuffisant : le résultat simulé est très loin du niveau attendu.',
-    )
+    expect(domaine.reportCard).toStartWith(OUVERTURE_CHIFFRES_SIMULES_ATTENDUE)
     expect(domaine.reportCard).not.toContain('quasiment pas traité')
   })
 })

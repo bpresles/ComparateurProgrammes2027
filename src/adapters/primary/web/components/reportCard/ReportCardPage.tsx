@@ -258,9 +258,11 @@ export function ReportCardPage({
             <h2 className="text-xs font-extrabold uppercase tracking-wide text-ink-soft">
               Appréciation générale de Balivernologie
             </h2>
-            <p className="handwriting mt-2 text-base leading-relaxed text-mention-rouge sm:text-lg">
-              {bulletin.reportCard}
-            </p>
+            <div className="handwriting mt-2 space-y-3 text-base leading-relaxed text-mention-rouge sm:text-lg">
+              {bulletin.reportCard.split('\n\n').map((paragraphe, i) => (
+                <p key={i}>{paragraphe}</p>
+              ))}
+            </div>
           </div>
           <PassStamp scoreOutOf100={bulletin.scoreOutOf100} />
         </div>
