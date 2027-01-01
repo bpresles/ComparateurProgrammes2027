@@ -19,6 +19,7 @@ import { createNoopHistory } from '../adapters/secondary/browser/windowHistory'
 import { createNoopDocumentMeta } from '../adapters/secondary/browser/domDocumentMeta'
 import {
   createNoopFileExport,
+  createNoopPdfFontLoader,
   createNoopRegistry,
   createStaticLightTheme,
 } from '../adapters/secondary/server/noopAdapters'
@@ -94,6 +95,7 @@ export function createSsrContainer() {
       history: createNoopHistory(),
       metaDocument: createNoopDocumentMeta(),
       fileExport: createNoopFileExport(),
+      pdfFontLoader: createNoopPdfFontLoader(),
       lazyViews: SYNC_VIEWS_PLACEHOLDER,
     },
     {

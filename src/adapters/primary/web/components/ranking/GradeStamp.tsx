@@ -33,7 +33,13 @@ function lineWidth(texte: string): number {
  * Tampon de diplôme illustrant la mention du Baccalauréat (vert : très bien / bien,
  * orange : assez bien / passable, rouge : insuffisant / très insuffisant).
  */
-export function GradeStamp({ scoreOutOf100 }: { scoreOutOf100: number }) {
+export function GradeStamp({
+  scoreOutOf100,
+  sizeClassName = 'h-20 w-20 sm:h-24 sm:w-24',
+}: {
+  scoreOutOf100: number
+  sizeClassName?: string
+}) {
   const idUnique = useId()
   const idHaut = `${idUnique}-haut`
   const idBas = `${idUnique}-bas`
@@ -47,7 +53,7 @@ export function GradeStamp({ scoreOutOf100 }: { scoreOutOf100: number }) {
       viewBox="0 0 100 100"
       role="img"
       aria-label={mention.label}
-      className={`h-20 w-20 shrink-0 -rotate-[10deg] sm:h-24 sm:w-24 ${COULEURS[mention.color]}`}
+      className={`${sizeClassName} shrink-0 -rotate-[10deg] ${COULEURS[mention.color]}`}
     >
       <title>{mention.label}</title>
       <defs>

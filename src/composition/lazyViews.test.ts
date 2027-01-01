@@ -82,11 +82,15 @@ function makeFakeLoaders(overrides?: Partial<LazyViewLoaders>): {
     EvaluateDomainPrograms: class {},
     GetRanking: class {},
     GetCandidateReportCard: class {},
+    ExportReportCardPdf: class {},
   } as unknown as ProgramUseCasesModule
 
   const loaders: LazyViewLoaders = {
     loadRankingPage: mock(async () => ({ RankingPage: FakeRankingPage })),
     loadReportCardPage: mock(async () => ({ ReportCardPage: FakeReportCardPage })),
+    loadReportCardPdf: mock(async () => ({
+      buildReportCardPdf: () => ({ fileName: '', bytes: new Uint8Array(new ArrayBuffer(0)) }),
+    })),
     loadProgramComparisonPage: mock(async () => ({
       ProgramComparisonPage: FakeProgramComparisonPage,
     })),

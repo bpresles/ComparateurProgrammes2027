@@ -12,6 +12,7 @@ import type { AppView } from '../domain/navigation/navigationState'
 import { createHttpRegistry } from '../adapters/secondary/http/httpRegistry'
 import { createEnvSiteConfig } from '../adapters/secondary/config/envSiteConfig'
 import { createDomFileExport } from '../adapters/secondary/browser/domFileExport'
+import { createHttpPdfFontLoader } from '../adapters/secondary/browser/httpPdfFontLoader'
 import { createWindowHistory } from '../adapters/secondary/browser/windowHistory'
 import { createDomDocumentMeta } from '../adapters/secondary/browser/domDocumentMeta'
 import { createLocalStorageDomTheme } from '../adapters/secondary/browser/localStorageDomTheme'
@@ -44,6 +45,7 @@ function buildBrowserContainer(lazyViews: WebLazyViews): AppContainer {
       history: createWindowHistory(),
       metaDocument: createDomDocumentMeta(),
       fileExport: createDomFileExport(),
+      pdfFontLoader: createHttpPdfFontLoader(),
       lazyViews,
     },
     {

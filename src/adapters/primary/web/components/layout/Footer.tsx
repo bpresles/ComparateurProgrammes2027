@@ -18,15 +18,17 @@ export const NEUTRALITY_NOTICE =
 
 export function Footer({
   onNavigate,
+  hideInPrint = false,
 }: {
   onNavigate: (href: string) => void
+  hideInPrint?: boolean
 }) {
   const { repositories } = useAppContainer()
   const CANDIDATES = repositories.candidates.listCandidates()
   const PROGRAM_CATEGORIES = repositories.programs.listCategories()
   const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
   return (
-    <footer className="mt-10 border-t border-line bg-surface">
+    <footer className={`mt-10 border-t border-line bg-surface${hideInPrint ? ' print:hidden' : ''}`}>
       <div className="mx-auto max-w-[1920px] space-y-5 px-4 py-6 text-sm text-ink-soft sm:px-6">
         <div className="space-y-2">
           <p className="font-semibold text-ink">{NEUTRALITY_NOTICE}</p>

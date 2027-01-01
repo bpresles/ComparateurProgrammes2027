@@ -19,6 +19,7 @@ import type {
   TaxRepositoryPort,
 } from '../../../../application/ports/repositories'
 import type { SiteConfigPort } from '../../../../application/ports/system'
+import type { FileExportPort, PdfFontLoaderPort } from '../../../../application/ports/sharing'
 import type {
   ExportComparisonCsv,
   SimulateComparison,
@@ -35,6 +36,7 @@ import type {
 } from '../../../../application/use-cases/navigation/navigation'
 import type {
   GetCandidateReportCard,
+  ExportReportCardPdf,
   GetRanking,
   GetMethodology,
   GetSourceRegistry,
@@ -104,6 +106,8 @@ export interface AppContainer {
   readonly history: BrowserHistoryPort
   readonly metaDocument: DocumentMetaPort
   readonly siteConfig: SiteConfigPort
+  readonly fileExport: FileExportPort
+  readonly pdfFontLoader: PdfFontLoaderPort
   readonly lazyViews: WebLazyViews
 }
 
@@ -118,6 +122,7 @@ export interface ContentContainer extends Omit<ProgramsContainer, 'repositories'
   readonly evaluateDomainPrograms: EvaluateDomainPrograms
   readonly getRanking: GetRanking
   readonly getCandidateReportCard: GetCandidateReportCard
+  readonly exportReportCardPdf: ExportReportCardPdf
 }
 
 const AppContainerContext = createContext<AppContainer | null>(null)

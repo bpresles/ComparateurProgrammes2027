@@ -15,6 +15,7 @@ interface Props {
   scenario: ExecutionScenario
   scenarioLocked: boolean
   evaluationMode?: EvaluationMode
+  hideInPrint?: boolean
   onChangeScenario: (s: ExecutionScenario) => void
   theme: Theme
   onToggleTheme: () => void
@@ -32,6 +33,7 @@ export function Header({
   scenario,
   scenarioLocked,
   evaluationMode = 'fond',
+  hideInPrint = false,
   onChangeScenario,
   theme,
   onToggleTheme,
@@ -60,7 +62,7 @@ export function Header({
   })
 
   return (
-    <header className="bg-entete text-white shadow-sm">
+    <header className={`bg-entete text-white shadow-sm${hideInPrint ? ' print:hidden' : ''}`}>
       <div className="mx-auto max-w-[1920px] px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3">

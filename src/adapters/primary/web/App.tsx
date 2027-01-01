@@ -41,12 +41,13 @@ export default function App({ initialUrl }: Props) {
   const naviguerAvecScroll = (href: string) => {
     etat.naviguerVers(href, { scrollTop: true })
   }
+  const isReportCardView = etat.view === 'appreciation'
 
   return (
     <>
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-ink print:hidden"
       >
         Aller au contenu principal
       </a>
@@ -57,6 +58,7 @@ export default function App({ initialUrl }: Props) {
         scenario={etat.effectiveScenario}
         scenarioLocked={etat.scenarioLocked}
         evaluationMode={etat.evaluationMode}
+        hideInPrint={isReportCardView}
         onChangeScenario={etat.setScenario}
         theme={theme}
         onToggleTheme={toggle}
@@ -64,9 +66,15 @@ export default function App({ initialUrl }: Props) {
 
       <main
         id="contenu"
-        className="mx-auto max-w-[1920px] space-y-5 px-4 py-5 sm:px-6 sm:py-6"
+        className={`mx-auto max-w-[1920px] space-y-5 px-4 py-5 sm:px-6 sm:py-6${
+          isReportCardView ? ' print:m-0 print:max-w-none print:space-y-0 print:p-0' : ''
+        }`}
       >
-        <Breadcrumbs breadcrumbs={meta.breadcrumbs} onNavigate={naviguerAvecScroll} />
+        <Breadcrumbs
+          breadcrumbs={meta.breadcrumbs}
+          onNavigate={naviguerAvecScroll}
+          hideInPrint={isReportCardView}
+        />
 
         {etat.view === 'classement' ? (
           <RankingView
@@ -155,7 +163,7 @@ export default function App({ initialUrl }: Props) {
         )}
       </main>
 
-      <Footer onNavigate={naviguerAvecScroll} />
+      <Footer onNavigate={naviguerAvecScroll} hideInPrint={isReportCardView} />
 
       <CandidateProfileModal
         candidateId={etat.candidatFicheId}

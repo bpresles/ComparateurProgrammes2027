@@ -22,7 +22,7 @@ import type {
   SourceSummaryRepositoryPort,
   TaxRepositoryPort,
 } from '../application/ports/repositories'
-import type { FileExportPort } from '../application/ports/sharing'
+import type { FileExportPort, PdfFontLoaderPort } from '../application/ports/sharing'
 import type { SiteConfigPort } from '../application/ports/system'
 import {
   ExportComparisonCsv,
@@ -60,6 +60,7 @@ export interface ContainerAdapters {
   readonly history: BrowserHistoryPort
   readonly metaDocument: DocumentMetaPort
   readonly fileExport: FileExportPort
+  readonly pdfFontLoader: PdfFontLoaderPort
   readonly lazyViews: WebLazyViews
 }
 
@@ -155,6 +156,8 @@ export function buildAppShell(
     history: adapters.history,
     metaDocument: adapters.metaDocument,
     siteConfig: adapters.siteConfig,
+    fileExport: adapters.fileExport,
+    pdfFontLoader: adapters.pdfFontLoader,
   }
 }
 

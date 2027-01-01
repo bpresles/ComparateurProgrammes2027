@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/plus-jakarta-sans';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/kalam/latin-400.css';
+@import '@fontsource/kalam/latin-700.css';
+@import '@fontsource/kalam/latin-ext-400.css';
+@import '@fontsource/kalam/latin-ext-700.css';
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
@@ -56,7 +60,7 @@
 .nombre { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .handwriting {
-  font-family: 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', 'Brush Script MT', cursive;
+  font-family: 'Kalam', 'Segoe Script', 'Bradley Hand', 'Comic Sans MS', 'Brush Script MT', cursive;
 }
 
 .icone-lien-externe {
@@ -106,4 +110,56 @@ html[data-theme='dark'] {
   --color-cand-philippe: #facc15;
   --color-cand-polony: #2dd4bf;
   --color-cand-retailleau: #3b82f6;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 11mm 11mm 13mm 11mm;
+}
+
+@media print {
+  html,
+  html[data-theme='dark'] {
+    color-scheme: light !important;
+    --color-ink: #111827;
+    --color-ink-soft: #374151;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f8f9fb;
+    --color-line: #9ca3af;
+    --color-brand: #1e3a5f;
+    --color-brand-soft: #eef3f8;
+    --color-mention-vert: #166534;
+    --color-mention-orange: #b45309;
+    --color-mention-rouge: #991b1b;
+    --color-cand-baseline: #64748b;
+    --color-cand-glucksmann: #d9468f;
+    --color-cand-lepen: #070d24;
+    --color-cand-lisnard: #6d28d9;
+    --color-cand-melenchon: #ff2800;
+    --color-cand-philippe: #a16207;
+    --color-cand-polony: #0f766e;
+    --color-cand-retailleau: #3b82f6;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-bulletin-table thead {
+    display: table-header-group;
+  }
+
+  .print-bulletin-table tr,
+  .print-keep-together {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
 }

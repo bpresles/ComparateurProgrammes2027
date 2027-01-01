@@ -36,6 +36,7 @@ import {
 } from '../application/use-cases/myCandidate/myCandidate'
 import {
   EvaluateDomainPrograms,
+  ExportReportCardPdf,
   GetCandidateReportCard,
   GetMethodology,
   GetRanking,
@@ -92,6 +93,12 @@ export function createContentContainer(
     getCandidateReportCard: new GetCandidateReportCard({
       candidates: adapters.candidates,
       programs: adapters.fullPrograms,
+    }),
+    exportReportCardPdf: new ExportReportCardPdf({
+      fileExport: adapters.fileExport,
+      loadBuildPdf: () =>
+        import('../domain/programs/reportCardPdf').then((m) => m.buildReportCardPdf),
+      pdfFontLoader: adapters.pdfFontLoader,
     }),
   }
 }

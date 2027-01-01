@@ -5,13 +5,17 @@ import { InternalLink } from '../ui/InternalLink'
 interface Props {
   breadcrumbs: readonly BreadcrumbItem[]
   onNavigate: (href: string) => void
+  hideInPrint?: boolean
 }
 
-export function Breadcrumbs({ breadcrumbs, onNavigate }: Props) {
+export function Breadcrumbs({ breadcrumbs, onNavigate, hideInPrint = false }: Props) {
   if (breadcrumbs.length <= 1) return null
 
   return (
-    <nav aria-label="Fil d’Ariane" className="text-xs text-ink-soft">
+    <nav
+      aria-label="Fil d’Ariane"
+      className={`text-xs text-ink-soft${hideInPrint ? ' print:hidden' : ''}`}
+    >
       <ol className="flex flex-wrap items-center gap-1">
         {breadcrumbs.map((item, idx) => {
           const dernier = idx === breadcrumbs.length - 1

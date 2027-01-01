@@ -1,5 +1,6 @@
 /** Ports sortants de partage anonyme, presse-papiers, téléchargement et rendu d’image. */
 import type { ShareCardContent } from '../../domain/sharing/shareCard'
+import type { PdfHandwritingFonts } from '../../domain/programs/reportCardPdf'
 
 export interface ClipboardPort {
   copyText(text: string): Promise<boolean>
@@ -25,4 +26,9 @@ export interface SocialSharePort {
 
 export interface ClientCardImageRendererPort {
   generatePng(content: ShareCardContent): Promise<Blob | null>
+}
+
+export interface PdfFontLoaderPort {
+  loadHandwritingFonts(): Promise<PdfHandwritingFonts | null>
+  loadLogoJpeg(): Promise<Uint8Array | null>
 }

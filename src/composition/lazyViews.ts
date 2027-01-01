@@ -29,10 +29,13 @@ import type {
   ProposalRepositoryPort,
   SourceRepositoryPort,
 } from '../application/ports/repositories'
+import type { FileExportPort, PdfFontLoaderPort } from '../application/ports/sharing'
 import type {
   EvaluateDomainPrograms,
+  ExportReportCardPdf,
   GetCandidateReportCard,
   GetRanking,
+  ReportCardPdfBuilder,
 } from '../application/use-cases/programs/programs'
 
 import type { AppView } from '../domain/navigation/navigationState'
@@ -65,11 +68,17 @@ export interface ProgramUseCasesModule {
     candidates: CandidateRepositoryPort
     programs: ProgramRepositoryPort
   }) => GetCandidateReportCard
+  readonly ExportReportCardPdf: new (deps: {
+    fileExport: FileExportPort
+    loadBuildPdf: () => Promise<ReportCardPdfBuilder>
+    pdfFontLoader: PdfFontLoaderPort
+  }) => ExportReportCardPdf
 }
 
 export interface LazyViewLoaders {
   loadRankingPage: () => Promise<{ RankingPage: RankingPageComponent }>
   loadReportCardPage: () => Promise<{ ReportCardPage: ReportCardPageComponent }>
+  loadReportCardPdf: () => Promise<{ buildReportCardPdf: ReportCardPdfBuilder }>
   loadProgramComparisonPage: () => Promise<{
     ProgramComparisonPage: ProgramComparisonPageComponent
   }>
@@ -113,6 +122,7 @@ const DEFAULT_LOADERS: LazyViewLoaders = {
     import('../adapters/primary/web/components/ranking/RankingPage'),
   loadReportCardPage: () =>
     import('../adapters/primary/web/components/reportCard/ReportCardPage'),
+  loadReportCardPdf: () => import('../domain/programs/reportCardPdf'),
   loadProgramComparisonPage: () =>
     import('../adapters/primary/web/components/programs/ProgramComparisonPage'),
   loadProgramRepository: () =>
@@ -249,6 +259,12 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
             getCandidateReportCard: new modUseCases.GetCandidateReportCard({
               candidates,
               programs,
+            }),
+            exportReportCardPdf: new modUseCases.ExportReportCardPdf({
+              fileExport: base.fileExport,
+              loadBuildPdf: () =>
+                loaders.loadReportCardPdf().then((m) => m.buildReportCardPdf),
+              pdfFontLoader: base.pdfFontLoader,
             }),
           }
           base.buildPageMetadata.attachHeavy({ programs, sources })

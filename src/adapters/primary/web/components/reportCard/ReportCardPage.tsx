@@ -1,17 +1,20 @@
-import { ArrowLeft, ThumbsDown, ThumbsUp } from 'lucide-react'
+import { ArrowLeft, Download, Printer, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useAppContainer, useContentContainer } from '../../context/AppContainerContext'
-import { useMemo } from 'react'
-import { formatNumber, type DegreeGrade } from '../../formatting/format'
+import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import type { DomainReportCard, ReportCardPoint } from '../../../../../domain/programs/reportCard'
 import type { FullComparison } from '../../../../../domain/macroeconomics/comparator'
-import type { EvaluationMode } from '../../../../../domain/programs/types'
+import type { EvaluationMode, ProgramCategoryId } from '../../../../../domain/programs/types'
 import type { CandidateId } from '../../../../../domain/shared/types'
 import { candidateUrl, programCategoryUrl, rankingUrl } from '../../../../../domain/navigation/routes'
+import { SLUG_BY_CANDIDATE } from '../../../../../domain/navigation/slugs'
 import { GradeStamp } from '../ranking/GradeStamp'
 import { CandidateCostingDetails } from '../comparator/CandidateProfileModal'
 import { InternalLink } from '../ui/InternalLink'
 import { PassStamp } from './PassStamp'
+import { PrintableReportCard } from './PrintableReportCard'
+import { Congratulations, gradeLabel, RedScore } from './reportCardElements'
 
 export interface ReportCardPageProps {
   comparison: FullComparison
@@ -19,35 +22,8 @@ export interface ReportCardPageProps {
   evaluationMode: EvaluationMode
   onChangeEvaluationMode: (m: EvaluationMode) => void
   onNavigate: (href: string) => void
-}
-
-/** Libellé de mention : « Très bien » également à partir de 18/20 (les félicitations sont signalées sous la note). */
-function gradeLabel(mention: DegreeGrade): string {
-  return mention.level === 'felicitations' ? 'Très bien' : mention.short
-}
-
-/** « Félicitations » écrites au stylo rouge sous la note, uniquement à partir de 18/20. */
-function Congratulations({ notice }: { notice: DegreeGrade }) {
-  if (notice.level !== 'felicitations') return null
-  return (
-    <div className="handwriting mt-1 text-center text-xs font-semibold text-mention-rouge">
-      {notice.short}
-    </div>
-  )
-}
-
-function RedScore({ scoreOutOf20, large = false }: { scoreOutOf20: number; large?: boolean }) {
-  return (
-    <div
-      className={`handwriting inline-flex -rotate-3 items-baseline font-bold leading-none text-mention-rouge ${
-        large ? 'text-6xl sm:text-7xl' : 'text-3xl'
-      }`}
-      aria-label={`Note : ${formatNumber(scoreOutOf20, 1)} sur 20`}
-    >
-      <span className="underline decoration-2 underline-offset-4">{formatNumber(scoreOutOf20, 1)}</span>
-      <span className={large ? 'ml-1 text-3xl sm:text-4xl' : 'ml-0.5 text-lg'}>/20</span>
-    </div>
-  )
+  onPrint?: () => void
+  onDownloadPdf?: () => void | Promise<void>
 }
 
 function PointsColumn({
@@ -146,17 +122,28 @@ function DomainCard({
 }
 
 /** Bulletin de notes de l'« Épreuve nationale de Balivernologie » pour un candidat. */
+const subscribeNoop = () => () => {}
+const getClientMounted = () => true
+const getServerMounted = () => false
+
 export function ReportCardPage({
   comparison,
   candidateId,
   evaluationMode,
   onChangeEvaluationMode,
   onNavigate,
+  onPrint,
+  onDownloadPdf,
 }: ReportCardPageProps) {
-  const { repositories, getCandidateReportCard } = useContentContainer()
+  const { repositories, getCandidateReportCard, simulateComparison, exportReportCardPdf } =
+    useContentContainer()
   const CANDIDATES = repositories.candidates.listCandidates()
   const CANDIDATES_SPECTRUM = repositories.candidates.listCandidatesSpectrum()
   const CATEGORIES_COUNT = repositories.programs.getCategoryMetadata().categoriesCount
+  const isClient = useSyncExternalStore(subscribeNoop, getClientMounted, getServerMounted)
+  const [printRequested, setPrintRequested] = useState(false)
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false)
+  const printMounted = isClient || printRequested
 
   const bulletin = useMemo(
     () => getCandidateReportCard.execute(comparison, candidateId, evaluationMode).reportCard,
@@ -170,54 +157,133 @@ export function ReportCardPage({
     () => CANDIDATES_SPECTRUM.filter((c) => c.id !== candidateId),
     [CANDIDATES_SPECTRUM, candidateId],
   )
+  const axesCountByCategory = useMemo(() => {
+    const byId = repositories.programs.getCategoriesById()
+    const entries = (Object.keys(byId) as ProgramCategoryId[]).map(
+      (id) => [id, byId[id].axes.length] as const,
+    )
+    return Object.fromEntries(entries) as Record<ProgramCategoryId, number>
+  }, [repositories.programs])
+
+  const computeBothReportCards = useCallback(() => {
+    const fondComparison =
+      comparison.scenario === 'rupture' ? comparison : simulateComparison.execute('rupture')
+    const formeComparison =
+      comparison.scenario === 'median' ? comparison : simulateComparison.execute('median')
+    const fondReportCard =
+      evaluationMode === 'fond' && comparison.scenario === 'rupture'
+        ? bulletin
+        : getCandidateReportCard.execute(fondComparison, candidateId, 'fond').reportCard
+    const formeReportCard =
+      evaluationMode === 'forme' && comparison.scenario === 'median'
+        ? bulletin
+        : getCandidateReportCard.execute(formeComparison, candidateId, 'forme').reportCard
+    return { fondReportCard, formeReportCard }
+  }, [comparison, simulateComparison, evaluationMode, bulletin, getCandidateReportCard, candidateId])
+
+  const printable = useMemo(
+    () => (printMounted ? computeBothReportCards() : null),
+    [printMounted, computeBothReportCards],
+  )
+
+  const handlePrint = () => {
+    if (onPrint) {
+      onPrint()
+      return
+    }
+    flushSync(() => setPrintRequested(true))
+    if (typeof window !== 'undefined') window.print()
+  }
+
+  const handleDownloadPdf = async () => {
+    if (isDownloadingPdf) return
+    setIsDownloadingPdf(true)
+    try {
+      if (onDownloadPdf) {
+        await onDownloadPdf()
+        return
+      }
+      const { fondReportCard, formeReportCard } = computeBothReportCards()
+      await exportReportCardPdf.execute({
+        fondReportCard,
+        formeReportCard,
+        candidateSlug: SLUG_BY_CANDIDATE[candidateId],
+        candidateColorHex: candidat.lightColor,
+        totalCandidates: CANDIDATES.length,
+        axesCountByCategory,
+      })
+    } finally {
+      setIsDownloadingPdf(false)
+    }
+  }
 
   return (
-    <article className="mx-auto max-w-5xl space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <InternalLink
-          href={rankingUrl()}
-          onNavigate={onNavigate}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
-        >
-          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-          <span>Retour au classement</span>
-        </InternalLink>
-        <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-          <p className="text-xs text-ink-soft">
-            Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle et crédibilité'} · rang{' '}
-            {bulletin.rank} sur {CANDIDATES.length}
-          </p>
-          <div
-            role="group"
-            aria-label="Mode de notation : Impact sur le fond ou Qualité formelle et crédibilité"
-            className="inline-flex flex-wrap rounded-lg border border-line bg-surface-alt p-0.5"
+    <>
+      <article className="mx-auto max-w-5xl space-y-5 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <InternalLink
+            href={rankingUrl()}
+            onNavigate={onNavigate}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
           >
-            {(
-              [
-                { id: 'fond', label: 'Impact sur le fond' },
-                { id: 'forme', label: 'Qualité formelle et crédibilité' },
-              ] as const
-            ).map((opt) => {
-              const actif = evaluationMode === opt.id
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={actif}
-                  onClick={() => onChangeEvaluationMode(opt.id)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
-                    actif
-                      ? 'bg-brand text-on-brand'
-                      : 'text-ink-soft hover:bg-brand-soft hover:text-brand'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              )
-            })}
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            <span>Retour au classement</span>
+          </InternalLink>
+          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+            <p className="text-xs text-ink-soft">
+              Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle et crédibilité'} · rang{' '}
+              {bulletin.rank} sur {CANDIDATES.length}
+            </p>
+            <div
+              role="group"
+              aria-label="Mode de notation : Impact sur le fond ou Qualité formelle et crédibilité"
+              className="inline-flex flex-wrap rounded-lg border border-line bg-surface-alt p-0.5"
+            >
+              {(
+                [
+                  { id: 'fond', label: 'Impact sur le fond' },
+                  { id: 'forme', label: 'Qualité formelle et crédibilité' },
+                ] as const
+              ).map((opt) => {
+                const actif = evaluationMode === opt.id
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={actif}
+                    onClick={() => onChangeEvaluationMode(opt.id)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors sm:px-3 sm:text-sm ${
+                      actif
+                        ? 'bg-brand text-on-brand'
+                        : 'text-ink-soft hover:bg-brand-soft hover:text-brand'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                )
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={handlePrint}
+              title="Imprimer les deux bulletins (Impact sur le fond et Qualité formelle et crédibilité)"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft"
+            >
+              <Printer aria-hidden="true" className="h-4 w-4" />
+              <span>Imprimer les bulletins</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleDownloadPdf()}
+              disabled={isDownloadingPdf}
+              title="Télécharger les deux bulletins au format PDF (Impact sur le fond et Qualité formelle et crédibilité)"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neutre-soft disabled:opacity-60"
+            >
+              <Download aria-hidden="true" className="h-4 w-4" />
+              <span>{isDownloadingPdf ? 'Génération du PDF…' : 'Télécharger en PDF'}</span>
+            </button>
           </div>
         </div>
-      </div>
 
       <header className="rounded-2xl border border-line bg-surface p-5 shadow-xs sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink-soft">
@@ -311,5 +377,16 @@ export function ReportCardPage({
         Les notes et appréciations sont générées à partir du barème de la méthode. Elles ne constituent pas une recommandation de vote.
       </p>
     </article>
+
+    {printable && (
+      <PrintableReportCard
+        className="hidden print:block"
+        fondReportCard={printable.fondReportCard}
+        formeReportCard={printable.formeReportCard}
+        totalCandidates={CANDIDATES.length}
+        axesCountByCategory={axesCountByCategory}
+      />
+    )}
+    </>
   )
 }

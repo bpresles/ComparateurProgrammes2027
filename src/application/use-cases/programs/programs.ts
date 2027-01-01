@@ -11,6 +11,10 @@ import {
   createReportCardModule,
   type CandidateReportCard,
 } from '../../../domain/programs/reportCard'
+import type {
+  ReportCardPdfFile,
+  ReportCardPdfInput,
+} from '../../../domain/programs/reportCardPdf'
 import {
   createRankingModule,
   DEFAULT_MACRO_WEIGHT_PROFILE,
@@ -45,6 +49,7 @@ import type {
   SectoralPrecedentsRepositoryPort,
   SourceRepositoryPort,
 } from '../../ports/repositories'
+import type { FileExportPort, PdfFontLoaderPort } from '../../ports/sharing'
 import { GetBaselineTrajectory, type BaselineTrajectory } from '../macroeconomics/macroeconomics'
 import { buildProgramsContext } from './programsContext'
 
@@ -197,6 +202,42 @@ export class GetCandidateReportCard {
       candidate: this.candidates.getCandidate(candidatId),
       reportCard: this.reportCard.buildReportCard(comparaison, candidatId, mode),
     }
+  }
+}
+
+export type ReportCardPdfBuilder = (input: ReportCardPdfInput) => ReportCardPdfFile
+
+export class ExportReportCardPdf {
+  private readonly fileExport: FileExportPort
+  private readonly loadBuildPdf: () => Promise<ReportCardPdfBuilder>
+  private readonly pdfFontLoader: PdfFontLoaderPort
+
+  constructor(deps: {
+    fileExport: FileExportPort
+    loadBuildPdf: () => Promise<ReportCardPdfBuilder>
+    pdfFontLoader: PdfFontLoaderPort
+  }) {
+    this.fileExport = deps.fileExport
+    this.loadBuildPdf = deps.loadBuildPdf
+    this.pdfFontLoader = deps.pdfFontLoader
+  }
+
+  async execute(input: ReportCardPdfInput): Promise<ReportCardPdfFile> {
+    const [buildReportCardPdf, handwritingFonts, logoJpeg] = await Promise.all([
+      this.loadBuildPdf(),
+      this.pdfFontLoader.loadHandwritingFonts(),
+      this.pdfFontLoader.loadLogoJpeg(),
+    ])
+    const file = buildReportCardPdf({
+      ...input,
+      handwritingFonts: input.handwritingFonts ?? handwritingFonts ?? undefined,
+      logoJpeg: input.logoJpeg ?? logoJpeg ?? undefined,
+    })
+    this.fileExport.downloadBlob(
+      file.fileName,
+      new Blob([file.bytes], { type: 'application/pdf' }),
+    )
+    return file
   }
 }
 
