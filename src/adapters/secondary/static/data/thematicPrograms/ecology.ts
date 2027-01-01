@@ -354,11 +354,12 @@ export const ECOLOGY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'ecol-4',
+        modelMeasures: ['rn-prix-electricite', 'rn-energie-recettes'],
         title: 'Prix national de l’électricité, TVA à 5,5 % et TICPE de 2017',
         summary: 'Prix français de l’électricité fondé sur le nucléaire et l’hydraulique, TVA à 5,5 % sur toutes les énergies et TICPE de 2017 ; redevance d’accès au marché, économies sur les réseaux, gains à l’export via les dividendes d’EDF et vente des stocks pétroliers en crise.',
         numericBadge: 'TVA 5,5 % (12,2 Md€)',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'accord-ue-ou-traite',
         executionCapacity: 'contrainte-majeure',
         refs: ['RN_CONTRE_BUDGET', 'RN_TRACT_ENERGIE_2027', 'OFCE', 'RN_202603_DOSSIER_PRESSE_GRN_CRISE'],

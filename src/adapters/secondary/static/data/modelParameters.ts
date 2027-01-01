@@ -31,35 +31,37 @@ export const EXECUTION_SCENARIOS: readonly {
   tooltip: string
 }[] = [
   {
-    id: 'median',
-    label: 'Scénario médian',
-    shortLabel: 'Médian',
+    id: 'rupture',
+    label: 'Chiffrage crédible (hors verrous juridiques)',
+    shortLabel: 'Chiffrage crédible',
     legend:
-      'À traités européens constants, réalisme économique et comptabilité consolidée (Maastricht)',
+      'Chiffrages corrigés par l’audit et réalisme économique, sans décote juridique ni réglementaire (référence de l’Impact sur le fond)',
     tooltip:
-      'Palier A (dépenses/baisses d’impôts 100 %, économies et assiettes mobiles pondérées), Palier B (15–20 %), Palier C (35 %), Palier D strictement à 0 %, taux d’emprunt réaliste sur les enveloppes de prêts publics, spreads OAT symétriques et comptabilité consolidée SEC 2010 (transferts internes APU neutres).',
+      'Chiffrages corrigés par l’audit (montants hors fourchette ramenés à l’estimation crédible) et taux d’exécution empiriques réalistes sur le Palier A, sans décote sur les paliers européens/monétaires (B, C, D débloqués dans leurs plafonds techniques réels) et en comptabilité consolidée SEC 2010.',
   },
   {
-    id: 'rupture',
-    label: 'Rupture / Révision des traités',
-    shortLabel: 'Rupture / Traités',
-    legend: 'Leviers européens et monétaires débloqués, réalisme économique maintenu',
+    id: 'median',
+    label: 'À traités et droit constants',
+    shortLabel: 'Traités constants',
+    legend:
+      'Chiffrages crédibles sous contraintes juridiques et européennes actuelles (Paliers B/C/D actifs)',
     tooltip:
-      'Paliers B, C et D débloqués (dans leurs plafonds techniques réels, dont l’amortissement naturel du stock BCE), tout en conservant le réalisme économique du scénario médian sur le Palier A, les taux d’emprunt, les spreads de marché sur la dette privée et la comptabilité consolidée SEC 2010.',
+      'Chiffrages corrigés par l’audit et réalisme économique sous contraintes juridiques actuelles : Palier A à 100 % (économies et assiettes mobiles pondérées), Palier B (15–20 %), Palier C (35 %), Palier D strictement à 0 %, taux d’emprunt réaliste, spreads OAT symétriques et comptabilité consolidée SEC 2010.',
   },
   {
     id: '100',
-    label: 'Programme à 100 %',
-    shortLabel: 'Programme à 100 %',
-    legend: 'Exécution intégrale des mesures annoncées, en comptabilité consolidée (Maastricht)',
+    label: 'Chiffrage annoncé brut (100 %)',
+    shortLabel: 'Annoncé 100 %',
+    legend:
+      'Montants bruts annoncés par les candidats sans correction d’audit ni décote comportementale (repère comparatif)',
     tooltip:
-      'Application intégrale (100 %) des mesures sur tous les paliers (A, B, C, D) sans décote comportementale, en comptabilité consolidée SEC 2010 (sans double compte de transferts internes entre administrations publiques) et dans les plafonds techniques réels.',
+      'Application intégrale (100 %) des montants bruts annoncés sur tous les paliers (A, B, C, D) sans correction d’audit ni décote comportementale, en comptabilité consolidée SEC 2010 (sans double compte de transferts internes entre administrations publiques) et dans les plafonds techniques réels.',
   },
 ] as const
 
 export const SCENARIO_META: Record<ExecutionScenario, (typeof EXECUTION_SCENARIOS)[number]> = {
-  median: EXECUTION_SCENARIOS[0]!,
-  rupture: EXECUTION_SCENARIOS[1]!,
+  rupture: EXECUTION_SCENARIOS[0]!,
+  median: EXECUTION_SCENARIOS[1]!,
   '100': EXECUTION_SCENARIOS[2]!,
 }
 

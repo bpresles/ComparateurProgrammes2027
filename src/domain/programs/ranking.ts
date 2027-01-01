@@ -15,6 +15,94 @@ export type RankingCriterion =
 export { OBJECTIVE_RANKING_SCALES, type ElementaryCriterion }
 export type RankingHorizon = '2027-2035' | 2030 | 2032 | 2035
 
+export type MacroWeightProfileId =
+  | 'equilibre-3-piliers'
+  | 'parts-egales'
+  | 'finances-publiques'
+  | 'emploi-niveau-vie'
+
+export const DEFAULT_MACRO_WEIGHT_PROFILE: MacroWeightProfileId = 'equilibre-3-piliers'
+
+export interface MacroWeightProfileMeta {
+  readonly id: MacroWeightProfileId
+  readonly label: string
+  readonly shortLabel: string
+  readonly description: string
+  readonly weights: Readonly<Record<ElementaryCriterion, number>>
+}
+
+export const MACRO_WEIGHT_PROFILES: readonly MacroWeightProfileMeta[] = [
+  {
+    id: 'equilibre-3-piliers',
+    label: '3 piliers équilibrés (défaut)',
+    shortLabel: '3 piliers',
+    description:
+      '1/3 activité et emploi (croissance 1/6, chômage 1/6), 1/3 finances publiques (déficit 1/6, dette 1/6), 1/3 niveau de vie et inégalités (Gini 1/9, pauvreté 1/9, pouvoir d’achat 1/9).',
+    weights: {
+      growth: 1 / 6,
+      unemployment: 1 / 6,
+      deficit: 1 / 6,
+      debt: 1 / 6,
+      gini: 1 / 9,
+      poverty: 1 / 9,
+      purchasingPower: 1 / 9,
+    },
+  },
+  {
+    id: 'parts-egales',
+    label: 'Parts égales (1/7)',
+    shortLabel: 'Parts égales',
+    description: 'Pondération uniforme de 1/7 (environ 14,3 %) sur chacun des 7 critères.',
+    weights: {
+      growth: 1 / 7,
+      unemployment: 1 / 7,
+      deficit: 1 / 7,
+      debt: 1 / 7,
+      gini: 1 / 7,
+      poverty: 1 / 7,
+      purchasingPower: 1 / 7,
+    },
+  },
+  {
+    id: 'finances-publiques',
+    label: 'Priorité finances publiques',
+    shortLabel: 'Finances publiques',
+    description:
+      '60 % déficit et dette (30 % chacun), 20 % activité et emploi, 20 % niveau de vie et inégalités.',
+    weights: {
+      growth: 0.1,
+      unemployment: 0.1,
+      deficit: 0.3,
+      debt: 0.3,
+      gini: 0.05,
+      poverty: 0.05,
+      purchasingPower: 0.1,
+    },
+  },
+  {
+    id: 'emploi-niveau-vie',
+    label: 'Priorité emploi et niveau de vie',
+    shortLabel: 'Emploi & niveau de vie',
+    description:
+      '80 % emploi, pouvoir d’achat, pauvreté et inégalités (chômage 25 %, pauvreté 20 %, pouvoir d’achat 20 %, Gini 15 %), 10 % croissance, 10 % finances publiques.',
+    weights: {
+      growth: 0.1,
+      unemployment: 0.25,
+      deficit: 0.05,
+      debt: 0.05,
+      gini: 0.15,
+      poverty: 0.2,
+      purchasingPower: 0.2,
+    },
+  },
+] as const
+
+export function getMacroWeightProfileMeta(
+  id: MacroWeightProfileId = DEFAULT_MACRO_WEIGHT_PROFILE,
+): MacroWeightProfileMeta {
+  return MACRO_WEIGHT_PROFILES.find((p) => p.id === id) ?? MACRO_WEIGHT_PROFILES[0]!
+}
+
 export interface RankingCriterionMeta {
   id: RankingCriterion
   label: string
@@ -30,8 +118,8 @@ export const RANKING_CRITERIA: readonly RankingCriterionMeta[] = [
     label: 'Global',
     shortLabel: 'Global',
     description:
-      'Indice synthétique sur 100 combinant à parts égales (1/7 chacun) la croissance, le chômage, le déficit, la dette, le Gini, la pauvreté relative et le pouvoir d’achat médian.',
-    directionText: 'Score le plus élevé en premier (moyenne à parts égales des 7 critères)',
+      'Indice synthétique sur 100 combinant les 7 indicateurs macroéconomiques et distributionnels (par défaut : 3 piliers équilibrés — 1/3 activité et emploi, 1/3 finances publiques, 1/3 niveau de vie et inégalités ; profils de pondération sélectionnables).',
+    directionText: 'Score le plus élevé en premier (indice pondéré des 7 critères)',
     higherIsBetter: true,
   },
   {
@@ -207,6 +295,8 @@ export interface RankingResult {
   scenario: ExecutionScenario
   criterion: RankingCriterion
   horizon: RankingHorizon
+  weightProfile: MacroWeightProfileId
+  weightProfileMeta: MacroWeightProfileMeta
   criterionMeta: RankingCriterionMeta
   horizonMeta: RankingHorizonMeta
   rows: readonly RankingRow[]
@@ -247,8 +337,11 @@ function extractMetrics(
   }
 }
 
-/** Sous-notes sur les échelles objectives (non bornées) et leur moyenne à parts égales. */
-export function computeSubScores(m: RankingSeriesMetrics): RankingSubScores {
+/** Sous-notes sur les échelles objectives (non bornées) et indice global pondéré selon le profil choisi. */
+export function computeSubScores(
+  m: RankingSeriesMetrics,
+  weightProfile: MacroWeightProfileId = DEFAULT_MACRO_WEIGHT_PROFILE,
+): RankingSubScores {
   const noter = (critere: ElementaryCriterion) =>
     scoreOnScale(m[critere], OBJECTIVE_RANKING_SCALES[critere])
   const croissance = noter('growth')
@@ -258,13 +351,21 @@ export function computeSubScores(m: RankingSeriesMetrics): RankingSubScores {
   const gini = noter('gini')
   const pauvrete = noter('poverty')
   const pouvoirAchat = noter('purchasingPower')
-  const global = (croissance + chomage + deficit + dette + gini + pauvrete + pouvoirAchat) / 7
+  const { weights } = getMacroWeightProfileMeta(weightProfile)
+  const global =
+    weights.growth * croissance +
+    weights.unemployment * chomage +
+    weights.deficit * deficit +
+    weights.debt * dette +
+    weights.gini * gini +
+    weights.poverty * pauvrete +
+    weights.purchasingPower * pouvoirAchat
   return { growth: croissance, unemployment: chomage, deficit, debt: dette, gini, poverty: pauvrete, purchasingPower: pouvoirAchat, global }
 }
 
 /**
  * Calcule le classement déterministe et transparent des 7 programmes (avec positionnement
- * de la trajectoire « Sans réforme » comme repère) pour un critère et un horizon donnés.
+ * de la trajectoire « Sans réforme » comme repère) pour un critère, un horizon et un profil de pondération donnés.
  */
 
 export function createRankingModule(toutesSeries: readonly SeriesMetadata[]) {
@@ -277,11 +378,13 @@ export function createRankingModule(toutesSeries: readonly SeriesMetadata[]) {
     comparaison: FullComparison,
     critere: RankingCriterion,
     horizon: RankingHorizon = '2027-2035',
+    weightProfile: MacroWeightProfileId = DEFAULT_MACRO_WEIGHT_PROFILE,
   ): RankingResult {
     const metaCritere =
       (RANKING_CRITERIA.find((c) => c.id === critere) ?? RANKING_CRITERIA[0])!
     const metaHorizon =
       (RANKING_HORIZONS.find((h) => h.id === horizon) ?? RANKING_HORIZONS[0])!
+    const weightProfileMeta = getMacroWeightProfileMeta(weightProfile)
 
     const toutesSeries = [...comparaison.candidates, comparaison.baseline]
     const metriquesParId = new Map<SeriesId, RankingSeriesMetrics>()
@@ -293,7 +396,7 @@ export function createRankingModule(toutesSeries: readonly SeriesMetadata[]) {
 
     const sousScoresParId = new Map<SeriesId, RankingSubScores>()
     for (const [id, m] of metriquesParId.entries()) {
-      sousScoresParId.set(id, computeSubScores(m))
+      sousScoresParId.set(id, computeSubScores(m, weightProfile))
     }
 
     const baseScores = sousScoresParId.get('baseline')!
@@ -377,6 +480,8 @@ export function createRankingModule(toutesSeries: readonly SeriesMetadata[]) {
       scenario: comparaison.scenario,
       criterion: critere,
       horizon,
+      weightProfile: weightProfileMeta.id,
+      weightProfileMeta,
       criterionMeta: metaCritere,
       horizonMeta: metaHorizon,
       rows: lignes,

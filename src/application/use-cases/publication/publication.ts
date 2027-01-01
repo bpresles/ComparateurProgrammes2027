@@ -1,5 +1,6 @@
 /** Cas d’usage de publication : exports IA. */
 import { createAiExportsModule } from '../../../domain/publication/aiExports'
+import { DEFAULT_SCENARIO } from '../../../domain/navigation/slugs'
 import type {
   CandidateRepositoryPort,
   MacroRepositoryPort,
@@ -43,13 +44,13 @@ export class GenerateAiExports {
   }
 
   generateLlmsTxt(siteUrl = this.siteConfig.getSiteUrl()): string {
-    return this.moduleExports.buildLlmsTxt(this.simulate.execute('median'), siteUrl)
+    return this.moduleExports.buildLlmsTxt(this.simulate.execute(DEFAULT_SCENARIO), siteUrl)
   }
 
   execute(siteUrl = this.siteConfig.getSiteUrl()) {
     const comparaisons = this.simulate.getAll()
     return {
-      llmsTxt: this.moduleExports.buildLlmsTxt(comparaisons.median, siteUrl),
+      llmsTxt: this.moduleExports.buildLlmsTxt(comparaisons[DEFAULT_SCENARIO], siteUrl),
       llmsFullTxt: this.moduleExports.buildLlmsFullTxt(comparaisons, siteUrl),
       markdownPages: this.moduleExports.buildMarkdownPages(comparaisons, siteUrl),
       jsonData: this.moduleExports.buildJsonData(comparaisons, siteUrl),

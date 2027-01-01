@@ -111,13 +111,13 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
 
   it('redirige en 301 les anciennes URLs à query strings et paramètres par défaut sans boucle', () => {
     const cas: Array<[string, string, string]> = [
-      ['/', '?scenario=median&categorie=economie', '/'],
+      ['/', '?scenario=rupture&categorie=economie', '/'],
       [
         '/',
-        '?scenario=median&categorie=economie&compare=melenchon,glucksmann',
+        '?scenario=rupture&categorie=economie&compare=melenchon,glucksmann',
         '/?compare=melenchon%2Cglucksmann',
       ],
-      ['/', '?categorie=ecologie&scenario=rupture', '/programmes/ecologie?scenario=rupture'],
+      ['/', '?categorie=ecologie&scenario=median', '/programmes/ecologie?scenario=median'],
       ['/', '?categorie=finances_publiques', '/programmes/finances-publiques'],
       ['/', '?vue=comparateur&candidats=lepen&annee=2032', '/comparateur?candidats=lepen'],
       ['/', '?candidats=lepen&reference=0', '/comparateur?candidats=lepen&reference=0'],
@@ -132,8 +132,8 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
       ['/', '?vue=methode', '/methode'],
       ['/', '?vue=sources', '/sources'],
       ['/', '?vue=mentions-legales', '/mentions-legales'],
-      ['/programmes/ecologie', '?scenario=median&modeEval=fond', '/programmes/ecologie'],
-      ['/comparateur', '?annee=2032&scenario=median', '/comparateur'],
+      ['/programmes/ecologie', '?scenario=rupture&modeEval=fond', '/programmes/ecologie'],
+      ['/comparateur', '?annee=2032&scenario=rupture', '/comparateur'],
       ['/classement/economie/dette', '?horizon=2027-2035', '/classement/economie/dette'],
     ]
 
@@ -145,7 +145,7 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
     }
 
     const req = new Request(
-      'https://comparateur-programmes-2027.balivernologie.info/?scenario=median&categorie=economie&compare=melenchon,glucksmann',
+      'https://comparateur-programmes-2027.balivernologie.info/?scenario=rupture&categorie=economie&compare=melenchon,glucksmann',
     )
     const res = middleware(req)
     expect(res.status).toBe(301)
@@ -166,7 +166,7 @@ describe('middleware — négociation Markdown et liens canoniques', () => {
     )
 
     const reqScenario = new Request(
-      'https://comparateur-programmes-2027.balivernologie.info/comparateur?scenario=rupture',
+      'https://comparateur-programmes-2027.balivernologie.info/comparateur?scenario=median',
       { headers: { Accept: 'text/html' } },
     )
     const resScenario = middleware(reqScenario)

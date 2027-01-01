@@ -6,6 +6,7 @@ import type { MyCandidateRankingRow, MyCandidateResult } from '../../../../../do
 import type { CandidateId } from '../../../../../domain/shared/types'
 import { seriesBackgroundClass } from '../../formatting/seriesColors'
 import { candidateUrl, programCategoryUrl } from '../../../../../domain/navigation/routes'
+import { DEFAULT_SCENARIO } from '../../../../../domain/navigation/navigationState'
 import { useRovingFocus } from '../../hooks/useRovingFocus'
 import { InternalLink } from '../ui/InternalLink'
 import { AnonymousShareButton } from './AnonymousShareButton'
@@ -105,7 +106,7 @@ export function HeroResultCard({
   const hrefCompare =
     selectionCompare.length === 2
       ? `${programCategoryUrl('economie')}?compare=${selectionCompare[0]},${selectionCompare[1]}${
-          result.scenario !== 'median' ? `&scenario=${result.scenario}` : ''
+          result.scenario !== DEFAULT_SCENARIO ? `&scenario=${result.scenario}` : ''
         }`
       : programCategoryUrl('economie')
   const nomSel0 =

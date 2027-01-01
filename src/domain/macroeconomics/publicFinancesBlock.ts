@@ -49,14 +49,30 @@ interface RevenueResult {
   readonly recettesNouvellesDirectesMd: number
 }
 
+/**
+ * Facteur nominal tendanciel commun aux recettes et dépenses discrétionnaires en Md€ constants 2026 :
+ * indexe les mesures sur le PIB réel tendanciel et le déflateur du candidat, sans biais de boucle PIB
+ * et de façon strictement symétrique entre recettes, dépenses primaires et coûts évités.
+ */
+function computeTrendNominalFactor(
+  env: MacroEnvironment,
+  input: PublicFinancesInput,
+): number {
+  return (input.baselinePoint.realGdp / env.baseline2026.nominalGdpBn) * input.deflateur
+}
+
+/**
+ * Calcule les recettes publiques totales (tendance, nouvelles recettes directes et recettes induites par l'activité).
+ */
 function computeRevenues(
   env: MacroEnvironment,
   input: PublicFinancesInput,
+  trendNominalFactor: number,
 ): RevenueResult {
   const recettesTendancielles =
     input.baselinePoint.revenueBn * (input.deflateur / input.baselinePoint.deflator)
   const recettesNouvellesDirectesMd =
-    (input.aggregates.revenueBnConst / env.baseline2026.nominalGdpBn) * input.pibNominal
+    input.aggregates.revenueBnConst * trendNominalFactor
   const recettesInduites =
     env.financesCoeff.activityRevenueRate *
     (input.pibReel - input.baselinePoint.realGdp) *
@@ -65,9 +81,13 @@ function computeRevenues(
   return { recettesMd, recettesNouvellesDirectesMd }
 }
 
+/**
+ * Calcule les dépenses primaires totales (tendance, nouvelles dépenses discrétionnaires, coûts évités et stabilisateur chômage).
+ */
 function computePrimarySpending(
   env: MacroEnvironment,
   input: PublicFinancesInput,
+  trendNominalFactor: number,
 ): number {
   const avoidedCosts = input.levers.budgetaryAvoidedCosts
   const coutsEvitesMd = avoidedCosts
@@ -76,13 +96,13 @@ function computePrimarySpending(
       (input.is100
         ? 1.0
         : env.medianLeverExecutionRates.avoidedCosts * input.ratioInvestPlan) *
-      input.deflateur
+      trendNominalFactor
     : 0
 
   return (
     input.baselinePoint.primarySpendingBn *
       (input.deflateur / input.baselinePoint.deflator) +
-    input.aggregates.spendingBnConst * input.deflateur -
+    input.aggregates.spendingBnConst * trendNominalFactor -
     coutsEvitesMd +
     env.financesCoeff.unemploymentStabilizer *
       (input.chomageBit - input.baselinePoint.iloUnemployment) *
@@ -268,11 +288,12 @@ export function computePublicFinances(
   env: MacroEnvironment,
   input: PublicFinancesInput,
 ): PublicFinancesResult {
+  const trendNominalFactor = computeTrendNominalFactor(env, input)
   const {
     recettesMd,
     recettesNouvellesDirectesMd,
-  } = computeRevenues(env, input)
-  const depensesPrimairesMd = computePrimarySpending(env, input)
+  } = computeRevenues(env, input, trendNominalFactor)
+  const depensesPrimairesMd = computePrimarySpending(env, input, trendNominalFactor)
   const monetaryLevers = computeMonetaryInterestLevers(env, input)
 
   // Leviers monétaires et Trésor sur la charge d'intérêts (grille à 4 paliers + amortissement naturel du stock BCE)

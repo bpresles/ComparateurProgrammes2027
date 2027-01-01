@@ -45,12 +45,12 @@ describe('Bulletin de notes par candidat', () => {
     expect(moyenne).toBeCloseTo(b.scoreOutOf100, 9)
   })
 
-  it('Mélenchon : l’exit tax atténue l’érosion d’assiette (point négatif) et apparaît en point positif', () => {
+  it('Mélenchon : l’exit tax atténue l’érosion d’assiette (point négatif) sans réintroduire de contrainte juridique en Fond', () => {
     const eco = buildReportCard(cmp, 'melenchon', 'fond').domains.find((d) => d.id === 'economie')!
     const isf = eco.negative.find((p) => p.title.startsWith('ISF climatique'))
     expect(isf?.detail).toContain('Atténué par')
     expect(isf?.detail).toContain('exit tax')
-    expect(eco.positives.some((p) => p.title.includes('Exit tax'))).toBe(true)
+    expect(eco.reportCard).not.toContain('Sur le plan juridique')
   })
 
   it('« attenuePar » n’est renseigné que sur des impacts négatifs, avec un texte non vide', () => {
@@ -265,16 +265,17 @@ describe('Qualité linguistique, typographique et factuelle des bulletins', () =
     expect(gluck.reportCard).toMatch(/les finances publiques \((?:le déficit|la dette)/)
     expect(gluck.reportCard).not.toContain('Suppression des niches inefficaces et polluantes')
 
-    // Mélenchon : la fraude fiscale confirmée n'est jamais présentée comme contestée, et 1 seul chiffrage hors fourchette au singulier
+    // Mélenchon : la fraude fiscale confirmée n'est jamais présentée comme contestée ; 1 seul chiffrage hors fourchette (PFU)
     const mel = buildReportCard(cmp, 'melenchon', 'fond')
-    expect(mel.reportCard).toContain('écarte un chiffrage phare')
-    expect(mel.reportCard).not.toContain('plusieurs chiffrages')
+    expect(mel.reportCard).toContain('retient un chiffrage corrigé sur une mesure phare')
+    expect(mel.reportCard).not.toContain('Sur le plan de la méthode')
     const melFin = mel.domains.find((d) => d.id === 'finances_publiques')!
     expect(melFin.reportCard).not.toContain('Lutte contre la fraude fiscale')
 
-    // Retailleau : 2 chiffrages hors fourchette, Le Pen : 11 chiffrages hors fourchette
-    expect(buildReportCard(cmp, 'retailleau', 'fond').reportCard).toContain('écarte 2 chiffrages phares')
-    expect(buildReportCard(cmp, 'lepen', 'fond').reportCard).toContain('écarte 11 chiffrages')
+    // Retailleau : 2 chiffrages hors fourchette, Le Pen : 12 chiffrages hors fourchette
+    expect(buildReportCard(cmp, 'retailleau', 'fond').reportCard).toContain('retient des chiffrages corrigés sur 2 mesures phares')
+    expect(buildReportCard(cmp, 'lepen', 'fond').reportCard).toContain('retient des chiffrages corrigés sur 12 mesures phares')
+    expect(buildReportCard(cmp, 'lepen', 'forme').reportCard).toContain('relève 12 chiffrages hors de la fourchette plausible')
 
     // Polony : réserve de périmètre documentaire partiel
     expect(buildReportCard(cmp, 'polony', 'fond').reportCard).toContain('périmètre documentaire partiel')

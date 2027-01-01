@@ -388,7 +388,7 @@ export function ProgramComparisonPage({
               {(
                 [
                   { id: 'fond', label: 'Impact sur le fond' },
-                  { id: 'forme', label: 'Qualité formelle' },
+                  { id: 'forme', label: 'Qualité formelle et crédibilité' },
                 ] as const
               ).map((opt) => {
                 const actif = evaluationMode === opt.id
@@ -699,7 +699,7 @@ export function ProgramComparisonPage({
                     </p>
                     {rubrique.societyChoiceAxes?.includes(axe.id) && (
                       <p className="mt-1 text-[11px] italic text-ink-soft">
-                        Choix de société ou preuves insuffisantes : seule la qualité formelle est notée
+                        Choix de société ou preuves insuffisantes : seule la qualité formelle et crédibilité est notée
                       </p>
                     )}
                   </div>
@@ -776,7 +776,7 @@ export function ProgramComparisonPage({
                   Impact fond (/20)
                 </th>
                 <th scope="col" className="px-2 py-1.5 text-right font-semibold whitespace-nowrap">
-                  Qualité formelle (/20)
+                  Qualité formelle et crédibilité (/20)
                 </th>
                 <th scope="col" className="pl-2 py-1.5 font-semibold whitespace-nowrap">
                   Mention
@@ -832,13 +832,13 @@ export function ProgramComparisonPage({
           <div className="space-y-2">
             <p>
               <strong className="text-ink">
-                Dissociation étanche entre Impact sur le fond (/100) et Qualité formelle (/100) :
+                Dissociation étanche entre Impact sur le fond (/100) et Qualité formelle et crédibilité (/100) :
               </strong>{' '}
-              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur {DIMENSIONS_PER_CATEGORY_LABEL} dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 (en Économie, le pouvoir d’achat simulé compte aussi pour la moitié de la dimension « Pouvoir d’achat ») ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés pondérés par la probabilité de réalisation et par saturation douce. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle</strong> (F1 : précision sur 40 pts, F2 : chiffrage sur 30 pts, F3 : faisabilité sur 30 pts).
+              l’indicateur principal (<strong className="text-ink">Impact sur le fond</strong>) évalue ce que produisent réellement les mesures sur {DIMENSIONS_PER_CATEGORY_LABEL} dimensions empiriques par secteur : pour <strong className="text-ink">Économie</strong>, <strong className="text-ink">Emploi</strong>, <strong className="text-ink">Retraite</strong> et <strong className="text-ink">Finances publiques</strong>, la dimension macroéconomique (D1, et D2 en finances publiques) est directement issue des trajectoires simulées 2026–2035 (en Économie, le pouvoir d’achat simulé compte aussi pour la moitié de la dimension « Pouvoir d’achat ») ; pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de 50 % ajusté des impacts sourcés sans décote juridique ni capacitaire. Une <strong className="text-ink">inaction ou un statu quo assumé</strong> face à un problème structurel documenté applique la pénalité de −10 % (socle à 40 %) ; à l’inverse, un <strong className="text-ink">livret thématique ou un chiffrage non encore publié</strong> reste neutre sur le fond (socle conservé à 50 %) et n’est sanctionné que dans la <strong className="text-ink">Qualité formelle et crédibilité</strong> (F1 : précision sur 35 pts, F2 : rigueur et crédibilité du chiffrage sur 35 pts, F3 : faisabilité juridique et opérationnelle sur 30 pts à droit existant).
             </p>
             <p>
               <strong className="text-ink">Neutralité, précédents et controverses :</strong>{' '}
-              les impacts positifs ou négatifs sont calibrés sur des études empiriques et {SECTORAL_PRECEDENTS.length} précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement non encore publié obtient 50/100 sur le fond (neutre) et 0/100 sur la qualité formelle, tandis qu’un statu quo assumé sur des dimensions critiques obtient 40/100 sur le fond.
+              les impacts positifs ou négatifs sont calibrés sur des études empiriques et {SECTORAL_PRECEDENTS.length} précédents historiques sectoriels ; les sujets faisant l’objet d’un débat académique documenté restent bornés à ±0,5 et présentent explicitement les deux thèses en présence. Un programme intégralement non encore publié obtient 50/100 sur le fond (neutre) et 0/100 sur la qualité formelle et crédibilité, tandis qu’un statu quo assumé sur des dimensions critiques obtient 40/100 sur le fond.
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <InternalLink

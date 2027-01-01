@@ -1,9 +1,9 @@
-/** Évaluation pure de la qualité formelle et de l’impact sur le fond d’une catégorie. */
+/** Évaluation pure de la qualité formelle et crédibilité et de l’impact sur le fond d’une catégorie. */
 import type { FullComparison } from '../macroeconomics/comparator'
 import type { ProgramsContext } from '../shared/dataContracts'
-import type { CandidateId, ExecutionScenario } from '../shared/types'
+import type { AmountDispute, CandidateId, ExecutionScenario } from '../shared/types'
 import { createSubstanceEvaluationModule } from './substanceEvaluation'
-import { computeMeasureRatios } from './measureEvaluation'
+import { computeMeasureRatios, type CandidateDisputeLookup } from './measureEvaluation'
 import type {
   ProgramCategoryId,
   CategoryEvaluation,
@@ -15,8 +15,9 @@ import type {
 export function computeMeasuresFormalEvaluation(
   mesures: readonly ThematicMeasure[],
   scenario: ExecutionScenario,
+  candidateDisputes?: CandidateDisputeLookup,
 ): { formalEvaluation: FormalEvaluation; ratios: ReturnType<typeof computeMeasureRatios> } {
-  const ratios = computeMeasureRatios(mesures, scenario)
+  const ratios = computeMeasureRatios(mesures, scenario, candidateDisputes)
   const nbBudgetaires = mesures.filter((m) => m.costingLevel !== 'sans-objet').length
   const f1Description =
     ratios.documentedAxes === 0
@@ -24,7 +25,21 @@ export function computeMeasuresFormalEvaluation(
       : ratios.documentedAxes === 1
         ? `1 axe sur ${mesures.length} documenté dans les sources publiques.`
         : `${ratios.documentedAxes} axes sur ${mesures.length} documentés dans les sources publiques.`
-  const f2Description =
+  const disputeDetails: string[] = []
+  if (ratios.outOfRangeAxes > 0) {
+    disputeDetails.push(
+      ratios.outOfRangeAxes === 1
+        ? '1 axe hors fourchette d’audit'
+        : `${ratios.outOfRangeAxes} axes hors fourchette d’audit`,
+    )
+  }
+  const contestedOnly = ratios.disputedAxes - ratios.outOfRangeAxes
+  if (contestedOnly > 0) {
+    disputeDetails.push(
+      contestedOnly === 1 ? '1 axe contesté' : `${contestedOnly} axes contestés`,
+    )
+  }
+  const baseF2 =
     nbBudgetaires === 0
       ? 'Aucun axe à incidence budgétaire dans ce domaine.'
       : ratios.costedAxes === 0
@@ -32,29 +47,33 @@ export function computeMeasuresFormalEvaluation(
         : ratios.costedAxes === 1
           ? `1 axe chiffré sur ${nbBudgetaires} à incidence budgétaire.`
           : `${ratios.costedAxes} axes chiffrés sur ${nbBudgetaires} à incidence budgétaire.`
+  const f2Description =
+    disputeDetails.length > 0 && nbBudgetaires > 0
+      ? `${baseF2.slice(0, -1)} (${disputeDetails.join(', ')}).`
+      : baseF2
   const f1: FormalPillarSubScore = {
     id: 'F1',
-    title: `Précision et couverture des ${mesures.length} axes`,
+    title: `Complétude et précision des ${mesures.length} axes`,
     description: f1Description,
-    score: 40 * ratios.precision,
-    max: 40,
+    score: 35 * ratios.precision,
+    max: 35,
   }
   const f2: FormalPillarSubScore = {
     id: 'F2',
-    title: 'Rigueur du chiffrage budgétaire',
+    title: 'Rigueur et crédibilité du chiffrage',
     description: f2Description,
-    score: 30 * ratios.costing,
-    max: 30,
+    score: 35 * ratios.costing,
+    max: 35,
   }
   const f3: FormalPillarSubScore = {
     id: 'F3',
-    title: 'Faisabilité juridique et exécution',
+    title: 'Réalisme et faisabilité juridique et opérationnelle',
     description:
       scenario === 'median'
-        ? 'Vecteur juridique (60 %) et capacités RH/industrielles (40 %) en scénario médian.'
+        ? 'À droit et traités constants : vecteur juridique (60 %) et capacités RH/industrielles (40 %), calculés sur les axes documentés.'
         : scenario === 'rupture'
-          ? 'Vecteur juridique (60 %, traités UE débloqués) et capacités RH/industrielles (40 %) en scénario Rupture.'
-          : 'Vecteur juridique (60 %) et capacités RH/industrielles (40 %) en scénario 100 %.',
+          ? 'En rupture ou révision des traités : vecteur juridique (60 %) et capacités RH/industrielles (40 %), calculés sur les axes documentés.'
+          : 'À 100 % : vecteur juridique (60 %) et capacités RH/industrielles (40 %), calculés sur les axes documentés.',
     score: 30 * ratios.feasibility,
     max: 30,
   }
@@ -71,12 +90,21 @@ export function computeMeasuresFormalEvaluation(
   }
 }
 
-export const FORMAL_QUALITY_SCENARIO: ExecutionScenario = '100'
+export const SUBSTANCE_SCENARIO: ExecutionScenario = 'rupture'
+export const FORMAL_QUALITY_SCENARIO: ExecutionScenario = 'median'
 
 export function createProgramEvaluationModule(
-  ctx: Pick<ProgramsContext, 'categoriesById' | 'thematicPrograms' | 'allSeries'>,
+  ctx: Pick<ProgramsContext, 'candidates' | 'categoriesById' | 'thematicPrograms' | 'allSeries'>,
 ) {
   const fond = createSubstanceEvaluationModule(ctx)
+  const disputesByCandidate = new Map<CandidateId, ReadonlyMap<string, AmountDispute>>()
+  for (const candidate of ctx.candidates) {
+    const map = new Map<string, AmountDispute>()
+    for (const m of candidate.measures) {
+      if (m.dispute) map.set(m.id, m.dispute)
+    }
+    disputesByCandidate.set(candidate.id, map)
+  }
 
   function computeCategoryEvaluation(
     categorieId: ProgramCategoryId,
@@ -87,6 +115,7 @@ export function createProgramEvaluationModule(
     const { formalEvaluation, ratios } = computeMeasuresFormalEvaluation(
       mesures,
       FORMAL_QUALITY_SCENARIO,
+      disputesByCandidate.get(candidatId),
     )
     const evaluationFond = fond.computeSubstanceEvaluation(categorieId, candidatId, comparaison)
 
@@ -112,6 +141,7 @@ export function createProgramEvaluationModule(
 
   return {
     calculerEvaluationFormelleMesures: computeMeasuresFormalEvaluation,
+    SUBSTANCE_SCENARIO,
     FORMAL_QUALITY_SCENARIO: FORMAL_QUALITY_SCENARIO,
     computeCategoryEvaluation: computeCategoryEvaluation,
     computeCategoryComparison: computeCategoryComparison,

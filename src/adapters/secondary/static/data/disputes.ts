@@ -80,6 +80,15 @@ export const DISPUTES = {
     explanation: 'Les superprofits comptés comme recette permanente sont fragiles et la taxe numérique est une hypothèse haute.',
     refs: ['CAE_FOCUS147_2026', 'EUTO_2021'],
   },
+  'lfi-an1-rachats': {
+    verdict: 'conteste',
+    low: 0.4,
+    central: 1.2,
+    high: 2.5,
+    confidence: 'basse',
+    explanation: 'Le rendement des taxes sur les réductions de capital consécutives aux rachats d’actions a atteint 532 M€ en 2025 (602,4 M€ cumulés depuis mars 2024). Porter cette recette à 2,5 Md€ suppose de multiplier le produit annuel par près de cinq.',
+    refs: ['AN_RAPP_3189_2026'],
+  },
   'lfi-an1-ttf': {
     verdict: 'conteste',
     low: 1,
@@ -123,7 +132,7 @@ export const DISPUTES = {
     central: 28,
     high: 34,
     confidence: 'basse',
-    explanation: 'La prise en charge à 100 % par la Sécurité sociale est évaluée plus haut : la dépense pourrait être sous-estimée.',
+    explanation: 'La prise en charge à 100 % par la Sécurité sociale est évaluée entre 20 et 34 Md€ (HCAAM 2022 actualisé et créations de postes), à comparer à l’ensemble conso-ap (16 Md€) plus la part Sécu de transf-ap (10 Md€), soit 26 Md€.',
     refs: ['HCAAM_2022_GRANDE_SECU'],
   },
   'polony-niches': {
@@ -454,5 +463,15 @@ export const DISPUTES = {
     confidence: 'haute',
     explanation: 'Les organismes HLM sont hors des administrations publiques : le produit des ventes (0,83 Md€ annoncés) n’est pas une recette publique, dans aucun scénario.',
     refs: ['SENAT_DETTE_PUBLIQUE_2019'],
+  },
+  'rn-taxe-transferts': {
+    verdict: 'hors-fourchette',
+    low: 0.2,
+    central: 0.6,
+    high: 1.2,
+    confidence: 'moyenne',
+    explanation: 'Le rendement annoncé (1,92 Md€) suppose zéro contournement sur une assiette estimée d’envois de fonds hors UE (17,9 Md€ toutes destinations selon la Banque de France) ; le rendement plausible se situe entre 0,2 et 1,2 Md€ (mesure déjà nulle en scénario médian au titre du palier D).',
+    refs: ['BDF_BDP_2025'],
+    credibleAmount: 0.6,
   },
 } as const satisfies Record<string, AmountDispute>

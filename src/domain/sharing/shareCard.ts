@@ -41,9 +41,9 @@ export interface ShareCardContent {
 }
 
 const LABELS_SCENARIO: Readonly<Record<ExecutionScenario, string>> = {
-  median: 'Scénario médian',
-  rupture: 'Rupture / Révision des traités',
-  '100': 'Programme à 100 %',
+  median: 'À traités et droit constants',
+  rupture: 'Chiffrage crédible (hors verrous juridiques)',
+  '100': 'Chiffrage annoncé brut (100 %)',
 }
 
 const MEDAILLES = ['🥇', '🥈', '🥉'] as const

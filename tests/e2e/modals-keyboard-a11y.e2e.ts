@@ -68,26 +68,28 @@ test.describe('Modales, clavier et accessibilité', () => {
   test('flèches sur les scénarios du header et les tabs du podium, axe sur la page résultat', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/comparateur')
     const scenarioGroup = page.getByRole('radiogroup', {
       name: 'Hypothèse d’exécution des programmes',
     })
-    const median = scenarioGroup.getByRole('radio', { name: 'Scénario médian' })
-    await expect(median).toHaveAttribute('aria-checked', 'true')
-    await median.focus()
-
-    await page.keyboard.press('ArrowRight')
     const rupture = scenarioGroup.getByRole('radio', {
-      name: 'Rupture / Révision des traités',
+      name: 'Chiffrage crédible (hors verrous juridiques)',
     })
     await expect(rupture).toHaveAttribute('aria-checked', 'true')
-    await expect(rupture).toBeFocused()
-    await expect(page).toHaveURL(/\?scenario=rupture$/)
+    await rupture.focus()
 
-    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('ArrowRight')
+    const median = scenarioGroup.getByRole('radio', {
+      name: 'À traités et droit constants',
+    })
     await expect(median).toHaveAttribute('aria-checked', 'true')
     await expect(median).toBeFocused()
-    await expect(page).toHaveURL(/\/$/)
+    await expect(page).toHaveURL(/\?scenario=median$/)
+
+    await page.keyboard.press('ArrowLeft')
+    await expect(rupture).toHaveAttribute('aria-checked', 'true')
+    await expect(rupture).toBeFocused()
+    await expect(page).toHaveURL(/\/comparateur$/)
 
     await page
       .getByRole('navigation', { name: 'Navigation principale' })

@@ -273,17 +273,19 @@ export const IMMIGRATION_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'imm-8',
+        modelMeasures: ['rn-taxe-transferts'],
         title: 'Fin des accords de 1968 et taxe sur les transferts',
         summary: 'Dénoncer les accords franco-algériens de 1968 et taxer à 14 % les transferts d\'argent vers les pays tiers, avec un rendement annoncé de 1,92 milliard d\'euros.',
         numericBadge: '14 % ; 1,92 Md€',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'accord-ue-ou-traite',
         executionCapacity: 'contrainte-majeure',
         refs: ['RN_CONTRE_BUDGET', 'RN_DENONCER_LES_ACCORDS_DE_1968'],
       },
       {
         axisId: 'imm-9',
+        modelMeasures: ['rn-immig-pref-ue'],
         title: 'Priorité nationale et cinq ans de travail exigés',
         summary: 'Réserver les prestations de solidarité, dont les APL, aux Français et aux étrangers ayant travaillé cinq ans à temps plein, et inscrire la priorité nationale dans la Constitution.',
         numericBadge: '5 ans ; 7,5 Md€',
@@ -1027,6 +1029,7 @@ export const IMMIGRATION_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'imm-9',
+        modelMeasures: ['ret-immig-prestations'],
         title: 'Prestations sous condition de cinq ans et de travail',
         summary: 'Conditionner les prestations des étrangers à cinq ans de séjour et de travail (dix pour le minimum vieillesse) et revoir les conventions sociales.',
         numericBadge: '5 ans',

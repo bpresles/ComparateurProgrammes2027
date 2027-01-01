@@ -297,7 +297,7 @@ export const SOCIETY_DATA: ProgramCategoryData = {
         numericBadge: '0,95 Md€',
         modelMeasures: ['rn-aah'],
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
         refs: ['RN_CONTRE_BUDGET'],

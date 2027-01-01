@@ -256,6 +256,8 @@ export type SourceId =
   | 'INSEE_MARGES'
   | 'BDF_DETENTION'
   | 'BDF_PREV'
+  | 'BDF_BDP_2025'
+  | 'AN_RAPP_3189_2026'
   | 'BCE_PSPP'
   | 'BCE_PEPP'
   | 'COR_RAPPORT'

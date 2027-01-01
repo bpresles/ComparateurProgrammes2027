@@ -3,6 +3,7 @@ import { CANDIDATES } from '../../adapters/secondary/static/data/candidates'
 import type { ProgramMeasure, ExecutionScenario } from '../shared/types'
 import type { FullComparison } from '../macroeconomics/comparator'
 import { createTestModules } from '../../composition/testHelper'
+import type { MacroWeightProfileId } from './ranking'
 
 const _t = createTestModules()
 const { computeComparison } = _t
@@ -10,6 +11,7 @@ const { computeRanking } = _t.ranking
 const { simulateProgram } = _t.engine
 
 const SCENARIOS: readonly ExecutionScenario[] = ['median', 'rupture', '100']
+const PROFILES: readonly MacroWeightProfileId[] = ['equilibre-3-piliers', 'parts-egales']
 const MONTANTS = [10, 30, 60, 100] as const
 const TOLERANCE = 0.01
 /** Des dizaines de simulations complètes par cas. */
@@ -30,7 +32,12 @@ const NON_FINANCEES: readonly [string, Package['category'], 1 | -1, Package['sub
 
 const comparaisons = new Map(SCENARIOS.map((s) => [s, computeComparison(s)]))
 
-function noteAvec(comparaison: FullComparison, id: string, paquets: readonly Package[]): number {
+function noteAvec(
+  comparaison: FullComparison,
+  id: string,
+  paquets: readonly Package[],
+  profile: MacroWeightProfileId,
+): number {
   const candidat = CANDIDATES.find((c) => c.id === id)!
   const ajouts = paquets.map(
     (p, i): ProgramMeasure => ({
@@ -51,23 +58,34 @@ function noteAvec(comparaison: FullComparison, id: string, paquets: readonly Pac
     candidates: comparaison.candidates.map((c) => (c.id === id ? simulation : c)),
     byId: { ...comparaison.byId, [id]: simulation },
   }
-  return computeRanking(variante, 'global').rows.find((l) => l.id === id)!.subScores.global
+  return computeRanking(variante, 'global', '2027-2035', profile).rows.find((l) => l.id === id)!
+    .subScores.global
 }
 
-const noteActuelle = (comparaison: FullComparison, id: string) =>
-  computeRanking(comparaison, 'global').rows.find((l) => l.id === id)!.subScores.global
+const noteActuelle = (
+  comparaison: FullComparison,
+  id: string,
+  profile: MacroWeightProfileId,
+) =>
+  computeRanking(comparaison, 'global', '2027-2035', profile).rows.find((l) => l.id === id)!
+    .subScores.global
 
 describe('Invariants de la notation macro (2027–2035)', () => {
   it.each(NON_FINANCEES)(
     'pas de prime au crédit : %s non financée ne relève pas la note',
     (_, categorie, signe, sousType) => {
       for (const comparaison of comparaisons.values()) {
-        for (const { id } of CANDIDATES) {
-          for (const montant of MONTANTS) {
-            const note = noteAvec(comparaison, id, [
-              { category: categorie, subType: sousType, fullYearAmount: signe * montant },
-            ])
-            expect(note - noteActuelle(comparaison, id)).toBeLessThanOrEqual(TOLERANCE)
+        for (const profile of PROFILES) {
+          for (const { id } of CANDIDATES) {
+            for (const montant of MONTANTS) {
+              const note = noteAvec(
+                comparaison,
+                id,
+                [{ category: categorie, subType: sousType, fullYearAmount: signe * montant }],
+                profile,
+              )
+              expect(note - noteActuelle(comparaison, id, profile)).toBeLessThanOrEqual(TOLERANCE)
+            }
           }
         }
       }
@@ -79,8 +97,12 @@ describe('Invariants de la notation macro (2027–2035)', () => {
     const aide: Package = { category: 'transferts_menages', fullYearAmount: 30 }
     const impot: Package = { category: 'impots_menages_travail', fullYearAmount: 30 }
     for (const comparaison of comparaisons.values()) {
-      for (const { id } of CANDIDATES) {
-        expect(noteAvec(comparaison, id, [aide, impot])).toBeGreaterThan(noteAvec(comparaison, id, [aide]))
+      for (const profile of PROFILES) {
+        for (const { id } of CANDIDATES) {
+          expect(noteAvec(comparaison, id, [aide, impot], profile)).toBeGreaterThan(
+            noteAvec(comparaison, id, [aide], profile),
+          )
+        }
       }
     }
   }, DELAI_MS)

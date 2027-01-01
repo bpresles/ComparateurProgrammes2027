@@ -1,5 +1,10 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import {
+  BASELINE_VARIANTS,
+  PARAMETRIC_VARIANTS,
+} from '../../../../../domain/macroeconomics/sensitivity'
 import { homeUrl, sourcesUrl } from '../../../../../domain/navigation/routes'
+import { MACRO_WEIGHT_PROFILES } from '../../../../../domain/programs/ranking'
 import { useMethodologyContainer } from '../../context/AppContainerContext'
 import { formatNumber, formatPct } from '../../formatting/format'
 import { InternalLink } from '../ui/InternalLink'
@@ -14,6 +19,7 @@ export function MethodologyPage({ onNavigate }: Props) {
     baseline2026: BASELINE_2026,
     distributionCalibration,
     trajectoireBase,
+    sensitivitySummary,
     historicalPrecedents: HISTORICAL_PRECEDENTS,
     precedentsSectoriels: SECTORAL_PRECEDENTS,
     categoriesById: PROGRAM_CATEGORIES_BY_ID,
@@ -77,7 +83,10 @@ export function MethodologyPage({ onNavigate }: Props) {
           <strong>1. Un point de départ commun fin novembre 2026 (récession technique) :</strong> toutes les courbes partent des comptes nationaux détaillés de l’Insee du 27 novembre 2026 (T3 révisé à −0,2 %, acquis 2026 à {formatPct(BASELINE_2026.realGrowthPct, 1, true)}, chômage BIT à {formatPct(BASELINE_2026.iloUnemploymentPct)}, taux d’épargne record à 17,9 %) et des prévisions d’automne de la Commission européenne du 17 novembre 2026 (recettes publiques {formatPct(BASELINE_2026.revenuePctGdp)} du PIB, dépenses {formatPct(BASELINE_2026.spendingPctGdp)}, déficit 2026 à <strong>{formatPct(BASELINE_2026.deficitPctGdp)}</strong> et dette fin 2026 à <strong>{formatPct(BASELINE_2026.debtPctGdp)}</strong> du PIB). Sur la trajectoire tendancielle sans réforme, la croissance suit une reprise graduelle de {formatPct(BASE_2027.realGrowth, 1, true)} en 2027 et {formatPct(BASE_2028.realGrowth, 1, true)} en 2028, puis {formatPct(BASE_2029.realGrowth)} en 2029 et {formatPct(BASE_2030.realGrowth, 2)} à partir de 2030 (soit <strong>{formatPct(CROISSANCE_MOY_BASE_27_35, 2, true)}/an</strong> en moyenne sur 2027–2035), avec un déflateur du PIB ancré dès 2029 sur la cible officielle d’inflation de la BCE (<strong>{formatPct(BASE_2029.inflation)}/an</strong>). Le déficit atteint {formatPct(BASE_2027.deficitPct)} en 2027 et {formatPct(BASE_2028.deficitPct)} en 2028, puis se creuse mécaniquement sous l’effet du refinancement progressif de la dette au taux OAT de marché (maturité 8,5 ans, dépenses primaires maintenues à leur part de PIB 2028, cohérent avec le <em>Debt Sustainability Monitor 2025</em> et le Public Finance Lab 2026) pour atteindre <strong>{formatPct(BASE_2032.deficitPct)}</strong> en 2032 et <strong>{formatPct(BASE_2035.deficitPct)}</strong> en 2035, portant la dette tendancielle à <strong>{formatPct(BASE_2032.debtPct)}</strong> du PIB en 2032 et <strong>{formatPct(BASE_2035.debtPct)}</strong> en 2035.
         </p>
         <p>
-          <strong>2. Neutralité comptable stricte de la CADES (périmètre APU consolidé / SEC 2010) :</strong> la CRDS et la fraction de CSG affectées à la CADES (~19 Md€/an) figurent déjà dans les 52,2 % de recettes publiques de la trajectoire de base. Leur réaffectation vers la Sécurité sociale constitue un transfert interne entre administrations publiques : elle améliore le solde comptable propre à la branche Retraites / Sécurité sociale, mais son impact sur le solde public consolidé (APU) et la dette Maastricht vaut strictement <strong>0 Md€ dans les trois scénarios</strong> (y compris « Rupture / Révision des traités » et « Programme à 100 % »).
+          <strong>2. Neutralité comptable stricte de la CADES (périmètre APU consolidé / SEC 2010) :</strong> la CRDS et la fraction de CSG affectées à la CADES (~19 Md€/an) figurent déjà dans les 52,2 % de recettes publiques de la trajectoire de base. Leur réaffectation vers la Sécurité sociale constitue un transfert interne entre administrations publiques : elle améliore le solde comptable propre à la branche Retraites / Sécurité sociale, mais son impact sur le solde public consolidé (APU) et la dette Maastricht vaut strictement <strong>0 Md€ dans les trois scénarios</strong> (y compris « Chiffrage crédible (hors verrous juridiques) » et « Chiffrage annoncé brut (100 %) »).
+        </p>
+        <p>
+          <strong>2 bis. Mise à l’échelle nominale symétrique des mesures discrétionnaires :</strong> les mesures budgétaires annoncées en euros constants 2026 (recettes, dépenses primaires et coûts évités) sont indexées sur un facteur nominal tendanciel commun <span className="nombre">(PIB réel tendanciel / PIB nominal 2026) × déflateur candidat</span>, évitant toute asymétrie entre recettes et dépenses lorsque la croissance réelle s’écarte de la tendance.
         </p>
         <div className="space-y-2 rounded-xl border border-line bg-surface-alt/60 p-3.5 text-xs sm:text-sm">
           <p className="font-bold text-ink">
@@ -88,24 +97,24 @@ export function MethodologyPage({ onNavigate }: Props) {
               <strong className="text-ink">Palier A (droit national interne — loi ordinaire / PLF) :</strong> dépenses votées et baisses d’impôts à 100 % ; économies administratives et recettes sur assiettes mobiles pondérées empiriquement (Cour des comptes, HCFP, SSB Norvège, Kleven 2020).
             </li>
             <li>
-              <strong className="text-ink">Palier B (droit UE existant, institution indépendante ou règles prudentielles) :</strong> forte décote en scénario médian reflétant l’absence de contrôle direct du gouvernement (20 % pour un fléchage incitatif d’épargne compatible art. 63 TFUE et Bâle III ; 15 % pour un soutien BCE sur le marché secondaire hors crise systémique).
+              <strong className="text-ink">Palier B (droit UE existant, institution indépendante ou règles prudentielles) :</strong> forte décote en scénario « À traités et droit constants » reflétant l’absence de contrôle direct du gouvernement (20 % pour un fléchage incitatif d’épargne compatible art. 63 TFUE et Bâle III ; 15 % pour un soutien BCE sur le marché secondaire hors crise systémique).
             </li>
             <li>
-              <strong className="text-ink">Palier C (négociation européenne à majorité qualifiée / cofinancement UE) :</strong> pondération modérée documentée de 35 % en scénario médian (fonds mutualisés type BEI / NextGenerationEU 2, régulation électrique négociée).
+              <strong className="text-ink">Palier C (négociation européenne à majorité qualifiée / cofinancement UE) :</strong> pondération modérée documentée de 35 % à traités constants (fonds mutualisés type BEI / NextGenerationEU 2, régulation électrique négociée).
             </li>
             <li>
-              <strong className="text-ink">Palier D (unanimité des 27 ou rupture unilatérale avec le droit UE) :</strong> achat primaire BCE (art. 123 TFUE), gel unilatéral du stock BCE, planchers obligatoires de bons du Trésor (art. 63 TFUE), coupe unilatérale de la contribution au budget UE, primauté nationale unilatérale sur le droit UE et sortie unilatérale du marché européen de l’électricité — <strong>strictement 0 % en Scénario médian</strong>.
+              <strong className="text-ink">Palier D (unanimité des 27 ou rupture unilatérale avec le droit UE) :</strong> achat primaire BCE (art. 123 TFUE), gel unilatéral du stock BCE, planchers obligatoires de bons du Trésor (art. 63 TFUE), coupe unilatérale de la contribution au budget UE, primauté nationale unilatérale sur le droit UE et sortie unilatérale du marché européen de l’électricité — <strong>strictement 0 % à traités et droit constants</strong>.
             </li>
           </ul>
           <ul className="list-disc space-y-1 border-t border-line/70 pt-2 pl-5 text-ink-soft">
             <li>
-              <strong className="text-ink">Scénario médian (par défaut) :</strong> <em>À traités européens constants, réalisme économique et comptabilité consolidée (Maastricht)</em> — Palier A pondéré empiriquement, Palier B à 15–20 %, Palier C à 35 %, Palier D à 0 % strict, taux d’emprunt réaliste sur les enveloppes de prêts publics (60 % pour un pôle public bancaire national, calibré entre les prêts NGEU / Funcas et la capacité d’origination CDC/Bpifrance).
+              <strong className="text-ink">Chiffrage crédible (hors verrous juridiques) — défaut du comparateur et de l’Impact sur le fond :</strong> <em>Chiffrages corrigés par l’audit et réalisme économique, sans décote juridique ni réglementaire</em> — débloque les Paliers B, C et D dans leurs plafonds techniques réels (avec amortissement naturel du stock BCE PSPP/PEPP de 597 Md€ fin oct. 2026 au rythme observé de ~60 Md€/an), tout en maintenant intégralement le réalisme économique sur le Palier A, le taux d’emprunt réaliste (60 % pour un pôle public bancaire national), les spreads de marché sur la part de dette financée sur les marchés privés (60 % si planchers domestiques activés) et la comptabilité consolidée SEC 2010.
             </li>
             <li>
-              <strong className="text-ink">Rupture / Révision des traités :</strong> <em>Leviers européens et monétaires débloqués, réalisme économique maintenu</em> — isole l’effet du déblocage des Paliers B, C et D (avec amortissement naturel du stock BCE PSPP/PEPP de 597 Md€ fin oct. 2026 au rythme observé de ~60 Md€/an), tout en maintenant intégralement le réalisme économique sur le Palier A, le taux d’emprunt réaliste (60 %), les spreads de marché sur la part de dette financée sur les marchés privés (60 % si planchers domestiques activés, la détention non-résidente atteignant ~53 % selon la Banque de France) et la comptabilité consolidée SEC 2010.
+              <strong className="text-ink">À traités et droit constants — référence de la Qualité formelle et crédibilité :</strong> <em>Chiffrages crédibles sous contraintes juridiques et européennes actuelles</em> — Palier A pondéré empiriquement, Palier B à 15–20 %, Palier C à 35 %, Palier D à 0 % strict, taux d’emprunt réaliste (60 %), spreads OAT symétriques et comptabilité consolidée (Maastricht).
             </li>
             <li>
-              <strong className="text-ink">Programme à 100 % :</strong> <em>Exécution intégrale des mesures annoncées, en comptabilité consolidée (Maastricht)</em> — exécution à 100 % sur tous les paliers sans décote comportementale, en comptabilité consolidée SEC 2010 (sans double compte de transferts internes) et dans le respect de l’amortissement naturel du stock BCE entre 2027 et 2035.
+              <strong className="text-ink">Chiffrage annoncé brut (100 %) — repère comparatif :</strong> <em>Montants bruts annoncés par les candidats sans correction d’audit ni décote comportementale</em> — exécution à 100 % sur tous les paliers en comptabilité consolidée SEC 2010 (sans double compte de transferts internes) et dans le respect de l’amortissement naturel du stock BCE entre 2027 et 2035.
             </li>
           </ul>
         </div>
@@ -126,10 +135,10 @@ export function MethodologyPage({ onNavigate }: Props) {
           Les notes 0 et 100 sont des repères, pas des limites. Un déficit moyen de 8 % du PIB donne 0 ; au-delà, la note devient négative. De même pour la dette : 160 % du PIB donne 0, et 60 % (critère de Maastricht) donne 100. Chaque point de déficit ou de dette supplémentaire coûte donc toujours autant, quel que soit le programme. La règle vaut pour les sept critères, les {nbCandidats} programmes, les trois scénarios et tous les horizons. Hors équilibre budgétaire et critère de Maastricht, ces repères sont des conventions de notation du comparateur.
         </p>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Changement du 23/12/2026 :</strong> les notes étaient auparavant bornées entre 0 et 100. Au-delà d’un déficit moyen de 8 % ou d’une dette de 160 % du PIB, creuser encore le déficit ne coûtait plus rien, alors que les autres critères continuaient de monter. Effet de cette seule règle, avant la correction des prix décrite au module distributionnel, à montants identiques, sur 2027–2035, en scénario médian : note macro globale de D. Lisnard 34,6 au lieu de 39,9 et de M. Le Pen 41,2 au lieu de 42,5 ; note Finances publiques de D. Lisnard 14,0 au lieu de 25,1 et de M. Le Pen 8,8 au lieu de 11,6 (sur 100). D. Lisnard baisse aussi en révision des traités (34,6 au lieu de 39,9, où il passe derrière M. Le Pen en Finances publiques) et en « Programme à 100 % » (37,3 au lieu de 39,0). Les notes Économie et Retraite de ces programmes baissent par le même calcul. Les rangs du classement macro global 2027–2035 ne changent pas ; quelques rangs changent aux horizons 2032 et 2035. Calculs du comparateur.
+          <strong className="text-ink">Note historique du 23/12/2026 (échelles non bornées) :</strong> les notes étaient auparavant bornées entre 0 et 100. Au-delà d’un déficit moyen de 8 % ou d’une dette de 160 % du PIB, creuser encore le déficit ne coûtait plus rien, alors que les autres critères continuaient de monter. Le passage à des échelles linéaires non bornées (ex. D. Lisnard et M. Le Pen en déficit et dette) a corrigé ce biais ; les classements actuels incluent en outre le profil par défaut « 3 piliers équilibrés » et l’analyse de sensibilité détaillée plus bas.
         </p>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Limites :</strong> une aide ciblée sur les ménages modestes peut relever la note même si elle est financée par la dette, car elle réduit la pauvreté simulée, et trois critères sociaux réagissent au même euro contre deux critères de finances publiques. La même aide financée par l’impôt sur le revenu ou la CSG est mieux notée. Les sept critères gardent le même poids. Un investissement qui réduit la dette par l’activité qu’il crée est aussi récompensé. À l’horizon 2030, le coût de la dette est encore peu visible : la période 2027–2035 est la plus fiable. Constats tirés de simulations du comparateur.
+          <strong className="text-ink">Limites :</strong> une aide ciblée sur les ménages modestes peut relever la note même si elle est financée par la dette, car elle réduit la pauvreté simulée, et trois critères sociaux réagissent au même euro contre deux critères de finances publiques sous pondération uniforme (c’est pourquoi la pondération par défaut « 3 piliers équilibrés » ramène les 3 piliers à 1/3 chacun, tout en laissant les 4 profils sélectionnables dans le classement). La même aide financée par l’impôt sur le revenu ou la CSG reste mieux notée. Un investissement qui réduit la dette par l’activité qu’il crée est aussi récompensé. À l’horizon 2030, le coût de la dette est encore peu visible : la période 2027–2035 est la plus fiable. Constats tirés de simulations du comparateur.
         </p>
       </section>
 
@@ -152,7 +161,7 @@ export function MethodologyPage({ onNavigate }: Props) {
             <strong className="text-ink">Symétrie :</strong> une même mesure reçoit les mêmes effets, dans les deux sens, quel que soit le candidat (âge de départ, assurance chômage, arrêts maladie, référendums).
           </li>
           <li>
-            <strong className="text-ink">Conflit avec le droit de l’Union (règle du 23/12/2026) :</strong> lorsque le tort retenu est un conflit avec le droit de l’Union européenne (contentieux, procédure d’infraction), cet effet négatif compte en entier en scénario médian, à 15 % en scénario de révision des traités et à 45 % en scénario « Programme à 100 % », car les verrous levés y réduisent d’autant le risque. Cela ne vaut ni pour la Constitution, ni pour la Convention européenne des droits de l’homme et les conventions hors Union, ni pour les effets économiques, techniques ou sociaux, représailles commerciales comprises. Un effet mêlant les deux natures est scindé en deux parts ; s’il est trop faible pour l’être, son caractère dominant l’emporte.
+            <strong className="text-ink">Conflit avec le droit de l’Union :</strong> lorsque le tort retenu est un conflit avec le droit de l’Union européenne (contentieux, procédure d’infraction), ce risque relève exclusivement de la <strong>Qualité formelle et crédibilité</strong> (pilier F3 à droit existant) et n’entre plus en déduction dans l’Impact sur le fond, afin de garantir l’étanchéité entre faisabilité juridique et effets économiques ou sociaux sur le fond.
           </li>
           <li>
             <strong className="text-ink">Impôts de production (règle du 23/12/2026) :</strong> une réforme d’ensemble touchant plusieurs de ces impôts compte pour ±1, une mesure visant un seul d’entre eux pour ±0,5, quel que soit le montant.
@@ -161,17 +170,17 @@ export function MethodologyPage({ onNavigate }: Props) {
             <strong className="text-ink">Pouvoir d’achat, changement du 23/12/2026 :</strong> il est passé de la dimension macroéconomique à la dimension « Pouvoir d’achat &amp; résilience prix/logement » de l’Économie, pour supprimer un double compte et aligner cette note sur son intitulé. La règle s’applique à l’identique aux sept candidats ; le comparateur macroéconomique, ses graphiques et le classement à sept critères ne changent pas.
           </li>
           <li>
-            <strong className="text-ink">Statut du chiffrage (règle du 23/12/2026) :</strong> une mesure est « chiffrée et financée » si un montant en euros propre à son objet principal est publié par le candidat (ou par une évaluation indépendante citée sur la fiche) et si son financement est indiqué, si elle est elle-même une recette ou une économie au rendement publié, ou si elle figure avec son montant dans un budget ou un plan publié ligne par ligne qui la finance. Un total de déficit, de dette ou d’économies sans détail ne suffit pas. Elle est « partiellement chiffrée » s’il existe un montant ou une cible chiffrée (volume, taux, durée, seuil), y compris quand seule la première étape ou un volet accessoire est chiffré, et « non chiffrée » sinon. Un montant estimé par le comparateur ne compte jamais. Un montant contredit par l’audit (hors fourchette) ne peut pas être « chiffré et financé ». Ce statut ne pèse que sur la Qualité formelle.
+            <strong className="text-ink">Statut du chiffrage :</strong> une mesure est « chiffrée et financée » si un montant en euros propre à son objet principal est publié par le candidat (ou par une évaluation indépendante citée sur la fiche) et si son financement est indiqué, si elle est elle-même une recette ou une économie au rendement publié, ou si elle figure avec son montant dans un budget ou un plan publié ligne par ligne qui la finance. Un total de déficit, de dette ou d’économies sans détail ne suffit pas. Elle est « partiellement chiffrée » s’il existe un montant ou une cible chiffrée (volume, taux, durée, seuil), y compris quand seule la première étape ou un volet accessoire est chiffré, et « non chiffrée » sinon. Un montant estimé par le comparateur ne compte jamais. Un montant contredit par l’audit (« hors fourchette ») ne peut pas être « chiffré et financé » et plafonne le score de l’axe en F2. Ce statut ne pèse que sur la Qualité formelle et crédibilité.
           </li>
           <li>
             <strong className="text-ink">Montants non publiés par un candidat :</strong> ils proviennent d’une évaluation extérieure identifiée ou constituent des hypothèses du comparateur, jamais présentées comme des chiffres du candidat.
           </li>
         </ul>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Rangs proches à signaler :</strong> en scénario médian, au classement macro global, moins d’un point sépare les 2e et 3e (R. Glucksmann 48,1 et N. Polony 47,5 sur 100), comme les 4e et 5e (É. Philippe 43,6 et B. Retailleau 43,2), vérification du {VERIFICATION_DATE}. Un écart de cette taille dépend des hypothèses retenues.
+          <strong className="text-ink">Rangs proches à signaler :</strong> les écarts faibles entre candidats sont désormais mesurés dynamiquement par l’analyse de sensibilité présentée ci-dessous (marges d’incertitude paramétriques et changement de trajectoire tendancielle).
         </p>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Huit nouveaux domaines (23/12/2026), version provisoire :</strong> Sécurité, Justice, Immigration, Famille, Société, Logement, Territoires, Affaires étrangères et diplomatie. Un barème de preuves a été fixé par type de mesure, puis appliqué à l’identique aux {nbCandidats} candidats : ±1 au plus pour un effet mesuré net ; ±0,5 pour un effet faible, une recommandation officielle sans effet mesuré, une étude étrangère peu transposable ou un débat entre études ; 0 sans preuve. Les choix de société et les sujets sans preuve suffisante ne reçoivent aucun effet de fond : seule leur qualité formelle est notée. Un axe nouveau n’est retenu que si au moins trois candidats abordent le sujet. Plusieurs études n’ont été lues qu’en résumé et certains documents de campagne n’ont été lus qu’en partie : ces notes peuvent encore évoluer. Les fiches des dix domaines plus anciens ont été complétées avec les mesures nouvellement recensées ; un effet n’y a été ajouté que si la même mesure, ou son contraire, en recevait déjà un chez un autre candidat.
+          <strong className="text-ink">Ajout des 8 nouveaux domaines (note historique du 23/12/2026) :</strong> Sécurité, Justice, Immigration, Famille, Société, Logement, Territoires, Affaires étrangères et diplomatie, portant le périmètre à {CATEGORIES_COUNT} domaines. Un barème de preuves a été fixé par type de mesure, puis appliqué à l’identique aux {nbCandidats} candidats : ±1 au plus pour un effet mesuré net ; ±0,5 pour un effet faible, une recommandation officielle sans effet mesuré, une étude étrangère peu transposable ou un débat entre études ; 0 sans preuve. Les choix de société et les sujets sans preuve suffisante ne reçoivent aucun effet de fond : seule leur qualité formelle et crédibilité est notée. Un axe nouveau n’est retenu que si au moins trois candidats abordent le sujet. Les fiches des domaines précédents ont été complétées avec les mesures nouvellement recensées ; un effet n’y a été ajouté que si la même mesure, ou son contraire, en recevait déjà un chez un autre candidat.
         </p>
         <p className="mt-2 text-ink-soft">
           <strong className="text-ink">Limites documentaires :</strong> le site du Rassemblement national est protégé contre la consultation automatisée ; l’annexe 2027–2031 de son programme a été lue sur une copie hébergée par un tiers ; les programmes complets de R. Glucksmann et de N. Polony sont annoncés pour janvier 2027.
@@ -189,7 +198,7 @@ export function MethodologyPage({ onNavigate }: Props) {
           <li><strong className="text-ink">Hors fourchette, confiance basse :</strong> borne la plus proche.</li>
         </ul>
         <p className="mt-2 text-ink-soft">
-          Le montant annoncé reste affiché et sert au « Programme à 100 % ». Le montant crédible le remplace en scénario Médian et en Révision des traités, à la place du taux d’exécution habituel (sans double décote), le palier juridique continuant de s’appliquer.
+          Le montant annoncé reste affiché et sert au scénario « Chiffrage annoncé brut (100 %) ». Le montant crédible le remplace en scénarios « Chiffrage crédible (hors verrous juridiques) » et « À traités et droit constants », à la place du taux d’exécution habituel (sans double décote), le palier juridique continuant de s’appliquer à traités constants.
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-ink-soft">
           <li><strong className="text-ink">J.-L. Mélenchon :</strong> exonérations au-delà de 2 SMIC 6 Md€ (au lieu de 20) ; ISF climatique 7,5 et fin du prélèvement forfaitaire 3 ; cotisations sur les dividendes 5 (au lieu de 19, la même base étant taxée par la fin de ce prélèvement) ; impôt sur le revenu à 14 tranches ramené à un solde de 5,2, chiffre annoncé par LFI (au lieu de 22), sans CSG progressive, non chiffrée faute de barème 2027 ; fraude fiscale 2 sans décote ; conscription ajoutée (11).</li>
@@ -202,7 +211,7 @@ export function MethodologyPage({ onNavigate }: Props) {
           <li><strong className="text-ink">Baisses d’impôts de production, montants inchangés :</strong> « cohérent » si l’essentiel du montant se recalcule à partir d’impôts nommés (M. Le Pen, confiance moyenne ; B. Retailleau, confiance basse), sinon « invérifiable » (D. Lisnard, environ 9 Md€ identifiés sur 40 ; É. Philippe, aucun impôt désigné). Calcul du comparateur à partir des programmes des candidats.</li>
         </ul>
         <p className="mt-2 text-ink-soft">
-          <strong className="text-ink">Limites :</strong> une part importante des fourchettes repose sur le jugement ou le calcul de l’auditeur, surtout quand la confiance est basse. Les évaluations de la taxation des très hauts patrimoines divergent fortement (CAE et OFCE notamment). Des économies non démontrées comme irréalistes ne sont pas pour autant garanties. Les recettes d’énergie de M. Le Pen (13,1 Md€) sont contestées mais inchangées, les évaluations de l’audit ne s’accordant pas sur le maximum crédible (11 ou 13). Aucun plafond global sur les prélèvements qui se cumulent n’est appliqué : le plafond envisagé n’a pas été confirmé par la contre-expertise. Détail : docs/audit-chiffrages.md.
+          <strong className="text-ink">Limites :</strong> une part importante des fourchettes repose sur le jugement ou le calcul de l’auditeur, surtout quand la confiance est basse. Les évaluations de la taxation des très hauts patrimoines divergent fortement (CAE et OFCE notamment). Des économies non démontrées comme irréalistes ne sont pas pour autant garanties. Les recettes d’énergie de M. Le Pen (13,1 Md€) sont contestées mais inchangées, les évaluations de l’audit ne s’accordant pas sur le maximum crédible (11 ou 13). Aucun plafond global sur les prélèvements qui se cumulent n’est appliqué : le plafond envisagé n’a pas été confirmé par la contre-expertise.
         </p>
       </section>
 
@@ -244,12 +253,22 @@ export function MethodologyPage({ onNavigate }: Props) {
             <strong className="text-ink">Limite :</strong> la part d’une baisse non répercutée est gardée par les entreprises ; elle coûte à l’État sans entrer dans le revenu d’aucun ménage. Symétriquement, la part d’une hausse non répercutée ne pèse sur aucun revenu.
           </p>
           <p>
-            <strong className="text-ink">Changement du 23/12/2026 :</strong> une taxe permanente était recomptée chaque année dans l’inflation ; elle ne relève ou n’abaisse désormais le niveau des prix qu’une fois. Effet, avec les taux ci-dessus, sur la note macro globale 2027–2035 en scénario médian : R. Glucksmann 48,1 au lieu de 47,0 (2e au lieu de 3e, N. Polony passant 3e à note inchangée), M. Le Pen 40,8 au lieu de 41,2 ; D. Lisnard 34,6, quasi inchangé. Calculs du comparateur.
+            <strong className="text-ink">Note historique du 23/12/2026 (répétition des chocs de prix) :</strong> une taxe permanente était initialement recomptée chaque année dans l’inflation ; elle ne relève ou n’abaisse désormais le niveau des prix qu’une fois (à l’identique pour tous les programmes).
           </p>
         </div>
         <p className="text-ink-soft">
-          <strong className="text-ink">Classement et Impact sur le fond.</strong> Le score Global du Classement combine désormais sept critères à parts égales : croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat. Gini et pauvreté sont triés du plus bas au plus haut, le pouvoir d’achat du plus haut au plus bas. Dans la section Économie, la dimension D1 (35 points) garde sa structure (45 % croissance, 30 % PIB potentiel, 25 % autres critères) ; ces 25 % se répartissent à parts égales entre six critères (croissance, chômage, déficit, dette, Gini, pauvreté relative), avec une ligne de contribution chacun. Le pouvoir d’achat médian simulé est noté dans la dimension « Pouvoir d’achat & résilience prix/logement » (20 points) : 10 points pour l’indicateur, sur l’échelle du classement (indice 90 à 110), et 10 points pour les mesures. La moyenne globale des dix domaines en hérite.
+          <strong className="text-ink">Classement et Impact sur le fond.</strong> Le score Global du Classement macroéconomique agrège sept critères (croissance, chômage, déficit, dette, Gini, pauvreté relative et pouvoir d’achat) selon quatre profils de pondération sélectionnables dans le classement — par défaut <strong className="text-ink">3 piliers équilibrés</strong> (1/3 activité et emploi, 1/3 finances publiques, 1/3 niveau de vie et inégalités), aux côtés de <em>Parts égales (1/7)</em>, <em>Priorité finances publiques</em> et <em>Priorité emploi et niveau de vie</em>. Gini et pauvreté sont triés du plus bas au plus haut, le pouvoir d’achat du plus haut au plus bas. Dans la section Économie, la dimension D1 (35 points) garde sa structure (45 % croissance, 30 % PIB potentiel, 25 % autres critères) ; ces 25 % se répartissent à parts égales entre six critères (croissance, chômage, déficit, dette, Gini, pauvreté relative), avec une ligne de contribution chacun. Le pouvoir d’achat médian simulé est noté dans la dimension « Pouvoir d’achat &amp; résilience prix/logement » (20 points) : 10 points pour l’indicateur, sur l’échelle du classement (indice 90 à 110), et 10 points pour les mesures. La moyenne globale des {CATEGORIES_COUNT} domaines en hérite.
         </p>
+        <div className="mt-3 rounded-xl border border-line bg-surface-alt/60 p-3.5 text-xs text-ink-soft">
+          <p className="font-bold text-ink">Profils de pondération du classement macroéconomique</p>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5">
+            {MACRO_WEIGHT_PROFILES.map((p) => (
+              <li key={p.id}>
+                <strong className="text-ink">{p.label} :</strong> {p.description}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <article className="rounded-lg border border-line bg-surface-alt/60 p-3 text-xs">
             <h3 className="font-bold text-ink">Précédent — consolidations OCDE</h3>
@@ -273,21 +292,103 @@ export function MethodologyPage({ onNavigate }: Props) {
         </p>
       </section>
 
+      <section className="mt-7 border-t border-line pt-6 text-sm leading-relaxed text-ink">
+        <h2 className="text-lg font-bold">
+          Robustesse et analyse de sensibilité (Chiffrage crédible, 2027–2035, 3 piliers équilibrés)
+        </h2>
+        <p className="mt-2 text-ink-soft">
+          Pour éviter de sur-interpréter des écarts inférieurs à l’incertitude du modèle, chaque classement macroéconomique global est confronté à <strong>{BASELINE_VARIANTS.length} trajectoires tendancielles</strong> (optimiste, centrale, dégradée) et à <strong>{PARAMETRIC_VARIANTS.length} variantes paramétriques</strong> autour de la trajectoire centrale.{' '}
+          {sensitivitySummary.baselineRanksIdentical
+            ? 'Les rangs centraux des candidats sont identiques entre les trois trajectoires de référence.'
+            : 'Certains rangs proches varient entre les trajectoires de référence ou les variantes paramétriques (voir la colonne Plage de rangs).'}
+        </p>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface-alt/40 p-3">
+          <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-line text-ink-soft">
+                <th className="py-1.5 pr-3 font-semibold">Candidat</th>
+                <th className="px-2 py-1.5 text-right font-semibold">Optimiste</th>
+                <th className="px-2 py-1.5 text-right font-semibold">Centrale</th>
+                <th className="px-2 py-1.5 text-right font-semibold">Dégradée</th>
+                <th className="px-2 py-1.5 text-right font-semibold">Fourchette paramétrique</th>
+                <th className="pl-2 py-1.5 text-right font-semibold">Plage de rangs</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sensitivitySummary.rows.map((row) => (
+                <tr key={row.id} className="border-b border-line/60 last:border-b-0">
+                  <th scope="row" className="py-1.5 pr-3 font-semibold text-ink whitespace-nowrap">
+                    {row.name}
+                    {row.closeToPrevious ? (
+                      <span className="ml-1.5 text-[10px] font-normal text-ink-soft">
+                        (écart dans la marge, groupe {row.uncertaintyGroup})
+                      </span>
+                    ) : null}
+                  </th>
+                  <td className="nombre px-2 py-1.5 text-right whitespace-nowrap">
+                    {formatNumber(row.baselineScores.optimiste, 1)} (#{row.baselineRanks.optimiste})
+                  </td>
+                  <td className="nombre px-2 py-1.5 text-right font-semibold text-ink whitespace-nowrap">
+                    {formatNumber(row.baselineScores.centrale, 1)} (#{row.baselineRanks.centrale})
+                  </td>
+                  <td className="nombre px-2 py-1.5 text-right whitespace-nowrap">
+                    {formatNumber(row.baselineScores.degradee, 1)} (#{row.baselineRanks.degradee})
+                  </td>
+                  <td className="nombre px-2 py-1.5 text-right whitespace-nowrap">
+                    [{formatNumber(row.parametricMin, 1)} – {formatNumber(row.parametricMax, 1)}]
+                  </td>
+                  <td className="nombre pl-2 py-1.5 text-right whitespace-nowrap">
+                    {row.minRank === row.maxRank
+                      ? `${row.minRank === 1 ? '1er' : `${row.minRank}e`}`
+                      : `${row.minRank === 1 ? '1er' : `${row.minRank}e`} – ${row.maxRank}e`}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-3 grid grid-cols-1 gap-3 text-xs text-ink-soft sm:grid-cols-2">
+          <div className="rounded-lg border border-line bg-surface-alt/60 p-3">
+            <p className="font-bold text-ink">Les {BASELINE_VARIANTS.length} trajectoires tendancielles</p>
+            <ul className="mt-1 list-disc space-y-1 pl-4">
+              {BASELINE_VARIANTS.map((v) => (
+                <li key={v.id}>
+                  <strong className="text-ink">{v.label} :</strong> {v.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-lg border border-line bg-surface-alt/60 p-3">
+            <p className="font-bold text-ink">Les {PARAMETRIC_VARIANTS.length} variantes paramétriques</p>
+            <ul className="mt-1 list-disc space-y-1 pl-4">
+              {PARAMETRIC_VARIANTS.map((v) => (
+                <li key={v.id}>
+                  <strong className="text-ink">{v.label} :</strong> {v.description}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="mt-7 border-t border-line pt-6">
         <h2 className="text-lg font-bold text-ink">
-          Évaluation des {CATEGORIES_COUNT} secteurs : étanchéité entre Impact sur le fond et Qualité formelle
+          Évaluation des {CATEGORIES_COUNT} secteurs : étanchéité entre Impact sur le fond et Qualité formelle et crédibilité
         </h2>
         <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-ink-soft sm:text-sm">
           <p>
-            <strong>1. Deux indicateurs dissociés sur 100 :</strong> chaque programme est noté sur{' '}
-            <strong>l’Impact sur le fond (/100)</strong> (indicateur principal par défaut) et sur la{' '}
-            <strong>Qualité formelle (/100)</strong> (indicateur secondaire toujours visible : précision F1 sur 40 pts, chiffrage F2 sur 30 pts et faisabilité F3 sur 30 pts, toujours évaluée à programme 100 %).
+            <strong>1. Deux périmètres étanches sur 100 :</strong> chaque programme est noté sur{' '}
+            <strong>l’Impact sur le fond (/100)</strong> (indicateur principal par défaut, simulé sur chiffrages crédibles audités sans décote juridique ni capacitaire) et sur la{' '}
+            <strong>Qualité formelle et crédibilité (/100)</strong> (toujours évaluée à traités et droit constants, selon trois piliers :{' '}
+            <strong>F1 Complétude et précision sur 35 pts</strong>,{' '}
+            <strong>F2 Rigueur et crédibilité du chiffrage sur 35 pts</strong> avec plafonds d’audit à 0,0 si hors fourchette à confiance haute, 0,15 si hors fourchette à confiance moyenne/basse et 0,50 si contesté, et{' '}
+            <strong>F3 Réalisme et faisabilité juridique et opérationnelle sur 30 pts</strong> calculé sur les seuls axes documentés avec garde-fou sous 3 axes et intégrant les conflits au droit de l’Union européenne).
           </p>
           <p>
-            <strong>2. Cohérence macroéconomique, socle tendanciel et pénalité d’inaction :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035 ; en Économie, la moitié de la dimension « Pouvoir d’achat &amp; résilience prix/logement » l’est aussi. Pour les dimensions structurelles et les 6 secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>. Afin de garantir une étanchéité complète entre fond et forme : un <strong>livret thématique ou chiffrage non encore publié</strong> reste strictement neutre sur le fond (socle conservé à <strong>50 %</strong>) et n’est sanctionné que dans la <strong>Qualité formelle (F1 / F2)</strong> ; seule une <strong>inaction ou un statu quo assumé</strong> face à un problème structurel documenté déclenche la pénalité de −10 % (socle ramené à <strong>40 %</strong>) sur l’Impact sur le fond. Propriété mécanique à garder à l’esprit : dans une grille centrée sur un socle neutre à 50 %, un programme disposant déjà de nombreux livrets détaillés peut mécaniquement s’éloigner plus nettement de 50 % (à la hausse comme à la baisse) qu’un programme encore parcellaire, dont les dimensions non publiées demeurent ancrées à 50 % sur le fond et sont distinguées dans la Qualité formelle.
+            <strong>2. Cohérence macroéconomique, socle tendanciel et pénalité d’inaction :</strong> pour les 4 secteurs macroéconomiques (Économie, Emploi, Retraite, Finances publiques), la dimension macro (D1, et D2 en Finances publiques) est alimentée directement par les trajectoires simulées 2026–2035 ; en Économie, la moitié de la dimension « Pouvoir d’achat &amp; résilience prix/logement » l’est aussi. Pour les dimensions structurelles et les {CATEGORIES_COUNT - 4} secteurs non macroéconomiques, chaque dimension part d’un socle tendanciel de <strong>50 %</strong>. Afin de garantir une étanchéité complète entre fond et forme : un <strong>livret thématique ou chiffrage non encore publié</strong> reste strictement neutre sur le fond (socle conservé à <strong>50 %</strong>) et n’est sanctionné que dans la <strong>Qualité formelle et crédibilité (F1 / F2)</strong> ; une <strong>pénalité d’inaction</strong> (−10 %, socle ramené à <strong>40 %</strong>) exige la preuve d’une solution documentée au bénéfice net établi (0 dimension concernée actuellement). Propriété mécanique à garder à l’esprit : dans une grille centrée sur un socle neutre à 50 %, un programme disposant déjà de nombreux livrets détaillés peut mécaniquement s’éloigner plus nettement de 50 % (à la hausse comme à la baisse) qu’un programme encore parcellaire, dont les dimensions non publiées demeurent ancrées à 50 % sur le fond et sont distinguées dans la Qualité formelle et crédibilité.
           </p>
           <p>
-            <strong>3. Réalisation et controverses académiques :</strong> en scénario médian, les effets positifs sont pondérés par la faisabilité juridique et capacitaire tandis que les effets négatifs ou d’inertie conservent leur plein poids (hors conflit avec le droit de l’Union, réduit quand les traités sont révisés) ; en scénario « Rupture / Révision des traités », les verrous juridiques européens sont levés tout en maintenant les contraintes capacitaires. Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
+            <strong>3. Symétrie stricte et controverses académiques en Fond :</strong> sur l’Impact sur le fond, les effets positifs et négatifs sont traités à poids strictement symétrique (zéro décote juridique ou capacitaire, zéro pénalité de conflit au droit de l’UE — ces contraintes étant exclusivement mesurées dans la Qualité formelle et crédibilité). Toute mesure classée en <em>débat académique</em> reste bornée à ±0,5 et expose explicitement les deux thèses sourcées.
           </p>
         </div>
       </section>

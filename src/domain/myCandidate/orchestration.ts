@@ -165,9 +165,8 @@ export function createMyCandidateModule(deps: {
     distributionCalibration: deps.macroContext.distributionCalibration,
     taxModule: fisc,
   })
-  const { computeCategoryEvaluation, FORMAL_QUALITY_SCENARIO } = createProgramEvaluationModule(
-    deps.programsContext,
-  )
+  const { computeCategoryEvaluation, FORMAL_QUALITY_SCENARIO, SUBSTANCE_SCENARIO } =
+    createProgramEvaluationModule(deps.programsContext)
   const choixMod = deps.societyChoicesModule ?? createSocietyChoicesModule({
     config: deps.societyChoicesConfig,
     dictionary: deps.proposalDictionary,
@@ -341,6 +340,11 @@ export function createMyCandidateModule(deps: {
     const scenarioEffectif =
       modeEvaluation === 'forme' ? FORMAL_QUALITY_SCENARIO : scenario
     const comparaison = calculerComparaisonCachee(scenarioEffectif)
+    const comparaisonFond =
+      modeEvaluation === 'fond' && scenarioEffectif !== SUBSTANCE_SCENARIO
+        ? calculerComparaisonCachee(SUBSTANCE_SCENARIO)
+        : comparaison
+    const evaluationComparaison = modeEvaluation === 'fond' ? comparaisonFond : comparaison
     const base = comparaison.baseline.points
 
     const pilierCActif = resSociete !== null
@@ -361,7 +365,7 @@ export function createMyCandidateModule(deps: {
       if (masquerPerimetrePartiel && impactFoyer.partialScope) continue
 
       const detailsPriorites: CandidatePriorityDetail[] = priorites.map((catId, idx) => {
-        const evaluation = computeCategoryEvaluation(catId, prog.id, comparaison)
+        const evaluation = computeCategoryEvaluation(catId, prog.id, evaluationComparaison)
         const score =
           modeEvaluation === 'forme'
             ? evaluation.formalEvaluation.exactSum
@@ -387,7 +391,7 @@ export function createMyCandidateModule(deps: {
       const impactsServicesPublics = evaluateCandidatePublicServiceImpacts(
         profil,
         prog.id,
-        comparaison,
+        evaluationComparaison,
       )
 
       bruts.push({

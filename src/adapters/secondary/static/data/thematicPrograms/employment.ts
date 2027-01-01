@@ -8,11 +8,12 @@ export const EMPLOYMENT_DATA: ProgramCategoryData = {
     glucksmann: [
       {
         axisId: 'emp-1',
+        modelMeasures: ['gluck-csg'],
         title: 'SMIC à 1 700 € nets en septembre 2027 (brut +9 % et CSG)',
         summary: 'SMIC augmenté immédiatement de 100 € puis porté à 1 700 € nets au 1er septembre 2027 (brut d’environ +9 % et baisse de CSG, environ 15 Md€, financée par les grandes successions). Suivraient des conférences salariales par branche, d’abord pour les métiers utiles précaires, et une limitation des écarts de salaires dans l’entreprise.',
         numericBadge: '1 700 € net',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
         refs: ['GLUCK_SIMULATEUR', 'GLUCK_WIKI', 'GLUCK_ACTE1', 'GLUCK_PROGRAMME_RAPHAEL_GLUCKSMANN_2027_PDF'],
@@ -1065,12 +1066,13 @@ export const EMPLOYMENT_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'emp-2',
+        modelMeasures: ['ret-zero-cotis'],
         title: '15 Md€ de cotisations patronales en moins et seuil « zéro cotisation »',
         summary:
           'Baisse de 15 Md€ des cotisations patronales sur toute l’échelle des salaires, complétée par l’exonération des heures au-delà de 1 623 heures annuelles.',
         numericBadge: '−15 Md€/an',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
         refs: ['RET_PROG', 'RET_THEME_2026'],
@@ -1087,11 +1089,12 @@ export const EMPLOYMENT_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'emp-3',
+        modelMeasures: ['ret-zero-cotis'],
         title: 'Seuil « zéro cotisation » au-delà de 1 623 heures par an',
         summary: 'Durée annuelle portée de 1 607 à 1 623 heures, puis plus aucune cotisation sociale au-delà, l’exonération d’impôt sur les heures supplémentaires étant maintenue. Coût affiché : 10 Md€, présenté comme autofinancé. Le minimum de 24 heures hebdomadaires à temps partiel serait supprimé, sauf accord collectif.',
         numericBadge: '1 623 h/an',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
         refs: ['RET_THEME_2026', 'RET_L_TRAVAIL', 'RET_FAIRE_GAGNER_PLUS_A_CEUX'],

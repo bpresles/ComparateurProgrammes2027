@@ -29,6 +29,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'eco-3',
+        modelMeasures: ['gluck-aides-ent'],
         title: 'Aides aux entreprises conditionnées et niches inefficaces supprimées',
         summary: 'Suppression des avantages fiscaux inefficaces, notamment ceux des grandes entreprises, crédit d’impôt recherche plafonné pour les grands groupes et remboursement des aides en cas d’engagements non tenus. Aucun montant n’est publié.',
         precisionLevel: 'mesure-concrete',
@@ -80,11 +81,12 @@ export const ECONOMY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'eco-5',
+        modelMeasures: ['gluck-csg'],
         title: 'CSG progressive : 85 à 150 € nets par mois sous 4 000 €',
         summary: 'Baisse progressive de la CSG sur les salaires jusqu’à 4 000 € nets par mois dès le 1er septembre 2027, financée par une taxation accrue des plus grandes successions (environ 15 Md€).',
         numericBadge: '+85 à 150 €/mois',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
         refs: ['GLUCK_SIMULATEUR', 'GLUCK_WIKI', 'GLUCK_FINFO_HERITAGES'],
@@ -268,11 +270,12 @@ export const ECONOMY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'eco-2',
+        modelMeasures: ['rn-is-ca'],
         title: 'Suppression de la CFE, de la CVAE et de la C3S ; IS à cinq tranches',
         summary: 'Suppression de la CFE, de la C3S et de la CVAE (17,1 Md€ par an dès 2027). IS progressif à cinq tranches annoncé à recettes constantes, sans taux publiés ; le contre-budget prévoit un IS assis sur le chiffre d’affaires en France, rejette la contribution sur les grandes entreprises et conserve la taxe sur les infrastructures de transport.',
         numericBadge: '−17,1 Md€/an',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'directe',
         refs: ['RN_CONTRE_BUDGET', 'REXECODE', 'RN_IS_TRANCHES_LEGIFISCAL', 'RN_IS_TRANCHES_PRESSE', 'RN_TRAJECTOIRE_2027'],
@@ -364,7 +367,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'eco-6',
-        modelMeasures: ['rn-iff'],
+        modelMeasures: ['rn-iff', 'rn-rachats-actions'],
         title: 'IFI remplacé par un impôt sur la fortune financière ; PFU à 30 %',
         summary: 'Remplacement de l’IFI par un impôt sur la fortune financière épargnant immobilier et biens professionnels (+5 Md€), PFU ramené à 30 % (−1,5 Md€), taxation des rachats d’actions et des superdividendes et opposition à la hausse de CSG sur les revenus du capital.',
         numericBadge: '+5 Md€ (IFF, 2027)',
@@ -927,6 +930,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'eco-5',
+        modelMeasures: ['lfi-ap-ir-csg'],
         title: 'IR/CSG progressifs, SMIC à 1 700 € net et garantie 1 337 €/mois',
         summary: 'Impôt sur le revenu à 14 tranches et CSG progressive, pensions alimentaires défiscalisées, SMIC à 1 700 € net, garantie d’autonomie à 1 337 €/mois (18 ans, 16 ans en lycée professionnel) et revalorisation des APL, du RSA et de l’ASPA.',
         numericBadge: 'SMIC 1 700 € · 1 337 €/mois',
@@ -948,7 +952,7 @@ export const ECONOMY_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'eco-6',
-        modelMeasures: ['lfi-an1-capital', 'lfi-an1-pfu', 'lfi-an1-holdings-succ'],
+        modelMeasures: ['lfi-an1-capital', 'lfi-an1-pfu', 'lfi-an1-holdings-succ', 'lfi-an1-rachats'],
         title: 'ISF climatique, fin flat tax, taxe > 100 M€ et héritage maximal',
         summary: 'ISF climatique (10 Md€), fin de la flat tax (9 Md€), taxe sur les patrimoines de plus de 100 M€ (15 Md€) et réforme des successions (20 Md€), complétés par une exit tax renforcée et un impôt universel contre l’évasion fiscale. Le budget 2027 ajoute une taxe sur les rachats d’actions (2,5 Md€) et une fiscalité des crypto-actifs (1 Md€).',
         numericBadge: '54 Md€ (budget 2027)',

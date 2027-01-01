@@ -147,7 +147,7 @@ export function CategoryScoreCard({
           </div>
         </div>
 
-        {/* Deux notes côte à côte : Impact sur le fond (primaire par défaut) + Qualité formelle (secondaire) */}
+        {/* Deux notes côte à côte : Impact sur le fond (primaire par défaut) + Qualité formelle et crédibilité (secondaire) */}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <div
             className={`rounded-lg border px-2 py-1.5 ${
@@ -179,7 +179,7 @@ export function CategoryScoreCard({
             }`}
           >
             <div className="text-[10px] font-bold uppercase tracking-wide text-ink-soft">
-              Qualité formelle
+              Qualité formelle et crédibilité
             </div>
             <div className="mt-0.5 flex items-baseline gap-1">
               <span
@@ -271,8 +271,8 @@ export function CategoryScoreCard({
                     <div className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-neutre-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
                       <span>
                         {dim.macroDetail
-                          ? 'Aucune mesure publiée : la part des mesures est neutre (50 %), sanctionnée en Qualité formelle'
-                          : 'Volet non encore publié — neutre sur le fond (50 %), sanctionné en Qualité formelle'}
+                          ? 'Aucune mesure publiée : la part des mesures est neutre (50 %), sanctionnée en Qualité formelle et crédibilité'
+                          : 'Volet non encore publié — neutre sur le fond (50 %), sanctionné en Qualité formelle et crédibilité'}
                       </span>
                     </div>
                   )}
@@ -372,10 +372,10 @@ export function CategoryScoreCard({
               ))}
             </div>
 
-            {/* Piliers de qualité formelle */}
+            {/* Piliers de qualité formelle et crédibilité */}
             <div className="space-y-1.5 border-t border-line pt-2">
               <div className="flex items-baseline justify-between text-[11px] font-bold uppercase tracking-wide text-ink-soft">
-                <span>Qualité formelle (3 piliers)</span>
+                <span>Qualité formelle et crédibilité (3 piliers)</span>
                 <span className="nombre">
                   {formatNumber(evaluation.formalEvaluation.exactSum, 1)} / 100
                 </span>
@@ -397,6 +397,25 @@ export function CategoryScoreCard({
                   <p className="mt-0.5 text-[11px] leading-snug text-ink-soft">
                     {pilier.description}
                   </p>
+                  {pilier.id === 'F2' &&
+                    (evaluation.ratios.outOfRangeAxes > 0 || evaluation.ratios.disputedAxes > 0) && (
+                      <div className="mt-1 flex flex-wrap gap-1.5">
+                        {evaluation.ratios.outOfRangeAxes > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-attention-soft px-2 py-0.5 text-[10px] font-semibold text-attention">
+                            {evaluation.ratios.outOfRangeAxes === 1
+                              ? '1 axe hors fourchette d’audit'
+                              : `${evaluation.ratios.outOfRangeAxes} axes hors fourchette d’audit`}
+                          </span>
+                        )}
+                        {evaluation.ratios.disputedAxes - evaluation.ratios.outOfRangeAxes > 0 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-neutre-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+                            {evaluation.ratios.disputedAxes - evaluation.ratios.outOfRangeAxes === 1
+                              ? '1 axe contesté par l’audit'
+                              : `${evaluation.ratios.disputedAxes - evaluation.ratios.outOfRangeAxes} axes contestés par l’audit`}
+                          </span>
+                        )}
+                      </div>
+                    )}
                 </div>
               ))}
             </div>

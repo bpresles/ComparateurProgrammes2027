@@ -373,7 +373,7 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
             'France',
           ],
           measurementTechnique:
-            'Notation symétrique à deux volets : Impact sur le fond (/100 sur 2 à 4 dimensions empiriques) et Qualité formelle (/100 : précision, chiffrage, faisabilité juridique), adossée à une grille à 4 paliers juridiques.',
+            'Notation symétrique à deux volets : Impact sur le fond (/100 sur 2 à 4 dimensions empiriques) et Qualité formelle et crédibilité (/100 : complétude, rigueur du chiffrage, faisabilité juridique), adossée à une grille à 4 paliers juridiques.',
           distribution: distributions,
           creator: { '@id': `${base}/#organization` },
           variableMeasured: rubrique.axes.map((a) => a.label),
@@ -478,7 +478,7 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
         const canonicalUrl = absoluteUrl(base, canonicalPath)
         title = `Classement général des programmes 2027 | ${SITE_NAME}`
         description =
-          `Classement objectif des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur la moyenne des ${CATEGORIES_COUNT} domaines : impact sur le fond, qualité formelle et mentions.`
+          `Classement objectif des ${NB_CANDIDATS} programmes de la présidentielle 2027 sur la moyenne des ${CATEGORIES_COUNT} domaines : impact sur le fond, qualité formelle et crédibilité, et mentions.`
         graph.push({
           '@type': 'CollectionPage',
           name: title,
@@ -550,7 +550,7 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
           titreLong.length <= 75
             ? titreLong
             : titreLong.replace(categoryDef.label, categoryDef.shortLabel)
-        description = `Classement comparatif des ${NB_CANDIDATS} candidats de la présidentielle 2027 en ${categoryDef.label} : notes d’impact sur le fond, qualité formelle et mentions.`
+        description = `Classement comparatif des ${NB_CANDIDATS} candidats de la présidentielle 2027 en ${categoryDef.label} : notes d’impact sur le fond, qualité formelle et crédibilité, et mentions.`
         graph.push({
           '@type': 'CollectionPage',
           name: title,
@@ -651,18 +651,18 @@ export function createSeoMetadataModule(ctx: SeoMetadataContext) {
             },
             {
               '@type': 'Question',
-              name: 'Quelle est la différence entre les trois scénarios (Médian, Rupture et Programme à 100 %) ?',
+              name: 'Quelle est la différence entre les trois scénarios ?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Le Scénario médian (par défaut) applique les règles réalistes à traités européens constants et en comptabilité consolidée SEC 2010 : le Palier A est pondéré empiriquement, le Palier B est à 15–20 %, le Palier C à 35 % et le Palier D à 0 %. Le scénario Rupture / Révision des traités débloque les Paliers B, C et D tout en conservant le réalisme économique sur le Palier A. Le scénario Programme à 100 % exécute intégralement toutes les mesures annoncées en comptabilité consolidée.',
+                text: 'Le scénario Chiffrage crédible (hors verrous juridiques) est la référence de l’Impact sur le fond et du comparateur macro : il utilise les chiffrages audités et débloque les Paliers B, C et D dans leurs plafonds techniques réels. Le scénario À traités et droit constants (référence de la Qualité formelle et crédibilité) applique les contraintes juridiques actuelles (Palier B à 15–20 %, Palier C à 35 %, Palier D à 0 %). Le scénario Chiffrage annoncé brut (100 %) conserve les montants annoncés en comptabilité consolidée.',
               },
             },
             {
               '@type': 'Question',
-              name: 'Quelle est la différence entre Impact sur le fond (/100) et Qualité formelle (/100) ?',
+              name: 'Quelle est la différence entre Impact sur le fond (/100) et Qualité formelle et crédibilité (/100) ?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: `L’Impact sur le fond évalue ce que produisent réellement les mesures sur ${DIMENSIONS_PER_CATEGORY_LABEL} dimensions empiriques par secteur (alimentées par les trajectoires simulées 2026–2035 pour Économie, Emploi, Retraite et Finances publiques). La Qualité formelle mesure séparément la précision des ${AXES_PER_CATEGORY_LABEL} axes (40 pts), le chiffrage (30 pts) et la faisabilité juridique et matérielle (30 pts). Un volet non encore publié reste neutre sur le fond (50 %) et n’est sanctionné qu’en Qualité formelle.`,
+                text: `L’Impact sur le fond évalue ce que produisent réellement les mesures sur ${DIMENSIONS_PER_CATEGORY_LABEL} dimensions empiriques par secteur (alimentées par les trajectoires simulées 2026–2035 pour Économie, Emploi, Retraite et Finances publiques). La Qualité formelle et crédibilité mesure séparément la complétude des ${AXES_PER_CATEGORY_LABEL} axes (35 pts), la rigueur du chiffrage et l’audit (35 pts) et la faisabilité juridique et opérationnelle à droit existant (30 pts). Un volet non encore publié reste neutre sur le fond (50 %) et n’est sanctionné qu’en Qualité formelle et crédibilité.`,
               },
             },
             {

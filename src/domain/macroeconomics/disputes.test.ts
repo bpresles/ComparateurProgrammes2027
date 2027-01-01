@@ -72,4 +72,37 @@ describe('montants crédibles issus de l’audit', () => {
       }
     }
   })
+
+  it('rattache toute contestation non confirmée à au moins un axe thématique du même candidat via modelMeasures', () => {
+    for (const candidat of CANDIDATES) {
+      const liees = new Set<string>()
+      for (const donnees of Object.values(THEMATIC_PROGRAMS)) {
+        for (const axe of donnees.measuresByCandidate[candidat.id]) {
+          for (const id of axe.modelMeasures ?? []) liees.add(id)
+        }
+      }
+      for (const m of candidat.measures) {
+        if (!m.dispute || m.dispute.verdict === 'annonce-confirmee') continue
+        expect(liees.has(m.id), `${candidat.id}:${m.id}`).toBe(true)
+      }
+    }
+  })
+
+  it('interdit costingLevel === "chiffre-finance" sur tout axe citant une mesure hors-fourchette', () => {
+    const disputesMap = DISPUTES as Record<string, (typeof DISPUTES)[keyof typeof DISPUTES]>
+    for (const [catId, donnees] of Object.entries(THEMATIC_PROGRAMS)) {
+      for (const candidat of CANDIDATES) {
+        for (const axe of donnees.measuresByCandidate[candidat.id]) {
+          const aHorsFourchette = (axe.modelMeasures ?? []).some(
+            (id) => disputesMap[id]?.verdict === 'hors-fourchette',
+          )
+          if (aHorsFourchette) {
+            expect(axe.costingLevel, `${candidat.id}:${catId}/${axe.axisId}`).not.toBe(
+              'chiffre-finance',
+            )
+          }
+        }
+      }
+    }
+  })
 })

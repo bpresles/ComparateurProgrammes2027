@@ -5,6 +5,13 @@ import type { SourceId, SourceSummary } from '../../../../domain/shared/types'
  * (candidats, audit de chiffrage, barèmes fiscaux). Synchronisé avec `sources.ts` par test.
  */
 export const SOURCE_SUMMARIES: Readonly<Partial<Record<SourceId, SourceSummary>>> = {
+  AN_RAPP_3189_2026: {
+    id: 'AN_RAPP_3189_2026',
+    author: "Assemblée nationale — Philippe Juvin",
+    title: "Rapport d’information n° 3189 sur l’application des mesures fiscales (17e législature)",
+    date: "23/09/2026",
+    url: "https://www.assemblee-nationale.fr/dyn/opendata/RINFANR5L17B3189.html",
+  },
   BCE_PEPP: {
     id: 'BCE_PEPP',
     author: "BCE",
@@ -18,6 +25,13 @@ export const SOURCE_SUMMARIES: Readonly<Partial<Record<SourceId, SourceSummary>>
     title: "Asset purchase programmes — Breakdown of debt securities under the PSPP (France : 359,5 Md€)",
     date: "31/10/2026",
     url: "https://www.ecb.europa.eu/mopo/implement/app/html/index.en.html",
+  },
+  BDF_BDP_2025: {
+    id: 'BDF_BDP_2025',
+    author: "Banque de France",
+    title: "Balance des paiements et position extérieure de la France — Rapport annuel 2025 (envois de fonds)",
+    date: "07/2026",
+    url: "https://www.banque-france.fr/system/files/2026-07/BDP2025_web.pdf",
   },
   BDF_DETENTION: {
     id: 'BDF_DETENTION',

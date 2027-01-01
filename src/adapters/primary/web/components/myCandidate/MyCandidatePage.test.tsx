@@ -416,8 +416,8 @@ describe('PageMonCandidat & composants UI (parcours unifié 4 étapes)', () => {
 
     const id1 = resultat.ranking[0]!.candidateId
     const id2 = resultat.ranking[1]!.candidateId
-    expect(html1).toContain(`href="/?compare=${id1},${id2}"`)
-    expect(html1).toContain(`href="/?compare=${id1},${id2}" rel="nofollow"`)
+    expect(html1).toContain(`href="/?compare=${id1},${id2}&amp;scenario=median"`)
+    expect(html1).toContain(`href="/?compare=${id1},${id2}&amp;scenario=median" rel="nofollow"`)
     expect(html1).not.toContain('/programmes/')
 
     // 4 boutons de partage social avec logos SVG (Instagram et TikTok masqués sur desktop)

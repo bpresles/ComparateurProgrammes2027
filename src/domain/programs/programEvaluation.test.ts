@@ -3,10 +3,20 @@ import { CANDIDATES } from '../../adapters/secondary/static/data/candidates'
 import { PROGRAM_CATEGORIES, THEMATIC_PROGRAMS } from '../../adapters/secondary/static/data/thematicPrograms'
 import { SOURCES } from '../../adapters/secondary/static/data/sources'
 import { createTestModules } from '../../composition/testHelper'
+import { computeMeasureRatios, substanceRealizationCoefficient } from './measureEvaluation'
+import type { ThematicMeasure } from './types'
+import type { AmountDispute } from '../shared/types'
 
 const _t = createTestModules()
 const { computeComparison } = _t
-const { computeCategoryComparison, computeCategoryEvaluation } = _t.programEvaluation
+const {
+  computeCategoryComparison,
+  computeCategoryEvaluation,
+  calculerEvaluationFormelleMesures: computeMeasuresFormalEvaluation,
+  FORMAL_QUALITY_SCENARIO,
+  SUBSTANCE_SCENARIO,
+} = _t.programEvaluation
+const { evaluerFondSurMesures: evaluateSubstanceOnMeasures } = _t.substanceEvaluation
 
 describe('Évaluation thématique et intégrité des catégories × axes × candidats', () => {
   it('découpe chaque rubrique en 2 à 4 dimensions (poids 100) qui partitionnent ses axes avec les choix de société', () => {
@@ -116,9 +126,10 @@ describe('Évaluation thématique et intégrité des catégories × axes × cand
           expect(evalCat.exactSum).toBeCloseTo(fond.exactSum, 10)
           expect(evalCat.finalScore).toBe(fond.finalScore)
 
-          // 2. Qualité formelle (3 piliers : 40 + 30 + 30 = 100)
+          // 2. Qualité formelle et crédibilité (3 piliers : 35 + 35 + 30 = 100)
           const forme = evalCat.formalEvaluation
           expect(forme.pillars).toHaveLength(3)
+          expect(forme.pillars.map((p) => p.max)).toEqual([35, 35, 30])
           const sommeForme = forme.pillars.reduce((acc, p) => acc + p.score, 0)
           const sommeMaxForme = forme.pillars.reduce((acc, p) => acc + p.max, 0)
           expect(sommeMaxForme).toBe(100)
@@ -136,7 +147,10 @@ describe('Évaluation thématique et intégrité des catégories × axes × cand
     }
   })
 
-  it('évalue la qualité formelle avec l’hypothèse « programme à 100 % » quel que soit le scénario actif, sans changer l’impact sur le fond', () => {
+  it('évalue la qualité formelle et crédibilité en scénario Médian et l’Impact sur le fond en Rupture sans décote juridique ni capacitaire', () => {
+    expect(FORMAL_QUALITY_SCENARIO).toBe('median')
+    expect(SUBSTANCE_SCENARIO).toBe('rupture')
+
     const cmpMedian = computeComparison('median')
     const cmpRupture = computeComparison('rupture')
     const cmp100 = computeComparison('100')
@@ -165,5 +179,152 @@ describe('Évaluation thématique et intégrité des catégories × axes × cand
       cmpMedian,
     )
     expect(list.map((e) => e.candidateId)).toEqual(['glucksmann', 'lisnard', 'melenchon'])
+  })
+
+  it('applique les plafonds F2 sur les contestations d’audit, le garde-fou F3 et exclut euLegalRisk du Fond', () => {
+    const disputeConteste: AmountDispute = {
+      verdict: 'conteste',
+      low: 1,
+      central: 2,
+      high: 4,
+      confidence: 'basse',
+      explanation: 'Fourchette incertaine.',
+      refs: ['COUR_COMPTES'],
+    }
+    const disputeHorsBasse: AmountDispute = {
+      ...disputeConteste,
+      verdict: 'hors-fourchette',
+      confidence: 'moyenne',
+    }
+    const disputeHorsHaute: AmountDispute = {
+      ...disputeConteste,
+      verdict: 'hors-fourchette',
+      confidence: 'haute',
+    }
+    const disputes = new Map<string, AmountDispute>([
+      ['m-conteste', disputeConteste],
+      ['m-hors-moy', disputeHorsBasse],
+      ['m-hors-haute', disputeHorsHaute],
+    ])
+
+    const makeMesure = (axisId: string, modelMeasures?: string[], euLegalRisk?: true): ThematicMeasure => ({
+      axisId,
+      title: 'Mesure test',
+      summary: 'Résumé test.',
+      precisionLevel: 'chiffre-calendrier',
+      costingLevel: 'chiffre-finance',
+      legalVector: 'loi-ordinaire-decret',
+      executionCapacity: 'directe',
+      refs: ['COUR_COMPTES'],
+      modelMeasures,
+      substanceImpacts: euLegalRisk
+        ? [
+            {
+              dimensionId: 'eco-d2',
+              amplitude: -1,
+              horizon: 'moyen-terme',
+              evidenceLevel: 'evaluation-institutionnelle',
+              precedentIds: ['P-ECO-1'],
+              justification: 'Risque contentieux européen.',
+              euLegalRisk: true,
+              refs: ['COUR_COMPTES'],
+            },
+          ]
+        : [
+            {
+              dimensionId: 'eco-d2',
+              amplitude: 1,
+              horizon: 'moyen-terme',
+              evidenceLevel: 'evaluation-institutionnelle',
+              justification: 'Effet positif.',
+              refs: ['COUR_COMPTES'],
+            },
+          ],
+    })
+
+    const ratios = computeMeasureRatios(
+      [
+        makeMesure('eco-1', ['m-conteste']),
+        makeMesure('eco-2', ['m-hors-moy']),
+        makeMesure('eco-3', ['m-hors-haute'], true),
+      ],
+      'median',
+      disputes,
+    )
+    expect(ratios.costing).toBeCloseTo((0.5 + 0.15 + 0.0) / 3, 10)
+    expect(ratios.disputedAxes).toBe(3)
+    expect(ratios.outOfRangeAxes).toBe(2)
+    // Axe 3 plafonné à j = 0.15 -> 0.6*0.15 + 0.4*1 = 0.49 ; axes 1 & 2 -> 1.0
+    expect(ratios.feasibility).toBeCloseTo((1 + 1 + 0.49) / 3, 10)
+
+    // Garde-fou petit échantillon F3 (< 3 axes documentés sur >= 3 axes)
+    const nonPrecise = (axisId: string): ThematicMeasure => ({
+      axisId,
+      title: 'Non précisé à ce stade',
+      summary: 'Non précisé.',
+      precisionLevel: 'non-precise',
+      absenceNature: 'non-publie',
+      costingLevel: 'non-chiffre',
+      legalVector: 'non-applicable',
+      executionCapacity: 'non-applicable',
+      refs: ['COUR_COMPTES'],
+    })
+    const ratiosPetit = computeMeasureRatios(
+      [makeMesure('eco-1'), nonPrecise('eco-2'), nonPrecise('eco-3'), nonPrecise('eco-4')],
+      'median',
+    )
+    expect(ratiosPetit.feasibility).toBeCloseTo(1 * (1 / 3), 10)
+
+    // Symétrie stricte +/- sur le fond et exclusion complète de euLegalRisk
+    const mUe: ThematicMeasure = {
+      ...makeMesure('eco-1', undefined, true),
+      legalVector: 'accord-ue-ou-traite',
+      executionCapacity: 'contrainte-majeure',
+    }
+    expect(substanceRealizationCoefficient(mUe, 1, 'median')).toBe(1)
+    expect(substanceRealizationCoefficient(mUe, -1, 'median')).toBe(1)
+    expect(substanceRealizationCoefficient(mUe, -1, 'median', true)).toBe(0)
+    expect(substanceRealizationCoefficient(mUe, -1, 'rupture', true)).toBe(0)
+
+    const catEco = PROGRAM_CATEGORIES.find((c) => c.id === 'economie')!
+    const mesuresFond = catEco.axes.map((a, i) =>
+      i === 0 ? makeMesure(a.id, undefined, true) : nonPrecise(a.id),
+    )
+    const fondEu = evaluateSubstanceOnMeasures('economie', mesuresFond, 'rupture')
+    const d2 = fondEu.dimensions.find((d) => d.dimensionId === 'eco-d2')!
+    expect(d2.appliedImpacts).toHaveLength(0)
+    expect(fondEu.usedPrecedents).toEqual([])
+
+    const form = computeMeasuresFormalEvaluation([makeMesure('eco-1', ['m-hors-moy'])], 'median', disputes)
+    expect(form.formalEvaluation.pillars[1]!.description).toContain('hors fourchette d’audit')
+
+    // Axe citant à la fois une contestation et un hors-fourchette : le plafond le plus sévère (0.15) s'applique
+    // sans double comptage sur disputedAxes / outOfRangeAxes
+    const ratiosCombines = computeMeasureRatios(
+      [makeMesure('eco-1', ['m-conteste', 'm-hors-moy'])],
+      'median',
+      disputes,
+    )
+    expect(ratiosCombines.costing).toBeCloseTo(0.15, 10)
+    expect(ratiosCombines.disputedAxes).toBe(1)
+    expect(ratiosCombines.outOfRangeAxes).toBe(1)
+    const formCombinee = computeMeasuresFormalEvaluation(
+      [makeMesure('eco-1', ['m-conteste', 'm-hors-moy'])],
+      'median',
+      disputes,
+    )
+    expect(formCombinee.formalEvaluation.pillars[1]!.description).toContain('1 axe hors fourchette d’audit')
+    expect(formCombinee.formalEvaluation.pillars[1]!.description).not.toContain('axe contesté')
+
+    // Axe 'sans-objet' citant un modelMeasure ne compte pas dans F2 ni dans disputedAxes / outOfRangeAxes
+    const sansObjet: ThematicMeasure = {
+      ...makeMesure('eco-1', ['m-hors-haute']),
+      costingLevel: 'sans-objet',
+    }
+    const ratiosSansObjet = computeMeasureRatios([sansObjet], 'median', disputes)
+    expect(ratiosSansObjet.costing).toBe(0)
+    expect(ratiosSansObjet.costedAxes).toBe(0)
+    expect(ratiosSansObjet.disputedAxes).toBe(0)
+    expect(ratiosSansObjet.outOfRangeAxes).toBe(0)
   })
 })

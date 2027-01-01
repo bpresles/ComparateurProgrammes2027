@@ -4,7 +4,7 @@ import type { SourceReference } from '../../../../domain/shared/types'
 export const VERIFICATION_DATE = '27/12/2026'
 
 /** Nombre total d'entrées du registre complet `SOURCES` (vérifié par test). */
-export const SOURCE_COUNT = 670
+export const SOURCE_COUNT = 672
 
 export const SOURCE_CATEGORY_LABELS: Record<SourceReference['category'], string> = {
   programme: 'Programmes des candidats et chiffrages associés',

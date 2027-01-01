@@ -114,7 +114,7 @@ export const PODIUM_CATEGORIES_META: readonly PodiumCategoryMeta[] = [
 ]
 
 export const PODIUM_SCENARIO_LABELS: Readonly<Record<PodiumScenario, string>> = {
-  median: 'Scénario médian',
-  rupture: 'Rupture / Révision des traités',
-  '100': 'Programme à 100 %',
+  median: 'À traités et droit constants',
+  rupture: 'Chiffrage crédible (hors verrous juridiques)',
+  '100': 'Chiffrage annoncé brut (100 %)',
 }

@@ -35,9 +35,9 @@ const sha256 = (value: unknown): string =>
     .digest('hex')
 
 const GOLDEN_BY_SCENARIO = {
-  median: 'c5f533bece38677c10d58d5928e207227c00a0d36c9c6b390296f0dcc3fb0907',
-  rupture: 'ae14626aee026a2a53ad323e6b231f8ca4169d43f45c1d6339747d60bd9b700b',
-  '100': 'd240c81b11129fc4025a1f253674aee17d619f7fb3bb9945452652c539341f21',
+  median: 'e61fc5d0efea247323b8ca136b2dd55c4a48f1b5baa77167db87573cebea1c0d',
+  rupture: 'f5330c49817ffe611e79b2cecbf73516b56b96e397fab23a2f875eaa0c3d8649',
+  '100': '978d5730114034e1394532eb2effd445ae538ab4e5648573016a0e27345c52d8',
 } as const
 
 describe('Caractérisation du moteur macroéconomique (golden stable multi-plateforme)', () => {

@@ -309,5 +309,7 @@ export interface CategoryEvaluation {
     feasibility: number
     documentedAxes: number
     costedAxes: number
+    disputedAxes: number
+    outOfRangeAxes: number
   }
 }

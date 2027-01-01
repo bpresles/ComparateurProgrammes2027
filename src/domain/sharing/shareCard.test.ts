@@ -73,7 +73,7 @@ describe('cartePartage', () => {
 
     const contenu = buildShareCardContent(resultatTest)
     expect(contenu.podium.length).toBe(3)
-    expect(contenu.scenarioBadge).toBe('Scénario médian · Horizon 2032')
+    expect(contenu.scenarioBadge).toBe('À traités et droit constants · Horizon 2032')
     expect(contenu.top5Priorities.length).toBe(5)
     expect(contenu.top5Priorities[0]).toEqual({ rank: 1, label: 'Éducation' })
     expect(contenu.siteUrl).toBe(url)

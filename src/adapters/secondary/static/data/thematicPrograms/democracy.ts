@@ -1612,7 +1612,7 @@ export const DEMOCRACY_DATA: ProgramCategoryData = {
         summary: '56 Md€ sur le fonctionnement de l’État : départs non remplacés, agences supprimées ou rapatriées, budgets « base zéro », doublons avec les collectivités supprimés. Loi annuelle de simplification et dérogations au droit commun, notamment en urbanisme et commande publique.',
         numericBadge: '−400 000 postes / 56 Md€',
         precisionLevel: 'chiffre-calendrier',
-        costingLevel: 'chiffre-finance',
+        costingLevel: 'chiffre-partiel',
         legalVector: 'loi-ordinaire-decret',
         executionCapacity: 'tensions-capacite',
         refs: ['RET_PROG', 'RET_L_IA', 'RET_L_INDUSTRIE'],

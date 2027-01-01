@@ -184,18 +184,18 @@ export function ReportCardPage({
         </InternalLink>
         <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
           <p className="text-xs text-ink-soft">
-            Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle'} · rang{' '}
+            Notation selon {evaluationMode === 'fond' ? 'l’impact sur le fond' : 'la qualité formelle et crédibilité'} · rang{' '}
             {bulletin.rank} sur {CANDIDATES.length}
           </p>
           <div
             role="group"
-            aria-label="Mode de notation : Impact sur le fond ou Qualité formelle"
+            aria-label="Mode de notation : Impact sur le fond ou Qualité formelle et crédibilité"
             className="inline-flex flex-wrap rounded-lg border border-line bg-surface-alt p-0.5"
           >
             {(
               [
                 { id: 'fond', label: 'Impact sur le fond' },
-                { id: 'forme', label: 'Qualité formelle' },
+                { id: 'forme', label: 'Qualité formelle et crédibilité' },
               ] as const
             ).map((opt) => {
               const actif = evaluationMode === opt.id

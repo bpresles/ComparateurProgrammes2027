@@ -21,7 +21,7 @@ import { createStaticProgramCatalogRepository } from '../adapters/secondary/stat
 import { createStaticSourceSummaryRepository } from '../adapters/secondary/static/staticSourceSummaryRepository'
 import { createStaticTaxRepository } from '../adapters/secondary/static/staticTaxRepository'
 import { DOCUMENTED_AXIS_IDS_BY_CANDIDATE } from '../adapters/secondary/static/data/coverageEntries'
-import { createAppContainer } from './container'
+import { createAppContainer } from './appContainer'
 import { createLazyWebViews } from './lazyViews'
 
 function buildBrowserContainer(lazyViews: WebLazyViews): AppContainer {

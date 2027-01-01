@@ -1,6 +1,7 @@
 /** État de navigation, parsing/construction d’URL canonique et résolution du scénario effectif. */
 import type { ProgramCategoryId, EvaluationMode } from '../programs/types'
 import type { CandidateId, ExecutionScenario, SeriesId } from '../shared/types'
+import { DEFAULT_SCENARIO } from './slugs'
 import {
   normalizePathname,
   resolveCandidateSlug,
@@ -63,12 +64,15 @@ export interface NavigationConfig {
   readonly sortLeftToRight: (ids: readonly CandidateId[]) => CandidateId[]
 }
 
+export { DEFAULT_SCENARIO }
 export const DEFAULT_TABLE_YEAR: SummaryYear = 2032
 export const DEFAULT_RANKING_HORIZON: NavRankingHorizon = '2027-2035'
 
 /**
- * Hypothèse d'exécution réellement appliquée. En mode « Qualité formelle », l'hypothèse « programme à 100 % »
- * est imposée sur les vues qui utilisent ce mode.
+ * Hypothèse d'exécution réellement appliquée. Sur les vues utilisant le mode d'évaluation
+ * (`programmes`, `appreciation`, et `classement` hors sous-vues macro), le scénario est verrouillé :
+ * - `'fond'` -> `'rupture'` (chiffrage crédible hors verrous juridiques) ;
+ * - `'forme'` -> `'median'` (qualité formelle et crédibilité à traités et droit constants).
  */
 export function resolveScenario(
   scenario: ExecutionScenario,
@@ -81,8 +85,13 @@ export function resolveScenario(
     vue === 'classement' && domaineClassement === 'economie' && critereClassement !== 'programme'
   const utiliseLeMode =
     vue === 'programmes' || vue === 'appreciation' || (vue === 'classement' && !vueMacro)
-  const verrouille = modeEvaluation === 'forme' && utiliseLeMode
-  return { scenario: verrouille ? '100' : scenario, locked: verrouille }
+  if (!utiliseLeMode) {
+    return { scenario, locked: false }
+  }
+  return {
+    scenario: modeEvaluation === 'forme' ? 'median' : 'rupture',
+    locked: true,
+  }
 }
 
 function parseQueryOptions(q: URLSearchParams, cfg: NavigationConfig) {
@@ -94,7 +103,13 @@ function parseQueryOptions(q: URLSearchParams, cfg: NavigationConfig) {
 
   const sc = q.get('scenario')
   const scenario: ExecutionScenario =
-    sc === '100' ? '100' : sc === 'rupture' ? 'rupture' : 'median'
+    sc === '100'
+      ? '100'
+      : sc === 'median'
+        ? 'median'
+        : sc === 'rupture'
+          ? 'rupture'
+          : DEFAULT_SCENARIO
   const me = q.get('modeEval')
   const modeEvaluation: EvaluationMode = me === 'forme' ? 'forme' : 'fond'
 
@@ -353,14 +368,14 @@ export function buildComparatorUrl(
 
   if (etat.view === 'mon-candidat') {
     const path = myCandidateUrl()
-    if (etat.scenario !== 'median') q.set('scenario', etat.scenario)
+    if (etat.scenario !== DEFAULT_SCENARIO) q.set('scenario', etat.scenario)
     const qs = q.toString()
     return qs ? `${path}?${qs}` : path
   }
 
   if (etat.view === 'appreciation') {
     const path = candidateUrl(etat.reportCardCandidate)
-    if (etat.scenario !== 'median') q.set('scenario', etat.scenario)
+    if (etat.scenario !== DEFAULT_SCENARIO) q.set('scenario', etat.scenario)
     if (etat.evaluationMode === 'forme') q.set('modeEval', 'forme')
     const qs = q.toString()
     return qs ? `${path}?${qs}` : path
@@ -368,7 +383,7 @@ export function buildComparatorUrl(
 
   if (etat.view === 'programmes') {
     const path = programCategoryUrl(etat.programCategory)
-    if (etat.scenario !== 'median') q.set('scenario', etat.scenario)
+    if (etat.scenario !== DEFAULT_SCENARIO) q.set('scenario', etat.scenario)
     if (etat.evaluationMode === 'forme') q.set('modeEval', 'forme')
     const estCompareDefaut =
       etat.comparedCandidates.length === cfg.spectrumOrder.length &&
@@ -386,7 +401,7 @@ export function buildComparatorUrl(
     const path = estMacro
       ? macroRankingUrl(etat.rankingCriterion as RankingCriterionSlugId)
       : domainRankingUrl(etat.rankingDomain)
-    if (etat.scenario !== 'median') q.set('scenario', etat.scenario)
+    if (etat.scenario !== DEFAULT_SCENARIO) q.set('scenario', etat.scenario)
     if (estMacro && etat.rankingHorizon !== DEFAULT_RANKING_HORIZON) {
       q.set('horizon', String(etat.rankingHorizon))
     }
@@ -398,7 +413,7 @@ export function buildComparatorUrl(
   }
 
   const path = comparatorUrl()
-  if (etat.scenario !== 'median') q.set('scenario', etat.scenario)
+  if (etat.scenario !== DEFAULT_SCENARIO) q.set('scenario', etat.scenario)
   const candidatsActifs = etat.activeSeries.filter((id): id is CandidateId => id !== 'baseline')
   const baselineActif = etat.activeSeries.includes('baseline')
   if (candidatsActifs.length === 0) {

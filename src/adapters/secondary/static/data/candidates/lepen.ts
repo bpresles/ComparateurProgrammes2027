@@ -87,6 +87,7 @@ export const LEPEN_PROGRAM: CandidateProgram = {
       status: 'officiel-programme',
       refs: ['RN_CONTRE_BUDGET', 'RN_TRAJECTOIRE_2027'],
       note: 'Palier D : restriction aux mouvements de capitaux (art. 63 TFUE).',
+      dispute: DISPUTES['rn-taxe-transferts'],
     },
     {
       id: 'rn-taxe-embauche',

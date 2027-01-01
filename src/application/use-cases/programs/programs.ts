@@ -3,11 +3,18 @@ import type { FullComparison } from '../../../domain/macroeconomics/comparator'
 import type { DistributionModule } from '../../../domain/macroeconomics/distribution'
 import type { MacroEngine } from '../../../domain/macroeconomics/engine'
 import {
+  computeMacroSensitivity,
+  type MacroSensitivityResult,
+} from '../../../domain/macroeconomics/sensitivity'
+import { DEFAULT_SCENARIO } from '../../../domain/navigation/slugs'
+import {
   createReportCardModule,
   type CandidateReportCard,
 } from '../../../domain/programs/reportCard'
 import {
   createRankingModule,
+  DEFAULT_MACRO_WEIGHT_PROFILE,
+  type MacroWeightProfileId,
   type RankingCriterion,
   type RankingHorizon,
   type RankingResult,
@@ -81,11 +88,20 @@ export class EvaluateDomainPrograms {
 export class GetRanking {
   private readonly classementMacro: ReturnType<typeof createRankingModule>
   private readonly domainRanking: ReturnType<typeof createDomainRankingModule>
+  private readonly candidatesRepo: CandidateRepositoryPort
+  private readonly macroRepo: MacroRepositoryPort
+  private readonly sensitivityCache = new WeakMap<
+    FullComparison,
+    Map<string, MacroSensitivityResult>
+  >()
 
   constructor(deps: {
     candidates: CandidateRepositoryPort
     programs: ProgramRepositoryPort
+    macro: MacroRepositoryPort
   }) {
+    this.candidatesRepo = deps.candidates
+    this.macroRepo = deps.macro
     const ctx = buildProgramsContext({ candidates: deps.candidates, programs: deps.programs })
     this.classementMacro = createRankingModule(ctx.allSeries)
     this.domainRanking = createDomainRankingModule(ctx)
@@ -95,8 +111,51 @@ export class GetRanking {
     comparaison: FullComparison,
     critere: RankingCriterion,
     horizon: RankingHorizon,
+    weightProfile: MacroWeightProfileId = DEFAULT_MACRO_WEIGHT_PROFILE,
   ): RankingResult {
-    return this.classementMacro.computeRanking(comparaison, critere, horizon)
+    return this.classementMacro.computeRanking(comparaison, critere, horizon, weightProfile)
+  }
+
+  macroSensitivity(
+    comparaison: FullComparison,
+    horizon: RankingHorizon = '2027-2035',
+    weightProfile: MacroWeightProfileId = DEFAULT_MACRO_WEIGHT_PROFILE,
+  ): MacroSensitivityResult {
+    const key = `${comparaison.scenario}|${horizon}|${weightProfile}`
+    let byParams = this.sensitivityCache.get(comparaison)
+    const cached = byParams?.get(key)
+    if (cached) return cached
+
+    const baselineSeries = this.candidatesRepo
+      .listAllSeries()
+      .find((s) => s.id === 'baseline')!
+    const result = computeMacroSensitivity({
+      scenario: comparaison.scenario,
+      horizon,
+      weightProfile,
+      baselineSeries,
+      candidates: this.candidatesRepo.listCandidates(),
+      macroContext: this.macroRepo.getMacroContext(),
+      centralComparison: comparaison,
+      rankComparison: (comp, h, wp) =>
+        this.classementMacro
+          .computeRanking(comp, 'global', h, wp)
+          .rows.filter((r) => !r.isBaseline)
+          .map((r) => ({
+            id: r.id as CandidateId,
+            name: r.name,
+            shortName: r.shortName,
+            party: r.party,
+            rank: r.rank!,
+            score: r.primaryValue,
+          })),
+    })
+    if (!byParams) {
+      byParams = new Map<string, MacroSensitivityResult>()
+      this.sensitivityCache.set(comparaison, byParams)
+    }
+    byParams.set(key, result)
+    return result
   }
 
   domain(
@@ -206,6 +265,7 @@ export class GetMethodology {
   private readonly sourceRegistry: GetSourceRegistry
   private readonly consulterTrajectoire: GetBaselineTrajectory
   private cacheTrajectoire: BaselineTrajectory | null = null
+  private cacheSensitivity: MacroSensitivityResult | null = null
 
   constructor(deps: {
     macro: MacroRepositoryPort
@@ -230,12 +290,37 @@ export class GetMethodology {
       this.cacheTrajectoire = this.consulterTrajectoire.execute()
     }
     const ctxMacro = this.macro.getMacroContext()
+    if (!this.cacheSensitivity) {
+      const allSeries = this.candidates.listAllSeries()
+      const baselineSeries = allSeries.find((s) => s.id === 'baseline')!
+      const { computeRanking } = createRankingModule(allSeries)
+      this.cacheSensitivity = computeMacroSensitivity({
+        scenario: DEFAULT_SCENARIO,
+        horizon: '2027-2035',
+        weightProfile: DEFAULT_MACRO_WEIGHT_PROFILE,
+        baselineSeries,
+        candidates: this.candidates.listCandidates(),
+        macroContext: ctxMacro,
+        rankComparison: (comp, h, wp) =>
+          computeRanking(comp, 'global', h, wp)
+            .rows.filter((r) => !r.isBaseline)
+            .map((r) => ({
+              id: r.id as CandidateId,
+              name: r.name,
+              shortName: r.shortName,
+              party: r.party,
+              rank: r.rank!,
+              score: r.primaryValue,
+            })),
+      })
+    }
     const registreSources = this.sourceRegistry.execute()
 
     return {
       baseline2026: ctxMacro.baseline2026,
       distributionCalibration: ctxMacro.distributionCalibration,
       trajectoireBase: this.cacheTrajectoire,
+      sensitivitySummary: this.cacheSensitivity,
       historicalPrecedents: this.macro.listHistoricalPrecedents(),
       precedentsSectoriels: this.programs.listSectoralPrecedents(),
       categoriesById: this.programs.getCategoriesById(),

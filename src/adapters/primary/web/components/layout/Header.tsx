@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { BookOpen, Columns3, Compass, Info, LineChart, Lock, Moon, Scale, Sun, Trophy } from 'lucide-react'
 import { useAppContainer } from '../../context/AppContainerContext'
 import type { ExecutionScenario } from '../../../../../domain/shared/types'
+import type { EvaluationMode } from '../../../../../domain/programs/types'
 import { homeUrl, rankingUrl, comparatorUrl, methodologyUrl, myCandidateUrl } from '../../../../../domain/navigation/routes'
 import type { AppView } from '../../hooks/useComparatorController'
 import type { Theme } from '../../hooks/useTheme'
@@ -12,21 +13,25 @@ interface Props {
   view: AppView
   onNavigate: (href: string) => void
   scenario: ExecutionScenario
-  /** Vrai en mode « Qualité formelle » : l'hypothèse « programme à 100 % » est imposée. */
   scenarioLocked: boolean
+  evaluationMode?: EvaluationMode
   onChangeScenario: (s: ExecutionScenario) => void
   theme: Theme
   onToggleTheme: () => void
 }
 
-const EXPLICATION_VERROUILLEE =
-  'Qualité formelle : le programme est évalué appliqué à 100 % (hypothèse imposée), car cette note juge la qualité du programme proposé et non son exécution.'
+const EXPLICATION_VERROUILLEE_FOND =
+  'Impact sur le fond : chiffrage crédible hors verrous juridiques (hypothèse fixe pour isoler les effets de fond de la faisabilité juridique).'
+
+const EXPLICATION_VERROUILLEE_FORME =
+  'Qualité formelle et crédibilité : réalisme juridique et opérationnel évalué à droit existant.'
 
 export function Header({
   view,
   onNavigate,
   scenario,
   scenarioLocked,
+  evaluationMode = 'fond',
   onChangeScenario,
   theme,
   onToggleTheme,
@@ -179,7 +184,11 @@ export function Header({
               )}
             </div>
             <p className="mt-0.5 text-xs text-white/95 sm:text-sm" aria-live="polite">
-              {scenarioLocked ? EXPLICATION_VERROUILLEE : SCENARIO_META[scenario].legend}
+              {scenarioLocked
+                ? evaluationMode === 'forme'
+                  ? EXPLICATION_VERROUILLEE_FORME
+                  : EXPLICATION_VERROUILLEE_FOND
+                : SCENARIO_META[scenario].legend}
             </p>
           </div>
 
@@ -203,7 +212,9 @@ export function Header({
                   disabled={desactive}
                   title={
                     desactive
-                      ? 'Hypothèse imposée en mode Qualité formelle'
+                      ? evaluationMode === 'forme'
+                        ? 'Hypothèse imposée en mode Qualité formelle et crédibilité'
+                        : 'Hypothèse imposée en mode Impact sur le fond'
                       : `${opt.legend} — ${opt.tooltip}`
                   }
                   onClick={() => onChangeScenario(opt.id)}

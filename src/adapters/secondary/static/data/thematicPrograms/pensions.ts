@@ -822,6 +822,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'ret-9',
+        modelMeasures: ['lfi-ap-dividendes'],
         title: 'Cotisations élargies au capital, exonérations et CADES',
         summary: 'Cotisation sociale élargie aux revenus du capital, fin de la non-compensation des exonérations et réforme de la CADES (19 Md€/an, transfert interne sans effet sur le déficit public) ; rendement d’ensemble non chiffré.',
         numericBadge: '19 Md€ CADES (interne Sécu)',
@@ -847,6 +848,7 @@ export const PENSIONS_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'ret-10',
+        modelMeasures: ['lfi-ap-ir-csg'],
         title: 'IR à 14 tranches et CSG progressive, pensions comprises',
         summary: 'Imposition plus progressive des revenus, hautes pensions comprises (14 tranches d’impôt, CSG progressive) ; aucune mesure propre aux retraités n’est chiffrée.',
         precisionLevel: 'mesure-concrete',

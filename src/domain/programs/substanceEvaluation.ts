@@ -312,6 +312,7 @@ export function createSubstanceEvaluationModule(
 
     // Étanchéité Fond vs Forme :
     // - Inaction / statu quo assumé (natureAbsence === 'inaction-assumee') -> pénalité −10 % (socle 40 %) ;
+    //   requiert la preuve d'une solution documentée au bénéfice net établi (0 occurrence actuelle) ;
     // - Livret thématique ou chiffrage non encore publié (natureAbsence === 'non-publie' / par défaut) ->
     //   neutre sur le fond (socle conservé à 50 %), sanctionné uniquement dans la Qualité formelle (F1 / F2).
     const inactionAssumee =
@@ -335,6 +336,7 @@ export function createSubstanceEvaluationModule(
       for (const imp of m.substanceImpacts) {
         if (imp.dimensionId !== dim.id) continue
         const coeffRealisation = substanceRealizationCoefficient(m, imp.amplitude, scenario, imp.euLegalRisk)
+        if (coeffRealisation === 0) continue
         const contributionPonderee = imp.amplitude * coeffRealisation
         deltaBrut += contributionPonderee
         impactsAppliques.push({
@@ -402,6 +404,7 @@ export function createSubstanceEvaluationModule(
           for (const imp of m.substanceImpacts) {
             if (imp.dimensionId !== dim.id) continue
             const coeffRealisation = substanceRealizationCoefficient(m, imp.amplitude, scenario, imp.euLegalRisk)
+            if (coeffRealisation === 0) continue
             impactsAppliques.push({
               ...imp,
               axisId: m.axisId,

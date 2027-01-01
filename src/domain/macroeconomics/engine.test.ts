@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test'
 import { CANDIDATES } from '../../adapters/secondary/static/data/candidates'
 import { MELENCHON_PROGRAM } from '../../adapters/secondary/static/data/candidates/melenchon'
 import { createTestModules } from '../../composition/testHelper'
+import { computePublicFinances } from './publicFinancesBlock'
+import type { MacroEnvironment } from './engineEnvironment'
 
 const {
   ratioStockBceResiduel: residualEcbStockRatio,
@@ -479,5 +481,127 @@ describe('Moteur macroéconomique — invariants et socle', () => {
     expect(measureExecutionRate('fraude_efficience', 'economies_immigration', 'median', -15, 'D')).toBe(0)
     expect(measureExecutionRate('fraude_efficience', 'economies_immigration', 'rupture', -15, 'D')).toBe(0.35)
     expect(measureExecutionRate('fraude_efficience', 'economies_immigration', '100', -15, 'D')).toBe(1)
+  })
+
+  it('maintient la symétrie exacte du solde primaire sur 2027–2035 pour un paquet équilibré +X/+X et −X/−X en € constants 2026', () => {
+    const base = computeBaselineTrajectory()
+    const { macroContext } = createTestModules()
+    const pm = macroContext.modelParameters
+    const env: MacroEnvironment = {
+      baseline2026: macroContext.baseline2026,
+      householdConsumption2026Bn: macroContext.distributionCalibration.householdConsumption2026Bn,
+      demandCoeff: pm.demandCoeff,
+      supplyCoeff: pm.supplyCoeff,
+      laborCoeff: pm.laborCoeff,
+      financesCoeff: pm.financesCoeff,
+      categoryDirection: pm.categoryDirection,
+      irfTable: pm.irfTable,
+      medianLeverExecutionRates: pm.medianLeverExecutionRates,
+      medianExecutionRates: pm.medianExecutionRates,
+      medianSubTypeExecutionRates: pm.medianSubTypeExecutionRates,
+      medianTierBRates: pm.medianTierBRates,
+      legalTierRates: pm.legalTierRates,
+    }
+
+    for (const montant of [30, -30] as const) {
+      let state = { deltaTauxApparent: 0 }
+      for (let i = 1; i < base.length; i++) {
+        const bPrev = base[i - 1]!
+        const b = base[i]!
+        // Même avec un PIB candidat différent du tendanciel (ex. +2 %), le bloc Finances publiques
+        // indexe recettes et dépenses discrétionnaires sur le même facteur nominal tendanciel.
+        const res = computePublicFinances(env, {
+          levers: {},
+          scenario: '100',
+          profileIndex: i - 1,
+          is100: true,
+          year: b.year,
+          previousState: state,
+          prevPoint: bPrev,
+          baselinePoint: b,
+          baselinePrevPoint: bPrev,
+          aggregates: {
+            spendingBnConst: montant,
+            revenueBnConst: montant,
+            publicInvBnConst: 0,
+            netProductiveCapitalBnConst: 0,
+            domesticProdCitTaxesBnConst: 0,
+            capitalAndLoopholeTaxesBnConst: 0,
+            standardContributionsBnConst: 0,
+            highContributionsBnConst: 0,
+            offGovInvBnConst: 0,
+            byIrfKey: {},
+            directCpiPriceShockPts: 0,
+            directEnergyPriceShockPts: 0,
+            distributionFlows: [],
+          },
+          ratioInvestPlan: 1,
+          pibReel: b.realGdp,
+          pibNominal: b.realGdp * 1.02 * b.deflator,
+          deflateur: b.deflator,
+          chomageBit: b.iloUnemployment,
+        })
+        state = res.nextState
+        const soldePrimaire = res.recettesMd - res.depensesPrimairesMd
+        const soldePrimaireBase = b.revenueBn - b.primarySpendingBn
+        expect(Math.abs(soldePrimaire - soldePrimaireBase)).toBeLessThan(1e-9)
+      }
+    }
+  })
+
+  it('indexe symétriquement recettes et dépenses discrétionnaires en simulation complète (+X/+X et −X/−X)', () => {
+    const base = computeBaselineTrajectory()
+    const { macroContext } = createTestModules()
+    const { activityRevenueRate, unemploymentStabilizer } = macroContext.modelParameters.financesCoeff
+    const nominal2026 = macroContext.baseline2026.nominalGdpBn
+
+    for (const montant of [20, -20] as const) {
+      const sim = simulateProgramFromBaseline(
+        {
+          id: `sym-${montant}`,
+          name: `Paquet symétrique ${montant}`,
+          measures: [
+            {
+              id: 'dep',
+              label: 'Dépense publique courante',
+              category: 'conso_publique_hausse',
+              fullYearAmount: montant,
+              profile: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+              status: 'hypothese-modelisation',
+              refs: [],
+            },
+            {
+              id: 'rec',
+              label: 'Impôt ménages travail',
+              category: 'impots_menages_travail',
+              fullYearAmount: montant,
+              profile: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+              status: 'hypothese-modelisation',
+              refs: [],
+            },
+          ],
+          levers: {},
+        },
+        '100',
+        base,
+      )
+
+      for (let i = 1; i < base.length; i++) {
+        const b = base[i]!
+        const p = sim.points[i]!
+        const facteurTendanciel = (b.realGdp / nominal2026) * p.deflator
+        const attenduDirect = montant * facteurTendanciel
+        expect(Math.abs(p.directNewRevenueBn - attenduDirect)).toBeLessThan(1e-9)
+
+        const ecartSoldePrimaire =
+          p.revenueBn -
+          p.primarySpendingBn -
+          (b.revenueBn - b.primarySpendingBn) * (p.deflator / b.deflator)
+        const ecartInduitAttendu =
+          activityRevenueRate * (p.realGdp - b.realGdp) * p.deflator -
+          unemploymentStabilizer * (p.iloUnemployment - b.iloUnemployment) * p.nominalGdp
+        expect(Math.abs(ecartSoldePrimaire - ecartInduitAttendu)).toBeLessThan(1e-9)
+      }
+    }
   })
 })

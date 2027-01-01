@@ -36,7 +36,7 @@ export interface HouseholdPublicServiceImpact {
 }
 
 export function createHouseholdPublicServicesModule(deps: {
-  programsContext: Pick<ProgramsContext, 'categoriesById' | 'thematicPrograms' | 'allSeries'>
+  programsContext: Pick<ProgramsContext, 'candidates' | 'categoriesById' | 'thematicPrograms' | 'allSeries'>
   taxation: ReferenceTaxationData
   taxSchedules: TaxSchedulesByCandidate
   distributionCalibration: DistributionCalibration
@@ -59,7 +59,7 @@ export function createHouseholdPublicServicesModule(deps: {
   function inferMeasureTrend(
     mesure: ThematicMeasure,
   ): PublicServiceMeasureSummary['trend'] {
-    const impacts = mesure.substanceImpacts
+    const impacts = mesure.substanceImpacts?.filter((imp) => !imp.euLegalRisk)
     if (!impacts || impacts.length === 0) return 'neutre'
     const aPositif = impacts.some((imp) => imp.amplitude > 0)
     const aNegatif = impacts.some((imp) => imp.amplitude < 0)

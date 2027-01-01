@@ -1,6 +1,8 @@
 /** Source de vérité unique et ultra-légère des slugs de navigation (sans import data/). */
 import type { ProgramCategoryId } from '../programs/types.js'
-import type { CandidateId } from '../shared/types.js'
+import type { CandidateId, ExecutionScenario } from '../shared/types.js'
+
+export const DEFAULT_SCENARIO: ExecutionScenario = 'rupture'
 
 export type RankingCriterionSlugId =
   | 'global'

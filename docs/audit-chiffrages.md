@@ -1474,3 +1474,15 @@ Les bornes viennent en majorité du jugement, surtout pour les économies, l’i
 
 - Fourchette (bas / central / haut) : 14 / 25 / 35. Risque de double compte avec l’effet d’offre de l’âge, à vérifier dans le moteur.
 - Remarques : Cour : base 64 ans ; la suspension 2026 modifie le point de départ.
+
+---
+
+## Addendum méthodologique (01/01/2027)
+
+1. **`rn-taxe-transferts` (M. Le Pen)** : entrée ajoutée dans `DISPUTES` avec la source Banque de France (`BDF_BDP_2025`, Balance des paiements 2025 — envois de fonds). Annonce de 1,92 Md€ ramenée à **0,6 Md€ crédible** (fourchette `0,2 / 0,6 / 1,2`, confiance `moyenne`, `verdict: 'hors-fourchette'`) en scénario *Chiffrage crédible (hors verrous juridiques)* et à **0 Md€** en scénario *À traités et droit constants* (Palier D).
+2. **`lfi-conso-ap` (J.-L. Mélenchon)** : conservé en `verdict: 'conteste'` sans `credibleAmount`, car la fourchette `[20, 28, 34]` porte sur le périmètre combiné `lfi-conso-ap` (16 Md€) + part Sécurité sociale de `lfi-transf-ap` (10 Md€), soit 26 Md€ annoncés ; fixer `credibleAmount: 20` sur `lfi-conso-ap` seul créerait un double compte d’environ 4,2 Md€.
+3. **`lfi-ret-ap` (J.-L. Mélenchon)** : maintenu comme hypothèse de modélisation du comparateur (`status: 'hypothese-modelisation'`, aucun écart établi contre un chiffre candidat), sans entrée `hors-fourchette`.
+4. **Rattachement thématique et plafonnement F2** :
+   - Tous les éléments `DISPUTES` avec `verdict !== 'annonce-confirmee'` sont désormais rattachés à leurs axes thématiques via `modelMeasures`, et aucun axe citant un montant `hors-fourchette` ne conserve le statut `chiffre-finance` (ramené à `chiffre-partiel`).
+   - La note **Qualité formelle et crédibilité** adopte la pondération **35 / 35 / 30** (F1 Complétude & précision 35 pts, F2 Rigueur & crédibilité du chiffrage 35 pts, F3 Réalisme juridique & opérationnel à droit existant 30 pts) avec plafonds en F2 : `0,0` si `hors-fourchette` (confiance `haute`), `0,15` si `hors-fourchette` (confiance `moyenne` ou `basse`), et `0,50` si `conteste`.
+5. **`lfi-an1-rachats` / `lfi-an1-crypto` (J.-L. Mélenchon)** : la source parlementaire **Rapport d’information n° 3189** de l’Assemblée nationale (Philippe Juvin, 23/09/2026, `AN_RAPP_3189_2026`) a été intégrée au registre des sources. Elle établit un rendement de **532 M€ en 2025** (602,4 M€ cumulés depuis mars 2024) pour les taxes sur les rachats d’actions ; `lfi-an1-rachats` est donc ajoutée dans `DISPUTES` avec `verdict: 'conteste'` (`0,4 / 1,2 / 2,5`, confiance `basse`, sans `credibleAmount`, montant simulé inchangé) et reliée à l’axe fiscalité du capital et du patrimoine (`eco-6` déjà en `chiffre-partiel` et déjà lié à `lfi-an1-pfu`, donc sans changement de note F2). `lfi-an1-crypto` (`1,0 Md€`) reste inchangée faute de rendement publié.

@@ -15,10 +15,10 @@ const buildComparatorUrl = (etat: ComparatorUrlState) => construireUrlPure(etat,
 const writeComparatorUrl = (etat: ComparatorUrlState) => ecrireUrlPure(etat, cfg)
 
 describe('Synchronisation URL et routage propre du comparateur', () => {
-  it('retourne la vue Comparateur de programmes par défaut, le Scénario médian, les 7 candidats + référence et 2032', () => {
+  it('retourne la vue Comparateur de programmes par défaut, le scénario Rupture (chiffrage crédible), les 7 candidats + référence et 2032', () => {
     const etat = lireUrlComparateur('')
     expect(etat.view).toBe('programmes')
-    expect(etat.scenario).toBe('median')
+    expect(etat.scenario).toBe('rupture')
     expect(etat.evaluationMode).toBe('fond')
     expect(etat.tableYear).toBe(2032)
     expect(etat.rankingCriterion).toBe('programme')
@@ -251,44 +251,56 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
     expect(lireUrlComparateur('?vue=appreciation&candidat=inconnu').reportCardCandidate).toBe('melenchon')
   })
 
-  it('impose l’hypothèse 100 % en mode Qualité formelle (programmes, classement, bulletin), pas ailleurs', () => {
+  it('impose Rupture en mode Fond et Médian en mode Qualité formelle (programmes, classement, bulletin), pas ailleurs', () => {
     expect(resolveScenario('median', 'fond', 'classement', 'global-domaines', 'programme')).toEqual({
-      scenario: 'median',
-      locked: false,
+      scenario: 'rupture',
+      locked: true,
     })
     for (const vue of ['programmes', 'classement', 'appreciation'] as const) {
-      expect(resolveScenario('median', 'forme', vue, 'global-domaines', 'programme')).toEqual({
-        scenario: '100',
+      expect(resolveScenario('rupture', 'forme', vue, 'global-domaines', 'programme')).toEqual({
+        scenario: 'median',
+        locked: true,
+      })
+      expect(resolveScenario('median', 'fond', vue, 'global-domaines', 'programme')).toEqual({
+        scenario: 'rupture',
         locked: true,
       })
     }
-    expect(resolveScenario('median', 'forme', 'classement', 'economie', 'global').locked).toBe(false)
+    expect(resolveScenario('median', 'forme', 'classement', 'economie', 'global')).toEqual({
+      scenario: 'median',
+      locked: false,
+    })
     expect(resolveScenario('median', 'forme', 'comparateur', 'global-domaines', 'programme').scenario).toBe('median')
     expect(resolveScenario('100', 'forme', 'appreciation', 'ecologie', 'programme')).toEqual({
-      scenario: '100',
+      scenario: 'median',
       locked: true,
     })
   })
 
-  it('lit et sérialise proprement le 3e scénario ?scenario=rupture sur toutes les vues', () => {
+  it('lit et sérialise proprement les scénarios ?scenario=rupture (défaut omis) et ?scenario=median sur toutes les vues', () => {
     const comp = lireUrlComparateur('?vue=comparateur&scenario=rupture&annee=2035')
     expect(comp.scenario).toBe('rupture')
-    expect(buildComparatorUrl(comp)).toBe('/comparateur?scenario=rupture&annee=2035')
-    expect(writeComparatorUrl(comp)).toBe('scenario=rupture&annee=2035')
+    expect(buildComparatorUrl(comp)).toBe('/comparateur?annee=2035')
+    expect(writeComparatorUrl(comp)).toBe('annee=2035')
 
-    const prog = lireUrlComparateur('?vue=programmes&scenario=rupture&categorie=finances_publiques')
-    expect(prog.scenario).toBe('rupture')
-    expect(buildComparatorUrl(prog)).toBe('/programmes/finances-publiques?scenario=rupture')
+    const compMed = lireUrlComparateur('?vue=comparateur&scenario=median&annee=2035')
+    expect(compMed.scenario).toBe('median')
+    expect(buildComparatorUrl(compMed)).toBe('/comparateur?scenario=median&annee=2035')
+    expect(writeComparatorUrl(compMed)).toBe('scenario=median&annee=2035')
+
+    const prog = lireUrlComparateur('?vue=programmes&scenario=median&categorie=finances_publiques')
+    expect(prog.scenario).toBe('median')
+    expect(buildComparatorUrl(prog)).toBe('/programmes/finances-publiques?scenario=median')
 
     const invalide = lireUrlComparateur('?vue=comparateur&scenario=inconnu')
-    expect(invalide.scenario).toBe('median')
+    expect(invalide.scenario).toBe('rupture')
 
     expect(resolveScenario('rupture', 'fond', 'programmes', 'global-domaines', 'programme')).toEqual({
       scenario: 'rupture',
-      locked: false,
+      locked: true,
     })
     expect(resolveScenario('rupture', 'forme', 'programmes', 'global-domaines', 'programme')).toEqual({
-      scenario: '100',
+      scenario: 'median',
       locked: true,
     })
   })
@@ -296,7 +308,7 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
   it('gère /qui-veut-etre-mon-president (et alias /mon-candidat, /p/:token) sans donnée personnelle ni modeEval', () => {
     const defaut = readComparatorRoute('/qui-veut-etre-mon-president', '')
     expect(defaut.view).toBe('mon-candidat')
-    expect(defaut.scenario).toBe('median')
+    expect(defaut.scenario).toBe('rupture')
     expect(defaut.evaluationMode).toBe('fond')
     expect(buildComparatorUrl(defaut)).toBe('/qui-veut-etre-mon-president')
 
@@ -318,13 +330,13 @@ describe('Synchronisation URL et routage propre du comparateur', () => {
 
     const avecOptions = readComparatorRoute(
       '/qui-veut-etre-mon-president',
-      '?scenario=rupture&modeEval=forme&revenu=56000&enfants=2&age=41',
+      '?scenario=median&modeEval=forme&revenu=56000&enfants=2&age=41',
     )
     expect(avecOptions.view).toBe('mon-candidat')
-    expect(avecOptions.scenario).toBe('rupture')
+    expect(avecOptions.scenario).toBe('median')
     // Aucune donnée personnelle ni modeEval ne doit être sérialisé
     const url = buildComparatorUrl(avecOptions)
-    expect(url).toBe('/qui-veut-etre-mon-president?scenario=rupture')
+    expect(url).toBe('/qui-veut-etre-mon-president?scenario=median')
     expect(url).not.toContain('modeEval')
     expect(url).not.toContain('revenu')
     expect(url).not.toContain('enfants')

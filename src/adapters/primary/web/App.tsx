@@ -56,6 +56,7 @@ export default function App({ initialUrl }: Props) {
         onNavigate={naviguerAvecScroll}
         scenario={etat.effectiveScenario}
         scenarioLocked={etat.scenarioLocked}
+        evaluationMode={etat.evaluationMode}
         onChangeScenario={etat.setScenario}
         theme={theme}
         onToggleTheme={toggle}

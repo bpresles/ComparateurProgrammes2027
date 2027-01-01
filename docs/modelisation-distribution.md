@@ -207,3 +207,11 @@ Limites principales : pas de barèmes individuels ni de comportements de travail
 - valeurs finies dans les trois scénarios et directions redistribution/consolidation.
 
 Commandes de référence : `bun run typecheck`, `bun run lint`, `bun test`, `bun run build`.
+
+---
+
+## Addendum méthodologique (01/01/2027)
+
+1. **Mise à l’échelle nominale symétrique des mesures discrétionnaires (`publicFinancesBlock.ts`)** : les recettes nouvelles directes, les dépenses primaires et les coûts évités en euros constants 2026 utilisent désormais le même facteur nominal tendanciel `trendNominalFactor = (baselinePoint.realGdp / baseline2026.nominalGdpBn) * deflateur`, garantissant qu’un paquet équilibré `+X / +X` en euros constants reste strictement neutre sur le solde primaire avant rétroactions induites.
+2. **Pondération du classement macroéconomique global (`ranking.ts`)** : quatre profils sont sélectionnables dans l’interface, avec **`equilibre-3-piliers`** par défaut (`1/3` activité-emploi, `1/3` finances publiques, `1/3` niveau de vie-inégalités), aux côtés de `parts-egales` (`1/7` chacun), `finances-publiques` (`30 %` déficit, `30 %` dette) et `emploi-niveau-vie` (`25 %` chômage, `20 %` pauvreté, `20 %` pouvoir d’achat, `15 %` Gini).
+3. **Module pur d’analyse de sensibilité (`sensitivity.ts`)** : évalue systématiquement 3 trajectoires tendancielles (`optimiste`, `centrale`, `degradee`) et 7 variantes paramétriques (`multiplicateurs-bas`, `multiplicateurs-hauts`, `migration-prudente`, `prets-hors-apu-bas`, `prets-hors-apu-haut`, `distribution-alpha-bas` avec `potentialPassThrough = 0,50`, et `taxes-conso-baisse-faible` avec `taxCutPassthrough = 0,15`), et regroupe les programmes dont l’écart tombe dans la marge d’incertitude.

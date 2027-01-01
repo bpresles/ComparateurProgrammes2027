@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test'
 import { PROGRAM_CATEGORIES } from '../../adapters/secondary/static/data/thematicPrograms'
 import {
   computeSubScores,
+  DEFAULT_MACRO_WEIGHT_PROFILE,
+  MACRO_WEIGHT_PROFILES,
   RANKING_CRITERIA,
   RANKING_HORIZONS,
   type RankingSeriesMetrics,
@@ -59,42 +61,59 @@ describe('Classement des programmes économiques', () => {
     }
   })
 
-  it('calcule un indice Global objectif (moyenne à parts égales des 7 sous-scores sur repères fixes, non bornés)', () => {
+  it('calcule un indice Global objectif selon les 4 profils de pondération (défaut : 3 piliers équilibrés)', () => {
+    expect(DEFAULT_MACRO_WEIGHT_PROFILE).toBe('equilibre-3-piliers')
+    for (const profile of MACRO_WEIGHT_PROFILES) {
+      const sum = Object.values(profile.weights).reduce((acc, w) => acc + w, 0)
+      expect(sum).toBeCloseTo(1, 12)
+    }
+
     for (const sc of ['median', 'rupture', '100'] as const) {
       const cmp = computeComparison(sc)
       for (const horizon of RANKING_HORIZONS) {
-        const res = computeRanking(cmp, 'global', horizon.id)
-        for (const ligne of res.rows) {
-          const {
-            growth,
-            unemployment,
-            deficit,
-            debt,
-            gini,
-            poverty,
-            purchasingPower,
-            global,
-          } = ligne.subScores
-          for (const s of [
-            growth,
-            unemployment,
-            deficit,
-            debt,
-            gini,
-            poverty,
-            purchasingPower,
-            global,
-          ]) {
-            expect(Number.isFinite(s)).toBe(true)
+        const resDef = computeRanking(cmp, 'global', horizon.id)
+        expect(resDef.weightProfile).toBe('equilibre-3-piliers')
+        for (const profile of MACRO_WEIGHT_PROFILES) {
+          const res = computeRanking(cmp, 'global', horizon.id, profile.id)
+          expect(res.weightProfile).toBe(profile.id)
+          expect(res.weightProfileMeta.id).toBe(profile.id)
+          const w = profile.weights
+          for (const ligne of res.rows) {
+            const {
+              growth,
+              unemployment,
+              deficit,
+              debt,
+              gini,
+              poverty,
+              purchasingPower,
+              global,
+            } = ligne.subScores
+            for (const s of [
+              growth,
+              unemployment,
+              deficit,
+              debt,
+              gini,
+              poverty,
+              purchasingPower,
+              global,
+            ]) {
+              expect(Number.isFinite(s)).toBe(true)
+            }
+            const attendu =
+              w.growth * growth +
+              w.unemployment * unemployment +
+              w.deficit * deficit +
+              w.debt * debt +
+              w.gini * gini +
+              w.poverty * poverty +
+              w.purchasingPower * purchasingPower
+            expect(global).toBeCloseTo(attendu, 8)
+            expect(ligne.primaryValue).toBeCloseTo(global, 8)
+            expect(global).toBeGreaterThan(-10)
+            expect(global).toBeLessThan(95)
           }
-          expect(global).toBeCloseTo(
-            (growth + unemployment + deficit + debt + gini + poverty + purchasingPower) / 7,
-            8,
-          )
-          expect(ligne.primaryValue).toBeCloseTo(global, 8)
-          // Aucun programme ni la référence n'obtient artificiellement 100/100 ou 0/100
-          expect(global).toBeGreaterThan(5)
-          expect(global).toBeLessThan(95)
         }
       }
     }
@@ -244,11 +263,14 @@ describe('Sous-notes sur échelles non bornées', () => {
     })
   })
 
-  it('donne des notes négatives au-delà du repère 0, reprises dans la moyenne', () => {
-    const notes = computeSubScores({ ...METRIQUES, deficit: 12, debt: 200 })
-    expect(notes.deficit).toBe(-50)
-    expect(notes.debt).toBe(-40)
-    expect(notes.global).toBeCloseTo((5 * 50 - 50 - 40) / 7, 10)
+  it('donne des notes négatives au-delà du repère 0, reprises selon le profil de pondération', () => {
+    const notes3P = computeSubScores({ ...METRIQUES, deficit: 12, debt: 200 })
+    expect(notes3P.deficit).toBe(-50)
+    expect(notes3P.debt).toBe(-40)
+    expect(notes3P.global).toBeCloseTo((2 * 50 - 50 - 40) / 6 + (3 * 50) / 9, 10)
+
+    const notesEgales = computeSubScores({ ...METRIQUES, deficit: 12, debt: 200 }, 'parts-egales')
+    expect(notesEgales.global).toBeCloseTo((5 * 50 - 50 - 40) / 7, 10)
   })
 
   it.each([
@@ -264,7 +286,11 @@ describe('Sous-notes sur échelles non bornées', () => {
       const avant = computeSubScores({ ...METRIQUES, [critere]: depart })
       const apres = computeSubScores({ ...METRIQUES, [critere]: depart + hausse })
       expect(apres[critere] - avant[critere]).toBeCloseTo(effet, 10)
-      expect(apres.global - avant.global).toBeCloseTo(effet / 7, 10)
+      expect(apres.global - avant.global).toBeCloseTo(effet / 6, 10)
+
+      const avantEg = computeSubScores({ ...METRIQUES, [critere]: depart }, 'parts-egales')
+      const apresEg = computeSubScores({ ...METRIQUES, [critere]: depart + hausse }, 'parts-egales')
+      expect(apresEg.global - avantEg.global).toBeCloseTo(effet / 7, 10)
     },
   )
 })

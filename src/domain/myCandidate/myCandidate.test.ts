@@ -64,15 +64,32 @@ describe('monCandidat', () => {
     expect(res.ranking[0]!.scoreGlobal).toBeCloseTo(res.ranking[1]!.scoreGlobal, 6)
   })
 
-  it('verrouille le scénario à 100 % en mode forme (Invariant 8)', () => {
-    const res = computeMyCandidate({
+  it('verrouille le scénario à Médian (traités constants) en mode forme et évalue le Pilier B sur Rupture en mode fond (Invariant 8)', () => {
+    const resForme = computeMyCandidate({
+      profile: profilRef,
+      priorities: profilRef.priorities,
+      scenario: 'rupture',
+      evaluationMode: 'forme',
+    })
+    expect(resForme.scenario).toBe('median')
+    expect(resForme.evaluationMode).toBe('forme')
+
+    // En mode fond, changer le scénario actif modifie le Pilier A (foyer) mais pas le Pilier B (thématique)
+    const resFondMed = computeMyCandidate({
       profile: profilRef,
       priorities: profilRef.priorities,
       scenario: 'median',
-      evaluationMode: 'forme',
+      evaluationMode: 'fond',
     })
-    expect(res.scenario).toBe('100')
-    expect(res.evaluationMode).toBe('forme')
+    const resFondRup = computeMyCandidate({
+      profile: profilRef,
+      priorities: profilRef.priorities,
+      scenario: 'rupture',
+      evaluationMode: 'fond',
+    })
+    expect(resFondMed.ranking.map((r) => r.priorityScore)).toEqual(
+      resFondRup.ranking.map((r) => r.priorityScore),
+    )
   })
 
   it('garde gamma = 0 quand aucune réponse au Pilier C (Invariant 9)', () => {

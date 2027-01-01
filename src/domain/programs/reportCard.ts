@@ -188,50 +188,50 @@ const CONCLUSION_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
 
 const OUVERTURE_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
   felicitations: [
-    'Présentation exemplaire : les axes sont documentés, chiffrés et adossés à des leviers réalistes.',
-    'Qualité formelle remarquable : la rigueur de rédaction et de chiffrage mérite les félicitations.',
+    'Présentation exemplaire : les axes sont documentés, chiffrés de façon crédible et adossés à des leviers réalistes.',
+    'Qualité formelle et crédibilité remarquables : la rigueur de rédaction et de chiffrage mérite les félicitations.',
   ],
   'tres-bien': [
-    'Chapitre très bien documenté : le niveau de précision et de faisabilité répond aux exigences.',
-    'Solide qualité formelle : %c appuie son propos sur des mesures précises et largement chiffrées.',
+    'Chapitre très bien documenté : le niveau de précision, de crédibilité et de faisabilité répond aux exigences.',
+    'Solide qualité formelle et crédibilité : %c appuie son propos sur des mesures précises et largement chiffrées.',
   ],
   bien: [
-    'Présentation sérieuse dans l’ensemble : la plupart des mesures sont précisées et exploitables.',
-    'Bonne tenue formelle : la copie est structurée, même si certains chiffrages restent à affiner.',
+    'Présentation sérieuse dans l’ensemble : la plupart des mesures sont précisées et chiffrées de façon exploitable.',
+    'Bonne tenue formelle et budgétaire : la copie est structurée, même si certains chiffrages restent à affiner.',
   ],
   'assez-bien': [
-    'Qualité formelle honnête, mais inégale entre couverture des sujets, chiffrage et faisabilité.',
-    'Présentation convenable dans les grandes lignes, avec encore des manques de précision ou de chiffrage.',
+    'Qualité formelle et crédibilité honnêtes, mais inégales entre couverture des sujets, rigueur du chiffrage et faisabilité.',
+    'Présentation convenable dans les grandes lignes, avec encore des manques de précision ou de crédibilité budgétaire.',
   ],
   passable: [
-    'Présentation tout juste passable : plusieurs axes restent trop vagues ou insuffisamment chiffrés.',
-    'Qualité formelle au minimum attendu : l’effort de documentation demeure inachevé.',
+    'Présentation tout juste passable : plusieurs axes restent trop vagues, insuffisamment chiffrés ou fragiles en faisabilité.',
+    'Qualité formelle et crédibilité au minimum attendu : l’effort de documentation demeure inachevé.',
   ],
   insuffisant: [
-    'Présentation insuffisante : les lacunes de chiffrage ou de documentation nuisent à la crédibilité du chapitre.',
-    'Qualité formelle insuffisante : trop d’orientations restent dépourvues de calendrier, de coût ou de moyen d’action.',
+    'Présentation insuffisante : les lacunes de documentation, les écarts d’audit ou les verrous juridiques nuisent à la crédibilité du chapitre.',
+    'Qualité formelle et crédibilité insuffisantes : trop d’orientations restent dépourvues de calendrier, de chiffrage fiable ou de moyen d’action.',
   ],
   'tres-insuffisant': [
-    'Présentation très insuffisante : ce chapitre n’est quasiment pas documenté ni chiffré.',
-    'Qualité formelle très faible : la quasi-totalité des attentes de précision et de chiffrage fait défaut.',
+    'Présentation très insuffisante : ce chapitre n’est quasiment pas documenté ni chiffré de manière crédible.',
+    'Qualité formelle et crédibilité très faibles : la quasi-totalité des attentes de précision, de chiffrage et de faisabilité fait défaut.',
   ],
 }
 
 const CONCLUSION_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
   felicitations: [
     'Rien d’essentiel ne manque sur le plan méthodologique.',
-    'Le niveau d’exigence formelle est pleinement tenu.',
+    'Le niveau d’exigence formelle et budgétaire est pleinement tenu.',
   ],
   'tres-bien': [
     'Quelques compléments de chiffrage suffiraient à parfaire l’ensemble.',
-    'L’architecture formelle est solide ; seuls des détails restent à préciser.',
+    'L’architecture formelle et budgétaire est solide ; seuls des détails restent à préciser.',
   ],
   bien: [
-    'Affiner les chiffrages manquants permettrait d’atteindre le niveau supérieur.',
+    'Affiner les chiffrages manquants ou contestés permettrait d’atteindre le niveau supérieur.',
     'La base documentaire est sérieuse ; elle gagnerait à être entièrement bouclée.',
   ],
   'assez-bien': [
-    'Un effort ciblé sur le chiffrage et la précision des modalités s’impose.',
+    'Un effort ciblé sur le chiffrage crédible et la précision des modalités s’impose.',
     'Compléter les axes restés sommaires renforcerait nettement la portée du chapitre.',
   ],
   passable: [
@@ -240,11 +240,11 @@ const CONCLUSION_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
   ],
   insuffisant: [
     'Le chapitre doit être documenté et chiffré beaucoup plus sérieusement.',
-    'Sans calendrier ni chiffrage précis, ces propositions demeurent difficilement évaluables.',
+    'Sans calendrier ni chiffrage crédible, ces propositions demeurent difficilement évaluables.',
   ],
   'tres-insuffisant': [
     'Toute la documentation de ce chapitre reste à produire.',
-    'La copie doit être entièrement reprise sur le plan de la précision et du chiffrage.',
+    'La copie doit être entièrement reprise sur le plan de la précision, du chiffrage et de la faisabilité.',
   ],
 }
 
@@ -261,15 +261,19 @@ const VERDICT_GLOBAL_FOND: Readonly<Record<GradeLevel, string>> = {
 }
 
 const VERDICT_GLOBAL_FORME: Readonly<Record<GradeLevel, string>> = {
-  felicitations: 'remarquable sur la forme, alliant précision, chiffrage et réalisme juridique.',
-  'tres-bien': 'très solide sur la forme : précise, chiffrée et régulièrement étayée.',
-  bien: 'bonne sur la forme : sérieuse dans l’ensemble, quoique inégalement documentée selon les thèmes.',
-  'assez-bien': 'honnête sur la forme, mais inégale entre couverture des axes et rigueur du chiffrage.',
-  passable: 'juste passable sur la forme : le niveau minimum de précision est atteint, sans plus.',
+  felicitations:
+    'remarquable en qualité formelle et crédibilité, alliant précision, rigueur du chiffrage et réalisme juridique.',
+  'tres-bien':
+    'très solide en qualité formelle et crédibilité : précise, chiffrée de façon crédible et réalisable.',
+  bien: 'bonne en qualité formelle et crédibilité : sérieuse dans l’ensemble, quoique inégalement documentée ou chiffrée selon les thèmes.',
+  'assez-bien':
+    'honnête en qualité formelle et crédibilité, mais inégale entre couverture des axes, rigueur du chiffrage et faisabilité.',
+  passable:
+    'juste passable en qualité formelle et crédibilité : le niveau minimum de précision et de crédibilité est atteint, sans plus.',
   insuffisant:
-    'insuffisante sur la forme : trop d’axes restent sommaires, non chiffrés ou juridiquement fragiles.',
+    'insuffisante en qualité formelle et crédibilité : trop d’axes restent sommaires, non chiffrés, contestés par l’audit ou juridiquement fragiles.',
   'tres-insuffisant':
-    'très insuffisante sur la forme : la documentation et le chiffrage font largement défaut.',
+    'très insuffisante en qualité formelle et crédibilité : la documentation, la crédibilité du chiffrage et la faisabilité font largement défaut.',
 }
 
 const ATTENDUS_GENERAL_FOND: Readonly<Record<GradeLevel, string>> = {
@@ -290,18 +294,18 @@ const ATTENDUS_GENERAL_FOND: Readonly<Record<GradeLevel, string>> = {
 
 const ATTENDUS_GENERAL_FORME: Readonly<Record<GradeLevel, string>> = {
   felicitations:
-    'Le jury salue la rigueur formelle de %c ; cette discipline de présentation devrait rester un standard tout au long de la campagne.',
+    'Le jury salue la rigueur formelle et la crédibilité budgétaire de %c ; cette discipline de présentation devrait rester un standard tout au long de la campagne.',
   'tres-bien':
     'Le jury encourage %c à compléter les quelques chiffrages encore manquants pour atteindre un niveau d’exigence exemplaire.',
-  bien: 'Compléter le chiffrage des domaines encore partiellement documentés permettrait à %c de franchir un palier.',
+  bien: 'Compléter et sécuriser le chiffrage des domaines encore partiellement documentés permettrait à %c de franchir un palier.',
   'assez-bien':
-    '%C devra fournir un effort supplémentaire de précision, de chiffrage et de sécurisation juridique pour combler les lacunes relevées.',
+    '%C devra fournir un effort supplémentaire de précision, de crédibilité budgétaire et de sécurisation juridique pour combler les lacunes relevées.',
   passable:
-    'Le jury invite %c à un travail de fond sur la forme afin de rendre le programme plus précis, mieux chiffré et plus opérationnel.',
+    'Le jury invite %c à un travail d’approfondissement sur la qualité formelle et la crédibilité afin de rendre le programme plus précis, mieux chiffré et plus opérationnel.',
   insuffisant:
-    'Un effort important de documentation, de chiffrage budgétaire et de cadrage juridique est requis avant d’atteindre la moyenne.',
+    'Un effort important de documentation, de fiabilisation du chiffrage budgétaire et de cadrage juridique est requis avant d’atteindre la moyenne.',
   'tres-insuffisant':
-    'La copie doit être entièrement documentée et chiffrée pour devenir réellement évaluable.',
+    'La copie doit être entièrement documentée et chiffrée de façon crédible pour devenir réellement évaluable.',
 }
 
 /** Rappel synthétique des sous-critères macroéconomiques dans l’appréciation générale. */
@@ -1095,7 +1099,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
     mention: DegreeGrade
     richPositives: readonly RichPoint[]
     richNegative: readonly RichPoint[]
-    reglementaire: string | null
     audits: readonly DomainAudit[]
     variante: number
   }): string {
@@ -1105,7 +1108,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
       mention,
       richPositives,
       richNegative,
-      reglementaire,
       audits,
       variante,
     } = args
@@ -1118,7 +1120,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
           : `${ouverture} Aucune mesure documentée dans ce domaine n’emporte d’effet positif ou négatif clairement établi par les références retenues.`,
       ]
       if (audits.length > 0) neutralPhrases.push(formulerAuditDomaine(audits[0]!))
-      if (reglementaire) neutralPhrases.push(reglementaire)
       neutralPhrases.push(
         mention.level === 'passable'
           ? 'Des éléments plus précis et documentés permettraient de faire évoluer cette évaluation.'
@@ -1321,7 +1322,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
     }
 
     if (audits.length > 0) phrases.push(formulerAuditDomaine(audits[0]!))
-    if (reglementaire) phrases.push(reglementaire)
     phrases.push(choisir(CONCLUSION_FOND[mention.level], variante))
     return phrases.join(' ')
   }
@@ -1345,8 +1345,10 @@ export function createReportCardModule(ctx: ProgramsContext) {
     const nbBudgetaires = mesures.filter((m) => m.costingLevel !== 'sans-objet').length
     const nbChiffres = ev.ratios.costedAxes
     const f1 = ev.formalEvaluation.pillars[0]
+    const f2 = ev.formalEvaluation.pillars[1]
     const f3 = ev.formalEvaluation.pillars[2]
     const ratioF1 = f1 && f1.max > 0 ? f1.score / f1.max : 0
+    const ratioF2 = f2 && f2.max > 0 ? f2.score / f2.max : 0
     const ratioF3 = f3 && f3.max > 0 ? f3.score / f3.max : 0
 
     // F1 : couverture et précision
@@ -1377,36 +1379,62 @@ export function createReportCardModule(ctx: ProgramsContext) {
       phrases.push(`${nbDoc} axes sur ${nbAxes} sont documentés (${precision}).`)
     }
 
-    // F2 : chiffrage budgétaire
+    // F2 : rigueur et crédibilité du chiffrage budgétaire
     if (nbBudgetaires > 0) {
-      const f2Ratio = nbChiffres / nbBudgetaires
+      const auditParts: string[] = []
+      if (ev.ratios.outOfRangeAxes > 0) {
+        auditParts.push(
+          ev.ratios.outOfRangeAxes === 1
+            ? '1 axe hors fourchette d’audit'
+            : `${ev.ratios.outOfRangeAxes} axes hors fourchette d’audit`,
+        )
+      }
+      const contestedOnly = ev.ratios.disputedAxes - ev.ratios.outOfRangeAxes
+      if (contestedOnly > 0) {
+        auditParts.push(
+          contestedOnly === 1
+            ? '1 axe contesté par l’audit'
+            : `${contestedOnly} axes contestés par l’audit`,
+        )
+      }
+      const precisionAudit = auditParts.length > 0 ? ` (${auditParts.join(', ')})` : ''
       if (nbChiffres === 0) {
         const amorce = f1Favorable ? 'En revanche, aucun' : 'De plus, aucun'
         phrases.push(
-          `${amorce} des ${nbBudgetaires} axes à incidence budgétaire ne comporte de chiffrage.`,
+          `${amorce} des ${nbBudgetaires} axes à incidence budgétaire ne comporte de chiffrage${precisionAudit}.`,
         )
       } else if (nbChiffres === 1) {
         const amorce = f1Favorable ? 'En revanche, seul' : 'Par ailleurs, seul'
         phrases.push(
-          `${amorce} 1 axe sur ${nbBudgetaires} à incidence budgétaire est chiffré.`,
+          `${amorce} 1 axe sur ${nbBudgetaires} à incidence budgétaire est chiffré${precisionAudit}.`,
         )
-      } else if (f2Ratio >= 0.7) {
+      } else if (ratioF2 >= 0.7) {
         const amorce = f1Favorable
-          ? 'Le chiffrage est également solide :'
-          : 'En revanche, l’effort de chiffrage est solide :'
-        phrases.push(`${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés.`)
+          ? 'Le chiffrage est également solide et crédible :'
+          : 'En revanche, le chiffrage est solide et crédible :'
+        phrases.push(
+          `${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés${precisionAudit}.`,
+        )
       } else {
-        const amorce = f1Favorable ? 'En revanche, le chiffrage demeure incomplet :' : 'Le chiffrage demeure lui aussi partiel :'
-        phrases.push(`${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés.`)
+        const amorce = f1Favorable
+          ? 'En revanche, la rigueur et la crédibilité du chiffrage demeurent limitées :'
+          : 'La rigueur et la crédibilité du chiffrage demeurent elles aussi limitées :'
+        phrases.push(
+          `${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés${precisionAudit}.`,
+        )
       }
     }
 
-    // F3 : faisabilité juridique et exécution
+    // F3 : faisabilité juridique et opérationnelle
     if (reglementaire) {
       phrases.push(reglementaire)
     } else if (nbDoc > 0 && ratioF3 >= 0.7) {
       phrases.push(
-        'Les mesures documentées s’appuient majoritairement sur des leviers législatifs ou réglementaires directs.',
+        'Sur le plan juridique et opérationnel, les mesures documentées s’appuient majoritairement sur des leviers législatifs ou réglementaires directs et des capacités mobilisables.',
+      )
+    } else if (nbDoc > 0 && ratioF3 < 0.5) {
+      phrases.push(
+        'La faisabilité juridique et opérationnelle reste contrainte au regard du droit existant et des capacités d’exécution.',
       )
     }
 
@@ -1456,8 +1484,8 @@ export function createReportCardModule(ctx: ProgramsContext) {
     const actifs = (['F1', 'F2', 'F3'] as const).filter((id) => compteurs[id] > 0)
     if (cote === 'fort') {
       const libelles: Record<'F1' | 'F2' | 'F3', string> = {
-        F1: 'la précision et la couverture des axes',
-        F2: 'la rigueur du chiffrage budgétaire',
+        F1: 'la complétude et la précision des axes',
+        F2: 'la rigueur et la crédibilité du chiffrage',
         F3: 'la faisabilité juridique et opérationnelle',
       }
       return actifs.length > 0
@@ -1465,8 +1493,8 @@ export function createReportCardModule(ctx: ProgramsContext) {
         : 'où la présentation d’ensemble est la plus aboutie'
     }
     const libelles: Record<'F1' | 'F2' | 'F3', string> = {
-      F1: 'la précision et la couverture des axes',
-      F2: 'le chiffrage budgétaire',
+      F1: 'la complétude et la précision des axes',
+      F2: 'la crédibilité du chiffrage budgétaire',
       F3: 'la faisabilité juridique et opérationnelle',
     }
     if (actifs.length === 0) return 'où la documentation demeure insuffisante'
@@ -1508,7 +1536,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
     const ouverture =
       mode === 'fond'
         ? `Après examen des ${nbDomaines} domaines évalués, ${voix.candidat} se classe ${rangTexte} sur ${CANDIDATES.length}, avec une note globale ${verdict}`
-        : `Au regard de la qualité formelle des ${nbDomaines} domaines examinés, ${voix.candidat} se classe ${rangTexte} sur ${CANDIDATES.length}, avec une note globale ${verdict}`
+        : `Au regard de la qualité formelle et de la crédibilité des ${nbDomaines} domaines examinés, ${voix.candidat} se classe ${rangTexte} sur ${CANDIDATES.length}, avec une note globale ${verdict}`
 
     const paragraphes: string[] = [ouverture]
 
@@ -1558,22 +1586,38 @@ export function createReportCardModule(ctx: ProgramsContext) {
     if (auditsGraves.total > 0) {
       const { total, exemples } = auditsGraves
       const citations = list(exemples.map(citerTitre))
-      if (total === 1) {
-        paragraphes.push(
-          `Par ailleurs, l’audit de crédibilité budgétaire écarte un chiffrage phare jugé hors de la fourchette plausible (${citations}). L’ambition affichée devra être confrontée aux ordres de grandeur documentés.`,
-        )
-      } else if (total <= MAX_AUDITS_GENERAUX) {
-        paragraphes.push(
-          `Par ailleurs, l’audit de crédibilité budgétaire écarte ${total} chiffrages phares jugés hors de la fourchette plausible (${citations}). L’ambition affichée devra être confrontée aux ordres de grandeur documentés.`,
-        )
+      if (mode === 'fond') {
+        if (total === 1) {
+          paragraphes.push(
+            `Par ailleurs, l’audit de crédibilité budgétaire retient un chiffrage corrigé sur une mesure phare dont le montant annoncé sort de la fourchette plausible (${citations}) ; l’impact sur le fond est évalué sur cette base crédible.`,
+          )
+        } else if (total <= MAX_AUDITS_GENERAUX) {
+          paragraphes.push(
+            `Par ailleurs, l’audit de crédibilité budgétaire retient des chiffrages corrigés sur ${total} mesures phares dont les montants annoncés sortent de la fourchette plausible (${citations}) ; l’impact sur le fond est évalué sur cette base crédible.`,
+          )
+        } else {
+          paragraphes.push(
+            `Par ailleurs, l’audit de crédibilité budgétaire retient des chiffrages corrigés sur ${total} mesures phares dont les montants annoncés sortent de la fourchette plausible (notamment ${citations}) ; l’impact sur le fond est évalué sur cette base crédible.`,
+          )
+        }
       } else {
-        paragraphes.push(
-          `Par ailleurs, l’audit de crédibilité budgétaire écarte ${total} chiffrages jugés hors de la fourchette plausible (notamment ${citations}). L’ambition affichée devra être confrontée aux ordres de grandeur documentés.`,
-        )
+        if (total === 1) {
+          paragraphes.push(
+            `Par ailleurs, l’audit de crédibilité budgétaire relève un chiffrage phare hors de la fourchette plausible (${citations}), ce qui pénalise la note de rigueur et de crédibilité du chiffrage.`,
+          )
+        } else if (total <= MAX_AUDITS_GENERAUX) {
+          paragraphes.push(
+            `Par ailleurs, l’audit de crédibilité budgétaire relève ${total} chiffrages phares hors de la fourchette plausible (${citations}), ce qui pénalise la note de rigueur et de crédibilité du chiffrage.`,
+          )
+        } else {
+          paragraphes.push(
+            `Par ailleurs, l’audit de crédibilité budgétaire relève ${total} chiffrages hors de la fourchette plausible (notamment ${citations}), ce qui pénalise fortement la note de rigueur et de crédibilité du chiffrage.`,
+          )
+        }
       }
     }
 
-    if (reglementaireGenerale) paragraphes.push(reglementaireGenerale)
+    if (mode === 'forme' && reglementaireGenerale) paragraphes.push(reglementaireGenerale)
 
     if (candidatId === 'polony') {
       paragraphes.push(
@@ -1627,7 +1671,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
       const simulee = mode === 'fond' && isLoweredBySimulatedNumbers(ev.substanceEvaluation.dimensions)
       const variante = categoryIndex + candidatIndex
       const audits = auditsDuDomaine(cat.id, candidatId)
-      const reglementaire = alerteReglementaire(ev, variante)
+      const reglementaire = mode === 'forme' ? alerteReglementaire(ev, variante) : null
 
       const reportCard =
         mode === 'fond'
@@ -1637,7 +1681,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
               mention,
               richPositives,
               richNegative,
-              reglementaire,
               audits,
               variante,
             })
@@ -1691,7 +1734,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
         faibles,
         evalParDomaine,
         auditsGraves: auditsGravesGeneraux(candidatId),
-        reglementaireGenerale: alerteReglementaireGenerale(candidatId),
+        reglementaireGenerale: mode === 'forme' ? alerteReglementaireGenerale(candidatId) : null,
       }),
       domains: domaines,
     }

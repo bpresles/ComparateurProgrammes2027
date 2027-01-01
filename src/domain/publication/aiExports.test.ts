@@ -50,9 +50,9 @@ describe('Exports IA & Open Data (aiExports)', () => {
     expect(full).not.toMatch(/\bundefined\b/)
     expect(full).not.toMatch(/<(svg|div|span|script)\b/i)
 
-    expect(full).toContain('Scénario : Scénario médian (`median`)')
-    expect(full).toContain('Scénario : Rupture / Révision des traités (`rupture`)')
-    expect(full).toContain('Scénario : Programme à 100 % (`100`)')
+    expect(full).toContain('Scénario : À traités et droit constants (`median`)')
+    expect(full).toContain('Scénario : Chiffrage crédible (hors verrous juridiques) (`rupture`)')
+    expect(full).toContain('Scénario : Chiffrage annoncé brut (100 %) (`100`)')
     expect(full).toContain('Natacha Polony')
     expect(full).toContain('périmètre documentaire partiel')
     expect(full).toContain('Sans réforme')
@@ -83,9 +83,11 @@ describe('Exports IA & Open Data (aiExports)', () => {
 
     expect(pages['classement.md']).toContain(`${DEFAULT_SITE_URL}/classement/economie/pouvoir-achat`)
     expect(pages['classement.md']).not.toContain('/classement/economie/pouvoirAchat')
-    expect(pages['comparateur.md']).toContain('Scénario : Scénario médian (`median`)')
-    expect(pages['comparateur.md']).toContain('Scénario : Rupture / Révision des traités (`rupture`)')
-    expect(pages['comparateur.md']).toContain('Scénario : Programme à 100 % (`100`)')
+    expect(pages['comparateur.md']).toContain('Scénario : À traités et droit constants (`median`)')
+    expect(pages['comparateur.md']).toContain(
+      'Scénario : Chiffrage crédible (hors verrous juridiques) (`rupture`)',
+    )
+    expect(pages['comparateur.md']).toContain('Scénario : Chiffrage annoncé brut (100 %) (`100`)')
     expect(pages['methode.md']).toContain('H1 — Relance Mauroy')
     expect(pages['sources.md']).toContain('Registre complet des sources')
     expect(pages['qui-veut-etre-mon-president.md']).toContain('Pilier A')

@@ -250,6 +250,7 @@ export const MELENCHON_PROGRAM: CandidateProgram = {
       status: 'officiel-programme',
       refs: ['LFI_S1'],
       note: 'Classement corrigé par l’audit du 23/12/2026 : taxe due par les entreprises, codée comme celle de M. Le Pen.',
+      dispute: DISPUTES['lfi-an1-rachats'],
     },
     {
       id: 'lfi-an1-fraude',

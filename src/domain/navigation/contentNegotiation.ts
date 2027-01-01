@@ -2,6 +2,7 @@
 import {
   CANDIDATE_SLUGS_SET,
   CRITERION_SLUGS_SET,
+  DEFAULT_SCENARIO,
   normalizePathname,
   PROGRAM_SLUGS_SET,
   resolveCandidateSlug,
@@ -185,7 +186,7 @@ const LEGACY_ROUTING_ONLY_PARAMS = [
 
 function stripRedundantDefaultParams(targetPath: string, params: URLSearchParams): boolean {
   let modified = false
-  if (params.get('scenario') === 'median') {
+  if (params.get('scenario') === DEFAULT_SCENARIO) {
     params.delete('scenario')
     modified = true
   }

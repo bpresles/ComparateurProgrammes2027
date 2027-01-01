@@ -24,6 +24,7 @@ import {
 } from '../adapters/primary/web/components/ui/LazyViewFallback'
 import type {
   CandidateRepositoryPort,
+  MacroRepositoryPort,
   ProgramRepositoryPort,
   ProposalRepositoryPort,
   SourceRepositoryPort,
@@ -58,6 +59,7 @@ export interface ProgramUseCasesModule {
   readonly GetRanking: new (deps: {
     candidates: CandidateRepositoryPort
     programs: ProgramRepositoryPort
+    macro: MacroRepositoryPort
   }) => GetRanking
   readonly GetCandidateReportCard: new (deps: {
     candidates: CandidateRepositoryPort
@@ -235,6 +237,7 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
           const sources = modSources.createStaticSourceRepository()
           const programs = programsContainer.repositories.programs
           const candidates = base.repositories.candidates
+          const macro = base.repositories.macro
           const container: ContentContainer = {
             ...programsContainer,
             repositories: { ...programsContainer.repositories, sources },
@@ -242,7 +245,7 @@ export function createLazyWebViews(customLoaders?: Partial<LazyViewLoaders>): {
               candidates,
               programs,
             }),
-            getRanking: new modUseCases.GetRanking({ candidates, programs }),
+            getRanking: new modUseCases.GetRanking({ candidates, programs, macro }),
             getCandidateReportCard: new modUseCases.GetCandidateReportCard({
               candidates,
               programs,

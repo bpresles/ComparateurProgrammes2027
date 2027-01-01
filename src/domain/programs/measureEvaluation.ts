@@ -5,7 +5,23 @@ import type {
   PrecisionLevel,
   LegalVector,
 } from './types'
-import type { ExecutionScenario } from '../shared/types'
+import type { AmountDispute, ExecutionScenario } from '../shared/types'
+
+export type CandidateDisputeLookup =
+  | ReadonlyMap<string, AmountDispute>
+  | Readonly<Record<string, AmountDispute>>
+
+function getDispute(
+  disputes: CandidateDisputeLookup | undefined,
+  measureId: string,
+): AmountDispute | undefined {
+  if (!disputes) return undefined
+  if (disputes instanceof Map) return disputes.get(measureId)
+  if (typeof (disputes as ReadonlyMap<string, AmountDispute>).get === 'function') {
+    return (disputes as ReadonlyMap<string, AmountDispute>).get(measureId)
+  }
+  return (disputes as Readonly<Record<string, AmountDispute>>)[measureId]
+}
 
 export const PRECISION_SCORE: Record<PrecisionLevel, number> = {
   'chiffre-calendrier': 1.0,
@@ -68,6 +84,7 @@ export const CAPACITY_SCORE: Record<ExecutionScenario, Record<ExecutionCapacity,
 export function computeMeasureRatios(
   mesures: readonly ThematicMeasure[],
   scenario: ExecutionScenario,
+  candidateDisputes?: CandidateDisputeLookup,
 ) {
   const nbAxes = mesures.length
   let sommePrecision = 0
@@ -76,6 +93,8 @@ export function computeMeasureRatios(
   let sommeFaisabilite = 0
   let axesDocumentes = 0
   let axesChiffres = 0
+  let disputedAxes = 0
+  let outOfRangeAxes = 0
 
   for (const m of mesures) {
     sommePrecision += PRECISION_SCORE[m.precisionLevel]
@@ -84,13 +103,39 @@ export function computeMeasureRatios(
     }
     if (m.costingLevel !== 'sans-objet') {
       nbBudgetaires += 1
-      sommeChiffrage += COSTING_SCORE[m.costingLevel]
+      let axisCosting = COSTING_SCORE[m.costingLevel]
+      let hasContested = false
+      let hasOutOfRange = false
+      let hasOutOfRangeHigh = false
+      for (const id of m.modelMeasures ?? []) {
+        const dispute = getDispute(candidateDisputes, id)
+        if (!dispute) continue
+        if (dispute.verdict === 'hors-fourchette') {
+          hasOutOfRange = true
+          if (dispute.confidence === 'haute') hasOutOfRangeHigh = true
+        } else if (dispute.verdict === 'conteste') {
+          hasContested = true
+        }
+      }
+      if (hasOutOfRangeHigh) {
+        axisCosting = Math.min(axisCosting, 0.0)
+      } else if (hasOutOfRange) {
+        axisCosting = Math.min(axisCosting, 0.15)
+      } else if (hasContested) {
+        axisCosting = Math.min(axisCosting, 0.5)
+      }
+      if (hasOutOfRange) outOfRangeAxes += 1
+      if (hasOutOfRange || hasContested) disputedAxes += 1
+      sommeChiffrage += axisCosting
       if (m.costingLevel !== 'non-chiffre') {
         axesChiffres += 1
       }
     }
     if (m.precisionLevel !== 'non-precise') {
-      const j = LEGAL_SCORE[scenario][m.legalVector]
+      let j = LEGAL_SCORE[scenario][m.legalVector]
+      if (m.substanceImpacts?.some((imp) => imp.euLegalRisk)) {
+        j = Math.min(j, 0.15)
+      }
       const k = CAPACITY_SCORE[scenario][m.executionCapacity]
       sommeFaisabilite += 0.6 * j + 0.4 * k
     }
@@ -98,7 +143,10 @@ export function computeMeasureRatios(
 
   const precision = nbAxes > 0 ? sommePrecision / nbAxes : 0
   const chiffrage = nbBudgetaires > 0 ? sommeChiffrage / nbBudgetaires : 0
-  const faisabilite = nbAxes > 0 ? sommeFaisabilite / nbAxes : 0
+  const coverageGuard =
+    axesDocumentes === 0 ? 0 : Math.min(1, axesDocumentes / Math.min(3, nbAxes))
+  const faisabilite =
+    axesDocumentes > 0 ? (sommeFaisabilite / axesDocumentes) * coverageGuard : 0
 
   return {
     precision,
@@ -106,32 +154,24 @@ export function computeMeasureRatios(
     feasibility: faisabilite,
     documentedAxes: axesDocumentes,
     costedAxes: axesChiffres,
+    disputedAxes,
+    outOfRangeAxes,
   }
 }
 
 /**
- * Pondération de réalisation sur le fond selon le scénario :
- * - En « Programme à 100 % », les effets positifs sont évalués à plein régime (1,0).
- * - En « Rupture / Révision des traités », les verrous juridiques européens/monétaires sont levés
- *   (accord-ue-ou-traite relevé), mais les contraintes capacitaires et domestiques restent identiques au médian.
- * - En « Scénario médian », un effet positif dépendant d'un accord UE/traité ou d'une contrainte majeure
- *   est pondéré à la baisse (facteur ∈ [0,56 ; 1,0]).
- * - Les amplitudes négatives (effets pervers documentés) restent à 1,0 dans les trois scénarios, sauf
- *   lorsque le tort est un conflit avec le droit de l'Union (`risqueJuridiqueUe`) : 1,0 à traités constants,
- *   puis le complément à 1 du score juridique « accord UE ou traité » du scénario (ce verrou levé réduit
- *   d'autant le risque de contentieux).
+ * Pondération de réalisation sur le fond (périmètre étanche Fond vs Forme) :
+ * - Tout conflit avec le droit de l'Union (`risqueJuridiqueUe`) relève exclusivement du pilier F3
+ *   de la Qualité formelle et crédibilité, jamais de l'Impact sur le fond (coefficient 0).
+ * - Tous les autres impacts documentés (positifs comme négatifs) s'appliquent à 1,0 sans décote
+ *   juridique ni capacitaire, assurant une symétrie stricte entre effets favorables et défavorables.
  */
 export function substanceRealizationCoefficient(
-  mesure: ThematicMeasure,
-  amplitude: number,
-  scenario: ExecutionScenario,
+  _mesure: ThematicMeasure,
+  _amplitude: number,
+  _scenario: ExecutionScenario,
   risqueJuridiqueUe?: boolean,
 ): number {
-  if (amplitude < 0 && risqueJuridiqueUe && scenario !== 'median') {
-    return 1 - LEGAL_SCORE[scenario]['accord-ue-ou-traite']
-  }
-  if (amplitude <= 0 || scenario === '100') return 1.0
-  const j = LEGAL_SCORE[scenario][mesure.legalVector]
-  const k = CAPACITY_SCORE[scenario][mesure.executionCapacity]
-  return 0.35 + 0.65 * (0.6 * j + 0.4 * k)
+  if (risqueJuridiqueUe) return 0
+  return 1.0
 }

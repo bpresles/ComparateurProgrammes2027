@@ -198,7 +198,7 @@ export function computeDemandBlock(
     demandCoeff.realRateDisinflationWeight * (prevPoint.inflation - baselinePrevPoint.inflation)
   const ogTaux = demandCoeff.rateFeedback * deltaTauxReelPrev
   const piReg = computeEnergyPriceRegulationImpact(env, levers, scenario, k)
-  const ogRegPrix = demandCoeff.priceRegDemandCoeff * Math.abs(piReg)
+  const ogRegPrix = demandCoeff.priceRegDemandCoeff * Math.max(0, -piReg)
 
   const outputGap = baselinePoint.outputGap + ogFiscalNet + ogTaux + ogRegPrix
   const pibReel = pibPotentiel * (1 + outputGap / 100)

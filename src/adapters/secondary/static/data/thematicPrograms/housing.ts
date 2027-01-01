@@ -338,6 +338,7 @@ export const HOUSING_DATA: ProgramCategoryData = {
       },
       {
         axisId: 'log-6',
+        modelMeasures: ['rn-hlm'],
         title: 'Achat des HLM et crédits plus longs et portables',
         summary: 'Permettre aux locataires HLM d\'acheter avec les loyers versés comme apport, réviser les critères de crédit, allonger la durée des prêts et imposer leur portabilité.',
         precisionLevel: 'mesure-concrete',

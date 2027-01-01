@@ -76,7 +76,7 @@ describe('comparatorReducer — liens internes', () => {
 describe('comparatorReducer — popstate “route → état”', () => {
   it('réinitialise toujours tous les champs depuis la route, contrairement à un lien interne', () => {
     const initial = baseState({
-      scenario: 'rupture',
+      scenario: 'median',
       tableYear: 2035,
       activeSeries: ['melenchon', 'baseline'],
       comparedCandidates: ['melenchon'],
@@ -85,7 +85,7 @@ describe('comparatorReducer — popstate “route → état”', () => {
     const route: ComparatorUrlState = resolveNavigation.readRoute('/classement', '')
     const next = comparatorReducer(initial, { type: 'applyRoute', route }, deps)
     expect(next.view).toBe('classement')
-    expect(next.scenario).toBe('median')
+    expect(next.scenario).toBe('rupture')
     expect(next.tableYear).toBe(2032)
     expect(next.activeSeries).toEqual([
       'glucksmann',
@@ -171,7 +171,7 @@ describe('initialComparatorState', () => {
   it('part de “/” quand aucune URL initiale n’est fournie', () => {
     const state = initialComparatorState(null, deps)
     expect(state.view).toBe('programmes')
-    expect(state.scenario).toBe('median')
+    expect(state.scenario).toBe('rupture')
   })
 
   it('lit la route fournie', () => {

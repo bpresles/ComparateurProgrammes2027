@@ -347,10 +347,14 @@ export function createAiExportsModule(ctx: AiExportsContext) {
     return text.replace(/\|/g, '\\|').replace(/\r?\n+/g, ' ').trim()
   }
 
+  function scenarioShortLabel(sc: ExecutionScenario): string {
+    return EXECUTION_SCENARIOS.find((s) => s.id === sc)?.shortLabel ?? sc
+  }
+
   function candidatesSummaryMarkdownTable(comparison: FullComparison): string[] {
     const globalRanking = computeGlobalDomainRanking(comparison, 'fond')
     const lines: string[] = [
-      '| Candidat | Parti | Rang | Fond (/20) | Qualité formelle (/20) | Croissance moy. 2027–2035 | Chômage 2032 | Déficit 2032 | Dette 2032 | Pouvoir d’achat 2032 |',
+      '| Candidat | Parti | Rang | Fond (/20) | Qualité formelle et crédibilité (/20) | Croissance moy. 2027–2035 | Chômage 2032 | Déficit 2032 | Dette 2032 | Pouvoir d’achat 2032 |',
       '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
     ]
 
@@ -385,7 +389,7 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       `  - \`candidatId\` (${CANDIDATES.length}) : \`${candidateIds}\``,
       `  - \`domaineId\` (${CATEGORIES_COUNT}) : \`${domainIds}\``,
       '',
-      '## Synthèse des 7 candidats (scénario médian)',
+      `## Synthèse des 7 candidats (${scenarioShortLabel(comparison.scenario)})`,
       '',
       ...candidatesSummaryMarkdownTable(comparison),
       '',
@@ -556,8 +560,8 @@ export function createAiExportsModule(ctx: AiExportsContext) {
   /** Generates the full Markdown dossier `dist/llms-full.txt`. */
   function buildLlmsFullTxt(comparisons: ComparisonsByScenario, siteUrl: string): string {
     const base = siteUrl.replace(/\/+$/, '')
-    const median = comparisons.median
-    const globalRanking = computeGlobalDomainRanking(median, 'fond')
+    const fondRef = comparisons.rupture
+    const globalRanking = computeGlobalDomainRanking(fondRef, 'fond')
 
     const lines: string[] = [
       `# ${SITE_LABEL} — Dossier complet (${SITE_NAME})`,
@@ -575,17 +579,17 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       '## 1. Méthodologie, socle Insee fin 2026 et limites',
       '',
       `- **Socle 2026 commun :** comptes nationaux Insee du 27/11/2026 (croissance 2026 ${pct(BASELINE_2026.realGrowthPct, 1, true)}, chômage BIT ${pct(BASELINE_2026.iloUnemploymentPct, 1)}) et prévisions d’automne Commission européenne du 17/11/2026 (recettes ${pct(BASELINE_2026.revenuePctGdp, 1)}, dépenses ${pct(BASELINE_2026.spendingPctGdp, 1)}, déficit ${pct(BASELINE_2026.deficitPctGdp, 1)}, dette ${pct(BASELINE_2026.debtPctGdp, 1)} du PIB).`,
-      '- **Grille juridique à 4 paliers :** Palier A (droit national interne), Palier B (droit UE existant / institution indépendante, 15–20 % en médian), Palier C (négociation UE à majorité qualifiée / cofinancement, 35 % en médian), Palier D (unanimité UE ou rupture unilatérale, strictement 0 % en médian).',
+      '- **Grille juridique à 4 paliers :** Palier A (droit national interne), Palier B (droit UE existant / institution indépendante, 15–20 % à traités constants), Palier C (négociation UE à majorité qualifiée / cofinancement, 35 % à traités constants), Palier D (unanimité UE ou rupture unilatérale, strictement 0 % à traités constants).',
       '- **Trois scénarios symétriques :**',
       ...EXECUTION_SCENARIOS.map((s) => `  - **${s.label}** (\`${s.id}\`) : ${s.legend}.`),
-      '- **Notation double :** Impact sur le fond (/100, converti /20, 2 à 4 dimensions empiriques par secteur ; un volet non encore publié reste neutre à 50 % sur le fond) et Qualité formelle (/100 : F1 précision/couverture 40 pts, F2 chiffrage 30 pts, F3 faisabilité 30 pts, toujours évaluée à 100 %).',
+      '- **Notation double étanche :** Impact sur le fond (/100, converti /20, 2 à 4 dimensions empiriques par secteur sur chiffrages crédibles hors verrous juridiques ; un volet non encore publié reste neutre à 50 % sur le fond) et Qualité formelle et crédibilité (/100 : F1 précision/couverture 35 pts, F2 rigueur et crédibilité du chiffrage 35 pts avec plafonds d’audit, F3 faisabilité juridique et opérationnelle à droit existant 30 pts).',
       '- **Limite de périmètre (Natacha Polony) :** programme intégralement chiffré et trajectoire budgétaire attendus pour janvier 2027. La simulation actuelle repose sur un périmètre documentaire partiel non bouclé (recettes CSG/IA/État et coûts non documentés exclus) et ne constitue pas une prévision du programme complet.',
       '',
-      '## 2. Tableau récapitulatif des 7 candidats (scénario médian)',
+      `## 2. Tableau récapitulatif des 7 candidats (${scenarioShortLabel(fondRef.scenario)})`,
       '',
-      ...candidatesSummaryMarkdownTable(median),
+      ...candidatesSummaryMarkdownTable(fondRef),
       '',
-      '## 3. Matrice complète 18 domaines × 7 candidats (Fond /20 et Qualité formelle /20)',
+      '## 3. Matrice complète 18 domaines × 7 candidats (Fond /20 et Qualité formelle et crédibilité /20)',
       '',
     ]
 
@@ -604,18 +608,18 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       lines.push(`| ${escapeCell(cat.label)} | ${cells.join(' | ')} |`)
     }
     lines.push('')
-    lines.push('*Légende : note Impact sur le fond /20 (F : Qualité formelle /20).*')
+    lines.push('*Légende : note Impact sur le fond /20 (F : Qualité formelle et crédibilité /20).*')
     lines.push('')
 
     lines.push('## 4. Trajectoires macroéconomiques et distributionnelles (3 scénarios)', '')
-    for (const scId of ['median', 'rupture', '100'] as const) {
+    for (const scId of ['rupture', 'median', '100'] as const) {
       lines.push(...scenarioTrajectoriesMarkdownBlock(comparisons[scId]))
     }
 
     lines.push('## 5. Synthèse détaillée par candidat', '')
     for (const cand of CANDIDATES) {
-      const rSubst = buildReportCard(median, cand.id, 'fond')
-      const rForm = buildReportCard(median, cand.id, 'forme')
+      const rSubst = buildReportCard(fondRef, cand.id, 'fond')
+      const rForm = buildReportCard(comparisons.median, cand.id, 'forme')
       const sorted = [...rSubst.domains].sort((a, b) => b.scoreOutOf100 - a.scoreOutOf100)
       const strengths = sorted.slice(0, 3)
       const weaknesses = sorted.slice(-3).reverse()
@@ -669,17 +673,16 @@ export function createAiExportsModule(ctx: AiExportsContext) {
     base: string,
   ): string {
     const cand = CANDIDATES.find((c) => c.id === candidateId)!
-    const median = comparisons.median
-    const rSubst = buildReportCard(median, candidateId, 'fond')
-    const rForm = buildReportCard(median, candidateId, 'forme')
+    const rSubst = buildReportCard(comparisons.rupture, candidateId, 'fond')
+    const rForm = buildReportCard(comparisons.median, candidateId, 'forme')
     const slug = SLUG_BY_CANDIDATE[candidateId]
 
     const lines: string[] = [
       `# ${cand.name} (${cand.party}) — Programme présidentielle 2027`,
       '',
       `- **Page canonique HTML :** ${absoluteUrl(base, candidateUrl(candidateId))}`,
-      `- **Note Impact sur le fond (scénario médian) :** ${nb(rSubst.scoreOutOf20, 1)}/20 (${nb(rSubst.scoreOutOf100, 1)}/100) — ${rSubst.notice.label}`,
-      `- **Note Qualité formelle (programme à 100 %) :** ${nb(rForm.scoreOutOf20, 1)}/20 (${nb(rForm.scoreOutOf100, 1)}/100) — ${rForm.notice.label}`,
+      `- **Note Impact sur le fond (chiffrage crédible hors verrous juridiques) :** ${nb(rSubst.scoreOutOf20, 1)}/20 (${nb(rSubst.scoreOutOf100, 1)}/100) — ${rSubst.notice.label}`,
+      `- **Note Qualité formelle et crédibilité (à droit existant) :** ${nb(rForm.scoreOutOf20, 1)}/20 (${nb(rForm.scoreOutOf100, 1)}/100) — ${rForm.notice.label}`,
       `- **Rang général (fond) :** ${rSubst.rank} / ${CANDIDATES.length}`,
       `- **Dernière vérification :** ${VERIFICATION_DATE}`,
       '',
@@ -693,7 +696,7 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       '',
       '## Bulletin par domaine (18 domaines)',
       '',
-      '| Domaine | Impact fond (/20) | Qualité formelle (/20) | Mention (fond) | Registre JSON |',
+      '| Domaine | Impact fond (/20) | Qualité formelle et crédibilité (/20) | Mention (fond) | Registre JSON |',
       '| --- | ---: | ---: | --- | --- |',
     ]
 
@@ -781,9 +784,9 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       `- **Nombre d’axes comparés :** ${cat.axes.length}`,
       `- **Dernière vérification :** ${VERIFICATION_DATE}`,
       '',
-      '## Classement du domaine (scénario médian)',
+      `## Classement du domaine (${scenarioShortLabel(comparison.scenario)})`,
       '',
-      '| Rang | Candidat | Parti | Impact fond (/20) | Qualité formelle (/20) | Mention (fond) |',
+      '| Rang | Candidat | Parti | Impact fond (/20) | Qualité formelle et crédibilité (/20) | Mention (fond) |',
       '| ---: | --- | --- | ---: | ---: | --- |',
     ]
 
@@ -856,11 +859,11 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       '',
       `- **Page canonique HTML :** ${absoluteUrl(base, rankingUrl())}`,
       `- **Miroir Markdown :** ${base}/llms/classement.md`,
-      `- **Scénario de référence :** Médian · **Vérification :** ${VERIFICATION_DATE}`,
+      `- **Scénario de référence :** ${scenarioShortLabel(comparison.scenario)} · **Vérification :** ${VERIFICATION_DATE}`,
       '',
       '## Classement général (moyenne des 18 domaines)',
       '',
-      '| Rang (fond) | Candidat | Parti | Impact fond (/20) | Qualité formelle (/20) | Mention (fond) | Rang (forme) |',
+      '| Rang (fond) | Candidat | Parti | Impact fond (/20) | Qualité formelle et crédibilité (/20) | Mention (fond) | Rang (forme) |',
       '| ---: | --- | --- | ---: | ---: | --- | ---: |',
     ]
 
@@ -972,17 +975,17 @@ export function createAiExportsModule(ctx: AiExportsContext) {
       '## 2. Paliers juridiques et 3 scénarios',
       '',
       '- **Palier A** : droit national interne (loi ordinaire / PLF / LFSS).',
-      '- **Palier B** : droit UE existant, institution indépendante (BCE marché secondaire) ou règles prudentielles (15–20 % en scénario médian).',
-      '- **Palier C** : négociation européenne à majorité qualifiée / cofinancement UE (35 % en scénario médian).',
-      '- **Palier D** : unanimité des 27 ou rupture unilatérale avec le droit UE (0 % en scénario médian, débloqué en Rupture et 100 %).',
+      '- **Palier B** : droit UE existant, institution indépendante (BCE marché secondaire) ou règles prudentielles (15–20 % à traités et droit constants).',
+      '- **Palier C** : négociation européenne à majorité qualifiée / cofinancement UE (35 % à traités et droit constants).',
+      '- **Palier D** : unanimité des 27 ou rupture unilatérale avec le droit UE (0 % à traités et droit constants, débloqué hors verrous juridiques et à 100 %).',
       '',
       ...EXECUTION_SCENARIOS.map((s) => `- **${s.label}** (\`${s.id}\`) : ${s.legend}. ${s.tooltip}`),
       '',
       '## 3. Règles d’évaluation et audit de crédibilité',
       '',
-      '- **Impact sur le fond (/100)** : 2 à 4 dimensions empiriques par domaine ; un volet non publié reste neutre à 50 % sur le fond ; une inaction assumée sur une dimension critique applique une pénalité de −10 %.',
-      '- **Qualité formelle (/100)** : F1 précision et couverture des axes (40 pts), F2 rigueur du chiffrage budgétaire (30 pts), F3 faisabilité juridique et capacité d’exécution (30 pts), évaluée à 100 % quel que soit le scénario actif.',
-      '- **Audit de crédibilité des chiffrages** : les montants annoncés sont conservés dans le scénario « Programme à 100 % », et comparés à des fourchettes institutionnelles/académiques (`hors-fourchette`, `conteste`, `annonce-confirmee`) en Médian et Rupture sans double décote.',
+      '- **Impact sur le fond (/100)** : 2 à 4 dimensions empiriques par domaine (zéro décote juridique/capacitaire, zéro pénalité `euLegalRisk`, symétrie stricte `+`/`-`) ; un volet non publié reste neutre à 50 % sur le fond.',
+      '- **Qualité formelle et crédibilité (/100)** : F1 complétude et précision des axes (35 pts), F2 rigueur et crédibilité du chiffrage budgétaire avec plafonds d’audit (35 pts : `0,0` hors fourchette confiance haute, `0,15` hors fourchette confiance moyenne/basse, `0,50` contesté), F3 réalisme juridique et opérationnel évalué à droit existant sur les axes documentés (30 pts).',
+      '- **Audit de crédibilité des chiffrages** : les montants annoncés sont conservés dans le scénario « Chiffrage annoncé brut (100 %) », et comparés à des fourchettes institutionnelles/académiques (`hors-fourchette`, `conteste`, `annonce-confirmee`) dans les scénarios « Chiffrage crédible (hors verrous juridiques) » et « À traités et droit constants » sans double décote.',
       '',
       '## 4. Module distributionnel (estimations conditionnelles)',
       '',
@@ -1090,10 +1093,10 @@ export function createAiExportsModule(ctx: AiExportsContext) {
 
     for (const cat of PROGRAM_CATEGORIES) {
       const slug = SLUG_BY_CATEGORY[cat.id]
-      pages[`programmes/${slug}.md`] = buildProgramMdPage(comparisons.median, cat, base)
+      pages[`programmes/${slug}.md`] = buildProgramMdPage(comparisons.rupture, cat, base)
     }
 
-    pages['classement.md'] = buildRankingMdPage(comparisons.median, base)
+    pages['classement.md'] = buildRankingMdPage(comparisons.rupture, base)
     pages['comparateur.md'] = buildComparatorMdPage(comparisons, base)
     pages['methode.md'] = buildMethodologyMdPage(base)
     pages['sources.md'] = buildSourcesMdPage(base)

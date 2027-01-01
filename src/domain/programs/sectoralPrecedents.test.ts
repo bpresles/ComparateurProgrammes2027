@@ -192,7 +192,7 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     }
   })
 
-  it('3. Monotonie de faisabilité médian vs 100 % sur le fond et la forme', () => {
+  it('3. Symétrie Fond (+/- sans décote juridique/capacitaire) et monotonie de faisabilité F3 médian vs 100 % sur la forme', () => {
     const cat = PROGRAM_CATEGORIES.find((c) => !c.isMacro)!
     const dim1 = cat.substanceDimensions[0]!
     const mesuresContraintes: ThematicMeasure[] = cat.axes.map((axe, i) => ({
@@ -222,8 +222,8 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     const fMedSynth = evaluateSubstanceOnMeasures(cat.id, mesuresContraintes, 'median')
     const fRupSynth = evaluateSubstanceOnMeasures(cat.id, mesuresContraintes, 'rupture')
     const f100Synth = evaluateSubstanceOnMeasures(cat.id, mesuresContraintes, '100')
-    expect(fRupSynth.dimensions[0]!.score).toBeGreaterThan(fMedSynth.dimensions[0]!.score)
-    expect(f100Synth.dimensions[0]!.score).toBeGreaterThan(fRupSynth.dimensions[0]!.score)
+    expect(fRupSynth.dimensions[0]!.score).toBeCloseTo(fMedSynth.dimensions[0]!.score, 10)
+    expect(f100Synth.dimensions[0]!.score).toBeCloseTo(fRupSynth.dimensions[0]!.score, 10)
 
     for (const c of PROGRAM_CATEGORIES) {
       if (c.isMacro) continue
@@ -243,22 +243,15 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
           for (let j = 0; j < dMed.appliedImpacts.length; j++) {
             const impMed = dMed.appliedImpacts[j]!
             const imp100 = d100.appliedImpacts[j]!
-            if (impMed.amplitude > 0) {
-              expect(imp100.realizationCoeff).toBeGreaterThanOrEqual(impMed.realizationCoeff - 1e-9)
-            } else if (impMed.amplitude < 0 && impMed.euLegalRisk) {
-              expect(imp100.realizationCoeff).toBeCloseTo(0.45, 10)
-              expect(impMed.realizationCoeff).toBe(1)
-            } else {
-              expect(imp100.realizationCoeff).toBe(1)
-              expect(impMed.realizationCoeff).toBe(1)
-            }
+            expect(imp100.realizationCoeff).toBe(1)
+            expect(impMed.realizationCoeff).toBe(1)
           }
         }
       }
     }
   })
 
-  it('3 bis. Conflit avec le droit de l’Union : tort réduit seulement si les verrous européens sont levés', () => {
+  it('3 bis. Conflit avec le droit de l’Union : exclu du Fond (coeff 0) et sanctionné en F3 sur la forme', () => {
     const mesure: ThematicMeasure = {
       axisId: 'eco-7',
       title: 'Mesure synthétique',
@@ -268,16 +261,34 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
       legalVector: 'accord-ue-ou-traite',
       executionCapacity: 'directe',
       refs: ['COUR_COMPTES'],
+      substanceImpacts: [
+        {
+          dimensionId: 'eco-d2',
+          amplitude: -1,
+          horizon: 'moyen-terme',
+          evidenceLevel: 'evaluation-institutionnelle',
+          justification: 'Risque contentieux européen.',
+          euLegalRisk: true,
+          refs: ['COUR_COMPTES'],
+        },
+      ],
     }
     const coeff = (scenario: 'median' | 'rupture' | '100', marque?: true) =>
       substanceRealizationCoefficient(mesure, -1, scenario, marque)
 
-    expect(coeff('median', true)).toBe(1)
-    expect(coeff('rupture', true)).toBeCloseTo(0.15, 10)
-    expect(coeff('100', true)).toBeCloseTo(0.45, 10)
     for (const scenario of ['median', 'rupture', '100'] as const) {
+      expect(coeff(scenario, true)).toBe(0)
       expect(coeff(scenario)).toBe(1)
     }
+    const formAvecEu = computeMeasuresFormalEvaluation(
+      [{ ...mesure, legalVector: 'loi-ordinaire-decret' }],
+      'median',
+    ).formalEvaluation
+    const formSansEu = computeMeasuresFormalEvaluation(
+      [{ ...mesure, legalVector: 'loi-ordinaire-decret', substanceImpacts: undefined }],
+      'median',
+    ).formalEvaluation
+    expect(formAvecEu.pillars[2]!.score).toBeLessThan(formSansEu.pillars[2]!.score)
   })
 
   it('4. Intégrité complète des sources, précédents sectoriels, partition d’axes et débats académiques', () => {
@@ -355,8 +366,8 @@ describe('Précédents sectoriels et modèle d’évaluation Fond vs Forme', () 
     // Corrélations recalculées à n=7, dans l’ordre alphabétique des candidats.
     const rhoAttendus = {
       economie: 0.8928571428571429,
-      emploi: 0.5357142857142857,
-      retraite: 0.6428571428571428,
+      emploi: 0.4285714285714286,
+      retraite: 0.4285714285714286,
       finances_publiques: 1,
     } as const
     for (const catId of ['economie', 'emploi', 'retraite', 'finances_publiques'] as const) {
