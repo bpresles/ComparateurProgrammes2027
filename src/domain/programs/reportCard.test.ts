@@ -281,4 +281,263 @@ describe('Qualité linguistique, typographique et factuelle des bulletins', () =
     expect(buildReportCard(cmp, 'polony', 'fond').reportCard).toContain('périmètre documentaire partiel')
     expect(buildReportCard(cmp, 'polony', 'forme').reportCard).toContain('périmètre documentaire partiel')
   })
+
+  it('garantit la cohérence systématique entre prose et puces positives/négatives sur les 252 cartes (rupture, median et 100)', () => {
+    const incoherences: string[] = []
+
+    for (const sc of ['rupture', 'median', '100'] as const) {
+      const cmp = computeComparison(sc)
+      for (const cand of CANDIDATES) {
+        const bForme = buildReportCard(cmp, cand.id, 'forme')
+        for (const d of bForme.domains) {
+          const ctx = `${sc}/forme/${cand.id}/${d.id}`
+          const titresPos = d.positives.map((p) => p.title)
+          const titresNeg = d.negative.map((p) => p.title)
+
+          if (new Set(titresPos).size !== titresPos.length) {
+            incoherences.push(`${ctx}: doublon de titre dans positives`)
+          }
+          if (new Set(titresNeg).size !== titresNeg.length) {
+            incoherences.push(`${ctx}: doublon de titre dans negative`)
+          }
+
+          for (const pt of [...d.positives, ...d.negative]) {
+            if (pt.detail?.includes('..')) {
+              incoherences.push(`${ctx}: double point « .. » dans detail (${pt.title})`)
+            }
+            if (pt.detail?.includes("'")) {
+              incoherences.push(`${ctx}: apostrophe droite dans detail (${pt.title})`)
+            }
+            const mVerrou = pt.title.match(/^Préalables juridiques \((\d+) mesures\)$/)
+            if (mVerrou) {
+              const attendu = Number.parseInt(mVerrou[1]!, 10)
+              const occurrences = [
+                ...(pt.detail ?? '').matchAll(/\b(?:(\d+) mesures|une mesure) suppose(?:nt)?\b/gi),
+              ]
+              const somme = occurrences.reduce(
+                (acc, m) => acc + (m[1] ? Number.parseInt(m[1], 10) : 1),
+                0,
+              )
+              if (somme !== attendu) {
+                incoherences.push(
+                  `${ctx}: somme des verrous juridiques = ${somme} au lieu de ${attendu}`,
+                )
+              }
+            }
+          }
+
+          if (
+            /suppose(?:nt)? (?:une révision de la Constitution|un accord européen|une négociation avec les partenaires sociaux)/.test(
+              d.reportCard,
+            ) &&
+            !titresNeg.some((t) => /^Préalable(?:s)? juridique(?:s)?/.test(t))
+          ) {
+            incoherences.push(`${ctx}: verrou juridique en prose absent de negative`)
+          }
+
+          if (
+            /(?:contraintes administratives et industrielles majeures|capacités administratives et industrielles fortement limitées|tensions de montée en charge|tensions notables de capacité)/i.test(
+              d.reportCard,
+            ) &&
+            !titresNeg.some(
+              (t) =>
+                t === 'Contraintes administratives et industrielles majeures' ||
+                t === 'Tensions de capacité de mise en œuvre',
+            )
+          ) {
+            incoherences.push(`${ctx}: contrainte de capacité en prose absente de negative`)
+          }
+
+          if (
+            /(?:hors de la fourchette plausible|relève des incertitudes sur)/.test(d.reportCard) &&
+            !titresNeg.some(
+              (t) => t.startsWith('Chiffrage hors fourchette :') || t.startsWith('Chiffrage contesté :'),
+            )
+          ) {
+            incoherences.push(`${ctx}: audit en prose absent de negative`)
+          }
+
+          if (
+            /(?:demeurent? (?:elles aussi )?limitée|aucun des \d+ axes.*ne comporte de chiffrage|seul 1 axe sur \d+.*est chiffré)/i.test(
+              d.reportCard,
+            )
+          ) {
+            if (titresPos.includes('Rigueur et crédibilité du chiffrage')) {
+              incoherences.push(`${ctx}: F2 critiqué en prose mais présent dans positives`)
+            }
+            if (
+              !titresNeg.some(
+                (t) =>
+                  t === 'Rigueur et crédibilité du chiffrage' ||
+                  /non chiffré/.test(t) ||
+                  t === 'Chiffrage partiel sur plusieurs axes budgétaires' ||
+                  t.startsWith('Chiffrage hors fourchette :') ||
+                  t.startsWith('Chiffrage contesté :'),
+              )
+            ) {
+              incoherences.push(`${ctx}: F2 critiqué en prose absent de negative`)
+            }
+          }
+
+          if (
+            /(?:stade encore général|niveau de détail encore inégal|sans proposition identifiée|Aucun des \d+ axes|Seul 1 axe sur \d+ est documenté)/.test(
+              d.reportCard,
+            )
+          ) {
+            if (titresPos.some((t) => t.startsWith('Complétude et précision'))) {
+              incoherences.push(`${ctx}: F1 critiqué en prose mais présent dans positives`)
+            }
+            if (
+              !titresNeg.some(
+                (t) =>
+                  t.startsWith('Complétude et précision') ||
+                  /non documenté/.test(t) ||
+                  t.startsWith('Précision inégale'),
+              )
+            ) {
+              incoherences.push(`${ctx}: F1 critiqué en prose absent de negative`)
+            }
+          }
+
+          if (
+            d.positives.length === 0 &&
+            /la plupart des mesures sont précisées|la plupart des mesures sont chiffrées/.test(
+              d.reportCard,
+            )
+          ) {
+            incoherences.push(`${ctx}: positif annoncé en prose malgré positives vide`)
+          }
+
+          if (
+            d.negative.length === 0 &&
+            /(?:avec encore des manques|chiffrages manquants ou contestés|chiffrages restent à affiner)/.test(
+              d.reportCard,
+            )
+          ) {
+            incoherences.push(`${ctx}: défaut annoncé en prose malgré negative vide`)
+          }
+        }
+
+        const bFond = buildReportCard(cmp, cand.id, 'fond')
+        for (const d of bFond.domains) {
+          const ctx = `${sc}/fond/${cand.id}/${d.id}`
+          const titresPos = d.positives.map((p) => p.title)
+          const titresNeg = d.negative.map((p) => p.title)
+
+          if (new Set(titresPos).size !== titresPos.length) {
+            incoherences.push(`${ctx}: doublon de titre dans positives`)
+          }
+          if (new Set(titresNeg).size !== titresNeg.length) {
+            incoherences.push(`${ctx}: doublon de titre dans negative`)
+          }
+
+          for (const pt of [...d.positives, ...d.negative]) {
+            if (pt.detail?.includes('..')) {
+              incoherences.push(`${ctx}: double point « .. » dans detail (${pt.title})`)
+            }
+            if (pt.detail?.includes("'")) {
+              incoherences.push(`${ctx}: apostrophe droite dans detail (${pt.title})`)
+            }
+          }
+
+          if (
+            d.negative.length === 0 &&
+            /(?:réserves|points faibles|retrait sur|pénalisé|fragilisé|hors de la fourchette|incertitudes sur)/i.test(
+              d.reportCard,
+            )
+          ) {
+            incoherences.push(`${ctx}: réserve ou audit en prose malgré negative vide`)
+          }
+
+          if (
+            d.positives.length === 0 &&
+            /(?:vrais atouts|favorablement|positivement|point d’appui)/i.test(d.reportCard)
+          ) {
+            incoherences.push(`${ctx}: atout en prose malgré positives vide`)
+          }
+        }
+      }
+    }
+
+    expect(incoherences).toEqual([])
+
+    // Vérifications nominales ciblées en mode Qualité formelle et crédibilité (médian)
+    const cmp = computeComparison('median')
+    const melFin = buildReportCard(cmp, 'melenchon', 'forme').domains.find(
+      (d) => d.id === 'finances_publiques',
+    )!
+    expect(melFin.positives.map((p) => p.title)).not.toContain('Rigueur et crédibilité du chiffrage')
+    expect(melFin.negative.map((p) => p.title)).toContain(
+      'Chiffrage hors fourchette : « Suppression du prélèvement forfaitaire unique (“flat tax”) »',
+    )
+    expect(melFin.negative.map((p) => p.title)).toContain('Préalables juridiques (5 mesures)')
+    expect(melFin.negative.map((p) => p.title)).toContain(
+      'Contraintes administratives et industrielles majeures',
+    )
+
+    const lpFin = buildReportCard(cmp, 'lepen', 'forme').domains.find(
+      (d) => d.id === 'finances_publiques',
+    )!
+    expect(lpFin.positives.map((p) => p.title)).not.toContain('Rigueur et crédibilité du chiffrage')
+    const lpFinAudit = lpFin.negative.find((p) => p.title.startsWith('Chiffrage hors fourchette :'))!
+    expect(lpFinAudit.detail).toContain(
+      '8 autres mesures sont également signalées par l’audit (sur 5 axes au total).',
+    )
+    expect(lpFin.negative.some((p) => p.title.startsWith('Préalables juridiques'))).toBe(true)
+    expect(lpFin.negative.map((p) => p.title)).toContain(
+      'Contraintes administratives et industrielles majeures',
+    )
+
+    const lpEco = buildReportCard(cmp, 'lepen', 'forme').domains.find((d) => d.id === 'ecologie')!
+    expect(lpEco.positives.map((p) => p.title)).not.toContain('Rigueur et crédibilité du chiffrage')
+    expect(lpEco.negative.some((p) => p.title.startsWith('Chiffrage hors fourchette :'))).toBe(true)
+    expect(lpEco.negative.some((p) => p.title.startsWith('Préalables juridiques'))).toBe(true)
+    expect(lpEco.reportCard).not.toContain('axes restés sommaires')
+
+    const retDemForme = buildReportCard(cmp, 'retailleau', 'forme').domains.find(
+      (d) => d.id === 'democratie',
+    )!
+    const retDemAudit = retDemForme.negative.find((p) =>
+      p.title.startsWith('Chiffrage hors fourchette :'),
+    )!
+    expect(retDemAudit.detail).toContain('autre mesure est également signalée par l’audit sur ce même axe.')
+
+    const retEco = buildReportCard(cmp, 'retailleau', 'forme').domains.find(
+      (d) => d.id === 'economie',
+    )!
+    expect(retEco.positives.map((p) => p.title)).not.toContain(
+      'Rigueur et crédibilité du chiffrage',
+    )
+    expect(retEco.negative.some((p) => p.title.startsWith('Chiffrage hors fourchette :'))).toBe(true)
+    const retEcoVerrou = retEco.negative.find((p) => p.title === 'Préalables juridiques (6 mesures)')!
+    expect(retEcoVerrou.detail).toContain('3 mesures supposent')
+    expect(retEcoVerrou.detail).toContain('2 mesures supposent')
+    expect(retEcoVerrou.detail).toContain('une mesure suppose')
+
+    // Vérifications de fusion des mesures multi-dimensionnelles en mode Fond (rupture)
+    const cmpRupture = computeComparison('rupture')
+    const gluckDem = buildReportCard(cmpRupture, 'glucksmann', 'fond').domains.find(
+      (d) => d.id === 'democratie',
+    )!
+    expect(new Set(gluckDem.positives.map((p) => p.title)).size).toBe(gluckDem.positives.length)
+    expect(gluckDem.highlights.length).toBeGreaterThan(0)
+
+    const lisRet = buildReportCard(cmpRupture, 'lisnard', 'fond').domains.find(
+      (d) => d.id === 'retraite',
+    )!
+    const titresLisRet = lisRet.negative.map((p) => p.title)
+    expect(
+      titresLisRet.filter((t) => t === 'Retraite mixte : 3 points de cotisation en capitalisation obligatoire'),
+    ).toHaveLength(1)
+    expect(lisRet.highlights.length).toBeGreaterThan(0)
+
+    const retDemFond = buildReportCard(cmpRupture, 'retailleau', 'fond').domains.find(
+      (d) => d.id === 'democratie',
+    )!
+    const loiRecentree = retDemFond.negative.find(
+      (p) => p.title === 'Loi recentrée sur les principes et contrôle préalable des normes',
+    )!
+    expect(loiRecentree.detail).not.toContain('..')
+    expect(retDemFond.highlights.length).toBeGreaterThan(0)
+  })
 })

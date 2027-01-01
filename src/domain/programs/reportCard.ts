@@ -155,6 +155,49 @@ const OUVERTURE_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
   ],
 }
 
+const OUVERTURE_FOND_SANS_NEGATIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: OUVERTURE_FOND.felicitations,
+  'tres-bien': OUVERTURE_FOND['tres-bien'],
+  bien: [
+    'Chapitre sérieux dans l’ensemble : les propositions retenues sont globalement étayées et cohérentes.',
+    'Chapitre convaincant sur l’essentiel : la direction proposée s’appuie sur des constats empiriques solides.',
+  ],
+  'assez-bien': [
+    'Chapitre convenable sur le fond : les éléments documentés s’inscrivent dans une direction favorable, avec une portée encore mesurée.',
+    'Ensemble satisfaisant : les propositions retenues apportent des éléments positifs sans effet défavorable établi.',
+  ],
+  passable: [
+    'Chapitre tout juste à la moyenne sur le fond : les mesures documentées apportent des éléments positifs, mais d’ampleur limitée.',
+    'Niveau modeste mais cohérent sur le fond : aucune mesure défavorable n’est relevée, la portée reste toutefois mesurée.',
+  ],
+  insuffisant: [
+    'Chapitre encore insuffisant sur le fond : l’ampleur des mesures documentées reste trop limitée pour atteindre la moyenne.',
+  ],
+  'tres-insuffisant': [
+    'Chapitre très insuffisant sur le fond : les éléments favorables relevés restent trop limités au regard des attentes.',
+  ],
+}
+
+const OUVERTURE_FOND_SANS_POSITIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: [
+    'Chapitre bien orienté dans l’ensemble, sans mesure saillante isolée.',
+  ],
+  'tres-bien': [
+    'Chapitre bien orienté dans l’ensemble, malgré l’absence d’effet positif marqué isolé.',
+  ],
+  bien: [
+    'Chapitre correct dans l’ensemble, même si les éléments saillants restent surtout négatifs.',
+  ],
+  'assez-bien': [
+    'Chapitre contrasté sur le fond : aucune mesure favorable marquante ne compense les limites relevées.',
+  ],
+  passable: [
+    'Chapitre fragile sur le fond : aucune mesure favorable marquante ne vient contrebalancer les réserves relevées.',
+  ],
+  insuffisant: OUVERTURE_FOND.insuffisant,
+  'tres-insuffisant': OUVERTURE_FOND['tres-insuffisant'],
+}
+
 const CONCLUSION_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
   felicitations: [
     'Peu de marges d’amélioration, sous réserve de tenir ces engagements dans la durée.',
@@ -184,6 +227,39 @@ const CONCLUSION_FOND: Readonly<Record<GradeLevel, readonly string[]>> = {
     'Ce chapitre appelle une refonte complète.',
     'L’ensemble des choix présentés dans ce domaine doit être repris à la base.',
   ],
+}
+
+const CONCLUSION_FOND_SANS_NEGATIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: CONCLUSION_FOND.felicitations,
+  'tres-bien': [
+    'Il manque peu de choses à ce chapitre pour atteindre l’excellence.',
+    'La direction est convaincante ; des leviers complémentaires permettraient de viser encore plus haut.',
+  ],
+  bien: CONCLUSION_FOND.bien,
+  'assez-bien': [
+    'Des mesures complémentaires d’ampleur permettraient une progression sensible.',
+    'Renforcer la portée des leviers engagés permettrait de viser plus haut.',
+  ],
+  passable: CONCLUSION_FOND.passable,
+  insuffisant: [
+    'Un renforcement substantiel des leviers proposés paraît nécessaire pour atteindre la moyenne.',
+  ],
+  'tres-insuffisant': [
+    'Des propositions nouvelles et nettement plus ambitieuses sont nécessaires dans ce domaine.',
+  ],
+}
+
+const CONCLUSION_FOND_SANS_POSITIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: CONCLUSION_FOND.felicitations,
+  'tres-bien': CONCLUSION_FOND['tres-bien'],
+  bien: CONCLUSION_FOND.bien,
+  'assez-bien': [
+    'L’introduction de leviers plus constructifs permettrait une progression sensible.',
+    'Un rééquilibrage des mesures les plus fragiles est attendu pour convaincre pleinement.',
+  ],
+  passable: CONCLUSION_FOND.passable,
+  insuffisant: CONCLUSION_FOND.insuffisant,
+  'tres-insuffisant': CONCLUSION_FOND['tres-insuffisant'],
 }
 
 const OUVERTURE_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
@@ -217,22 +293,57 @@ const OUVERTURE_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
   ],
 }
 
+const OUVERTURE_FORME_SANS_NEGATIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: OUVERTURE_FORME.felicitations,
+  'tres-bien': OUVERTURE_FORME['tres-bien'],
+  bien: [
+    'Présentation sérieuse dans l’ensemble : les axes documentés sont précis, chiffrés et adossés à des leviers réalistes.',
+    'Bonne tenue formelle et budgétaire : la copie est structurée et solidement étayée.',
+  ],
+  'assez-bien': [
+    'Qualité formelle et crédibilité satisfaisantes sur les axes présentés.',
+  ],
+  passable: [
+    'Qualité formelle et crédibilité conformes aux attentes sur les points présentés.',
+  ],
+  insuffisant: OUVERTURE_FORME.insuffisant,
+  'tres-insuffisant': OUVERTURE_FORME['tres-insuffisant'],
+}
+
+const OUVERTURE_FORME_SANS_POSITIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: [
+    'Présentation à préciser sur le plan de la complétude, du chiffrage et de la faisabilité.',
+  ],
+  'tres-bien': [
+    'Présentation à compléter sur le plan formel et budgétaire.',
+  ],
+  bien: [
+    'Présentation encore inégale sur le plan de la précision, du chiffrage et de la faisabilité.',
+  ],
+  'assez-bien': [
+    'Qualité formelle et crédibilité encore insuffisantes sur la précision, le chiffrage et la faisabilité.',
+  ],
+  passable: OUVERTURE_FORME.passable,
+  insuffisant: OUVERTURE_FORME.insuffisant,
+  'tres-insuffisant': OUVERTURE_FORME['tres-insuffisant'],
+}
+
 const CONCLUSION_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
   felicitations: [
     'Rien d’essentiel ne manque sur le plan méthodologique.',
     'Le niveau d’exigence formelle et budgétaire est pleinement tenu.',
   ],
   'tres-bien': [
-    'Quelques compléments de chiffrage suffiraient à parfaire l’ensemble.',
+    'Quelques ajustements ciblés suffiraient à parfaire l’ensemble.',
     'L’architecture formelle et budgétaire est solide ; seuls des détails restent à préciser.',
   ],
   bien: [
-    'Affiner les chiffrages manquants ou contestés permettrait d’atteindre le niveau supérieur.',
-    'La base documentaire est sérieuse ; elle gagnerait à être entièrement bouclée.',
+    'Affiner les chiffrages contestés ou les points encore fragiles permettrait d’atteindre le niveau supérieur.',
+    'La base documentaire est sérieuse ; elle gagnerait à être entièrement consolidée.',
   ],
   'assez-bien': [
     'Un effort ciblé sur le chiffrage crédible et la précision des modalités s’impose.',
-    'Compléter les axes restés sommaires renforcerait nettement la portée du chapitre.',
+    'Consolider les points encore fragiles renforcerait nettement la portée du chapitre.',
   ],
   passable: [
     'Les mesures annoncées doivent être chiffrées et détaillées plus rigoureusement.',
@@ -246,6 +357,38 @@ const CONCLUSION_FORME: Readonly<Record<GradeLevel, readonly string[]>> = {
     'Toute la documentation de ce chapitre reste à produire.',
     'La copie doit être entièrement reprise sur le plan de la précision, du chiffrage et de la faisabilité.',
   ],
+}
+
+const CONCLUSION_FORME_SANS_NEGATIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: CONCLUSION_FORME.felicitations,
+  'tres-bien': [
+    'L’architecture formelle et budgétaire est solide et pleinement cohérente.',
+  ],
+  bien: [
+    'La base documentaire et budgétaire est sérieuse et cohérente.',
+  ],
+  'assez-bien': [
+    'L’ensemble gagne en portée en poursuivant le même effort de documentation.',
+  ],
+  passable: [
+    'Poursuivre l’effort de documentation permettrait d’élever le niveau d’ensemble.',
+  ],
+  insuffisant: CONCLUSION_FORME.insuffisant,
+  'tres-insuffisant': CONCLUSION_FORME['tres-insuffisant'],
+}
+
+const CONCLUSION_FORME_SANS_POSITIF: Readonly<Record<GradeLevel, readonly string[]>> = {
+  felicitations: CONCLUSION_FORME.felicitations,
+  'tres-bien': CONCLUSION_FORME['tres-bien'],
+  bien: [
+    'Un effort de précision, de chiffrage et de faisabilité reste nécessaire pour convaincre.',
+  ],
+  'assez-bien': [
+    'Un effort ciblé sur la documentation, le chiffrage crédible et la faisabilité s’impose.',
+  ],
+  passable: CONCLUSION_FORME.passable,
+  insuffisant: CONCLUSION_FORME.insuffisant,
+  'tres-insuffisant': CONCLUSION_FORME['tres-insuffisant'],
 }
 
 const VERDICT_GLOBAL_FOND: Readonly<Record<GradeLevel, string>> = {
@@ -757,7 +900,17 @@ function choisir<T>(liste: readonly T[], index: number): T {
 
 // --- Structure interne riche (sépare l’affichage en puces de la rédaction du paragraphe) ------------------
 
-type PointKind = 'measure' | 'macro' | 'inaction' | 'pillar' | 'missing-axes'
+type PointKind =
+  | 'measure'
+  | 'macro'
+  | 'inaction'
+  | 'pillar'
+  | 'missing-axes'
+  | 'audit'
+  | 'legal-constraint'
+  | 'capacity-constraint'
+  | 'costing-gap'
+  | 'precision-gap'
 
 interface RichPoint {
   readonly point: ReportCardPoint
@@ -778,6 +931,16 @@ interface DomainAudit {
   readonly verdict: AmountDispute['verdict']
 }
 
+interface RegulatoryConstraints {
+  readonly verrous: readonly { readonly libelle: string; readonly count: number }[]
+  readonly totalMesuresVerrou: number
+  readonly contrainteMajeure: number
+  readonly tensionCapacite: number
+  readonly seuilTensionCapacite: number
+  readonly hasContrainteMajeure: boolean
+  readonly hasTensionCapacite: boolean
+}
+
 export function createReportCardModule(ctx: ProgramsContext) {
   const {
     candidates: CANDIDATES,
@@ -789,8 +952,86 @@ export function createReportCardModule(ctx: ProgramsContext) {
   const MAX_POINTS = 6
   const SEUIL_HAUT = 0.6
   const SEUIL_BAS = 0.4
+  const SEUIL_PILIER_POSITIF_FORME = 0.7
   const MAX_AUDITS_GENERAUX = 3
   const SEUIL_VERROU_GENERAL = 8
+
+  function fusionnerMesuresMemeTitre<
+    T extends RichPoint & { readonly alwaysShown?: boolean },
+  >(liste: readonly T[]): T[] {
+    const mesuresParTitre = new Map<string, T[]>()
+    const resultat: T[] = []
+    for (const item of liste) {
+      if (item.kind !== 'measure') {
+        resultat.push(item)
+        continue
+      }
+      const titre = item.point.title
+      const existants = mesuresParTitre.get(titre)
+      if (existants) existants.push(item)
+      else mesuresParTitre.set(titre, [item])
+    }
+
+    for (const groupe of mesuresParTitre.values()) {
+      if (groupe.length === 1) {
+        resultat.push(groupe[0]!)
+        continue
+      }
+      const tries = [...groupe].sort((a, b) => b.weight - a.weight)
+      const principal = tries[0]!
+      const poidsTotal = tries.reduce((s, e) => s + e.weight, 0)
+      const dimensions = [...new Set(tries.map((e) => e.dimensionLabel).filter(Boolean))] as string[]
+      const attenuations = [...new Set(tries.map((e) => e.mitigatedBy).filter(Boolean))] as string[]
+
+      const justifsBrutes: string[] = []
+      const vusJustif = new Set<string>()
+      for (const e of tries) {
+        const j = e.rawJustification?.trim()
+        if (j && !vusJustif.has(j)) {
+          vusJustif.add(j)
+          justifsBrutes.push(j)
+        }
+      }
+
+      const justifFusionnee = justifsBrutes
+        .map((j, idx) => {
+          const propre = sansRepetitionSure(j)
+          if (!propre) return ''
+          if (idx > 0) {
+            const premierMot = (propre.split(/[\s,;:()]/)[0] ?? '').toLowerCase()
+            if (VERBES_SANS_SUJET.has(premierMot)) {
+              return `Elle ${decapitaliserSurement(avecPoint(propre))}`
+            }
+          }
+          return avecPoint(propre)
+        })
+        .filter(Boolean)
+        .join(' ')
+
+      const attensPropres = attenuations
+        .map((m) => normaliserTypographie(m).replace(/\.+$/, ''))
+        .filter(Boolean)
+      const attenueTexte =
+        attensPropres.length > 0
+          ? ` ${avecPoint(`Atténué par : ${attensPropres.join(' ; ')}`)}`
+          : ''
+      const dimTexte = dimensions.length > 0 ? ` (${dimensions.join(', ')})` : ''
+      const detail = `${justifFusionnee}${attenueTexte}${dimTexte}`.trim()
+
+      resultat.push({
+        ...principal,
+        point: {
+          ...principal.point,
+          detail,
+        },
+        weight: poidsTotal,
+        rawJustification: justifFusionnee || principal.rawJustification,
+        mitigatedBy: attenuations[0] ?? principal.mitigatedBy,
+      })
+    }
+
+    return resultat
+  }
 
   // --- Extraction des points forts / faibles d’un domaine -------------------------------------------------
 
@@ -804,19 +1045,24 @@ export function createReportCardModule(ctx: ProgramsContext) {
     richNegative: RichPoint[]
   } {
     type Entree = RichPoint & { readonly alwaysShown?: boolean }
-    const positifs: Entree[] = []
-    const negatifs: Entree[] = []
+    let positifs: Entree[] = []
+    let negatifs: Entree[] = []
 
     if (mode === 'fond') {
       for (const dim of ev.substanceEvaluation.dimensions) {
         for (const imp of dim.appliedImpacts) {
           if (imp.weightedContribution === 0) continue
           const title = imp.label ?? imp.measureTitle
+          const justifDetail = avecPoint(sansRepetitionSure(imp.justification))
+          const attenue =
+            imp.weightedContribution < 0 && imp.mitigatedBy
+              ? ` ${avecPoint(
+                  `Atténué par : ${normaliserTypographie(imp.mitigatedBy).replace(/\.+$/, '')}`,
+                )}`
+              : ''
           const point: ReportCardPoint = {
             title,
-            detail: `${imp.justification}${
-              imp.weightedContribution < 0 && imp.mitigatedBy ? ` Atténué par : ${imp.mitigatedBy}.` : ''
-            } (${dim.label})`,
+            detail: `${justifDetail}${attenue} (${dim.label})`.trim(),
           }
           const cible = imp.weightedContribution > 0 ? positifs : negatifs
           cible.push({
@@ -882,27 +1128,204 @@ export function createReportCardModule(ctx: ProgramsContext) {
           })
         }
       }
+      positifs = fusionnerMesuresMemeTitre(positifs)
+      negatifs = fusionnerMesuresMemeTitre(negatifs)
     } else {
-      for (const pilier of ev.formalEvaluation.pillars) {
-        const ratio = pilier.score / pilier.max
-        const point: ReportCardPoint = { title: pilier.title, detail: pilier.description }
-        if (ratio >= SEUIL_HAUT) {
-          positifs.push({ point, weight: ratio, kind: 'pillar' })
-        } else if (ratio <= SEUIL_BAS) {
-          negatifs.push({ point, weight: 1 - ratio, kind: 'pillar' })
+      const mesures = mesuresDuDomaine(ev.categoryId, ev.candidateId)
+      const nbAxes = PROGRAM_CATEGORIES_BY_ID[ev.categoryId].axes.length
+      const nbDoc = ev.ratios.documentedAxes
+      const manquants = nbAxes - nbDoc
+      const nbBudgetaires = mesures.filter((m) => m.costingLevel !== 'sans-objet').length
+      const nbChiffres = ev.ratios.costedAxes
+      const audits = auditsDuDomaine(ev.categoryId, ev.candidateId)
+      const contraintes = analyserContraintesReglementaires(ev)
+
+      const f1 = ev.formalEvaluation.pillars[0]
+      const f2 = ev.formalEvaluation.pillars[1]
+      const f3 = ev.formalEvaluation.pillars[2]
+      const ratioF1 = f1 && f1.max > 0 ? f1.score / f1.max : 0
+      const ratioF2 = f2 && f2.max > 0 ? f2.score / f2.max : 0
+      const ratioF3 = f3 && f3.max > 0 ? f3.score / f3.max : 0
+
+      // F1 : complétude et précision
+      if (f1) {
+        if (ratioF1 >= SEUIL_PILIER_POSITIF_FORME) {
+          positifs.push({
+            point: { title: f1.title, detail: f1.description },
+            weight: ratioF1,
+            kind: 'pillar',
+          })
+        }
+        if (manquants > 0) {
+          negatifs.push({
+            point: {
+              title: `${manquants} axe${manquants > 1 ? 's' : ''} sur ${nbAxes} non documenté${manquants > 1 ? 's' : ''}`,
+              detail: 'Aucune proposition retrouvée dans les sources publiques.',
+            },
+            weight: 0.62 + 0.3 * (manquants / nbAxes),
+            kind: 'missing-axes',
+          })
+        } else if (ratioF1 < SEUIL_PILIER_POSITIF_FORME) {
+          if (ratioF1 <= SEUIL_BAS) {
+            negatifs.push({
+              point: { title: f1.title, detail: f1.description },
+              weight: Math.max(0.65, 1 - ratioF1),
+              kind: 'pillar',
+            })
+          } else {
+            negatifs.push({
+              point: {
+                title: `Précision inégale sur les ${nbAxes} axes`,
+                detail:
+                  'Plusieurs axes restent formulés à un stade général ou sans calendrier ni modalité précise.',
+              },
+              weight: 0.62,
+              kind: 'precision-gap',
+            })
+          }
         }
       }
-      const nbAxes = PROGRAM_CATEGORIES_BY_ID[ev.categoryId].axes.length
-      const manquants = nbAxes - ev.ratios.documentedAxes
-      if (manquants > 0) {
-        negatifs.push({
-          point: {
-            title: `${manquants} axe${manquants > 1 ? 's' : ''} sur ${nbAxes} non documenté${manquants > 1 ? 's' : ''}`,
-            detail: 'Aucune proposition retrouvée dans les sources publiques.',
-          },
-          weight: manquants / nbAxes,
-          kind: 'missing-axes',
-        })
+
+      // F2 : rigueur et crédibilité du chiffrage (uniquement si le domaine comporte des axes budgétaires)
+      if (f2 && nbBudgetaires > 0) {
+        if (ratioF2 >= SEUIL_PILIER_POSITIF_FORME && ev.ratios.outOfRangeAxes === 0) {
+          positifs.push({
+            point: { title: f2.title, detail: f2.description },
+            weight: ratioF2,
+            kind: 'pillar',
+          })
+        }
+
+        if (audits.length > 0) {
+          const principal = audits[0]!
+          const autres = audits.length - 1
+          const baseDetail = avecPoint(sansRepetitionSure(principal.explication))
+          const complement =
+            autres > 0
+              ? ev.ratios.disputedAxes > 1
+                ? ` ${autres} autre${autres > 1 ? 's' : ''} mesure${autres > 1 ? 's' : ''} ${autres > 1 ? 'sont également signalées' : 'est également signalée'} par l’audit (sur ${ev.ratios.disputedAxes} axes au total).`
+                : ` ${autres} autre${autres > 1 ? 's' : ''} mesure${autres > 1 ? 's' : ''} ${autres > 1 ? 'sont également signalées' : 'est également signalée'} par l’audit sur ce même axe.`
+              : ''
+          negatifs.push({
+            point: {
+              title:
+                principal.verdict === 'hors-fourchette'
+                  ? `Chiffrage hors fourchette : ${citerTitre(principal.label)}`
+                  : `Chiffrage contesté : ${citerTitre(principal.label)}`,
+              detail: `${baseDetail}${complement}`,
+            },
+            weight: principal.verdict === 'hors-fourchette' ? 0.95 : 0.72,
+            kind: 'audit',
+          })
+        }
+
+        if (ratioF2 <= SEUIL_BAS) {
+          negatifs.push({
+            point: { title: f2.title, detail: f2.description },
+            weight: Math.max(0.8, 1 - ratioF2),
+            kind: 'pillar',
+          })
+        } else if (
+          ratioF2 < SEUIL_PILIER_POSITIF_FORME ||
+          ev.ratios.outOfRangeAxes > 0 ||
+          (ev.ratios.disputedAxes > 0 && audits.length === 0)
+        ) {
+          const nonChiffres = nbBudgetaires - nbChiffres
+          if (nonChiffres > 0) {
+            negatifs.push({
+              point: {
+                title: `${nonChiffres} axe${nonChiffres > 1 ? 's' : ''} budgétaire${nonChiffres > 1 ? 's' : ''} sur ${nbBudgetaires} non chiffré${nonChiffres > 1 ? 's' : ''}`,
+                detail:
+                  nonChiffres === 1
+                    ? 'Un axe à incidence budgétaire ne comporte pas encore de chiffrage complet et financé.'
+                    : 'Plusieurs axes à incidence budgétaire ne comportent pas encore de chiffrage complet et financé.',
+              },
+              weight: 0.68,
+              kind: 'costing-gap',
+            })
+          } else if (audits.length === 0) {
+            negatifs.push({
+              point: {
+                title: 'Chiffrage partiel sur plusieurs axes budgétaires',
+                detail:
+                  'Tous les axes budgétaires sont abordés, mais une partie des montants reste partielle ou sans financement précisé.',
+              },
+              weight: 0.66,
+              kind: 'costing-gap',
+            })
+          }
+        }
+      }
+
+      // F3 : réalisme et faisabilité juridique et opérationnelle
+      if (f3) {
+        const hasReserveF3 =
+          contraintes.verrous.length > 0 ||
+          contraintes.hasContrainteMajeure ||
+          contraintes.hasTensionCapacite
+        if (ratioF3 >= SEUIL_PILIER_POSITIF_FORME) {
+          positifs.push({
+            point: {
+              title: f3.title,
+              detail: hasReserveF3
+                ? 'Faisabilité globalement satisfaisante à droit existant, sous réserve des préalables juridiques ou tensions de capacité relevés.'
+                : f3.description,
+            },
+            weight: ratioF3,
+            kind: 'pillar',
+          })
+        }
+
+        if (contraintes.verrous.length > 0) {
+          const plusForts = contraintes.verrous.map((v) => formulerVerrou(v.libelle, v.count))
+          negatifs.push({
+            point: {
+              title:
+                contraintes.totalMesuresVerrou === 1
+                  ? 'Préalable juridique à sécuriser'
+                  : `Préalables juridiques (${contraintes.totalMesuresVerrou} mesures)`,
+              detail: `Mise en œuvre conditionnée : ${list(plusForts)}.`,
+            },
+            weight: 0.88,
+            kind: 'legal-constraint',
+          })
+        }
+
+        if (contraintes.hasContrainteMajeure) {
+          negatifs.push({
+            point: {
+              title: 'Contraintes administratives et industrielles majeures',
+              detail:
+                'L’exécution se heurte à des capacités administratives, humaines ou industrielles fortement limitées.',
+            },
+            weight: 0.82,
+            kind: 'capacity-constraint',
+          })
+        } else if (contraintes.hasTensionCapacite) {
+          negatifs.push({
+            point: {
+              title: 'Tensions de capacité de mise en œuvre',
+              detail:
+                'Le déploiement exige de lever des tensions notables de capacité (recrutements, formations ou filières industrielles).',
+            },
+            weight: 0.76,
+            kind: 'capacity-constraint',
+          })
+        }
+
+        if (
+          nbDoc > 0 &&
+          ratioF3 < 0.5 &&
+          contraintes.verrous.length === 0 &&
+          !contraintes.hasContrainteMajeure &&
+          !contraintes.hasTensionCapacite
+        ) {
+          negatifs.push({
+            point: { title: f3.title, detail: f3.description },
+            weight: 1 - ratioF3,
+            kind: 'pillar',
+          })
+        }
       }
     }
 
@@ -945,8 +1368,16 @@ export function createReportCardModule(ctx: ProgramsContext) {
     simulee: boolean,
     voix: Voix,
     variante: number,
+    richPositives: readonly RichPoint[],
+    richNegative: readonly RichPoint[],
   ): string {
     if (mention.level === 'tres-insuffisant' && simulee) return OUVERTURE_CHIFFRES_SIMULES
+    if (richNegative.length === 0 && richPositives.length > 0) {
+      return accorder(choisir(OUVERTURE_FOND_SANS_NEGATIF[mention.level], variante), voix)
+    }
+    if (richPositives.length === 0 && richNegative.length > 0) {
+      return accorder(choisir(OUVERTURE_FOND_SANS_POSITIF[mention.level], variante), voix)
+    }
     return accorder(choisir(OUVERTURE_FOND[mention.level], variante), voix)
   }
 
@@ -1026,30 +1457,47 @@ export function createReportCardModule(ctx: ProgramsContext) {
 
   // --- Contraintes juridiques et capacités de mise en œuvre -----------------------------------------------
 
-  function alerteReglementaire(
-    ev: CategoryEvaluation,
-    variante: number,
-  ): string | null {
+  function analyserContraintesReglementaires(ev: CategoryEvaluation): RegulatoryConstraints {
     const mesures = mesuresDuDomaine(ev.categoryId, ev.candidateId)
-    if (mesures.length === 0) return null
-    const verrous = new Map<string, number>()
+    const verrousMap = new Map<string, number>()
     let contrainteMajeure = 0
     let tensionCapacite = 0
     for (const m of mesures) {
       const libelle = LIBELLES_VECTEUR[m.legalVector]
-      if (libelle) verrous.set(libelle, (verrous.get(libelle) ?? 0) + 1)
+      if (libelle) verrousMap.set(libelle, (verrousMap.get(libelle) ?? 0) + 1)
       if (m.executionCapacity === 'contrainte-majeure') contrainteMajeure += 1
       else if (m.executionCapacity === 'tensions-capacite') tensionCapacite += 1
     }
+    const verrous = [...verrousMap.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([libelle, count]) => ({ libelle, count }))
+    const totalMesuresVerrou = verrous.reduce((a, v) => a + v.count, 0)
+    const seuilTensionCapacite = Math.ceil(mesures.length * 0.6)
+    const hasContrainteMajeure = contrainteMajeure >= 3
+    const hasTensionCapacite =
+      !hasContrainteMajeure && mesures.length > 0 && tensionCapacite >= seuilTensionCapacite
+
+    return {
+      verrous,
+      totalMesuresVerrou,
+      contrainteMajeure,
+      tensionCapacite,
+      seuilTensionCapacite,
+      hasContrainteMajeure,
+      hasTensionCapacite,
+    }
+  }
+
+  function alerteReglementaire(
+    ev: CategoryEvaluation,
+    variante: number,
+  ): string | null {
+    const contraintes = analyserContraintesReglementaires(ev)
     const phrases: string[] = []
-    if (verrous.size > 0) {
-      const totalMesuresVerrou = [...verrous.values()].reduce((a, n) => a + n, 0)
-      const plusForts = [...verrous.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 2)
-        .map(([libelle, n]) => formulerVerrou(libelle, n))
+    if (contraintes.verrous.length > 0) {
+      const plusForts = contraintes.verrous.map((v) => formulerVerrou(v.libelle, v.count))
       const modeles =
-        totalMesuresVerrou === 1
+        contraintes.totalMesuresVerrou === 1
           ? [
               `Sur le plan juridique, ${list(plusForts)} — une évolution possible, mais qui devra être formellement obtenue avant toute mise en œuvre.`,
               `Côté faisabilité juridique, ${list(plusForts)}, un préalable à sécuriser pour rendre le dispositif effectif.`,
@@ -1062,7 +1510,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
             ]
       phrases.push(choisir(modeles, variante))
     }
-    if (contrainteMajeure >= 3) {
+    if (contraintes.hasContrainteMajeure) {
       phrases.push(
         choisir(
           [
@@ -1072,7 +1520,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
           variante,
         ),
       )
-    } else if (tensionCapacite >= Math.ceil(mesures.length * 0.6)) {
+    } else if (contraintes.hasTensionCapacite) {
       phrases.push(
         choisir(
           [
@@ -1099,7 +1547,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
     mention: DegreeGrade
     richPositives: readonly RichPoint[]
     richNegative: readonly RichPoint[]
-    audits: readonly DomainAudit[]
     variante: number
   }): string {
     const {
@@ -1108,7 +1555,6 @@ export function createReportCardModule(ctx: ProgramsContext) {
       mention,
       richPositives,
       richNegative,
-      audits,
       variante,
     } = args
     const phrases: string[] = [ouverture]
@@ -1119,11 +1565,10 @@ export function createReportCardModule(ctx: ProgramsContext) {
           ? 'Chapitre neutre sur le fond : aucune mesure documentée dans ce domaine n’emporte d’effet positif ou négatif clairement établi par les références retenues ; la note demeure ainsi proche du niveau tendanciel de référence.'
           : `${ouverture} Aucune mesure documentée dans ce domaine n’emporte d’effet positif ou négatif clairement établi par les références retenues.`,
       ]
-      if (audits.length > 0) neutralPhrases.push(formulerAuditDomaine(audits[0]!))
       neutralPhrases.push(
         mention.level === 'passable'
           ? 'Des éléments plus précis et documentés permettraient de faire évoluer cette évaluation.'
-          : choisir(CONCLUSION_FOND[mention.level], variante),
+          : 'Des mesures documentées plus marquées permettraient de faire évoluer cette évaluation.',
       )
       return neutralPhrases.join(' ')
     }
@@ -1321,8 +1766,13 @@ export function createReportCardModule(ctx: ProgramsContext) {
       }
     }
 
-    if (audits.length > 0) phrases.push(formulerAuditDomaine(audits[0]!))
-    phrases.push(choisir(CONCLUSION_FOND[mention.level], variante))
+    const conclusionFond =
+      richNegative.length === 0 && richPositives.length > 0
+        ? choisir(CONCLUSION_FOND_SANS_NEGATIF[mention.level], variante)
+        : richPositives.length === 0 && richNegative.length > 0
+          ? choisir(CONCLUSION_FOND_SANS_POSITIF[mention.level], variante)
+          : choisir(CONCLUSION_FOND[mention.level], variante)
+    phrases.push(conclusionFond)
     return phrases.join(' ')
   }
 
@@ -1332,12 +1782,29 @@ export function createReportCardModule(ctx: ProgramsContext) {
     ev: CategoryEvaluation
     voix: Voix
     mention: DegreeGrade
+    richPositives: readonly RichPoint[]
+    richNegative: readonly RichPoint[]
     audits: readonly DomainAudit[]
     reglementaire: string | null
     variante: number
   }): string {
-    const { ev, voix, mention, audits, reglementaire, variante } = args
-    const phrases: string[] = [accorder(choisir(OUVERTURE_FORME[mention.level], variante), voix)]
+    const {
+      ev,
+      voix,
+      mention,
+      richPositives,
+      richNegative,
+      audits,
+      reglementaire,
+      variante,
+    } = args
+    const ouvertureForme =
+      richNegative.length === 0 && richPositives.length > 0
+        ? choisir(OUVERTURE_FORME_SANS_NEGATIF[mention.level], variante)
+        : richPositives.length === 0 && richNegative.length > 0
+          ? choisir(OUVERTURE_FORME_SANS_POSITIF[mention.level], variante)
+          : choisir(OUVERTURE_FORME[mention.level], variante)
+    const phrases: string[] = [accorder(ouvertureForme, voix)]
 
     const mesures = mesuresDuDomaine(ev.categoryId, ev.candidateId)
     const nbAxes = PROGRAM_CATEGORIES_BY_ID[ev.categoryId].axes.length
@@ -1354,7 +1821,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
     // F1 : couverture et précision
     let f1Favorable = false
     if (nbDoc === nbAxes) {
-      f1Favorable = ratioF1 >= 0.7
+      f1Favorable = ratioF1 >= SEUIL_PILIER_POSITIF_FORME
       phrases.push(
         f1Favorable
           ? `Les ${nbAxes} axes du thème sont tous couverts avec un bon niveau de précision.`
@@ -1369,7 +1836,7 @@ export function createReportCardModule(ctx: ProgramsContext) {
         `Seul 1 axe sur ${nbAxes} est documenté dans les sources publiques consultées.`,
       )
     } else {
-      f1Favorable = ratioF1 >= 0.7
+      f1Favorable = ratioF1 >= SEUIL_PILIER_POSITIF_FORME
       const manquants = nbAxes - nbDoc
       const precision = f1Favorable
         ? 'avec des mesures généralement précises'
@@ -1403,32 +1870,36 @@ export function createReportCardModule(ctx: ProgramsContext) {
         phrases.push(
           `${amorce} des ${nbBudgetaires} axes à incidence budgétaire ne comporte de chiffrage${precisionAudit}.`,
         )
-      } else if (nbChiffres === 1) {
+      } else if (nbChiffres === 1 && nbBudgetaires > 1) {
         const amorce = f1Favorable ? 'En revanche, seul' : 'Par ailleurs, seul'
         phrases.push(
           `${amorce} 1 axe sur ${nbBudgetaires} à incidence budgétaire est chiffré${precisionAudit}.`,
         )
-      } else if (ratioF2 >= 0.7) {
+      } else if (ratioF2 >= SEUIL_PILIER_POSITIF_FORME && ev.ratios.outOfRangeAxes === 0) {
         const amorce = f1Favorable
           ? 'Le chiffrage est également solide et crédible :'
           : 'En revanche, le chiffrage est solide et crédible :'
-        phrases.push(
-          `${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés${precisionAudit}.`,
-        )
+        const detailChiffre =
+          nbBudgetaires === 1
+            ? `1 axe sur 1 à incidence budgétaire est chiffré${precisionAudit}`
+            : `${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés${precisionAudit}`
+        phrases.push(`${amorce} ${detailChiffre}.`)
       } else {
         const amorce = f1Favorable
           ? 'En revanche, la rigueur et la crédibilité du chiffrage demeurent limitées :'
           : 'La rigueur et la crédibilité du chiffrage demeurent elles aussi limitées :'
-        phrases.push(
-          `${amorce} ${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés${precisionAudit}.`,
-        )
+        const detailChiffre =
+          nbBudgetaires === 1
+            ? `1 axe sur 1 à incidence budgétaire est chiffré${precisionAudit}`
+            : `${nbChiffres} axes sur ${nbBudgetaires} à incidence budgétaire sont chiffrés${precisionAudit}`
+        phrases.push(`${amorce} ${detailChiffre}.`)
       }
     }
 
     // F3 : faisabilité juridique et opérationnelle
     if (reglementaire) {
       phrases.push(reglementaire)
-    } else if (nbDoc > 0 && ratioF3 >= 0.7) {
+    } else if (nbDoc > 0 && ratioF3 >= SEUIL_PILIER_POSITIF_FORME) {
       phrases.push(
         'Sur le plan juridique et opérationnel, les mesures documentées s’appuient majoritairement sur des leviers législatifs ou réglementaires directs et des capacités mobilisables.',
       )
@@ -1439,7 +1910,13 @@ export function createReportCardModule(ctx: ProgramsContext) {
     }
 
     if (audits.length > 0) phrases.push(formulerAuditDomaine(audits[0]!))
-    phrases.push(choisir(CONCLUSION_FORME[mention.level], variante))
+    const conclusionForme =
+      richNegative.length === 0 && richPositives.length > 0
+        ? choisir(CONCLUSION_FORME_SANS_NEGATIF[mention.level], variante)
+        : richPositives.length === 0 && richNegative.length > 0
+          ? choisir(CONCLUSION_FORME_SANS_POSITIF[mention.level], variante)
+          : choisir(CONCLUSION_FORME[mention.level], variante)
+    phrases.push(conclusionForme)
     return phrases.join(' ')
   }
 
@@ -1676,18 +2153,26 @@ export function createReportCardModule(ctx: ProgramsContext) {
       const reportCard =
         mode === 'fond'
           ? domainAssessmentFond({
-              ouverture: domainOpeningFond(mention, simulee, voix, variante),
+              ouverture: domainOpeningFond(
+                mention,
+                simulee,
+                voix,
+                variante,
+                richPositives,
+                richNegative,
+              ),
               scoreOutOf100: noteSur100,
               mention,
               richPositives,
               richNegative,
-              audits,
               variante,
             })
           : domainAssessmentForme({
               ev,
               voix,
               mention,
+              richPositives,
+              richNegative,
               audits,
               reglementaire,
               variante,
