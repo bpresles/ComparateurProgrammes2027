@@ -98,7 +98,7 @@ function PrintableBulletinSheet({
       className="text-ink"
     >
       {/* 1. Bandeau supérieur 3 colonnes façon résultat de concours */}
-      <div className="mb-2.5 grid grid-cols-[96px_1fr_84px] items-center gap-3">
+      <div className="mb-2.5 grid grid-cols-[108px_1fr_108px] items-center gap-3">
         <div className="flex items-center justify-center">
           <img
             src={balivernologieLogoUrl}
@@ -121,10 +121,10 @@ function PrintableBulletinSheet({
         </div>
 
         <div className="flex flex-col items-end pt-1 text-right">
-          <span className="nombre inline-block rounded-md border border-[#b8c7d9] bg-[#eef3f8] px-2.5 py-1 text-[8.5pt] font-extrabold text-[#1e3a5f]">
+          <span className="nombre inline-block whitespace-nowrap rounded-md border border-[#b8c7d9] bg-[#eef3f8] px-2.5 py-1 text-[8.5pt] font-extrabold text-[#1e3a5f]">
             Volet {voletNumber} / 2
           </span>
-          <span className="mt-1 text-[7pt] font-medium text-[#64748b]">Relevé de notes</span>
+          <span className="mt-1 whitespace-nowrap text-[7pt] font-medium text-[#64748b]">Relevé de notes</span>
         </div>
       </div>
 

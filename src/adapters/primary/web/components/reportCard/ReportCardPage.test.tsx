@@ -49,6 +49,9 @@ describe('PrintableReportCard & impression des deux bulletins', () => {
     expect(html).toContain('1er sur 7')
     expect(html).toContain('Mention :')
     expect(html).toContain('handwriting')
+    expect(html).toMatch(/<span[^>]*whitespace-nowrap[^>]*>Volet 1 \/ 2<\/span>/)
+    expect(html).toMatch(/<span[^>]*whitespace-nowrap[^>]*>Volet 2 \/ 2<\/span>/)
+    expect(html).toMatch(/<span[^>]*whitespace-nowrap[^>]*>Relevé de notes<\/span>/)
 
     const idxVolet1 = html.indexOf('Volet 1 / 2')
     const idxFond = html.indexOf('ÉPREUVE · IMPACT SUR LE FOND')
